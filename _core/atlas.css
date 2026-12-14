@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Atlas Designs 1.0.2: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.3.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
    Project changes go in _custom/custom.css (loaded after this file), never here.
    Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
 
-   97 component sections cover 99 specifications: every component has its own section, and the two
+   105 component sections cover 107 specifications: every component has its own section, and the two
    foundations (text, layout) live in Base and Layout primitives. The one !important (section 4, Reset) keeps the native
    hidden attribute winning; nothing else may use !important.
 
@@ -114,8 +114,16 @@
    101. Component: masked-input (Forms)
    102. Component: lightbox (Overlays, feedback and navigation)
    103. Component: tour (Overlays, feedback and navigation)
-   104. Utilities
-   105. Right-to-left (Arabic)
+   104. Component: footer (Overlays, feedback and navigation)
+   105. Component: coachmark (Overlays, feedback and navigation)
+   106. Component: captcha (Forms)
+   107. Component: affix (Forms)
+   108. Component: show-more (Data display and layout)
+   109. Component: load-more (Data display and layout)
+   110. Component: datetime (Forms)
+   111. Component: count (Data display and layout)
+   112. Utilities
+   113. Right-to-left (Arabic)
    ========================================================================== */
 
 /* ==========================================================================
@@ -10795,7 +10803,325 @@
 }
 
 /* ==========================================================================
-   104. Utilities
+   104. Component: footer (Overlays, feedback and navigation)
+   ========================================================================== */
+
+/* Atlas footer. <footer class="atlas-footer"> at the end of a page: a row of links and a legal line. */
+@layer atlas.components {
+  .atlas-footer {
+    margin-block-start: var(--atlas-density-space-8);
+    padding-block: var(--atlas-density-space-5);
+    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle);
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+  }
+  .atlas-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--atlas-density-space-3) var(--atlas-density-space-6);
+  }
+  .atlas-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--atlas-density-space-1) var(--atlas-density-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .atlas-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--atlas-size-min-target);
+    color: var(--atlas-color-text-link);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .atlas-footer__links a:hover { color: var(--atlas-color-text-link-hover); }
+  .atlas-footer__links a:focus-visible {
+    outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
+    outline-offset: var(--atlas-focus-ring-offset);
+    border-radius: var(--atlas-radius-2xs);
+  }
+  .atlas-footer__legal { margin: 0; }
+  .atlas-footer[data-align="center"] .atlas-footer__inner { justify-content: center; text-align: center; }
+  .atlas-footer[data-variant="minimal"] { margin-block-start: var(--atlas-density-space-4); padding-block: var(--atlas-density-space-3); }
+}
+
+/* ==========================================================================
+   105. Component: coachmark (Overlays, feedback and navigation)
+   ========================================================================== */
+
+/* Atlas coachmark. An anchored bubble that points at one control: a step, a title, a body and two actions. */
+@layer atlas.components {
+  .atlas-coachmark {
+    --_bg: var(--atlas-color-bg-inverse);
+    --_ink: var(--atlas-color-text-inverse);
+    position: relative;
+    max-inline-size: 20rem;
+    padding: var(--atlas-density-space-4);
+    border-radius: var(--atlas-radius-lg);
+    background: var(--_bg);
+    color: var(--_ink);
+    box-shadow: var(--atlas-elevation-3);
+  }
+  .atlas-coachmark__step {
+    margin: 0 0 var(--atlas-density-space-1);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+    letter-spacing: var(--atlas-text-body-sm-tracking);
+    text-transform: uppercase;
+  }
+  .atlas-coachmark__title {
+    margin: 0 0 var(--atlas-density-space-1);
+    font-size: var(--atlas-text-body-lg-size);
+    line-height: var(--atlas-text-body-lg-line-height);
+  }
+  .atlas-coachmark__body { margin: 0; font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
+  .atlas-coachmark__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-3); }
+  .atlas-coachmark__arrow { position: absolute; inline-size: .75rem; block-size: .75rem; background: var(--_bg); rotate: 45deg; }
+  .atlas-coachmark[data-placement="bottom"] .atlas-coachmark__arrow { inset-block-start: calc(.75rem / -2); inset-inline-start: var(--atlas-density-space-6); }
+  .atlas-coachmark[data-placement="top"] .atlas-coachmark__arrow { inset-block-end: calc(.75rem / -2); inset-inline-start: var(--atlas-density-space-6); }
+  .atlas-coachmark[data-placement="start"] .atlas-coachmark__arrow { inset-inline-end: calc(.75rem / -2); inset-block-start: var(--atlas-density-space-4); }
+  .atlas-coachmark[data-placement="end"] .atlas-coachmark__arrow { inset-inline-start: calc(.75rem / -2); inset-block-start: var(--atlas-density-space-4); }
+}
+
+/* ==========================================================================
+   106. Component: captcha (Forms)
+   ========================================================================== */
+
+/* Atlas captcha. The slot for a provider's widget: a labelled box, the challenge, a refresh and a status line. */
+@layer atlas.components {
+  .atlas-captcha {
+    display: grid;
+    gap: var(--atlas-density-space-2);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--atlas-density-space-3);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-radius: var(--atlas-radius-md);
+    background: var(--atlas-color-bg-surface);
+  }
+  .atlas-captcha__row { display: flex; align-items: center; gap: var(--atlas-density-space-3); }
+  .atlas-captcha__challenge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 6rem;
+    min-block-size: var(--atlas-size-min-target);
+    padding-inline: var(--atlas-density-space-2);
+    border-radius: var(--atlas-radius-2xs);
+    background: var(--atlas-color-bg-surface-sunken);
+    color: var(--atlas-color-text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .12em;
+  }
+  .atlas-captcha__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--atlas-density-space-2);
+    min-block-size: var(--atlas-size-min-target);
+    color: var(--atlas-color-text-primary);
+  }
+  .atlas-captcha__refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--atlas-size-min-target);
+    min-block-size: var(--atlas-size-min-target);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-radius: var(--atlas-radius-2xs);
+    background: var(--atlas-color-bg-surface);
+    color: var(--atlas-color-text-link);
+    cursor: pointer;
+  }
+  .atlas-captcha__refresh:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-captcha__refresh:focus-visible {
+    outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
+    outline-offset: var(--atlas-focus-ring-offset);
+  }
+  .atlas-captcha__status { margin: 0; font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); color: var(--atlas-color-text-secondary); }
+  .atlas-captcha[data-state="error"] { border-color: var(--atlas-color-border-danger); }
+  .atlas-captcha[data-state="error"] .atlas-captcha__status { color: var(--atlas-color-status-danger-text); }
+  .atlas-captcha[data-state="verified"] { border-color: var(--atlas-color-status-success-border); }
+  .atlas-captcha[data-state="verified"] .atlas-captcha__status { color: var(--atlas-color-status-success-text); }
+  .atlas-captcha[data-disabled] { background: var(--atlas-color-bg-disabled); color: var(--atlas-color-text-disabled); }
+}
+
+/* ==========================================================================
+   107. Component: affix (Forms)
+   ========================================================================== */
+
+/* Atlas affix. A control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field. */
+@layer atlas.components {
+  .atlas-affix {
+    display: flex;
+    align-items: stretch;
+    inline-size: 100%;
+    min-block-size: var(--atlas-density-control-height-md);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border-radius: var(--atlas-radius-md);
+    background: var(--atlas-color-bg-input);
+    overflow: hidden;
+  }
+  .atlas-affix:focus-within {
+    outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
+    outline-offset: var(--atlas-focus-ring-offset);
+    border-color: var(--atlas-color-border-focus);
+  }
+  .atlas-affix__item {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding-inline: var(--atlas-density-space-3);
+    border: 0;
+    background: var(--atlas-color-bg-surface-sunken);
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+    white-space: nowrap;
+  }
+  .atlas-affix__item + .atlas-affix__control { border-inline-start: 0; }
+  .atlas-affix__control.atlas-text-field {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .atlas-affix__control.atlas-text-field:focus-visible { outline: 0; }
+  .atlas-affix[data-disabled] { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
+  .atlas-affix[data-disabled] .atlas-affix__item { color: var(--atlas-color-text-disabled); }
+}
+
+/* ==========================================================================
+   108. Component: show-more (Data display and layout)
+   ========================================================================== */
+
+/* Atlas show-more. A details element whose summary is the visible excerpt: no script, and the open state is the browser's. */
+@layer atlas.components {
+  .atlas-show-more { display: block; }
+  .atlas-show-more__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--atlas-density-space-2);
+    cursor: pointer;
+    list-style: none;
+  }
+  .atlas-show-more__summary::-webkit-details-marker { display: none; }
+  .atlas-show-more__summary:focus-visible {
+    outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
+    outline-offset: var(--atlas-focus-ring-offset);
+    border-radius: var(--atlas-radius-2xs);
+  }
+  .atlas-show-more__excerpt { display: block; color: var(--atlas-color-text-primary); }
+  .atlas-show-more__label {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--atlas-size-min-target);
+    color: var(--atlas-color-text-link);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .atlas-show-more__label-open { display: none; }
+  .atlas-show-more[open] .atlas-show-more__label-closed { display: none; }
+  .atlas-show-more[open] .atlas-show-more__label-open { display: inline; }
+  .atlas-show-more__more { margin-block-start: var(--atlas-density-space-2); color: var(--atlas-color-text-primary); }
+  .atlas-show-more[data-variant="plain"] .atlas-show-more__label { color: var(--atlas-color-text-secondary); text-decoration: none; }
+}
+
+/* ==========================================================================
+   109. Component: load-more (Data display and layout)
+   ========================================================================== */
+
+/* Atlas load-more. The button that appends the next page, with a status line that says where the list has got to. */
+@layer atlas.components {
+  .atlas-load-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--atlas-density-space-2);
+    padding-block: var(--atlas-density-space-4);
+  }
+  .atlas-load-more__status {
+    margin: 0;
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+  }
+  .atlas-load-more[data-align="start"] { align-items: flex-start; }
+  .atlas-load-more[data-state="loading"] .atlas-load-more__status { color: var(--atlas-color-text-primary); }
+}
+
+/* ==========================================================================
+   110. Component: datetime (Forms)
+   ========================================================================== */
+
+/* Atlas datetime. A date field and a time field as one labelled group, with the zone named in words. */
+@layer atlas.components {
+  .atlas-datetime { display: grid; gap: var(--atlas-density-space-1); }
+  .atlas-datetime__label {
+    color: var(--atlas-color-text-primary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+  }
+  .atlas-datetime__fields { display: flex; flex-wrap: wrap; gap: var(--atlas-density-gap-control); }
+  .atlas-datetime__field { flex: 1 1 9rem; min-inline-size: 0; }
+  .atlas-datetime__zone {
+    margin: 0;
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+  }
+  .atlas-datetime[data-stack] .atlas-datetime__fields { flex-direction: column; }
+  .atlas-datetime[data-stack] .atlas-datetime__field { flex: 1 1 auto; inline-size: 100%; }
+}
+
+/* ==========================================================================
+   111. Component: count (Data display and layout)
+   ========================================================================== */
+
+/* Atlas count. A number in a pill, standalone or pinned to the corner of a control. */
+@layer atlas.components {
+  .atlas-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.25rem;
+    min-block-size: 1.25rem;
+    padding-inline: var(--atlas-density-space-1);
+    border-radius: var(--atlas-radius-full);
+    background: var(--atlas-color-status-danger-solid-bg);
+    color: var(--atlas-color-status-danger-solid-text);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .atlas-count[data-tone="neutral"] {
+    background: var(--atlas-color-bg-surface-sunken);
+    color: var(--atlas-color-text-primary);
+    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-border-subtle);
+  }
+  .atlas-count[data-tone="info"] {
+    background: var(--atlas-color-status-info-solid-bg);
+    color: var(--atlas-color-status-info-solid-text);
+  }
+  .atlas-count[data-overlay] {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--atlas-density-space-1));
+    inset-inline-end: calc(-1 * var(--atlas-density-space-1));
+    pointer-events: none;
+  }
+  .atlas-count[data-size="lg"] { min-inline-size: 1.5rem; min-block-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   112. Utilities
    ========================================================================== */
 
 /* Atlas utilities. Token-backed helper classes. Prefer components and layout primitives first. */
@@ -10986,7 +11312,7 @@
 }
 
 /* ==========================================================================
-   105. Right-to-left (Arabic)
+   113. Right-to-left (Arabic)
    ========================================================================== */
 
 /* Atlas RTL. Components use logical properties, so this file only holds what logic cannot solve. */

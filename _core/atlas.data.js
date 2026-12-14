@@ -8377,7 +8377,7 @@ window.ATLAS_DATA = {
     }
    ],
    "build": {
-    "intro": "Each fact is written once. `node _core/build.mjs` (Node 22 LTS or later, nothing to install) turns the sources into every place that repeats them, then checks the whole system. `node _core/build.mjs --check` changes nothing and fails if a generated part is stale, which suits a pre-commit hook or CI.\n\nWhat the build does not do: it checks structure and data, not behaviour. No automated component test suite and no assistive-technology testing report ship in this archive, and the browser floors are declared rather than lab-tested here. The documentation browser renders its own bundled examples with innerHTML and runs them with new Function, which is safe only for the trusted examples that ship with it: never point it at content you did not author.",
+    "intro": "Each fact is written once. `node _core/build.mjs` (Node 22 LTS or later, nothing to install) turns the sources into every place that repeats them, then checks the whole system. `node _core/build.mjs --check` changes nothing and fails if a generated part is stale, which suits a pre-commit hook or CI.\n\nWhat the build does not do: it checks structure and data, not behaviour. A smoke test ships beside it (`node _core/smoke.mjs`, needs Playwright and a real browser): it loads every specification's page in Chromium, Firefox or WebKit and fails on a console error, an uncaught page error, or a route that renders nothing. Run it in CI on every push. It proves the pages load and run; it does not click through component behaviour, and no assistive-technology report ships in this archive. The browser floors are declared rather than lab-tested here. The documentation browser renders its own bundled examples with innerHTML and runs them with new Function, which is safe only for the trusted examples that ship with it: never point it at content you did not author.",
     "edit": [
      "_core/primitives.json",
      "_core/semantics.json",
@@ -9489,6 +9489,1048 @@ window.ATLAS_DATA = {
   ]
  },
  "specs": [
+  {
+   "name": "show-more",
+   "status": "stable",
+   "since": "1.2.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-color-border-focus",
+    "--atlas-color-text-link",
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-2",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-2xs",
+    "--atlas-size-min-target"
+   ],
+   "group": "data",
+   "cssSection": "show-more",
+   "native": "details + summary",
+   "description": "A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-show-more",
+     "required": true
+    },
+    {
+     "part": "summary",
+     "selector": ".atlas-show-more__summary",
+     "required": true
+    },
+    {
+     "part": "excerpt",
+     "selector": ".atlas-show-more__excerpt",
+     "required": true
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-show-more__label",
+     "required": true
+    },
+    {
+     "part": "more",
+     "selector": ".atlas-show-more__more",
+     "required": true
+    }
+   ],
+   "variants": {
+    "data-variant": [
+     "plain"
+    ]
+   },
+   "states": [
+    {
+     "name": "closed",
+     "how": ".atlas-show-more__summary shows the excerpt and the Show more label"
+    },
+    {
+     "name": "open",
+     "how": ".atlas-show-more[open] swaps the label to Show less and reveals .atlas-show-more__more"
+    }
+   ],
+   "a11y": {
+    "pattern": "Native details and summary",
+    "roles": [
+     "none, native details"
+    ],
+    "aria": [
+     "aria-expanded (native)"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "2.1.1",
+     "2.5.8"
+    ],
+    "notes": [
+     "The browser reports the open state itself; do not add aria-expanded",
+     "The summary is the hit area and carries a 24px minimum",
+     "Keep the toggle wording the same for every block on the page"
+    ],
+    "minTarget": "24px on the summary's label (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves to the summary"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Opens and closes the block"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Closed, with the excerpt showing",
+     "html": "<details class=\"atlas-show-more\">\n  <summary class=\"atlas-show-more__summary\">\n    <span class=\"atlas-show-more__excerpt\">A scheduled transfer moves money on a date you choose, repeating until you stop it.</span>\n    <span class=\"atlas-show-more__label\"><span class=\"atlas-show-more__label-closed\">Show more</span><span class=\"atlas-show-more__label-open\">Show less</span></span>\n  </summary>\n  <div class=\"atlas-show-more__more\">\n    <p>It runs at 06:00 on the day, uses the balance available at that moment, and sends a receipt by email. If the balance is short, the transfer waits until the next run.</p>\n  </div>\n</details>"
+    },
+    {
+     "title": "Open on arrival",
+     "html": "<details class=\"atlas-show-more\" open>\n  <summary class=\"atlas-show-more__summary\">\n    <span class=\"atlas-show-more__excerpt\">A scheduled transfer moves money on a date you choose.</span>\n    <span class=\"atlas-show-more__label\"><span class=\"atlas-show-more__label-closed\">Show more</span><span class=\"atlas-show-more__label-open\">Show less</span></span>\n  </summary>\n  <div class=\"atlas-show-more__more\">\n    <p>It runs at 06:00 on the day and sends a receipt by email.</p>\n  </div>\n</details>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Put the first readable lines in the excerpt, not a stub"
+    ],
+    "dont": [
+     "Use it for navigation or for content a screen reader must read in order",
+     "Hide required information behind it"
+    ]
+   },
+   "related": [
+    "prose",
+    "load-more",
+    "accordion"
+   ],
+   "ai": {
+    "usageHints": [
+     "Wrap the text in .atlas-show-more__more; the summary carries the visible start"
+    ],
+    "whenToUse": "Long descriptive text that most readers skip.",
+    "whenNotToUse": "For a list that grows (load-more) or sections that expand one at a time (accordion)."
+   }
+  },
+  {
+   "name": "load-more",
+   "status": "stable",
+   "since": "1.2.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-2",
+    "--atlas-density-space-4",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "data",
+   "cssSection": "load-more",
+   "native": "button + status",
+   "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-load-more",
+     "required": true
+    },
+    {
+     "part": "status",
+     "selector": ".atlas-load-more__status",
+     "required": true
+    }
+   ],
+   "variants": {
+    "data-align": [
+     "start"
+    ],
+    "data-state": [
+     "loading"
+    ]
+   },
+   "states": [
+    {
+     "name": "loading",
+     "how": "data-state=loading: .atlas-load-more__status states the wait in words"
+    }
+   ],
+   "a11y": {
+    "pattern": "Button with a live status",
+    "roles": [
+     "status"
+    ],
+    "aria": [
+     "aria-live",
+     "aria-busy"
+    ],
+    "wcag": [
+     "1.4.3",
+     "2.4.7",
+     "2.5.8",
+     "4.1.3"
+    ],
+    "notes": [
+     "The status line says where the list is, so the button's effect is announced without moving focus",
+     "While loading, set aria-busy on the button and say so in the status line",
+     "Never remove the button while it has focus: disable it after focus moves"
+    ],
+    "minTarget": "24px from the button inside (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves to the button"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Appends the next page"
+    }
+   ],
+   "examples": [
+    {
+     "title": "More to load",
+     "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 20 of 84 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Load 20 more</button>\n</div>"
+    },
+    {
+     "title": "Loading",
+     "html": "<div class=\"atlas-load-more\" data-state=\"loading\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Loading the next 20 accounts…</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" aria-busy=\"true\" aria-disabled=\"true\">Loading</button>\n</div>"
+    },
+    {
+     "title": "End of the list",
+     "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">All 84 accounts shown.</p>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Say the count in the status line"
+    ],
+    "dont": [
+     "Replace the button with a spinner alone",
+     "Load on scroll without a button a keyboard can reach"
+    ]
+   },
+   "related": [
+    "pagination",
+    "table",
+    "list"
+   ],
+   "ai": {
+    "usageHints": [
+     "Keep the button in the flow after the list"
+    ],
+    "whenToUse": "Long lists where the count is unknown up front.",
+    "whenNotToUse": "When the reader needs to jump to a page (pagination) or the list is short."
+   }
+  },
+  {
+   "name": "datetime",
+   "status": "stable",
+   "since": "1.2.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-gap-control",
+    "--atlas-density-space-1",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "forms",
+   "cssSection": "datetime",
+   "native": "input type=date + input type=time",
+   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-datetime",
+     "required": true
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-datetime__label",
+     "required": true
+    },
+    {
+     "part": "fields",
+     "selector": ".atlas-datetime__fields",
+     "required": true
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-datetime__field",
+     "required": true
+    },
+    {
+     "part": "zone",
+     "selector": ".atlas-datetime__zone",
+     "required": false
+    }
+   ],
+   "variants": {
+    "data-stack": [
+     "present"
+    ]
+   },
+   "states": [
+    {
+     "name": "focus",
+     "how": ".atlas-datetime__field:focus-visible"
+    }
+   ],
+   "a11y": {
+    "pattern": "Group of native date and time inputs",
+    "roles": [
+     "group"
+    ],
+    "aria": [
+     "aria-labelledby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "2.5.8",
+     "3.3.2"
+    ],
+    "notes": [
+     "Each input keeps its own label, so a screen reader hears date and time separately",
+     "Name the zone in the zone line, never only in a placeholder",
+     "Native pickers carry their own keyboard support"
+    ],
+    "minTarget": "24px from the control height (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves from the date field to the time field"
+    },
+    {
+     "keys": "Typing, arrows",
+     "action": "Native date and time editing in the segments"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Date and time in one row",
+     "html": "<div class=\"atlas-datetime\" role=\"group\" aria-labelledby=\"dt1-label\">\n  <span class=\"atlas-datetime__label\" id=\"dt1-label\">Pickup</span>\n  <div class=\"atlas-datetime__fields\">\n    <input type=\"date\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Pickup date\">\n    <input type=\"time\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Pickup time\">\n  </div>\n  <p class=\"atlas-datetime__zone\">Dubai time, GMT+4</p>\n</div>"
+    },
+    {
+     "title": "Stacked for a narrow column",
+     "html": "<div class=\"atlas-datetime\" data-stack role=\"group\" aria-labelledby=\"dt2-label\">\n  <span class=\"atlas-datetime__label\" id=\"dt2-label\">Collection window</span>\n  <div class=\"atlas-datetime__fields\">\n    <input type=\"date\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Collection date\">\n    <input type=\"time\" class=\"atlas-text-field atlas-datetime__field\" aria-label=\"Collection time\">\n  </div>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Say the time zone in words under the fields"
+    ],
+    "dont": [
+     "Put the zone only in the placeholder",
+     "Split the pair across two screens"
+    ]
+   },
+   "related": [
+    "date-picker",
+    "time-picker",
+    "field",
+    "date-range"
+   ],
+   "ai": {
+    "usageHints": [
+     "Both inputs carry .atlas-text-field and .atlas-datetime__field"
+    ],
+    "whenToUse": "A moment that needs a date and a time together: pickup, appointment, cutoff.",
+    "whenNotToUse": "When only a date (date-picker) or only a time (time-picker) is needed."
+   }
+  },
+  {
+   "name": "count",
+   "status": "stable",
+   "since": "1.2.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-subtle",
+    "--atlas-color-status-danger-solid-bg",
+    "--atlas-color-status-danger-solid-text",
+    "--atlas-color-status-info-solid-bg",
+    "--atlas-color-status-info-solid-text",
+    "--atlas-color-text-primary",
+    "--atlas-density-space-1",
+    "--atlas-radius-full",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "data",
+   "cssSection": "count",
+   "native": "span",
+   "description": "A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-count",
+     "required": true
+    }
+   ],
+   "variants": {
+    "data-tone": [
+     "neutral",
+     "info"
+    ],
+    "data-overlay": [
+     "present"
+    ],
+    "data-size": [
+     "lg"
+    ]
+   },
+   "states": [
+    {
+     "name": "default",
+     "how": ".atlas-count carries the attention tone"
+    }
+   ],
+   "a11y": {
+    "pattern": "Text with a number",
+    "roles": [
+     "none, static text"
+    ],
+    "aria": [
+     "aria-label on the control, aria-hidden on the count"
+    ],
+    "wcag": [
+     "1.4.1",
+     "1.4.3",
+     "4.1.2"
+    ],
+    "notes": [
+     "A number is not a message: the control's accessible name carries it, for example Notifications, 3 unread",
+     "When the count is decorative beside a named control, hide it with aria-hidden",
+     "Do not rely on the tone alone to mean something"
+    ],
+    "minTarget": "n/a, not interactive"
+   },
+   "keyboard": [
+    {
+     "keys": "None",
+     "action": "Not interactive, focus passes through"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Standalone",
+     "html": "<p class=\"atlas-type-body\">Unread messages <span class=\"atlas-count\">12</span></p>"
+    },
+    {
+     "title": "On a control",
+     "html": "<button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Notifications, 3 unread\">\n  <svg class=\"atlas-icon-button__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3a5 5 0 00-5 5v4l-2 3h14l-2-3V8a5 5 0 00-5-5z\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>\n  <span class=\"atlas-count\" data-overlay aria-hidden=\"true\">3</span>\n</button>"
+    },
+    {
+     "title": "Neutral tone, large",
+     "html": "<p class=\"atlas-type-body\">Drafts <span class=\"atlas-count\" data-tone=\"neutral\" data-size=\"lg\">7</span></p>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Put the number in the control's accessible name"
+    ],
+    "dont": [
+     "Use a count for anything that is not a quantity",
+     "Show 0 as a pill: hide it instead"
+    ]
+   },
+   "related": [
+    "badge",
+    "icon-button",
+    "tabs"
+   ],
+   "ai": {
+    "usageHints": [
+     "Add data-overlay inside a positioned control"
+    ],
+    "whenToUse": "A quantity waiting behind a control or a label.",
+    "whenNotToUse": "For status or category: use badge."
+   },
+   "sizes": [
+    "lg"
+   ]
+  },
+  {
+   "name": "footer",
+   "status": "stable",
+   "since": "1.1.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-border-focus",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-link",
+    "--atlas-color-text-link-hover",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-1",
+    "--atlas-density-space-3",
+    "--atlas-density-space-4",
+    "--atlas-density-space-5",
+    "--atlas-density-space-6",
+    "--atlas-density-space-8",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-2xs",
+    "--atlas-size-min-target",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "overlays",
+   "cssSection": "footer",
+   "native": "<footer> + nav + links",
+   "description": "Page footer: a row of links, an optional legal line, and a top rule. <footer> at body level is the contentinfo landmark.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-footer",
+     "required": true
+    },
+    {
+     "part": "inner",
+     "selector": ".atlas-footer__inner",
+     "required": true
+    },
+    {
+     "part": "links",
+     "selector": ".atlas-footer__links",
+     "required": false
+    },
+    {
+     "part": "legal",
+     "selector": ".atlas-footer__legal",
+     "required": false
+    }
+   ],
+   "variants": {
+    "data-align": [
+     "center"
+    ],
+    "data-variant": [
+     "minimal"
+    ]
+   },
+   "states": [
+    {
+     "name": "link hover",
+     "how": ".atlas-footer__links a:hover"
+    },
+    {
+     "name": "link focus",
+     "how": ".atlas-footer__links a:focus-visible"
+    }
+   ],
+   "a11y": {
+    "pattern": "Contentinfo landmark",
+    "roles": [
+     "contentinfo"
+    ],
+    "aria": [
+     "aria-label"
+    ],
+    "wcag": [
+     "1.4.3",
+     "2.4.7",
+     "2.5.8"
+    ],
+    "notes": [
+     "One <footer> per page, at body level, so it maps to contentinfo",
+     "A footer inside article or section is not contentinfo and needs no role",
+     "Links keep a 24px target and an underline, never colour alone"
+    ],
+    "minTarget": "24px on the links (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves through the links in order"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Links and legal line",
+     "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-footer__inner\">\n    <nav class=\"atlas-footer__links\" aria-label=\"Footer\">\n      <a href=\"#privacy\">Privacy</a>\n      <a href=\"#terms\">Terms</a>\n      <a href=\"#accessibility\">Accessibility</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <p class=\"atlas-footer__legal\">© 2026 Atlas Designs</p>\n  </div>\n</footer>"
+    },
+    {
+     "title": "Minimal: one line",
+     "html": "<footer class=\"atlas-footer\" data-variant=\"minimal\">\n  <div class=\"atlas-footer__inner\">\n    <p class=\"atlas-footer__legal\">Atlas Designs 1.1 · Dubai</p>\n  </div>\n</footer>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Keep it to navigation, legal text and one line of contact"
+    ],
+    "dont": [
+     "Repeat the whole main navigation",
+     "Add a second contentinfo landmark to the page"
+    ]
+   },
+   "related": [
+    "page-header",
+    "link",
+    "breadcrumb"
+   ],
+   "ai": {
+    "usageHints": [
+     "Put it at the end of the page, outside main"
+    ],
+    "whenToUse": "Close a page with secondary navigation and legal text.",
+    "whenNotToUse": "For actions after a form (button-group) or site navigation (navbar)."
+   }
+  },
+  {
+   "name": "coachmark",
+   "status": "stable",
+   "since": "1.1.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-color-bg-inverse",
+    "--atlas-color-text-inverse",
+    "--atlas-density-gap-control",
+    "--atlas-density-space-1",
+    "--atlas-density-space-3",
+    "--atlas-density-space-4",
+    "--atlas-density-space-6",
+    "--atlas-elevation-3",
+    "--atlas-radius-lg",
+    "--atlas-text-body-lg-line-height",
+    "--atlas-text-body-lg-size",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size",
+    "--atlas-text-body-sm-tracking"
+   ],
+   "group": "overlays",
+   "cssSection": "coachmark",
+   "native": "div role=dialog",
+   "description": "Anchored bubble that points at one control: a step counter, a title, a body and its actions. Place it against the element it describes.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-coachmark",
+     "required": true
+    },
+    {
+     "part": "step",
+     "selector": ".atlas-coachmark__step",
+     "required": false
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-coachmark__title",
+     "required": true
+    },
+    {
+     "part": "body",
+     "selector": ".atlas-coachmark__body",
+     "required": false
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-coachmark__actions",
+     "required": false
+    },
+    {
+     "part": "arrow",
+     "selector": ".atlas-coachmark__arrow",
+     "required": false
+    }
+   ],
+   "variants": {
+    "data-placement": [
+     "top",
+     "bottom",
+     "start",
+     "end"
+    ]
+   },
+   "states": [
+    {
+     "name": "arrow side",
+     "how": "data-placement moves .atlas-coachmark__arrow to the side facing the anchor"
+    }
+   ],
+   "a11y": {
+    "pattern": "Non-modal teaching bubble",
+    "roles": [
+     "dialog"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-describedby"
+    ],
+    "wcag": [
+     "1.4.3",
+     "2.4.3",
+     "2.4.7",
+     "4.1.2"
+    ],
+    "notes": [
+     "Not modal: the page stays usable behind it, so no aria-modal",
+     "Name it with aria-labelledby pointing at the title",
+     "One step per coachmark; a multi-step walkthrough is the tour component"
+    ],
+    "minTarget": "24px from the buttons inside (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves to the card's actions"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Activates the focused action"
+    },
+    {
+     "keys": "Escape",
+     "action": "Dismisses it, wherever focus is"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Pointing down at a control",
+     "html": "<div class=\"atlas-coachmark\" data-placement=\"bottom\" role=\"dialog\" aria-labelledby=\"cm1-title\" aria-describedby=\"cm1-body\">\n  <span class=\"atlas-coachmark__arrow\" aria-hidden=\"true\"></span>\n  <p class=\"atlas-coachmark__step\">Step 1 of 3</p>\n  <h3 class=\"atlas-coachmark__title\" id=\"cm1-title\">Set a monthly limit</h3>\n  <p class=\"atlas-coachmark__body\" id=\"cm1-body\">Cap what leaves this account each month. You can change it whenever you like.</p>\n  <div class=\"atlas-coachmark__actions\">\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Skip</button>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Next</button>\n  </div>\n</div>"
+    },
+    {
+     "title": "Pointing up, last step",
+     "html": "<div class=\"atlas-coachmark\" data-placement=\"top\" role=\"dialog\" aria-labelledby=\"cm2-title\" aria-describedby=\"cm2-body\">\n  <span class=\"atlas-coachmark__arrow\" aria-hidden=\"true\"></span>\n  <p class=\"atlas-coachmark__step\">Step 3 of 3</p>\n  <h3 class=\"atlas-coachmark__title\" id=\"cm2-title\">That is everything</h3>\n  <p class=\"atlas-coachmark__body\" id=\"cm2-body\">Your limit is on. You can edit it from Settings.</p>\n  <div class=\"atlas-coachmark__actions\">\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Done</button>\n  </div>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Point at one control",
+     "Keep it to two short sentences"
+    ],
+    "dont": [
+     "Cover the control it describes",
+     "Stack two coachmarks at once"
+    ]
+   },
+   "related": [
+    "tour",
+    "tooltip",
+    "toggletip",
+    "popover"
+   ],
+   "ai": {
+    "usageHints": [
+     "Place it in the same positioned container as the control it points at"
+    ],
+    "whenToUse": "Teach one control the first time it matters.",
+    "whenNotToUse": "For a hover hint (tooltip) or a multi-step walkthrough (tour)."
+   }
+  },
+  {
+   "name": "captcha",
+   "status": "stable",
+   "since": "1.1.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-bg-disabled",
+    "--atlas-color-bg-hover",
+    "--atlas-color-bg-surface",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-danger",
+    "--atlas-color-border-default",
+    "--atlas-color-border-focus",
+    "--atlas-color-status-danger-text",
+    "--atlas-color-status-success-border",
+    "--atlas-color-status-success-text",
+    "--atlas-color-text-disabled",
+    "--atlas-color-text-link",
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-2",
+    "--atlas-density-space-3",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-2xs",
+    "--atlas-radius-md",
+    "--atlas-size-min-target",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "forms",
+   "cssSection": "captcha",
+   "native": "div + native checkbox",
+   "description": "The slot for a provider's challenge: a labelled box, the challenge, a refresh control and a status line that states the outcome in words.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-captcha",
+     "required": true
+    },
+    {
+     "part": "row",
+     "selector": ".atlas-captcha__row",
+     "required": true
+    },
+    {
+     "part": "challenge",
+     "selector": ".atlas-captcha__challenge",
+     "required": false
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-captcha__label",
+     "required": true
+    },
+    {
+     "part": "refresh",
+     "selector": ".atlas-captcha__refresh",
+     "required": false
+    },
+    {
+     "part": "status",
+     "selector": ".atlas-captcha__status",
+     "required": true
+    }
+   ],
+   "variants": {
+    "data-state": [
+     "verified",
+     "error"
+    ],
+    "data-disabled": [
+     "present"
+    ]
+   },
+   "states": [
+    {
+     "name": "verified",
+     "how": "data-state=verified: .atlas-captcha__status states the outcome"
+    },
+    {
+     "name": "error",
+     "how": "data-state=error: .atlas-captcha__status states the outcome"
+    },
+    {
+     "name": "disabled",
+     "how": "data-disabled"
+    }
+   ],
+   "a11y": {
+    "pattern": "Widget wrapper with a live status",
+    "roles": [
+     "group"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-live"
+    ],
+    "wcag": [
+     "1.1.1",
+     "1.4.3",
+     "2.1.1",
+     "2.5.8",
+     "4.1.3"
+    ],
+    "notes": [
+     "The status line is the accessible outcome: never rely on the border colour",
+     "Announce the result politely",
+     "The refresh control is a real button with a name",
+     "Keep any audio challenge the provider offers reachable"
+    ],
+    "minTarget": "24px on the checkbox row and the refresh control (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves to the checkbox, then the refresh control"
+    },
+    {
+     "keys": "Space",
+     "action": "Toggles the checkbox"
+    },
+    {
+     "keys": "Enter",
+     "action": "Asks for a new challenge from the refresh control"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Unchecked",
+     "html": "<div class=\"atlas-captcha\" role=\"group\" aria-label=\"Verification\">\n  <div class=\"atlas-captcha__row\">\n    <label class=\"atlas-captcha__label\"><input type=\"checkbox\"> I am not a robot</label>\n    <span class=\"atlas-captcha__challenge\" aria-hidden=\"true\">7 + 4</span>\n    <button type=\"button\" class=\"atlas-captcha__refresh\" aria-label=\"New challenge\">↻</button>\n  </div>\n  <p class=\"atlas-captcha__status\" aria-live=\"polite\">Tick the box to continue.</p>\n</div>"
+    },
+    {
+     "title": "Verified",
+     "html": "<div class=\"atlas-captcha\" role=\"group\" aria-label=\"Verification\" data-state=\"verified\">\n  <div class=\"atlas-captcha__row\">\n    <label class=\"atlas-captcha__label\"><input type=\"checkbox\" checked> I am not a robot</label>\n    <button type=\"button\" class=\"atlas-captcha__refresh\" aria-label=\"New challenge\">↻</button>\n  </div>\n  <p class=\"atlas-captcha__status\" aria-live=\"polite\">Verified.</p>\n</div>"
+    },
+    {
+     "title": "Error",
+     "html": "<div class=\"atlas-captcha\" role=\"group\" aria-label=\"Verification\" data-state=\"error\">\n  <div class=\"atlas-captcha__row\">\n    <label class=\"atlas-captcha__label\"><input type=\"checkbox\"> I am not a robot</label>\n    <button type=\"button\" class=\"atlas-captcha__refresh\" aria-label=\"New challenge\">↻</button>\n  </div>\n  <p class=\"atlas-captcha__status\" aria-live=\"polite\">That did not match. Try a new challenge.</p>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Say the outcome in words in the status line"
+    ],
+    "dont": [
+     "Show the result with a border colour only",
+     "Take the refresh control out of the tab order"
+    ]
+   },
+   "related": [
+    "field",
+    "error-summary",
+    "checkbox"
+   ],
+   "ai": {
+    "usageHints": [
+     "The provider's script mounts inside the root; the status line is yours to write"
+    ],
+    "whenToUse": "Before an action that must not be automated: sign-up, password reset, payment.",
+    "whenNotToUse": "As a substitute for server-side rate limiting."
+   }
+  },
+  {
+   "name": "affix",
+   "status": "stable",
+   "since": "1.1.0",
+   "type": "component",
+   "jsEnhancer": null,
+   "js": "none",
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-bg-disabled",
+    "--atlas-color-bg-input",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-focus",
+    "--atlas-color-border-input",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-disabled",
+    "--atlas-color-text-secondary",
+    "--atlas-density-control-height-md",
+    "--atlas-density-space-3",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-md",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "group": "forms",
+   "cssSection": "affix",
+   "native": "span + input",
+   "description": "A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans.",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-affix",
+     "required": true
+    },
+    {
+     "part": "item",
+     "selector": ".atlas-affix__item",
+     "required": true
+    },
+    {
+     "part": "control",
+     "selector": ".atlas-affix__control",
+     "required": true
+    }
+   ],
+   "variants": {
+    "data-disabled": [
+     "present"
+    ]
+   },
+   "states": [
+    {
+     "name": "focus",
+     "how": ":focus-within on .atlas-affix"
+    },
+    {
+     "name": "disabled",
+     "how": "data-disabled"
+    }
+   ],
+   "a11y": {
+    "pattern": "Native input with adjacent text",
+    "roles": [
+     "none, native input"
+    ],
+    "aria": [
+     "aria-describedby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "2.5.8",
+     "3.3.2"
+    ],
+    "notes": [
+     "The affix is text, not a value: it never becomes part of the submitted value",
+     "Label the input; put the unit in the label when it changes the meaning",
+     "The focus ring sits on the group, so the field reads as one control"
+    ],
+    "minTarget": "24px from the control height (44px on coarse pointers)"
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves into the input"
+    },
+    {
+     "keys": "Typing",
+     "action": "Native editing; the affixes are not focus stops"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Currency at the start",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"af1\">Transfer amount</label>\n  <div class=\"atlas-affix\">\n    <span class=\"atlas-affix__item\">AED</span>\n    <input class=\"atlas-text-field atlas-affix__control\" id=\"af1\" name=\"amount\" inputmode=\"decimal\" placeholder=\"0.00\">\n  </div>\n</div>"
+    },
+    {
+     "title": "Unit at the end",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"af2\">Transfer limit</label>\n  <div class=\"atlas-affix\">\n    <input class=\"atlas-text-field atlas-affix__control\" id=\"af2\" name=\"limit\" inputmode=\"numeric\" placeholder=\"5000\">\n    <span class=\"atlas-affix__item\">per month</span>\n  </div>\n</div>"
+    },
+    {
+     "title": "Disabled",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"af3\">Account</label>\n  <div class=\"atlas-affix\" data-disabled>\n    <span class=\"atlas-affix__item\">IBAN</span>\n    <input class=\"atlas-text-field atlas-affix__control\" id=\"af3\" value=\"AE07 0331 2345 6789 0123 456\" disabled>\n  </div>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Keep the affix short: a code, a unit, a domain"
+    ],
+    "dont": [
+     "Put help text in an affix: use the field hint",
+     "Use an affix for something the user must edit"
+    ]
+   },
+   "related": [
+    "text-field",
+    "number-field",
+    "field",
+    "masked-input"
+   ],
+   "ai": {
+    "usageHints": [
+     "Wrap the input in .atlas-affix and give the spans .atlas-affix__item"
+    ],
+    "whenToUse": "When a unit or prefix is fixed and would otherwise be retyped.",
+    "whenNotToUse": "For an editable prefix (two fields) or a button inside the field (icon-button)."
+   }
+  },
   {
    "name": "button",
    "status": "stable",
@@ -21276,7 +22318,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Div form",
-     "html": "<div class=\"atlas-meter__bar\" role=\"meter\" aria-labelledby=\"m-l\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"42\" style=\"--atlas-meter-ratio:0.42\"></div>"
+     "html": "<div class=\"atlas-meter\">\n  <div class=\"atlas-meter__header\">\n    <span class=\"atlas-meter__label\" id=\"m-l\">Disk use</span>\n    <span class=\"atlas-meter__value\">42%</span>\n  </div>\n  <div class=\"atlas-meter__bar\" role=\"meter\" aria-labelledby=\"m-l\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"42\" style=\"--atlas-meter-ratio:0.42\"></div>\n  <span class=\"atlas-meter__status\">Fair</span>\n</div>"
     }
    ],
    "doDont": {
@@ -29672,10 +30714,10 @@ window.ATLAS_DATA = {
    "foundation": "Styles for native HTML or layout primitives; lives in the Base or Layout section of atlas.css, not in a component section."
   },
   "counts": {
-   "component": 97,
+   "component": 105,
    "foundation": 2,
-   "total": 99,
-   "cssSections": 97,
+   "total": 107,
+   "cssSections": 105,
    "jsEnhancers": 67,
    "primitiveTokens": 202,
    "semanticTokens": 404

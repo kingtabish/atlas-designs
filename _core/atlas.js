@@ -1,8 +1,8 @@
 // ==========================================================================
-// Atlas Designs 1.0.2: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.3.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
-// Only interactive components have a section here (67 of 99 specifications); the rest are CSS-only or native HTML.
+// Only interactive components have a section here (67 of 107 specifications); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
 //
 // Contents
@@ -470,7 +470,10 @@ function enhance(name, root, selector, setup) {
     let map = registry.get(el);
     if (!map) registry.set(el, (map = new Map()));
     if (map.has(name)) continue;
-    const cleanup = setup(el) || (() => {});
+    const cleanup = setup(el);
+    // A setup that exits early (missing children, nothing to enhance) returns nothing.
+    // Register nothing in that case, so adding the elements later can still initialise it.
+    if (!cleanup) { map.delete(name); if (!map.size) el.removeAttribute('data-atlas-ready'); continue; }
     map.set(name, cleanup);
     el.setAttribute('data-atlas-ready', '');
     mine.push([el, map, cleanup]);
@@ -617,12 +620,14 @@ function init$17(root = document) {
         error.hidden = ok;
         syncError();
       };
+      const onInvalid = (e) => { e.preventDefault(); validate(); };
       target.addEventListener('blur', validate);
       target.addEventListener('change', validate);
-      target.addEventListener('invalid', (e) => { e.preventDefault(); validate(); });
+      target.addEventListener('invalid', onInvalid);
       cleanups.push(() => {
         target.removeEventListener('blur', validate);
         target.removeEventListener('change', validate);
+        target.removeEventListener('invalid', onInvalid);
       });
     }
     return all$1(...cleanups);
@@ -1416,8 +1421,9 @@ class AtlasCombobox extends HTMLElement {
   _t(key, def, vars) { return label$2(this, key, def, vars); }
 
   _build() {
+    this._made = []; // nodes created here, removed again in _teardown so a reconnect rebuilds instead of duplicating
     this.input = this.querySelector('input.atlas-combobox__input') || this.querySelector('input:not([type="hidden"])');
-    if (!this.input) { this.input = document.createElement('input'); this.input.type = 'text'; this.input.className = 'atlas-combobox__input'; this.appendChild(this.input); }
+    if (!this.input) { this.input = document.createElement('input'); this.input.type = 'text'; this.input.className = 'atlas-combobox__input'; this.appendChild(this.input); this._made.push(this.input); }
     const input = this.input;
     input.classList.add('atlas-combobox__input');
 
@@ -1432,6 +1438,7 @@ class AtlasCombobox extends HTMLElement {
       if (dl) {
         source = [...dl.options].map((o) => ({ value: o.value, label: o.label || o.textContent.trim() || o.value, disabled: o.disabled, sel: o.hasAttribute('selected') }));
         input.removeAttribute('list');
+        this._datalist = dl; // kept, not destroyed: a reconnect needs it to rebuild the options
         dl.remove();
       }
     }
@@ -1448,12 +1455,14 @@ class AtlasCombobox extends HTMLElement {
       this.control.className = 'atlas-combobox__control';
       input.before(this.control);
       this.control.appendChild(input);
+      this._made.push(this.control);
     }
     this.chipsEl = this.control.querySelector('.atlas-combobox__chips');
     if (this.multiple && !this.chipsEl) {
       this.chipsEl = document.createElement('span');
       this.chipsEl.className = 'atlas-combobox__chips';
       input.before(this.chipsEl);
+      this._made.push(this.chipsEl);
     }
 
     // toggle button (pointer convenience; not a tab stop)
@@ -1464,12 +1473,13 @@ class AtlasCombobox extends HTMLElement {
       this.toggleBtn.className = 'atlas-combobox__toggle';
       this.toggleBtn.innerHTML = SVG.chevron;
       this.control.appendChild(this.toggleBtn);
+      this._made.push(this.toggleBtn);
     }
     this.toggleBtn.tabIndex = -1;
     this.toggleBtn.setAttribute('aria-label', this.toggleBtn.getAttribute('aria-label') || this._t('show-options', 'Show options'));
 
     // listbox
-    if (!this.listbox) { this.listbox = document.createElement('ul'); this.listbox.className = 'atlas-combobox__listbox'; this.appendChild(this.listbox); }
+    if (!this.listbox) { this.listbox = document.createElement('ul'); this.listbox.className = 'atlas-combobox__listbox'; this.appendChild(this.listbox); this._made.push(this.listbox); }
     this.listbox.classList.add('atlas-combobox__listbox');
     this.listbox.id = this.listbox.id || uid('atlas-combobox-list');
     this.listbox.setAttribute('role', 'listbox');
@@ -1494,6 +1504,7 @@ class AtlasCombobox extends HTMLElement {
     this._hiddenWrap = document.createElement('span');
     this._hiddenWrap.hidden = true;
     this.appendChild(this._hiddenWrap);
+    this._made.push(this._hiddenWrap);
 
     // initial value
     this._initial = this.hasAttribute('value') ? this.getAttribute('value') : null;
@@ -1543,7 +1554,19 @@ class AtlasCombobox extends HTMLElement {
     this._off = off;
   }
 
-  _teardown() { (this._off || []).forEach((f) => f()); this._off = []; clearTimeout(this._annTimer); }
+  _teardown() {
+    (this._off || []).forEach((f) => f());
+    this._off = [];
+    clearTimeout(this._annTimer);
+    for (const node of this._made || []) node.remove();
+    this._made = [];
+    if (this._datalist) {
+      if (!this._datalist.isConnected) this.appendChild(this._datalist);
+      if (this._datalist.id) this.input.setAttribute('list', this._datalist.id);
+      this._datalist = null;
+    }
+    this.listbox = null; this.control = null; this.chipsEl = null; this.toggleBtn = null; this._hiddenWrap = null;
+  }
 
   // Rendering ------------------------------------------------------------------
   _filter(query, { keepActive = true, silent = false } = {}) {
@@ -1813,7 +1836,16 @@ class AtlasDatePicker extends HTMLElement {
   static get observedAttributes() { return ['disabled', 'value', 'min', 'max']; }
 
   connectedCallback() { if (this._ready) return; this._ready = true; this._build(); }
-  disconnectedCallback() { if (!this._ready) return; (this._off || []).forEach((f) => f()); this._off = []; this._ready = false; }
+  disconnectedCallback() {
+    if (!this._ready) return;
+    (this._off || []).forEach((f) => f());
+    this._off = [];
+    // Remove only the nodes this enhancer built, so a reconnect rebuilds rather than duplicating.
+    for (const node of this._made || []) node.remove();
+    this._made = [];
+    this.control = null; this.toggleBtn = null; this._hiddenWrap = null; this.popup = null;
+    this._ready = false;
+  }
   attributeChangedCallback(n, o, v) {
     if (!this._ready || o === v) return;
     if (n === 'disabled') this._syncDisabled();
@@ -1891,9 +1923,10 @@ class AtlasDatePicker extends HTMLElement {
 
   // Build ----------------------------------------------------------------------
   _build() {
+    this._made = []; // nodes created here, removed in disconnectedCallback
     const found = [...this.querySelectorAll('input:not([type="hidden"])')];
     this._inputs = found.length ? found.slice(0, this.range ? 2 : 1) : [document.createElement('input')];
-    if (!found.length) this.prepend(this._inputs[0]);
+    if (!found.length) { this.prepend(this._inputs[0]); this._made.push(this._inputs[0]); }
     this._names = this._inputs.map((i, k) => i.name || (k === 0 ? this.getAttribute('name') : '') || '');
     this._initial = this.hasAttribute('value') ? this.getAttribute('value') : this._inputs.map((i) => i.value).join(this.range ? '/' : '');
     const hint = this._hint();
@@ -1924,6 +1957,7 @@ class AtlasDatePicker extends HTMLElement {
       this.control.className = 'atlas-date-picker__control';
       this._inputs[0].before(this.control);
       this._inputs.forEach((i, k) => { if (k) { const sep = document.createElement('span'); sep.className = 'atlas-date-picker__sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = '–'; this.control.appendChild(sep); } this.control.appendChild(i); });
+      this._made.push(this.control);
     }
     this.toggleBtn = this.querySelector('.atlas-date-picker__toggle');
     if (!this.toggleBtn) {
@@ -1932,6 +1966,7 @@ class AtlasDatePicker extends HTMLElement {
       this.toggleBtn.className = 'atlas-date-picker__toggle';
       this.toggleBtn.innerHTML = SVG.calendar;
       this.control.appendChild(this.toggleBtn);
+      this._made.push(this.toggleBtn);
     }
     this.toggleBtn.setAttribute('aria-haspopup', 'dialog');
     this.toggleBtn.setAttribute('aria-expanded', 'false');
@@ -1940,6 +1975,7 @@ class AtlasDatePicker extends HTMLElement {
     this._hiddenWrap = document.createElement('span');
     this._hiddenWrap.hidden = true;
     this.appendChild(this._hiddenWrap);
+    this._made.push(this._hiddenWrap);
 
     this.popup = document.createElement('div');
     this.popup.className = 'atlas-date-picker__popup';
@@ -1977,6 +2013,7 @@ class AtlasDatePicker extends HTMLElement {
       mk('button', 'atlas-date-picker__action', { type: 'button', 'data-action': 'clear' }, this._t('clear', 'Clear')));
     this.popup.append(header, table, footer);
     this.appendChild(this.popup);
+    this._made.push(this.popup);
     this.titleEl = this.popup.querySelector('.atlas-date-picker__title');
     this.titleEl.id = uid('atlas-date-title');
     this.grid = this.popup.querySelector('table');
@@ -2314,7 +2351,11 @@ function enhancer(selector, setup) {
     const mine = [];
     for (const el of found) {
       if (live.has(el)) continue;
-      live.set(el, setup(el) || (() => {}));
+      const cleanup = setup(el);
+      // Nothing to enhance (a drawer that is neither a dialog nor a popover, say): leave it unregistered
+      // so adding what it needs later can still initialise it.
+      if (!cleanup) continue;
+      live.set(el, cleanup);
       el.setAttribute('data-atlas-ready', '');
       mine.push(el);
     }
@@ -5061,7 +5102,17 @@ function init$t(root = document) {
     syncDisabled();
     el.atlasTimePicker = {
       get value() { return hidden.value; },
-      set value(v) { value = toMin(v); write(); markSelected(); change('api'); },
+      set value(v) {
+        const m = toMin(v);
+        if (m !== null && !inRange(m)) {
+          // same rule as a typed value: refuse it rather than put an out-of-range time in the form
+          value = null; hidden.value = '';
+          setError(label$2(el, 'out-of-range', 'Choose a time between {min} and {max}', { min: fmt(lo()), max: fmt(hi()) }));
+          change('api');
+          return;
+        }
+        value = m; write(); markSelected(); setError(''); change('api');
+      },
     };
     return () => {
       off.forEach((f) => f());
@@ -5335,8 +5386,12 @@ function init$s(root = document) {
     on(list, 'click', (e) => {
       const b = e.target.closest('.atlas-tag-input__remove');
       if (!b) return;
+      const all = chipButtons();
+      const idx = all.indexOf(b);
       remove(b.closest('li').getAttribute('data-atlas-value'), 'pointer');
-      if (e.detail > 0) input.focus(); // pointer: back to the field; keyboard handled in keydown
+      // Pointer goes back to the field; a keyboard activation keeps the caret in the list, on the next chip.
+      if (e.detail > 0) input.focus();
+      else { const rest = chipButtons(); (rest[idx] || rest[idx - 1] || input).focus(); }
     });
     on(list, 'keydown', (e) => {
       const b = e.target.closest('.atlas-tag-input__remove');
@@ -5618,7 +5673,7 @@ function init$o(root = document) {
     mo.observe(bar, { attributes: true, attributeFilter: ['value', 'min', 'max', 'low', 'high', 'optimum', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'data-low', 'data-high', 'data-optimum'] });
     el.atlasMeter = {
       get value() { return read().value; },
-      set value(v) { bar.setAttribute(native ? 'value' : 'aria-valuenow', String(v)); },
+      set value(v) { const next = Number(v); if (Number.isFinite(next)) bar.setAttribute(native ? 'value' : 'aria-valuenow', String(next)); },
       get status() { return statusOf(read()); },
     };
     return () => { mo.disconnect(); delete el.atlasMeter; };
@@ -5639,7 +5694,11 @@ function init$n(root = document) {
     const max = () => parseFloat(el.getAttribute('aria-valuemax') ?? '100') || 100;
     const pct = (v) => { const span = max() - min(); return span > 0 ? Math.round(((v - min()) / span) * 100) : 0; };
     let lastBand = null;
-    const read = () => (el.hasAttribute('aria-valuenow') ? parseFloat(el.getAttribute('aria-valuenow')) : null);
+    const read = () => {
+      if (!el.hasAttribute('aria-valuenow')) return null;
+      const n = parseFloat(el.getAttribute('aria-valuenow'));
+      return Number.isFinite(n) ? n : null; // a hand-written NaN in the markup reads as no value, not as NaN
+    };
     function set(v, source = 'api') {
       if (v === null || v === undefined || v === '') {
         el.removeAttribute('aria-valuenow'); el.style.removeProperty('--atlas-progress-value'); el.removeAttribute('aria-valuetext');
@@ -5647,7 +5706,9 @@ function init$n(root = document) {
         emit(el, 'change', { value: null, source });
         return;
       }
-      const n = Math.min(max(), Math.max(min(), Number(v)));
+      const raw = Number(v);
+      if (!Number.isFinite(raw)) return; // refuse anything that is not a number rather than write NaN into aria and the ring
+      const n = Math.min(max(), Math.max(min(), raw));
       const p = pct(n);
       el.setAttribute('aria-valuenow', String(n));
       el.style.setProperty('--atlas-progress-value', String(p));
@@ -6956,7 +7017,7 @@ function init$b(root = document) {
 
     el.atlasSplitPane = {
       get value() { return current(); },
-      set value(v) { set(Number(v), 'api'); },
+      set value(v) { const next = Number(v); if (Number.isFinite(next)) set(next, 'api'); },
       get collapsed() { return collapsed; },
       collapse: () => collapse('api'),
       expand: () => expand('api'),
@@ -7020,6 +7081,7 @@ function init$a(root = document) {
 
     // Panel chrome: count, hint, move buttons, hidden fields.
     const counts = new Map();
+    const ownCounts = new Set(); // count elements this enhancer created, never ones authored in the markup
     const hints = new Map();
     for (const L of lists) {
       L.setAttribute('aria-multiselectable', 'true');
@@ -7028,7 +7090,7 @@ function init$a(root = document) {
       const panel = L.closest('.atlas-transfer-list__panel');
       const header = panel && panel.querySelector('.atlas-transfer-list__header');
       let c = header && header.querySelector('.atlas-transfer-list__count');
-      if (header && !c) { c = document.createElement('span'); c.className = 'atlas-transfer-list__count'; header.appendChild(c); }
+      if (header && !c) { c = document.createElement('span'); c.className = 'atlas-transfer-list__count'; header.appendChild(c); ownCounts.add(c); }
       counts.set(L, c);
       const h = document.createElement('span');
       h.className = 'atlas-sr-only'; h.id = uid('atlas-tl-hint');
@@ -7106,6 +7168,7 @@ function init$a(root = document) {
       o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true' ));
     };
     const range = (L, to) => {
+      if (!to) return; // an empty list leaves nothing to range over
       const s = state.get(L); const list = opts(L);
       const a = list.indexOf(s.anchor || s.active); const b = list.indexOf(to);
       const [lo, hi] = a < 0 ? [b, b] : [Math.min(a, b), Math.max(a, b)];
@@ -7189,7 +7252,9 @@ function init$a(root = document) {
         } else if ((k === 'a' || k === 'A') && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           if (locked()) return;
-          const all = movable(L); const every = all.every((o) => o.getAttribute('aria-selected') === 'true');
+          const all = movable(L);
+          if (!all.length) return; // nothing to select, and nothing to announce
+          const every = all.every((o) => o.getAttribute('aria-selected') === 'true');
           all.forEach((o) => o.setAttribute('aria-selected', String(!every)));
           syncChrome();
         } else if (k === 'Enter') {
@@ -7266,7 +7331,8 @@ function init$a(root = document) {
       if (ownActions) actions.remove(); else buttons.forEach((b) => b.remove());
       for (const L of lists) {
         hints.get(L).remove();
-        if (counts.get(L)) counts.get(L).remove();
+        const countEl = counts.get(L);
+        if (countEl && ownCounts.has(countEl)) countEl.remove();
         ['aria-activedescendant', 'aria-multiselectable', 'tabindex', 'aria-disabled', 'aria-readonly', 'data-empty-text'].forEach((a) => L.removeAttribute(a));
         const d = (L.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && !x.startsWith('atlas-tl-hint'));
         if (d.length) L.setAttribute('aria-describedby', d.join(' ')); else L.removeAttribute('aria-describedby');
@@ -7819,7 +7885,14 @@ function init$6(root = document) {
       if (output) output.textContent = dual ? label$2(el, 'range', '{min} – {max}', { min: fmt(vals[0]), max: fmt(vals[1]) }) : fmt(vals[0]);
     }
     function refresh() {
-      disabled = el.hasAttribute('data-disabled') || inputs.some((i) => i.matches(':disabled'));
+      // data-disabled hides the real controls behind the thumbs; the native inputs carry the form value,
+      // so they have to be disabled as well or a disabled slider still submits.
+      const offByAttr = el.hasAttribute('data-disabled');
+      inputs.forEach((inp) => {
+        if (offByAttr && !inp.disabled) { inp.disabled = true; inp._atlasAttrDisabled = true; }
+        else if (!offByAttr && inp._atlasAttrDisabled) { inp.disabled = false; inp._atlasAttrDisabled = false; }
+      });
+      disabled = offByAttr || inputs.some((i) => i.matches(':disabled'));
       readonly = el.hasAttribute('data-readonly');
       const describedby = el.getAttribute('aria-describedby');
       thumbs.forEach((t) => {
@@ -8845,7 +8918,7 @@ kbd: kbd
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.0.2';
+const version = '1.3.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

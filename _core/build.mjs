@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ==========================================================================
-// Atlas Designs build. One small script, no dependencies (Node 18 or later).
+// Atlas Designs build. One small script, no dependencies (Node 22 LTS or later).
 //
 //   node _core/build.mjs           rebuild every generated part, then check the whole system
 //   node _core/build.mjs --check   change nothing; exit 1 if a generated part is stale or a check fails
@@ -9,12 +9,15 @@
 //   _core/primitives.json, _core/semantics.json   every token (W3C DTCG format)
 //   _custom/brands.json                            brands
 //   _core/atlas.data.js                            component specs, examples and guides (everything except "tokens", "brands" and "registry.counts")
-//   _core/atlas.css, _core/atlas.js                styles and scripts (except the parts below)
-//   const version in _core/atlas.js                the version
+//   _core/atlas.css                               styles (except the parts below)
+//   _core/src/*.js                                the script, one file per section,
+//                                               assembled in filename order
+//                                               (000-header.js first, then 001-... in section order)
+//   const version in _core/src/082-entry.js       the version
 //
 // Written by this script (do not edit by hand):
 //   _core/atlas.css    section 3 (Tokens), the version line and the contents list
-//   _core/atlas.js     the version line and the contents list
+//   _core/atlas.js     the whole file: _core/src/*.js assembled, with the version line and the contents list stamped
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
 //   _custom/custom.css   the block between the atlas:brands markers
 //   _core/atlas-<version>.md   the full reference for AI tools and design tools
@@ -52,7 +55,16 @@ function parseJson(p) {
 
 // ---------------------------------------------------------------- 1. inputs
 let css = read('_core/atlas.css');
-let js = read('_core/atlas.js');
+// atlas.js is assembled from _core/src/*.js, in filename order: 000-header.js (the file header, which carries the
+// contents list) then one file per numbered section in section order. Nothing under _core/src is generated; the
+// version line and the contents list are stamped onto the assembled text below and the result is written as
+// _core/atlas.js, which stays the only script anyone ships.
+const SRC = '_core/src';
+const srcFiles = fs.existsSync(path.join(ROOT, SRC))
+  ? fs.readdirSync(path.join(ROOT, SRC)).filter((f) => f.endsWith('.js')).sort()
+  : [];
+if (!srcFiles.length) { console.error(`${SRC}: no .js modules found. _core/atlas.js is assembled from them.`); process.exit(1); }
+let js = srcFiles.map((f) => read(`${SRC}/${f}`)).join('');
 const DATA_HEAD = 'window.ATLAS_DATA = ';
 const dataText = read('_core/atlas.data.js');
 const dataAt = dataText.indexOf(DATA_HEAD);
@@ -437,6 +449,26 @@ D.registry.counts = {
       if (!byVar.has(t) && !cssRaw.includes(t + ':')) fail(`${sp.name}: tokens used lists ${t}, which is neither a token nor a property the stylesheet sets.`);
     }
   }
+  // Every id reference an example makes must resolve inside that same example, so a copied snippet never
+  // ships an aria-labelledby pointing at nothing.
+  let refChecked = 0;
+  for (const sp of specs) {
+    for (const ex of sp.examples || []) {
+      const html = String(ex.html || '');
+      if (!html || html.includes('{{')) continue;
+      const ids = new Set([...html.matchAll(/\bid="([^"{}]+)"/g)].map((m) => m[1].trim()));
+      const refs = [
+        ...[...html.matchAll(/\baria-(?:labelledby|describedby|controls|owns|activedescendant|details)="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)),
+        ...[...html.matchAll(/<label[^>]*\sfor="([^"]*)"/g)].map((m) => m[1]),
+      ].map((r) => r.trim()).filter(Boolean);
+      for (const r of refs) {
+        if (r.includes('{')) continue;
+        refChecked += 1;
+        if (!ids.has(r)) fail(`${sp.name} example "${ex.title}": ${r} is referenced but no element in the example carries that id.`);
+      }
+    }
+  }
+  warnings.push(`id references checked in examples: ${refChecked}`);
   warnings.push(`anatomy selectors checked: ${anatomyChecked}`);
   if (specs.some((sp) => (sp.sizes || []).length && !((sp.variants || {})['data-size'] || []).length)) fail('a spec lists sizes but no data-size variant.');
   if (specs.some((sp) => ((sp.variants || {})['data-size'] || []).length && !(sp.sizes || []).length)) fail('a spec declares data-size but lists no sizes.');

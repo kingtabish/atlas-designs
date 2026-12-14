@@ -1,0 +1,42 @@
+// ==========================================================================
+// Namespace: Atlas.forms (registers its components)
+// ==========================================================================
+// Forms group entry. Each init(root) is idempotent and returns a teardown. Custom Elements are defined only when define() runs.
+
+const inits$1 = {
+  'toggle-button': init$18,
+  field: init$17,
+  'password-field': init$16,
+  textarea: init$15,
+  'search-field': init$14,
+  'number-field': init$13,
+  checkbox: init$12,
+  slider: init$11,
+  listbox: init$10,
+  'file-upload': init$$,
+  'pin-input': init$_,
+  'error-summary': init$Z,
+};
+
+/** Register atlas-combobox and atlas-date-picker (safe to call twice). */
+function define$2() {
+  define$4();
+  define$3();
+}
+
+/** Run every Forms enhancer under root; returns one teardown. */
+function init$Y(root = document) {
+  define$2();
+  const teardowns = Object.values(inits$1).map((fn) => fn(root));
+  return () => teardowns.forEach((t) => t && t());
+}
+
+var _index$3 = /*#__PURE__*/Object.freeze({
+__proto__: null,
+AtlasCombobox: AtlasCombobox,
+AtlasDatePicker: AtlasDatePicker,
+define: define$2,
+init: init$Y,
+inits: inits$1
+});
+
