@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.0.1: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.0.2: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (67 of 99 specifications); the rest are CSS-only or native HTML.
@@ -8845,7 +8845,7 @@ kbd: kbd
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.0.1';
+const version = '1.0.2';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

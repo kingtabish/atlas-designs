@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.0.1: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.0.2: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -131,7 +131,7 @@
    2. Fonts
    ========================================================================== */
 
-/* Atlas: self-hosted ABeeZee (SIL Open Font License 1.1, see assets/fonts/abeezee/OFL-LICENSE.txt). Only weight 400 exists, regular and italic. */
+/* Atlas: self-hosted ABeeZee (SIL Open Font License 1.1, see assets/fonts/abeezee/OFL.txt). Only weight 400 exists, regular and italic. */
 
 @font-face {
   font-family: 'ABeeZee';
@@ -169,7 +169,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Arabic companion: Noto Sans Arabic (SIL OFL 1.1, see assets/fonts/noto-sans-arabic/OFL-LICENSE.txt), weight 400 only, matching the single-weight rule.
+/* Arabic companion: Noto Sans Arabic (SIL OFL 1.1, see assets/fonts/noto-sans-arabic/OFL.txt), weight 400 only, matching the single-weight rule.
    ABeeZee has no Arabic glyphs, so the font stack falls through to this face for Arabic text. */
 @font-face {
   font-family: 'Noto Sans Arabic';

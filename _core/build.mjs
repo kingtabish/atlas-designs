@@ -379,6 +379,70 @@ D.registry.counts = {
   if (physical.length) warn(`_core/atlas.css: ${physical.length} physical properties (use logical ones so RTL mirrors).`);
 }
 
+// ------------------------------------------- 7b. specs against the stylesheet and the script
+{
+  const cssRaw = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const cssNorm = cssRaw.replace(/["']/g, '');
+  const skipValue = new Set(['', 'none', 'present', 'n/a', 'default']);
+  let statesChecked = 0;
+  let variantsChecked = 0;
+  let anatomyChecked = 0;
+  for (const sp of specs) {
+    // every documented state must name a selector the stylesheet really has
+    for (const st of sp.states || []) {
+      const how = String(st.how || '');
+      const parts = [];
+      for (const m of how.matchAll(/\(([^)]+)\)/g)) parts.push(m[1]);
+      for (const chunk of how.split(/[;,]|\band\b/)) parts.push(chunk);
+      for (const raw of parts) {
+        const sel = String(raw);
+        // what matters is that the class a state names really exists; native or ARIA-only
+        // selectors ([disabled], [open], [inert]) are the browser's, not the stylesheet's.
+        for (const m of sel.matchAll(/\.(atlas-[\w-]+)/g)) {
+          statesChecked += 1;
+          if (!cssNorm.includes('.' + m[1])) fail(`${sp.name}: state "${st.name}" names .${m[1]}, which the stylesheet does not contain.`);
+        }
+      }
+    }
+    // every declared variant value must be styled, or read by the script
+    for (const [rawAttr, values] of Object.entries(sp.variants || {})) {
+      const key = rawAttr.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      const attr = key.split(/\s+/).pop();
+      if (!/^(data-|aria-)/.test(attr)) continue;        // a prose key, not an attribute
+      for (const raw of values) {
+        if (/\(default\)/.test(String(raw))) continue;    // documented default: no rule needed
+        if (/^\(/.test(String(raw).trim())) continue;     // "(present)" with a note: the attribute alone is the switch
+        const value = String(raw)
+          .replace(/^\([^)]*\)\s*:?\s*/, '')
+          .replace(/\s*\([^)]*\)\s*$/, '')
+          .replace(/:.*$/, '')
+          .trim();
+        if (skipValue.has(value)) continue;
+        variantsChecked += 1;
+        const styled = cssRaw.includes(`${attr}="${value}"`) || cssRaw.includes(`${attr}='${value}'`);
+        const hooked = js.includes(attr) || attr.startsWith('data-atlas-') || attr.startsWith('aria-') && js.includes(attr.replace('aria-', ''));
+        if (!styled && !hooked) fail(`${sp.name}: variant ${attr}="${value}" has no rule in the stylesheet and is not read by the script.`);
+      }
+    }
+  }
+  for (const sp of specs) {
+    for (const a of sp.anatomy || []) {
+      const sel = String(a.selector || '').trim();
+      if (!sel.startsWith('.')) continue;
+      const cls = sel.split(/[\s:>+~[]/)[0];
+      anatomyChecked += 1;
+      if (!cssNorm.includes(cls) && !js.includes(cls)) fail(`${sp.name}: anatomy names ${cls}, which neither the stylesheet nor the script creates.`);
+    }
+    for (const t of sp.tokens || []) {
+      if (!byVar.has(t) && !cssRaw.includes(t + ':')) fail(`${sp.name}: tokens used lists ${t}, which is neither a token nor a property the stylesheet sets.`);
+    }
+  }
+  warnings.push(`anatomy selectors checked: ${anatomyChecked}`);
+  if (specs.some((sp) => (sp.sizes || []).length && !((sp.variants || {})['data-size'] || []).length)) fail('a spec lists sizes but no data-size variant.');
+  if (specs.some((sp) => ((sp.variants || {})['data-size'] || []).length && !(sp.sizes || []).length)) fail('a spec declares data-size but lists no sizes.');
+  warnings.push(`specs checked against the stylesheet: ${statesChecked} state selectors, ${variantsChecked} variant values`);
+}
+
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
 function rgbOf(s) {
   s = String(s).trim();
@@ -840,6 +904,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : ''}`, line(sp.description)];
       const v = Object.entries(sp.variants || {}).map(([k, a]) => `\`${k}\`: ${a.join(' ')}`);
       if (v.length) o.push(`Variants: ${v.join(' · ')}`);
+      if ((sp.sizes || []).length) o.push(`Sizes: ${sp.sizes.join(', ')}`);
       if (sp.ai && sp.ai.whenToUse) o.push(`Use for: ${line(sp.ai.whenToUse)}`);
       if (sp.ai && sp.ai.whenNotToUse) o.push(`Not for: ${line(sp.ai.whenNotToUse)}`);
       o.push('```html', (sp.examples && sp.examples[0] && sp.examples[0].html) || '', '```');
@@ -849,9 +914,10 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       return o.join('\n');
     };
     const groups = D.groups.map(([gid, label]) => {
-      const list = specs.filter((x) => x.group === gid);
+      const list = specs.filter((x) => x.group === gid && x.type === 'component');
       return `## ${label} (${list.length})\n\n${list.map(comp).join('\n\n')}`;
     }).join('\n\n');
+    const foundations = specs.filter((x) => x.type === 'foundation');
     const page = [
       '<!doctype html>',
       `<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">`,
@@ -880,6 +946,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       '4. Variants are `data-*` attributes. State is ARIA or native: `aria-expanded`, `aria-current`, `aria-busy`, `aria-disabled`, `disabled`.',
       '5. Every page: one `h1`, header, main and footer landmarks, a skip link, a label on every field, and no target under 24px.',
       '6. Copy the markup exactly and change only text, values and ids. Do not restyle a component with custom CSS.',
+      '7. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events. An inline `style` in an example sizes the preview only; drop it when you copy.',
     ];
     return [
       `${GEN2}# Atlas Designs ${version}: import pack`,
@@ -911,6 +978,12 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       'Each entry: what it is, its variants, when to use it, the canonical markup, its keyboard and states.',
       '',
       groups,
+      '',
+      `## Foundations (${foundations.length})`,
+      '',
+      'Styles for native HTML rather than components: they are not components and not tokens, and they are the layer everything else is built on.',
+      '',
+      foundations.map(comp).join('\n\n'),
       '',
     ].join('\n');
   };
