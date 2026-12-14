@@ -1,0 +1,88 @@
+{
+ "motion": {
+  "duration": {
+   "instant": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    },
+    "$description": "No animation: state changes that must not animate."
+   },
+   "quick": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    }
+   },
+   "normal": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    }
+   },
+   "gentle": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    }
+   },
+   "expressive": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    },
+    "$description": "Full-screen or onboarding transitions. Use rarely."
+   },
+   "loop": {
+    "$type": "duration",
+    "$value": {
+     "value": 1.2,
+     "unit": "s"
+    },
+    "$description": "One cycle of an infinite animation (skeleton, spinner). Same in both modes; components stop looping animations when the operating system asks for reduced motion."
+   }
+  }
+ },
+ "duration": {
+  "instant": {
+   "$type": "duration",
+   "$value": {
+    "value": 0,
+    "unit": "s"
+   }
+  },
+  "fast": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.1,
+    "unit": "s"
+   }
+  },
+  "normal": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.2,
+    "unit": "s"
+   }
+  },
+  "slow": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.3,
+    "unit": "s"
+   }
+  },
+  "slower": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.5,
+    "unit": "s"
+   }
+  }
+ }
+}

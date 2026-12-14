@@ -1,0 +1,1898 @@
+{
+ "$description": "Atlas Designs primitive tokens: the raw palette and scales. W3C Design Tokens (DTCG) format. Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
+ "border": {
+  "width": {
+   "none": {
+    "$type": "dimension",
+    "$value": "0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-border-width-none"
+     }
+    }
+   },
+   "thin": {
+    "$type": "dimension",
+    "$value": "1px",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-border-width-thin"
+     }
+    }
+   },
+   "medium": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$description": "Strokes, carets, rings. Whole pixels only: Chrome renders 1.5px borders as 1px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-border-width-medium"
+     }
+    }
+   },
+   "thick": {
+    "$type": "dimension",
+    "$value": "3px",
+    "$description": "Selection indicators and emphasis bars.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-border-width-thick"
+     }
+    }
+   }
+  }
+ },
+ "breakpoint": {
+  "xs": {
+   "$type": "dimension",
+   "$value": "480px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-breakpoint-xs"
+    }
+   }
+  },
+  "sm": {
+   "$type": "dimension",
+   "$value": "768px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-breakpoint-sm"
+    }
+   }
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "1024px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-breakpoint-md"
+    }
+   }
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": "1280px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-breakpoint-lg"
+    }
+   }
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": "1536px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-breakpoint-xl"
+    }
+   }
+  }
+ },
+ "color": {
+  "white": {
+   "$type": "color",
+   "$value": "#ffffff",
+   "$description": "Pure white.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-color-white"
+    }
+   }
+  },
+  "black": {
+   "$type": "color",
+   "$value": "#000000",
+   "$description": "Pure black.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-color-black"
+    }
+   }
+  },
+  "neptune": {
+   "$description": "Neptune, deep blue. Structure: navigation, headers, dark brand surfaces. Base is 900.",
+   "50": {
+    "$type": "color",
+    "$value": "#f2f7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#e3eeff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#c9ddfa",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#a4c1ed",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#7da2d8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#5d85bf",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#456ba2",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#355483",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#294164",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1e2f47",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#131e2e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-neptune-950"
+     }
+    }
+   }
+  },
+  "earth": {
+   "$description": "Earth, the blue marble. Action brand: primary buttons, links, focus. Base is 700.",
+   "50": {
+    "$type": "color",
+    "$value": "#f0f8ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#dff0ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#bee0fe",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#84c7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#4da7ee",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#108ad7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#066fb0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#05588c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#00446e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#013151",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#031f35",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-earth-950"
+     }
+    }
+   }
+  },
+  "moon": {
+   "$description": "Moon. Neutral lunar gray for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
+   "0": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-0"
+     }
+    }
+   },
+   "25": {
+    "$type": "color",
+    "$value": "#f7f8f8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-25"
+     }
+    }
+   },
+   "50": {
+    "$type": "color",
+    "$value": "#f0f1f2",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#e6e8ea",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#d7d9dc",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#bec1c5",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#a6aaae",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#888d92",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#72767c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#5a6065",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#43484e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#2e3237",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#1b1e22",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-950"
+     }
+    }
+   },
+   "1000": {
+    "$type": "color",
+    "$value": "#151719",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-1000"
+     }
+    }
+   },
+   "1050": {
+    "$type": "color",
+    "$value": "#0a0b0c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-moon-1050"
+     }
+    }
+   }
+  },
+  "error": {
+   "$description": "Error. Mars, rust red.",
+   "100": {
+    "$type": "color",
+    "$value": "#ffddd9",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#feb5ac",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#f8877b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#ec5c52",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#d5322f",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#b31319",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#8a0e11",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#5f0c0c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#380706",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-error-900"
+     }
+    }
+   }
+  },
+  "success": {
+   "$description": "Success. Terra, the green of Earth's land.",
+   "100": {
+    "$type": "color",
+    "$value": "#d5eeda",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#aad8b5",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#77c08b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#46a968",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#059149",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#08743a",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#06582b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#003d1b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#01230e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-success-900"
+     }
+    }
+   }
+  },
+  "warning": {
+   "$description": "Warning. Jupiter, amber and tan bands.",
+   "100": {
+    "$type": "color",
+    "$value": "#ffebd6",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#ffd6ab",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#fec07b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#faaa4a",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#f29b1d",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#c97f13",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#975d04",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#693f02",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#3c2201",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-warning-900"
+     }
+    }
+   }
+  },
+  "info": {
+   "$description": "Info. Uranus, ice cyan.",
+   "100": {
+    "$type": "color",
+    "$value": "#d0ecf1",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#a2d5de",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#67bbca",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#20a4b7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#098899",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#0b6d7a",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#00535e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#003941",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#002126",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-info-900"
+     }
+    }
+   }
+  },
+  "brand": {
+   "$description": "Brand alias layer. Points at Earth. A brand overrides this whole scale (50 to 950).",
+   "50": {
+    "$type": "color",
+    "$value": "{color.earth.50}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "{color.earth.100}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "{color.earth.200}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "{color.earth.300}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "{color.earth.400}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "{color.earth.500}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "{color.earth.600}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "{color.earth.700}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "{color.earth.800}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "{color.earth.900}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "{color.earth.950}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-950"
+     }
+    }
+   }
+  },
+  "accent": {
+   "$description": "Accent alias layer. Points at Neptune. A brand may override this scale.",
+   "50": {
+    "$type": "color",
+    "$value": "{color.neptune.50}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "{color.neptune.100}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "{color.neptune.200}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "{color.neptune.300}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "{color.neptune.400}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "{color.neptune.500}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "{color.neptune.600}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "{color.neptune.700}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "{color.neptune.800}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "{color.neptune.900}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "{color.neptune.950}",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-950"
+     }
+    }
+   }
+  }
+ },
+ "duration": {
+  "instant": {
+   "$type": "duration",
+   "$value": "0ms",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-duration-instant"
+    }
+   }
+  },
+  "fast": {
+   "$type": "duration",
+   "$value": "100ms",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-duration-fast"
+    }
+   }
+  },
+  "normal": {
+   "$type": "duration",
+   "$value": "200ms",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-duration-normal"
+    }
+   }
+  },
+  "slow": {
+   "$type": "duration",
+   "$value": "300ms",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-duration-slow"
+    }
+   }
+  },
+  "slower": {
+   "$type": "duration",
+   "$value": "500ms",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-duration-slower"
+    }
+   }
+  }
+ },
+ "easing": {
+  "standard": {
+   "$type": "cubicBezier",
+   "$value": "cubic-bezier(0.2, 0, 0, 1)",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-standard"
+    }
+   }
+  },
+  "decelerate": {
+   "$type": "cubicBezier",
+   "$value": "cubic-bezier(0, 0, 0, 1)",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-decelerate"
+    }
+   }
+  },
+  "accelerate": {
+   "$type": "cubicBezier",
+   "$value": "cubic-bezier(0.3, 0, 1, 1)",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-accelerate"
+    }
+   }
+  },
+  "linear": {
+   "$type": "cubicBezier",
+   "$value": "linear",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-linear"
+    }
+   }
+  }
+ },
+ "opacity": {
+  "disabled": {
+   "$type": "number",
+   "$value": "0.5",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-disabled"
+    }
+   }
+  },
+  "hover": {
+   "$type": "number",
+   "$value": "0.08",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-hover"
+    }
+   }
+  },
+  "focus": {
+   "$type": "number",
+   "$value": "0.12",
+   "$description": "State layer on keyboard focus.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-focus"
+    }
+   }
+  },
+  "pressed": {
+   "$type": "number",
+   "$value": "0.14",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-pressed"
+    }
+   }
+  },
+  "dragged": {
+   "$type": "number",
+   "$value": "0.2",
+   "$description": "State layer on a dragged item.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-dragged"
+    }
+   }
+  },
+  "scrim": {
+   "$type": "number",
+   "$value": "0.55",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-scrim"
+    }
+   }
+  }
+ },
+ "radius": {
+  "none": {
+   "$type": "dimension",
+   "$value": "0",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-none"
+    }
+   }
+  },
+  "2xs": {
+   "$type": "dimension",
+   "$value": "2px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-2xs"
+    }
+   }
+  },
+  "xs": {
+   "$type": "dimension",
+   "$value": "4px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-xs"
+    }
+   }
+  },
+  "sm": {
+   "$type": "dimension",
+   "$value": "6px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-sm"
+    }
+   }
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "8px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-md"
+    }
+   }
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": "12px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-lg"
+    }
+   }
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": "16px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-xl"
+    }
+   }
+  },
+  "2xl": {
+   "$type": "dimension",
+   "$value": "24px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-2xl"
+    }
+   }
+  },
+  "full": {
+   "$type": "dimension",
+   "$value": "999px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-full"
+    }
+   }
+  }
+ },
+ "size": {
+  "icon": {
+   "xs": {
+    "$type": "dimension",
+    "$value": "0.75rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-xs"
+     }
+    }
+   },
+   "sm": {
+    "$type": "dimension",
+    "$value": "1rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "1.25rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "1.5rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "2rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-xl"
+     }
+    }
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-icon-2xl"
+     }
+    }
+   }
+  },
+  "hit-target": {
+   "$type": "dimension",
+   "$value": "2.75rem",
+   "$description": "44px. Minimum touch target on coarse pointers.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-hit-target"
+    }
+   }
+  },
+  "min-target": {
+   "$type": "dimension",
+   "$value": "1.5rem",
+   "$description": "24px. WCAG 2.2 AA 2.5.8 minimum.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-min-target"
+    }
+   }
+  },
+  "caret-size": {
+   "$type": "dimension",
+   "$value": "0.5rem",
+   "$description": "Edge of the square whose right and bottom borders draw a chevron caret (stroke: border.width.medium). Use it for every caret in every component.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-caret-size"
+    }
+   }
+  },
+  "caret-offset": {
+   "$type": "dimension",
+   "$value": "-0.1875rem",
+   "$description": "Shift (3px up) that centres the rotated 8px caret optically on the control mid-line. A rotated square sits 0.354 x size low.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-caret-offset"
+    }
+   }
+  },
+  "container": {
+   "sm": {
+    "$type": "dimension",
+    "$value": "40rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "48rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "64rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "80rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-xl"
+     }
+    }
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": "96rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-2xl"
+     }
+    }
+   },
+   "prose": {
+    "$type": "dimension",
+    "$value": "68ch",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-size-container-prose"
+     }
+    }
+   }
+  }
+ },
+ "space": {
+  "0": {
+   "$type": "dimension",
+   "$value": "0",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-0"
+    }
+   }
+  },
+  "1": {
+   "$type": "dimension",
+   "$value": "0.25rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-1"
+    }
+   }
+  },
+  "2": {
+   "$type": "dimension",
+   "$value": "0.5rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-2"
+    }
+   }
+  },
+  "3": {
+   "$type": "dimension",
+   "$value": "0.75rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-3"
+    }
+   }
+  },
+  "4": {
+   "$type": "dimension",
+   "$value": "1rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-4"
+    }
+   }
+  },
+  "5": {
+   "$type": "dimension",
+   "$value": "1.25rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-5"
+    }
+   }
+  },
+  "6": {
+   "$type": "dimension",
+   "$value": "1.5rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-6"
+    }
+   }
+  },
+  "7": {
+   "$type": "dimension",
+   "$value": "1.75rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-7"
+    }
+   }
+  },
+  "8": {
+   "$type": "dimension",
+   "$value": "2rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-8"
+    }
+   }
+  },
+  "10": {
+   "$type": "dimension",
+   "$value": "2.5rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-10"
+    }
+   }
+  },
+  "11": {
+   "$type": "dimension",
+   "$value": "2.75rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-11"
+    }
+   }
+  },
+  "12": {
+   "$type": "dimension",
+   "$value": "3rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-12"
+    }
+   }
+  },
+  "14": {
+   "$type": "dimension",
+   "$value": "3.5rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-14"
+    }
+   }
+  },
+  "16": {
+   "$type": "dimension",
+   "$value": "4rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-16"
+    }
+   }
+  },
+  "20": {
+   "$type": "dimension",
+   "$value": "5rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-20"
+    }
+   }
+  },
+  "24": {
+   "$type": "dimension",
+   "$value": "6rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-24"
+    }
+   }
+  },
+  "32": {
+   "$type": "dimension",
+   "$value": "8rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-32"
+    }
+   }
+  },
+  "px": {
+   "$type": "dimension",
+   "$value": "1px",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-px"
+    }
+   }
+  },
+  "0-5": {
+   "$type": "dimension",
+   "$value": "0.125rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-0-5"
+    }
+   }
+  },
+  "1-5": {
+   "$type": "dimension",
+   "$value": "0.375rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-1-5"
+    }
+   }
+  },
+  "2-5": {
+   "$type": "dimension",
+   "$value": "0.625rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-2-5"
+    }
+   }
+  },
+  "3-5": {
+   "$type": "dimension",
+   "$value": "0.875rem",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-3-5"
+    }
+   }
+  }
+ },
+ "font": {
+  "family": {
+   "sans": {
+    "$type": "fontFamily",
+    "$value": "'ABeeZee', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif",
+    "$description": "ABeeZee has no Arabic glyphs, so Arabic uses the self-hosted Noto Sans Arabic (weight 400, OFL) from assets/fonts, then system fonts.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-family-sans"
+     }
+    }
+   },
+   "mono": {
+    "$type": "fontFamily",
+    "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-family-mono"
+     }
+    }
+   }
+  },
+  "size": {
+   "2xs": {
+    "$type": "dimension",
+    "$value": "0.625rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-2xs"
+     }
+    }
+   },
+   "xs": {
+    "$type": "dimension",
+    "$value": "0.75rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-xs"
+     }
+    }
+   },
+   "sm": {
+    "$type": "dimension",
+    "$value": "0.875rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "1rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "1.125rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "1.375rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-xl"
+     }
+    }
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": "1.75rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-2xl"
+     }
+    }
+   },
+   "3xl": {
+    "$type": "dimension",
+    "$value": "2rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-3xl"
+     }
+    }
+   },
+   "4xl": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-4xl"
+     }
+    }
+   }
+  },
+  "weight": {
+   "regular": {
+    "$type": "fontWeight",
+    "$value": "400",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-weight-regular"
+     }
+    }
+   }
+  },
+  "line-height": {
+   "14": {
+    "$type": "dimension",
+    "$value": "0.875rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-14"
+     }
+    }
+   },
+   "18": {
+    "$type": "dimension",
+    "$value": "1.125rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-18"
+     }
+    }
+   },
+   "22": {
+    "$type": "dimension",
+    "$value": "1.375rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-22"
+     }
+    }
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": "1.5rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-24"
+     }
+    }
+   },
+   "28": {
+    "$type": "dimension",
+    "$value": "1.75rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-28"
+     }
+    }
+   },
+   "30": {
+    "$type": "dimension",
+    "$value": "1.875rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-30"
+     }
+    }
+   },
+   "36": {
+    "$type": "dimension",
+    "$value": "2.25rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-36"
+     }
+    }
+   },
+   "48": {
+    "$type": "dimension",
+    "$value": "3rem",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-line-height-48"
+     }
+    }
+   }
+  },
+  "tracking": {
+   "tight": {
+    "$type": "dimension",
+    "$value": "-0.01em",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-tracking-tight"
+     }
+    }
+   },
+   "normal": {
+    "$type": "dimension",
+    "$value": "0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-tracking-normal"
+     }
+    }
+   },
+   "wide": {
+    "$type": "dimension",
+    "$value": "0.02em",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-tracking-wide"
+     }
+    }
+   },
+   "caps": {
+    "$type": "dimension",
+    "$value": "0.08em",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-tracking-caps"
+     }
+    }
+   }
+  }
+ },
+ "z": {
+  "base": {
+   "$type": "number",
+   "$value": "0",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-base"
+    }
+   }
+  },
+  "raised": {
+   "$type": "number",
+   "$value": "10",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-raised"
+    }
+   }
+  },
+  "dropdown": {
+   "$type": "number",
+   "$value": "1000",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-dropdown"
+    }
+   }
+  },
+  "sticky": {
+   "$type": "number",
+   "$value": "1100",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-sticky"
+    }
+   }
+  },
+  "skip-link": {
+   "$type": "number",
+   "$value": "1150",
+   "$description": "Above sticky bars so the skip link is never covered.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-skip-link"
+    }
+   }
+  },
+  "overlay": {
+   "$type": "number",
+   "$value": "1200",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-overlay"
+    }
+   }
+  },
+  "modal": {
+   "$type": "number",
+   "$value": "1300",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-modal"
+    }
+   }
+  },
+  "popover": {
+   "$type": "number",
+   "$value": "1400",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-popover"
+    }
+   }
+  },
+  "toast": {
+   "$type": "number",
+   "$value": "1500",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-toast"
+    }
+   }
+  },
+  "tooltip": {
+   "$type": "number",
+   "$value": "1600",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-z-tooltip"
+    }
+   }
+  }
+ }
+}
