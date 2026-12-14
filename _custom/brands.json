@@ -1,0 +1,86 @@
+{
+  "$description": "Atlas Designs brands. A brand replaces the color.brand scale (50 to 950, the action colour) and optionally color.accent (structure and navigation). Values are {...} references to primitives in _core/primitives.json or #rrggbb hex values. Copy \"_template\", rename it (lower case, digits, hyphens), change the values and run node _core/build.mjs: it writes the [data-brand] block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Then set data-brand=\"<name>\" on the same element as data-theme.",
+  "default": {
+    "$description": "Default brand: Earth action colour (color.brand) with Neptune structure (color.accent). Uses the primitives as shipped, so it overrides nothing.",
+    "color": {}
+  },
+  "_template": {
+    "$description": "Copy this entry, rename it to the brand name and change the values.",
+    "color": {
+      "brand": {
+        "50": {
+          "$value": "{color.earth.50}"
+        },
+        "100": {
+          "$value": "{color.earth.100}"
+        },
+        "200": {
+          "$value": "{color.earth.200}"
+        },
+        "300": {
+          "$value": "{color.earth.300}"
+        },
+        "400": {
+          "$value": "{color.earth.400}"
+        },
+        "500": {
+          "$value": "{color.earth.500}"
+        },
+        "600": {
+          "$value": "{color.earth.600}"
+        },
+        "700": {
+          "$value": "{color.earth.700}"
+        },
+        "800": {
+          "$value": "{color.earth.800}"
+        },
+        "900": {
+          "$value": "{color.earth.900}"
+        },
+        "950": {
+          "$value": "{color.earth.950}"
+        },
+        "$type": "color",
+        "$description": "Replace every step with your brand scale (50 to 950)."
+      },
+      "accent": {
+        "50": {
+          "$value": "{color.neptune.50}"
+        },
+        "100": {
+          "$value": "{color.neptune.100}"
+        },
+        "200": {
+          "$value": "{color.neptune.200}"
+        },
+        "300": {
+          "$value": "{color.neptune.300}"
+        },
+        "400": {
+          "$value": "{color.neptune.400}"
+        },
+        "500": {
+          "$value": "{color.neptune.500}"
+        },
+        "600": {
+          "$value": "{color.neptune.600}"
+        },
+        "700": {
+          "$value": "{color.neptune.700}"
+        },
+        "800": {
+          "$value": "{color.neptune.800}"
+        },
+        "900": {
+          "$value": "{color.neptune.900}"
+        },
+        "950": {
+          "$value": "{color.neptune.950}"
+        },
+        "$type": "color",
+        "$description": "Optional. Replace every step with your accent scale (50 to 950)."
+      }
+    }
+  }
+}
