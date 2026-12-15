@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.12.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.13.1: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -2946,6 +2946,10 @@
   /* Native selects have no readonly. Use disabled (with a stated reason) or render the value as text. */
   .atlas-select[multiple], .atlas-select[size]:not([size="1"]) { padding-inline-end: var(--atlas-density-control-padding-x); background-image: none; cursor: default; }
   .atlas-select option { background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); }
+  /* A customisable select puts a <button> inside the <select> to host selectedcontent. Engines without the
+     feature ignore it; WebKit renders it as a bare control 22px tall, under the 24px floor. Give it the
+     control's own height so it is a real target wherever it appears, and never a thin strip. */
+  .atlas-select > button { box-sizing: border-box; min-block-size: var(--atlas-density-control-height-md); inline-size: 100%; }
 
   /* Chevron on a wrapper keeps it clear of the select's own box and mirrors in RTL with inset-inline-end. */
   .atlas-select-wrap { position: relative; display: block; inline-size: 100%; min-inline-size: 0; }

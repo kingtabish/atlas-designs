@@ -321,10 +321,14 @@
     const list = S.filter((s) => s.type === 'template');
     return `${head('templates')}
       <p>${md(TE.intro)}</p>
+      <p>${md(TE.atoms)}</p>
       <h2 class="atlas-type-h3">A template, a component and a page</h2>
       ${table(['Kind', 'What it is', 'Who owns it', 'Example'], TE.difference.map((d) => `<tr><td>${esc(d.kind)}</td><td>${md(d.what)}</td><td>${md(d.who)}</td><td>${md(d.example)}</td></tr>`))}
       <h2 class="atlas-type-h3">The templates in this release</h2>
-      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} specs it uses · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
+      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} components it composes · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
+      <h2 class="atlas-type-h3">What each template composes</h2>
+      <p class="atlas-type-body-sm atlas-color-secondary">Read from each template's <code>uses</code> array, which the build checks against the real specs, so this list cannot go stale.</p>
+      ${table(['Template', 'Components it composes'], list.map((s) => `<tr><td><a class="atlas-link" href="#c/${esc(s.name)}">${esc(title(s.name))}</a></td><td>${s.uses.map((u) => `<a class="atlas-link" href="#c/${esc(u)}">${esc(title(u))}</a>`).join(', ')}</td></tr>`))}
       <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${TE.rules.map((r) => `<li>${md(r)}</li>`).join('')}</ol>
       <h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${TE.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ul>`;
   };

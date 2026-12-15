@@ -1487,6 +1487,8 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
     const list = specs.filter((s) => s.type === 'template');
     return `${T.intro}
 
+${T.atoms}
+
 ### A template, a component and a page
 
 | Kind | What it is | Who owns it | Example |
@@ -1503,7 +1505,7 @@ ${T.notes.map((n) => `- ${n}`).join('\n')}
 
 ### The templates in this release (${list.length})
 
-| Template | Uses | Examples | Since |
+| Template | Components it composes | Examples | Since |
 |---|---|---|---|
 ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `\`${u}\``).join(', ')} | ${s.examples.length} | ${s.since} |`).join('\n')}
 `;

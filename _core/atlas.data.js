@@ -9984,7 +9984,7 @@ window.ATLAS_DATA = {
    ]
   },
   "templates": {
-   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Two of them ship in this release, `template-accounts` and `template-transfer`, both in English and Arabic.",
+   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Three of them ship in this release, all with an Arabic example: `template-accounts` and `template-transfer`, and `template-footer`, worked for the UAE and for India because its regulatory lines differ by market.",
    "difference": [
     {
      "kind": "Component",
@@ -10017,9 +10017,10 @@ window.ATLAS_DATA = {
     "A template lives in `_core/atlas.data.js` with `type: \"template\"`, `cssSection: null` and its `uses` list. The build holds it to the same ready bar as a component: at least two examples, a release in `since`, anatomy naming real selectors, states naming real selectors, a keyboard table wherever it is interactive, and an accessibility record.",
     "The checks a template skips are the ones about owning a CSS section, and the build says so where it skips them. Nothing else is loosened: a component still cannot ship without its own section.",
     "A template with an empty or unverifiable `uses` fails the build, and so does one that names another template: a template is composed of components and foundations, and a page is where templates meet.",
-    "Both templates work from 320px up. The accounts overview is one column until 44rem, then the limit and the requests share a row; the transfer's confirmation and result share a row from 46rem. Nothing is hidden at any width, only reordered.",
+    "All three templates work from 320px up. The accounts overview is one column until 44rem, then the limit and the requests share a row; the transfer's confirmation and result share a row from 46rem; the footer's four link columns fall to two at 48rem and to one below that. Nothing is hidden at any width, only reordered.",
     "Load the page, not the template: `_core/atlas.css`, then `_custom/custom.css`, then `_core/atlas.js` in the head without `defer`, and the html element carrying `data-theme`, `data-density`, `lang` and `dir`."
-   ]
+   ],
+   "atoms": "The words atomic design uses for its layers do not all have a home here, so Atlas keeps three. Sub-atomic is the token layer: the primitive and semantic tokens in section 3 of `_core/atlas.css`, the only place a value is written. Atoms, molecules and organisms are all components, because Atlas does not split them: where a molecule ends and an organism begins is a judgement no build can enforce, and in practice the split drifts within a release while the code stays the same. A component is one element with its own class and, where it needs one, its own script. Templates compose components, and pages compose templates, which is the whole chain."
   }
  },
  "specs": [
@@ -33885,6 +33886,223 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\">\n    <p class=\"atlas-page-header__breadcrumb\"><a href=\"#tt3-home\">الرئيسية</a> / <a href=\"#tt3-payments\">المدفوعات</a> / <span aria-current=\"page\">تحويل</span></p>\n    <h1 class=\"atlas-page-header__title\">تحويل الأموال</h1>\n    <p class=\"atlas-page-header__description\">داخل الإمارات، بالدرهم، من حسابك الجاري اليومي. يُرسل اليوم، وتظهر الرسوم قبل التأكيد.</p>\n  </header>\n\n  <ol class=\"atlas-stepper\" aria-label=\"خطوات التحويل\">\n    <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">1</span><span class=\"atlas-stepper__label\">المستفيد والمبلغ<span class=\"atlas-sr-only\"> (الخطوة الحالية)</span></span></span></li>\n    <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"atlas-stepper__label\">التأكيد<span class=\"atlas-sr-only\"> (لم تبدأ)</span></span></span></li>\n    <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"atlas-stepper__label\">الإيصال<span class=\"atlas-sr-only\"> (لم تبدأ)</span></span></span></li>\n  </ol>\n\n  <section class=\"atlas-stack\" data-gap=\"3\">\n    <h2 class=\"atlas-type-h5\">إلى من</h2>\n    <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"اختر مستفيداً\">\n      <li class=\"atlas-listbox__option atlas-entity-option\" role=\"option\" aria-selected=\"true\">\n        <span class=\"atlas-entity-option__media\" aria-hidden=\"true\">FA</span>\n        <span class=\"atlas-entity-option__text\">\n          <span class=\"atlas-entity-option__primary\">فاطمة المنصوري</span>\n          <span class=\"atlas-entity-option__secondary\">بنك الإمارات دبي الوطني · ينتهي بـ <bdi>3456</bdi> · AED</span>\n        </span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-entity-option\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-entity-option__media\" aria-hidden=\"true\">RM</span>\n        <span class=\"atlas-entity-option__text\">\n          <span class=\"atlas-entity-option__primary\">راهول مينون</span>\n          <span class=\"atlas-entity-option__secondary\">بنك أبوظبي الأول · ينتهي بـ <bdi>8901</bdi> · AED</span>\n        </span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-entity-option\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-entity-option__media\" aria-hidden=\"true\">GF</span>\n        <span class=\"atlas-entity-option__text\">\n          <span class=\"atlas-entity-option__primary\">شركة الخليج للشحن التجاري</span>\n          <span class=\"atlas-entity-option__secondary\">بنك المشرق · ينتهي بـ <bdi>2100</bdi> · AED</span>\n        </span>\n      </li>\n    </ul>\n    <p class=\"atlas-type-body-sm\"><a class=\"atlas-link\" href=\"#tt3-new-beneficiary\">إضافة مستفيد</a></p>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\">\n    <h2 class=\"atlas-type-h5\">المبلغ</h2>\n    <div class=\"atlas-field\">\n      <label class=\"atlas-field__label\" for=\"tt3-amount\">المبلغ</label>\n      <p class=\"atlas-field__hint\" id=\"tt3-amount-hint\">الدرهم بخانتين عشريتين. المتاح في الحساب الجاري اليومي: <bdi>3,200.00</bdi> د.إ.</p>\n      <div class=\"atlas-affix\">\n        <span class=\"atlas-affix__item\">د.إ</span>\n        <input class=\"atlas-text-field atlas-affix__control\" id=\"tt3-amount\" name=\"amount\" inputmode=\"decimal\" value=\"3,000.00\" aria-describedby=\"tt3-amount-hint\">\n      </div>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"4\">\n    <h2 class=\"atlas-type-h5\">راجع التحويل</h2>\n    <dl class=\"atlas-description-list\">\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">إلى</dt><dd class=\"atlas-description-list__desc\">فاطمة المنصوري</dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">البنك</dt><dd class=\"atlas-description-list__desc\">بنك الإمارات دبي الوطني</dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">رقم الحساب</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">من</dt><dd class=\"atlas-description-list__desc\">الحساب الجاري اليومي · <bdi dir=\"ltr\">AE07 0331 •••• 3456</bdi></dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المبلغ</dt><dd class=\"atlas-description-list__desc\"><bdi>3,000.00</bdi> د.إ</dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرسوم</dt><dd class=\"atlas-description-list__desc\"><bdi>26.25</bdi> د.إ</dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">إجمالي الخصم</dt><dd class=\"atlas-description-list__desc\"><bdi>3,026.25</bdi> د.إ</dd></div>\n      <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">التاريخ</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-15\">15/ديسمبر/2026</time>، يصل خلال دقائق</dd></div>\n    </dl>\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">تأكيد وإرسال <bdi>3,026.25</bdi> د.إ</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">رجوع</button>\n    </div>\n  </section>\n</div>"
     }
    ]
+  },
+  {
+   "name": "template-footer",
+   "status": "stable",
+   "since": "1.13.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "none",
+   "native": "footer + nav + ul + hr",
+   "description": "The page footer a bank actually ships: its own navigation in four columns, the regulatory lines its market requires, the disclaimer at body size, the copyright with the year and the legal entity, and the small print row. Worked for the UAE and for India, and in Arabic right to left.",
+   "uses": [
+    "footer",
+    "list",
+    "link",
+    "divider"
+   ],
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-footer",
+     "required": true,
+     "el": "footer"
+    },
+    {
+     "part": "container",
+     "selector": ".atlas-container",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "columns",
+     "selector": ".atlas-grid",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "column",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "nav"
+    },
+    {
+     "part": "columnHeading",
+     "selector": ".atlas-type-label",
+     "required": true,
+     "el": "h2"
+    },
+    {
+     "part": "links",
+     "selector": ".atlas-list",
+     "required": true,
+     "el": "ul"
+    },
+    {
+     "part": "link",
+     "selector": ".atlas-list__link",
+     "required": true,
+     "el": "a"
+    },
+    {
+     "part": "rule",
+     "selector": ".atlas-divider",
+     "required": true,
+     "el": "hr"
+    },
+    {
+     "part": "legalText",
+     "selector": ".atlas-type-body",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "copyright",
+     "selector": ".atlas-footer__legal",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "smallPrint",
+     "selector": ".atlas-footer__links",
+     "required": true,
+     "el": "nav"
+    }
+   ],
+   "variants": {
+    "market (data, not an attribute)": [
+     "AE: Central Bank of the UAE, licence number, commercial registration, TRN, Sanadak",
+     "IN: Reserve Bank of India, CIN, GSTIN, DICGC, Integrated Ombudsman Scheme"
+    ],
+    "layout (page, not an attribute)": [
+     "four columns from 64rem",
+     "two columns from 48rem",
+     "one column on a phone"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic)"
+    ]
+   },
+   "states": [
+    {
+     "name": "narrow container",
+     "how": ".atlas-grid[data-cols=\"4\"] falls to one column, so the four navigation columns stack in reading order"
+    },
+    {
+     "name": "two columns",
+     "how": ".atlas-grid[data-cols=\"4\"] shows two columns between 48rem and 64rem"
+    },
+    {
+     "name": "small print wraps",
+     "how": ".atlas-footer__links wraps onto a second line instead of truncating"
+    },
+    {
+     "name": "link hover",
+     "how": ".atlas-list__link:hover fills the row and .atlas-link underlines thicker"
+    },
+    {
+     "name": "link focus",
+     "how": ".atlas-footer__links a:focus-visible and .atlas-list__link:focus-visible draw the ring"
+    }
+   ],
+   "a11y": {
+    "pattern": "Contentinfo landmark holding four labelled navigation landmarks, a legal block of paragraphs, and the small print as a wrapping list of links",
+    "roles": [
+     "contentinfo",
+     "navigation",
+     "list",
+     "listitem"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-label"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.1",
+     "1.4.3",
+     "1.4.4",
+     "2.4.1",
+     "2.4.7",
+     "2.5.8"
+    ],
+    "minTarget": "24px for every footer link, 44px on coarse pointers",
+    "notes": [
+     "One footer per page, at body level, so it maps to contentinfo; the examples show the block itself, which a page places after main",
+     "Each column is its own navigation landmark named by its heading, so the landmark list reads Personal, Business, Digital, Contact rather than four navigations",
+     "The column headings are h2, one level under the page title, so no footer heading competes with the h1",
+     "The regulatory lines and the disclaimer are body text at the page's body size, not caption text: a disclosure a customer cannot read is not a disclosure",
+     "Figures that run left to right inside Arabic text (licence numbers, the TRN, phone numbers) sit in an isolated left-to-right run, so right-to-left direction cannot reorder their digits",
+     "The small print row wraps and never truncates, and every link keeps an underline, so it is distinguishable without colour"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves through the four columns in order, then the legal links, then the small print row"
+    },
+    {
+     "keys": "Shift + Tab",
+     "action": "Moves back the same way, so the footer is one continuous run and never a trap"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follows the focused link"
+    },
+    {
+     "keys": "Skip link",
+     "action": "The page's skip link reaches main, so a keyboard user is not forced through the footer"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The last block of every public page and every signed-in screen: the bank's navigation, its regulatory lines, its disclaimer, its copyright and its small print, in the order a regulator or a customer reads them.",
+    "whenNotToUse": "Inside a dialog, a form or an email, or as a second footer on a page that already has one; a footer is contentinfo, and a page has one.",
+    "usageHints": [
+     "The licence number, the commercial registration, the CIN, the TRN and the GSTIN, the addresses and the phone numbers in the examples are samples: swap them for the bank's own.",
+     "The regulator and ombudsman lines are the market's, not the system's: the UAE and India are the two worked markets, and a third market copies the block and rewrites it from its own regulator's published wording",
+     "The disclaimer is fixed by length, measure and place, not by wording: it sits at body size because a bank's own legal team writes the words, and the template keeps them readable",
+     "The disclaimer names the schedule of charges instead of printing a fee: a rate or a limit in a footer is a stale figure within a release, so the footer points at the schedule",
+     "The columns are the bank's own navigation, never the signed-in sidebar: four headings of four links, in the order the bank sells its products",
+     "The legal entity in the copyright line is the licensed entity, which is often not the brand name: keep the entity the licence is issued to"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Print the regulator, the licence and the entity's own registration and tax numbers, because they are what makes the page a regulated bank's page",
+     "Keep the disclaimer at body size in the reading measure, above the copyright",
+     "Let the small print row wrap and keep every link underlined"
+    ],
+    "dont": [
+     "Shrink the disclaimer to caption size or cut it to one truncated line",
+     "Repeat the whole main navigation, or put the signed-in navigation here",
+     "Print a fee, a rate or a limit here: those live in the schedule the disclaimer names"
+    ]
+   },
+   "related": [
+    "template-accounts",
+    "template-transfer",
+    "footer",
+    "list",
+    "divider"
+   ],
+   "examples": [
+    {
+     "title": "The UAE footer: four columns, the Central Bank's line, the disclaimer and the small print",
+     "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"8\">\n      <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"6\">\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf1-personal\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf1-personal\">Personal</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-everyday\">Everyday account</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-savings\">Savings</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-cards\">Cards</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-finance\">Finance</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf1-business\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf1-business\">Business</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-company\">Company accounts</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-payables\">Payables</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-trade\">Trade finance</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-merchant\">Merchant services</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf1-digital\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf1-digital\">Digital</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-app\">The app</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-online\">Online banking</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-wallet\">Digital wallet</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-alerts\">Alerts</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf1-contact\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf1-contact\">Contact</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"tel:+97145012000\">Call +971 4 501 2000</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-branches\">Branches and ATMs</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-lost-card\">Report a lost card</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf1-complaints\">Complaints</a></li>\n          </ul>\n        </nav>\n      </div>\n\n      <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">Legal and regulatory</h2>\n        <p class=\"atlas-type-body\">Licensed and regulated by the Central Bank of the UAE. Licence number 87/2019.</p>\n        <p class=\"atlas-type-body\">Commercial registration 2318476. Registered office: Atlas Bank, Unit 14, Level 12, Burj Daman, DIFC, PO Box 507216, Dubai, United Arab Emirates.</p>\n        <p class=\"atlas-type-body\">TRN 100487216500003.</p>\n        <p class=\"atlas-type-body\">Deposits are covered by the UAE Deposit Insurance Corporation.</p>\n        <p class=\"atlas-type-body\">Complaints the bank does not resolve go to <a class=\"atlas-link\" href=\"#tf1-sanadak\">Sanadak, the Central Bank of the UAE's consumer protection scheme</a>.</p>\n      </div>\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">Important information</h2>\n        <p class=\"atlas-type-body\">This page describes products and services Atlas Bank offers in the United Arab Emirates. It is information, not an offer, advice or a recommendation: the terms that bind are the ones in the signed agreement and the bank's current schedule of charges, and rates, fees and conditions can change. Atlas Bank is not responsible for the content of sites it does not run.</p>\n      </div>\n\n      <div class=\"atlas-footer__inner\">\n        <p class=\"atlas-footer__legal\">© 2026 Atlas Bank. All rights reserved.</p>\n        <nav class=\"atlas-footer__links\" aria-label=\"Legal and policies\">\n          <a href=\"#tf1-privacy\">Privacy policy</a>\n          <a href=\"#tf1-terms\">Terms of use</a>\n          <a href=\"#tf1-cookies\">Cookies</a>\n          <a href=\"#tf1-accessibility\">Accessibility statement</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</footer>"
+    },
+    {
+     "title": "The same footer for India: the RBI, the CIN, GSTIN and the ombudsman route",
+     "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"8\">\n      <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"6\">\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf2-accounts\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf2-accounts\">Accounts</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-savings\">Savings account</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-current\">Current account</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-salary\">Salary account</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-nri\">NRI accounts</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf2-payments\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf2-payments\">Payments</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-upi\">UPI</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-imps\">IMPS and NEFT</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-billers\">Bills and recharge</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-cards\">Cards</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf2-deposits\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf2-deposits\">Deposits</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-fd\">Fixed deposit</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-rd\">Recurring deposit</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-tax-saver\">Tax saver deposit</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-loans\">Loans</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf2-contact\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf2-contact\">Contact</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"tel:+912261602000\">Call +91 22 6160 2000</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-branches\">Branches and ATMs</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-lost-card\">Report a lost card</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf2-complaints\">Complaints</a></li>\n          </ul>\n        </nav>\n      </div>\n\n      <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">Legal and regulatory</h2>\n        <p class=\"atlas-type-body\">Atlas Bank is regulated by the Reserve Bank of India under the Banking Regulation Act 1949.</p>\n        <p class=\"atlas-type-body\">CIN L65191MH2016PLC283471. Registered office: Atlas Bank, Atlas House, Bandra Kurla Complex, Mumbai 400051, Maharashtra, India.</p>\n        <p class=\"atlas-type-body\">GSTIN 27AABCA1234B1Z8.</p>\n        <p class=\"atlas-type-body\">Deposits are insured by the Deposit Insurance and Credit Guarantee Corporation up to five lakh rupees per depositor per bank.</p>\n        <p class=\"atlas-type-body\">Complaints the bank does not resolve within thirty days go to the Reserve Bank of India's Integrated Ombudsman Scheme 2021.</p>\n        <p class=\"atlas-type-body\">Nomination is available and recommended.</p>\n      </div>\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">Important information</h2>\n        <p class=\"atlas-type-body\">This page describes products and services Atlas Bank offers in India. It is information, not an offer, advice or a recommendation: the terms that bind are the ones in the signed agreement and the bank's current schedule of charges, and rates, fees and conditions can change. Atlas Bank is not responsible for the content of sites it does not run.</p>\n      </div>\n\n      <div class=\"atlas-footer__inner\">\n        <p class=\"atlas-footer__legal\">© 2026 Atlas Bank. All rights reserved.</p>\n        <nav class=\"atlas-footer__links\" aria-label=\"Legal and policies\">\n          <a href=\"#tf2-privacy\">Privacy policy</a>\n          <a href=\"#tf2-terms\">Terms of use</a>\n          <a href=\"#tf2-cookies\">Cookies</a>\n          <a href=\"#tf2-accessibility\">Accessibility statement</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</footer>"
+    },
+    {
+     "title": "The UAE footer in Arabic, right to left, with the figures isolated",
+     "html": "<footer class=\"atlas-footer\" lang=\"ar\" dir=\"rtl\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"8\">\n      <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"6\">\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-personal\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-personal\">الحسابات</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-everyday\">الحساب الجاري</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-savings\">حساب التوفير</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-cards\">البطاقات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-finance\">التمويل</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-business\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-business\">الأعمال</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-company\">حسابات الشركات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-payables\">المدفوعات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-trade\">تمويل التجارة</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-merchant\">خدمات التاجر</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-digital\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-digital\">الخدمات الرقمية</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-app\">التطبيق</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-online\">الخدمات المصرفية عبر الإنترنت</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-wallet\">المحافظ الرقمية</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-alerts\">التنبيهات</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-contact\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-contact\">تواصل معنا</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"tel:+97145012000\">اتصل على <bdi dir=\"ltr\">+971 4 501 2000</bdi></a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-branches\">الفروع وأجهزة الصراف</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-lost-card\">الإبلاغ عن بطاقة مفقودة</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-complaints\">الشكاوى</a></li>\n          </ul>\n        </nav>\n      </div>\n\n      <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">الجانب القانوني والرقابي</h2>\n        <p class=\"atlas-type-body\">مرخّص ومنظّم من مصرف الإمارات العربية المتحدة المركزي. رقم الترخيص <bdi dir=\"ltr\">87/2019</bdi>.</p>\n        <p class=\"atlas-type-body\">السجل التجاري <bdi dir=\"ltr\">2318476</bdi>. العنوان المسجّل: مصرف أطلس، الوحدة 14، الطابق 12، برج دمان، مركز دبي المالي العالمي، ص.ب <bdi dir=\"ltr\">507216</bdi>، دبي، الإمارات العربية المتحدة.</p>\n        <p class=\"atlas-type-body\">الرقم الضريبي <bdi dir=\"ltr\">TRN 100487216500003</bdi>.</p>\n        <p class=\"atlas-type-body\">الودائع مشمولة بتأمين مؤسسة تأمين الودائع الإماراتية (UAE Deposit Insurance Corporation).</p>\n        <p class=\"atlas-type-body\">الشكاوى التي لا يحلّها المصرف تُرفع إلى <a class=\"atlas-link\" href=\"#tf3-sanadak\">«سندك»، برنامج حماية المستهلك لدى مصرف الإمارات العربية المتحدة المركزي</a>.</p>\n      </div>\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">معلومات مهمة</h2>\n        <p class=\"atlas-type-body\">تصف هذه الصفحة منتجات وخدمات يقدّمها مصرف أطلس في الإمارات العربية المتحدة. وهي معلومات لا عرض ولا مشورة ولا توصية: الشروط المُلزِمة هي الواردة في الاتفاقية الموقّعة وفي جدول الرسوم الساري، والأسعار والرسوم والشروط قابلة للتغيير. ولا يتحمّل المصرف مسؤولية محتوى المواقع التي لا يديرها.</p>\n      </div>\n\n      <div class=\"atlas-footer__inner\">\n        <p class=\"atlas-footer__legal\">© 2026 مصرف أطلس. جميع الحقوق محفوظة.</p>\n        <nav class=\"atlas-footer__links\" aria-label=\"الخصوصية والشروط\">\n          <a href=\"#tf3-privacy\">سياسة الخصوصية</a>\n          <a href=\"#tf3-terms\">شروط الاستخدام</a>\n          <a href=\"#tf3-cookies\">ملفات تعريف الارتباط</a>\n          <a href=\"#tf3-accessibility\">بيان إمكانية الوصول</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</footer>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -33896,8 +34114,8 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 116,
    "foundation": 2,
-   "template": 2,
-   "total": 120,
+   "template": 3,
+   "total": 121,
    "cssSections": 116,
    "jsEnhancers": 73,
    "primitiveTokens": 224,
@@ -34018,6 +34236,16 @@ window.ATLAS_DATA = {
    "version": "1.12.0",
    "date": "2026-12-15",
    "summary": "Templates as a first-class specification type, and the first two. A template is a whole screen: `type: \"template\"`, no CSS section of its own because it is composed from classes that already exist, and a `uses` array naming the components it composes, which the build checks against the real specs so a template cannot drift away from the system. The build holds a template to the same ready bar as a component: at least two examples, a release in `since`, anatomy and states naming selectors that exist, a keyboard table wherever it is interactive, and an accessibility record. Where a check only makes sense for something that owns its styles, the build skips it for templates and says so in a comment, rather than loosening it for components. Templates are their own group, with their own page in the browser, their own heading and count in the navigation, and their own section in every generated document. Two templates ship, both in English and Arabic: `template-accounts`, the screen a customer lands on after signing in, with the total under `amount` and its mask, four quick actions, the daily `limit-bar`, each account with its own balance, the requests waiting on them and the last movements as `statement-row` in the table's stacked mode; and `template-transfer`, a UAE transfer with `entity-option` beneficiaries from the directory, the dirham's two decimals in an `affix`, the insufficient-balance state, a confirmation that shows the full IBAN and the fee, and a result with its reference. One guide, Templates, says what a template is, how it differs from a component and from a page, and the rule that a customer's screen starts from a template. `statement-row`'s stacked mode is unchanged and now carries a full screen."
+  },
+  {
+   "version": "1.13.0",
+   "date": "2026-12-15",
+   "summary": "The third template, and the two additions to the Templates guide. `template-footer` is the whole page footer a bank ships, composed from the footer, list, link and divider that already exist: the bank's navigation in four columns that fall to two and then to one, the regulatory lines its market requires, the disclaimer at body size rather than in a legal footnote, the copyright with the year and the licensed entity, and the small print row that wraps. It ships worked twice, for the UAE (the Central Bank of the UAE, a licence number, commercial registration, the TRN, and Sanadak for complaints the bank does not settle) and for India (the Reserve Bank of India under the Banking Regulation Act 1949, the CIN, the GSTIN, the DICGC's five lakh rupees per depositor per bank, the Integrated Ombudsman Scheme 2021 and nomination), plus an Arabic example with every figure isolated left to right. The guide page now maps atomic design's words onto Atlas's three layers: sub-atomic is tokens, atoms, molecules and organisms are all components and the guide says why the split is not made, templates compose components, pages compose templates. It also lists, for each template, the components its `uses` array names, read from the array so the list cannot go stale. No new token and no new CSS section: the footer is composed, not built."
+  },
+  {
+   "version": "1.13.1",
+   "date": "2026-12-15",
+   "summary": "A customizable select's inner button is a real control in WebKit, where it rendered 22px tall and failed the 24px floor in the width check; it now carries the control height. Found by the first WebKit run, on a Mac, at 1280px."
   }
  ]
 };
