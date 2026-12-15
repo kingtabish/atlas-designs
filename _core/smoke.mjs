@@ -71,6 +71,10 @@ if (!playwright) {
 await listen();
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
+// --widths adds the responsive pass: every route at each width, failing on a page that scrolls
+// sideways and on an interactive control smaller than the 24px minimum target.
+const widths = process.argv.includes('--widths') ? [320, 375, 414, 768, 1024, 1440, 2560] : [1280];
+
 const browser = await playwright[browserName].launch();
 const page = await browser.newPage();
 let failures = 0;
@@ -79,6 +83,8 @@ const notes = [];
 page.on('console', (m) => { if (m.type() === 'error') notes.push({ kind: 'console', text: m.text() }); });
 page.on('pageerror', (e) => notes.push({ kind: 'pageerror', text: String((e && e.message) || e) }));
 
+for (const width of widths) {
+await page.setViewportSize({ width, height: 900 });
 for (const route of routes) {
   notes.length = 0;
   // The docs browser routes a component page as #c/<name>. A bare #<name> silently falls back to
@@ -100,13 +106,28 @@ for (const route of routes) {
     notes.push({ kind: 'fallback', text: `the route opened Overview instead of the ${route} specification` });
   }
   if (rendered.hash !== `#c/${route}`) notes.push({ kind: 'route', text: `landed on ${rendered.hash || '(no hash)'}` });
+  // The content area only: the documentation page's own sidebar is not an Atlas component.
+  const fit = await page.evaluate(() => {
+    const main = document.querySelector('main') || document.body;
+    const over = main.scrollWidth - main.clientWidth;
+    // Controls, not inline links or the native box of a checkbox whose label is the target.
+    const sel = 'button, [role="button"], input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea';
+    const small = [...main.querySelectorAll(sel)]
+      .filter((el) => !el.closest('label') && el.offsetParent !== null)
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.height && (r.width < 24 || r.height < 24); })
+      .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`);
+    return { over, small };
+  });
+  if (fit.over > 1) notes.push({ kind: 'overflow', text: `the page scrolls ${fit.over}px sideways at ${width}px` });
+  if (fit.small.length) notes.push({ kind: 'target', text: `under 24px at ${width}px: ${fit.small.join(', ')}` });
   if (notes.length) {
     failures += 1;
-    console.log(`FAIL ${route}`);
+    console.log(`FAIL ${route}${widths.length > 1 ? ` at ${width}px` : ''}`);
     for (const n of notes) console.log(`  ${n.kind}: ${n.text.split('\n')[0].slice(0, 200)}`);
   }
 }
 
+}
 await browser.close();
 server.close();
 
@@ -114,4 +135,4 @@ if (failures) {
   console.log(`\n${failures} of ${routes.length} routes reported a problem in ${browserName}.`);
   process.exit(1);
 }
-console.log(`${routes.length} routes loaded clean in ${browserName}: no console errors, no page errors, every route rendered.`);
+console.log(`${routes.length} routes x ${widths.length} width${widths.length > 1 ? 's' : ''} loaded clean in ${browserName}: no console errors, no page errors, every route rendered${widths.length > 1 ? ', no sideways scroll, no target under 24px' : ''}.`);

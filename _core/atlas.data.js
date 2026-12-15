@@ -8283,6 +8283,10 @@ window.ATLAS_DATA = {
     "text": "Put `data-theme`, `data-density`, `lang` and `dir` on `<html>`. Any container can override theme or density for its own subtree."
    },
    {
+    "title": "Fit the device",
+    "text": "Components are built to reflow, not to a fixed width. At 320px nothing scrolls sideways; below 48rem tables, data grids and the split pane scroll or stack instead of squeezing; below 22.5rem the bottom navigation wraps its labels and drops a type step; on coarse pointers every control keeps a 44px target. The supported widths are handheld from 320, tablet from 768, desktop and laptop from 1024, and television as a large-width mode from 1920 where type and targets are already generous. A watch is out of scope: its screens need their own set, not a breakpoint. `node _core/smoke.mjs --widths` checks every specification at seven widths and fails on sideways scroll or a control under 24px."
+   },
+   {
     "title": "Customise without forking",
     "text": "Write project CSS in `_custom/custom.css` inside `@layer atlas.overrides`, using semantic tokens only. Add a brand in `_custom/brands.json` and run `node _core/build.mjs`."
    }

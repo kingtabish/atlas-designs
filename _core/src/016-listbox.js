@@ -13,6 +13,7 @@ function init$10(root = document) {
     const options = () => [...box.querySelectorAll('[role="option"]')];
     const enabled = () => options().filter((o) => o.getAttribute('aria-disabled') !== 'true');
     const val = (o) => (o.dataset.value !== undefined ? o.dataset.value : o.textContent.trim());
+    const locked = () => box.getAttribute('aria-disabled') === 'true' || box.getAttribute('aria-readonly') === 'true' || box.hasAttribute('disabled');
     for (const o of options()) { if (!o.id) o.id = uid('atlas-option'); if (!o.hasAttribute('aria-selected')) o.setAttribute('aria-selected', 'false'); }
 
     const hiddenName = hook$1(box, 'name');
@@ -37,6 +38,7 @@ function init$10(root = document) {
       o.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
     const announceChange = (item, selected) => {
+      if (!item) return; // an empty list has nothing to announce, and reading a value off nothing throws
       syncHidden();
       emit(box, 'select', { value: val(item), item, selected });
       emit(box, 'change', { value: multi() ? selectedValues() : (selectedValues()[0] ?? '') });
@@ -57,6 +59,7 @@ function init$10(root = document) {
       return list[Math.min(list.length - 1, Math.max(0, (i < 0 ? 0 : i + delta)))];
     };
     const rangeSelect = (to) => {
+      if (!to) return;
       const list = enabled();
       const [lo, hi] = [list.indexOf(anchor), list.indexOf(to)].sort((x, y) => x - y);
       list.forEach((o, i) => o.setAttribute('aria-selected', String(i >= lo && i <= hi)));
@@ -81,7 +84,14 @@ function init$10(root = document) {
         case ' ': e.preventDefault(); choose(active); return;
         case 'Enter': if (!multi()) { e.preventDefault(); choose(active, true); } return;
         case 'a': case 'A':
-          if (e.ctrlKey && multi()) { e.preventDefault(); list.forEach((o) => o.setAttribute('aria-selected', 'true')); announceChange(active || list[0], true); return; }
+          if (e.ctrlKey && multi()) {
+            e.preventDefault();
+            if (locked() || !list.length) return; // nothing enabled to select, or the list takes no input
+            list.forEach((o) => o.setAttribute('aria-selected', 'true'));
+            anchor = active && list.includes(active) ? active : list[0];
+            announceChange(anchor, true);
+            return;
+          }
           break;
       }
       if (!next && e.key.length === 1 && !e.ctrlKey) {

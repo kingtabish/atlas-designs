@@ -51,6 +51,11 @@
   .ds-narrow-wide { max-inline-size: 40rem; }
   .ds-flush { margin-block: 0; }
   .ds-card-pad { padding: var(--atlas-space-4) var(--atlas-density-control-padding-x) var(--atlas-space-2); }
+  /* Documentation tables: below tablet they scroll rather than squeezing words into six-line columns. */
+  .ds-scroll { overflow-x: auto; }
+  .ds-scroll > table { min-inline-size: 34rem; }
+  .ds-main .atlas-table__caption, .ds-main .atlas-table > caption { inline-size: 100%; box-sizing: border-box; }
+  .ds-main .atlas-cluster a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-min-target); }
   .ds-lead { color: var(--atlas-color-text-secondary); max-width: 48rem; margin: 0 0 var(--atlas-space-6); }
   .ds-main h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
   .ds-main h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }
@@ -161,7 +166,7 @@
   const mv = (t, k) => (t.m[k] || t.m.base || Object.values(t.m)[0] || ['', '']);
   const tok = (v) => `<code class="ds-tok" data-copy="${esc(v)}" title="Copy">${esc(v)}</code>`;
   const valCell = (t, k) => { const [v, a] = mv(t, k); return `<code>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary">${esc(a)}</span>` : ''}`; };
-  const table = (head, rows, cap2) => `<div class="atlas-table-wrap" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const table = (head, rows, cap2) => `<div class="atlas-table-wrap ds-scroll" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const pick = (re) => T.filter((t) => re.test(t.v));
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');

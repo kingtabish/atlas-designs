@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.3.2: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.4.1: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -6751,6 +6751,8 @@
     .atlas-table[data-responsive="stack"] tr { border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); padding-block: var(--atlas-density-space-2); }
     .atlas-table[data-responsive="stack"] :is(th, td) { block-size: auto; border: 0; display: flex; justify-content: space-between; gap: var(--atlas-density-space-4); text-align: end; }
     .atlas-table[data-responsive="stack"] td::before { content: attr(data-label); text-align: start; color: var(--atlas-color-text-secondary); }
+    /* A caption is a table box: once the table is display:block it would shrink to its narrowest column. */
+    .atlas-table[data-responsive="stack"] > caption { display: block; inline-size: 100%; box-sizing: border-box; }
   }
 
 
@@ -8253,6 +8255,17 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* Five destinations on a 320px phone leave about 42px each: an ellipsis there says "Rep..." and "Sett...",
+     which is worse than a second line, so below 22.5rem the label wraps and the type drops one step. */
+  @media (max-width: 22.5rem) {
+    .atlas-bottom-nav { font-size: var(--atlas-text-caption-size); }
+    .atlas-bottom-nav__item { padding-inline: var(--atlas-density-space-0-5); }
+    .atlas-bottom-nav__label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: var(--atlas-text-caption-line-height);
+    }
   }
 
   /* Active: darker text, a bar on the top edge and a pill behind the icon (shape and position, not colour alone). */
