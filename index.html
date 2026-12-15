@@ -52,6 +52,8 @@
   .ds-flush { margin-block: 0; }
   .ds-card-pad { padding: var(--atlas-space-4) var(--atlas-density-control-padding-x) var(--atlas-space-2); }
   /* Documentation tables: below tablet they scroll rather than squeezing words into six-line columns. */
+  .ds-notice { margin: 0 0 var(--atlas-space-4); padding: var(--atlas-space-3) var(--atlas-space-4); border: var(--atlas-border-width-thin) solid var(--atlas-color-status-warning-border); border-radius: var(--atlas-radius-md); background: var(--atlas-color-status-warning-bg); color: var(--atlas-color-status-warning-text); }
+  .ds-notice p { margin: 0; }
   .ds-scroll { overflow-x: auto; }
   .ds-scroll > table { min-inline-size: 34rem; }
   .ds-main .atlas-table__caption, .ds-main .atlas-table > caption { inline-size: 100%; box-sizing: border-box; }
@@ -339,7 +341,12 @@
   const li = (a) => a.filter(Boolean).map((x) => `<li>${x}</li>`).join('');
   P.component = (name) => {
     const s = S.find((x) => x.name === name);
-    if (!s) return `<h1>Not found</h1><p>No component called ${esc(name)}.</p>`;
+    if (!s) {
+      const near = S.map((x) => x.name).filter((n) => n.includes(name) || name.includes(n)).slice(0, 4);
+      return `<h1>No page called “${esc(name)}”</h1><p class="ds-lead">That link may be out of date.</p>`
+        + (near.length ? `<p>Did you mean ${near.map((n) => `<a href="#c/${n}">${esc(title(n))}</a>`).join(', ')}?</p>` : '')
+        + '<p><a href="#overview">Back to Overview</a></p>';
+    }
     const gLabel = (D.groups.find(([g]) => g === s.group) || [])[1];
     const a = s.a11y || {}, api = s.api || {}, dd = s.doDont || {}, ai = s.ai || {};
     let h = `<p class="atlas-type-overline atlas-color-tertiary">${esc(gLabel)}</p><h1>${esc(title(s.name))}</h1><p class="ds-lead">${esc(s.description)}</p>
@@ -381,8 +388,15 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)) || 'overview';
     let comp = null;
+    let notice = '';
     if (h.startsWith('c/')) { comp = h.slice(2); $main.innerHTML = P.component(comp); }
-    else $main.innerHTML = (P[h] || P.overview)();
+    else if (!P[h] && S.some((x) => x.name === h)) { comp = h; $main.innerHTML = P.component(comp); } // a bare component name still works
+    else if (!P[h]) {
+      // A guessed or stale link used to land on Overview with no word about it, which reads as success.
+      notice = `<div class="ds-notice" role="status"><p><strong>No page called “${esc(h)}”.</strong> Showing Overview instead. <a href="#overview">Overview</a> lists every page, or use the search in the sidebar.</p></div>`;
+      $main.innerHTML = notice + P.overview();
+    }
+    else $main.innerHTML = P[h]();
     if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === h) ? h : 'overview');
     markNav();
     document.title = (comp ? title(comp) : ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]) + ' · Atlas Designs';

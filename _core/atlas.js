@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.4.1: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.5.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (67 of 107 specifications); the rest are CSS-only or native HTML.
@@ -2566,7 +2566,7 @@ function setupDialog(el, { alert = false, initialFocus } = {}) {
     const reason = escapePressed ? 'escape' : 'outside';
     escapePressed = false;
     if (hook(el, 'escape') === 'block' && reason === 'escape') { e.preventDefault(); return; }
-    const ev = emit(el, 'beforeclose', { reason }, { cancelable: true });
+    const ev = emit(el, 'beforeclose', { reason, source: null }, { cancelable: true }); // escape and outside have no button: the key is always there, empty
     if (ev.defaultPrevented) e.preventDefault(); else el._atlasReason = reason;
   });
   d.listen(el, 'close', () => {
@@ -3659,18 +3659,22 @@ function init$C(root = document) {
     const status = carousel.querySelector('.atlas-carousel__status');
     let current = 0;
 
-    const visible = new Set();
+    // Only a slide with no visible pixels leaves the tab order. An earlier rule made any slide under 60%
+    // visible inert, which with two or three slides per view took a partly shown slide out of reach entirely.
+    const ratios = new Map();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.intersectionRatio >= 0.6 ? visible.add(e.target) : visible.delete(e.target)));
-      slides.forEach((s) => { if (visible.has(s)) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
-      const first = slides.findIndex((s) => visible.has(s));
-      if (first !== -1 && first !== current) { current = first; emit(carousel, 'change', { value: current, index: current, source: 'carousel' }); }
+      entries.forEach((e) => { if (e.intersectionRatio > 0) ratios.set(e.target, e.intersectionRatio); else ratios.delete(e.target); });
+      slides.forEach((s) => { if (ratios.has(s)) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
+      // The current slide is the one showing most of itself, so a partially visible neighbour never steals it.
+      let best = -1; let bestRatio = 0;
+      slides.forEach((s, i) => { const r = ratios.get(s) || 0; if (r > bestRatio) { bestRatio = r; best = i; } });
+      if (best !== -1 && best !== current) { current = best; emit(carousel, 'change', { value: current, index: current, source: 'carousel' }); }
       sync();
-    }, { root: viewport, threshold: [0, 0.6, 1] });
+    }, { root: viewport, threshold: [0, 0.01, 0.25, 0.5, 0.75, 1] });
     slides.forEach((s) => io.observe(s));
 
     function sync() {
-      const last = slides.reduce((acc, s, i) => (visible.has(s) ? i : acc), 0);
+      const last = slides.reduce((acc, s, i) => (ratios.has(s) ? i : acc), 0);
       if (prev) prev.setAttribute('aria-disabled', String(current <= 0));
       if (next) next.setAttribute('aria-disabled', String(last >= slides.length - 1));
       if (status) status.textContent = `${current + 1} / ${slides.length}`;
@@ -8928,7 +8932,7 @@ kbd: kbd
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.4.1';
+const version = '1.5.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

@@ -379,6 +379,15 @@ D.registry.counts = {
   js = js.replace(/\(\d+ of \d+ specifications\)/, `(${c.jsEnhancers} of ${c.total} specifications)`);
 }
 
+const cmpVersion = (a, b) => {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+};
+
 // ---------------------------------------------------------------- 7. stylesheet checks
 {
   const important = (cssNoComments.match(/!important/g) || []).length;
@@ -469,6 +478,21 @@ D.registry.counts = {
     }
   }
   warnings.push(`id references checked in examples: ${refChecked}`);
+  // A spec's `since` has to name a release that exists, and every spec has to carry a second example:
+  // the bar the owner set for "ready".
+  const releases = D.releases || [];
+  const relVersions = releases.map((r) => r.version);
+  if (!releases.length) fail('_core/atlas.data.js: releases is empty; every since has to name a release.');
+  for (let i = 1; i < releases.length; i += 1) {
+    if (cmpVersion(releases[i].version, releases[i - 1].version) <= 0) fail(`_core/atlas.data.js releases: ${releases[i].version} is not after ${releases[i - 1].version}.`);
+    if (String(releases[i].date) < String(releases[i - 1].date)) fail(`_core/atlas.data.js releases: ${releases[i].version} is dated before ${releases[i - 1].version}.`);
+  }
+  if (releases.length && relVersions[relVersions.length - 1] !== version) fail(`_core/atlas.data.js releases: newest release is ${relVersions[relVersions.length - 1]}, but the script version is ${version}.`);
+  for (const sp of specs) {
+    if (!relVersions.includes(sp.since)) fail(`${sp.name}: since "${sp.since}" is not a release in releases.`);
+    if ((sp.examples || []).length < 2) fail(`${sp.name}: ${(sp.examples || []).length} example(s); ready needs at least two.`);
+  }
+  warnings.push(`releases checked: ${releases.length}; ready bar met by ${specs.length} specifications`);
   warnings.push(`anatomy selectors checked: ${anatomyChecked}`);
   if (specs.some((sp) => (sp.sizes || []).length && !((sp.variants || {})['data-size'] || []).length)) fail('a spec lists sizes but no data-size variant.');
   if (specs.some((sp) => ((sp.variants || {})['data-size'] || []).length && !(sp.sizes || []).length)) fail('a spec declares data-size but lists no sizes.');
@@ -514,6 +538,12 @@ for (const b of brandNames) if (brandOverrides[b].size) contrastPass(b);
 
 // ---------------------------------------------------------------- 9. documents (see buildDocs at the end of this file)
 for (const [p, text] of Object.entries(buildDocs())) write(p, text);
+{
+  const rel = (D.releases || []).slice().reverse();
+  const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const body = rel.map((r) => `## ${r.version} — ${fmt(r.date)}\n\n${r.summary}\n`).join('\n');
+  write('CHANGELOG.md', `# Changelog\n\nEvery release of Atlas Designs, newest first. The build writes this file from \`releases\` in \`_core/atlas.data.js\`: add an entry there and run \`node _core/build.mjs\`.\n\n${body}`);
+}
 
 // ---------------------------------------------------------------- 10. write and report
 write('_core/atlas.css', css);

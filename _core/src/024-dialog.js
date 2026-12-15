@@ -90,7 +90,7 @@ function setupDialog(el, { alert = false, initialFocus } = {}) {
     const reason = escapePressed ? 'escape' : 'outside';
     escapePressed = false;
     if (hook(el, 'escape') === 'block' && reason === 'escape') { e.preventDefault(); return; }
-    const ev = emit(el, 'beforeclose', { reason }, { cancelable: true });
+    const ev = emit(el, 'beforeclose', { reason, source: null }, { cancelable: true }); // escape and outside have no button: the key is always there, empty
     if (ev.defaultPrevented) e.preventDefault(); else el._atlasReason = reason;
   });
   d.listen(el, 'close', () => {

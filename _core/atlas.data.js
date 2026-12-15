@@ -8381,7 +8381,7 @@ window.ATLAS_DATA = {
     }
    ],
    "build": {
-    "intro": "Each fact is written once. `node _core/build.mjs` (Node 22 LTS or later, nothing to install) turns the sources into every place that repeats them, then checks the whole system. `node _core/build.mjs --check` changes nothing and fails if a generated part is stale, which suits a pre-commit hook or CI.\n\nWhat the build does not do: it checks structure and data, not behaviour. A smoke test ships beside it (`node _core/smoke.mjs`, needs Playwright and a real browser): it loads every specification's page in Chromium, Firefox or WebKit and fails on a console error, an uncaught page error, or a route that renders nothing. Run it in CI on every push. It proves the pages load and run; it does not click through component behaviour, and no assistive-technology report ships in this archive. The browser floors are declared rather than lab-tested here. The documentation browser renders its own bundled examples with innerHTML and runs them with new Function, which is safe only for the trusted examples that ship with it: never point it at content you did not author.",
+    "intro": "Each fact is written once. `node _core/build.mjs` (Node 22 LTS or later, nothing to install) turns the sources into every place that repeats them, then checks the whole system. `node _core/build.mjs --check` changes nothing and fails if a generated part is stale, which suits a pre-commit hook or CI. A `since` names the release a specification landed in, and it has to be a release in `releases`; specifications that predate tracking all carry 1.5.0, the release that began the record. The same data writes `CHANGELOG.md`, and `.github/workflows/atlas.yml` runs the build check and the browser smoke test on every push.\n\nWhat the build does not do: it checks structure and data, not behaviour. A smoke test ships beside it (`node _core/smoke.mjs`, needs Playwright and a real browser): it loads every specification's page in Chromium, Firefox or WebKit and fails on a console error, an uncaught page error, or a route that renders nothing. Run it in CI on every push. It proves the pages load and run; it does not click through component behaviour, and no assistive-technology report ships in this archive. The browser floors are declared rather than lab-tested here. The documentation browser renders its own bundled examples with innerHTML and runs them with new Function, which is safe only for the trusted examples that ship with it: never point it at content you did not author.",
     "edit": [
      "_core/primitives.json",
      "_core/semantics.json",
@@ -10538,7 +10538,7 @@ window.ATLAS_DATA = {
   {
    "name": "button",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "button",
@@ -10745,7 +10745,7 @@ window.ATLAS_DATA = {
   {
    "name": "button-group",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "button-group",
@@ -10888,7 +10888,7 @@ window.ATLAS_DATA = {
   {
    "name": "calendar",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "calendar",
@@ -11170,7 +11170,7 @@ window.ATLAS_DATA = {
   {
    "name": "checkbox",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "checkbox",
@@ -11339,7 +11339,7 @@ window.ATLAS_DATA = {
   {
    "name": "color-picker",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "color-picker",
@@ -11645,7 +11645,7 @@ window.ATLAS_DATA = {
   {
    "name": "combobox",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "combobox",
@@ -11982,7 +11982,7 @@ window.ATLAS_DATA = {
   {
    "name": "copy-button",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "copy-button",
@@ -12174,7 +12174,7 @@ window.ATLAS_DATA = {
   {
    "name": "date-picker",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "date-picker",
@@ -12489,7 +12489,7 @@ window.ATLAS_DATA = {
   {
    "name": "date-range",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "date-range",
@@ -12736,7 +12736,7 @@ window.ATLAS_DATA = {
   {
    "name": "error-summary",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "error-summary",
@@ -12897,7 +12897,7 @@ window.ATLAS_DATA = {
   {
    "name": "fab",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "fab",
@@ -13135,7 +13135,7 @@ window.ATLAS_DATA = {
   {
    "name": "field",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "field",
@@ -13366,7 +13366,7 @@ window.ATLAS_DATA = {
   {
    "name": "file-upload",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "file-upload",
@@ -13576,7 +13576,7 @@ window.ATLAS_DATA = {
   {
    "name": "filter-bar",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "filter-bar",
@@ -13808,7 +13808,7 @@ window.ATLAS_DATA = {
   {
    "name": "icon-button",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "icon-button",
@@ -13989,7 +13989,7 @@ window.ATLAS_DATA = {
   {
    "name": "inline-edit",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "inline-edit",
@@ -14289,7 +14289,7 @@ window.ATLAS_DATA = {
   {
    "name": "listbox",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "listbox",
@@ -14505,7 +14505,7 @@ window.ATLAS_DATA = {
   {
    "name": "masked-input",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "masked-input",
@@ -14673,7 +14673,7 @@ window.ATLAS_DATA = {
   {
    "name": "number-field",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "number-field",
@@ -14880,7 +14880,7 @@ window.ATLAS_DATA = {
   {
    "name": "password-field",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "password-field",
@@ -15064,7 +15064,7 @@ window.ATLAS_DATA = {
   {
    "name": "pin-input",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "pin-input",
@@ -15253,7 +15253,7 @@ window.ATLAS_DATA = {
   {
    "name": "radio-group",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "radio-group",
@@ -15426,7 +15426,7 @@ window.ATLAS_DATA = {
   {
    "name": "range-slider",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "range-slider",
@@ -15727,7 +15727,7 @@ window.ATLAS_DATA = {
   {
    "name": "rating",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "rating",
@@ -15952,7 +15952,7 @@ window.ATLAS_DATA = {
   {
    "name": "search-field",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "search-field",
@@ -16157,7 +16157,7 @@ window.ATLAS_DATA = {
   {
    "name": "segmented-control",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "segmented-control",
@@ -16341,7 +16341,7 @@ window.ATLAS_DATA = {
   {
    "name": "select",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "select",
@@ -16559,7 +16559,7 @@ window.ATLAS_DATA = {
   {
    "name": "slider",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "slider",
@@ -16751,7 +16751,7 @@ window.ATLAS_DATA = {
   {
    "name": "split-button",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "split-button",
@@ -16940,7 +16940,7 @@ window.ATLAS_DATA = {
   {
    "name": "switch",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "switch",
@@ -17118,7 +17118,7 @@ window.ATLAS_DATA = {
   {
    "name": "tag-input",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "tag-input",
@@ -17417,7 +17417,7 @@ window.ATLAS_DATA = {
   {
    "name": "text-field",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "text-field",
@@ -17603,7 +17603,7 @@ window.ATLAS_DATA = {
   {
    "name": "textarea",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "textarea",
@@ -17798,7 +17798,7 @@ window.ATLAS_DATA = {
   {
    "name": "time-picker",
    "status": "stable",
-   "since": "0.4.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "time-picker",
@@ -18054,7 +18054,7 @@ window.ATLAS_DATA = {
   {
    "name": "toggle-button",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "toggle-button",
@@ -18211,7 +18211,7 @@ window.ATLAS_DATA = {
   {
    "name": "transfer-list",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "forms",
    "type": "component",
    "cssSection": "transfer-list",
@@ -18509,7 +18509,7 @@ window.ATLAS_DATA = {
   {
    "name": "accordion",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "accordion",
@@ -18665,7 +18665,7 @@ window.ATLAS_DATA = {
   {
    "name": "alert",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "alert",
@@ -18857,7 +18857,7 @@ window.ATLAS_DATA = {
   {
    "name": "alert-dialog",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "alert-dialog",
@@ -19050,7 +19050,7 @@ window.ATLAS_DATA = {
   {
    "name": "banner",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "banner",
@@ -19221,7 +19221,7 @@ window.ATLAS_DATA = {
   {
    "name": "bottom-navigation",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "bottom-navigation",
@@ -19446,7 +19446,7 @@ window.ATLAS_DATA = {
   {
    "name": "bottom-sheet",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "bottom-sheet",
@@ -19723,7 +19723,7 @@ window.ATLAS_DATA = {
   {
    "name": "breadcrumb",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "breadcrumb",
@@ -19856,7 +19856,7 @@ window.ATLAS_DATA = {
   {
    "name": "command-palette",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "command-palette",
@@ -20212,7 +20212,7 @@ window.ATLAS_DATA = {
   {
    "name": "context-menu",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "context-menu",
@@ -20452,7 +20452,7 @@ window.ATLAS_DATA = {
   {
    "name": "dialog",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "dialog",
@@ -20674,7 +20674,7 @@ window.ATLAS_DATA = {
   {
    "name": "disclosure",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "disclosure",
@@ -20811,7 +20811,7 @@ window.ATLAS_DATA = {
   {
    "name": "drawer",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "drawer",
@@ -21010,7 +21010,7 @@ window.ATLAS_DATA = {
   {
    "name": "hover-card",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "hover-card",
@@ -21235,7 +21235,7 @@ window.ATLAS_DATA = {
   {
    "name": "lightbox",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "lightbox",
@@ -21538,7 +21538,7 @@ window.ATLAS_DATA = {
   {
    "name": "link",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "link",
@@ -21675,7 +21675,7 @@ window.ATLAS_DATA = {
   {
    "name": "menu",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "menu",
@@ -21921,7 +21921,7 @@ window.ATLAS_DATA = {
   {
    "name": "menubar",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "menubar",
@@ -22163,7 +22163,7 @@ window.ATLAS_DATA = {
   {
    "name": "meter",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "meter",
@@ -22394,7 +22394,7 @@ window.ATLAS_DATA = {
   {
    "name": "navbar",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "navbar",
@@ -22599,7 +22599,7 @@ window.ATLAS_DATA = {
   {
    "name": "navigation-rail",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "navigation-rail",
@@ -22882,7 +22882,7 @@ window.ATLAS_DATA = {
   {
    "name": "pagination",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "pagination",
@@ -23032,7 +23032,7 @@ window.ATLAS_DATA = {
   {
    "name": "popover",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "popover",
@@ -23154,7 +23154,7 @@ window.ATLAS_DATA = {
     },
     {
      "name": "atlas:close",
-     "detail": "{reason: escape|outside|action|programmatic, source}"
+     "detail": "{reason: escape|outside|action|blur|programmatic, source}"
     }
    ],
    "api": {
@@ -23212,7 +23212,7 @@ window.ATLAS_DATA = {
   {
    "name": "progress",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "progress",
@@ -23376,7 +23376,7 @@ window.ATLAS_DATA = {
   {
    "name": "progress-circle",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "progress-circle",
@@ -23584,7 +23584,7 @@ window.ATLAS_DATA = {
   {
    "name": "sidenav",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "sidenav",
@@ -23778,7 +23778,7 @@ window.ATLAS_DATA = {
   {
    "name": "skeleton",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "skeleton",
@@ -23899,7 +23899,7 @@ window.ATLAS_DATA = {
   {
    "name": "skip-link",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "skip-link",
@@ -24002,7 +24002,7 @@ window.ATLAS_DATA = {
   {
    "name": "spinner",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "spinner",
@@ -24115,7 +24115,7 @@ window.ATLAS_DATA = {
   {
    "name": "stepper",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "stepper",
@@ -24277,7 +24277,7 @@ window.ATLAS_DATA = {
   {
    "name": "tabs",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "tabs",
@@ -24461,7 +24461,7 @@ window.ATLAS_DATA = {
   {
    "name": "toast",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "toast",
@@ -24675,7 +24675,7 @@ window.ATLAS_DATA = {
   {
    "name": "toc",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "toc",
@@ -24907,7 +24907,7 @@ window.ATLAS_DATA = {
   {
    "name": "toggletip",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "toggletip",
@@ -25060,7 +25060,7 @@ window.ATLAS_DATA = {
   {
    "name": "toolbar",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "toolbar",
@@ -25219,7 +25219,7 @@ window.ATLAS_DATA = {
   {
    "name": "tooltip",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "tooltip",
@@ -25370,7 +25370,7 @@ window.ATLAS_DATA = {
   {
    "name": "tour",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "tour",
@@ -25663,7 +25663,7 @@ window.ATLAS_DATA = {
   {
    "name": "tree-view",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "overlays",
    "type": "component",
    "cssSection": "tree-view",
@@ -25870,7 +25870,7 @@ window.ATLAS_DATA = {
   {
    "name": "avatar",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "avatar",
@@ -26021,7 +26021,7 @@ window.ATLAS_DATA = {
   {
    "name": "avatar-group",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "avatar-group",
@@ -26184,7 +26184,7 @@ window.ATLAS_DATA = {
   {
    "name": "badge",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "badge",
@@ -26353,7 +26353,7 @@ window.ATLAS_DATA = {
   {
    "name": "card",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "card",
@@ -26536,7 +26536,7 @@ window.ATLAS_DATA = {
   {
    "name": "carousel",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "carousel",
@@ -26725,7 +26725,7 @@ window.ATLAS_DATA = {
   {
    "name": "chart-frame",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "chart-frame",
@@ -26984,7 +26984,7 @@ window.ATLAS_DATA = {
   {
    "name": "code-block",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "code-block",
@@ -27174,7 +27174,7 @@ window.ATLAS_DATA = {
   {
    "name": "data-grid",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "data-grid",
@@ -27287,7 +27287,7 @@ window.ATLAS_DATA = {
     },
     {
      "name": "atlas:resize",
-     "detail": "{key, value (rem)}"
+     "detail": "{key, value (rem), source: data-grid}"
     }
    ],
    "api": {
@@ -27487,7 +27487,7 @@ window.ATLAS_DATA = {
   {
    "name": "description-list",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "description-list",
@@ -27616,7 +27616,7 @@ window.ATLAS_DATA = {
   {
    "name": "divider",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "divider",
@@ -27730,7 +27730,7 @@ window.ATLAS_DATA = {
   {
    "name": "empty-state",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "empty-state",
@@ -27881,7 +27881,7 @@ window.ATLAS_DATA = {
   {
    "name": "figure",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "figure",
@@ -27999,7 +27999,7 @@ window.ATLAS_DATA = {
   {
    "name": "kbd",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "kbd",
@@ -28183,7 +28183,7 @@ window.ATLAS_DATA = {
   {
    "name": "layout",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "foundation",
    "cssSection": "Layout primitives",
@@ -28431,7 +28431,7 @@ window.ATLAS_DATA = {
   {
    "name": "list",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "list",
@@ -28596,7 +28596,7 @@ window.ATLAS_DATA = {
   {
    "name": "media",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "media",
@@ -28768,7 +28768,7 @@ window.ATLAS_DATA = {
   {
    "name": "page-header",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "page-header",
@@ -28901,7 +28901,7 @@ window.ATLAS_DATA = {
   {
    "name": "prose",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "prose",
@@ -29067,7 +29067,7 @@ window.ATLAS_DATA = {
   {
    "name": "quote",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "quote",
@@ -29209,7 +29209,7 @@ window.ATLAS_DATA = {
   {
    "name": "sparkline",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "sparkline",
@@ -29449,7 +29449,7 @@ window.ATLAS_DATA = {
   {
    "name": "split-pane",
    "status": "stable",
-   "since": "0.5.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "split-pane",
@@ -29669,7 +29669,7 @@ window.ATLAS_DATA = {
   {
    "name": "stat",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "stat",
@@ -29818,7 +29818,7 @@ window.ATLAS_DATA = {
   {
    "name": "table",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "table",
@@ -30079,7 +30079,7 @@ window.ATLAS_DATA = {
   {
    "name": "tag",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "tag",
@@ -30261,7 +30261,7 @@ window.ATLAS_DATA = {
   {
    "name": "text",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "foundation",
    "cssSection": "Base: native HTML elements",
@@ -30569,7 +30569,7 @@ window.ATLAS_DATA = {
   {
    "name": "timeline",
    "status": "stable",
-   "since": "0.3.0",
+   "since": "1.5.0",
    "group": "data",
    "type": "component",
    "cssSection": "timeline",
@@ -30729,5 +30729,77 @@ window.ATLAS_DATA = {
  },
  "brands": [
   "default"
+ ],
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-14",
+   "summary": "First stable release: all 99 specifications promoted, eight CSS and script defects fixed, one import pack and the Figma variable export."
+  },
+  {
+   "version": "1.0.1",
+   "date": "2026-12-14",
+   "summary": "Duplicate ids in the combobox and date-picker examples, Accessibility wording corrected for native elements, missing licence files, and the build no longer leaves a superseded reference file behind."
+  },
+  {
+   "version": "1.0.2",
+   "date": "2026-12-14",
+   "summary": "Sizes and variants reconciled across 24 specifications, two build checks added (a state names a class that exists; a variant is styled or hooked), Node floor moved to 22 LTS."
+  },
+  {
+   "version": "1.0.3",
+   "date": "2026-12-14",
+   "summary": "Eight code findings fixed in the script, including the shared enhancer registering a component that never initialised."
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-14",
+   "summary": "Four components added: footer, coachmark, captcha, affix."
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-12-14",
+   "summary": "Four patterns added: show-more, load-more, datetime, count. The script split into 83 source modules that the build assembles byte-identically."
+  },
+  {
+   "version": "1.2.1",
+   "date": "2026-12-14",
+   "summary": "Meter example given a real accessible name, progress-circle and split-pane setters refuse a non-number, and a build check for id references that resolve to nothing."
+  },
+  {
+   "version": "1.3.0",
+   "date": "2026-12-15",
+   "summary": "A smoke test ships: every specification loaded in a real browser, failing on a console error."
+  },
+  {
+   "version": "1.3.1",
+   "date": "2026-12-15",
+   "summary": "The smoke test was loading the wrong route form and would have passed while testing nothing; it now also fails when a route falls back to Overview."
+  },
+  {
+   "version": "1.3.2",
+   "date": "2026-12-15",
+   "summary": "Inline presentation removed from every example; a component's own custom properties stay, because they are its API."
+  },
+  {
+   "version": "1.4.0",
+   "date": "2026-12-15",
+   "summary": "Responsive pass: bottom-navigation labels wrap instead of truncating at 320, stacked table captions span the card, and the smoke test gained a seven-width gate."
+  },
+  {
+   "version": "1.4.1",
+   "date": "2026-12-15",
+   "summary": "Listbox Ctrl+A guarded: no selection when the list is locked or empty, and an announcement always has an option to name."
+  },
+  {
+   "version": "1.4.2",
+   "date": "2026-12-15",
+   "summary": "Dialog beforeclose always carries source, popover documents its blur close reason, data grid documents the source of its resize event."
+  },
+  {
+   "version": "1.5.0",
+   "date": "2026-12-15",
+   "summary": "Release tracking begins: since dates recorded, a changelog and Git tags per release, guessed deep links say so instead of showing Overview, carousel no longer makes a partly visible slide unreachable, and the build enforces the ready bar."
+  }
  ]
 };
