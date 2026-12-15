@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.5.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.5.1: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -599,7 +599,7 @@
     --atlas-color-text-secondary: var(--atlas-color-moon-800);
     --atlas-color-text-tertiary: var(--atlas-color-moon-700);
     --atlas-color-text-placeholder: var(--atlas-color-moon-700);
-    --atlas-color-text-disabled: var(--atlas-color-moon-400);
+    --atlas-color-text-disabled: var(--atlas-color-moon-600);
     --atlas-color-text-inverse: var(--atlas-color-white);
     --atlas-color-text-on-nav: var(--atlas-color-white);
     --atlas-color-text-on-nav-muted: var(--atlas-color-moon-100);
@@ -800,7 +800,7 @@
     --atlas-color-text-secondary: var(--atlas-color-moon-200);
     --atlas-color-text-tertiary: var(--atlas-color-moon-300);
     --atlas-color-text-placeholder: var(--atlas-color-moon-400);
-    --atlas-color-text-disabled: var(--atlas-color-moon-600);
+    --atlas-color-text-disabled: var(--atlas-color-moon-400);
     --atlas-color-text-inverse: var(--atlas-color-moon-1050);
     --atlas-color-text-on-nav: var(--atlas-color-white);
     --atlas-color-text-on-nav-muted: var(--atlas-color-moon-200);
@@ -857,7 +857,7 @@
     --atlas-color-action-danger-bg-active: var(--atlas-color-error-100);
     --atlas-color-action-danger-text: var(--atlas-color-moon-1050);
     --atlas-color-action-disabled-bg: var(--atlas-color-moon-800);
-    --atlas-color-action-disabled-text: var(--atlas-color-moon-500);
+    --atlas-color-action-disabled-text: var(--atlas-color-moon-400);
     --atlas-color-action-neutral-bg: var(--atlas-color-moon-1000);
     --atlas-color-action-neutral-bg-hover: var(--atlas-color-moon-800);
     --atlas-color-action-neutral-bg-active: var(--atlas-color-moon-700);
@@ -1002,7 +1002,7 @@
       --atlas-color-text-secondary: var(--atlas-color-moon-200);
       --atlas-color-text-tertiary: var(--atlas-color-moon-300);
       --atlas-color-text-placeholder: var(--atlas-color-moon-400);
-      --atlas-color-text-disabled: var(--atlas-color-moon-600);
+      --atlas-color-text-disabled: var(--atlas-color-moon-400);
       --atlas-color-text-inverse: var(--atlas-color-moon-1050);
       --atlas-color-text-on-nav: var(--atlas-color-white);
       --atlas-color-text-on-nav-muted: var(--atlas-color-moon-200);
@@ -1059,7 +1059,7 @@
       --atlas-color-action-danger-bg-active: var(--atlas-color-error-100);
       --atlas-color-action-danger-text: var(--atlas-color-moon-1050);
       --atlas-color-action-disabled-bg: var(--atlas-color-moon-800);
-      --atlas-color-action-disabled-text: var(--atlas-color-moon-500);
+      --atlas-color-action-disabled-text: var(--atlas-color-moon-400);
       --atlas-color-action-neutral-bg: var(--atlas-color-moon-1000);
       --atlas-color-action-neutral-bg-hover: var(--atlas-color-moon-800);
       --atlas-color-action-neutral-bg-active: var(--atlas-color-moon-700);
@@ -10892,6 +10892,9 @@
     margin: 0 0 var(--atlas-density-space-1);
     font-size: var(--atlas-text-body-lg-size);
     line-height: var(--atlas-text-body-lg-line-height);
+    /* A heading carries the body text colour from Base, which on this inverse surface is invisible (1.00:1).
+       The bubble already sets its own ink, so the title inherits it. */
+    color: inherit;
   }
   .atlas-coachmark__body { margin: 0; font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
   .atlas-coachmark__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-3); }

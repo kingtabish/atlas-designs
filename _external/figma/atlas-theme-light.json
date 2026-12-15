@@ -1375,7 +1375,7 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/moon/600}",
     "$description": "Disabled text. Exempt from contrast rules."
    },
    "inverse": {

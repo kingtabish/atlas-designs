@@ -1375,7 +1375,7 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/600}",
+    "$value": "{color/moon/400}",
     "$description": "Disabled text. Exempt from contrast rules."
    },
    "inverse": {
@@ -1671,7 +1671,7 @@
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/500}",
+     "$value": "{color/moon/400}",
      "$description": "Text on action.disabled.bg. Exempt from contrast rules."
     }
    },

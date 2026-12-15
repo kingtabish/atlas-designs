@@ -4855,11 +4855,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.400"
+     "color.moon.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.600"
+     "color.moon.400"
     ]
    }
   },
@@ -5771,7 +5771,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.500"
+     "color.moon.400"
     ]
    }
   },
@@ -9046,6 +9046,26 @@ window.ATLAS_DATA = {
     "fg": "color.border.input",
     "bg": "color.bg.surface",
     "min": 3
+   },
+   {
+    "fg": "color.text.disabled",
+    "bg": "color.bg.canvas",
+    "min": 3
+   },
+   {
+    "fg": "color.text.disabled",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.text.disabled",
+    "bg": "color.bg.disabled",
+    "min": 3
+   },
+   {
+    "fg": "color.action.disabled.text",
+    "bg": "color.action.disabled.bg",
+    "min": 3
    }
   ],
   "pages": {
@@ -10209,7 +10229,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Pointing down at a control",
-     "html": "<div class=\"atlas-coachmark\" data-placement=\"bottom\" role=\"dialog\" aria-labelledby=\"cm1-title\" aria-describedby=\"cm1-body\">\n  <span class=\"atlas-coachmark__arrow\" aria-hidden=\"true\"></span>\n  <p class=\"atlas-coachmark__step\">Step 1 of 3</p>\n  <h3 class=\"atlas-coachmark__title\" id=\"cm1-title\">Set a monthly limit</h3>\n  <p class=\"atlas-coachmark__body\" id=\"cm1-body\">Cap what leaves this account each month. You can change it whenever you like.</p>\n  <div class=\"atlas-coachmark__actions\">\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Skip</button>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Next</button>\n  </div>\n</div>"
+     "html": "<div class=\"atlas-coachmark\" data-placement=\"bottom\" role=\"dialog\" aria-labelledby=\"cm1-title\" aria-describedby=\"cm1-body\">\n  <span class=\"atlas-coachmark__arrow\" aria-hidden=\"true\"></span>\n  <p class=\"atlas-coachmark__step\">Step 1 of 3</p>\n  <h3 class=\"atlas-coachmark__title\" id=\"cm1-title\">Set a monthly limit</h3>\n  <p class=\"atlas-coachmark__body\" id=\"cm1-body\">Cap what leaves this account each month. You can change it whenever you like.</p>\n  <div class=\"atlas-coachmark__actions\">\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Skip</button>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Next</button>\n  </div>\n</div>"
     },
     {
      "title": "Pointing up, last step",
@@ -30800,6 +30820,11 @@ window.ATLAS_DATA = {
    "version": "1.5.0",
    "date": "2026-12-15",
    "summary": "Release tracking begins: since dates recorded, a changelog and Git tags per release, guessed deep links say so instead of showing Overview, carousel no longer makes a partly visible slide unreachable, and the build enforces the ready bar."
+  },
+  {
+   "version": "1.5.1",
+   "date": "2026-12-15",
+   "summary": "Coachmark title inherited the page ink on its inverse surface (1.00:1, invisible) and its example used a ghost button that measured 1.63; disabled text raised to 3:1 or better in both themes, with four disabled pairs now held by the build."
   }
  ]
 };

@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.5.1 — 15 Dec 2026
+
+Coachmark title inherited the page ink on its inverse surface (1.00:1, invisible) and its example used a ghost button that measured 1.63; disabled text raised to 3:1 or better in both themes, with four disabled pairs now held by the build.
+
 ## 1.5.0 — 15 Dec 2026
 
 Release tracking begins: since dates recorded, a changelog and Git tags per release, guessed deep links say so instead of showing Overview, carousel no longer makes a partly visible slide unreachable, and the build enforces the ready bar.

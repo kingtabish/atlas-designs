@@ -1982,13 +1982,13 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.moon.400}",
+    "$value": "{color.moon.600}",
     "$description": "Disabled text. Exempt from contrast rules.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-disabled",
       "modes": {
-       "dark": "{color.moon.600}"
+       "dark": "{color.moon.400}"
       }
      }
     }
@@ -2731,7 +2731,7 @@
       "atlas": {
        "cssVar": "--atlas-color-action-disabled-text",
        "modes": {
-        "dark": "{color.moon.500}"
+        "dark": "{color.moon.400}"
        }
       }
      }
