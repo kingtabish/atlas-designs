@@ -30,6 +30,27 @@
   .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-text-caption-size); }
   .ds-main { padding: var(--atlas-space-8) var(--atlas-space-8) var(--atlas-space-16); min-width: 0; max-width: 72rem; }
   .ds-main h1 { margin: 0 0 var(--atlas-space-2); }
+  /* Preview scaffolding. These classes exist only in this documentation browser, so an example that needs a
+     positioned stage, a visible box or a narrower column shows it without an inline style. They are not Atlas
+     classes: drop the wrapper when you copy an example into an app. */
+  .ds-box { border: var(--atlas-border-width-thin) dashed var(--atlas-color-border-strong); background: var(--atlas-color-bg-surface); }
+  .ds-stage { position: relative; overflow: hidden; }
+  .ds-stage[data-row] { display: flex; }
+  .ds-stage[data-scroll] { overflow: auto; }
+  .ds-stage[data-h="10"] { block-size: 10rem; }
+  .ds-stage[data-h="12"] { block-size: 12rem; }
+  .ds-stage[data-h="16"] { block-size: 16rem; }
+  .ds-stage[data-h="22"] { block-size: 22rem; }
+  .ds-stage[data-h="24"] { block-size: 24rem; }
+  .ds-stage[data-h="60vh"] { block-size: 60vh; }
+  .ds-pad { padding: var(--atlas-space-4); }
+  .ds-pad-3 { padding: var(--atlas-space-3); }
+  .ds-panel { padding: var(--atlas-space-3); border-radius: var(--atlas-radius-md); }
+  .ds-plain-list { padding: 0; list-style: none; }
+  .ds-narrow { max-inline-size: 20rem; }
+  .ds-narrow-wide { max-inline-size: 40rem; }
+  .ds-flush { margin-block: 0; }
+  .ds-card-pad { padding: var(--atlas-space-4) var(--atlas-density-control-padding-x) var(--atlas-space-2); }
   .ds-lead { color: var(--atlas-color-text-secondary); max-width: 48rem; margin: 0 0 var(--atlas-space-6); }
   .ds-main h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
   .ds-main h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }

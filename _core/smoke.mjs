@@ -81,14 +81,25 @@ page.on('pageerror', (e) => notes.push({ kind: 'pageerror', text: String((e && e
 
 for (const route of routes) {
   notes.length = 0;
-  await page.goto(`${base}#${route}`, { waitUntil: 'load' });
+  // The docs browser routes a component page as #c/<name>. A bare #<name> silently falls back to
+  // Overview, which would make every route pass without testing anything.
+  await page.goto(`${base}#c/${route}`, { waitUntil: 'load' });
   // The browser renders the route after load; give it a frame to settle before reading.
   await page.waitForTimeout(120);
   const rendered = await page.evaluate(() => {
     const main = document.querySelector('main') || document.body;
-    return { text: (main.textContent || '').trim().length, h: main.querySelectorAll('h1, h2, h3').length };
+    return {
+      text: (main.textContent || '').trim().length,
+      title: (document.title || '').trim(),
+      hash: location.hash,
+    };
   });
   if (!rendered.text) notes.push({ kind: 'empty', text: 'the route rendered no text' });
+  // A route that falls back to Overview rendered fine, so only the title and the hash catch it.
+  if (/^overview\b/i.test(rendered.title) && route !== 'overview') {
+    notes.push({ kind: 'fallback', text: `the route opened Overview instead of the ${route} specification` });
+  }
+  if (rendered.hash !== `#c/${route}`) notes.push({ kind: 'route', text: `landed on ${rendered.hash || '(no hash)'}` });
   if (notes.length) {
     failures += 1;
     console.log(`FAIL ${route}`);
