@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Atlas Designs 1.11.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.12.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
    Project changes go in _custom/custom.css (loaded after this file), never here.
    Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
 
-   116 component sections cover 118 specifications: every component has its own section, and the two
-   foundations (text, layout) live in Base and Layout primitives. The one !important (section 4, Reset) keeps the native
-   hidden attribute winning; nothing else may use !important.
+   116 component sections cover 116 components: every component has its own section, and the two
+   foundations (text, layout) live in Base and Layout primitives. A template owns no section of its own:
+   it is a screen composed from both, so it adds none. The one !important (section 4, Reset) keeps the
+   native hidden attribute winning; nothing else may use !important.
 
    Contents
      1. Cascade layers

@@ -223,8 +223,8 @@
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
     return `<h1>Atlas Designs</h1><p class="ds-lead">Version ${esc(D.version)}. ${md(PAGES[0].lead)}</p>
-      <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value">${v}</dd></dl>`).join('')}</div>
-      <p class="atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout). Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections.</p>
+      <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value">${v}</dd></dl>`).join('')}</div>
+      <p class="atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
       <h2 class="atlas-type-h3">Your first page in 30 minutes</h2>
       <ol>${G.start.map((x) => `<li><span class="atlas-type-h6">${esc(x.title)}.</span> ${md(x.text)}</li>`).join('')}</ol>
       <h2 class="atlas-type-h3">Quick start</h2>
@@ -232,7 +232,7 @@
 <link rel="stylesheet" href="_custom/custom.css">
 <script src="_core/atlas.js"><\/script>`)}</code></pre>
       <h2 class="atlas-type-h3">Groups</h2>
-      ${table(['Group', 'Components', 'Foundations'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; return `<tr><td><a href="#c/${S.find((s) => s.group === g).name}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td></tr>`; }))}
+      ${table(['Group', 'Components', 'Foundations', 'Templates'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; return `<tr><td><a href="#c/${S.find((s) => s.group === g).name}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td><td>${c('template')}</td></tr>`; }))}
       <h2 class="atlas-type-h3">JavaScript API</h2><p><code>window.Atlas</code>, set by <code>_core/atlas.js</code>.</p>
       ${table(['Name', 'Use', 'What it does'], G.api.map((a) => `<tr><td><code>${esc(a.name)}</code></td><td><code>${esc(a.use)}</code></td><td>${md(a.text.replace('X.Y.Z', D.version))}</td></tr>`))}
       <h2 class="atlas-type-h3">The folder</h2>
@@ -282,7 +282,7 @@
 
   // ---------------------------------------------------------------- guide pages (content from D.guides)
   const varOf = (id) => '--atlas-' + id.replace(/\./g, '-');
-  const counts = { primitiveTokens: T.filter((t) => t.l === 'primitive').length, semanticTokens: T.filter((t) => t.l === 'semantic').length, component: S.filter((s) => s.type === 'component').length };
+  const counts = { primitiveTokens: T.filter((t) => t.l === 'primitive').length, semanticTokens: T.filter((t) => t.l === 'semantic').length, component: S.filter((s) => s.type === 'component').length, template: S.filter((s) => s.type === 'template').length };
   const arrow = '<span class="ds-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
   P.architecture = () => {
     const A = G.architecture, B = A.build;
@@ -315,6 +315,18 @@
         <p class="atlas-type-body-sm"><span class="atlas-type-label">Built from</span> ${link(b.spec)}</p>
       </div></div>`).join('')}</div>
       <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${B.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ol>`;
+  };
+  P.templates = () => {
+    const TE = G.templates;
+    const list = S.filter((s) => s.type === 'template');
+    return `${head('templates')}
+      <p>${md(TE.intro)}</p>
+      <h2 class="atlas-type-h3">A template, a component and a page</h2>
+      ${table(['Kind', 'What it is', 'Who owns it', 'Example'], TE.difference.map((d) => `<tr><td>${esc(d.kind)}</td><td>${md(d.what)}</td><td>${md(d.who)}</td><td>${md(d.example)}</td></tr>`))}
+      <h2 class="atlas-type-h3">The templates in this release</h2>
+      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} specs it uses · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
+      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${TE.rules.map((r) => `<li>${md(r)}</li>`).join('')}</ol>
+      <h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${TE.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ul>`;
   };
   P.authentication = () => {
     const A = G.authentication;
@@ -377,7 +389,8 @@
     const gLabel = (D.groups.find(([g]) => g === s.group) || [])[1];
     const a = s.a11y || {}, api = s.api || {}, dd = s.doDont || {}, ai = s.ai || {};
     let h = `<p class="atlas-type-overline atlas-color-tertiary">${esc(gLabel)}</p><h1>${esc(title(s.name))}</h1><p class="ds-lead">${esc(s.description)}</p>
-      <div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">CSS: ${esc(s.cssSection)}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>`;
+      <div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">${s.cssSection ? `CSS: ${esc(s.cssSection)}` : `Uses ${s.uses.length} specs`}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>`;
+    if (s.uses && s.uses.length) h += `<p class="atlas-type-body-sm"><span class="atlas-type-label">Built from</span> ${s.uses.map((u) => (S.find((x) => x.name === u) ? `<a href="#c/${esc(u)}">${esc(title(u))}</a>` : esc(u))).join(', ')}</p>`;
     if (ai.whenToUse || ai.whenNotToUse) h += `<div class="ds-cols">${ai.whenToUse ? `<div class="ds-card"><p class="atlas-type-h6">Use for</p><p>${esc(ai.whenToUse)}</p></div>` : ''}${ai.whenNotToUse ? `<div class="ds-card"><p class="atlas-type-h6">Not for</p><p>${esc(ai.whenNotToUse)}</p></div>` : ''}</div>`;
     h += `<h2 class="atlas-type-h3">Examples</h2>` + exHtml(s.examples);
     h += `<h2 class="atlas-type-h3">Anatomy</h2>` + table(['Part', 'Selector', 'Element', 'Required'], (s.anatomy || []).map((p) => `<tr><td>${esc(p.part)}</td><td><code>${esc(p.selector)}</code></td><td><code>${esc(p.el || '')}</code></td><td>${p.required ? 'Yes' : 'No'}</td></tr>`));

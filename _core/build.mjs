@@ -242,7 +242,7 @@ function cssBanners(text) { return [...text.matchAll(BANNER)].map((m) => ({ n: +
 // component section titles carry their group label from atlas.data.js
 {
   const label = Object.fromEntries((D.groups || []).map(([g, l]) => [g, l]));
-  const groupOf = Object.fromEntries((D.specs || []).map((s) => [s.cssSection, s.group]));
+  const groupOf = Object.fromEntries((D.specs || []).filter((s) => s.cssSection).map((s) => [s.cssSection, s.group]));
   css = css.replace(BANNER, (m0, num, t) => { const m = t.match(/^Component: ([\w-]+) \(([^)]*)\)$/); return m && label[groupOf[m[1]]] ? m0.replace(t, `Component: ${m[1]} (${label[groupOf[m[1]]]})`) : m0; });
 }
 // renumber the sections and rewrite the contents list
@@ -831,10 +831,26 @@ for (const s of specs) {
   const w = `_core/atlas.data.js spec "${s.name}"`;
   if (seen.has(s.name)) fail(`${w}: name used twice.`);
   seen.add(s.name);
-  for (const k of ['name', 'status', 'since', 'group', 'type', 'cssSection', 'description']) if (!s[k]) fail(`${w}: "${k}" is missing.`);
-  if (!['component', 'foundation'].includes(s.type)) fail(`${w}: type must be component or foundation.`);
-  if (s.cssSection && !cssSectionOf(s.cssSection)) fail(`${w}: cssSection "${s.cssSection}" has no section in _core/atlas.css.`);
-  if (s.type === 'foundation' ? !/^(Base|Layout)/.test(s.cssSection) : s.cssSection !== s.name) fail(`${w}: cssSection must be ${s.type === 'foundation' ? '"Base: native HTML elements" or "Layout primitives"' : `"${s.name}"`}.`);
+  for (const k of ['name', 'status', 'since', 'group', 'type', 'description']) if (!s[k]) fail(`${w}: "${k}" is missing.`);
+  if (!['component', 'foundation', 'template'].includes(s.type)) fail(`${w}: type must be component, foundation or template.`);
+  // A template is a screen composed of components and semantic tokens, so it owns no styles of its own:
+  // cssSection is null and the two section checks below are skipped for templates only, with this comment.
+  // Everything else on the ready bar (anatomy, states, two examples, since) still applies to a template.
+  if (s.type !== 'template') {
+    if (!s.cssSection) fail(`${w}: "cssSection" is missing.`);
+    if (s.cssSection && !cssSectionOf(s.cssSection)) fail(`${w}: cssSection "${s.cssSection}" has no section in _core/atlas.css.`);
+    if (s.type === 'foundation' ? !/^(Base|Layout)/.test(s.cssSection) : s.cssSection !== s.name) fail(`${w}: cssSection must be ${s.type === 'foundation' ? '"Base: native HTML elements" or "Layout primitives"' : `"${s.name}"`}.`);
+  }
+  // A template declares what it is built from: `uses` names the component and foundation specs it composes,
+  // and every name must be a real spec. That is the check that stops a template drifting away from the system.
+  if (s.type === 'template') {
+    if (!Array.isArray(s.uses) || !s.uses.length) fail(`${w}: a template must list the specs it composes in "uses".`);
+    else for (const u of s.uses) {
+      if (!specNames.has(u)) fail(`${w}: uses "${u}", which is not a spec.`);
+      else if (u === s.name) fail(`${w}: uses itself.`);
+      else if ((specs.find((x) => x.name === u) || {}).type === 'template') fail(`${w}: uses the template "${u}". A template is composed of components and foundations; several templates make a page.`);
+    }
+  } else if (s.uses) fail(`${w}: "uses" is for templates only.`);
   if (D.groups && !D.groups.some(([g]) => g === s.group)) fail(`${w}: group "${s.group}" is not in groups.`);
   if (s.jsEnhancer && !jsTitles.includes(s.jsEnhancer)) fail(`${w}: jsEnhancer "${s.jsEnhancer}" has no section in _core/atlas.js.`);
   if (!s.jsEnhancer && jsTitles.includes(s.name)) fail(`${w}: _core/atlas.js has a section for it but jsEnhancer is null.`);
@@ -870,6 +886,7 @@ D.registry = D.registry || {};
 D.registry.counts = {
   component: specs.filter((s) => s.type === 'component').length,
   foundation: specs.filter((s) => s.type === 'foundation').length,
+  template: specs.filter((s) => s.type === 'template').length,
   total: specs.length,
   cssSections: [...cssTitles].filter((t) => t.startsWith('Component: ')).length,
   jsEnhancers: specs.filter((s) => s.jsEnhancer).length,
@@ -878,8 +895,8 @@ D.registry.counts = {
 };
 {
   const c = D.registry.counts;
-  css = css.replace(/\d+ component sections cover \d+ specifications/, `${c.cssSections} component sections cover ${c.total} specifications`);
-  js = js.replace(/\(\d+ of \d+ specifications\)/, `(${c.jsEnhancers} of ${c.total} specifications)`);
+  css = css.replace(/\d+ component sections cover \d+ components/, `${c.cssSections} component sections cover ${c.component} components`);
+  js = js.replace(/\(\d+ of \d+ components\)/, `(${c.jsEnhancers} of ${c.component} components)`);
 }
 
 const cmpVersion = (a, b) => {
@@ -1150,10 +1167,10 @@ Events are \`atlas:<name>\` on the component root or \`document\` (open, close, 
 
 Every specification belongs to one group, and has one type. The JavaScript for newer components lives in the \`Atlas.extended\` namespace whatever their group.
 
-| Group | Id | Components | Foundations |
-|---|---|---|---|
-${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g && x.type === k).length; return `| ${l} | \`${g}\` | ${n('component')} | ${n('foundation')} |`; }).join('\n')}
-| **All** | | **${c.component}** | **${c.foundation}** |
+| Group | Id | Components | Foundations | Templates |
+|---|---|---|---|---|
+${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g && x.type === k).length; return `| ${l} | \`${g}\` | ${n('component')} | ${n('foundation')} | ${n('template')} |`; }).join('\n')}
+| **All** | | **${c.component}** | **${c.foundation}** | **${c.template}** |
 
 ### The folder
 
@@ -1429,7 +1446,10 @@ ${G.utilitiesNote}`;
       const R = [`#### ${s.name}`, '', `${s.description} [See it live](${L.index}#c/${s.name}).`, ''];
       if (s.ai?.whenToUse) R.push(`- **Use for:** ${s.ai.whenToUse}`);
       if (s.ai?.whenNotToUse) R.push(`- **Not for:** ${s.ai.whenNotToUse}`);
-      R.push(`- **Type:** ${s.type}. **CSS section:** \`${s.cssSection}\`. **JS enhancer:** ${s.jsEnhancer ? `\`${s.jsEnhancer}\`` : 'none (CSS-only or native)'}. **Native base:** ${s.native}. **Status:** ${s.status}.`);
+      // A template owns no CSS section: it is composed of the specs in `uses`, which the build checks.
+      const cssWhere = s.cssSection ? `\`${s.cssSection}\`` : 'none: composed from the specs it uses';
+      R.push(`- **Type:** ${s.type}. **CSS section:** ${cssWhere}. **JS enhancer:** ${s.jsEnhancer ? `\`${s.jsEnhancer}\`` : 'none (CSS-only or native)'}. **Native base:** ${s.native}. **Status:** ${s.status}.`);
+      if (s.uses?.length) R.push(`- **Uses:** ${s.uses.map((u) => `\`${u}\``).join(', ')}`);
       const parts = (s.anatomy || []).map((a) => `\`${a.selector}\`${a.required ? '' : ' (optional)'}`);
       if (parts.length) R.push(`- **Anatomy:** ${parts.join(', ')}`);
       if (s.variants) R.push(`- **Variants:** ${Object.entries(s.variants).map(([k, v]) => `\`${k}\` ${v.join(' / ')}`).join('; ')}`);
@@ -1442,15 +1462,51 @@ ${G.utilitiesNote}`;
       if (s.doDont?.dont?.length) R.push(`- **Don't:** ${s.doDont.dont.join('; ')}`);
       if (s.ai?.usageHints?.length) R.push(`- **Notes:** ${s.ai.usageHints.map((x) => x.replace(/[.:]?\s*$/, '.')).join(' ')}`);
       if (s.related?.length) R.push(`- **Related:** ${s.related.join(', ')}`);
-      const ex = s.examples?.[0];
-      if (ex) R.push('', `${ex.title}:`, '', '```html', ex.html.trim(), '```');
+      // A template's second example is its right-to-left proof, so every template example is carried here.
+      // A component keeps to its canonical example; the rest are live in index.html.
+      const exs = s.type === 'template' ? s.examples || [] : (s.examples || []).slice(0, 1);
+      for (const ex of exs) R.push('', `${ex.title}:`, '', '```html', ex.html.trim(), '```');
       return R.join('\n');
     };
+    const ofType = (g, k) => specs.filter((s) => s.group === g && s.type === k);
     return `Copy the markup, then change only text, values and ids. Every entry in \`_core/atlas.data.js\` has further examples, and \`index.html\` shows them live.
 
-Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}) or \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`). It also names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${c.foundation} foundations live in the Base and Layout primitives sections, so ${c.cssSections} + ${c.foundation} = ${c.total}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.total}. The rest are CSS-only or native HTML by design.
+Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}), \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`), or \`template\` (a whole screen composed of the other two, ${nType('template')}). A component names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${c.foundation} foundations live in the Base and Layout primitives sections, so ${c.cssSections} + ${c.foundation} = ${c.component}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.component}. The rest are CSS-only or native HTML by design. A template owns no section of its own; it declares \`uses\`, the specs it is built from, and the build checks every name.
 
-${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) => { const l = specs.filter((s) => s.group === g); return `### ${GROUPS[g]} (${l.length})\n\n${l.map(block).join('\n\n')}`; }).join('\n\n')}`;
+${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type === 'component')).map((g) => { const l = ofType(g, 'component'); return `### ${GROUPS[g]} (${l.length})\n\n${l.map(block).join('\n\n')}`; }).join('\n\n')}
+
+### Templates (${nType('template')})
+
+Screens, not elements: each one is components arranged with the layout primitives and semantic tokens, and its \`uses\` list is checked by the build against the specs it names.
+
+${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
+  };
+
+  S.templates = (L) => {
+    const T = G.templates;
+    const list = specs.filter((s) => s.type === 'template');
+    return `${T.intro}
+
+### A template, a component and a page
+
+| Kind | What it is | Who owns it | Example |
+|---|---|---|---|
+${T.difference.map((d) => `| ${d.kind} | ${cell(d.what)} | ${cell(d.who)} | ${cell(d.example)} |`).join('\n')}
+
+### Rules
+
+${T.rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+### Notes
+
+${T.notes.map((n) => `- ${n}`).join('\n')}
+
+### The templates in this release (${list.length})
+
+| Template | Uses | Examples | Since |
+|---|---|---|---|
+${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `\`${u}\``).join(', ')} | ${s.examples.length} | ${s.since} |`).join('\n')}
+`;
   };
 
   // ---------------------------------------------------------------- assemble
@@ -1498,23 +1554,27 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       target[t.cssVar] = Object.keys(rest).length ? [base, rest] : base;
     }
     const comp = (sp) => {
-      const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : ''}`, line(sp.description)];
+      const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : sp.type === 'template' ? ' (template)' : ''}`, line(sp.description)];
+      if (sp.uses && sp.uses.length) o.push(`Uses: ${sp.uses.join(', ')}`);
       const v = Object.entries(sp.variants || {}).map(([k, a]) => `\`${k}\`: ${a.join(' ')}`);
       if (v.length) o.push(`Variants: ${v.join(' · ')}`);
       if ((sp.sizes || []).length) o.push(`Sizes: ${sp.sizes.join(', ')}`);
       if (sp.ai && sp.ai.whenToUse) o.push(`Use for: ${line(sp.ai.whenToUse)}`);
       if (sp.ai && sp.ai.whenNotToUse) o.push(`Not for: ${line(sp.ai.whenNotToUse)}`);
-      o.push('```html', (sp.examples && sp.examples[0] && sp.examples[0].html) || '', '```');
+      // A template ships its left-to-right and right-to-left examples both: the Arabic one is part of the spec.
+      const exs = sp.type === 'template' ? sp.examples || [] : (sp.examples || []).slice(0, 1);
+      for (const ex of exs) o.push('```html', ex.html, '```');
       if (sp.keyboard && sp.keyboard.length) o.push(`Keyboard: ${sp.keyboard.map((k) => `${k.keys}: ${line(k.action)}`).join('; ')}`);
       if (sp.states && sp.states.length) o.push(`States: ${sp.states.map((x) => `${x.name} (${line(x.how)})`).join('; ')}`);
       o.push(sp.js && sp.js !== 'none' ? `JavaScript: ${sp.js}` : 'JavaScript: none needed');
       return o.join('\n');
     };
-    const groups = D.groups.map(([gid, label]) => {
+    const groups = D.groups.filter(([gid]) => specs.some((x) => x.group === gid && x.type === 'component')).map(([gid, label]) => {
       const list = specs.filter((x) => x.group === gid && x.type === 'component');
       return `## ${label} (${list.length})\n\n${list.map(comp).join('\n\n')}`;
     }).join('\n\n');
     const foundations = specs.filter((x) => x.type === 'foundation');
+    const templates = specs.filter((x) => x.type === 'template');
     const page = [
       '<!doctype html>',
       `<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">`,
@@ -1548,7 +1608,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
     return [
       `${GEN2}# Atlas Designs ${version}: import pack`,
       '',
-      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components and ${c.foundation} foundations) of Atlas Designs ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
+      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Designs ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
       '',
       '## The page',
       '',
@@ -1582,6 +1642,12 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
       '',
       foundations.map(comp).join('\n\n'),
       '',
+      `## Templates (${templates.length})`,
+      '',
+      'Screens, not elements. Each one is components arranged with the layout primitives and tokens, and it lists in `Uses` the specs the build checks it against. A page is several templates; a template is the unit to reach for first.',
+      '',
+      templates.map(comp).join('\n\n'),
+      '',
     ].join('\n');
   };
 
@@ -1592,7 +1658,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
   const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
   const DOCS = [
     ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules'].map(sec)],
-    ['components', 'Components', 'Which component to use, how to use it well, the banking building blocks, the authentication patterns a bank screen needs, and every component with its markup.', [...['choosing', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
+    ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode.', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
