@@ -1,0 +1,110 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "JO",
+  "name": "Jordan",
+  "count": 12,
+  "source": {
+    "name": "ISO 3166-2:JO, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:JO",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: the districts (liwa) inside the governorates have no ISO 3166-2 codes.",
+  "states": [
+    {
+      "code": "JO-AJ",
+      "name": "'Ajlun",
+      "local": "عجلون",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-AQ",
+      "name": "Aqaba",
+      "local": "العقبة",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-AM",
+      "name": "Amman",
+      "local": "العاصمة",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-BA",
+      "name": "Al Balqa'",
+      "local": "البلقاء",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-KA",
+      "name": "Al Karak",
+      "local": "الكرك",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-MA",
+      "name": "Al Mafraq",
+      "local": "المفرق",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-AT",
+      "name": "At Tafilah",
+      "local": "الطفيلة",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-AZ",
+      "name": "Az Zarqa'",
+      "local": "الزرقاء",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-IR",
+      "name": "Irbid",
+      "local": "إربد",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-JA",
+      "name": "Jarash",
+      "local": "جرش",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-MN",
+      "name": "Ma'an",
+      "local": "معان",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    },
+    {
+      "code": "JO-MD",
+      "name": "Madaba",
+      "local": "مادبا",
+      "localLang": "ar",
+      "parent": "JO",
+      "kind": "governorate"
+    }
+  ]
+}

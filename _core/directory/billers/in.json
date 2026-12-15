@@ -1,0 +1,92 @@
+{
+ "$shape": "atlas-directory/1",
+ "kind": "billers",
+ "country": "IN",
+ "note": "Sample data shaped like a biller directory. Names are real companies; every reference and account below is invented and must be replaced before use. The row itself is the biller-row component; this file is only the catalogue.",
+ "billers": [
+  {
+   "id": "IN-B1",
+   "name": "BESCOM",
+   "legalName": "Bangalore Electricity Supply Company",
+   "category": "utility",
+   "billerCode": "BES-100234567",
+   "accountLabel": "Consumer number",
+   "account": "000123456789",
+   "logo": null,
+   "logoAlt": "BESCOM logo",
+   "initials": "BE",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "IN-B2",
+   "name": "Airtel",
+   "legalName": "Bharti Airtel postpaid",
+   "category": "telecom",
+   "billerCode": "AIR-9820112233",
+   "accountLabel": "Customer ID",
+   "account": "000234567890",
+   "logo": null,
+   "logoAlt": "Airtel logo",
+   "initials": "AI",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "IN-B3",
+   "name": "Jio",
+   "legalName": "Reliance Jio postpaid",
+   "category": "telecom",
+   "billerCode": "JIO-9930044556",
+   "accountLabel": "Customer ID",
+   "account": "000345678901",
+   "logo": null,
+   "logoAlt": "Jio logo",
+   "initials": "JI",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "IN-B4",
+   "name": "Mahanagar Gas",
+   "legalName": "Mahanagar Gas Limited",
+   "category": "utility",
+   "billerCode": "MGL-44710099",
+   "accountLabel": "Consumer number",
+   "account": "000456789012",
+   "logo": null,
+   "logoAlt": "Mahanagar Gas logo",
+   "initials": "MA",
+   "savedByUser": false,
+   "favourite": false
+  },
+  {
+   "id": "IN-B5",
+   "name": "LIC",
+   "legalName": "Life Insurance Corporation of India",
+   "category": "insurance",
+   "billerCode": "LIC-88120043",
+   "accountLabel": "Customer ID",
+   "account": "000567890123",
+   "logo": null,
+   "logoAlt": "LIC logo",
+   "initials": "LI",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "IN-B6",
+   "name": "Tata Power",
+   "legalName": "Tata Power Delhi Distribution",
+   "category": "utility",
+   "billerCode": "TPD-22984410",
+   "accountLabel": "Consumer number",
+   "account": "000678901234",
+   "logo": null,
+   "logoAlt": "Tata Power logo",
+   "initials": "TA",
+   "savedByUser": false,
+   "favourite": false
+  }
+ ]
+}

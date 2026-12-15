@@ -788,6 +788,210 @@
     }
    }
   },
+  "jade": {
+   "$description": "Jade. Deep green: the action colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune, so it composes with every semantic token they feed.",
+   "50": {
+    "$type": "color",
+    "$value": "#f0f9f4",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#def4e8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#bce7d0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#7dd5ab",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#3aba86",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#009c6a",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#007e55",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#006443",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#004d33",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#003824",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#012416",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-950"
+     }
+    }
+   }
+  },
+  "gold": {
+   "$description": "Gold. Warm metal: the structure and navigation colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune; 900 is deep enough to carry white and Moon text as a navigation surface.",
+   "50": {
+    "$type": "color",
+    "$value": "#faf6ee",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#f6edd7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#edd9b0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#dcbb74",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#c19a3b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#a57d01",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#856400",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#6a4f00",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#523d02",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#3c2c02",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#271b00",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-950"
+     }
+    }
+   }
+  },
   "brand": {
    "$description": "Brand alias layer. Points at Earth. A brand overrides this whole scale (50 to 950).",
    "50": {

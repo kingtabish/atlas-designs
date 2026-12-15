@@ -1,0 +1,122 @@
+{
+  "$shape": "atlas-region/2",
+  "code": "BH",
+  "name": "Bahrain",
+  "dial": "+973",
+  "locale": {
+    "default": "en-BH",
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "arabicPrimary": false,
+    "note": "Arabic is the official language; English is the default for banking screens here. Switch to ar-BH for an Arabic-first build."
+  },
+  "currency": {
+    "code": "BHD",
+    "decimals": 3,
+    "grouping": "western",
+    "symbol": "د.ب",
+    "symbolPosition": "suffix",
+    "note": "The dinar's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.ب.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The dinar takes three decimals."
+  },
+  "dates": {
+    "calendar": "gregory",
+    "timezone": "Asia/Bahrain",
+    "weekend": [
+      "fri",
+      "sat"
+    ],
+    "firstDayOfWeek": 7,
+    "note": "Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."
+  },
+  "mobile": {
+    "pattern": "^3\\d{7}$",
+    "nationalLength": 8,
+    "mask": "#### ####",
+    "e164Pattern": "^\\+9733\\d{7}$",
+    "example": "36123456",
+    "note": "Eight digits after the country code; mobiles start 3."
+  },
+  "identity": [
+    {
+      "key": "cpr",
+      "name": "CPR (personal number)",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 9,
+      "pattern": "^\\d{9}$",
+      "mask": "#########",
+      "example": "130944541",
+      "note": "Nine digits from the Information and eGovernment Authority. Sources report a check digit in the ninth position (YYMMNNNNC); Atlas.format does not implement it, so the shape is the check."
+    },
+    {
+      "key": "passport",
+      "name": "Passport",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 8,
+      "pattern": "^(?:[A-Z]\\d{7}|[A-Z]{2}\\d{7})$",
+      "mask": "XXXXXXXX",
+      "example": "A1234567",
+      "note": "Eight or nine characters: one or two letters then seven digits, the shape one published grammar gives. Bahrain's Nationality, Passports and Residence Affairs publishes no format. Unconfirmed: check the number against the document. No check digit."
+    }
+  ],
+  "iban": {
+    "length": 22,
+    "example": "BH67BMAG00001299123456",
+    "note": "BH, two check digits, a four-letter bank code, then fourteen alphanumeric characters."
+  },
+  "account": {
+    "pattern": "^[A-Z]{4}[A-Z0-9]{14}$",
+    "note": "The BBAN inside the IBAN: a four-letter bank code then fourteen alphanumeric characters."
+  },
+  "card": {
+    "lengths": [
+      16
+    ],
+    "note": "Local and international cards are 16 digits; ISO/IEC 7812 allows up to 19."
+  },
+  "rails": [
+    {
+      "code": "cbb-rtgs",
+      "name": "CBB RTGS",
+      "kind": "rtgs",
+      "note": "The Central Bank of Bahrain's real-time gross settlement system, open 8am to 3:25pm on business days."
+    },
+    {
+      "code": "benefit-efts",
+      "name": "BENEFIT EFTS",
+      "kind": "instant",
+      "note": "The near real-time electronic fund transfer system operated by BENEFIT: Fawri+ (instant), Fawri (same day) and Fawateer (bills).",
+      "limits": {
+        "perDay": 1000,
+        "currency": "BHD",
+        "note": "Fawri+ allows up to BHD 1,000 per account per day, settled within 30 seconds, 24x7."
+      }
+    }
+  ],
+  "address": {
+    "order": [
+      "recipient",
+      "building",
+      "road",
+      "block",
+      "area",
+      "city",
+      "country"
+    ],
+    "note": "Bahraini addresses are a building, a road and a block inside an area; there is no postal code."
+  },
+  "segments": [
+    "retail",
+    "sme",
+    "corporate",
+    "private",
+    "islamic",
+    "government"
+  ],
+  "notes": {
+    "sources": "Central Bank of Bahrain (RTGS, EFTS and the Fawri+ limit), BENEFIT (BenefitPay). CLDR 47 (currency symbol and placement for BHD)."
+  }
+}

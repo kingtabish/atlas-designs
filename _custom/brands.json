@@ -4,6 +4,85 @@
     "$description": "Default brand: Earth action colour (color.brand) with Neptune structure (color.accent). Uses the primitives as shipped, so it overrides nothing.",
     "color": {}
   },
+  "islamic": {
+    "$description": "Islamic banking: jade green actions, gold structure and navigation. Green and gold here are the brand, not a status colour; every pair is held to the same contrast floors as the default brand.",
+    "color": {
+      "brand": {
+        "50": {
+          "$value": "{color.jade.50}"
+        },
+        "100": {
+          "$value": "{color.jade.100}"
+        },
+        "200": {
+          "$value": "{color.jade.200}"
+        },
+        "300": {
+          "$value": "{color.jade.300}"
+        },
+        "400": {
+          "$value": "{color.jade.400}"
+        },
+        "500": {
+          "$value": "{color.jade.500}"
+        },
+        "600": {
+          "$value": "{color.jade.600}"
+        },
+        "700": {
+          "$value": "{color.jade.700}"
+        },
+        "800": {
+          "$value": "{color.jade.800}"
+        },
+        "900": {
+          "$value": "{color.jade.900}"
+        },
+        "950": {
+          "$value": "{color.jade.950}"
+        },
+        "$type": "color",
+        "$description": "Jade green scale, 50 to 950, the action colour."
+      },
+      "accent": {
+        "50": {
+          "$value": "{color.gold.50}"
+        },
+        "100": {
+          "$value": "{color.gold.100}"
+        },
+        "200": {
+          "$value": "{color.gold.200}"
+        },
+        "300": {
+          "$value": "{color.gold.300}"
+        },
+        "400": {
+          "$value": "{color.gold.400}"
+        },
+        "500": {
+          "$value": "{color.gold.500}"
+        },
+        "600": {
+          "$value": "{color.gold.600}"
+        },
+        "700": {
+          "$value": "{color.gold.700}"
+        },
+        "800": {
+          "$value": "{color.gold.800}"
+        },
+        "900": {
+          "$value": "{color.gold.900}"
+        },
+        "950": {
+          "$value": "{color.gold.950}"
+        },
+        "$type": "color",
+        "$description": "Gold scale, 50 to 950, structure and navigation."
+      }
+    }
+  },
   "_template": {
     "$description": "Copy this entry, rename it to the brand name and change the values.",
     "color": {

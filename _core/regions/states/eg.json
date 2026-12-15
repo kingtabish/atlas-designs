@@ -1,0 +1,230 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "EG",
+  "name": "Egypt",
+  "count": 27,
+  "source": {
+    "name": "ISO 3166-2:EG, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:EG",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: the markazes and cities inside the governorates have no ISO 3166-2 codes.",
+  "states": [
+    {
+      "code": "EG-ALX",
+      "name": "Alexandria",
+      "local": "الإسكندرية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-ASN",
+      "name": "Aswan",
+      "local": "أسوان",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-AST",
+      "name": "Asyut",
+      "local": "أسيوط",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-BA",
+      "name": "Red Sea",
+      "local": "البحر الأحمر",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-BH",
+      "name": "Al Buhayrah",
+      "local": "البحيرة",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-BNS",
+      "name": "Bani Suwayf",
+      "local": "بني سويف",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-C",
+      "name": "Cairo",
+      "local": "القاهرة",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-DK",
+      "name": "Ad Daqahliyah",
+      "local": "الدقهلية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-DT",
+      "name": "Damietta",
+      "local": "دمياط",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-FYM",
+      "name": "Al Fayyum",
+      "local": "الفيوم",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-GH",
+      "name": "Al Gharbiyah",
+      "local": "الغربية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-GZ",
+      "name": "Giza",
+      "local": "الجيزة",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-IS",
+      "name": "Al Isma'iliyah",
+      "local": "الإسماعيلية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-JS",
+      "name": "South Sinai",
+      "local": "جنوب سيناء",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-KB",
+      "name": "Al Qalyubiyah",
+      "local": "القليوبية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-KFS",
+      "name": "Kafr ash Shaykh",
+      "local": "كفر الشيخ",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-KN",
+      "name": "Qina",
+      "local": "قنا",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-LX",
+      "name": "Luxor",
+      "local": "الأقصر",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-MN",
+      "name": "Al Minya",
+      "local": "المنيا",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-MNF",
+      "name": "Al Minufiyah",
+      "local": "المنُوفيّة",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-MT",
+      "name": "Matruh",
+      "local": "مطروح",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-PTS",
+      "name": "Port Said",
+      "local": "بورسعيد",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-SHG",
+      "name": "Suhaj",
+      "local": "سوهاج",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-SHR",
+      "name": "Ash Sharqiyah",
+      "local": "الشرقية",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-SIN",
+      "name": "North Sinai",
+      "local": "شمال سيناء",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-SUZ",
+      "name": "Suez",
+      "local": "السويس",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    },
+    {
+      "code": "EG-WAD",
+      "name": "Al Wadi al Jadid",
+      "local": "الوادي الجديد",
+      "localLang": "ar",
+      "parent": "EG",
+      "kind": "governorate"
+    }
+  ]
+}

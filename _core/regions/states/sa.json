@@ -1,0 +1,118 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "SA",
+  "name": "Saudi Arabia",
+  "count": 13,
+  "source": {
+    "name": "ISO 3166-2:SA, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:SA",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: the governorates inside the 13 regions have no ISO 3166-2 codes.",
+  "states": [
+    {
+      "code": "SA-01",
+      "name": "Ar Riyad",
+      "local": "الرياض",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-02",
+      "name": "Makkah al Mukarramah",
+      "local": "مكة",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-03",
+      "name": "Al Madinah al Munawwarah",
+      "local": "ٱلْمَدِيْنَة ٱلْمُنَوَّرَة",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-04",
+      "name": "Ash Sharqiyah",
+      "local": "الشرقية",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-05",
+      "name": "Al Qasim",
+      "local": "القصيم",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-06",
+      "name": "Hail",
+      "local": "حَائِل",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-07",
+      "name": "Tabuk",
+      "local": "تَبُوْك",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-08",
+      "name": "Al Hudud ash Shamaliyah",
+      "local": "الحدود الشمالية",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-09",
+      "name": "Jazan",
+      "local": "جازان",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-10",
+      "name": "Najran",
+      "local": "نجران",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-11",
+      "name": "Al Bahah",
+      "local": "ٱلْبَاحَة",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-12",
+      "name": "Al Jawf",
+      "local": "الجوف",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    },
+    {
+      "code": "SA-14",
+      "name": "Asir",
+      "local": "عَسِيْر",
+      "localLang": "ar",
+      "parent": "SA",
+      "kind": "region"
+    }
+  ]
+}

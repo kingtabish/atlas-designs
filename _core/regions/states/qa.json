@@ -1,0 +1,78 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "QA",
+  "name": "Qatar",
+  "count": 8,
+  "source": {
+    "name": "ISO 3166-2:QA, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:QA",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: Qatar's zones and districts have no ISO 3166-2 codes, so this file holds the eight municipalities only.",
+  "states": [
+    {
+      "code": "QA-DA",
+      "name": "Ad Dawhah",
+      "local": "الدوحة",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-KH",
+      "name": "Al Khawr wa adh Dhakhirah",
+      "local": "الخور والذخيرة",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-MS",
+      "name": "Ash Shamal",
+      "local": "ٱلشَّمَال",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-RA",
+      "name": "Ar Rayyan",
+      "local": "الريان",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-SH",
+      "name": "Ash Shihaniyah",
+      "local": "الشحانية",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-US",
+      "name": "Umm Salal",
+      "local": "أم صلال",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-WA",
+      "name": "Al Wakrah",
+      "local": "الوكرة",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    },
+    {
+      "code": "QA-ZA",
+      "name": "Az Za'ayin",
+      "local": "الضعاين",
+      "localLang": "ar",
+      "parent": "QA",
+      "kind": "municipality"
+    }
+  ]
+}

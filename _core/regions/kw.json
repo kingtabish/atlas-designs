@@ -1,0 +1,111 @@
+{
+  "$shape": "atlas-region/2",
+  "code": "KW",
+  "name": "Kuwait",
+  "dial": "+965",
+  "locale": {
+    "default": "ar-KW",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "arabicPrimary": true,
+    "note": "Arabic is the official language and the default here; switch to en-KW for an English-first build."
+  },
+  "currency": {
+    "code": "KWD",
+    "decimals": 3,
+    "grouping": "western",
+    "symbol": "د.ك",
+    "symbolPosition": "suffix",
+    "note": "The dinar's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.ك.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The dinar takes three decimals."
+  },
+  "dates": {
+    "calendar": "gregory",
+    "timezone": "Asia/Kuwait",
+    "weekend": [
+      "fri",
+      "sat"
+    ],
+    "firstDayOfWeek": 7,
+    "note": "Triple decimals matter more than dates here: see currency.decimals."
+  },
+  "mobile": {
+    "pattern": "^[569]\\d{7}$",
+    "nationalLength": 8,
+    "mask": "#### ####",
+    "e164Pattern": "^\\+965[569]\\d{7}$",
+    "example": "51234567",
+    "note": "Eight digits after the country code; mobiles start 5, 6 or 9."
+  },
+  "identity": [
+    {
+      "key": "civil-id",
+      "name": "Civil ID",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 12,
+      "pattern": "^\\d{12}$",
+      "mask": "############",
+      "example": "290051200019",
+      "note": "Twelve digits from PACI. The twelfth is a weighted mod-11 check digit in common developer libraries, which Atlas.format does not implement, so only the shape is checked here; PACI publishes no layout."
+    },
+    {
+      "key": "passport",
+      "name": "Passport",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 9,
+      "pattern": "^[A-Z0-9]{1,9}$",
+      "mask": "XXXXXXXXX",
+      "example": "123456789",
+      "note": "Kuwait's General Department of Nationality and Travel Documents publishes no format for the passport number, and no source checked for this profile states one. The field therefore accepts what ICAO Doc 9303 allows its document-number field, up to nine letters and digits, so a real number is never refused; the example is illustrative, not a real number. Unconfirmed, no check digit."
+    }
+  ],
+  "iban": {
+    "length": 30,
+    "example": "KW81CBKU0000000000001234560101",
+    "note": "KW, two check digits, a four-letter bank code, then twenty-two digits."
+  },
+  "account": {
+    "pattern": "^[A-Z]{4}\\d{22}$",
+    "note": "The BBAN inside the IBAN: a four-letter bank code then twenty-two digits."
+  },
+  "card": {
+    "lengths": [
+      16
+    ],
+    "note": "KNET and international cards are 16 digits; ISO/IEC 7812 allows up to 19."
+  },
+  "rails": [
+    {
+      "code": "kassip",
+      "name": "KASSIP",
+      "kind": "rtgs",
+      "note": "The Central Bank of Kuwait's real-time gross settlement system, with no minimum amount; KNET is the separate domestic card switch."
+    }
+  ],
+  "address": {
+    "order": [
+      "recipient",
+      "building",
+      "street",
+      "block",
+      "area",
+      "country"
+    ],
+    "note": "Kuwaiti addresses are a block, a street and a building inside an area; there is no postal code."
+  },
+  "segments": [
+    "retail",
+    "sme",
+    "corporate",
+    "private",
+    "islamic",
+    "government"
+  ],
+  "notes": {
+    "rails": "No instant account-to-account scheme is asserted: none was confirmed in a source checked for this profile. Confirm with the Central Bank of Kuwait.",
+    "sources": "Central Bank of Kuwait (KASSIP, KNET), PACI (Civil ID). CLDR 47 (currency symbol and placement for KWD)."
+  }
+}

@@ -37,6 +37,10 @@ const inits = {
   'range-slider': init$6,
   'color-picker': init$5,
   'masked-input': init$4,
+  amount: initAmount,
+  'limit-bar': initLimitBar,
+  'duration-input': initDurationInput,
+  'notification-row': initNotificationList,
 };
 const defines = [];
 

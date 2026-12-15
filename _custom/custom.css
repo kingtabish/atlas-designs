@@ -9,5 +9,30 @@
 
 /* Brands: generated from _custom/brands.json by node _core/build.mjs. Do not edit between the markers. */
 /* atlas:brands:start */
-/* No brand overrides yet. Add one to _custom/brands.json (copy "_template"), then run node _core/build.mjs. */
+@layer atlas.overrides {
+  [data-brand="islamic"] {
+    --atlas-color-brand-50: var(--atlas-color-jade-50);
+    --atlas-color-brand-100: var(--atlas-color-jade-100);
+    --atlas-color-brand-200: var(--atlas-color-jade-200);
+    --atlas-color-brand-300: var(--atlas-color-jade-300);
+    --atlas-color-brand-400: var(--atlas-color-jade-400);
+    --atlas-color-brand-500: var(--atlas-color-jade-500);
+    --atlas-color-brand-600: var(--atlas-color-jade-600);
+    --atlas-color-brand-700: var(--atlas-color-jade-700);
+    --atlas-color-brand-800: var(--atlas-color-jade-800);
+    --atlas-color-brand-900: var(--atlas-color-jade-900);
+    --atlas-color-brand-950: var(--atlas-color-jade-950);
+    --atlas-color-accent-50: var(--atlas-color-gold-50);
+    --atlas-color-accent-100: var(--atlas-color-gold-100);
+    --atlas-color-accent-200: var(--atlas-color-gold-200);
+    --atlas-color-accent-300: var(--atlas-color-gold-300);
+    --atlas-color-accent-400: var(--atlas-color-gold-400);
+    --atlas-color-accent-500: var(--atlas-color-gold-500);
+    --atlas-color-accent-600: var(--atlas-color-gold-600);
+    --atlas-color-accent-700: var(--atlas-color-gold-700);
+    --atlas-color-accent-800: var(--atlas-color-gold-800);
+    --atlas-color-accent-900: var(--atlas-color-gold-900);
+    --atlas-color-accent-950: var(--atlas-color-gold-950);
+  }
+}
 /* atlas:brands:end */

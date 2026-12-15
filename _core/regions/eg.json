@@ -1,0 +1,113 @@
+{
+  "$shape": "atlas-region/2",
+  "code": "EG",
+  "name": "Egypt",
+  "dial": "+20",
+  "locale": {
+    "default": "ar-EG",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "arabicPrimary": true,
+    "note": "Arabic is the official language and the default here; switch to en-EG for an English-first build."
+  },
+  "currency": {
+    "code": "EGP",
+    "decimals": 2,
+    "grouping": "western",
+    "symbol": "ج.م",
+    "symbolPosition": "suffix",
+    "note": "The pound's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"ج.م.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing."
+  },
+  "dates": {
+    "calendar": "gregory",
+    "timezone": "Africa/Cairo",
+    "weekend": [
+      "fri",
+      "sat"
+    ],
+    "firstDayOfWeek": 7,
+    "note": "Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."
+  },
+  "mobile": {
+    "pattern": "^1[0125]\\d{8}$",
+    "nationalLength": 10,
+    "mask": "### ### ####",
+    "e164Pattern": "^\\+201[0125]\\d{8}$",
+    "example": "1001234567",
+    "note": "Ten digits after the country code. Mobile prefixes are 010, 011, 012 and 015."
+  },
+  "identity": [
+    {
+      "key": "national-id",
+      "name": "National ID",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 14,
+      "pattern": "^\\d{14}$",
+      "mask": "##############",
+      "example": "29001011234567",
+      "note": "Fourteen digits: century, date of birth, governorate, serial and a final check digit that Atlas.format does not implement, so only the shape is checked."
+    },
+    {
+      "key": "passport",
+      "name": "Passport",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 9,
+      "pattern": "^[A-Z]\\d{8}$",
+      "mask": "A########",
+      "example": "A12345678",
+      "note": "Nine characters: one letter then eight digits, from Keesing's document description of the Egyptian passport (numbering: 8 digits, preceded by a letter), quoted by the Canadian IRB. No check digit, so the shape is the whole check."
+    }
+  ],
+  "iban": {
+    "length": 29,
+    "example": "EG380019000500000000263180002",
+    "note": "EG, two check digits, a four-digit bank code, a four-digit branch, then a seventeen-digit account."
+  },
+  "account": {
+    "pattern": "^\\d{25}$",
+    "note": "The BBAN inside the IBAN: a four-digit bank code, a four-digit branch and a seventeen-digit account."
+  },
+  "card": {
+    "lengths": [
+      16
+    ],
+    "note": "Meeza and international cards are 16 digits; ISO/IEC 7812 allows up to 19."
+  },
+  "rails": [
+    {
+      "code": "ipn",
+      "name": "Instant Payment Network (IPN)",
+      "kind": "instant",
+      "note": "The Central Bank of Egypt's instant payment network, launched 22 March 2022; InstaPay is the customer app on it, and transfers run 24x7 including holidays."
+    }
+  ],
+  "address": {
+    "order": [
+      "recipient",
+      "building",
+      "street",
+      "district",
+      "city",
+      "governorate",
+      "postalCode",
+      "country"
+    ],
+    "note": "Governorate after the city; postal codes are five digits and often omitted in practice."
+  },
+  "segments": [
+    "retail",
+    "sme",
+    "corporate",
+    "private",
+    "islamic",
+    "government"
+  ],
+  "notes": {
+    "rails": "The CBE's RTGS is not asserted here: it was not confirmed in a source checked for this profile. Confirm with the Central Bank of Egypt.",
+    "sources": "Central Bank of Egypt (Instant Payment Network), Egyptian Banks Company (Meeza). CLDR 47 (currency symbol and placement for EGP)."
+  }
+}

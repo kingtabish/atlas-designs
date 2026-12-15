@@ -13,7 +13,7 @@
 //   _core/src/*.js                                the script, one file per section,
 //                                               assembled in filename order
 //                                               (000-header.js first, then 001-... in section order)
-//   const version in _core/src/082-entry.js       the version
+//   const version in _core/src/083-entry.js       the version
 //
 // Written by this script (do not edit by hand):
 //   _core/atlas.css    section 3 (Tokens), the version line and the contents list
@@ -65,6 +65,17 @@ const srcFiles = fs.existsSync(path.join(ROOT, SRC))
   : [];
 if (!srcFiles.length) { console.error(`${SRC}: no .js modules found. _core/atlas.js is assembled from them.`); process.exit(1); }
 let js = srcFiles.map((f) => read(`${SRC}/${f}`)).join('');
+// One section title per module. A duplicate almost always means a renamed module was left behind as
+// well as its replacement, which would assemble two copies into atlas.js and break the script.
+{
+  const seenSection = new Map();
+  for (const f of srcFiles) {
+    const m = read(`${SRC}/${f}`).match(/^\/\/ =+\n\/\/ ([^\n]+)\n\/\/ =+\n/m);
+    if (!m) continue;
+    if (seenSection.has(m[1])) fail(`${SRC}: the section "${m[1]}" is in both ${seenSection.get(m[1])} and ${f}. A renamed module and its old file are both here; delete the old one.`);
+    else seenSection.set(m[1], f);
+  }
+}
 const DATA_HEAD = 'window.ATLAS_DATA = ';
 const dataText = read('_core/atlas.data.js');
 const dataAt = dataText.indexOf(DATA_HEAD);
@@ -249,6 +260,498 @@ function cssBanners(text) { return [...text.matchAll(BANNER)].map((m) => ({ n: +
   const list = heads.map((h, i) => `//   ${String(i + 1).padStart(3)}. ${h}`).join('\n');
   js = js.replace(/(\/\/ Contents\n)(\/\/ +\d+\.[^\n]*\n)+/, `$1${list}\n`);
   js = js.replace(/Atlas Designs \d+\.\d+\.\d+: all component scripting/, `Atlas Designs ${version}: all component scripting`);
+}
+
+// ---------------------------------------------------------------- 3b. regions
+// Every country-specific fact lives in _core/regions/<code>.json. Those files are the only copy:
+// this step parses them, checks them against Atlas.format, and writes them into the atlas:regions
+// block of the assembled script, so _core/atlas.js ships the data and a page opened from file://
+// needs no fetch. A missing key, an unknown currency, a check digit the format layer does not
+// implement, or an example that does not validate fails the build with the region and the key named.
+const REGION_DIR = '_core/regions';
+const REGION_SHAPE = 'atlas-region/2';
+const REGION_KEYS = ['$shape', 'code', 'name', 'dial', 'locale', 'currency', 'dates', 'mobile', 'identity', 'iban', 'account', 'card', 'rails', 'address', 'segments', 'notes'];
+const REGION_NESTED = {
+  locale: ['default', 'languages', 'arabicPrimary', 'note'],
+  currency: ['code', 'decimals', 'grouping', 'symbol', 'symbolPosition', 'note', 'symbolNote'],
+  dates: ['calendar', 'timezone', 'weekend', 'firstDayOfWeek', 'note'],
+  mobile: ['pattern', 'nationalLength', 'mask', 'e164Pattern', 'example', 'note'],
+  iban: ['length', 'example', 'note'],
+  account: ['pattern', 'note'],
+  card: ['lengths', 'note'],
+  address: ['order', 'note'],
+};
+const REGION_DOC_KEYS = ['key', 'name', 'formatFn', 'checksum', 'length', 'pattern', 'mask', 'example', 'note', 'identifies'];
+const REGION_RAIL_KEYS = ['code', 'name', 'kind', 'note', 'limits'];
+const REGION_LIMIT_KEYS = ['perTransaction', 'perDay', 'quickTransferLimit', 'currency', 'note'];
+// The checksum kinds the format layer really implements, and the function that proves it.
+const REGION_CHECKSUMS = { none: null, luhn: 'fmtCheckSum', verhoeff: 'fmtVerhoeff', mod97: 'fmtMod97' };
+const KNOWN_CURRENCIES = new Set(['AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR', 'JOD', 'EGP', 'INR', 'USD', 'EUR', 'GBP']);
+const CALENDARS = new Set(['gregory', 'gregory+hijri', 'hijri']);
+const GROUPINGS = new Set(['western', 'indian']);
+// Where a market prints its currency mark: before the amount (₹1,234.00) or after it (1,234.500 د.ك).
+const SYMBOL_POSITIONS = new Set(['prefix', 'suffix']);
+const RAIL_KINDS = new Set(['instant', 'rtgs', 'batch', 'card']);
+const DAY_NAMES = new Set(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
+const SEGMENTS = new Set(['retail', 'sme', 'corporate', 'private', 'islamic', 'government', 'nri']);
+const REGION_MARKERS = /\/\* atlas:regions:start \*\/[\s\S]*?\/\* atlas:regions:end \*\//;
+const regions = {};
+{
+  const dir = path.join(ROOT, REGION_DIR);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z]{2}\.json$/.test(f)).sort() : [];
+  if (!files.length) fail(`${REGION_DIR}: no region files found (one <code>.json per market).`);
+
+  // Atlas.format, taken out of the assembled script, so the profiles are checked against the code that ships.
+  let F = null;
+  const marks = [...js.matchAll(/\/\/ =+\n\/\/ ([^\n]+)\n\/\/ =+\n/g)];
+  const fmtAt = marks.findIndex((m) => /^Format: /.test(m[1]));
+  if (fmtAt < 0 || !marks[fmtAt + 1]) fail('_core/src: the Format section was not found, so the region profiles cannot be checked against Atlas.format.');
+  const fmtSource = fmtAt < 0 ? '' : js.slice(marks[fmtAt].index, marks[fmtAt + 1].index);
+  if (fmtAt >= 0 && marks[fmtAt + 1]) {
+    try {
+      F = new Function(`${fmtSource}\nreturn format;`)();
+    } catch (e) {
+      fail(`_core/src: the Format section could not be evaluated for the region checks. ${e.message}`);
+    }
+  }
+
+  // The same little helpers the region layer uses, so a mask or a pattern means the same thing here.
+  const digitsOf = (v) => String(v === null || v === undefined ? '' : v).replace(/\D/g, '');
+  const idOf = (v) => String(v === null || v === undefined ? '' : v).replace(/[\s\u00a0\u202f-]/g, '').toUpperCase();
+  const fillMask = (mask, value) => {
+    const raw = idOf(value);
+    if (typeof mask !== 'string' || !mask || !raw) return '';
+    let out = '';
+    let at = 0;
+    for (const ch of mask) {
+      if (ch === '#' || ch === '9') {
+        if (at >= raw.length || !/\d/.test(raw.charAt(at))) return '';
+        out += raw.charAt(at);
+        at += 1;
+      } else if (ch === 'A') {
+        if (at >= raw.length || !/[A-Z]/.test(raw.charAt(at))) return '';
+        out += raw.charAt(at);
+        at += 1;
+      } else if (ch === 'X') {
+        if (at >= raw.length || !/[A-Z0-9]/.test(raw.charAt(at))) return '';
+        out += raw.charAt(at);
+        at += 1;
+      } else out += ch;
+    }
+    return at === raw.length ? out : '';
+  };
+  const slots = (mask) => [...String(mask || '')].filter((ch) => ch === '#' || ch === '9' || ch === 'A' || ch === 'X').length;
+  const hasNote = (obj, key) => obj && typeof obj[key] === 'string' && obj[key].trim().length > 0;
+  // IBAN check digits recomputed: proves a wrong-length IBAN is refused by the country rule, not by mod-97.
+  const numeric = (s) => s.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
+  const modulo = (s) => { let r = 0; for (const ch of s) r = (r * 10 + Number(ch)) % 97; return r; };
+  const withCheck = (country, bban) => `${country}${String(98 - modulo(numeric(`${bban}${country}00`))).padStart(2, '0')}${bban}`;
+
+  for (const file of files) {
+    const where = `${REGION_DIR}/${file}`;
+    const wanted = file.slice(0, 2).toUpperCase();
+    let p;
+    try {
+      p = JSON.parse(read(`${REGION_DIR}/${file}`));
+    } catch (e) {
+      fail(`${where}: invalid JSON. ${e.message}`);
+      continue;
+    }
+    if (!p || typeof p !== 'object' || Array.isArray(p)) { fail(`${where}: the file must hold one JSON object.`); continue; }
+
+    for (const k of REGION_KEYS) if (!(k in p) && k !== 'notes') fail(`${where} "${k}": missing.`);
+    for (const k of Object.keys(p)) if (!REGION_KEYS.includes(k)) fail(`${where} "${k}": unknown key. The shape is fixed in ${REGION_DIR}/README.md.`);
+    if (p.$shape !== REGION_SHAPE) fail(`${where} "$shape": must be "${REGION_SHAPE}".`);
+    if (p.code !== wanted) fail(`${where} "code": must be ${wanted} to match the file name, not ${JSON.stringify(p.code)}.`);
+    if (typeof p.name !== 'string' || !p.name.trim()) fail(`${where} "name": missing.`);
+    if (!/^\+\d{1,4}$/.test(String(p.dial))) fail(`${where} "dial": must be a plus sign and 1 to 4 digits.`);
+    if (regions[p.code]) fail(`${where} "code": ${p.code} is used twice.`);
+
+    for (const [group, keys] of Object.entries(REGION_NESTED)) {
+      const o = p[group];
+      if (!o || typeof o !== 'object' || Array.isArray(o)) { fail(`${where} "${group}": must be an object.`); continue; }
+      for (const k of keys) if (k !== 'note' && k !== 'symbolNote' && !(k in o)) fail(`${where} "${group}.${k}": missing.`);
+      for (const k of Object.keys(o)) if (!keys.includes(k)) fail(`${where} "${group}.${k}": unknown key.`);
+    }
+
+    // locale
+    const loc = p.locale || {};
+    if (typeof loc.default !== 'string' || !/^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$/.test(loc.default)) fail(`${where} "locale.default": must be a locale tag such as en-AE.`);
+    if (!Array.isArray(loc.languages) || !loc.languages.length) fail(`${where} "locale.languages": must be a non-empty array.`);
+    if (typeof loc.arabicPrimary !== 'boolean') fail(`${where} "locale.arabicPrimary": must be true or false.`);
+
+    // currency, checked against Atlas.format.money
+    const cur = p.currency || {};
+    if (!KNOWN_CURRENCIES.has(cur.code)) fail(`${where} "currency.code": ${JSON.stringify(cur.code)} is not a currency Atlas.format knows.`);
+    if (!Number.isInteger(cur.decimals) || cur.decimals < 0 || cur.decimals > 3) fail(`${where} "currency.decimals": must be 0, 1, 2 or 3.`);
+    if (!GROUPINGS.has(cur.grouping)) fail(`${where} "currency.grouping": must be western or indian.`);
+    if (cur.grouping === 'indian' && !/-IN$/.test(loc.default || '')) fail(`${where} "currency.grouping": indian grouping needs an Indian locale, and locale.default is ${JSON.stringify(loc.default)}.`);
+    // The mark a template prints, and where: both are data, both are sourced, and the helper reads them.
+    // A market may have no shippable mark yet: the UAE's is a graphic and Saudi's needs a font that
+    // carries U+20C1, so those two print their ISO code and say why. A mark is never invented.
+    if (cur.symbol === null) {
+      if (!hasNote(cur, 'symbolNote')) fail(`${where} "currency.symbolNote": required when symbol is null, naming why the code is printed instead.`);
+    } else if (typeof cur.symbol !== 'string' || !cur.symbol.trim()) fail(`${where} "currency.symbol": missing. The mark the market prints, such as ₹ or د.إ.`);
+    else {
+      if (cur.symbol.length > 4) fail(`${where} "currency.symbol": ${JSON.stringify(cur.symbol)} is longer than four characters. A word or a name is not a symbol.`);
+      if (/\d/.test(cur.symbol)) fail(`${where} "currency.symbol": ${JSON.stringify(cur.symbol)} carries a digit. A code belongs in "currency.code", not in the symbol.`);
+      if (cur.symbol === cur.code) fail(`${where} "currency.symbol": ${JSON.stringify(cur.symbol)} is the ISO code. The symbol is the market's own mark, or the profile says in its note that the market prints the code.`);
+    }
+    if (cur.symbol !== null && !SYMBOL_POSITIONS.has(cur.symbolPosition)) fail(`${where} "currency.symbolPosition": must be prefix (before the amount) or suffix (after it), not ${JSON.stringify(cur.symbolPosition)}.`);
+    if (!hasNote(cur, 'note')) fail(`${where} "currency.note": required, naming where the symbol and its placement were read.`);
+    if (F && KNOWN_CURRENCIES.has(cur.code)) {
+      const one = F.money(1, { currency: cur.code });
+      const shown = one.indexOf('.') >= 0 ? one.split('.')[1].length : 0;
+      if (shown !== cur.decimals) fail(`${where} "currency.decimals": the profile says ${cur.decimals}, but Atlas.format.money renders ${JSON.stringify(one)} for ${cur.code}.`);
+      const grouped = F.money(1234567, { currency: cur.code, locale: loc.default });
+      const want = cur.grouping === 'indian' ? '12,34,567' : '1,234,567';
+      if (grouped.indexOf(want) !== 0) fail(`${where} "currency.grouping": ${cur.grouping} grouping should start ${JSON.stringify(want)}, but Atlas.format.money gives ${JSON.stringify(grouped)} in ${loc.default}.`);
+    }
+
+    // dates
+    const dat = p.dates || {};
+    if (!CALENDARS.has(dat.calendar)) fail(`${where} "dates.calendar": must be gregory, gregory+hijri or hijri.`);
+    if (!Array.isArray(dat.weekend) || !dat.weekend.length || dat.weekend.some((d) => !DAY_NAMES.has(d))) fail(`${where} "dates.weekend": use day names such as sat and sun.`);
+    if (!Number.isInteger(dat.firstDayOfWeek) || dat.firstDayOfWeek < 1 || dat.firstDayOfWeek > 7) fail(`${where} "dates.firstDayOfWeek": must be 1 (Monday) to 7 (Sunday).`);
+    try {
+      new Intl.DateTimeFormat('en', { timeZone: dat.timezone });
+    } catch (e) {
+      fail(`${where} "dates.timezone": ${JSON.stringify(dat.timezone)} is not an IANA time zone.`);
+    }
+
+    // mobile
+    const mob = p.mobile || {};
+    let mobileRe = null;
+    try {
+      mobileRe = new RegExp(mob.pattern);
+    } catch (e) {
+      fail(`${where} "mobile.pattern": is not a regular expression. ${e.message}`);
+    }
+    if (!Number.isInteger(mob.nationalLength) || mob.nationalLength < 4) fail(`${where} "mobile.nationalLength": must be a whole number.`);
+    if (mob.example !== undefined && String(mob.example).length !== mob.nationalLength) fail(`${where} "mobile.example": ${JSON.stringify(mob.example)} is ${String(mob.example).length} digits, the profile says ${mob.nationalLength}.`);
+    if (mobileRe && !mobileRe.test(String(mob.example))) fail(`${where} "mobile.pattern": does not match its own example ${JSON.stringify(mob.example)}.`);
+    if (slots(mob.mask) !== mob.nationalLength) fail(`${where} "mobile.mask": has ${slots(mob.mask)} slots for ${mob.nationalLength} digits.`);
+    try {
+      if (!new RegExp(mob.e164Pattern).test(p.dial + mob.example)) fail(`${where} "mobile.e164Pattern": does not match ${p.dial}${mob.example}.`);
+    } catch (e) {
+      fail(`${where} "mobile.e164Pattern": is not a regular expression. ${e.message}`);
+    }
+
+    // identity documents, checked against Atlas.format
+    if (!Array.isArray(p.identity) || !p.identity.length) fail(`${where} "identity": must list at least one document.`);
+    const docKeys = new Set();
+    for (const [i, doc] of (p.identity || []).entries()) {
+      const w = `${where} "identity[${i}]"`;
+      for (const k of REGION_DOC_KEYS) if (k !== 'identifies' && !(k in doc)) fail(`${w} "${k}": missing.`);
+      if ('identifies' in doc && typeof doc.identifies !== 'boolean') fail(`${w} identifies: must be true or false.`);
+      for (const k of Object.keys(doc)) if (!REGION_DOC_KEYS.includes(k)) fail(`${w} "${k}": unknown key.`);
+      if (docKeys.has(doc.key)) fail(`${w} "key": ${JSON.stringify(doc.key)} is used twice.`);
+      docKeys.add(doc.key);
+      let re = null;
+      try {
+        re = new RegExp(doc.pattern);
+      } catch (e) {
+        fail(`${w} "pattern": is not a regular expression. ${e.message}`);
+      }
+      const raw = idOf(doc.example);
+      if (raw.length !== doc.length) fail(`${w} "length": the profile says ${doc.length}, the example ${JSON.stringify(doc.example)} has ${raw.length} characters.`);
+      if (re && !re.test(raw)) fail(`${w} "pattern": does not match its own example ${JSON.stringify(doc.example)}.`);
+      if (slots(doc.mask) !== doc.length) fail(`${w} "mask": has ${slots(doc.mask)} slots for ${doc.length} characters.`);
+      if (!(doc.checksum in REGION_CHECKSUMS)) fail(`${w} "checksum": ${JSON.stringify(doc.checksum)} is not one Atlas.format implements (none, luhn, verhoeff, mod97).`);
+      if (doc.checksum === 'none' && !hasNote(doc, 'note')) fail(`${w} "note": required when the checksum is none, to say why the shape is the whole check.`);
+      const fnName = doc.formatFn;
+      const fn = fnName ? F && F[fnName] : null;
+      if (fnName && !fn) fail(`${w} "formatFn": Atlas.format has no ${JSON.stringify(fnName)}.`);
+      if (REGION_CHECKSUMS[doc.checksum]) {
+        if (!fnName) {
+          fail(`${w} "formatFn": a ${doc.checksum} check needs the Atlas.format function that runs it.`);
+        } else {
+          const impl = REGION_CHECKSUMS[doc.checksum];
+          const internal = `fmt${fnName.charAt(0).toUpperCase()}${fnName.slice(1)}`;
+          if (fmtSource.indexOf(`${impl}(`) < 0) fail(`${w} "checksum": ${doc.checksum} needs ${impl}, which the Format section does not contain.`);
+          if (fmtSource.indexOf(`${internal}.valid = function`) < 0) fail(`${w} "formatFn": ${internal}.valid is not defined in the Format section, so ${doc.checksum} cannot be verified by name.`);
+        }
+      }
+      if (fn) {
+        const shown = fn(doc.example);
+        const filled = fillMask(doc.mask, raw);
+        if (!shown) fail(`${w} "example": Atlas.format.${fnName} does not accept it.`);
+        else if (filled !== shown) fail(`${w} "mask": gives ${JSON.stringify(filled)}, but Atlas.format.${fnName} gives ${JSON.stringify(shown)}.`);
+        if (REGION_CHECKSUMS[doc.checksum] && typeof fn.valid === 'function') {
+          if (!fn.valid(doc.example)) fail(`${w} "example": fails its own ${doc.checksum} check.`);
+          const last = raw.charAt(raw.length - 1);
+          const bent = raw.slice(0, -1) + String((Number(last) + 1) % 10);
+          if (fn.valid(bent)) fail(`${w} "example": a one-digit change (${bent}) still passes, so the ${doc.checksum} check is not running.`);
+        }
+      }
+    }
+
+    // IBAN
+    const ib = p.iban || {};
+    if (ib.length !== null && (!Number.isInteger(ib.length) || ib.length < 15 || ib.length > 34)) fail(`${where} "iban.length": must be null or the ISO 13616 length.`);
+    if ((ib.length === null) !== (ib.example === null)) fail(`${where} "iban": length and example must both be null or both be given.`);
+    if (ib.length === null && !hasNote(ib, 'note')) fail(`${where} "iban.note": required when the market has no IBAN, saying what it uses instead.`);
+    if (ib.length !== null) {
+      const ex = String(ib.example).replace(/\s/g, '').toUpperCase();
+      if (ex.length !== ib.length) fail(`${where} "iban.example": is ${ex.length} characters, the profile says ${ib.length}.`);
+      if (ex.slice(0, 2) !== p.code) fail(`${where} "iban.example": must start with ${p.code}.`);
+      if (F) {
+        if (!F.iban.valid(ex)) fail(`${where} "iban.example": ${JSON.stringify(ib.example)} fails Atlas.format.iban.valid.`);
+        const bban = ex.slice(4);
+        const short = withCheck(p.code, bban.slice(0, -1));
+        if (F.iban.valid(short)) fail(`${where} "iban.length": Atlas.format accepts a ${short.length}-character ${p.code} IBAN whose mod-97 is right, so the country length rule is missing.`);
+      }
+    }
+
+    // account and card
+    if (!p.account || p.account.pattern === undefined) fail(`${where} "account.pattern": missing.`);
+    else if (p.account.pattern !== null) {
+      try {
+        new RegExp(p.account.pattern);
+      } catch (e) {
+        fail(`${where} "account.pattern": is not a regular expression. ${e.message}`);
+      }
+    } else if (!hasNote(p.account, 'note')) fail(`${where} "account.note": required when there is no account pattern.`);
+    if (!p.card || !Array.isArray(p.card.lengths) || !p.card.lengths.length || p.card.lengths.some((n) => !Number.isInteger(n) || n < 12 || n > 19)) fail(`${where} "card.lengths": must list whole lengths between 12 and 19.`);
+
+    // rails
+    if (!Array.isArray(p.rails)) fail(`${where} "rails": must be an array (empty when nothing is confirmed).`);
+    if (Array.isArray(p.rails) && !p.rails.length && !hasNote(p.notes || {}, 'rails')) fail(`${where} "notes.rails": required when rails is empty, saying what needs confirming.`);
+    for (const [i, rail] of (p.rails || []).entries()) {
+      const w = `${where} "rails[${i}]"`;
+      for (const k of ['code', 'name', 'kind']) if (!rail[k]) fail(`${w} "${k}": missing.`);
+      for (const k of Object.keys(rail)) if (!REGION_RAIL_KEYS.includes(k)) fail(`${w} "${k}": unknown key.`);
+      if (!RAIL_KINDS.has(rail.kind)) fail(`${w} "kind": must be instant, rtgs, batch or card.`);
+      if (rail.limits) {
+        for (const k of Object.keys(rail.limits)) if (!REGION_LIMIT_KEYS.includes(k)) fail(`${w} "limits.${k}": unknown key.`);
+        if (rail.limits.currency && !KNOWN_CURRENCIES.has(rail.limits.currency)) fail(`${w} "limits.currency": ${JSON.stringify(rail.limits.currency)} is not a known currency.`);
+      }
+    }
+
+    // address and segments
+    if (!p.address || !Array.isArray(p.address.order) || !p.address.order.length) fail(`${where} "address.order": must list the fields in print order.`);
+    if (!Array.isArray(p.segments) || !p.segments.length) fail(`${where} "segments": must list the segments served.`);
+    for (const s of p.segments || []) if (!SEGMENTS.has(s)) fail(`${where} "segments": ${JSON.stringify(s)} is not a segment (retail, sme, corporate, private, islamic, government, nri).`);
+    if (p.notes !== undefined && (typeof p.notes !== 'object' || Array.isArray(p.notes))) fail(`${where} "notes": must be an object of strings.`);
+
+    if (!regions[p.code]) regions[p.code] = p;
+  }
+
+  if (!REGION_MARKERS.test(js)) fail('_core/src/081-region.js: the atlas:regions:start and atlas:regions:end markers are missing; the build writes the profiles between them.');
+  else js = js.replace(REGION_MARKERS, `/* atlas:regions:start */${JSON.stringify(regions)}/* atlas:regions:end */`);
+  warnings.push(`regions checked: ${Object.keys(regions).length} profiles, ${Object.values(regions).reduce((n, p) => n + p.identity.length, 0)} identity documents`);
+}
+
+// ---------------------------------------------------------------- 3c. countries
+// Every country ISO 3166-1 defines, as data: _core/regions/countries.json holds the alpha-2, alpha-3,
+// numeric, English name, country calling code and trunk prefix of each, with the source and the day it
+// was read recorded in the file and in _core/regions/README.md. This step checks it and writes it into
+// the atlas:countries block of the Region section, so the picker needs no fetch and no 249 <option>s.
+// A country whose calling code could not be confirmed is null with a note and named in "unconfirmed":
+// flagged, never invented.
+const COUNTRIES_FILE = `${REGION_DIR}/countries.json`;
+const COUNTRIES_SHAPE = 'atlas-countries/1';
+// ISO 3166-1's own count of assigned alpha-2 codes. If the source it was read from states another
+// number, take that number, say why here, and change this constant with it.
+const COUNTRIES_EXPECTED = 249;
+const COUNTRY_KEYS = ['code', 'alpha3', 'numeric', 'name', 'dial', 'trunk', 'profile', 'note'];
+const COUNTRY_SOURCE_KEYS = ['iso', 'dial', 'dialCrossCheck', 'trunk'];
+const COUNTRY_MARKERS = /\/\* atlas:countries:start \*\/[\s\S]*?\/\* atlas:countries:end \*\//;
+const countryList = [];
+{
+  const where = COUNTRIES_FILE;
+  let file = null;
+  try {
+    file = JSON.parse(read(COUNTRIES_FILE));
+  } catch (e) {
+    fail(`${where}: invalid JSON. ${e.message}`);
+  }
+  if (file) {
+    if (file.$shape !== COUNTRIES_SHAPE) fail(`${where} "$shape": must be "${COUNTRIES_SHAPE}".`);
+    for (const k of COUNTRY_SOURCE_KEYS) {
+      const s = file.source && file.source[k];
+      if (!s || !s.name || !s.url || !s.retrieved) fail(`${where} "source.${k}": needs a name, the url it was read from and the day it was retrieved.`);
+    }
+    const list = file.countries;
+    if (!Array.isArray(list)) fail(`${where} "countries": must be an array.`);
+
+    // The count: the source states it, and the file's own list has to match both it and ISO's count.
+    const stated = file.source && file.source.iso ? file.source.iso.count : null;
+    if (stated !== null && stated !== (list || []).length) {
+      fail(`${where}: source.iso.count says ${stated}, the file lists ${(list || []).length}. Update the source record or the list; the build will not guess which is right.`);
+    }
+    if ((list || []).length !== COUNTRIES_EXPECTED) {
+      fail(`${where}: ${(list || []).length} countries, but ISO 3166-1 assigns ${COUNTRIES_EXPECTED}. If the source states a different number, change COUNTRIES_EXPECTED in _core/build.mjs and say why in ${REGION_DIR}/README.md.`);
+    }
+
+    const unconfirmed = new Set(Array.isArray(file.unconfirmed) ? file.unconfirmed : []);
+    const seenCode = new Map();
+    const seenAlpha3 = new Map();
+    const seenNumeric = new Map();
+    for (const [i, c] of (list || []).entries()) {
+      const w = `${where} "countries[${i}]"`;
+      if (!c || typeof c !== 'object') { fail(`${w}: must be an object.`); continue; }
+      for (const k of COUNTRY_KEYS) if (!(k in c) && k !== 'profile' && k !== 'note') fail(`${w} "${k}": missing.`);
+      for (const k of Object.keys(c)) if (!COUNTRY_KEYS.includes(k)) fail(`${w} "${k}": unknown key. The shape is described in ${REGION_DIR}/README.md.`);
+      if (!/^[A-Z]{2}$/.test(String(c.code))) fail(`${w} "code": must be two upper-case letters, not ${JSON.stringify(c.code)}.`);
+      if (!/^[A-Z]{3}$/.test(String(c.alpha3))) fail(`${w} "alpha3": must be three upper-case letters, not ${JSON.stringify(c.alpha3)}.`);
+      if (!/^\d{3}$/.test(String(c.numeric))) fail(`${w} "numeric": must be three digits with its leading zeros, not ${JSON.stringify(c.numeric)}.`);
+      if (typeof c.name !== 'string' || !c.name.trim()) fail(`${w} "name": missing.`);
+      if (seenCode.has(c.code)) fail(`${w} "code": ${c.code} is used twice (also ${seenCode.get(c.code)}).`);
+      seenCode.set(c.code, `countries[${i}]`);
+      if (seenAlpha3.has(c.alpha3)) fail(`${w} "alpha3": ${c.alpha3} is used twice.`);
+      seenAlpha3.set(c.alpha3, true);
+      if (seenNumeric.has(c.numeric)) fail(`${w} "numeric": ${c.numeric} is used twice.`);
+      seenNumeric.set(c.numeric, true);
+
+      // A dialling code is a plus and one to three digits; nothing is made up to fill a gap.
+      if (c.dial !== null && !/^\+\d{1,3}$/.test(String(c.dial))) fail(`${w} "dial": must be null or a plus and one to three digits, not ${JSON.stringify(c.dial)}.`);
+      if (c.trunk !== null && !/^\d{1,3}$/.test(String(c.trunk))) fail(`${w} "trunk": must be null or the national prefix digits, not ${JSON.stringify(c.trunk)}.`);
+      // The flag: a country the source could not confirm says so twice, and carries the note that says why.
+      if (c.dial === null) {
+        if (!unconfirmed.has(c.code)) fail(`${w} ${c.code}: has no dialling code but is not named in "unconfirmed". A gap is flagged, not silently left.`);
+        if (typeof c.note !== 'string' || !c.note.trim()) fail(`${w} ${c.code}: has no dialling code, so it needs a note saying what the source states and why it is null.`);
+      } else if (unconfirmed.has(c.code)) {
+        fail(`${w} ${c.code}: is listed in "unconfirmed" but carries a dialling code. Remove it from that list.`);
+      }
+
+      // A profile field names a region file that exists, and the two agree on the code and the dialling code.
+      if ('profile' in c) {
+        if (!/^[a-z]{2}\.json$/.test(String(c.profile))) fail(`${w} "profile": must name a file such as in.json, not ${JSON.stringify(c.profile)}.`);
+        else if (c.profile.slice(0, 2).toUpperCase() !== c.code) fail(`${w} "profile": ${c.profile} is not ${c.code}'s profile file.`);
+        if (!exists(`${REGION_DIR}/${c.profile}`)) fail(`${w} "profile": ${REGION_DIR}/${c.profile} does not exist.`);
+        const profile = regions[c.code];
+        if (profile && profile.dial !== c.dial) fail(`${w} "dial": ${c.dial} here, but ${REGION_DIR}/${c.profile} says ${profile.dial}. One of the two is wrong.`);
+      }
+      countryList.push(c);
+    }
+
+    // The nine markets each have a profile, so each has a profile field and a country entry.
+    for (const code of Object.keys(regions)) {
+      const c = countryList.find((x) => x.code === code);
+      if (!c) fail(`${where}: ${REGION_DIR}/${code.toLowerCase()}.json is a market profile, but the country list has no ${code} entry.`);
+      else if (!('profile' in c)) fail(`${where} ${code}: has a market profile, so it needs a "profile" field naming it.`);
+    }
+
+    // Shared dialling codes are a fact of the list, not an error: +1 covers the United States, Canada
+    // and the Caribbean, +7 Russia and Kazakhstan, +44 the United Kingdom and three crown dependencies.
+    const shared = new Map();
+    for (const c of countryList) if (c.dial) shared.set(c.dial, (shared.get(c.dial) || 0) + 1);
+    const many = [...shared].filter(([, n]) => n > 1).map(([d, n]) => `${d} (${n})`);
+
+    if (!COUNTRY_MARKERS.test(js)) fail('_core/src/081-region.js: the atlas:countries:start and atlas:countries:end markers are missing; the build writes the country list between them.');
+    else js = js.replace(COUNTRY_MARKERS, `/* atlas:countries:start */${JSON.stringify(countryList)}/* atlas:countries:end */`);
+
+    warnings.push(`countries checked: ${countryList.length} (ISO 3166-1), ${countryList.filter((c) => c.dial).length} with a dialling code, ${countryList.filter((c) => 'profile' in c).length} linked to a market profile, ${unconfirmed.size} flagged unconfirmed`);
+    if (many.length) warnings.push(`dialling codes shared by more than one country: ${many.join(', ')}`);
+    if (unconfirmed.size) warnings.push(`no dialling code confirmed (null with a note): ${[...unconfirmed].join(', ')}`);
+  }
+}
+
+// ---------------------------------------------------------------- 3d. states
+// The first-level subdivisions of each market, as data: _core/regions/states/<code>.json, one file
+// per market profile, holding the subdivisions ISO 3166-2 defines for it. This step parses them,
+// checks the count against the number the source states (and against the constant below), the
+// uniqueness of every code, and that each entry's parent is its own market, then writes them into
+// the atlas:states block of the Region section, so an address form reads them without a fetch.
+// Second-level districts are out of scope, and each file says so in its own "districts" note.
+const STATES_DIR = `${REGION_DIR}/states`;
+const STATES_SHAPE = 'atlas-region-states/1';
+// The number of first-level subdivisions each market has, as its source states it: India's 28 states
+// and 8 union territories, the UAE's 7 emirates, Saudi Arabia's 13 regions, Qatar's 8 municipalities,
+// Kuwait's 6 governorates, Bahrain's 4, Oman's 11, Jordan's 12 and Egypt's 27. A file that lists a
+// different number fails here rather than shipping a partial list: change this table only with a
+// source that states the new number, and say so in the regions README.
+const STATES_EXPECTED = { IN: 36, AE: 7, SA: 13, QA: 8, KW: 6, BH: 4, OM: 11, JO: 12, EG: 27 };
+const STATES_FILE_KEYS = ['$shape', 'code', 'name', 'count', 'source', 'districts', 'states'];
+const STATES_SOURCE_KEYS = ['name', 'url', 'retrieved'];
+const STATES_ENTRY_KEYS = ['code', 'name', 'local', 'localLang', 'parent', 'kind', 'note'];
+const STATES_KINDS = new Set(['state', 'union-territory', 'emirate', 'region', 'municipality', 'governorate']);
+const STATE_MARKERS = /\/\* atlas:states:start \*\/[\s\S]*?\/\* atlas:states:end \*\//;
+const statesByMarket = {};
+{
+  const dir = path.join(ROOT, STATES_DIR);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z]{2}\.json$/.test(f)).sort() : [];
+  if (!files.length) fail(`${STATES_DIR}: no subdivision files found (one <code>.json per market).`);
+  const seen = new Map(); // ISO 3166-2 codes are unique across countries, so the check is global.
+  let total = 0;
+  for (const file of files) {
+    const where = `${STATES_DIR}/${file}`;
+    const wanted = file.slice(0, 2).toUpperCase();
+    let doc;
+    try {
+      doc = JSON.parse(read(`${STATES_DIR}/${file}`));
+    } catch (e) {
+      fail(`${where}: invalid JSON. ${e.message}`);
+      continue;
+    }
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) { fail(`${where}: the file must hold one JSON object.`); continue; }
+
+    for (const k of STATES_FILE_KEYS) if (!(k in doc)) fail(`${where} "${k}": missing.`);
+    for (const k of Object.keys(doc)) if (!STATES_FILE_KEYS.includes(k)) fail(`${where} "${k}": unknown key. The shape is fixed in ${REGION_DIR}/README.md.`);
+    if (doc.$shape !== STATES_SHAPE) fail(`${where} "$shape": must be "${STATES_SHAPE}".`);
+    if (doc.code !== wanted) fail(`${where} "code": must be ${wanted} to match the file name, not ${JSON.stringify(doc.code)}.`);
+    if (!regions[wanted]) fail(`${where}: ${wanted} has no market profile (${REGION_DIR}/${file} needs a ${file} profile beside it).`);
+    else if (doc.name !== regions[wanted].name) fail(`${where} "name": ${JSON.stringify(doc.name)}, but the ${wanted} profile says ${JSON.stringify(regions[wanted].name)}.`);
+    if (!doc.source || typeof doc.source !== 'object') fail(`${where} "source": must be an object naming where the list was read.`);
+    else {
+      for (const k of STATES_SOURCE_KEYS) {
+        if (!doc.source[k] || typeof doc.source[k] !== 'string') fail(`${where} "source.${k}": needs the source's name, the url it was read from and the day it was retrieved.`);
+      }
+      if (doc.source.retrieved && !/^\d{4}-\d{2}-\d{2}$/.test(doc.source.retrieved)) fail(`${where} "source.retrieved": must be a date, YYYY-MM-DD.`);
+    }
+    if (typeof doc.districts !== 'string' || !doc.districts.trim()) fail(`${where} "districts": required, saying what second-level list is out of scope.`);
+
+    const list = doc.states;
+    if (!Array.isArray(list) || !list.length) { fail(`${where} "states": must be a non-empty array.`); continue; }
+    const expected = STATES_EXPECTED[wanted];
+    if (!expected) fail(`${where}: no expected count for ${wanted}. Add it to STATES_EXPECTED in _core/build.mjs with the source that states it.`);
+    else if (list.length !== expected) fail(`${where}: lists ${list.length} subdivisions, but ${wanted} has ${expected}. A partial list is refused; see the regions README.`);
+    if (doc.count !== list.length) fail(`${where} "count": says ${JSON.stringify(doc.count)}, the list holds ${list.length}.`);
+    const seenHere = new Set();
+    for (const [i, s] of list.entries()) {
+      const w = `${where} "states[${i}]"`;
+      if (!s || typeof s !== 'object' || Array.isArray(s)) { fail(`${w}: must be an object.`); continue; }
+      for (const k of STATES_ENTRY_KEYS) if (k !== 'note' && !(k in s)) fail(`${w} "${k}": missing.`);
+      for (const k of Object.keys(s)) if (!STATES_ENTRY_KEYS.includes(k)) fail(`${w} "${k}": unknown key.`);
+      if (!/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(String(s.code))) fail(`${w} "code": must be an ISO 3166-2 code such as ${wanted}-XX, not ${JSON.stringify(s.code)}.`);
+      if (String(s.code).slice(0, 2) !== wanted) fail(`${w} "code": ${JSON.stringify(s.code)} does not belong to ${wanted}.`);
+      if (seenHere.has(s.code)) fail(`${w} "code": ${s.code} is used twice in this file.`);
+      seenHere.add(s.code);
+      if (seen.has(s.code)) fail(`${w} "code": ${s.code} is used twice (also ${seen.get(s.code)}).`);
+      seen.set(s.code, `${STATES_DIR}/${file}`);
+      if (typeof s.name !== 'string' || !s.name.trim()) fail(`${w} "name": missing.`);
+      if (s.parent !== wanted) fail(`${w} "parent": must be ${wanted}, not ${JSON.stringify(s.parent)}.`);
+      if (!STATES_KINDS.has(s.kind)) fail(`${w} "kind": ${JSON.stringify(s.kind)} is not a kind (${[...STATES_KINDS].join(', ')}).`);
+      // A local name and its language travel together. A gap is flagged, never quietly blank: a null
+      // local name carries a note saying why no source states one.
+      if (s.local === null) {
+        if (s.localLang !== null) fail(`${w} "localLang": must be null when "local" is null.`);
+        if (typeof s.note !== 'string' || !s.note.trim()) fail(`${w} "note": required when "local" is null, saying why no source states one.`);
+      } else if (typeof s.local !== 'string' || !s.local.trim()) {
+        fail(`${w} "local": must be the name in the market's own language, or null with a note saying why it is unknown.`);
+      } else if (!/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(String(s.localLang))) {
+        fail(`${w} "localLang": must be a language tag such as ar or hi, not ${JSON.stringify(s.localLang)}.`);
+      }
+    }
+    total += list.length;
+    statesByMarket[wanted] = list;
+  }
+
+  // One file per market profile, both ways: a market without subdivisions and a file without a market
+  // are each a gap in the data, so both fail here instead of showing an empty picker.
+  for (const code of Object.keys(regions)) {
+    if (!statesByMarket[code]) fail(`${STATES_DIR}: ${code} has a market profile but no ${code.toLowerCase()}.json subdivision file.`);
+  }
+  for (const code of Object.keys(statesByMarket)) {
+    if (!regions[code]) fail(`${STATES_DIR}: ${code.toLowerCase()}.json has no ${code} market profile.`);
+  }
+
+  if (!STATE_MARKERS.test(js)) fail('_core/src/081-region.js: the atlas:states:start and atlas:states:end markers are missing; the build writes the subdivisions between them.');
+  else js = js.replace(STATE_MARKERS, `/* atlas:states:start */${JSON.stringify(statesByMarket)}/* atlas:states:end */`);
+
+  const counts = Object.keys(statesByMarket).sort().map((c) => `${c} ${statesByMarket[c].length}`).join(', ');
+  warnings.push(`subdivisions checked: ${total} first-level subdivisions across ${Object.keys(statesByMarket).length} markets (${counts})`);
 }
 
 // ---------------------------------------------------------------- 4. brands
@@ -755,6 +1258,14 @@ ${flow.join('\n')}
 ${steps.map((s) => `| ${cell(s.q || 'Otherwise')} | [${cell(s.a)}](${L.index}#c/${s.spec}) | \`${cell(s.code)}\` |`).join('\n')}`;
   }).join('\n\n')}`;
 
+  S.banking = (L) => `${G.banking.intro}
+
+| Building block | Use it for | Spec |
+|---|---|---|
+${G.banking.blocks.map((b) => `| ${b.spec ? `[${cell(b.name)}](${L.index}#c/${b.spec})` : cell(b.name)} | ${cell(b.when)} | ${b.spec ? `\`${b.spec}\`` : 'data and a helper, not a component'} |`).join('\n')}
+
+${G.banking.notes.map((x) => `- ${x}`).join('\n')}`;
+
   S.dodont = (L) => G.codeDoDont.map((p) => `### ${p.title}
 
 ${p.why} See [${p.spec}](${L.index}#c/${p.spec}).
@@ -770,6 +1281,28 @@ Don't:
 \`\`\`${p.lang}
 ${p.dont}
 \`\`\``).join('\n\n');
+
+  S.authentication = () => {
+    const A = G.authentication;
+    const links = (s) => [s.carries, ...(s.with || [])].map((n) => `\`${n}\``).join(', ');
+    return `${A.intro}
+
+${A.steps.map((s) => `### ${s.title}
+
+${s.what}
+
+- **Carried by:** ${links(s)}
+- **What the server must do:** ${s.server}
+- **Why:** ${s.why}`).join('\n\n')}
+
+### Rules
+
+${A.rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+
+### Never
+
+${A.avoid.map((r) => `- ${r}`).join('\n')}`;
+  };
 
   S.accessibility = (L) => {
     const fmt = (r) => `${r.toFixed(2)}:1`;
@@ -927,7 +1460,9 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
 
   // Sections follow the pages of index.html (atlas.data.js guides.pages), so the browser and the documents share one structure.
   const page = (id) => [...G.pages.guides, ...G.pages.foundations].find((x) => x.id === id);
-  const pageEx = (id) => ((page(id).examples || []).length ? `### Examples\n\nEach one is live on the ${page(id).title} page of \`index.html\`.\n\n${page(id).examples.map((e) => `${e.title}:\n\n\`\`\`html\n${e.html.trim()}\n\`\`\``).join('\n\n')}\n\n### ${id === 'utilities' ? 'Classes' : 'Tokens'}\n\n` : '');
+  // A page with examples that also has its own token (or class) table, which every foundation page does.
+  const pageTokens = (id) => ((G.pages.foundations || []).some((x) => x.id === id) ? `\n\n### ${id === 'utilities' ? 'Classes' : 'Tokens'}\n\n` : '');
+  const pageEx = (id) => ((page(id).examples || []).length ? `### Examples\n\nEach one is live on the ${page(id).title} page of \`index.html\`.\n\n${page(id).examples.map((e) => `${e.title}:\n\n\`\`\`html\n${e.html.trim()}\n\`\`\``).join('\n\n')}${pageTokens(id)}` : '');
   const sec = (id) => [page(id).title, (L) => `${page(id).lead}\n\n${pageEx(id)}${S[id](L)}`];
   const comps = [`Components and foundations (${c.total})`, S.components];
   const GEN2 = GEN;
@@ -1057,7 +1592,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g)).map((g) =>
   const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
   const DOCS = [
     ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules'].map(sec)],
-    ['components', 'Components', 'Which component to use, how to use it well, and every component with its markup.', [...['choosing', 'dodont', 'utilities'].map(sec), comps]],
+    ['components', 'Components', 'Which component to use, how to use it well, the banking building blocks, the authentication patterns a bank screen needs, and every component with its markup.', [...['choosing', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode.', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],

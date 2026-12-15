@@ -1,0 +1,92 @@
+{
+ "$shape": "atlas-directory/1",
+ "kind": "billers",
+ "country": "SA",
+ "note": "Sample data shaped like a biller directory. Names are real companies; every reference and account below is invented and must be replaced before use. The row itself is the biller-row component; this file is only the catalogue.",
+ "billers": [
+  {
+   "id": "SA-B1",
+   "name": "SEC",
+   "legalName": "Saudi Electricity Company",
+   "category": "utility",
+   "billerCode": "SEC-10293847",
+   "accountLabel": "Consumer number",
+   "account": "1001234567890",
+   "logo": null,
+   "logoAlt": "SEC logo",
+   "initials": "SE",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "SA-B2",
+   "name": "STC",
+   "legalName": "stc Saudi Telecom",
+   "category": "telecom",
+   "billerCode": "STC-77410023",
+   "accountLabel": "Customer ID",
+   "account": "1002345678901",
+   "logo": null,
+   "logoAlt": "STC logo",
+   "initials": "ST",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "SA-B3",
+   "name": "Mobily",
+   "legalName": "Etihad Etisalat Mobily",
+   "category": "telecom",
+   "billerCode": "MOB-55120098",
+   "accountLabel": "Customer ID",
+   "account": "1003456789012",
+   "logo": null,
+   "logoAlt": "Mobily logo",
+   "initials": "MO",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "SA-B4",
+   "name": "NWC",
+   "legalName": "National Water Company",
+   "category": "utility",
+   "billerCode": "NWC-33901124",
+   "accountLabel": "Consumer number",
+   "account": "1004567890123",
+   "logo": null,
+   "logoAlt": "NWC logo",
+   "initials": "NW",
+   "savedByUser": false,
+   "favourite": false
+  },
+  {
+   "id": "SA-B5",
+   "name": "SADAD",
+   "legalName": "SADAD payment gateway",
+   "category": "government",
+   "billerCode": "SAD-100234567",
+   "accountLabel": "Customer ID",
+   "account": "1005678901234",
+   "logo": null,
+   "logoAlt": "SADAD logo",
+   "initials": "SA",
+   "savedByUser": true,
+   "favourite": true
+  },
+  {
+   "id": "SA-B6",
+   "name": "Absher",
+   "legalName": "Absher government services",
+   "category": "government",
+   "billerCode": "ABS-88901234",
+   "accountLabel": "Customer ID",
+   "account": "1006789012345",
+   "logo": null,
+   "logoAlt": "Absher logo",
+   "initials": "AB",
+   "savedByUser": false,
+   "favourite": false
+  }
+ ]
+}

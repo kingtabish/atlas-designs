@@ -304,6 +304,33 @@
     <ul class="atlas-list">${G.browsers.notes.map((x) => `<li>${md(x)}</li>`).join('')}</ul>`;
   P.choosing = () => `${head('choosing')}` +
     G.decisions.map((t) => `<h2 class="atlas-type-h4">${esc(t.title)}</h2><ol class="ds-tree">${t.steps.map((st) => `<li${st.q ? '' : ' class="ds-else"'}><div class="ds-q">${st.q ? esc(st.q) : 'Otherwise'}</div><span class="ds-yes">${st.q ? 'Yes' : ''}</span><a class="ds-a" href="#c/${esc(st.spec)}">${esc(st.a)}<code>${esc(st.code)}</code></a></li>`).join('')}</ol>`).join('');
+  P.banking = () => {
+    const B = G.banking;
+    const link = (n) => (S.find((x) => x.name === n) ? `<a class="atlas-link" href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
+    return `${head('banking')}
+      <p>${md(B.intro)}</p>
+      <div class="atlas-stack" data-gap="4">${B.blocks.map((b) => `<div class="ds-card"><div class="atlas-stack" data-gap="1">
+        <p class="atlas-type-h6">${esc(b.name)}</p>
+        <p>${md(b.when)}</p>
+        <p class="atlas-type-body-sm"><span class="atlas-type-label">Built from</span> ${link(b.spec)}</p>
+      </div></div>`).join('')}</div>
+      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${B.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ol>`;
+  };
+  P.authentication = () => {
+    const A = G.authentication;
+    const link = (n) => (S.find((x) => x.name === n) ? `<a class="atlas-link" href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
+    return `${head('authentication')}
+      <p>${md(A.intro)}</p>
+      <div class="atlas-stack" data-gap="6">${A.steps.map((s) => `<div class="ds-card"><div class="atlas-stack" data-gap="2">
+        <p class="atlas-type-h6">${esc(s.title)}</p>
+        <p>${md(s.what)}</p>
+        <p class="atlas-type-body-sm"><span class="atlas-type-label">Carried by</span> ${[s.carries, ...(s.with || [])].map(link).join(', ')}</p>
+        <p class="atlas-type-body-sm"><span class="atlas-type-label">What the server must do</span> ${md(s.server)}</p>
+        <p class="atlas-type-body-sm atlas-color-secondary">${md(s.why)}</p>
+      </div></div>`).join('')}</div>
+      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${A.rules.map((r) => `<li>${md(r)}</li>`).join('')}</ol>
+      <h2 class="atlas-type-h3">Never</h2><ul class="atlas-list">${A.avoid.map((r) => `<li>${md(r)}</li>`).join('')}</ul>`;
+  };
   P.dodont = () => `${head('dodont')}` +
     G.codeDoDont.map((x) => `<h2 class="atlas-type-h4">${esc(x.title)}</h2><p>${esc(x.why)} <a class="atlas-link" href="#c/${esc(x.spec)}">${esc(title(x.spec))}</a></p><div class="ds-dd">${[['do', 'Do', x.do], ['dont', 'Don\'t', x.dont]].map(([k, l, code]) => `<div data-kind="${k}"><p class="ds-dd-head atlas-type-label">${l}</p>${x.lang === 'html' ? `<div class="ds-dd-prev">${code}</div>` : ''}<pre class="atlas-code" tabindex="0" role="region" aria-label="${l}: ${esc(x.title)}"><code dir="ltr">${esc(code)}</code></pre></div>`).join('')}</div>`).join('');
   const rgb = (v) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = '#000'; c.fillStyle = v; const h = c.fillStyle; if (h[0] === '#') return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const m = h.match(/[\d.]+/g); return m && (m[3] === undefined || +m[3] === 1) ? m.slice(0, 3).map(Number) : null; };
@@ -376,7 +403,9 @@
   const afterPage = (id) => {
     const pg = PAGES.find((x) => x.id === id);
     if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); return; }
-    $main.querySelector('.ds-lead').insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}<h2 class="atlas-type-h3">${id === 'utilities' ? 'Classes' : 'Tokens'}</h2>`);
+    // Only a foundation page follows its examples with its own token (or class) table.
+    const tokens = FOUND.some(([fid]) => fid === id) ? `<h2 class="atlas-type-h3">${id === 'utilities' ? 'Classes' : 'Tokens'}</h2>` : '';
+    $main.querySelector('.ds-lead').insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);
     fillEx(pg.examples);
   };
   const afterComponent = (name) => {

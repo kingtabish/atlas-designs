@@ -2,6 +2,30 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.11.0 — 15 Dec 2026
+
+Biller and beneficiary catalogues as JSON for the UAE, Saudi Arabia and India: 18 billers and 15 beneficiaries, individual and corporate, with the shape documented and the sampling rule stated in every file. The rows that show them already exist, so this release adds data, not components.
+
+## 1.10.0 — 15 Dec 2026
+
+Banking building blocks, and the money mark the region prints. Every one of the nine regional profiles now carries its currency's own symbol and the side it sits on, read from CLDR 47: `₹` before the amount with no space in India, `د.إ`, `ر.س`, `د.ك`, `د.ب`, `ر.ق`, `ر.ع`, `د.أ` and `ج.م` after it with a space in the Gulf and Egypt. Two helpers carry it to a screen: `Atlas.format.symbol(code)` for the mark alone, so a template can test for one and print the ISO code when there is none, and `Atlas.format.moneySymbol(value, options)` for the mark on the amount in the market's own place (`₹12,34,567.89`, `1,250.50 د.إ`), never a symbol it made up. Nine components built for a bank screen rather than adapted from a dashboard: `amount`, a display figure with its currency, a sign, a trend and a mask that says "Amount hidden" instead of reading a figure the customer hid; `limit-bar`, what is used against an allowance with both numbers in words and an over-limit state; `duration-input`, years, months and days under one legend with the day total in words and a day count refused until the month it would land in is known; `notification-row` and the unread count its list keeps true; `export-menu`, PDF, XLS and MT940 behind one control, each with a sentence on what it is for and a disabled format that says why; `row-actions`, one compact trigger and a menu per table row with the destructive item last; `entity-option` and `biller-row`, the one row pattern for choosing an account, a card, a customer or a biller, with a brand mark contained rather than cropped; and `statement-row`, one movement with the date in DD/MMM/YYYY, the description, the reference, the signed amount, the running balance and a status. `file-upload` grew the row that outlives the chooser: a type label, an uploading row with its progress bar, a done row and a failed row with a retry, and a list that stands alone as a document centre. One guide, Banking blocks, puts the ten in the order a screen uses them and says what each one answers.
+
+## 1.9.0 — 15 Dec 2026
+
+Passport formats for the nine markets, one date format everywhere (DD/MMM/YYYY, with the Hijri companion where the market shows both), 124 first-level subdivisions as JSON for AE, BH, EG, IN, JO, KW, OM, QA and SA, and ISO 9362 BIC validation. Documents with no published grammar are marked as identifying nothing rather than voting in region matching.
+
+## 1.8.0 — 15 Dec 2026
+
+The world as data and the authentication pattern. 249 countries with calling codes sourced from ISO 3166-1, libphonenumber and the UN list, a country-select built on the combobox, pin-input variants for four and six digits with resend, error and expiry states, a passkey button with support detection, and one guide for passkey, OTP step-up, biometric unlock, device binding and transaction signing. The banking data deepens: a passport document with its published shape in every one of the nine profiles, 124 first-level subdivisions as data (India’s 28 states and 8 union territories, then the emirates, regions, municipalities and governorates, each with its local name and ISO 3166-2 code), DD/MMM/YYYY as the one date format with its Hijri companion, and BIC for the SWIFT transfer template.
+
+## 1.7.0 — 15 Dec 2026
+
+Regional profiles: nine JSON files (India, the six GCC states, Jordan, Egypt) carrying currency and decimals, mobile rules, every identity document with its real length and checksum, IBAN, account and card rules, payment rails and segments, loaded by Atlas.region and checked by the build against Atlas.format. Unconfirmed rules are null with a note rather than invented. The world beside them: `_core/regions/countries.json` holds all 249 ISO 3166-1 countries with their alpha-3, numeric, English name, calling code and trunk prefix, so a picker needs no fetch and no 249 <option>s; seven countries with no code of their own are null with a note rather than guessed. Two components: `country-select`, the combobox with the countries behind it (flag, dialling code, search by name, code or code, accent-insensitive, offline), and `passkey-button`, the passkey offer with its five states and a plain fallback where the browser has none. `pin-input` gains explicit 4- and 6-digit variants, an expiry state and a resend pattern, and a new guide documents passkey-first sign-in, step-up codes, biometric unlock, device binding and transaction signing.
+
+## 1.6.0 — 15 Dec 2026
+
+Banking foundations. Atlas.format: money with the Gulf's three-decimal currencies and India's lakh grouping, IBAN with mod-97, Emirates ID and Saudi Iqama with their real shapes, PAN, IFSC, Aadhaar with Verhoeff, UPI, and Hijri alongside Gregorian dates. Islamic banking arrives as a brand: jade and gold ramps, 86 of 86 contrast checks held, 580 Figma tokens.
+
 ## 1.5.1 — 15 Dec 2026
 
 Coachmark title inherited the page ink on its inverse surface (1.00:1, invisible) and its example used a ghost button that measured 1.63; disabled text raised to 3:1 or better in both themes, with four disabled pairs now held by the build.

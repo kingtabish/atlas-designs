@@ -1,8 +1,8 @@
 // ==========================================================================
-// Atlas Designs 1.5.1: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.11.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
-// Only interactive components have a section here (67 of 107 specifications); the rest are CSS-only or native HTML.
+// Only interactive components have a section here (73 of 118 specifications); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
 //
 // Contents
@@ -86,8 +86,16 @@
 //    78. Component: masked-input (Atlas.extended)
 //    79. Component: lightbox (Atlas.extended)
 //    80. Component: tour (Atlas.extended)
-//    81. Namespace: Atlas.extended (registers its components)
-//    82. Entry
+//    81. Region: country profiles (Atlas.region, data from _core/regions)
+//    82. Namespace: Atlas.extended (registers its components)
+//    83. Format: money, IBAN, BIC, Emirates ID, Indian IDs and dates
+//    84. Component: country-select (Atlas.forms)
+//    85. Component: passkey-button (Atlas.forms)
+//    86. Component: amount (Atlas.data)
+//    87. Component: limit-bar (Atlas.extended)
+//    88. Component: duration-input (Atlas.extended)
+//    89. Component: notification-row (Atlas.extended)
+//    90. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -531,6 +539,7 @@ const SVG = {
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-width="2" stroke-linecap="round"/></svg>',
   chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-width="2" stroke-linecap="round"/></svg>',
+  key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5" stroke-width="2"/><path d="M12.5 12H21M18 12v3M15 12v2" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 
 /** Behaviour hook: data-atlas-<name> first, then the deprecated plain data-<name> (kept for one release). */
@@ -1579,10 +1588,16 @@ class AtlasCombobox extends HTMLElement {
   }
 
   // Rendering ------------------------------------------------------------------
+  // Two hooks a subclass overrides, and nothing else changes. The default is what this component has
+  // always done: an option matches on its label, and its row is that label as text. country-select
+  // carries codes and a dialling code beside the label, so it overrides both.
+  _matches(o, q) { return strip(o.label).includes(q); }
+  _renderOption(li, o) { li.textContent = o.label; }
+
   _filter(query, { keepActive = true, silent = false } = {}) {
     const q = strip(query);
     const noFilter = this.getAttribute('filter') === 'none' || this.selectOnly || q === '';
-    this._shown = this._options.filter((o) => noFilter || strip(o.label).includes(q));
+    this._shown = this._options.filter((o) => noFilter || this._matches(o, q));
     this.listbox.replaceChildren();
     this._shown.forEach((o, i) => {
       const li = document.createElement('li');
@@ -1593,7 +1608,7 @@ class AtlasCombobox extends HTMLElement {
       li.dataset.value = o.value;
       li.setAttribute('aria-selected', String(this._values.some((v) => v.value === o.value)));
       if (o.disabled) li.setAttribute('aria-disabled', 'true');
-      li.textContent = o.label;
+      this._renderOption(li, o);
       this.listbox.appendChild(li);
     });
     if (!this._shown.length) {
@@ -2283,10 +2298,12 @@ const inits$1 = {
   'error-summary': init$Z,
 };
 
-/** Register atlas-combobox and atlas-date-picker (safe to call twice). */
+/** Register every Custom Element in the Forms group: atlas-combobox, atlas-date-picker, atlas-country-select and atlas-passkey-button (safe to call twice). */
 function define$2() {
   define$4();
   define$3();
+  define$5();
+  define$6();
 }
 
 /** Run every Forms enhancer under root; returns one teardown. */
@@ -8864,6 +8881,506 @@ const init$2 = enhancer('.atlas-tour', (root) => {
 });
 
 // ==========================================================================
+// Region: country profiles (Atlas.region, data from _core/regions)
+// ==========================================================================
+// Every country-specific fact a banking screen needs lives in _core/regions/<code>.json as data,
+// never in a component: currency and decimals, digit grouping, the calendar, the mobile number,
+// identity documents with their check digits, the IBAN, payment rails and address order.
+//
+// The build reads those files, checks them against Atlas.format, and writes them between the
+// atlas:regions markers below, so the profiles ship inside atlas.js and a page opened from file://
+// needs no fetch. The JSON is the only copy: do not repeat a profile here as a literal.
+//
+// Atlas.region.get(code)     the profile, frozen, or null for an unknown code
+// Atlas.region.list()        the market codes, sorted
+// Atlas.region.match(value)  the best profile for a phone number, IBAN, identity number, locale or
+//                            currency code: null when nothing fits or two markets fit equally well
+// Atlas.region.format(kind, value, code)   delegates to Atlas.format, then to the profile's mask
+// Atlas.region.validate(kind, value, code) { ok, reason }; never throws
+//
+// Alongside the nine profiles sit every country ISO 3166-1 defines, as data rather than markup:
+// _core/regions/countries.json carries the alpha-2, alpha-3, numeric, English name, country calling
+// code and trunk prefix of each, and the build writes it between the atlas:countries markers below.
+// A picker reads it here rather than shipping 249 <option>s or fetching a list.
+//
+// Atlas.region.countries()   every country, frozen, in the file's order (alpha-2)
+// Atlas.region.country(code) one of them, or null
+// Atlas.region.dial(code)    the calling code for any country, profile or not, '' when unknown
+// Atlas.region.byDial(value) the countries a dialling code belongs to: several share one (+1), and
+//                            a full international number answers the country it fits
+//
+// The first-level subdivisions of every market sit beside the countries, one file per market in
+// _core/regions/states/<code>.json: a stable code (ISO 3166-2 where the standard defines one), the
+// English name, the name in the market's own language, the parent country and the kind of
+// subdivision. The build checks the count, the uniqueness and the parentage, and writes them between
+// the atlas:states markers below, so an address form reads them here instead of hardcoding a list.
+// Second-level districts are out of scope: a market's file holds the level its national system and
+// ISO 3166-2 both define, and says so in its own "districts" note.
+//
+// Atlas.region.states(code)         one market's subdivisions, frozen, in the file's order
+// Atlas.region.state(code, subdiv)  one of them by code ('AE-DU'), name or local name, or null
+
+const REGION_DATA = /* atlas:regions:start */{"AE":{"$shape":"atlas-region/2","code":"AE","name":"United Arab Emirates","dial":"+971","locale":{"default":"en-AE","languages":["en","ar"],"arabicPrimary":false,"note":"Arabic is the official language; English is the default for banking screens here. Switch to ar-AE for an Arabic-first build."},"currency":{"code":"AED","decimals":2,"grouping":"western","symbol":null,"symbolPosition":"prefix","note":"The dirham's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.إ.‏\" (the mark plus a full stop and a right-to-left mark); the full stop and the mark are dropped here because the layout supplies the spacing. An English screen that wants the ISO code uses money(value, { showCode: true }).","symbolNote":"New Dirham symbol unveiled 27 March 2025 (CBUAE); Arabic form (د هـ إ) per rulebook Article 52, in force 16 September 2025. The symbol is a graphic, not a character, so until the official asset is in place the code AED is shown, per the owner's instruction of 15 December 2026."},"dates":{"calendar":"gregory+hijri","timezone":"Asia/Dubai","weekend":["sat","sun"],"firstDayOfWeek":1,"note":"The federal working week is Monday to Friday with a Saturday and Sunday weekend (since January 2022). Contracts commonly carry both the Gregorian and the Umm al-Qura Hijri date."},"mobile":{"pattern":"^5\\d{8}$","nationalLength":9,"mask":"## ### ####","e164Pattern":"^\\+9715\\d{8}$","example":"501234567","note":"Nine digits after the country code; mobiles start 5. Landlines start 2, 3, 4, 6, 7 or 9."},"identity":[{"key":"emirates-id","name":"Emirates ID","formatFn":"emiratesId","checksum":"luhn","length":15,"pattern":"^784\\d{12}$","mask":"###-####-#######-#","example":"784199012345676","note":"Fifteen digits starting 784, the UAE issuer prefix; the last is a Luhn check digit. The card prints it as 784-YYYY-NNNNNNN-C."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":9,"pattern":"^(?![0-9]{9}$)[0-9CFGHJKLMNPRTVWXYZ]{9}$","mask":"XXXXXXXXX","example":"L12345678","note":"Nine characters from numerals 0 to 9 and the letters C, F, G, H, J, K, L, M, N, P, R, T, V, W, X, Y and Z, never nine digits: the set the ICP uses, stated on the Emirati passport's identity page and in the UAE passport definition Microsoft ships for data-loss prevention. A published Abu Dhabi patient-identifier standard prints L12345678 as its example. No check digit, so the shape is the whole check."}],"iban":{"length":23,"example":"AE070331234567890123456","note":"AE, two check digits, a three-digit bank code, then a sixteen-digit account."},"account":{"pattern":"^\\d{19}$","note":"The BBAN inside the IBAN: a three-digit bank code then the sixteen-digit account number. Banks print it without the IBAN prefix."},"card":{"lengths":[16],"note":"mada (the domestic scheme) and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"uaefts","name":"UAEFTS","kind":"rtgs","note":"The Central Bank of the UAE's real-time gross settlement system, live since 2001; each transfer settles individually, without netting."},{"code":"aani","name":"Aani","kind":"instant","note":"Al Etihad Payments' instant platform, live since October 2023: transfers by phone number, email or QR, 24x7.","limits":{"perTransaction":50000,"currency":"AED","note":"The launch cap of AED 50,000 per transaction, as published by Al Etihad Payments."}}],"address":{"order":["recipient","unit","building","street","area","city","emirate","poBox","country"],"note":"Delivery addresses often use a P.O. Box instead of a street and building; keep both fields and let the customer pick."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"sources":"CBUAE (UAEFTS), Al Etihad Payments (Aani launch and AED 50,000 cap), ICP (Emirates ID). CLDR 47 (currency symbol and placement for AED)."}},"BH":{"$shape":"atlas-region/2","code":"BH","name":"Bahrain","dial":"+973","locale":{"default":"en-BH","languages":["en","ar"],"arabicPrimary":false,"note":"Arabic is the official language; English is the default for banking screens here. Switch to ar-BH for an Arabic-first build."},"currency":{"code":"BHD","decimals":3,"grouping":"western","symbol":"د.ب","symbolPosition":"suffix","note":"The dinar's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.ب.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The dinar takes three decimals."},"dates":{"calendar":"gregory","timezone":"Asia/Bahrain","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."},"mobile":{"pattern":"^3\\d{7}$","nationalLength":8,"mask":"#### ####","e164Pattern":"^\\+9733\\d{7}$","example":"36123456","note":"Eight digits after the country code; mobiles start 3."},"identity":[{"key":"cpr","name":"CPR (personal number)","formatFn":null,"checksum":"none","length":9,"pattern":"^\\d{9}$","mask":"#########","example":"130944541","note":"Nine digits from the Information and eGovernment Authority. Sources report a check digit in the ninth position (YYMMNNNNC); Atlas.format does not implement it, so the shape is the check."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":8,"pattern":"^(?:[A-Z]\\d{7}|[A-Z]{2}\\d{7})$","mask":"XXXXXXXX","example":"A1234567","note":"Eight or nine characters: one or two letters then seven digits, the shape one published grammar gives. Bahrain's Nationality, Passports and Residence Affairs publishes no format. Unconfirmed: check the number against the document. No check digit."}],"iban":{"length":22,"example":"BH67BMAG00001299123456","note":"BH, two check digits, a four-letter bank code, then fourteen alphanumeric characters."},"account":{"pattern":"^[A-Z]{4}[A-Z0-9]{14}$","note":"The BBAN inside the IBAN: a four-letter bank code then fourteen alphanumeric characters."},"card":{"lengths":[16],"note":"Local and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"cbb-rtgs","name":"CBB RTGS","kind":"rtgs","note":"The Central Bank of Bahrain's real-time gross settlement system, open 8am to 3:25pm on business days."},{"code":"benefit-efts","name":"BENEFIT EFTS","kind":"instant","note":"The near real-time electronic fund transfer system operated by BENEFIT: Fawri+ (instant), Fawri (same day) and Fawateer (bills).","limits":{"perDay":1000,"currency":"BHD","note":"Fawri+ allows up to BHD 1,000 per account per day, settled within 30 seconds, 24x7."}}],"address":{"order":["recipient","building","road","block","area","city","country"],"note":"Bahraini addresses are a building, a road and a block inside an area; there is no postal code."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"sources":"Central Bank of Bahrain (RTGS, EFTS and the Fawri+ limit), BENEFIT (BenefitPay). CLDR 47 (currency symbol and placement for BHD)."}},"EG":{"$shape":"atlas-region/2","code":"EG","name":"Egypt","dial":"+20","locale":{"default":"ar-EG","languages":["ar","en"],"arabicPrimary":true,"note":"Arabic is the official language and the default here; switch to en-EG for an English-first build."},"currency":{"code":"EGP","decimals":2,"grouping":"western","symbol":"ج.م","symbolPosition":"suffix","note":"The pound's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"ج.م.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing."},"dates":{"calendar":"gregory","timezone":"Africa/Cairo","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."},"mobile":{"pattern":"^1[0125]\\d{8}$","nationalLength":10,"mask":"### ### ####","e164Pattern":"^\\+201[0125]\\d{8}$","example":"1001234567","note":"Ten digits after the country code. Mobile prefixes are 010, 011, 012 and 015."},"identity":[{"key":"national-id","name":"National ID","formatFn":null,"checksum":"none","length":14,"pattern":"^\\d{14}$","mask":"##############","example":"29001011234567","note":"Fourteen digits: century, date of birth, governorate, serial and a final check digit that Atlas.format does not implement, so only the shape is checked."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":9,"pattern":"^[A-Z]\\d{8}$","mask":"A########","example":"A12345678","note":"Nine characters: one letter then eight digits, from Keesing's document description of the Egyptian passport (numbering: 8 digits, preceded by a letter), quoted by the Canadian IRB. No check digit, so the shape is the whole check."}],"iban":{"length":29,"example":"EG380019000500000000263180002","note":"EG, two check digits, a four-digit bank code, a four-digit branch, then a seventeen-digit account."},"account":{"pattern":"^\\d{25}$","note":"The BBAN inside the IBAN: a four-digit bank code, a four-digit branch and a seventeen-digit account."},"card":{"lengths":[16],"note":"Meeza and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"ipn","name":"Instant Payment Network (IPN)","kind":"instant","note":"The Central Bank of Egypt's instant payment network, launched 22 March 2022; InstaPay is the customer app on it, and transfers run 24x7 including holidays."}],"address":{"order":["recipient","building","street","district","city","governorate","postalCode","country"],"note":"Governorate after the city; postal codes are five digits and often omitted in practice."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"rails":"The CBE's RTGS is not asserted here: it was not confirmed in a source checked for this profile. Confirm with the Central Bank of Egypt.","sources":"Central Bank of Egypt (Instant Payment Network), Egyptian Banks Company (Meeza). CLDR 47 (currency symbol and placement for EGP)."}},"IN":{"$shape":"atlas-region/2","code":"IN","name":"India","dial":"+91","locale":{"default":"en-IN","languages":["en","hi"],"arabicPrimary":false},"currency":{"code":"INR","decimals":2,"grouping":"indian","symbol":"₹","symbolPosition":"prefix","note":"CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: en-IN and hi-IN both print ₹ (U+20B9, the rupee sign the Government of India adopted in 2010) before the amount with no space, and so does the helper."},"dates":{"calendar":"gregory","timezone":"Asia/Kolkata","weekend":["sat","sun"],"firstDayOfWeek":1,"note":"Hijri dates are shown only for Islamic events, through Atlas.format.date(value, { calendar: 'hijri' })."},"mobile":{"pattern":"^[6-9]\\d{9}$","nationalLength":10,"mask":"##### #####","e164Pattern":"^\\+91[6-9]\\d{9}$","example":"9876543210","note":"TRAI numbering: ten digits whose first digit is 6 to 9. The trunk 0 is not dialled from a mobile."},"identity":[{"key":"aadhaar","name":"Aadhaar","formatFn":"aadhaar","checksum":"verhoeff","length":12,"pattern":"^[2-9]\\d{11}$","mask":"#### #### ####","example":"482915736019","note":"Twelve digits, first digit 2 to 9. The twelfth is a Verhoeff check digit; a 16-digit VID is a different number and is rejected."},{"key":"pan","name":"PAN","formatFn":"pan","checksum":"none","length":10,"pattern":"^[A-Z]{5}[0-9]{4}[A-Z]$","mask":"AAAAA9999A","example":"ABCDE1234F","note":"Shape only: the fourth letter is the holder type and the fifth the surname initial, and neither is checked here."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":8,"pattern":"^(?:[A-Z]\\d{7}|[A-Z]{2}\\d{6})$","mask":"XXXXXXXX","example":"A2096457","note":"Eight characters, in two published series: one letter then seven digits, the form issued for decades (A2096457), and two letters then six digits for the e-passports issued from 2025. The pattern accepts both, so the mask shows the eight characters unbroken. No check digit is published for the printed number, so the shape is the whole check."}],"iban":{"length":null,"example":null,"note":"India does not issue IBANs. Domestic transfers use IFSC plus the account number; cross-border payments use SWIFT/BIC."},"account":{"pattern":"^\\d{9,18}$","note":"A structural limit only: each bank sets its own length, usually 11 to 16 digits. Confirm the length with the bank before enforcing it."},"card":{"lengths":[16],"note":"RuPay, Visa and Mastercard cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"upi","name":"UPI","kind":"instant","note":"NPCI's account-to-account rail addressed by a UPI id, 24x7.","limits":{"perTransaction":100000,"currency":"INR","note":"NPCI's general cap; specified merchant categories differ, so confirm before enforcing."}},{"code":"imps","name":"IMPS","kind":"instant","note":"NPCI's immediate transfer, 24x7. Banks cap it per transaction, commonly at 5 lakh rupees."},{"code":"rtgs","name":"RTGS","kind":"rtgs","note":"The RBI's real-time gross settlement for high-value transfers; the minimum is 2 lakh rupees."},{"code":"neft","name":"NEFT","kind":"batch","note":"The RBI's deferred net settlement in half-hourly batches, 24x7 since December 2019."}],"address":{"order":["recipient","street","locality","city","state","postalCode","country"],"note":"PIN code after the city and state; the recipient's name and flat or building go on the first line."},"segments":["retail","sme","corporate","government","nri"],"notes":{"sources":"NPCI (UPI, IMPS), RBI (RTGS, NEFT), UIDAI (Aadhaar), Income Tax Department (PAN). CLDR 47 (currency symbol and placement for INR)."}},"JO":{"$shape":"atlas-region/2","code":"JO","name":"Jordan","dial":"+962","locale":{"default":"ar-JO","languages":["ar","en"],"arabicPrimary":true,"note":"Arabic is the official language and the default here; switch to en-JO for an English-first build."},"currency":{"code":"JOD","decimals":3,"grouping":"western","symbol":"د.أ","symbolPosition":"suffix","note":"The dinar's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.أ.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The dinar takes three decimals."},"dates":{"calendar":"gregory","timezone":"Asia/Amman","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."},"mobile":{"pattern":"^7\\d{8}$","nationalLength":9,"mask":"### ### ###","e164Pattern":"^\\+9627\\d{8}$","example":"791234567","note":"Nine digits after the country code, starting 7. The local form is 07X XXX XXXX."},"identity":[{"key":"national-id","name":"National ID","formatFn":null,"checksum":"none","length":10,"pattern":"^\\d{10}$","mask":"##########","example":"9912345678","note":"Ten digits. No published check digit was found for the Jordanian national number, so only the length and digits are checked."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":7,"pattern":"^(?:[A-Z]\\d{6}|\\d{10})$","mask":"A######","example":"A123456","note":"Seven characters: one letter then six digits, the shape the Passport Handbook description quoted by the Canadian IRB states. A published identifier table also lists a ten-digit variant, which the pattern accepts; the mask shows the seven-character form. Jordan's Civil Status and Passports Department publishes no format. No check digit."}],"iban":{"length":30,"example":"JO94CBJO0010000000000131000302","note":"JO, two check digits, a four-letter bank code, a four-digit branch, then an eighteen-digit account."},"account":{"pattern":"^[A-Z]{4}\\d{22}$","note":"The BBAN inside the IBAN: a four-letter bank code, a four-digit branch and an eighteen-digit account."},"card":{"lengths":[16],"note":"Local and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"cliq","name":"CliQ","kind":"instant","note":"JoPACC's instant payment system, addressed by alias (mobile number, email or IBAN), 24x7."},{"code":"jomopay","name":"JoMoPay","kind":"instant","note":"The national mobile payment system, launched 1 April 2014 and operated by JoPACC since 2020; wallet-to-wallet and wallet-to-account."},{"code":"rtgs-jo","name":"RTGS-JO","kind":"rtgs","note":"The Central Bank of Jordan's real-time gross settlement system, live since 2002 and settling the retail systems' net positions."}],"address":{"order":["recipient","building","street","area","city","postalCode","country"],"note":"Five-digit postal code after the city; the building and street go above it."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"sources":"Central Bank of Jordan and JoPACC (CliQ, JoMoPay, RTGS-JO), Civil Status and Passports Department (national number). CLDR 47 (currency symbol and placement for JOD)."}},"KW":{"$shape":"atlas-region/2","code":"KW","name":"Kuwait","dial":"+965","locale":{"default":"ar-KW","languages":["ar","en"],"arabicPrimary":true,"note":"Arabic is the official language and the default here; switch to en-KW for an English-first build."},"currency":{"code":"KWD","decimals":3,"grouping":"western","symbol":"د.ك","symbolPosition":"suffix","note":"The dinar's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"د.ك.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The dinar takes three decimals."},"dates":{"calendar":"gregory","timezone":"Asia/Kuwait","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Triple decimals matter more than dates here: see currency.decimals."},"mobile":{"pattern":"^[569]\\d{7}$","nationalLength":8,"mask":"#### ####","e164Pattern":"^\\+965[569]\\d{7}$","example":"51234567","note":"Eight digits after the country code; mobiles start 5, 6 or 9."},"identity":[{"key":"civil-id","name":"Civil ID","formatFn":null,"checksum":"none","length":12,"pattern":"^\\d{12}$","mask":"############","example":"290051200019","note":"Twelve digits from PACI. The twelfth is a weighted mod-11 check digit in common developer libraries, which Atlas.format does not implement, so only the shape is checked here; PACI publishes no layout."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":9,"pattern":"^[A-Z0-9]{1,9}$","mask":"XXXXXXXXX","example":"123456789","note":"Kuwait's General Department of Nationality and Travel Documents publishes no format for the passport number, and no source checked for this profile states one. The field therefore accepts what ICAO Doc 9303 allows its document-number field, up to nine letters and digits, so a real number is never refused; the example is illustrative, not a real number. Unconfirmed, no check digit."}],"iban":{"length":30,"example":"KW81CBKU0000000000001234560101","note":"KW, two check digits, a four-letter bank code, then twenty-two digits."},"account":{"pattern":"^[A-Z]{4}\\d{22}$","note":"The BBAN inside the IBAN: a four-letter bank code then twenty-two digits."},"card":{"lengths":[16],"note":"KNET and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"kassip","name":"KASSIP","kind":"rtgs","note":"The Central Bank of Kuwait's real-time gross settlement system, with no minimum amount; KNET is the separate domestic card switch."}],"address":{"order":["recipient","building","street","block","area","country"],"note":"Kuwaiti addresses are a block, a street and a building inside an area; there is no postal code."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"rails":"No instant account-to-account scheme is asserted: none was confirmed in a source checked for this profile. Confirm with the Central Bank of Kuwait.","sources":"Central Bank of Kuwait (KASSIP, KNET), PACI (Civil ID). CLDR 47 (currency symbol and placement for KWD)."}},"OM":{"$shape":"atlas-region/2","code":"OM","name":"Oman","dial":"+968","locale":{"default":"en-OM","languages":["en","ar"],"arabicPrimary":false,"note":"Arabic is the official language; English is the default for banking screens here. Switch to ar-OM for an Arabic-first build."},"currency":{"code":"OMR","decimals":3,"grouping":"western","symbol":"ر.ع","symbolPosition":"suffix","note":"The rial's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"ر.ع.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing. The rial takes three decimals."},"dates":{"calendar":"gregory","timezone":"Asia/Muscat","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Gregorian for banking screens; add the Umm al-Qura Hijri date for Islamic dates."},"mobile":{"pattern":"^[79]\\d{7}$","nationalLength":8,"mask":"#### ####","e164Pattern":"^\\+968[79]\\d{7}$","example":"91234567","note":"Eight digits after the country code; mobiles start 7 or 9."},"identity":[{"key":"civil-id","name":"Civil ID","formatFn":null,"checksum":"none","length":8,"pattern":"^\\d{8}$","mask":"########","example":"01234567","note":"Eight digits. No published check digit was found for the Omani civil number, so only the length and digits are checked."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":9,"pattern":"^[A-Z]{2}\\d{7}$","mask":"AA#######","example":"KG9280921","note":"Nine characters: two letters then seven digits, the shape the published sample values for Omani passports show (KG9280921). The Royal Oman Police publishes no format. Unconfirmed: check the number against the document. No check digit."}],"iban":{"length":23,"example":"OM810180000001299123456","note":"OM, two check digits, a three-digit bank code, then sixteen digits."},"account":{"pattern":"^\\d{19}$","note":"The BBAN inside the IBAN: a three-digit bank code then sixteen digits."},"card":{"lengths":[16],"note":"Local and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"cbo-rtgs","name":"CBO RTGS","kind":"rtgs","note":"The Central Bank of Oman's real-time gross settlement system, running 24/7."},{"code":"cbo-ips","name":"Instant Payment System","kind":"instant","note":"The Central Bank of Oman's instant payment system, reported in its national payment systems report alongside RTGS, ACH and OmanNet."},{"code":"cbo-ach","name":"ACH","kind":"batch","note":"The Central Bank of Oman's automated clearing house for retail credit and direct debits, including the wages protection system."}],"address":{"order":["recipient","building","street","area","city","postalCode","country"],"note":"Street and building numbers are recent; many addresses still use a P.O. Box, so keep both fields."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"sources":"Central Bank of Oman (national payment systems), Royal Oman Police (civil number). CLDR 47 (currency symbol and placement for OMR)."}},"QA":{"$shape":"atlas-region/2","code":"QA","name":"Qatar","dial":"+974","locale":{"default":"ar-QA","languages":["ar","en"],"arabicPrimary":true,"note":"Arabic is the official language and the default here; switch to en-QA for an English-first build."},"currency":{"code":"QAR","decimals":2,"grouping":"western","symbol":"ر.ق","symbolPosition":"suffix","note":"The riyal's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"ر.ق.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing."},"dates":{"calendar":"gregory","timezone":"Asia/Qatar","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Gregorian for banking screens; the Umm al-Qura Hijri date is added for Islamic dates and contracts."},"mobile":{"pattern":"^[3567]\\d{7}$","nationalLength":8,"mask":"#### ####","e164Pattern":"^\\+974[3567]\\d{7}$","example":"33123456","note":"Eight digits after the country code; mobiles start 3, 5, 6 or 7."},"identity":[{"key":"qid","name":"Qatar ID (QID)","formatFn":null,"checksum":"none","length":11,"pattern":"^[23]\\d{10}$","mask":"###########","example":"29035612345","note":"Eleven digits, first digit 2 for a 1900s birth and 3 for the 2000s. The Ministry of Interior publishes no layout or check digit, so the shape is the whole check."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":8,"pattern":"^(?:\\d{8}|[A-Z]{2}\\d{7})$","mask":"XXXXXXXX","example":"12345678","note":"Eight digits, the shape one published identifier table gives; another published grammar gives two letters then seven digits, so the pattern accepts both and the mask shows the eight-character form. Qatar's Ministry of Interior publishes no format. Unconfirmed: check the number against the document. No check digit."}],"iban":{"length":29,"example":"QA58DOHB00001234567890ABCDEFG","note":"QA, two check digits, a four-letter bank code, then twenty-one alphanumeric characters."},"account":{"pattern":"^[A-Z]{4}[A-Z0-9]{21}$","note":"The BBAN inside the IBAN: a four-letter bank code then twenty-one alphanumeric characters."},"card":{"lengths":[16],"note":"Local and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"qmp","name":"Qatar Mobile Payment (QMP)","kind":"instant","note":"Qatar Central Bank's national interoperable mobile payment switch: instant wallet-to-wallet and wallet-to-account transfers, addressed by mobile number or alias."}],"address":{"order":["recipient","building","street","zone","city","poBox","country"],"note":"Addresses commonly use a zone and a P.O. Box rather than a street number."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"rails":"QCB's RTGS and the Fawran instant scheme are left out on purpose: neither was confirmed in a source checked for this profile. Confirm with QCB before showing them.","sources":"Qatar Central Bank (Qatar Mobile Payment), Ministry of Interior (QID). CLDR 47 (currency symbol and placement for QAR)."}},"SA":{"$shape":"atlas-region/2","code":"SA","name":"Saudi Arabia","dial":"+966","locale":{"default":"ar-SA","languages":["ar","en"],"arabicPrimary":true,"note":"Arabic is the official language and the default here; switch to en-SA for an English-first build."},"currency":{"code":"SAR","decimals":2,"grouping":"western","symbol":null,"symbolPosition":"prefix","note":"The riyal's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"ر.س.‏\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing.","symbolNote":"New Riyal symbol approved 20 February 2025 (SAMA), encoded U+20C1 in Unicode 17. Until a font in the stack renders it reliably the code SAR is shown, per the owner's instruction of 15 December 2026."},"dates":{"calendar":"gregory+hijri","timezone":"Asia/Riyadh","weekend":["fri","sat"],"firstDayOfWeek":7,"note":"Umm al-Qura Hijri is the official calendar; the product shows both in every date, per the one-format rule (Atlas.format.date.dmy.both)."},"mobile":{"pattern":"^5\\d{8}$","nationalLength":9,"mask":"## ### ####","e164Pattern":"^\\+9665\\d{8}$","example":"512345678","note":"Nine digits after the country code; mobiles start 5. The local form is 05X XXX XXXX."},"identity":[{"key":"national-id","name":"National ID","formatFn":"iqama","checksum":"luhn","length":10,"pattern":"^1\\d{9}$","mask":"# ### ### ###","example":"1234567897","note":"Ten digits starting 1; the last is a Luhn check digit."},{"key":"iqama","name":"Iqama (resident permit)","formatFn":"iqama","checksum":"luhn","length":10,"pattern":"^2\\d{9}$","mask":"# ### ### ###","example":"2345678904","note":"Ten digits starting 2; the last is a Luhn check digit, the same check as the national ID."},{"key":"passport","name":"Passport","formatFn":null,"checksum":"none","length":7,"pattern":"^[A-Z0-9]{7}$","mask":"XXXXXXX","example":"B123456","note":"Seven characters. No format is published by Saudi Arabia's General Directorate of Passports; the two published grammars that describe the number agree on seven characters but not on the letters (one letter then six digits, or two letters then five), so the field accepts any seven letters and digits. Unconfirmed: check the number against the document. No check digit."}],"iban":{"length":24,"example":"SA0380000000608010167519","note":"SA, two check digits, a two-digit bank code, then an eighteen-digit account."},"account":{"pattern":"^\\d{20}$","note":"The BBAN inside the IBAN: a two-digit bank code then an eighteen-digit account."},"card":{"lengths":[16],"note":"mada and international cards are 16 digits; ISO/IEC 7812 allows up to 19."},"rails":[{"code":"sarie","name":"SARIE","kind":"rtgs","note":"The Saudi Arabian Riyal Interbank Express, live since May 1997 and the RTGS backbone every other Saudi scheme settles through."},{"code":"sarie-instant","name":"Sarie instant","kind":"instant","note":"SAMA's instant payment system, launched 21 February 2021, 24x7, addressed by IBAN, mobile number, national ID or email.","limits":{"perTransaction":20000,"currency":"SAR","note":"SAMA's ceiling of SAR 20,000 per transfer, and SAR 2,500 to a beneficiary not yet activated; the fee is SAR 0.50 up to SAR 500 and SAR 1.00 above."}}],"address":{"order":["recipient","building","street","district","city","postalCode","additionalNumber","country"],"note":"The Saudi National Address order: building number, street, district, city, five-digit postal code, then the four-digit additional number."},"segments":["retail","sme","corporate","private","islamic","government"],"notes":{"sources":"SAMA (SARIE since 1997; the 2021 instant payment launch notice and its limits), Saudi Payments (mada). CLDR 47 (currency symbol and placement for SAR)."}}}/* atlas:regions:end */;
+const COUNTRY_DATA = /* atlas:countries:start */[{"code":"AF","alpha3":"AFG","numeric":"004","name":"Afghanistan","dial":"+93","trunk":"0"},{"code":"AX","alpha3":"ALA","numeric":"248","name":"Åland Islands","dial":"+358","trunk":"0"},{"code":"AL","alpha3":"ALB","numeric":"008","name":"Albania","dial":"+355","trunk":"0"},{"code":"DZ","alpha3":"DZA","numeric":"012","name":"Algeria","dial":"+213","trunk":"0"},{"code":"AS","alpha3":"ASM","numeric":"016","name":"American Samoa","dial":"+1","trunk":"1"},{"code":"AD","alpha3":"AND","numeric":"020","name":"Andorra","dial":"+376","trunk":null},{"code":"AO","alpha3":"AGO","numeric":"024","name":"Angola","dial":"+244","trunk":null},{"code":"AI","alpha3":"AIA","numeric":"660","name":"Anguilla","dial":"+1","trunk":"1"},{"code":"AQ","alpha3":"ATA","numeric":"010","name":"Antarctica","dial":null,"trunk":null,"note":"No country calling code of its own. The ITU list records 672 for Antarctica, which is the Australian Antarctic Territory plan; a code that reaches every base is not confirmed, so null."},{"code":"AG","alpha3":"ATG","numeric":"028","name":"Antigua and Barbuda","dial":"+1","trunk":"1"},{"code":"AR","alpha3":"ARG","numeric":"032","name":"Argentina","dial":"+54","trunk":"0"},{"code":"AM","alpha3":"ARM","numeric":"051","name":"Armenia","dial":"+374","trunk":"0"},{"code":"AW","alpha3":"ABW","numeric":"533","name":"Aruba","dial":"+297","trunk":null},{"code":"AU","alpha3":"AUS","numeric":"036","name":"Australia","dial":"+61","trunk":"0"},{"code":"AT","alpha3":"AUT","numeric":"040","name":"Austria","dial":"+43","trunk":"0"},{"code":"AZ","alpha3":"AZE","numeric":"031","name":"Azerbaijan","dial":"+994","trunk":"0"},{"code":"BS","alpha3":"BHS","numeric":"044","name":"Bahamas","dial":"+1","trunk":"1"},{"code":"BH","alpha3":"BHR","numeric":"048","name":"Bahrain","dial":"+973","trunk":null,"profile":"bh.json"},{"code":"BD","alpha3":"BGD","numeric":"050","name":"Bangladesh","dial":"+880","trunk":"0"},{"code":"BB","alpha3":"BRB","numeric":"052","name":"Barbados","dial":"+1","trunk":"1"},{"code":"BY","alpha3":"BLR","numeric":"112","name":"Belarus","dial":"+375","trunk":"8"},{"code":"BE","alpha3":"BEL","numeric":"056","name":"Belgium","dial":"+32","trunk":"0"},{"code":"BZ","alpha3":"BLZ","numeric":"084","name":"Belize","dial":"+501","trunk":null},{"code":"BJ","alpha3":"BEN","numeric":"204","name":"Benin","dial":"+229","trunk":null},{"code":"BM","alpha3":"BMU","numeric":"060","name":"Bermuda","dial":"+1","trunk":"1"},{"code":"BT","alpha3":"BTN","numeric":"064","name":"Bhutan","dial":"+975","trunk":null},{"code":"BO","alpha3":"BOL","numeric":"068","name":"Bolivia, Plurinational State of","dial":"+591","trunk":"0"},{"code":"BQ","alpha3":"BES","numeric":"535","name":"Bonaire, Sint Eustatius and Saba","dial":"+599","trunk":null},{"code":"BA","alpha3":"BIH","numeric":"070","name":"Bosnia and Herzegovina","dial":"+387","trunk":"0"},{"code":"BW","alpha3":"BWA","numeric":"072","name":"Botswana","dial":"+267","trunk":null},{"code":"BV","alpha3":"BVT","numeric":"074","name":"Bouvet Island","dial":null,"trunk":null,"note":"Uninhabited. The ITU list records 47 (Norway), which is the Norwegian plan and not a code of its own, so null."},{"code":"BR","alpha3":"BRA","numeric":"076","name":"Brazil","dial":"+55","trunk":"0"},{"code":"IO","alpha3":"IOT","numeric":"086","name":"British Indian Ocean Territory","dial":"+246","trunk":null},{"code":"BN","alpha3":"BRN","numeric":"096","name":"Brunei Darussalam","dial":"+673","trunk":null},{"code":"BG","alpha3":"BGR","numeric":"100","name":"Bulgaria","dial":"+359","trunk":"0"},{"code":"BF","alpha3":"BFA","numeric":"854","name":"Burkina Faso","dial":"+226","trunk":null},{"code":"BI","alpha3":"BDI","numeric":"108","name":"Burundi","dial":"+257","trunk":null},{"code":"CV","alpha3":"CPV","numeric":"132","name":"Cabo Verde","dial":"+238","trunk":null},{"code":"KH","alpha3":"KHM","numeric":"116","name":"Cambodia","dial":"+855","trunk":"0"},{"code":"CM","alpha3":"CMR","numeric":"120","name":"Cameroon","dial":"+237","trunk":null},{"code":"CA","alpha3":"CAN","numeric":"124","name":"Canada","dial":"+1","trunk":"1"},{"code":"KY","alpha3":"CYM","numeric":"136","name":"Cayman Islands","dial":"+1","trunk":"1"},{"code":"CF","alpha3":"CAF","numeric":"140","name":"Central African Republic","dial":"+236","trunk":null},{"code":"TD","alpha3":"TCD","numeric":"148","name":"Chad","dial":"+235","trunk":null},{"code":"CL","alpha3":"CHL","numeric":"152","name":"Chile","dial":"+56","trunk":null},{"code":"CN","alpha3":"CHN","numeric":"156","name":"China","dial":"+86","trunk":"0"},{"code":"CX","alpha3":"CXR","numeric":"162","name":"Christmas Island","dial":"+61","trunk":"0"},{"code":"CC","alpha3":"CCK","numeric":"166","name":"Cocos (Keeling) Islands","dial":"+61","trunk":"0"},{"code":"CO","alpha3":"COL","numeric":"170","name":"Colombia","dial":"+57","trunk":"0"},{"code":"KM","alpha3":"COM","numeric":"174","name":"Comoros","dial":"+269","trunk":null},{"code":"CG","alpha3":"COG","numeric":"178","name":"Congo","dial":"+242","trunk":null},{"code":"CD","alpha3":"COD","numeric":"180","name":"Congo, Democratic Republic of the","dial":"+243","trunk":"0"},{"code":"CK","alpha3":"COK","numeric":"184","name":"Cook Islands","dial":"+682","trunk":null},{"code":"CR","alpha3":"CRI","numeric":"188","name":"Costa Rica","dial":"+506","trunk":null},{"code":"CI","alpha3":"CIV","numeric":"384","name":"Côte d'Ivoire","dial":"+225","trunk":null},{"code":"HR","alpha3":"HRV","numeric":"191","name":"Croatia","dial":"+385","trunk":"0"},{"code":"CU","alpha3":"CUB","numeric":"192","name":"Cuba","dial":"+53","trunk":"0"},{"code":"CW","alpha3":"CUW","numeric":"531","name":"Curaçao","dial":"+599","trunk":null},{"code":"CY","alpha3":"CYP","numeric":"196","name":"Cyprus","dial":"+357","trunk":null},{"code":"CZ","alpha3":"CZE","numeric":"203","name":"Czechia","dial":"+420","trunk":null},{"code":"DK","alpha3":"DNK","numeric":"208","name":"Denmark","dial":"+45","trunk":null},{"code":"DJ","alpha3":"DJI","numeric":"262","name":"Djibouti","dial":"+253","trunk":null},{"code":"DM","alpha3":"DMA","numeric":"212","name":"Dominica","dial":"+1","trunk":"1"},{"code":"DO","alpha3":"DOM","numeric":"214","name":"Dominican Republic","dial":"+1","trunk":"1"},{"code":"EC","alpha3":"ECU","numeric":"218","name":"Ecuador","dial":"+593","trunk":"0"},{"code":"EG","alpha3":"EGY","numeric":"818","name":"Egypt","dial":"+20","trunk":"0","profile":"eg.json"},{"code":"SV","alpha3":"SLV","numeric":"222","name":"El Salvador","dial":"+503","trunk":null},{"code":"GQ","alpha3":"GNQ","numeric":"226","name":"Equatorial Guinea","dial":"+240","trunk":null},{"code":"ER","alpha3":"ERI","numeric":"232","name":"Eritrea","dial":"+291","trunk":"0"},{"code":"EE","alpha3":"EST","numeric":"233","name":"Estonia","dial":"+372","trunk":null},{"code":"SZ","alpha3":"SWZ","numeric":"748","name":"Eswatini","dial":"+268","trunk":null},{"code":"ET","alpha3":"ETH","numeric":"231","name":"Ethiopia","dial":"+251","trunk":"0"},{"code":"FK","alpha3":"FLK","numeric":"238","name":"Falkland Islands (Malvinas)","dial":"+500","trunk":null},{"code":"FO","alpha3":"FRO","numeric":"234","name":"Faroe Islands","dial":"+298","trunk":null},{"code":"FJ","alpha3":"FJI","numeric":"242","name":"Fiji","dial":"+679","trunk":null},{"code":"FI","alpha3":"FIN","numeric":"246","name":"Finland","dial":"+358","trunk":"0"},{"code":"FR","alpha3":"FRA","numeric":"250","name":"France","dial":"+33","trunk":"0"},{"code":"GF","alpha3":"GUF","numeric":"254","name":"French Guiana","dial":"+594","trunk":"0"},{"code":"PF","alpha3":"PYF","numeric":"258","name":"French Polynesia","dial":"+689","trunk":null},{"code":"TF","alpha3":"ATF","numeric":"260","name":"French Southern Territories","dial":null,"trunk":null,"note":"Uninhabited apart from research stations. The ITU list records 262 (Réunion, France); libphonenumber documents it as a known omission for lack of a numbering plan. Null."},{"code":"GA","alpha3":"GAB","numeric":"266","name":"Gabon","dial":"+241","trunk":null},{"code":"GM","alpha3":"GMB","numeric":"270","name":"Gambia","dial":"+220","trunk":null},{"code":"GE","alpha3":"GEO","numeric":"268","name":"Georgia","dial":"+995","trunk":"0"},{"code":"DE","alpha3":"DEU","numeric":"276","name":"Germany","dial":"+49","trunk":"0"},{"code":"GH","alpha3":"GHA","numeric":"288","name":"Ghana","dial":"+233","trunk":"0"},{"code":"GI","alpha3":"GIB","numeric":"292","name":"Gibraltar","dial":"+350","trunk":null},{"code":"GR","alpha3":"GRC","numeric":"300","name":"Greece","dial":"+30","trunk":null},{"code":"GL","alpha3":"GRL","numeric":"304","name":"Greenland","dial":"+299","trunk":null},{"code":"GD","alpha3":"GRD","numeric":"308","name":"Grenada","dial":"+1","trunk":"1"},{"code":"GP","alpha3":"GLP","numeric":"312","name":"Guadeloupe","dial":"+590","trunk":"0"},{"code":"GU","alpha3":"GUM","numeric":"316","name":"Guam","dial":"+1","trunk":"1"},{"code":"GT","alpha3":"GTM","numeric":"320","name":"Guatemala","dial":"+502","trunk":null},{"code":"GG","alpha3":"GGY","numeric":"831","name":"Guernsey","dial":"+44","trunk":"0"},{"code":"GN","alpha3":"GIN","numeric":"324","name":"Guinea","dial":"+224","trunk":null},{"code":"GW","alpha3":"GNB","numeric":"624","name":"Guinea-Bissau","dial":"+245","trunk":null},{"code":"GY","alpha3":"GUY","numeric":"328","name":"Guyana","dial":"+592","trunk":null},{"code":"HT","alpha3":"HTI","numeric":"332","name":"Haiti","dial":"+509","trunk":null},{"code":"HM","alpha3":"HMD","numeric":"334","name":"Heard Island and McDonald Islands","dial":null,"trunk":null,"note":"Uninhabited. The ITU list records 672 (the Australian Antarctic Territory plan), so null."},{"code":"VA","alpha3":"VAT","numeric":"336","name":"Holy See","dial":"+39","trunk":null},{"code":"HN","alpha3":"HND","numeric":"340","name":"Honduras","dial":"+504","trunk":null},{"code":"HK","alpha3":"HKG","numeric":"344","name":"Hong Kong","dial":"+852","trunk":null},{"code":"HU","alpha3":"HUN","numeric":"348","name":"Hungary","dial":"+36","trunk":"06"},{"code":"IS","alpha3":"ISL","numeric":"352","name":"Iceland","dial":"+354","trunk":null},{"code":"IN","alpha3":"IND","numeric":"356","name":"India","dial":"+91","trunk":"0","profile":"in.json"},{"code":"ID","alpha3":"IDN","numeric":"360","name":"Indonesia","dial":"+62","trunk":"0"},{"code":"IR","alpha3":"IRN","numeric":"364","name":"Iran, Islamic Republic of","dial":"+98","trunk":"0"},{"code":"IQ","alpha3":"IRQ","numeric":"368","name":"Iraq","dial":"+964","trunk":"0"},{"code":"IE","alpha3":"IRL","numeric":"372","name":"Ireland","dial":"+353","trunk":"0"},{"code":"IM","alpha3":"IMN","numeric":"833","name":"Isle of Man","dial":"+44","trunk":"0"},{"code":"IL","alpha3":"ISR","numeric":"376","name":"Israel","dial":"+972","trunk":"0"},{"code":"IT","alpha3":"ITA","numeric":"380","name":"Italy","dial":"+39","trunk":null},{"code":"JM","alpha3":"JAM","numeric":"388","name":"Jamaica","dial":"+1","trunk":"1"},{"code":"JP","alpha3":"JPN","numeric":"392","name":"Japan","dial":"+81","trunk":"0"},{"code":"JE","alpha3":"JEY","numeric":"832","name":"Jersey","dial":"+44","trunk":"0"},{"code":"JO","alpha3":"JOR","numeric":"400","name":"Jordan","dial":"+962","trunk":"0","profile":"jo.json"},{"code":"KZ","alpha3":"KAZ","numeric":"398","name":"Kazakhstan","dial":"+7","trunk":"8"},{"code":"KE","alpha3":"KEN","numeric":"404","name":"Kenya","dial":"+254","trunk":"0"},{"code":"KI","alpha3":"KIR","numeric":"296","name":"Kiribati","dial":"+686","trunk":"0"},{"code":"KP","alpha3":"PRK","numeric":"408","name":"Korea, Democratic People's Republic of","dial":"+850","trunk":"0"},{"code":"KR","alpha3":"KOR","numeric":"410","name":"Korea, Republic of","dial":"+82","trunk":"0"},{"code":"KW","alpha3":"KWT","numeric":"414","name":"Kuwait","dial":"+965","trunk":null,"profile":"kw.json"},{"code":"KG","alpha3":"KGZ","numeric":"417","name":"Kyrgyzstan","dial":"+996","trunk":"0"},{"code":"LA","alpha3":"LAO","numeric":"418","name":"Lao People's Democratic Republic","dial":"+856","trunk":"0"},{"code":"LV","alpha3":"LVA","numeric":"428","name":"Latvia","dial":"+371","trunk":null},{"code":"LB","alpha3":"LBN","numeric":"422","name":"Lebanon","dial":"+961","trunk":"0"},{"code":"LS","alpha3":"LSO","numeric":"426","name":"Lesotho","dial":"+266","trunk":null},{"code":"LR","alpha3":"LBR","numeric":"430","name":"Liberia","dial":"+231","trunk":"0"},{"code":"LY","alpha3":"LBY","numeric":"434","name":"Libya","dial":"+218","trunk":"0"},{"code":"LI","alpha3":"LIE","numeric":"438","name":"Liechtenstein","dial":"+423","trunk":"0"},{"code":"LT","alpha3":"LTU","numeric":"440","name":"Lithuania","dial":"+370","trunk":"0"},{"code":"LU","alpha3":"LUX","numeric":"442","name":"Luxembourg","dial":"+352","trunk":null},{"code":"MO","alpha3":"MAC","numeric":"446","name":"Macao","dial":"+853","trunk":null},{"code":"MG","alpha3":"MDG","numeric":"450","name":"Madagascar","dial":"+261","trunk":"0"},{"code":"MW","alpha3":"MWI","numeric":"454","name":"Malawi","dial":"+265","trunk":"0"},{"code":"MY","alpha3":"MYS","numeric":"458","name":"Malaysia","dial":"+60","trunk":"0"},{"code":"MV","alpha3":"MDV","numeric":"462","name":"Maldives","dial":"+960","trunk":null},{"code":"ML","alpha3":"MLI","numeric":"466","name":"Mali","dial":"+223","trunk":null},{"code":"MT","alpha3":"MLT","numeric":"470","name":"Malta","dial":"+356","trunk":null},{"code":"MH","alpha3":"MHL","numeric":"584","name":"Marshall Islands","dial":"+692","trunk":"1"},{"code":"MQ","alpha3":"MTQ","numeric":"474","name":"Martinique","dial":"+596","trunk":"0"},{"code":"MR","alpha3":"MRT","numeric":"478","name":"Mauritania","dial":"+222","trunk":null},{"code":"MU","alpha3":"MUS","numeric":"480","name":"Mauritius","dial":"+230","trunk":null},{"code":"YT","alpha3":"MYT","numeric":"175","name":"Mayotte","dial":"+262","trunk":"0"},{"code":"MX","alpha3":"MEX","numeric":"484","name":"Mexico","dial":"+52","trunk":null},{"code":"FM","alpha3":"FSM","numeric":"583","name":"Micronesia, Federated States of","dial":"+691","trunk":null},{"code":"MD","alpha3":"MDA","numeric":"498","name":"Moldova, Republic of","dial":"+373","trunk":"0"},{"code":"MC","alpha3":"MCO","numeric":"492","name":"Monaco","dial":"+377","trunk":"0"},{"code":"MN","alpha3":"MNG","numeric":"496","name":"Mongolia","dial":"+976","trunk":"0"},{"code":"ME","alpha3":"MNE","numeric":"499","name":"Montenegro","dial":"+382","trunk":"0"},{"code":"MS","alpha3":"MSR","numeric":"500","name":"Montserrat","dial":"+1","trunk":"1"},{"code":"MA","alpha3":"MAR","numeric":"504","name":"Morocco","dial":"+212","trunk":"0"},{"code":"MZ","alpha3":"MOZ","numeric":"508","name":"Mozambique","dial":"+258","trunk":null},{"code":"MM","alpha3":"MMR","numeric":"104","name":"Myanmar","dial":"+95","trunk":"0"},{"code":"NA","alpha3":"NAM","numeric":"516","name":"Namibia","dial":"+264","trunk":"0"},{"code":"NR","alpha3":"NRU","numeric":"520","name":"Nauru","dial":"+674","trunk":null},{"code":"NP","alpha3":"NPL","numeric":"524","name":"Nepal","dial":"+977","trunk":"0"},{"code":"NL","alpha3":"NLD","numeric":"528","name":"Netherlands, Kingdom of the","dial":"+31","trunk":"0"},{"code":"NC","alpha3":"NCL","numeric":"540","name":"New Caledonia","dial":"+687","trunk":null},{"code":"NZ","alpha3":"NZL","numeric":"554","name":"New Zealand","dial":"+64","trunk":"0"},{"code":"NI","alpha3":"NIC","numeric":"558","name":"Nicaragua","dial":"+505","trunk":null},{"code":"NE","alpha3":"NER","numeric":"562","name":"Niger","dial":"+227","trunk":null},{"code":"NG","alpha3":"NGA","numeric":"566","name":"Nigeria","dial":"+234","trunk":"0"},{"code":"NU","alpha3":"NIU","numeric":"570","name":"Niue","dial":"+683","trunk":null},{"code":"NF","alpha3":"NFK","numeric":"574","name":"Norfolk Island","dial":"+672","trunk":null},{"code":"MK","alpha3":"MKD","numeric":"807","name":"North Macedonia","dial":"+389","trunk":"0"},{"code":"MP","alpha3":"MNP","numeric":"580","name":"Northern Mariana Islands","dial":"+1","trunk":"1"},{"code":"NO","alpha3":"NOR","numeric":"578","name":"Norway","dial":"+47","trunk":null},{"code":"OM","alpha3":"OMN","numeric":"512","name":"Oman","dial":"+968","trunk":null,"profile":"om.json"},{"code":"PK","alpha3":"PAK","numeric":"586","name":"Pakistan","dial":"+92","trunk":"0"},{"code":"PW","alpha3":"PLW","numeric":"585","name":"Palau","dial":"+680","trunk":null},{"code":"PS","alpha3":"PSE","numeric":"275","name":"Palestine, State of","dial":"+970","trunk":"0"},{"code":"PA","alpha3":"PAN","numeric":"591","name":"Panama","dial":"+507","trunk":null},{"code":"PG","alpha3":"PNG","numeric":"598","name":"Papua New Guinea","dial":"+675","trunk":null},{"code":"PY","alpha3":"PRY","numeric":"600","name":"Paraguay","dial":"+595","trunk":"0"},{"code":"PE","alpha3":"PER","numeric":"604","name":"Peru","dial":"+51","trunk":"0"},{"code":"PH","alpha3":"PHL","numeric":"608","name":"Philippines","dial":"+63","trunk":"0"},{"code":"PN","alpha3":"PCN","numeric":"612","name":"Pitcairn","dial":null,"trunk":null,"note":"The ITU list records 870, the Inmarsat ocean-region code; libphonenumber documents Pitcairn as unsupported because its few residents use satellite phones. Null."},{"code":"PL","alpha3":"POL","numeric":"616","name":"Poland","dial":"+48","trunk":null},{"code":"PT","alpha3":"PRT","numeric":"620","name":"Portugal","dial":"+351","trunk":null},{"code":"PR","alpha3":"PRI","numeric":"630","name":"Puerto Rico","dial":"+1","trunk":"1"},{"code":"QA","alpha3":"QAT","numeric":"634","name":"Qatar","dial":"+974","trunk":null,"profile":"qa.json"},{"code":"RE","alpha3":"REU","numeric":"638","name":"Réunion","dial":"+262","trunk":"0"},{"code":"RO","alpha3":"ROU","numeric":"642","name":"Romania","dial":"+40","trunk":"0"},{"code":"RU","alpha3":"RUS","numeric":"643","name":"Russian Federation","dial":"+7","trunk":"8"},{"code":"RW","alpha3":"RWA","numeric":"646","name":"Rwanda","dial":"+250","trunk":"0"},{"code":"BL","alpha3":"BLM","numeric":"652","name":"Saint Barthélemy","dial":"+590","trunk":"0"},{"code":"SH","alpha3":"SHN","numeric":"654","name":"Saint Helena, Ascension and Tristan da Cunha","dial":"+290","trunk":null},{"code":"KN","alpha3":"KNA","numeric":"659","name":"Saint Kitts and Nevis","dial":"+1","trunk":"1"},{"code":"LC","alpha3":"LCA","numeric":"662","name":"Saint Lucia","dial":"+1","trunk":"1"},{"code":"MF","alpha3":"MAF","numeric":"663","name":"Saint Martin (French part)","dial":"+590","trunk":"0"},{"code":"PM","alpha3":"SPM","numeric":"666","name":"Saint Pierre and Miquelon","dial":"+508","trunk":"0"},{"code":"VC","alpha3":"VCT","numeric":"670","name":"Saint Vincent and the Grenadines","dial":"+1","trunk":"1"},{"code":"WS","alpha3":"WSM","numeric":"882","name":"Samoa","dial":"+685","trunk":null},{"code":"SM","alpha3":"SMR","numeric":"674","name":"San Marino","dial":"+378","trunk":null},{"code":"ST","alpha3":"STP","numeric":"678","name":"Sao Tome and Principe","dial":"+239","trunk":null},{"code":"SA","alpha3":"SAU","numeric":"682","name":"Saudi Arabia","dial":"+966","trunk":"0","profile":"sa.json"},{"code":"SN","alpha3":"SEN","numeric":"686","name":"Senegal","dial":"+221","trunk":null},{"code":"RS","alpha3":"SRB","numeric":"688","name":"Serbia","dial":"+381","trunk":"0"},{"code":"SC","alpha3":"SYC","numeric":"690","name":"Seychelles","dial":"+248","trunk":null},{"code":"SL","alpha3":"SLE","numeric":"694","name":"Sierra Leone","dial":"+232","trunk":"0"},{"code":"SG","alpha3":"SGP","numeric":"702","name":"Singapore","dial":"+65","trunk":null},{"code":"SX","alpha3":"SXM","numeric":"534","name":"Sint Maarten (Dutch part)","dial":"+1","trunk":"1"},{"code":"SK","alpha3":"SVK","numeric":"703","name":"Slovakia","dial":"+421","trunk":"0"},{"code":"SI","alpha3":"SVN","numeric":"705","name":"Slovenia","dial":"+386","trunk":"0"},{"code":"SB","alpha3":"SLB","numeric":"090","name":"Solomon Islands","dial":"+677","trunk":null},{"code":"SO","alpha3":"SOM","numeric":"706","name":"Somalia","dial":"+252","trunk":"0"},{"code":"ZA","alpha3":"ZAF","numeric":"710","name":"South Africa","dial":"+27","trunk":"0"},{"code":"GS","alpha3":"SGS","numeric":"239","name":"South Georgia and the South Sandwich Islands","dial":null,"trunk":null,"note":"No permanent population. The ITU list records 500 (Falkland Islands plan), so null."},{"code":"SS","alpha3":"SSD","numeric":"728","name":"South Sudan","dial":"+211","trunk":"0"},{"code":"ES","alpha3":"ESP","numeric":"724","name":"Spain","dial":"+34","trunk":null},{"code":"LK","alpha3":"LKA","numeric":"144","name":"Sri Lanka","dial":"+94","trunk":"0"},{"code":"SD","alpha3":"SDN","numeric":"729","name":"Sudan","dial":"+249","trunk":"0"},{"code":"SR","alpha3":"SUR","numeric":"740","name":"Suriname","dial":"+597","trunk":null},{"code":"SJ","alpha3":"SJM","numeric":"744","name":"Svalbard and Jan Mayen","dial":"+47","trunk":null},{"code":"SE","alpha3":"SWE","numeric":"752","name":"Sweden","dial":"+46","trunk":"0"},{"code":"CH","alpha3":"CHE","numeric":"756","name":"Switzerland","dial":"+41","trunk":"0"},{"code":"SY","alpha3":"SYR","numeric":"760","name":"Syrian Arab Republic","dial":"+963","trunk":"0"},{"code":"TW","alpha3":"TWN","numeric":"158","name":"Taiwan, Province of China","dial":"+886","trunk":"0"},{"code":"TJ","alpha3":"TJK","numeric":"762","name":"Tajikistan","dial":"+992","trunk":null},{"code":"TZ","alpha3":"TZA","numeric":"834","name":"Tanzania, United Republic of","dial":"+255","trunk":"0"},{"code":"TH","alpha3":"THA","numeric":"764","name":"Thailand","dial":"+66","trunk":"0"},{"code":"TL","alpha3":"TLS","numeric":"626","name":"Timor-Leste","dial":"+670","trunk":null},{"code":"TG","alpha3":"TGO","numeric":"768","name":"Togo","dial":"+228","trunk":null},{"code":"TK","alpha3":"TKL","numeric":"772","name":"Tokelau","dial":"+690","trunk":null},{"code":"TO","alpha3":"TON","numeric":"776","name":"Tonga","dial":"+676","trunk":null},{"code":"TT","alpha3":"TTO","numeric":"780","name":"Trinidad and Tobago","dial":"+1","trunk":"1"},{"code":"TN","alpha3":"TUN","numeric":"788","name":"Tunisia","dial":"+216","trunk":null},{"code":"TR","alpha3":"TUR","numeric":"792","name":"Türkiye","dial":"+90","trunk":"0"},{"code":"TM","alpha3":"TKM","numeric":"795","name":"Turkmenistan","dial":"+993","trunk":"8"},{"code":"TC","alpha3":"TCA","numeric":"796","name":"Turks and Caicos Islands","dial":"+1","trunk":"1"},{"code":"TV","alpha3":"TUV","numeric":"798","name":"Tuvalu","dial":"+688","trunk":null},{"code":"UG","alpha3":"UGA","numeric":"800","name":"Uganda","dial":"+256","trunk":"0"},{"code":"UA","alpha3":"UKR","numeric":"804","name":"Ukraine","dial":"+380","trunk":"0"},{"code":"AE","alpha3":"ARE","numeric":"784","name":"United Arab Emirates","dial":"+971","trunk":"0","profile":"ae.json"},{"code":"GB","alpha3":"GBR","numeric":"826","name":"United Kingdom of Great Britain and Northern Ireland","dial":"+44","trunk":"0"},{"code":"US","alpha3":"USA","numeric":"840","name":"United States of America","dial":"+1","trunk":"1"},{"code":"UM","alpha3":"UMI","numeric":"581","name":"United States Minor Outlying Islands","dial":null,"trunk":null,"note":"Uninhabited. The ITU list carries no dial code for it, so null."},{"code":"UY","alpha3":"URY","numeric":"858","name":"Uruguay","dial":"+598","trunk":"0"},{"code":"UZ","alpha3":"UZB","numeric":"860","name":"Uzbekistan","dial":"+998","trunk":null},{"code":"VU","alpha3":"VUT","numeric":"548","name":"Vanuatu","dial":"+678","trunk":null},{"code":"VE","alpha3":"VEN","numeric":"862","name":"Venezuela, Bolivarian Republic of","dial":"+58","trunk":"0"},{"code":"VN","alpha3":"VNM","numeric":"704","name":"Viet Nam","dial":"+84","trunk":"0"},{"code":"VG","alpha3":"VGB","numeric":"092","name":"Virgin Islands (British)","dial":"+1","trunk":"1"},{"code":"VI","alpha3":"VIR","numeric":"850","name":"Virgin Islands (U.S.)","dial":"+1","trunk":"1"},{"code":"WF","alpha3":"WLF","numeric":"876","name":"Wallis and Futuna","dial":"+681","trunk":null},{"code":"EH","alpha3":"ESH","numeric":"732","name":"Western Sahara","dial":"+212","trunk":"0"},{"code":"YE","alpha3":"YEM","numeric":"887","name":"Yemen","dial":"+967","trunk":"0"},{"code":"ZM","alpha3":"ZMB","numeric":"894","name":"Zambia","dial":"+260","trunk":"0"},{"code":"ZW","alpha3":"ZWE","numeric":"716","name":"Zimbabwe","dial":"+263","trunk":"0"}]/* atlas:countries:end */;
+const STATE_DATA = /* atlas:states:start */{"AE":[{"code":"AE-AJ","name":"Ajman","local":"عجمان","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-AZ","name":"Abu Dhabi","local":"أبو ظبي","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-DU","name":"Dubai","local":"دبي","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-FU","name":"Fujairah","local":"الفجيرة","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-RK","name":"Ras Al Khaimah","local":"رأس الخيمة","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-SH","name":"Sharjah","local":"الشارقة","localLang":"ar","parent":"AE","kind":"emirate"},{"code":"AE-UQ","name":"Umm Al Quwain","local":"أم القيوين","localLang":"ar","parent":"AE","kind":"emirate"}],"BH":[{"code":"BH-13","name":"Al 'Asimah","local":"محافظة العاصمة","localLang":"ar","parent":"BH","kind":"governorate"},{"code":"BH-14","name":"Al Janubiyah","local":"المحافظة الجنوبية","localLang":"ar","parent":"BH","kind":"governorate"},{"code":"BH-15","name":"Al Muharraq","local":"محافظة المحرق","localLang":"ar","parent":"BH","kind":"governorate"},{"code":"BH-17","name":"Ash Shamaliyah","local":"المحافظة الشمالية","localLang":"ar","parent":"BH","kind":"governorate"}],"EG":[{"code":"EG-ALX","name":"Alexandria","local":"الإسكندرية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-ASN","name":"Aswan","local":"أسوان","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-AST","name":"Asyut","local":"أسيوط","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-BA","name":"Red Sea","local":"البحر الأحمر","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-BH","name":"Al Buhayrah","local":"البحيرة","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-BNS","name":"Bani Suwayf","local":"بني سويف","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-C","name":"Cairo","local":"القاهرة","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-DK","name":"Ad Daqahliyah","local":"الدقهلية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-DT","name":"Damietta","local":"دمياط","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-FYM","name":"Al Fayyum","local":"الفيوم","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-GH","name":"Al Gharbiyah","local":"الغربية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-GZ","name":"Giza","local":"الجيزة","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-IS","name":"Al Isma'iliyah","local":"الإسماعيلية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-JS","name":"South Sinai","local":"جنوب سيناء","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-KB","name":"Al Qalyubiyah","local":"القليوبية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-KFS","name":"Kafr ash Shaykh","local":"كفر الشيخ","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-KN","name":"Qina","local":"قنا","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-LX","name":"Luxor","local":"الأقصر","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-MN","name":"Al Minya","local":"المنيا","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-MNF","name":"Al Minufiyah","local":"المنُوفيّة","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-MT","name":"Matruh","local":"مطروح","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-PTS","name":"Port Said","local":"بورسعيد","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-SHG","name":"Suhaj","local":"سوهاج","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-SHR","name":"Ash Sharqiyah","local":"الشرقية","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-SIN","name":"North Sinai","local":"شمال سيناء","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-SUZ","name":"Suez","local":"السويس","localLang":"ar","parent":"EG","kind":"governorate"},{"code":"EG-WAD","name":"Al Wadi al Jadid","local":"الوادي الجديد","localLang":"ar","parent":"EG","kind":"governorate"}],"IN":[{"code":"IN-AN","name":"Andaman and Nicobar Islands","local":"अण्डमान और निकोबार द्वीपसमूह","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-AP","name":"Andhra Pradesh","local":"आन्ध्र प्रदेश","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-AR","name":"Arunachal Pradesh","local":"अरुणाचल प्रदेश","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-AS","name":"Assam","local":"असम","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-BR","name":"Bihar","local":"बिहार","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-CH","name":"Chandigarh","local":"चण्डीगढ़","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-CG","name":"Chhattisgarh","local":"छत्तीसगढ़","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-DH","name":"Dadra and Nagar Haveli and Daman and Diu","local":"दादरा और नगर हवेली एवं दमन और दीव","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-DL","name":"Delhi","local":"दिल्ली","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-GA","name":"Goa","local":"गोवा","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-GJ","name":"Gujarat","local":"गुजरात","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-HR","name":"Haryana","local":"हरियाणा","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-HP","name":"Himachal Pradesh","local":"हिमाचल प्रदेश","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-JK","name":"Jammu and Kashmir","local":"जम्मू और कश्मीर","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-JH","name":"Jharkhand","local":"झारखण्ड","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-KA","name":"Karnataka","local":"कर्नाटक","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-KL","name":"Kerala","local":"केरल","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-LA","name":"Ladakh","local":"लद्दाख","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-LD","name":"Lakshadweep","local":"लक्षद्वीप","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-MP","name":"Madhya Pradesh","local":"मध्य प्रदेश","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-MH","name":"Maharashtra","local":"महाराष्ट्र","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-MN","name":"Manipur","local":"मणिपुर","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-ML","name":"Meghalaya","local":"मेघालय","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-MZ","name":"Mizoram","local":"मिज़ोरम","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-NL","name":"Nagaland","local":"नागालैण्ड","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-OD","name":"Odisha","local":"ओडिशा","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-PY","name":"Puducherry","local":"पुदुच्चेरी","localLang":"hi","parent":"IN","kind":"union-territory"},{"code":"IN-PB","name":"Punjab","local":"पंजाब","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-RJ","name":"Rajasthan","local":"राजस्थान","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-SK","name":"Sikkim","local":"सिक्किम","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-TN","name":"Tamil Nadu","local":"तमिल नाडु","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-TS","name":"Telangana","local":"तेलंगाना","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-TR","name":"Tripura","local":"त्रिपुरा","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-UP","name":"Uttar Pradesh","local":"उत्तर प्रदेश","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-UK","name":"Uttarakhand","local":"उत्तराखण्ड","localLang":"hi","parent":"IN","kind":"state"},{"code":"IN-WB","name":"West Bengal","local":"पश्चिम बंगाल","localLang":"hi","parent":"IN","kind":"state"}],"JO":[{"code":"JO-AJ","name":"'Ajlun","local":"عجلون","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-AQ","name":"Aqaba","local":"العقبة","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-AM","name":"Amman","local":"العاصمة","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-BA","name":"Al Balqa'","local":"البلقاء","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-KA","name":"Al Karak","local":"الكرك","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-MA","name":"Al Mafraq","local":"المفرق","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-AT","name":"At Tafilah","local":"الطفيلة","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-AZ","name":"Az Zarqa'","local":"الزرقاء","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-IR","name":"Irbid","local":"إربد","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-JA","name":"Jarash","local":"جرش","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-MN","name":"Ma'an","local":"معان","localLang":"ar","parent":"JO","kind":"governorate"},{"code":"JO-MD","name":"Madaba","local":"مادبا","localLang":"ar","parent":"JO","kind":"governorate"}],"KW":[{"code":"KW-AH","name":"Al Ahmadi","local":"الأحمدي","localLang":"ar","parent":"KW","kind":"governorate"},{"code":"KW-FA","name":"Al Farwaniyah","local":"الفروانية","localLang":"ar","parent":"KW","kind":"governorate"},{"code":"KW-HA","name":"Hawalli","local":"حولي","localLang":"ar","parent":"KW","kind":"governorate"},{"code":"KW-JA","name":"Al Jahra'","local":"الجهراء","localLang":"ar","parent":"KW","kind":"governorate"},{"code":"KW-KU","name":"Al 'Asimah","local":"العاصمة","localLang":"ar","parent":"KW","kind":"governorate"},{"code":"KW-MU","name":"Mubarak al Kabir","local":"مبارك الكبير","localLang":"ar","parent":"KW","kind":"governorate"}],"OM":[{"code":"OM-BJ","name":"Janub al Batinah","local":"جنوب الباطنة","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-BS","name":"Shamal al Batinah","local":"شمال الباطنة","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-BU","name":"Al Buraymi","local":"ٱلْبُرَيْمِي","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-DA","name":"Ad Dakhiliyah","local":"الداخلية","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-MA","name":"Muscat","local":"مسقط","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-MU","name":"Musandam","local":"مُسَنْدَم","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-SJ","name":"Janub ash Sharqiyah","local":"جَنُوب ٱلشَّرْقِيَّة","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-SS","name":"Shamal ash Sharqiyah","local":"شَمَال ٱلشَّرْقِيَّة","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-WU","name":"Al Wusta","local":"ٱلْوُسْطَى","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-ZA","name":"Ad Dhahirah","local":"الظاهرة","localLang":"ar","parent":"OM","kind":"governorate"},{"code":"OM-ZU","name":"Dhofar","local":"ظُفَّار","localLang":"ar","parent":"OM","kind":"governorate"}],"QA":[{"code":"QA-DA","name":"Ad Dawhah","local":"الدوحة","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-KH","name":"Al Khawr wa adh Dhakhirah","local":"الخور والذخيرة","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-MS","name":"Ash Shamal","local":"ٱلشَّمَال","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-RA","name":"Ar Rayyan","local":"الريان","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-SH","name":"Ash Shihaniyah","local":"الشحانية","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-US","name":"Umm Salal","local":"أم صلال","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-WA","name":"Al Wakrah","local":"الوكرة","localLang":"ar","parent":"QA","kind":"municipality"},{"code":"QA-ZA","name":"Az Za'ayin","local":"الضعاين","localLang":"ar","parent":"QA","kind":"municipality"}],"SA":[{"code":"SA-01","name":"Ar Riyad","local":"الرياض","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-02","name":"Makkah al Mukarramah","local":"مكة","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-03","name":"Al Madinah al Munawwarah","local":"ٱلْمَدِيْنَة ٱلْمُنَوَّرَة","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-04","name":"Ash Sharqiyah","local":"الشرقية","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-05","name":"Al Qasim","local":"القصيم","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-06","name":"Hail","local":"حَائِل","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-07","name":"Tabuk","local":"تَبُوْك","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-08","name":"Al Hudud ash Shamaliyah","local":"الحدود الشمالية","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-09","name":"Jazan","local":"جازان","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-10","name":"Najran","local":"نجران","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-11","name":"Al Bahah","local":"ٱلْبَاحَة","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-12","name":"Al Jawf","local":"الجوف","localLang":"ar","parent":"SA","kind":"region"},{"code":"SA-14","name":"Asir","local":"عَسِيْر","localLang":"ar","parent":"SA","kind":"region"}]}/* atlas:states:end */;
+const REGION_CODES = Object.keys(REGION_DATA).sort();
+const REGION_PATTERNS = new Map();
+
+// One profile is shared by every screen on the page, so freeze it (and everything under it) once.
+function regionFreeze(value) {
+  if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
+  Object.getOwnPropertyNames(value).forEach((key) => regionFreeze(value[key]));
+  return Object.freeze(value);
+}
+REGION_CODES.forEach((code) => regionFreeze(REGION_DATA[code]));
+
+// A compiled pattern, kept beside the frozen data rather than on it.
+function regionPattern(where, pattern) {
+  if (typeof pattern !== 'string' || !pattern) return null;
+  const cached = REGION_PATTERNS.get(where);
+  if (cached && cached.source === pattern) return cached.re;
+  try {
+    const re = new RegExp(pattern);
+    REGION_PATTERNS.set(where, { source: pattern, re });
+    return re;
+  } catch (e) {
+    return null;
+  }
+}
+
+// The country list, indexed once: by code, and by dialling code in the order the file lists them.
+const COUNTRY_BY_CODE = new Map();
+const COUNTRY_BY_DIAL = new Map();
+let COUNTRY_LONGEST_DIAL = 0;
+COUNTRY_DATA.forEach((c) => {
+  regionFreeze(c);
+  COUNTRY_BY_CODE.set(c.code, c);
+  if (typeof c.dial !== 'string' || !c.dial) return;
+  const list = COUNTRY_BY_DIAL.get(c.dial);
+  if (list) list.push(c);
+  else COUNTRY_BY_DIAL.set(c.dial, [c]);
+  if (c.dial.length > COUNTRY_LONGEST_DIAL) COUNTRY_LONGEST_DIAL = c.dial.length;
+});
+regionFreeze(COUNTRY_DATA);
+
+// The subdivisions, frozen once with the profiles they belong to.
+const STATE_CODES = Object.keys(STATE_DATA).sort();
+STATE_CODES.forEach((code) => {
+  const list = Array.isArray(STATE_DATA[code]) ? STATE_DATA[code] : [];
+  list.forEach((subdivision) => regionFreeze(subdivision));
+  regionFreeze(list);
+});
+regionFreeze(STATE_DATA);
+
+// A code in canonical form: 'ae', ' AE ' and 'Ae' all give 'AE'. '' when the profile is unknown.
+function regionCode(code) {
+  if (typeof code !== 'string') return '';
+  const key = code.trim().toUpperCase();
+  return key.length === 2 && REGION_DATA[key] ? key : '';
+}
+
+// The digits of a typed phone number, with the usual spaces, dashes, dots and brackets removed.
+function regionDigits(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return '';
+  return String(value).replace(/[\s\u00a0\u202f().\u2010-\u2015-]/g, '');
+}
+
+// An identifier as the patterns see it: spaces and dashes dropped, letters upper case. Nothing else
+// is removed, so a stray letter fails the pattern instead of disappearing.
+function regionId(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return '';
+  return String(value).replace(/[\s\u00a0\u202f-]/g, '').toUpperCase();
+}
+
+// The national significant number: an international form loses its dial code, and a leading trunk 0
+// is dropped, so '+971 50 123 4567', '00971501234567' and '0501234567' all become '501234567'.
+function regionNational(value, profile) {
+  let digits = regionDigits(value);
+  if (!digits) return '';
+  const dial = profile && typeof profile.dial === 'string' ? profile.dial.replace(/\D/g, '') : '';
+  if (digits.indexOf('+') === 0) digits = digits.slice(1);
+  else if (digits.indexOf('00') === 0) digits = digits.slice(2);
+  if (dial && digits.indexOf(dial) === 0 && digits.length > dial.length) digits = digits.slice(dial.length);
+  if (digits.length > 1 && digits.charAt(0) === '0') digits = digits.slice(1);
+  return digits;
+}
+
+// The identity document a kind names ('emirates-id' and 'emiratesId' are the same document).
+function regionDoc(profile, kind) {
+  if (!profile || !Array.isArray(profile.identity) || typeof kind !== 'string') return null;
+  const want = kind.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+  if (!want) return null;
+  for (const doc of profile.identity) {
+    if (String(doc.key).replace(/[^A-Za-z0-9]/g, '').toLowerCase() === want) return doc;
+  }
+  return null;
+}
+
+// A display mask filled from the value: '#' and '9' take a digit, 'A' a letter, 'X' either, anything
+// else is copied. '' when the value does not fill the mask exactly, so a half-typed number is never
+// shown with gaps.
+function regionMask(mask, value) {
+  const raw = regionId(value);
+  if (typeof mask !== 'string' || !mask || !raw) return '';
+  let out = '';
+  let at = 0;
+  for (const ch of mask) {
+    if (ch === '#' || ch === '9') {
+      if (at >= raw.length || !/\d/.test(raw.charAt(at))) return '';
+      out += raw.charAt(at);
+      at += 1;
+    } else if (ch === 'A') {
+      if (at >= raw.length || !/[A-Z]/.test(raw.charAt(at))) return '';
+      out += raw.charAt(at);
+      at += 1;
+    } else if (ch === 'X') {
+      if (at >= raw.length || !/[A-Z0-9]/.test(raw.charAt(at))) return '';
+      out += raw.charAt(at);
+      at += 1;
+    } else {
+      out += ch;
+    }
+  }
+  return at === raw.length ? out : '';
+}
+
+// The two-letter code of a locale tag: 'en-AE' and 'ar_SA' are AE and SA, '' when there is none.
+function regionLocaleCode(tag) {
+  const m = /^[A-Za-z]{2,3}[-_]([A-Za-z]{2})(?:[-_]|$)/.exec(String(tag || '').trim());
+  return m ? m[1].toUpperCase() : '';
+}
+
+/** One market's profile, frozen, or null when the code is unknown. */
+function regionGet(code) {
+  try {
+    const key = regionCode(code);
+    return key ? REGION_DATA[key] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** The market codes Atlas carries, sorted, as a new array a caller may change. */
+function regionList() {
+  return REGION_CODES.slice();
+}
+
+/** Every country in the country list, frozen, in the order the file lists them (alpha-2). */
+function regionCountries() {
+  return COUNTRY_DATA.slice();
+}
+
+/** One country from the country list, or null: 'IN', ' in ' and 'In' all give India. A market's
+ * profile is separate (regionGet); a country always has a name and usually a dialling code, and only
+ * the nine markets carry a profile. */
+function regionCountry(code) {
+  try {
+    if (typeof code !== 'string') return null;
+    const key = code.trim().toUpperCase();
+    return key.length === 2 ? (COUNTRY_BY_CODE.get(key) || null) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** The international dialling code for any country, profile or not: '+971' for 'AE'. '' when the
+ * code is unknown or the country has none of its own (Antarctica, Bouvet Island and five more). */
+function regionDial(code) {
+  const profile = regionGet(code);
+  if (profile && typeof profile.dial === 'string') return profile.dial;
+  const country = regionCountry(code);
+  return country && typeof country.dial === 'string' ? country.dial : '';
+}
+
+/** The countries a dialling code belongs to, as a new array: [] when none fits. The value may be a
+ * code ('+1', '001'), a dialling code behind its international prefix ('0091'), or a whole
+ * international number, in which case the longest dialling code that prefixes it wins. Several
+ * countries share one code (+1 covers the United States, Canada and the Caribbean), so this returns
+ * every match, in file order, and the caller picks. */
+function regionByDial(value) {
+  try {
+    let digits = regionDigits(value);
+    if (!digits) return [];
+    if (digits.indexOf('+') === 0) digits = digits.slice(1);
+    else if (digits.indexOf('00') === 0) digits = digits.slice(2);
+    if (!/^\d{1,16}$/.test(digits)) return [];
+    const exact = COUNTRY_BY_DIAL.get('+' + digits);
+    if (exact) return exact.slice();
+    for (let n = Math.min(digits.length, COUNTRY_LONGEST_DIAL - 1); n >= 1; n -= 1) {
+      const hit = COUNTRY_BY_DIAL.get('+' + digits.slice(0, n));
+      if (hit) return hit.slice();
+    }
+    return [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// The highest score wins; a tie means the value fits two markets equally well and is no answer.
+function regionWinner(scored) {
+  let best = -1;
+  let code = '';
+  let tie = false;
+  for (const [candidate, score] of scored) {
+    if (score > best) {
+      best = score;
+      code = candidate;
+      tie = false;
+    } else if (score === best) {
+      tie = true;
+    }
+  }
+  return !tie && code ? code : '';
+}
+
+/** The best profile for a value: a country code, a locale tag, a currency code, an international
+ * phone number, an IBAN, an identity number or a national mobile number. A document whose check
+ * digit passes outweighs one matched on shape alone, which outweighs one whose check digit failed.
+ * null when nothing fits, and also when two markets fit equally well (a nine-digit mobile starting 5
+ * is both the UAE's and Saudi Arabia's), because a guess is worse than no answer. */
+function regionMatch(value) {
+  try {
+    if (value === null || value === undefined) return null;
+    const text = String(value).trim();
+    if (!text) return null;
+    const upper = text.toUpperCase();
+
+    if (/^[A-Z]{2}$/.test(upper) && REGION_DATA[upper]) return REGION_DATA[upper];
+
+    if (/^[A-Z]{3}$/.test(upper)) {
+      const byCurrency = REGION_CODES.filter((c) => REGION_DATA[c].currency && REGION_DATA[c].currency.code === upper);
+      if (byCurrency.length === 1) return REGION_DATA[byCurrency[0]];
+    }
+
+    const tag = regionLocaleCode(text);
+    if (tag && REGION_DATA[tag]) return REGION_DATA[tag];
+
+    // An international phone number: the longest dial code that prefixes it wins, and dial codes are
+    // unique, so there is no tie to break.
+    const phone = regionDigits(text);
+    const international = /^\+\d{7,16}$/.test(phone) || /^00\d{7,16}$/.test(phone);
+    if (international) {
+      const digits = phone.replace(/^(\+|00)/, '');
+      const scored = REGION_CODES
+        .filter((c) => digits.indexOf(String(REGION_DATA[c].dial).replace(/\D/g, '')) === 0)
+        .map((c) => [c, String(REGION_DATA[c].dial).length]);
+      const winner = regionWinner(scored);
+      return winner ? REGION_DATA[winner] : null;
+    }
+
+    // An IBAN belongs to the market of its first two letters, but only if that market issues one.
+    const shaped = regionId(text);
+    if (/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(shaped)) {
+      const p = REGION_DATA[shaped.slice(0, 2)];
+      if (p && p.iban && typeof p.iban.length === 'number' && shaped.length === p.iban.length) return p;
+    }
+
+    // An identity number or a national mobile number: every market's own patterns vote, and a check
+    // digit that passes outweighs a shape, which outweighs a shape whose check digit failed.
+    const normalised = regionId(text);
+    const scored = [];
+    for (const c of REGION_CODES) {
+      const p = REGION_DATA[c];
+      let score = 0;
+      for (const doc of p.identity || []) {
+        // A document whose pattern is a catch-all (a passport with no published grammar) must not vote:
+        // otherwise any short alphanumeric string looks like that market's identity.
+        if (doc.identifies === false) continue;
+        const re = regionPattern(`${c}|id|${doc.key}`, doc.pattern);
+        if (!re || normalised.length !== doc.length || !re.test(normalised)) continue;
+        if (doc.checksum === 'none') {
+          score = Math.max(score, 75);
+        } else {
+          const fn = doc.formatFn && format[doc.formatFn];
+          const checked = fn && typeof fn.valid === 'function' && fn.valid(text);
+          score = Math.max(score, checked ? 100 : 40);
+        }
+      }
+      const mobile = regionPattern(`${c}|mobile`, p.mobile && p.mobile.pattern);
+      if (mobile && p.mobile && mobile.test(regionNational(text, p))) score = Math.max(score, 80);
+      if (score) scored.push([c, score]);
+    }
+    const winner = regionWinner(scored);
+    return winner ? REGION_DATA[winner] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** One market's first-level subdivisions — states, emirates, regions, municipalities or
+ * governorates — as a new array in the order the file lists them, [] when the market has none or the
+ * code is unknown. Every entry carries its code ('AE-DU'), English name, local-language name and
+ * language tag (null where no source states one), parent country and kind. */
+function regionStates(code) {
+  try {
+    if (typeof code !== 'string') return [];
+    const key = code.trim().toUpperCase();
+    const list = key.length === 2 && STATE_DATA[key] ? STATE_DATA[key] : null;
+    return list ? list.slice() : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+/** One subdivision of a market, by its code ('AE-DU', 'du'), its English name ('Dubai') or its local
+ * name ('دبي', case-insensitively). null when the market or the subdivision is unknown, and also
+ * when the words fit two entries in that market, because a guess is worse than no answer. */
+function regionState(code, subdivision) {
+  try {
+    if (typeof subdivision !== 'string') return null;
+    const want = subdivision.trim().toLowerCase();
+    if (!want) return null;
+    const list = regionStates(code);
+    const hits = list.filter((s) => s.code.toLowerCase() === want || String(s.name).toLowerCase() === want || (s.local && String(s.local).toLowerCase() === want));
+    return hits.length === 1 ? hits[0] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** A value formatted the way its market writes it, or '' when it cannot be. `money` uses the
+ * profile's currency and locale, so Atlas.format applies that currency's decimals and grouping;
+ * `date` uses its calendar ('gregory+hijri' shows both) and takes `style: 'dmy'` for DD/MMM/YYYY;
+ * `iban`, `emiratesId`, `iqama`, `aadhaar`, `pan`, `ifsc` and `upi` are Atlas.format's own;
+ * an identity key the format layer has no function for (`qid`, `civil-id`, `cpr`, `national-id`)
+ * is filled from the profile's mask, and so are `mobile` and `card`. Options: `locale`, `numerals`,
+ * `calendar`, `showCode`, and `currency` to override the profile's. */
+function regionFormat(kind, value, code, options) {
+  try {
+    const profile = regionGet(code);
+    if (!profile || typeof kind !== 'string') return '';
+    const k = kind.trim().replace(/\s+/g, '');
+    if (!k) return '';
+    const o = options || {};
+    const locale = o.locale || (profile.locale && profile.locale.default) || 'en';
+    const numerals = o.numerals;
+
+    if (k === 'money') {
+      return format.money(value, {
+        currency: o.currency || (profile.currency && profile.currency.code),
+        locale,
+        numerals,
+        showCode: o.showCode,
+      });
+    }
+
+    if (k === 'date') {
+      const calendar = o.calendar || (profile.dates && profile.dates.calendar) || 'gregory';
+      if (calendar === 'gregory+hijri') return format.date.both(value, { locale, numerals, style: o.style });
+      return format.date(value, { locale, numerals, style: o.style, calendar: calendar === 'hijri' ? 'hijri' : 'gregory' });
+    }
+
+    if (typeof format[k] === 'function') return format[k](value);
+
+    const doc = regionDoc(profile, k);
+    if (doc) {
+      const masked = regionMask(doc.mask, value);
+      if (masked) return masked;
+      // A document with more than one published shape — a passport number in its old and its new
+      // series — cannot be shown by a single mask. When the document's own pattern accepts the value,
+      // show it normalised rather than nothing: the pattern, never the mask, decides what is accepted.
+      const raw = regionId(value);
+      const re = regionPattern(`${profile.code}|id|${doc.key}`, doc.pattern);
+      return re && raw && re.test(raw) ? raw : '';
+    }
+
+    if (k === 'mobile') {
+      const national = regionNational(value, profile);
+      const mask = profile.mobile && profile.mobile.mask;
+      return mask ? regionMask(mask, national) : national;
+    }
+
+    if (k === 'card') {
+      const digits = regionDigits(value);
+      if (!/^\d+$/.test(digits)) return '';
+      return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    return '';
+  } catch (e) {
+    return '';
+  }
+}
+
+/** Whether a value is a well-formed identifier for a market: `{ ok, reason }`, never a throw.
+ * `reason` is 'ok' when a check digit was verified, 'shape-only' when the document has none, and
+ * otherwise 'empty', 'shape', 'length', 'checksum', 'no-iban', 'unknown-region' or 'unknown-kind'.
+ * Kinds: `iban`, `card`, `mobile`, any identity key (`aadhaar`, `pan`, `emirates-id`, `national-id`,
+ * `iqama`, `qid`, `civil-id`, `cpr`) and any Atlas.format name with its own `valid`
+ * (`emiratesId`, `iqama`, `aadhaar`, `pan`, `ifsc`, `upi`). */
+function regionValidate(kind, value, code) {
+  const no = (reason) => ({ ok: false, reason });
+  try {
+    if (value === null || value === undefined || value === '') return no('empty');
+    const profile = regionGet(code);
+    if (!profile) return no('unknown-region');
+    if (typeof kind !== 'string' || !kind.trim()) return no('unknown-kind');
+    const k = kind.trim().replace(/\s+/g, '');
+
+    if (k === 'iban') {
+      if (!profile.iban || typeof profile.iban.length !== 'number') return no('no-iban');
+      const shown = format.iban(value);
+      if (!shown) return no('shape');
+      const raw = shown.replace(/\s/g, '');
+      if (raw.length !== profile.iban.length) return no('length');
+      return format.iban.valid(value) ? { ok: true, reason: 'ok' } : no('checksum');
+    }
+
+    if (k === 'card') {
+      const digits = regionDigits(value);
+      if (!/^\d+$/.test(digits)) return no('shape');
+      const lengths = (profile.card && profile.card.lengths) || [];
+      return lengths.indexOf(digits.length) !== -1 ? { ok: true, reason: 'shape-only' } : no('length');
+    }
+
+    if (k === 'mobile') {
+      const national = regionNational(value, profile);
+      if (!national) return no('empty');
+      const re = regionPattern(`${profile.code}|mobile`, profile.mobile && profile.mobile.pattern);
+      if (!re) return no('unknown-kind');
+      return re.test(national) ? { ok: true, reason: 'shape-only' } : no('shape');
+    }
+
+    const doc = regionDoc(profile, k);
+    if (doc) {
+      const raw = regionId(value);
+      if (!raw) return no('empty');
+      const re = regionPattern(`${profile.code}|id|${doc.key}`, doc.pattern);
+      if (!re || !re.test(raw)) return no('shape');
+      const fn = doc.formatFn && format[doc.formatFn];
+      if (doc.checksum !== 'none' && fn && typeof fn.valid === 'function') {
+        return fn.valid(value) ? { ok: true, reason: 'ok' } : no('checksum');
+      }
+      return { ok: true, reason: 'shape-only' };
+    }
+
+    const fn = format[k];
+    if (fn && typeof fn.valid === 'function') {
+      return fn.valid(value) ? { ok: true, reason: 'ok' } : no('shape');
+    }
+
+    return no('unknown-kind');
+  } catch (e) {
+    return no('unknown-kind');
+  }
+}
+
+// `region` is already a top-level helper (the live region), so the public object is built here
+// and exported as Atlas.region.
+const regionApi = Object.freeze({
+  get: regionGet,
+  list: regionList,
+  match: regionMatch,
+  format: regionFormat,
+  validate: regionValidate,
+  countries: regionCountries,
+  country: regionCountry,
+  dial: regionDial,
+  byDial: regionByDial,
+  states: regionStates,
+  state: regionState,
+});
+// ==========================================================================
 // Namespace: Atlas.extended (registers its components)
 // ==========================================================================
 // Atlas extended group entry. Each component module exports init(root) (idempotent, returns a teardown)
@@ -8902,6 +9419,10 @@ const inits = {
   'range-slider': init$6,
   'color-picker': init$5,
   'masked-input': init$4,
+  amount: initAmount,
+  'limit-bar': initLimitBar,
+  'duration-input': initDurationInput,
+  'notification-row': initNotificationList,
 };
 const defines = [];
 
@@ -8928,11 +9449,1088 @@ kbd: kbd
 });
 
 // ==========================================================================
+// Format: money, IBAN, BIC, Emirates ID, Indian IDs and dates
+// ==========================================================================
+// The formatting and validation layer for banking screens. Intl does the language work (grouping,
+// digits, month names); the rules here are the local ones Intl does not apply, such as the
+// three-decimal dinars, the lakh and crore grouping of India, the Umm al-Qura Hijri calendar and
+// the Verhoeff check digit on an Aadhaar number.
+//
+// No dependencies, no network, no DOM. Every function is defensive: bad input (null, undefined, '',
+// a string with no number in it, an impossible date) comes back as '' or false instead of throwing,
+// so a half-typed form can call any of them on every keystroke.
+
+// ISO 4217 minor units for the currencies this layer meets. Everything not listed takes two, which
+// covers AED, SAR, QAR, EGP, INR, USD, EUR and GBP. The dinars take three because 1 dinar is 1000 fils:
+// 1.250 JOD is 1 dinar and 250 fils, and rounding it to 1.25 would lose money on screen.
+const FMT_DECIMALS = { KWD: 3, BHD: 3, OMR: 3, JOD: 3, IQD: 3, LYD: 3, TND: 3 };
+
+// IBAN length per country (ISO 13616). A country not listed is checked on structure and mod-97
+// only, so a form still catches a typo in an IBAN from anywhere else.
+const FMT_IBAN_LENGTH = { AE: 23, SA: 24, QA: 29, KW: 30, BH: 22, OM: 23, JO: 30, EG: 29 };
+
+// A locale tag plus the numbering system to render it in: 'arabic' asks for Arabic-Indic digits
+// (٠١٢), anything else for Western (012), and a Hijri date adds the Umm al-Qura calendar. Any -u-
+// extension already in the tag is replaced, so these three options always decide.
+function fmtLocale(locale, numerals, calendar) {
+  const raw = typeof locale === 'string' && locale.trim() ? locale.trim() : 'en-AE';
+  const base = raw.split('-u-')[0];
+  const ext = [`nu-${numerals === 'arabic' ? 'arab' : 'latn'}`];
+  if (calendar === 'hijri') ext.push('ca-islamic-umalqura');
+  return `${base}-u-${ext.join('-')}`;
+}
+
+// A number from a number or from typed text ("1,234.5", "١٢٣٤٫٥", " 42 "). NaN when there is none,
+// never an exception. Arabic-Indic digits and separators are folded to Western ones first.
+function fmtNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;
+  if (typeof value !== 'string') return NaN;
+  const text = value
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/\u066b/g, '.')
+    .replace(/[\s,\u066c]/g, '');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(text)) return NaN;
+  return Number(text);
+}
+
+// A grouped number formatter for a locale and a fixed count of decimals, falling back to plain
+// English rather than failing on a locale the browser does not know.
+function fmtNumberFormatter(locale, digits) {
+  const options = { useGrouping: true, minimumFractionDigits: digits, maximumFractionDigits: digits };
+  try {
+    return new Intl.NumberFormat(locale, options);
+  } catch (e) {
+    try {
+      return new Intl.NumberFormat('en', options);
+    } catch (e2) {
+      return null;
+    }
+  }
+}
+
+// The region a locale tag names: 'en-IN' and 'hi-IN' are IN, 'en-AE' and a bare 'en' are AE and ''.
+// Intl.Locale knows the tag grammar; the subtag walk is there for an engine that does not.
+function fmtRegion(locale) {
+  const raw = typeof locale === 'string' && locale.trim() ? locale.trim() : '';
+  if (!raw) return '';
+  const base = raw.split('-u-')[0];
+  try {
+    const region = new Intl.Locale(base).region;
+    if (region) return region;
+  } catch (e) {
+    // An engine without Intl.Locale, or a tag it cannot parse: read the subtags by hand below.
+  }
+  const two = base.split(/[-_]/).slice(1).find((part) => /^[A-Za-z]{2}$/.test(part));
+  return two ? two.toUpperCase() : '';
+}
+
+// Indian digit grouping, which is not thousands: the last three digits, then groups of two
+// (12,34,567.89 for twelve lakh thirty-four thousand ...). The formatted text is regrouped from its
+// own digits, so the result is the same whether the engine's ICU data already grouped it or not,
+// and calling it twice changes nothing.
+function fmtIndian(text) {
+  const sign = text.charAt(0) === '-' ? '-' : '';
+  const body = sign ? text.slice(1) : text;
+  const parts = /^([\d,]+)(\D[\s\S]*)?$/.exec(body);
+  if (!parts) return text;
+  const digits = parts[1].replace(/,/g, '');
+  if (digits.length <= 3) return text;
+  const head = digits.slice(0, -3);
+  const tail = digits.slice(-3);
+  return `${sign}${head.replace(/\B(?=(\d{2})+$)/g, ',')},${tail}${parts[2] || ''}`;
+}
+
+/** Money in the currency's own decimals: 1,234.500 for KWD, 1,234.50 for AED (the default when no currency is given). `showCode` appends the ISO code ("1,234.500 KWD") because a three-decimal figure alone is easy to misread; `numerals: 'arabic'` renders ١٬٢٣٤٫٥٠٠ and Western digits are the default. `locale: 'en-IN'` groups in lakhs and crores (12,34,567.89) and INR, like every currency not listed above, takes two decimals. */
+function fmtMoney(value, options) {
+  const o = options || {};
+  const amount = fmtNumber(value);
+  if (!Number.isFinite(amount)) return '';
+  const code = String(o.currency || 'AED').trim().toUpperCase();
+  const digits = Object.prototype.hasOwnProperty.call(FMT_DECIMALS, code) ? FMT_DECIMALS[code] : 2;
+  const formatter = fmtNumberFormatter(fmtLocale(o.locale, o.numerals), digits);
+  if (!formatter) return '';
+  let text = formatter.format(amount);
+  // Arabic-Indic digits group the same way in every system; only Western digits are regrouped here.
+  if (o.numerals !== 'arabic' && fmtRegion(o.locale) === 'IN') text = fmtIndian(text);
+  return o.showCode ? `${text} ${code}` : text;
+}
+
+// The mark a market prints for its money, and where it goes, taken from the nine profiles the build
+// bundles into the Region section (which is in scope above this file). Nothing is guessed: a currency
+// no profile carries answers null, so a screen falls back to the ISO code rather than inventing a sign.
+function fmtCurrencyMark(code) {
+  const want = String(code || '').trim().toUpperCase();
+  if (!want || typeof REGION_DATA === 'undefined' || !REGION_DATA) return null;
+  for (const key of Object.keys(REGION_DATA)) {
+    const cur = REGION_DATA[key].currency;
+    if (!cur || cur.code !== want) continue;
+    // A market whose official mark is not yet shippable (the UAE's is a graphic, not a character;
+    // Saudi's needs a font that carries it) sets symbol null, and the ISO code is printed instead.
+    // A mark is never invented, and a blank is never left where money should be.
+    if (!cur.symbol) return { code: want, symbol: want, position: 'prefix', spaced: true };
+    return { code: want, symbol: cur.symbol, position: cur.symbolPosition === 'suffix' ? 'suffix' : 'prefix' };
+  }
+  return null;
+}
+
+/** The mark a market prints for its money: \`₹\` for INR, \`د.إ\` for AED, \`ر.س\` for SAR. '' when no profile carries that currency, so a template can test for it and print the ISO code instead. */
+function fmtSymbol(code) {
+  const mark = fmtCurrencyMark(code);
+  return mark ? mark.symbol : '';
+}
+
+/** Money with its market's own mark, in the currency's own decimals and placement: \`₹12,34,567.89\` for India (the mark before the amount, no space), \`1,250.500 د.ك\` for Kuwait (after it, one space). A currency with no profile falls back to the plain number, so a screen never prints a symbol it made up. '' when the value holds no number. */
+function fmtMoneySymbol(value, options) {
+  const o = options || {};
+  const text = fmtMoney(value, o);
+  if (!text) return '';
+  const mark = fmtCurrencyMark(o.currency || 'AED');
+  if (!mark) return text;
+  if (mark.position === 'suffix') return `${text}\u00a0${mark.symbol}`;
+  return mark.spaced ? `${mark.symbol}\u00a0${text}` : `${mark.symbol}${text}`;
+}
+
+// The letters and digits of an IBAN with spaces, dashes and lower case removed.
+function fmtIbanRaw(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return '';
+  return String(value).replace(/[\s\u00a0-]/g, '').toUpperCase();
+}
+
+// Mod-97 as ISO 13616 defines it: the first four characters move to the end, each letter counts as
+// 10 to 35, and the remainder is kept at every step so the number never grows past 97 × 100.
+// A valid IBAN leaves remainder 1. Returns -1 for a character that cannot appear in one.
+function fmtMod97(iban) {
+  const text = iban.slice(4) + iban.slice(0, 4);
+  let rest = 0;
+  for (const ch of text) {
+    const code = ch >= 'A' && ch <= 'Z' ? ch.charCodeAt(0) - 55 : ch.charCodeAt(0) - 48;
+    if (code < 0 || code > 35) return -1;
+    rest = (rest * (code > 9 ? 100 : 10) + code) % 97;
+  }
+  return rest;
+}
+
+/** The IBAN grouped in fours for display, ready for a table cell or a confirmation screen: AE07 0331 2345 6789 0123 456. Lower case and spaces in the input are fine; '' comes back for anything that is not shaped like an IBAN (two letters, two check digits, then letters and digits). */
+function fmtIban(value) {
+  const raw = fmtIbanRaw(value);
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]*$/.test(raw)) return '';
+  return raw.replace(/(.{4})/g, '$1 ').trim();
+}
+
+/** The same value with only its last four characters showing: •••• 3456. */
+fmtIban.mask = function mask(value) {
+  const raw = fmtIbanRaw(value);
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(raw)) return '';
+  return `•••• ${raw.slice(-4)}`;
+};
+
+/** The real check: structure, the country's length rule for AE, SA, QA, KW, BH, OM, JO and EG, and mod-97 = 1. False for anything unusable. */
+fmtIban.valid = function valid(value) {
+  const raw = fmtIbanRaw(value);
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(raw)) return false;
+  const expected = FMT_IBAN_LENGTH[raw.slice(0, 2)];
+  if (expected && raw.length !== expected) return false;
+  return fmtMod97(raw) === 1;
+};
+
+// The digits of an ID with spaces and dashes removed. Nothing else is dropped, so stray letters are
+// caught by the checks below instead of quietly disappearing.
+function fmtIdDigits(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return '';
+  return String(value).replace(/[\s\u00a0-]/g, '');
+}
+
+// Weighted digit sum, mod 10: the check the UAE prints as the last digit of an Emirates ID and Saudi
+// Arabia as the last digit of a national ID or Iqama. Walk the digits from the right, double every
+// second one (the check digit itself is never doubled), add the digits of each product (14 counts as
+// 1 + 4, which is the same as subtracting 9), and the whole sum must end in 0. Returns the remainder
+// so callers can compare with 0, or -1 when the text holds something that is not a digit.
+function fmtCheckSum(digits) {
+  let sum = 0;
+  let doubled = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let d = digits.charCodeAt(i) - 48;
+    if (d < 0 || d > 9) return -1;
+    if (doubled) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+    doubled = !doubled;
+  }
+  return sum % 10;
+}
+
+/** An Emirates ID as 784-1990-1234567-1: 15 digits, normalised from any spacing, '' when it is not that shape. The check digit is not verified here; `valid` does that. */
+function fmtEmiratesId(value) {
+  const digits = fmtIdDigits(value);
+  if (!/^784\d{12}$/.test(digits)) return '';
+  return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 14)}-${digits.slice(14)}`;
+}
+
+/** Whether a value is a well-formed Emirates ID with a correct check digit. False for anything unusable. */
+fmtEmiratesId.valid = function valid(value) {
+  const digits = fmtIdDigits(value);
+  return /^784\d{12}$/.test(digits) && fmtCheckSum(digits) === 0;
+};
+
+/** A Saudi Iqama as 2 345 678 901: 10 digits whose first digit is 1 for a national ID or 2 for a resident permit. A 15-digit value that starts with 784 is read as an Emirates ID, because many Gulf screens use one field for both. */
+function fmtIqama(value) {
+  const digits = fmtIdDigits(value);
+  if (/^784\d{12}$/.test(digits)) return fmtEmiratesId(digits);
+  if (!/^[12]\d{9}$/.test(digits)) return '';
+  return `${digits.slice(0, 1)} ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+}
+
+/** Whether a value is a well-formed Iqama (or national ID) with a correct check digit, or an Emirates ID. False for anything unusable. */
+fmtIqama.valid = function valid(value) {
+  const digits = fmtIdDigits(value);
+  const shaped = /^784\d{12}$/.test(digits) || /^[12]\d{9}$/.test(digits);
+  return shaped && fmtCheckSum(digits) === 0;
+};
+
+// ---------------------------------------------------------------- India
+
+// The shape every Indian code below is stored in: upper case, with spaces, no-break spaces and
+// dashes dropped, so a pasted "ABCD0 123456" normalises like typed text. Nothing else is removed,
+// so a stray symbol is caught by the check below instead of quietly disappearing.
+function fmtCodeRaw(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return '';
+  return String(value).replace(/[\s\u00a0-]/g, '').toUpperCase();
+}
+
+/** An IFSC (the branch code printed on every Indian cheque) as ABCD0123456: four letters, a reserved 0, then six letters or digits. '' when it is not that shape; `valid` is the same check, for a form. */
+function fmtIfsc(value) {
+  const raw = fmtCodeRaw(value);
+  return /^[A-Z]{4}0[A-Z0-9]{6}$/.test(raw) ? raw : '';
+}
+
+/** Whether a value is a well-formed IFSC. False for anything unusable. There is no check digit in an IFSC, so the shape is the whole check. */
+fmtIfsc.valid = function valid(value) {
+  return fmtIfsc(value) !== '';
+};
+
+/** A PAN (the income tax number) normalised to ten characters: five letters, four digits, one letter. '' when it is not that shape. The fourth letter's holder type (P for a person, C for a company) and the fifth letter's surname initial are not checked here: the rule is the shape a form has to enforce. */
+function fmtPan(value) {
+  const raw = fmtCodeRaw(value);
+  return /^[A-Z]{5}\d{4}[A-Z]$/.test(raw) ? raw : '';
+}
+
+/** Whether a value is a well-formed PAN. False for anything unusable. */
+fmtPan.valid = function valid(value) {
+  return fmtPan(value) !== '';
+};
+
+// Verhoeff: the check digit Aadhaar prints as its twelfth digit. The scheme is a dihedral group D5
+// (the symmetries of a pentagon) rather than simple arithmetic: each digit is permuted by its
+// position, the permutations are composed with a multiplication table, and a correct number leaves
+// the running value at 0. Composing them catches every single-digit error and every adjacent
+// transposition, which a plain sum of digits does not.
+//   d[c][p]  the multiplication table: compose a running check value c with a permuted digit p.
+//   p[i][n]  the permutation applied to digit n at position i, a different one for each of the 8
+//            positions in the cycle, counted from the right.
+// Walk the digits from the right, replace each with its permuted value, compose it into the running
+// value, and the number is valid when the result is 0. (The issuer computes the check digit by
+// running the same walk over the first eleven digits and taking the inverse, which is why a typing
+// slip almost never lands on another valid number.)
+const FMT_VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const FMT_VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+
+// The running value after the whole number: 0 when the Verhoeff check digit is right, -1 when the
+// text holds something that is not a digit.
+function fmtVerhoeff(digits) {
+  let c = 0;
+  for (let i = 0; i < digits.length; i += 1) {
+    const n = digits.charCodeAt(digits.length - 1 - i) - 48;
+    if (n < 0 || n > 9) return -1;
+    c = FMT_VERHOEFF_D[c][FMT_VERHOEFF_P[i % 8][n]];
+  }
+  return c;
+}
+
+// Aadhaar and its VID: the printed Aadhaar is 12 digits, a Virtual ID is 16. Both go through
+// fmtIdDigits, so a 16-digit VID reaches the shape test and fails it there, which is the point: a
+// bank screen that asks for an Aadhaar must not silently accept a VID.
+/** An Aadhaar number grouped as 1234 5678 9012: twelve digits that do not start with 0 or 1, normalised from any spacing. '' for anything else, including a 16-digit VID. The Verhoeff check digit is not verified here; `valid` does that. */
+function fmtAadhaar(value) {
+  const digits = fmtIdDigits(value);
+  if (!/^[2-9]\d{11}$/.test(digits)) return '';
+  return `${digits.slice(0, 4)} ${digits.slice(4, 8)} ${digits.slice(8)}`;
+}
+
+/** Whether a value is a well-formed Aadhaar number: twelve digits, first digit 2 to 9, and a correct Verhoeff check digit. False for anything unusable, a VID included. */
+fmtAadhaar.valid = function valid(value) {
+  const digits = fmtIdDigits(value);
+  return /^[2-9]\d{11}$/.test(digits) && fmtVerhoeff(digits) === 0;
+};
+
+/** A BIC (ISO 9362), the SWIFT address of the bank an international transfer goes to, normalised from any spacing or lower case: BANKGB2L, or BANKGB2LXXX with the branch a head office writes as XXX. Four letters for the bank, two for the country, two for the location, then an optional three-character branch. '' when it is not that shape. */
+function fmtBic(value) {
+  const raw = fmtCodeRaw(value);
+  return /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?$/.test(raw) ? raw : '';
+}
+
+/** Whether a value is a well-formed BIC. False for anything unusable. A BIC carries no check digit, so the shape is the whole check; the two country letters are checked for shape only, not against ISO 3166-1, and a bank that publishes a BIC the location code does not cover is not caught here. */
+fmtBic.valid = function valid(value) {
+  return fmtBic(value) !== '';
+};
+
+/** A UPI id in the form handle@bank (tabish@okhdfcbank), lower case, from any spacing and casing: a local part of 1 to 64 letters, digits, dots, hyphens and underscores that starts and ends with a letter or digit, then one @, then a bank handle of 2 to 30 letters and digits with optional inner dots. '' for anything else. Case is folded because the NPCI directory treats a UPI id as case-insensitive. */
+function fmtUpi(value) {
+  if (typeof value !== 'string') return '';
+  const raw = value.trim().toLowerCase();
+  if (!raw || raw.length > 96) return '';
+  return /^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?@[a-z0-9](?:[a-z0-9.]{0,28}[a-z0-9])?$/.test(raw) ? raw : '';
+}
+
+/** Whether a value is a well-formed UPI id (handle@bank). False for anything unusable. There is no check digit in a UPI id, so the shape is the whole check. */
+fmtUpi.valid = function valid(value) {
+  return fmtUpi(value) !== '';
+};
+
+// A Date from a Date, a timestamp or a string, plus whether it was a bare civil date (YYYY-MM-DD).
+// A bare date is read at midnight UTC and formatted in UTC, so '2026-12-15' stays 15 December in
+// every timezone; a Date or a full timestamp keeps its own moment and local date. null when there is
+// no date in the value at all.
+function fmtCivil(value) {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : { date: value, utc: false };
+  if (typeof value === 'number') {
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? null : { date: d, utc: false };
+  }
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (!text) return null;
+  const civil = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (civil) {
+    const d = new Date(Date.UTC(Number(civil[1]), Number(civil[2]) - 1, Number(civil[3])));
+    if (Number.isNaN(d.getTime()) || d.getUTCMonth() !== Number(civil[2]) - 1) return null;
+    return { date: d, utc: true };
+  }
+  const d = new Date(text);
+  return Number.isNaN(d.getTime()) ? null : { date: d, utc: false };
+}
+
+// The three pieces of one date in one calendar, in the order a screen shows them: day, month, year.
+// `sep` is what goes between the pieces (' ' for 15 Dec 2026, '/' for 15/Dec/2026), and `padDay` asks
+// the engine for a two-digit day, so DD is always two characters (05/Dec/2026) and the Arabic-Indic
+// digits are padded in their own numbering system. The era ("AH", "AD") is left out: the column
+// heading says which calendar this is.
+function fmtDateRead(civil, locale, numerals, calendar, sep, padDay) {
+  const parts = {
+    day: padDay ? '2-digit' : 'numeric',
+    // Hijri months are spelled out (Rajab, not Raj.), Gregorian ones abbreviated (Dec); the
+    // abbreviations of the Hijri months are too cryptic for a screen.
+    month: calendar === 'hijri' ? 'long' : 'short',
+    year: 'numeric',
+  };
+  if (civil.utc) parts.timeZone = 'UTC';
+  const read = (tag) => {
+    const formatter = new Intl.DateTimeFormat(tag, parts);
+    const found = {};
+    for (const part of formatter.formatToParts(civil.date)) {
+      if (part.type === 'day' || part.type === 'month' || part.type === 'year') found[part.type] = part.value;
+    }
+    return found.day && found.month && found.year ? `${found.day}${sep}${found.month}${sep}${found.year}` : '';
+  };
+  try {
+    return read(fmtLocale(locale, numerals, calendar));
+  } catch (e) {
+    try {
+      return read(fmtLocale('en', numerals, calendar));
+    } catch (e2) {
+      return '';
+    }
+  }
+}
+
+/** A date for a banking screen: 15 Dec 2026, or 6 Rajab 1448 with `calendar: 'hijri'` (Umm al-Qura, the calendar Saudi Arabia uses). `style: 'dmy'` gives the same date as 15/Dec/2026, or 6/Rajab/1448 — the one format every screen in this layer uses for entry and read-only alike. `numerals: 'arabic'` renders the digits in Arabic-Indic form. '' for anything that is not a date. */
+function fmtDate(value, options) {
+  const o = options || {};
+  const civil = fmtCivil(value);
+  if (!civil) return '';
+  const calendar = o.calendar === 'hijri' ? 'hijri' : 'gregory';
+  // Day first, in a fixed order: a table column or a receipt reads the same in every locale, and en-AE
+  // would otherwise put the month first.
+  const dmy = o.style === 'dmy';
+  return fmtDateRead(civil, o.locale, o.numerals, calendar, dmy ? '/' : ' ', dmy);
+}
+
+/** Both calendars for screens that must show them together: 6 Rajab 1448 · 15 Dec 2026, or with `style: 'dmy'` 06/Rajab/1448 · 15/Dec/2026. '' when the value is not a date. */
+fmtDate.both = function both(value, options) {
+  const o = options || {};
+  const hijri = fmtDate(value, { locale: o.locale, numerals: o.numerals, calendar: 'hijri', style: o.style });
+  const gregory = fmtDate(value, { locale: o.locale, numerals: o.numerals, calendar: 'gregory', style: o.style });
+  return hijri && gregory ? `${hijri} · ${gregory}` : '';
+};
+
+/** The shorthand for the one date format: `date.dmy(value)` is 15/Dec/2026, `date.dmy(value, { calendar: 'hijri' })` is 6/Rajab/1448, and `date.dmy.both(value)` is 06/Rajab/1448 · 15/Dec/2026. Same options as `date`. */
+fmtDate.dmy = function dmy(value, options) {
+  const o = options || {};
+  return fmtDate(value, { locale: o.locale, numerals: o.numerals, calendar: o.calendar, style: 'dmy' });
+};
+
+/** The two-calendar companion of `dmy`: 06/Rajab/1448 · 15/Dec/2026. '' when the value is not a date. */
+fmtDate.dmy.both = function both(value, options) {
+  return fmtDate.both(value, Object.assign({}, options, { style: 'dmy' }));
+};
+
+// The public shape. Each name is a function; the checks hang off the one they belong to
+// (iban.valid, emiratesId.valid, iqama.valid, ifsc.valid, pan.valid, aadhaar.valid, upi.valid,
+// bic.valid) and the other date styles off date.both and date.dmy (.both). Money has two companions:
+// symbol(code) for the mark alone and moneySymbol(value, options) for the mark on the amount.
+const format = {
+  money: fmtMoney,
+  moneySymbol: fmtMoneySymbol,
+  symbol: fmtSymbol,
+  iban: fmtIban,
+  emiratesId: fmtEmiratesId,
+  iqama: fmtIqama,
+  ifsc: fmtIfsc,
+  pan: fmtPan,
+  aadhaar: fmtAadhaar,
+  upi: fmtUpi,
+  bic: fmtBic,
+  date: fmtDate,
+};
+// ==========================================================================
+// Component: country-select (Atlas.forms)
+// ==========================================================================
+// atlas-country-select: Custom Element, light DOM. A country picker built ON the combobox, not beside
+// it: it is AtlasCombobox with its options filled from Atlas.region.countries(), and two overridden
+// hooks (_matches, _renderOption) that add the codes and the flag. Keyboard, announcements, the popup,
+// the form value and every state come from the combobox unchanged.
+//
+// <atlas-country-select name="country"></atlas-country-select>
+// <atlas-country-select dial name="dial"></atlas-country-select>    the value is the dialling code, +91
+//
+// The list is the build's atlas:countries data, bundled inside atlas.js, so 249 countries need no
+// fetch, no markup and no network. Flags are the regional-indicator emoji pair made from the two
+// letters of the code: no image files, no licence, and the code is the flag's accessible text.
+
+// The regional-indicator pair for an alpha-2 code: IN becomes the two flag glyphs. The platform's own
+// font paints them, and a system without flag glyphs shows IN instead, which still reads.
+function countryFlag(code) {
+  if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code)) return '';
+  return String.fromCodePoint(...[...code].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65));
+}
+
+/** The rows the picker offers: every country in the list, or one row per dialling code. */
+function countryOptions(dialMode) {
+  const all = regionApi.countries();
+  if (!dialMode) {
+    return all.map((c) => ({
+      country: c,
+      value: c.code,
+      label: `${countryFlag(c.code)} ${c.name}${c.dial ? ` ${c.dial}` : ''}`,
+      title: c.name,
+      dial: c.dial || '',
+    }));
+  }
+  // A dialling-code field posts the code, so one row per code. +1 covers 25 countries, and no single
+  // flag or name is true for all of them, so those rows carry neither.
+  const byDial = new Map();
+  for (const c of all) {
+    if (!c.dial) continue;
+    const seen = byDial.get(c.dial);
+    if (seen) seen.push(c);
+    else byDial.set(c.dial, [c]);
+  }
+  return [...byDial].map(([dial, list]) => ({
+    country: list[0],
+    countries: list,
+    value: dial,
+    label: list.length === 1 ? `${countryFlag(list[0].code)} ${dial}` : dial,
+    title: list.length === 1 ? list[0].name : `${list.length} countries`,
+    dial,
+  }));
+}
+
+class AtlasCountrySelect extends AtlasCombobox {
+  /** The chosen country, or the first of the countries that share the chosen dialling code. */
+  get country() {
+    const option = this._optionFor(this.value);
+    return option ? option.country : null;
+  }
+
+  /** The dialling code of the chosen entry: '+91'. '' when nothing is chosen. */
+  get dial() {
+    const option = this._optionFor(this.value);
+    return option ? option.dial : '';
+  }
+
+  /** True when the element is a dialling-code field rather than a country field. */
+  get dialOnly() { return this.hasAttribute('dial'); }
+
+  _optionFor(value) {
+    return this._countryIndex ? this._countryIndex.get(String(value || '')) : null;
+  }
+
+  connectedCallback() {
+    // The input and the option list go in before the combobox builds, so it reads its options the
+    // ordinary way (an input with a datalist) and every combobox path works untouched.
+    if (!this._countryPrepared) {
+      this._countryPrepared = true;
+      this._prepare();
+    }
+    super.connectedCallback();
+  }
+
+  _prepare() {
+    const mode = this.dialOnly;
+
+    // The input first, so a label, a placeholder, `required` and the ARIA state land on the real
+    // control before the combobox takes it over.
+    let input = this.querySelector('input:not([type="hidden"])');
+    if (!input) {
+      input = document.createElement('input');
+      input.type = 'text';
+      this.appendChild(input);
+    }
+    if (!input.id) input.id = uid('atlas-country-select-input');
+    if (!input.hasAttribute('placeholder')) input.setAttribute('placeholder', this._labelFor('placeholder'));
+    for (const attr of ['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-invalid', 'required']) {
+      const value = this.getAttribute(attr);
+      if (value !== null && !input.hasAttribute(attr)) input.setAttribute(attr, value);
+    }
+    if (!input.hasAttribute('aria-label') && !input.hasAttribute('aria-labelledby')) {
+      input.setAttribute('aria-label', this._labelFor('field'));
+    }
+
+    const list = document.createElement('datalist');
+    list.id = uid('atlas-country-select-list');
+    this._countryIndex = new Map();
+    // The search text is normalised once, here, so a keystroke never re-normalises 249 names.
+    const search = new Map();
+    for (const option of countryOptions(mode)) {
+      const el = document.createElement('option');
+      el.value = option.value;
+      el.label = option.label;
+      list.appendChild(el);
+      this._countryIndex.set(option.value, option);
+      search.set(option.value, {
+        names: strip((option.countries || [option.country]).map((c) => `${c.name} ${c.code} ${c.alpha3}`).join(' ')),
+        dial: option.dial.replace(/\D/g, ''),
+      });
+    }
+    this._countrySearch = search;
+    this.appendChild(list);
+
+    // The count it announces, and the words for an empty result, in place of the combobox's generic
+    // "results"; the combobox reads them from the nearest ancestor, which is this element.
+    for (const key of ['results-one', 'results-other', 'no-results']) {
+      if (!this.hasAttribute(`data-atlas-label-${key}`)) this.setAttribute(`data-atlas-label-${key}`, this._labelFor(key));
+    }
+  }
+
+  // One place for this component's words: data-atlas-label-* on the element, else the English here.
+  _labelFor(key) {
+    const table = {
+      placeholder: 'Search a country, a code or a dialling code',
+      field: 'Country',
+      'results-one': '{n} country',
+      'results-other': '{n} countries',
+      'no-results': 'No country found',
+    };
+    return label$2(this, key, table[key] || '');
+  }
+
+  // Search by name, alpha-2, alpha-3 or dialling code. A query of digits, with or without the plus, is
+  // a dialling code and matches from its start, so 91 finds India; anything else matches the name and
+  // the codes, accent-insensitively (Sao finds São Tomé).
+  _matches(option, query) {
+    const entry = this._countrySearch ? this._countrySearch.get(option.value) : null;
+    if (!entry) return super._matches(option, query);
+    const digits = query.replace(/[\s+()\-.]/g, '');
+    if (/^\d+$/.test(digits)) return entry.dial.indexOf(digits) === 0;
+    return entry.names.indexOf(query) !== -1;
+  }
+
+  // One row: the flag (its accessible text is the two-letter code), the name, then the dialling code.
+  _renderOption(row, option) {
+    const entry = this._countryIndex ? this._countryIndex.get(option.value) : null;
+    if (!entry) {
+      row.textContent = option.label;
+      return;
+    }
+    const flag = document.createElement('span');
+    flag.className = 'atlas-country-select__flag';
+    flag.textContent = countryFlag(entry.country.code);
+    // A reader would otherwise spell out two regional-indicator letters: give the flag the code.
+    flag.setAttribute('role', 'img');
+    flag.setAttribute('aria-label', entry.country.code);
+    // 25 countries share +1: one flag there would name one of them and be wrong about the others.
+    if (entry.countries && entry.countries.length > 1) flag.hidden = true;
+    const name = document.createElement('span');
+    name.className = 'atlas-country-select__name';
+    name.textContent = entry.title;
+    const dial = document.createElement('span');
+    dial.className = 'atlas-country-select__dial';
+    dial.textContent = entry.dial;
+    row.replaceChildren(flag, name, dial);
+  }
+}
+
+function define$5(tag = 'atlas-country-select') {
+  if (typeof customElements !== 'undefined' && !customElements.get(tag)) customElements.define(tag, AtlasCountrySelect);
+}
+// ==========================================================================
+// Component: passkey-button (Atlas.forms)
+// ==========================================================================
+// atlas-passkey-button: Custom Element, light DOM. A real <button> for signing in with a passkey, with
+// the states the ceremony goes through, and nothing else: the challenge, the allow-list and the
+// verification belong to the server, so this reports what it can see and lets the page run the call.
+//
+// <atlas-passkey-button data-atlas-label="Sign in with a passkey">
+//   <button type="button" class="atlas-passkey-button__action">Sign in with a passkey</button>
+// </atlas-passkey-button>
+//
+// On connect it asks the browser two questions, once: is WebAuthn here at all, and does it offer
+// passkeys in a field's autofill (conditional mediation). Supported renders the button; unsupported
+// hides it and shows the fallback line, so the screen sends the person to the one-time code instead of
+// offering something that cannot work. Everything else is state the page sets as the ceremony moves.
+//
+// element.state = 'pending' | 'verified' | 'failed' | 'supported' | 'unsupported'
+// Event: atlas:passkey with { supported, conditional } when the button is activated.
+// No dependency, no fetch, no credential stored or read here.
+
+const PASSKEY_STATES = ['checking', 'supported', 'unsupported', 'pending', 'verified', 'failed'];
+
+class AtlasPasskeyButton extends HTMLElement {
+  connectedCallback() {
+    if (this._passkeyReady) {
+      this._sync();
+      return;
+    }
+    this._passkeyReady = true;
+    this._build();
+    this._bind();
+    this._detect();
+  }
+
+  disconnectedCallback() {
+    (this._off || []).forEach((fn) => fn());
+    this._off = [];
+    this._passkeyReady = false;
+  }
+
+  // Public API ---------------------------------------------------------------
+  /** True when the browser has WebAuthn at all. */
+  get supported() { return this._supported === true; }
+
+  /** True when the browser also offers passkeys in a field's autofill (conditional UI). */
+  get conditional() { return this._conditional === true; }
+
+  /** One of checking, supported, unsupported, pending, verified, failed. */
+  get state() {
+    const value = this.getAttribute('data-atlas-state');
+    return PASSKEY_STATES.includes(value) ? value : 'checking';
+  }
+
+  set state(value) {
+    if (!PASSKEY_STATES.includes(value)) return;
+    this.setAttribute('data-atlas-state', value);
+    this._sync();
+  }
+
+  /** Back to the starting state, after a failure or a cancelled ceremony. */
+  reset() {
+    this.state = this.supported ? 'supported' : 'unsupported';
+  }
+
+  // Build ----------------------------------------------------------------------
+  _t(key, fallback) { return label$2(this, key, fallback); }
+
+  _build() {
+    this._made = [];
+    this.button = this.querySelector('button');
+    if (!this.button) {
+      this.button = document.createElement('button');
+      this.button.type = 'button';
+      this.button.className = 'atlas-passkey-button__action';
+      this.button.textContent = this._t('action', 'Sign in with a passkey');
+      this.appendChild(this.button);
+      this._made.push(this.button);
+    }
+    this.button.classList.add('atlas-passkey-button__action');
+    if (!this.button.type) this.button.type = 'button';
+
+    // The glyph is decoration: the button's own words are its name.
+    if (!this.button.querySelector('svg')) {
+      const icon = document.createElement('span');
+      icon.className = 'atlas-passkey-button__icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = SVG.key;
+      this.button.prepend(icon);
+      this._made.push(icon);
+    }
+
+    this.status = this.querySelector('.atlas-passkey-button__status');
+    if (!this.status) {
+      this.status = document.createElement('span');
+      this.status.className = 'atlas-passkey-button__status';
+      this.appendChild(this.status);
+      this._made.push(this.status);
+    }
+    this.status.setAttribute('role', 'status');
+
+    this.fallback = this.querySelector('.atlas-passkey-button__fallback');
+    if (!this.fallback) {
+      this.fallback = document.createElement('p');
+      this.fallback.className = 'atlas-passkey-button__fallback';
+      this.fallback.textContent = this._t('fallback', 'This browser cannot use a passkey. Sign in with a one-time code.');
+      this.appendChild(this.fallback);
+      this._made.push(this.fallback);
+    }
+    if (!this.hasAttribute('data-atlas-state')) this.setAttribute('data-atlas-state', 'checking');
+    this._sync();
+  }
+
+  _bind() {
+    const off = [];
+    const click = (e) => {
+      if (this.state === 'pending') return;
+      // aria-disabled keeps the button reachable, so the reason is never a button that does nothing.
+      if (this.state === 'unsupported' || this.button.getAttribute('aria-disabled') === 'true') return;
+      if (this.hasAttribute('disabled')) return;
+      e.preventDefault();
+      emit(this, 'passkey', { supported: this.supported, conditional: this.conditional });
+    };
+    this.button.addEventListener('click', click);
+    off.push(() => this.button.removeEventListener('click', click));
+    this._off = off;
+  }
+
+  async _detect() {
+    let supported = false;
+    let conditional = false;
+    try {
+      supported = typeof PublicKeyCredential === 'function';
+      if (supported && typeof PublicKeyCredential.isConditionalMediationAvailable === 'function') {
+        conditional = await PublicKeyCredential.isConditionalMediationAvailable();
+      }
+    } catch (e) {
+      supported = false;
+      conditional = false;
+    }
+    this._supported = !!supported;
+    this._conditional = !!conditional;
+    this.setAttribute('data-atlas-conditional', String(this._conditional));
+    this.state = this._supported ? 'supported' : 'unsupported';
+    emit(this, 'support', { supported: this._supported, conditional: this._conditional });
+  }
+
+  _sync() {
+    if (!this.button) return;
+    const state = this.state;
+    const words = {
+      pending: this._t('status-pending', 'Waiting for your passkey…'),
+      verified: this._t('status-verified', 'Verified'),
+      failed: this._t('status-failed', 'That did not work. Try again, or use a one-time code.'),
+      unsupported: this._t('fallback', 'This browser cannot use a passkey. Sign in with a one-time code.'),
+    };
+    // Unsupported: the button cannot work, so it is not offered; the line beside it says why.
+    this.button.hidden = state === 'unsupported';
+    this.fallback.hidden = state !== 'unsupported';
+    this.status.textContent = words[state] || '';
+    if (state === 'pending') {
+      this.button.setAttribute('aria-busy', 'true');
+      this.button.setAttribute('aria-disabled', 'true');
+    } else {
+      this.button.removeAttribute('aria-busy');
+      this.button.removeAttribute('aria-disabled');
+    }
+  }
+}
+
+function define$6(tag = 'atlas-passkey-button') {
+  if (typeof customElements !== 'undefined' && !customElements.get(tag)) customElements.define(tag, AtlasPasskeyButton);
+}
+// ==========================================================================
+// Component: amount (Atlas.data)
+// ==========================================================================
+// amount: the hide/show mask. The digits stay in the DOM as text, so a masked figure is bullets for the eye
+// and the words "Amount hidden" for a screen reader, never a row of zeros or a figure the customer hid.
+//   <div class="atlas-amount" data-atlas-amount data-mask="off">
+//     <span class="atlas-amount__value">
+//       <span class="atlas-amount__digits">12,480.50</span>
+//       <span class="atlas-amount__mask" hidden>••••••</span>
+//       <span class="atlas-amount__note atlas-sr-only" hidden>Amount hidden</span>
+//     </span>
+//     <button type="button" class="atlas-amount__toggle" aria-pressed="false">
+//       <span class="atlas-amount__toggle-label atlas-sr-only">Hide amount</span><svg aria-hidden="true">…</svg>
+//     </button>
+//   </div>
+// A server-rendered mask (data-mask="on" with the pieces already hidden) is honoured as it stands.
+
+function initAmount(root = document) {
+  return enhance('amount', root, '.atlas-amount[data-atlas-amount]', (el) => {
+    const toggle = el.querySelector('.atlas-amount__toggle');
+    const digits = el.querySelector('.atlas-amount__digits');
+    const mask = el.querySelector('.atlas-amount__mask');
+    const note = el.querySelector('.atlas-amount__note');
+    if (!toggle || !digits) return undefined;
+    const labelEl = toggle.querySelector('.atlas-amount__toggle-label');
+    const apply = (masked, source) => {
+      el.setAttribute('data-mask', masked ? 'on' : 'off');
+      toggle.setAttribute('aria-pressed', String(masked));
+      digits.hidden = masked;
+      if (mask) mask.hidden = !masked;
+      if (note) note.hidden = !masked;
+      if (labelEl) labelEl.textContent = masked ? label$2(el, 'show', 'Show amount') : label$2(el, 'hide', 'Hide amount');
+      if (source === 'init') return;
+      // The toggle is the only thing that changed and focus stays on it, so say what happened.
+      announce(masked ? label$2(el, 'hidden', 'Amount hidden') : label$2(el, 'shown', 'Amount shown'));
+      emit(el, 'change', { masked, source });
+    };
+    const onClick = () => apply(el.getAttribute('data-mask') !== 'on', 'toggle');
+    toggle.addEventListener('click', onClick);
+    if (el.getAttribute('data-mask') === 'on') apply(true, 'init');
+    return () => toggle.removeEventListener('click', onClick);
+  });
+}
+// ==========================================================================
+// Component: limit-bar (Atlas.extended)
+// ==========================================================================
+// limit-bar: the fill is what is used and the track is what is left, both also in words. The numbers come
+// from data-used, data-limit and data-currency, which are the source of truth: the enhancer draws the bar
+// from them and, when the markup left the sentences empty, writes them with Atlas.format.money.
+//   <div class="atlas-limit-bar" data-atlas-limit-bar data-used="4500" data-limit="20000" data-currency="AED">
+//     … label / value / track > used / remaining …
+//   </div>
+
+function initLimitBar(root = document) {
+  return enhance('limit-bar', root, '.atlas-limit-bar[data-atlas-limit-bar]', (el) => {
+    const track = el.querySelector('.atlas-limit-bar__track');
+    const valueEl = el.querySelector('.atlas-limit-bar__value');
+    const restEl = el.querySelector('.atlas-limit-bar__remaining');
+    if (!track) return undefined;
+    const num = (v) => {
+      const n = parseFloat(String(v ?? '').replace(/,/g, ''));
+      return Number.isFinite(n) ? n : NaN;
+    };
+    const money = (n) => format.money(n, { currency: el.getAttribute('data-currency') || 'AED', locale: el.getAttribute('data-locale') || undefined });
+    let last = null;
+    function sync(source = 'init') {
+      const used = num(el.getAttribute('data-used'));
+      const limit = num(el.getAttribute('data-limit'));
+      // Nothing is drawn from a half-written pair: the attributes are the numbers, or there are none.
+      if (!Number.isFinite(used) || !Number.isFinite(limit) || limit <= 0 || used < 0) return;
+      const code = (el.getAttribute('data-currency') || 'AED').toUpperCase();
+      const share = Math.min(1, Math.max(0, used / limit));
+      track.style.setProperty('--atlas-limit-used', `${(share * 100).toFixed(2)}%`);
+      const over = used > limit;
+      if (over) el.setAttribute('data-over', 'true');
+      else el.removeAttribute('data-over');
+      const usedText = `${code} ${money(used)} ${label$2(el, 'used', 'used')}`;
+      const restText = over
+        ? `${code} ${money(used - limit)} ${label$2(el, 'over', 'over the limit')}`
+        : label$2(el, 'left', '{left} left of {limit}', { left: `${code} ${money(limit - used)}`, limit: `${code} ${money(limit)}` });
+      const write = (node, text) => { if (node && (source !== 'init' || !node.textContent.trim())) node.textContent = text; };
+      write(valueEl, usedText);
+      write(restEl, restText);
+      if (source !== 'init' && last !== null && (last.used !== used || last.limit !== limit)) {
+        emit(el, 'change', { used, limit, remaining: limit - used, over });
+      }
+      last = { used, limit };
+    }
+    sync('init');
+    const mo = new MutationObserver(() => sync('attribute'));
+    mo.observe(el, { attributes: true, attributeFilter: ['data-used', 'data-limit', 'data-currency', 'data-locale'] });
+    el.atlasLimitBar = {
+      get used() { return num(el.getAttribute('data-used')); },
+      get limit() { return num(el.getAttribute('data-limit')); },
+      get remaining() { return num(el.getAttribute('data-limit')) - num(el.getAttribute('data-used')); },
+    };
+    return () => { mo.disconnect(); delete el.atlasLimitBar; };
+  });
+}
+// ==========================================================================
+// Component: duration-input (Atlas.extended)
+// ==========================================================================
+// duration-input: years, months and days as three linked numeric fields under one legend, with the total in
+// days in words and a day count refused when the month it would land in is unknown. Data attributes only:
+// data-atlas-duration-input on the fieldset, data-atlas-max-years for the ceiling, data-unit on each input.
+// The day total is nominal: a year is 365 days and a month 30, because a form with no start date cannot
+// know which months it is spanning. A screen that knows the start date should show the real end date as well.
+
+function initDurationInput(root = document) {
+  return enhance('duration-input', root, '.atlas-duration-input[data-atlas-duration-input]', (el) => {
+    const unit = (name) => el.querySelector(`[data-unit="${name}"]`);
+    const years = unit('years');
+    const months = unit('months');
+    const days = unit('days');
+    if (!years || !months || !days) return undefined;
+    const totalEl = el.querySelector('.atlas-duration-input__total');
+    const errorEl = el.querySelector('.atlas-field__error');
+    const maxYears = Math.max(1, parseInt(el.getAttribute('data-atlas-max-years') || '50', 10) || 50);
+    const inputs = [years, months, days];
+    let numberFormat = null;
+    try {
+      numberFormat = new Intl.NumberFormat(document.documentElement.lang || undefined);
+    } catch (e) {
+      numberFormat = new Intl.NumberFormat('en');
+    }
+    const valueOf = (input) => {
+      const n = parseInt(String(input.value).replace(/[^\d]/g, ''), 10);
+      return Number.isFinite(n) ? n : 0;
+    };
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+    // Returned in reading order, so the first problem is the one the customer meets first.
+    const problem = () => {
+      const y = valueOf(years);
+      const m = valueOf(months);
+      const d = valueOf(days);
+      if (y > maxYears) return { input: years, message: label$2(el, 'years-range', 'Enter {max} years or fewer.', { max: maxYears }) };
+      if (m > 11) return { input: months, message: label$2(el, 'months-range', 'Enter 11 months or fewer: twelve months is a year.') };
+      // A day count above 29 cannot be placed without a month, and February has 29 in a leap year at best,
+      // so both cases refuse anything above 29: the day is the only field whose ceiling depends on another.
+      const monthKnown = m >= 1;
+      if (!monthKnown || m === 2) {
+        if (d > 29) {
+          return {
+            input: days,
+            message: monthKnown
+              ? label$2(el, 'days-february', 'February has 29 days; enter 29 or fewer.')
+              : label$2(el, 'days-no-month', 'Choose a month as well, or enter 29 days or fewer.'),
+          };
+        }
+      } else if (d > 31) {
+        return { input: days, message: label$2(el, 'days-range', 'A month has 31 days at most; enter 31 or fewer.') };
+      }
+      return null;
+    };
+
+    const total = () => {
+      const y = valueOf(years);
+      const m = valueOf(months);
+      const d = valueOf(days);
+      const inDays = y * 365 + m * 30 + d;
+      const parts = [y && plural(y, 'year', 'years'), m && plural(m, 'month', 'months'), d && plural(d, 'day', 'days')].filter(Boolean);
+      return { inDays, parts, text: `${numberFormat.format(inDays)} ${inDays === 1 ? 'day' : 'days'} (${parts.join(', ') || '0 days'})` };
+    };
+
+    function sync(source = 'init') {
+      const bad = problem();
+      inputs.forEach((input) => { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); });
+      if (bad) {
+        if (errorEl) {
+          errorEl.id ||= uid('atlas-duration-error');
+          errorEl.textContent = bad.message;
+          errorEl.hidden = false;
+          bad.input.setAttribute('aria-invalid', 'true');
+          bad.input.setAttribute('aria-describedby', errorEl.id);
+        }
+      } else if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+      const t = total();
+      if (totalEl) totalEl.textContent = t.text;
+      if (source !== 'init') {
+        emit(el, 'change', {
+          years: valueOf(years), months: valueOf(months), days: valueOf(days), total: t.inDays, valid: !bad,
+        });
+      }
+    }
+
+    const step = (input, delta) => {
+      const ceiling = input === years ? maxYears : input === months ? 11 : 31;
+      input.value = String(Math.min(ceiling, Math.max(0, valueOf(input) + delta)));
+      sync('key');
+    };
+
+    const cleanups = inputs.map((input) => {
+      const onKey = (e) => {
+        if (e.key === 'ArrowUp') { e.preventDefault(); step(input, e.shiftKey ? 10 : 1); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); step(input, e.shiftKey ? -10 : -1); }
+      };
+      const onInput = () => {
+        const digitsOnly = String(input.value).replace(/[^\d]/g, '');
+        if (digitsOnly !== input.value) input.value = digitsOnly;
+        sync('input');
+      };
+      const onBlur = () => {
+        input.value = String(valueOf(input));
+        sync('blur');
+      };
+      input.addEventListener('keydown', onKey);
+      input.addEventListener('input', onInput);
+      input.addEventListener('blur', onBlur);
+      return () => {
+        input.removeEventListener('keydown', onKey);
+        input.removeEventListener('input', onInput);
+        input.removeEventListener('blur', onBlur);
+      };
+    });
+    sync('init');
+    return () => cleanups.forEach((fn) => fn());
+  });
+}
+// ==========================================================================
+// Component: notification-row (Atlas.extended)
+// ==========================================================================
+// notification-row: one row is the markup's business; this only keeps the list's unread count true. The count
+// lives in the list, not in the rows, so a screen reader hears "2 unread" once and then the rows themselves.
+//   <div class="atlas-notification-list" data-atlas-notification-list>
+//     <p class="atlas-notification-list__count" role="status">2 unread</p>
+//     <ul class="atlas-notification-list__items" aria-label="Notifications"> …rows… </ul>
+//   </div>
+// A row is unread while it carries data-unread="true"; the app flips that attribute and the count follows.
+
+function initNotificationList(root = document) {
+  return enhance('notification-row', root, '.atlas-notification-list[data-atlas-notification-list]', (el) => {
+    const items = el.querySelector('.atlas-notification-list__items');
+    if (!items) return undefined;
+    const countEl = el.querySelector('.atlas-notification-list__count');
+    const rows = () => [...items.querySelectorAll('.atlas-notification-row')];
+    let last = null;
+    function sync(source = 'init') {
+      const unread = rows().filter((row) => row.getAttribute('data-unread') === 'true').length;
+      const text = unread === 0
+        ? label$2(el, 'all-read', 'All read')
+        : unread === 1 ? label$2(el, 'unread-one', '1 unread') : label$2(el, 'unread-many', '{n} unread', { n: unread });
+      if (countEl) countEl.textContent = text;
+      // The rows are the accessible list; a count in the list's own name would be read twice.
+      if (source !== 'init' && last !== null && unread !== last) emit(el, 'change', { unread, total: rows().length });
+      last = unread;
+    }
+    sync('init');
+    const mo = new MutationObserver((records) => {
+      const attributeOnly = records.every((r) => r.type === 'attributes');
+      sync(attributeOnly ? 'attribute' : 'structure');
+    });
+    mo.observe(items, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-unread'] });
+    return () => mo.disconnect();
+  });
+}
+// ==========================================================================
 // Entry
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.5.1';
+const version = '1.11.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
@@ -8962,6 +10560,7 @@ exports.density = density;
 exports.direction = direction;
 exports.emit = emit;
 exports.extended = _index;
+exports.format = format;
 exports.forms = _index$3;
 exports.init = init;
 exports.language = language;
@@ -8969,6 +10568,7 @@ exports.on = on;
 exports.openDialog = openDialog;
 exports.overlays = _index$2;
 exports.prefs = theme$2;
+exports.region = regionApi;
 exports.theme = theme;
 exports.toast = toast;
 exports.uid = uid;

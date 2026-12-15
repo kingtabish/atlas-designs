@@ -1,0 +1,143 @@
+{
+  "$shape": "atlas-region/2",
+  "code": "IN",
+  "name": "India",
+  "dial": "+91",
+  "locale": {
+    "default": "en-IN",
+    "languages": [
+      "en",
+      "hi"
+    ],
+    "arabicPrimary": false
+  },
+  "currency": {
+    "code": "INR",
+    "decimals": 2,
+    "grouping": "indian",
+    "symbol": "₹",
+    "symbolPosition": "prefix",
+    "note": "CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: en-IN and hi-IN both print ₹ (U+20B9, the rupee sign the Government of India adopted in 2010) before the amount with no space, and so does the helper."
+  },
+  "dates": {
+    "calendar": "gregory",
+    "timezone": "Asia/Kolkata",
+    "weekend": [
+      "sat",
+      "sun"
+    ],
+    "firstDayOfWeek": 1,
+    "note": "Hijri dates are shown only for Islamic events, through Atlas.format.date(value, { calendar: 'hijri' })."
+  },
+  "mobile": {
+    "pattern": "^[6-9]\\d{9}$",
+    "nationalLength": 10,
+    "mask": "##### #####",
+    "e164Pattern": "^\\+91[6-9]\\d{9}$",
+    "example": "9876543210",
+    "note": "TRAI numbering: ten digits whose first digit is 6 to 9. The trunk 0 is not dialled from a mobile."
+  },
+  "identity": [
+    {
+      "key": "aadhaar",
+      "name": "Aadhaar",
+      "formatFn": "aadhaar",
+      "checksum": "verhoeff",
+      "length": 12,
+      "pattern": "^[2-9]\\d{11}$",
+      "mask": "#### #### ####",
+      "example": "482915736019",
+      "note": "Twelve digits, first digit 2 to 9. The twelfth is a Verhoeff check digit; a 16-digit VID is a different number and is rejected."
+    },
+    {
+      "key": "pan",
+      "name": "PAN",
+      "formatFn": "pan",
+      "checksum": "none",
+      "length": 10,
+      "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]$",
+      "mask": "AAAAA9999A",
+      "example": "ABCDE1234F",
+      "note": "Shape only: the fourth letter is the holder type and the fifth the surname initial, and neither is checked here."
+    },
+    {
+      "key": "passport",
+      "name": "Passport",
+      "formatFn": null,
+      "checksum": "none",
+      "length": 8,
+      "pattern": "^(?:[A-Z]\\d{7}|[A-Z]{2}\\d{6})$",
+      "mask": "XXXXXXXX",
+      "example": "A2096457",
+      "note": "Eight characters, in two published series: one letter then seven digits, the form issued for decades (A2096457), and two letters then six digits for the e-passports issued from 2025. The pattern accepts both, so the mask shows the eight characters unbroken. No check digit is published for the printed number, so the shape is the whole check."
+    }
+  ],
+  "iban": {
+    "length": null,
+    "example": null,
+    "note": "India does not issue IBANs. Domestic transfers use IFSC plus the account number; cross-border payments use SWIFT/BIC."
+  },
+  "account": {
+    "pattern": "^\\d{9,18}$",
+    "note": "A structural limit only: each bank sets its own length, usually 11 to 16 digits. Confirm the length with the bank before enforcing it."
+  },
+  "card": {
+    "lengths": [
+      16
+    ],
+    "note": "RuPay, Visa and Mastercard cards are 16 digits; ISO/IEC 7812 allows up to 19."
+  },
+  "rails": [
+    {
+      "code": "upi",
+      "name": "UPI",
+      "kind": "instant",
+      "note": "NPCI's account-to-account rail addressed by a UPI id, 24x7.",
+      "limits": {
+        "perTransaction": 100000,
+        "currency": "INR",
+        "note": "NPCI's general cap; specified merchant categories differ, so confirm before enforcing."
+      }
+    },
+    {
+      "code": "imps",
+      "name": "IMPS",
+      "kind": "instant",
+      "note": "NPCI's immediate transfer, 24x7. Banks cap it per transaction, commonly at 5 lakh rupees."
+    },
+    {
+      "code": "rtgs",
+      "name": "RTGS",
+      "kind": "rtgs",
+      "note": "The RBI's real-time gross settlement for high-value transfers; the minimum is 2 lakh rupees."
+    },
+    {
+      "code": "neft",
+      "name": "NEFT",
+      "kind": "batch",
+      "note": "The RBI's deferred net settlement in half-hourly batches, 24x7 since December 2019."
+    }
+  ],
+  "address": {
+    "order": [
+      "recipient",
+      "street",
+      "locality",
+      "city",
+      "state",
+      "postalCode",
+      "country"
+    ],
+    "note": "PIN code after the city and state; the recipient's name and flat or building go on the first line."
+  },
+  "segments": [
+    "retail",
+    "sme",
+    "corporate",
+    "government",
+    "nri"
+  ],
+  "notes": {
+    "sources": "NPCI (UPI, IMPS), RBI (RTGS, NEFT), UIDAI (Aadhaar), Income Tax Department (PAN). CLDR 47 (currency symbol and placement for INR)."
+  }
+}

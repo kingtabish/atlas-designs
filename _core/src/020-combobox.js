@@ -211,10 +211,16 @@ class AtlasCombobox extends HTMLElement {
   }
 
   // Rendering ------------------------------------------------------------------
+  // Two hooks a subclass overrides, and nothing else changes. The default is what this component has
+  // always done: an option matches on its label, and its row is that label as text. country-select
+  // carries codes and a dialling code beside the label, so it overrides both.
+  _matches(o, q) { return strip(o.label).includes(q); }
+  _renderOption(li, o) { li.textContent = o.label; }
+
   _filter(query, { keepActive = true, silent = false } = {}) {
     const q = strip(query);
     const noFilter = this.getAttribute('filter') === 'none' || this.selectOnly || q === '';
-    this._shown = this._options.filter((o) => noFilter || strip(o.label).includes(q));
+    this._shown = this._options.filter((o) => noFilter || this._matches(o, q));
     this.listbox.replaceChildren();
     this._shown.forEach((o, i) => {
       const li = document.createElement('li');
@@ -225,7 +231,7 @@ class AtlasCombobox extends HTMLElement {
       li.dataset.value = o.value;
       li.setAttribute('aria-selected', String(this._values.some((v) => v.value === o.value)));
       if (o.disabled) li.setAttribute('aria-disabled', 'true');
-      li.textContent = o.label;
+      this._renderOption(li, o);
       this.listbox.appendChild(li);
     });
     if (!this._shown.length) {

@@ -1,0 +1,62 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "KW",
+  "name": "Kuwait",
+  "count": 6,
+  "source": {
+    "name": "ISO 3166-2:KW, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:KW",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: Kuwait's areas have no ISO 3166-2 codes, so this file holds the six governorates only.",
+  "states": [
+    {
+      "code": "KW-AH",
+      "name": "Al Ahmadi",
+      "local": "الأحمدي",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    },
+    {
+      "code": "KW-FA",
+      "name": "Al Farwaniyah",
+      "local": "الفروانية",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    },
+    {
+      "code": "KW-HA",
+      "name": "Hawalli",
+      "local": "حولي",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    },
+    {
+      "code": "KW-JA",
+      "name": "Al Jahra'",
+      "local": "الجهراء",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    },
+    {
+      "code": "KW-KU",
+      "name": "Al 'Asimah",
+      "local": "العاصمة",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    },
+    {
+      "code": "KW-MU",
+      "name": "Mubarak al Kabir",
+      "local": "مبارك الكبير",
+      "localLang": "ar",
+      "parent": "KW",
+      "kind": "governorate"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$shape": "atlas-region-states/1",
+  "code": "OM",
+  "name": "Oman",
+  "count": 11,
+  "source": {
+    "name": "ISO 3166-2:OM, as reproduced on Wikipedia, for the subdivision codes, names and local names",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:OM",
+    "retrieved": "2026-12-15"
+  },
+  "districts": "Second-level districts are out of scope: the wilayats have no ISO 3166-2 codes, so this file holds the 11 governorates only.",
+  "states": [
+    {
+      "code": "OM-BJ",
+      "name": "Janub al Batinah",
+      "local": "جنوب الباطنة",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-BS",
+      "name": "Shamal al Batinah",
+      "local": "شمال الباطنة",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-BU",
+      "name": "Al Buraymi",
+      "local": "ٱلْبُرَيْمِي",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-DA",
+      "name": "Ad Dakhiliyah",
+      "local": "الداخلية",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-MA",
+      "name": "Muscat",
+      "local": "مسقط",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-MU",
+      "name": "Musandam",
+      "local": "مُسَنْدَم",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-SJ",
+      "name": "Janub ash Sharqiyah",
+      "local": "جَنُوب ٱلشَّرْقِيَّة",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-SS",
+      "name": "Shamal ash Sharqiyah",
+      "local": "شَمَال ٱلشَّرْقِيَّة",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-WU",
+      "name": "Al Wusta",
+      "local": "ٱلْوُسْطَى",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-ZA",
+      "name": "Ad Dhahirah",
+      "local": "الظاهرة",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    },
+    {
+      "code": "OM-ZU",
+      "name": "Dhofar",
+      "local": "ظُفَّار",
+      "localLang": "ar",
+      "parent": "OM",
+      "kind": "governorate"
+    }
+  ]
+}
