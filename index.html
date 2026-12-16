@@ -233,6 +233,8 @@
   const title = (n) => cap(n.replace(/-/g, ' '));
   const mv = (t, k) => (t.m[k] || t.m.base || Object.values(t.m)[0] || ['', '']);
   const tok = (v) => `<code class="ds-tok" data-copy="${esc(v)}" title="Copy">${esc(v)}</code>`;
+  const betaTag = (t) => (t && t.s === 'beta' ? ' <span class="atlas-tag" data-variant="warning" data-size="sm"><span class="atlas-tag__label">Beta</span></span>' : '');
+  const tokB = (v) => tok(v) + (byVar[v] ? betaTag(byVar[v]) : '');
   const valCell = (t, k) => { const [v, a] = mv(t, k); return `<code>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary">${esc(a)}</span>` : ''}`; };
   const table = (head, rows, cap2) => `<div class="atlas-table-wrap ds-scroll" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const pick = (re) => T.filter((t) => re.test(t.v));
@@ -360,8 +362,8 @@
   const semColor = T.filter((t) => t.t === 'color' && t.l === 'semantic');
   const CT = { bg: 'Surfaces', text: 'Text', border: 'Borders', action: 'Actions', accent: 'Accent', status: 'Status', dataviz: 'Data visualisation', icon: 'Icons', code: 'Code and syntax', shadow: 'Shadow colours' };
   const swPair = (v) => `<span class="ds-pair"><span data-theme="light"><span class="ds-sw" style="background:var(${v})" title="Light"></span></span><span data-theme="dark"><span class="ds-sw" style="background:var(${v})" title="Dark"></span></span></span>`;
-  const simple = (list) => table(['Token', 'Value', 'Use'], list.map((t) => `<tr><td>${tok(t.v)}</td><td>${valCell(t, 'base')}</td><td>${esc(t.d)}</td></tr>`));
-  const modeTable = (list, modes, labels) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`));
+  const simple = (list) => table(['Token', 'Value', 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'base')}</td><td>${esc(t.d)}</td></tr>`));
+  const modeTable = (list, modes, labels) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`));
 
   const P = {};
   P.overview = () => {
@@ -391,14 +393,14 @@
   P.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.v.split('-')[4]))];
     return `${head('colors')}` +
-      groups.map((g) => `<h2 class="atlas-type-h4">${CT[g] || cap(g)}</h2>` + table(['Light · Dark', 'Token', 'Light', 'Dark', 'Use'], semColor.filter((t) => t.v.split('-')[4] === g).map((t) => `<tr><td>${swPair(t.v)}</td><td>${tok(t.v)}</td><td>${valCell(t, 'theme:light')}</td><td>${valCell(t, 'theme:dark')}</td><td>${esc(t.d)}</td></tr>`))).join('');
+      groups.map((g) => `<h2 class="atlas-type-h4">${CT[g] || cap(g)}</h2>` + table(['Light · Dark', 'Token', 'Light', 'Dark', 'Use'], semColor.filter((t) => t.v.split('-')[4] === g).map((t) => `<tr><td>${swPair(t.v)}</td><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'theme:light')}</td><td>${valCell(t, 'theme:dark')}</td><td>${esc(t.d)}</td></tr>`))).join('');
   };
   P.scales = () => {
     const prim = T.filter((t) => t.t === 'color' && t.l === 'primitive');
     const scales = [...new Set(prim.map((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '')))];
     const about = (s) => { if (s.startsWith('swatch-')) return `Chart swatch: ${cap(s.slice(7))}. Charts use the data visualisation tokens.`; return D.scaleDesc[s.split('-')[0]] || ''; };
     return `${head('scales')}` +
-      scales.map((s) => { const steps = prim.filter((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `<h2 class="atlas-type-h5">${esc(title(s))}</h2><p class="atlas-type-body-sm atlas-color-secondary">${esc(about(s))}</p><div class="ds-scale">${steps.map((t) => `<div class="ds-chip"><div style="background:var(${t.v})"></div><p><span data-copy="${esc(t.v)}" class="ds-tok">${esc(t.v.split('-').pop())}</span><br>${esc(mv(t, 'base')[0])}</p></div>`).join('')}</div>`; }).join('') + palBuilderHtml();
+      scales.map((s) => { const steps = prim.filter((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `<h2 class="atlas-type-h5">${esc(title(s))}</h2><p class="atlas-type-body-sm atlas-color-secondary">${esc(about(s))}</p><div class="ds-scale">${steps.map((t) => `<div class="ds-chip"><div style="background:var(${t.v})"></div><p><span data-copy="${esc(t.v)}" class="ds-tok">${esc(t.v.split('-').pop())}</span>${betaTag(t)}<br>${esc(mv(t, 'base')[0])}</p></div>`).join('')}</div>`; }).join('') + palBuilderHtml();
     if (window.requestAnimationFrame) requestAnimationFrame(palRefresh);
   };
   P.type = () => {
@@ -413,12 +415,12 @@
       `<h2 class="atlas-type-h4">Families</h2>` + simple(pick(/^--atlas-font-family-/)) +
       `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/));
   };  P.space = () => `${head('space')}` +
-    table(['Token', 'Value', 'Scale'], pick(/^--atlas-space-/).map((t) => `<tr><td>${tok(t.v)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td><div class="ds-bar" style="inline-size:var(${t.v})"></div></td></tr>`));
+    table(['Token', 'Value', 'Scale'], pick(/^--atlas-space-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td><div class="ds-bar" style="inline-size:var(${t.v})"></div></td></tr>`));
   P.density = () => `${head('density')}
     <div class="ds-cols">${['compact', 'comfortable', 'spacious'].map((d) => `<div class="ds-card" data-density="${d}"><div class="atlas-stack" data-gap="3"><p class="atlas-type-h6">${cap(d)}</p><div class="atlas-field"><label class="atlas-field__label" for="dn-${d}">Account name</label><input class="atlas-text-field" id="dn-${d}" value="Operating account"></div><div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Save changes</button><button type="button" class="atlas-button" data-variant="secondary">Cancel</button></div></div></div>`).join('')}</div>
     <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
   P.radius = () => `${head('radius')}` +
-    table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`));
+    table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`));
   P.borders = () => `${head('borders')}` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
   P.elevation = () => `${head('elevation')}
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
@@ -1331,7 +1333,7 @@
     if (apiRows.length) h += `<h2 class="atlas-type-h3">API</h2>` + table(['Kind', 'Items'], apiRows.map(([k, v]) => `<tr><td>${esc(cap(k))}</td><td>${v.map((x) => `<code>${esc(x)}</code>`).join(' ')}</td></tr>`));
     if ((dd.do && dd.do.length) || (dd.dont && dd.dont.length)) h += `<h2 class="atlas-type-h3">Do and don't</h2><div class="ds-cols"><div class="ds-card"><p class="atlas-type-h6 atlas-color-success">Do</p><ul class="atlas-list">${li((dd.do || []).map(esc))}</ul></div><div class="ds-card"><p class="atlas-type-h6 atlas-color-danger">Don't</p><ul class="atlas-list">${li((dd.dont || []).map(esc))}</ul></div></div>`;
     if (ai.usageHints && ai.usageHints.length) h += `<h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${li(ai.usageHints.map(esc))}</ul>`;
-    if (s.tokens && s.tokens.length) h += `<h2 class="atlas-type-h3">Tokens used</h2><p>${s.tokens.map((t) => tok(t)).join(' ')}</p>`;
+    if (s.tokens && s.tokens.length) h += `<h2 class="atlas-type-h3">Tokens used</h2><p>${s.tokens.map((t) => tokB(t)).join(' ')}</p>`;
     if (s.related && s.related.length) h += `<h2 class="atlas-type-h3">Related</h2><p class="atlas-cluster" data-gap="2">${s.related.map((r) => S.find((x) => x.name === r) ? `<a href="#c/${r}">${esc(title(r))}</a>` : esc(r)).join('')}</p>`;
     return h;
   };

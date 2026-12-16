@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.31.0 — 16 Dec 2026
+
+Primitive token audit: all 193 primitive tokens reviewed one by one (153 pass, 25 beta, 15 removed). Removed the duplicate color.neutral.0 and 14 unused tokens (easing.accelerate, font.size.40, leading.28, five opacity state-layer tokens, space.px, space.3-5, z.0, z.1200, z.1500, z.1600) plus the orphaned density.space.px and density.space.3-5 semantic tokens. Wired border.width.none into 59 border:0 declarations and easing.linear into 10 spinner, progress and skeleton animations. Every primitive now has a use-based definition; 25 unreached palette/brand/breakpoint/radius tokens carry $extensions.atlas.status = "beta" and are labelled Beta in the live and generated token tables. The build now counts beta primitives and rejects a primitive with no description. Audit record: _core/docs/primitive-audit.md, linked from tokens.md.
+
 ## 1.30.1 — 16 Dec 2026
 
 The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _custom/brands.json.

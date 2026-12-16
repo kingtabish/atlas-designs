@@ -7,7 +7,7 @@
      "value": 0,
      "unit": "px"
     },
-    "$description": "No border (0): removes an edge."
+    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, duration-input, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour."
    },
    "thin": {
     "$type": "dimension",
@@ -23,7 +23,7 @@
      "value": 2,
      "unit": "px"
     },
-    "$description": "2px borders, icon strokes, carets and the focus ring. Whole pixels only: Chrome renders 1.5px borders as 1px. Used by accordion, affix, amount, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view."
+    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, amount, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view."
    },
    "thick": {
     "$type": "dimension",
@@ -48,7 +48,7 @@
     "alpha": 1,
     "hex": "#ffffff"
    },
-   "$description": "Pure white."
+   "$description": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills."
   },
   "black": {
    "$type": "color",
@@ -62,7 +62,7 @@
     "alpha": 1,
     "hex": "#000000"
    },
-   "$description": "Pure black."
+   "$description": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows."
   },
   "brand": {
    "50": {
@@ -76,7 +76,8 @@
      ],
      "alpha": 1,
      "hex": "#f0f8ff"
-    }
+    },
+    "$description": "Lightest brand tint: brand-muted wash, ghost-button hover and secondary text on tonal fills."
    },
    "100": {
     "$type": "color",
@@ -89,7 +90,8 @@
      ],
      "alpha": 1,
      "hex": "#dff0ff"
-    }
+    },
+    "$description": "Light brand tint: selected row, brand-subtle wash, secondary button fill and ghost active state."
    },
    "200": {
     "$type": "color",
@@ -102,7 +104,8 @@
      ],
      "alpha": 1,
      "hex": "#bee0fe"
-    }
+    },
+    "$description": "Soft brand shade: secondary button hover, selected hover, link hover and dark-mode primary active."
    },
    "300": {
     "$type": "color",
@@ -115,7 +118,8 @@
      ],
      "alpha": 1,
      "hex": "#84c7ff"
-    }
+    },
+    "$description": "Bright brand shade: brand borders, focus on inverse, links and brand text on dark, and primary fill in dark."
    },
    "400": {
     "$type": "color",
@@ -128,7 +132,8 @@
      ],
      "alpha": 1,
      "hex": "#4da7ee"
-    }
+    },
+    "$description": "Mid brand blue: primary button hover in dark mode."
    },
    "500": {
     "$type": "color",
@@ -141,7 +146,8 @@
      ],
      "alpha": 1,
      "hex": "#108ad7"
-    }
+    },
+    "$description": "Brand ramp mid-tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet."
    },
    "600": {
     "$type": "color",
@@ -154,7 +160,8 @@
      ],
      "alpha": 1,
      "hex": "#066fb0"
-    }
+    },
+    "$description": "Brand ramp mid-dark tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet."
    },
    "700": {
     "$type": "color",
@@ -167,7 +174,8 @@
      ],
      "alpha": 1,
      "hex": "#05588c"
-    }
+    },
+    "$description": "Core brand shade: primary button fill, brand solid fills, focus ring and brand/selected borders."
    },
    "800": {
     "$type": "color",
@@ -180,7 +188,8 @@
      ],
      "alpha": 1,
      "hex": "#00446e"
-    }
+    },
+    "$description": "Dark brand shade: primary hover, secondary text, ghost text, links and brand text on surfaces."
    },
    "900": {
     "$type": "color",
@@ -193,7 +202,8 @@
      ],
      "alpha": 1,
      "hex": "#013151"
-    }
+    },
+    "$description": "Deep action shade: primary active, secondary fill, selected background and link hover."
    },
    "950": {
     "$type": "color",
@@ -206,7 +216,8 @@
      ],
      "alpha": 1,
      "hex": "#031f35"
-    }
+    },
+    "$description": "Ink brand shade: brand-subtle and brand-muted washes and ghost hover in dark mode."
    }
   },
   "accent": {
@@ -221,7 +232,8 @@
      ],
      "alpha": 1,
      "hex": "#f2f7ff"
-    }
+    },
+    "$description": "Lightest accent wash. Beta: only the atlas-bg-accent-subtle utility consumes it; no component inherits it yet."
    },
    "100": {
     "$type": "color",
@@ -234,7 +246,8 @@
      ],
      "alpha": 1,
      "hex": "#e3eeff"
-    }
+    },
+    "$description": "Accent ramp light tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
    },
    "200": {
     "$type": "color",
@@ -247,7 +260,8 @@
      ],
      "alpha": 1,
      "hex": "#c9ddfa"
-    }
+    },
+    "$description": "Accent active tint. Beta: referenced only by the unused color.accent.bg-active role."
    },
    "300": {
     "$type": "color",
@@ -260,7 +274,8 @@
      ],
      "alpha": 1,
      "hex": "#a4c1ed"
-    }
+    },
+    "$description": "Light accent shade: accent text and emphasis on dark navigation and inverse surfaces."
    },
    "400": {
     "$type": "color",
@@ -273,7 +288,8 @@
      ],
      "alpha": 1,
      "hex": "#7da2d8"
-    }
+    },
+    "$description": "Mid accent shade: solid accent fill in dark mode."
    },
    "500": {
     "$type": "color",
@@ -286,7 +302,8 @@
      ],
      "alpha": 1,
      "hex": "#5d85bf"
-    }
+    },
+    "$description": "Mid accent fill. Beta: referenced only by the unused color.bg.accent-medium role."
    },
    "600": {
     "$type": "color",
@@ -299,7 +316,8 @@
      ],
      "alpha": 1,
      "hex": "#456ba2"
-    }
+    },
+    "$description": "Accent action shade: solid accent fill and accent text or icons on light surfaces."
    },
    "700": {
     "$type": "color",
@@ -312,7 +330,8 @@
      ],
      "alpha": 1,
      "hex": "#355483"
-    }
+    },
+    "$description": "Deep accent shade: selected item on dark navigation and accent hover."
    },
    "800": {
     "$type": "color",
@@ -325,7 +344,8 @@
      ],
      "alpha": 1,
      "hex": "#294164"
-    }
+    },
+    "$description": "Dark accent shade: hover on the dark navigation bar and accent active state."
    },
    "900": {
     "$type": "color",
@@ -338,7 +358,8 @@
      ],
      "alpha": 1,
      "hex": "#1e2f47"
-    }
+    },
+    "$description": "Darkest accent surface: navigation bar background and accent-subtle wash."
    },
    "950": {
     "$type": "color",
@@ -351,7 +372,8 @@
      ],
      "alpha": 1,
      "hex": "#131e2e"
-    }
+    },
+    "$description": "Accent ramp darkest shade. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
    },
    "bg": {
     "$type": "color",
@@ -384,7 +406,8 @@
      ],
      "alpha": 1,
      "hex": "#f0f9f4"
-    }
+    },
+    "$description": "Islamic brand action step 50: replaces Brand 50 under data-brand=\"islamic\" (brand-muted and ghost hover)."
    },
    "100": {
     "$type": "color",
@@ -397,7 +420,8 @@
      ],
      "alpha": 1,
      "hex": "#def4e8"
-    }
+    },
+    "$description": "Islamic brand action step 100: replaces Brand 100 under data-brand=\"islamic\" (selected and secondary fill)."
    },
    "200": {
     "$type": "color",
@@ -410,7 +434,8 @@
      ],
      "alpha": 1,
      "hex": "#bce7d0"
-    }
+    },
+    "$description": "Islamic brand action step 200: replaces Brand 200 under data-brand=\"islamic\" (hover and dark active)."
    },
    "300": {
     "$type": "color",
@@ -423,7 +448,8 @@
      ],
      "alpha": 1,
      "hex": "#7dd5ab"
-    }
+    },
+    "$description": "Islamic brand action step 300: replaces Brand 300 under data-brand=\"islamic\" (links, borders, dark primary fill)."
    },
    "400": {
     "$type": "color",
@@ -436,7 +462,8 @@
      ],
      "alpha": 1,
      "hex": "#3aba86"
-    }
+    },
+    "$description": "Islamic brand action step 400: replaces Brand 400 under data-brand=\"islamic\" (dark primary hover)."
    },
    "500": {
     "$type": "color",
@@ -449,7 +476,8 @@
      ],
      "alpha": 1,
      "hex": "#009c6a"
-    }
+    },
+    "$description": "Islamic brand ramp step 500. Beta: maps over Brand 500, which no semantic role consumes yet."
    },
    "600": {
     "$type": "color",
@@ -462,7 +490,8 @@
      ],
      "alpha": 1,
      "hex": "#007e55"
-    }
+    },
+    "$description": "Islamic brand ramp step 600. Beta: maps over Brand 600, which no semantic role consumes yet."
    },
    "700": {
     "$type": "color",
@@ -475,7 +504,8 @@
      ],
      "alpha": 1,
      "hex": "#006443"
-    }
+    },
+    "$description": "Islamic brand action step 700: replaces Brand 700 under data-brand=\"islamic\" (primary fill, focus, brand border)."
    },
    "800": {
     "$type": "color",
@@ -488,7 +518,8 @@
      ],
      "alpha": 1,
      "hex": "#004d33"
-    }
+    },
+    "$description": "Islamic brand action step 800: replaces Brand 800 under data-brand=\"islamic\" (hover, links, brand text)."
    },
    "900": {
     "$type": "color",
@@ -501,7 +532,8 @@
      ],
      "alpha": 1,
      "hex": "#003824"
-    }
+    },
+    "$description": "Islamic brand action step 900: replaces Brand 900 under data-brand=\"islamic\" (active, secondary fill, link hover)."
    },
    "950": {
     "$type": "color",
@@ -514,7 +546,8 @@
      ],
      "alpha": 1,
      "hex": "#012416"
-    }
+    },
+    "$description": "Islamic brand action step 950: replaces Brand 950 under data-brand=\"islamic\" (brand washes, dark ghost hover)."
    }
   },
   "gold": {
@@ -529,7 +562,8 @@
      ],
      "alpha": 1,
      "hex": "#faf6ee"
-    }
+    },
+    "$description": "Islamic brand accent step 50. Beta: maps over Accent 50, whose only role is the utility-only accent-subtle wash."
    },
    "100": {
     "$type": "color",
@@ -542,7 +576,8 @@
      ],
      "alpha": 1,
      "hex": "#f6edd7"
-    }
+    },
+    "$description": "Islamic brand accent step 100. Beta: maps over Accent 100, which no semantic role consumes yet."
    },
    "200": {
     "$type": "color",
@@ -555,7 +590,8 @@
      ],
      "alpha": 1,
      "hex": "#edd9b0"
-    }
+    },
+    "$description": "Islamic brand accent step 200. Beta: maps over Accent 200, referenced only by the unused accent active role."
    },
    "300": {
     "$type": "color",
@@ -568,7 +604,8 @@
      ],
      "alpha": 1,
      "hex": "#dcbb74"
-    }
+    },
+    "$description": "Islamic brand accent step 300: replaces Accent 300 under data-brand=\"islamic\" (accent text on dark)."
    },
    "400": {
     "$type": "color",
@@ -581,7 +618,8 @@
      ],
      "alpha": 1,
      "hex": "#c19a3b"
-    }
+    },
+    "$description": "Islamic brand accent step 400: replaces Accent 400 under data-brand=\"islamic\" (dark accent fill)."
    },
    "500": {
     "$type": "color",
@@ -594,7 +632,8 @@
      ],
      "alpha": 1,
      "hex": "#a57d01"
-    }
+    },
+    "$description": "Islamic brand accent step 500. Beta: maps over Accent 500, referenced only by the unused accent-medium role."
    },
    "600": {
     "$type": "color",
@@ -607,7 +646,8 @@
      ],
      "alpha": 1,
      "hex": "#856400"
-    }
+    },
+    "$description": "Islamic brand accent step 600: replaces Accent 600 under data-brand=\"islamic\" (accent fill, text and icons)."
    },
    "700": {
     "$type": "color",
@@ -620,7 +660,8 @@
      ],
      "alpha": 1,
      "hex": "#6a4f00"
-    }
+    },
+    "$description": "Islamic brand accent step 700: replaces Accent 700 under data-brand=\"islamic\" (nav selected, accent hover)."
    },
    "800": {
     "$type": "color",
@@ -633,7 +674,8 @@
      ],
      "alpha": 1,
      "hex": "#523d02"
-    }
+    },
+    "$description": "Islamic brand accent step 800: replaces Accent 800 under data-brand=\"islamic\" (nav hover, accent active)."
    },
    "900": {
     "$type": "color",
@@ -646,7 +688,8 @@
      ],
      "alpha": 1,
      "hex": "#3c2c02"
-    }
+    },
+    "$description": "Islamic brand accent step 900: replaces Accent 900 under data-brand=\"islamic\" (nav bar, accent-subtle wash)."
    },
    "950": {
     "$type": "color",
@@ -659,23 +702,11 @@
      ],
      "alpha": 1,
      "hex": "#271b00"
-    }
+    },
+    "$description": "Islamic brand accent step 950. Beta: maps over Accent 950, which no semantic role consumes yet."
    }
   },
   "neutral": {
-   "0": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      1,
-      1,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#ffffff"
-    }
-   },
    "25": {
     "$type": "color",
     "$value": {
@@ -687,7 +718,8 @@
      ],
      "alpha": 1,
      "hex": "#f7f8f8"
-    }
+    },
+    "$description": "Page canvas background in light theme."
    },
    "50": {
     "$type": "color",
@@ -700,7 +732,8 @@
      ],
      "alpha": 1,
      "hex": "#f0f1f2"
-    }
+    },
+    "$description": "Light surface shade: sunken wells, hover wash, readonly inputs and dark inverse background."
    },
    "100": {
     "$type": "color",
@@ -713,7 +746,8 @@
      ],
      "alpha": 1,
      "hex": "#e6e8ea"
-    }
+    },
+    "$description": "Subtle grey: hairline borders, active/disabled washes, skeleton and secondary inverse hover."
    },
    "200": {
     "$type": "color",
@@ -726,7 +760,8 @@
      ],
      "alpha": 1,
      "hex": "#d7d9dc"
-    }
+    },
+    "$description": "Default border shade, secondary text in dark and inverse secondary text; disabled inverse fills."
    },
    "300": {
     "$type": "color",
@@ -739,7 +774,8 @@
      ],
      "alpha": 1,
      "hex": "#bec1c5"
-    }
+    },
+    "$description": "Tertiary text and secondary icons; subtle neutral status borders."
    },
    "400": {
     "$type": "color",
@@ -752,7 +788,8 @@
      ],
      "alpha": 1,
      "hex": "#a6aaae"
-    }
+    },
+    "$description": "Placeholder text, disabled text and strong/input borders; inverse muted borders in dark."
    },
    "500": {
     "$type": "color",
@@ -765,7 +802,8 @@
      ],
      "alpha": 1,
      "hex": "#888d92"
-    }
+    },
+    "$description": "Neutral ramp mid-grey. Beta: referenced only by the unused color.dataviz.neutral role."
    },
    "600": {
     "$type": "color",
@@ -778,7 +816,8 @@
      ],
      "alpha": 1,
      "hex": "#72767c"
-    }
+    },
+    "$description": "Mid grey: input borders, disabled text and secondary icons; crossed with inverse muted borders."
    },
    "700": {
     "$type": "color",
@@ -791,7 +830,8 @@
      ],
      "alpha": 1,
      "hex": "#5a6065"
-    }
+    },
+    "$description": "Tertiary text, placeholders, strong/default borders and dark hover surfaces."
    },
    "800": {
     "$type": "color",
@@ -804,7 +844,8 @@
      ],
      "alpha": 1,
      "hex": "#43484e"
-    }
+    },
+    "$description": "Secondary text, subtle borders, light hover/disabled surfaces in dark mode."
    },
    "900": {
     "$type": "color",
@@ -817,7 +858,8 @@
      ],
      "alpha": 1,
      "hex": "#2e3237"
-    }
+    },
+    "$description": "Dark raised and inverse-subtle surfaces, readonly inputs and code line surfaces."
    },
    "950": {
     "$type": "color",
@@ -830,7 +872,8 @@
      ],
      "alpha": 1,
      "hex": "#1b1e22"
-    }
+    },
+    "$description": "Primary text and icons; inverse surfaces, dark warning text and shadow hue."
    },
    "1000": {
     "$type": "color",
@@ -843,7 +886,8 @@
      ],
      "alpha": 1,
      "hex": "#151719"
-    }
+    },
+    "$description": "Deep near-black surface: dark-theme card/input background and solid inverse or neutral button fill."
    },
    "1050": {
     "$type": "color",
@@ -856,7 +900,8 @@
      ],
      "alpha": 1,
      "hex": "#0a0b0c"
-    }
+    },
+    "$description": "Ink black: text on solid brand and status fills, inverse text/border in light theme and dark canvas."
    }
   },
   "error": {
@@ -871,7 +916,8 @@
      ],
      "alpha": 1,
      "hex": "#ffddd9"
-    }
+    },
+    "$description": "Lightest error tint: danger alert background and subtle danger hover/active washes."
    },
    "200": {
     "$type": "color",
@@ -884,7 +930,8 @@
      ],
      "alpha": 1,
      "hex": "#feb5ac"
-    }
+    },
+    "$description": "Soft error shade: danger text on subtle backgrounds and danger hover in dark mode."
    },
    "300": {
     "$type": "color",
@@ -897,7 +944,8 @@
      ],
      "alpha": 1,
      "hex": "#f8877b"
-    }
+    },
+    "$description": "Error border and subtle accent: invalid outlines, danger status border and danger ghost text."
    },
    "400": {
     "$type": "color",
@@ -910,7 +958,8 @@
      ],
      "alpha": 1,
      "hex": "#ec5c52"
-    }
+    },
+    "$description": "Error icon and solid danger fill in dark mode."
    },
    "500": {
     "$type": "color",
@@ -923,7 +972,8 @@
      ],
      "alpha": 1,
      "hex": "#d5322f"
-    }
+    },
+    "$description": "Core destructive red: destructive button fill, invalid field outline and solid danger fill."
    },
    "600": {
     "$type": "color",
@@ -936,7 +986,8 @@
      ],
      "alpha": 1,
      "hex": "#b31319"
-    }
+    },
+    "$description": "Destructive button hover, danger icon and required-field marker."
    },
    "700": {
     "$type": "color",
@@ -949,7 +1000,8 @@
      ],
      "alpha": 1,
      "hex": "#8a0e11"
-    }
+    },
+    "$description": "Error text and active destructive fill: danger alert text, border and ghost destructive text."
    },
    "800": {
     "$type": "color",
@@ -962,7 +1014,8 @@
      ],
      "alpha": 1,
      "hex": "#5f0c0c"
-    }
+    },
+    "$description": "Deep error shade. Beta: referenced only by unused danger-ghost active and dataviz diverging roles."
    },
    "900": {
     "$type": "color",
@@ -975,7 +1028,8 @@
      ],
      "alpha": 1,
      "hex": "#380706"
-    }
+    },
+    "$description": "Dark error wash: danger alert background in dark theme and subtle danger hover."
    }
   },
   "success": {
@@ -990,7 +1044,8 @@
      ],
      "alpha": 1,
      "hex": "#d5eeda"
-    }
+    },
+    "$description": "Success alert background in light theme."
    },
    "200": {
     "$type": "color",
@@ -1003,7 +1058,8 @@
      ],
      "alpha": 1,
      "hex": "#aad8b5"
-    }
+    },
+    "$description": "Success text on subtle status backgrounds in dark theme."
    },
    "300": {
     "$type": "color",
@@ -1016,7 +1072,8 @@
      ],
      "alpha": 1,
      "hex": "#77c08b"
-    }
+    },
+    "$description": "Success alert border."
    },
    "400": {
     "$type": "color",
@@ -1029,7 +1086,8 @@
      ],
      "alpha": 1,
      "hex": "#46a968"
-    }
+    },
+    "$description": "Success icon and solid fill in dark mode."
    },
    "500": {
     "$type": "color",
@@ -1042,7 +1100,8 @@
      ],
      "alpha": 1,
      "hex": "#059149"
-    }
+    },
+    "$description": "Status green mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
    },
    "600": {
     "$type": "color",
@@ -1055,7 +1114,8 @@
      ],
      "alpha": 1,
      "hex": "#08743a"
-    }
+    },
+    "$description": "Success icon and solid badge or banner fill in light theme."
    },
    "700": {
     "$type": "color",
@@ -1068,7 +1128,8 @@
      ],
      "alpha": 1,
      "hex": "#06582b"
-    }
+    },
+    "$description": "Success text and border on subtle green surfaces."
    },
    "800": {
     "$type": "color",
@@ -1081,7 +1142,8 @@
      ],
      "alpha": 1,
      "hex": "#003d1b"
-    }
+    },
+    "$description": "Deep green step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
    },
    "900": {
     "$type": "color",
@@ -1094,7 +1156,8 @@
      ],
      "alpha": 1,
      "hex": "#01230e"
-    }
+    },
+    "$description": "Dark success wash: success alert background in dark theme."
    }
   },
   "warning": {
@@ -1109,7 +1172,8 @@
      ],
      "alpha": 1,
      "hex": "#ffebd6"
-    }
+    },
+    "$description": "Warning alert background and code line highlight in light theme."
    },
    "200": {
     "$type": "color",
@@ -1122,7 +1186,8 @@
      ],
      "alpha": 1,
      "hex": "#ffd6ab"
-    }
+    },
+    "$description": "Search highlight background and warning text on subtle amber in dark theme."
    },
    "300": {
     "$type": "color",
@@ -1135,7 +1200,8 @@
      ],
      "alpha": 1,
      "hex": "#fec07b"
-    }
+    },
+    "$description": "Warning border shade. Beta: referenced only by the unused color.status.warning.border role."
    },
    "400": {
     "$type": "color",
@@ -1148,7 +1214,8 @@
      ],
      "alpha": 1,
      "hex": "#faaa4a"
-    }
+    },
+    "$description": "Active search highlight, warning icon and warning solid fill in dark mode."
    },
    "500": {
     "$type": "color",
@@ -1161,7 +1228,8 @@
      ],
      "alpha": 1,
      "hex": "#f29b1d"
-    }
+    },
+    "$description": "Status amber mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
    },
    "600": {
     "$type": "color",
@@ -1174,7 +1242,8 @@
      ],
      "alpha": 1,
      "hex": "#c97f13"
-    }
+    },
+    "$description": "Solid warning badge or banner fill in light theme."
    },
    "700": {
     "$type": "color",
@@ -1187,7 +1256,8 @@
      ],
      "alpha": 1,
      "hex": "#975d04"
-    }
+    },
+    "$description": "Warning icon, border and active highlight on dark surfaces."
    },
    "800": {
     "$type": "color",
@@ -1200,7 +1270,8 @@
      ],
      "alpha": 1,
      "hex": "#693f02"
-    }
+    },
+    "$description": "Warning text on subtle amber surfaces."
    },
    "900": {
     "$type": "color",
@@ -1213,7 +1284,8 @@
      ],
      "alpha": 1,
      "hex": "#3c2201"
-    }
+    },
+    "$description": "Dark warning wash: warning alert background in dark theme."
    }
   },
   "info": {
@@ -1228,7 +1300,8 @@
      ],
      "alpha": 1,
      "hex": "#d0ecf1"
-    }
+    },
+    "$description": "Info alert background in light theme."
    },
    "200": {
     "$type": "color",
@@ -1241,7 +1314,8 @@
      ],
      "alpha": 1,
      "hex": "#a2d5de"
-    }
+    },
+    "$description": "Info text on subtle cyan backgrounds in dark theme."
    },
    "300": {
     "$type": "color",
@@ -1254,7 +1328,8 @@
      ],
      "alpha": 1,
      "hex": "#67bbca"
-    }
+    },
+    "$description": "Info border and dataviz mid-step. Beta: referenced only by unused info border and dataviz roles."
    },
    "400": {
     "$type": "color",
@@ -1267,7 +1342,8 @@
      ],
      "alpha": 1,
      "hex": "#20a4b7"
-    }
+    },
+    "$description": "Info icon and solid info fill in dark mode."
    },
    "500": {
     "$type": "color",
@@ -1280,7 +1356,8 @@
      ],
      "alpha": 1,
      "hex": "#098899"
-    }
+    },
+    "$description": "Info mid-step. Beta: referenced only by unused dataviz diverging and sequential roles."
    },
    "600": {
     "$type": "color",
@@ -1293,7 +1370,8 @@
      ],
      "alpha": 1,
      "hex": "#0b6d7a"
-    }
+    },
+    "$description": "Info icon in light theme."
    },
    "700": {
     "$type": "color",
@@ -1306,7 +1384,8 @@
      ],
      "alpha": 1,
      "hex": "#00535e"
-    }
+    },
+    "$description": "Info solid badge or banner fill and info text on subtle cyan surfaces."
    },
    "800": {
     "$type": "color",
@@ -1319,7 +1398,8 @@
      ],
      "alpha": 1,
      "hex": "#003941"
-    }
+    },
+    "$description": "Deep info shade. Beta: referenced only by unused dataviz diverging and sequential roles."
    },
    "900": {
     "$type": "color",
@@ -1332,7 +1412,8 @@
      ],
      "alpha": 1,
      "hex": "#002126"
-    }
+    },
+    "$description": "Dark info wash: info alert background in dark theme."
    }
   },
   "bg": {
@@ -2498,11 +2579,12 @@
    "sans": {
     "$type": "fontFamily",
     "$value": "ABeeZee",
-    "$description": "ABeeZee has no Arabic glyphs, so Arabic uses the self-hosted Noto Sans Arabic (weight 400, OFL) from assets/fonts, then system fonts."
+    "$description": "Default UI and prose family: ABeeZee with self-hosted Noto Sans Arabic for Arabic glyphs, then system sans fallbacks."
    },
    "mono": {
     "$type": "fontFamily",
-    "$value": "SF Mono"
+    "$value": "SF Mono",
+    "$description": "Monospaced family for code blocks, kbd, copy-value strings and technical numeric fields."
    }
   },
   "size": {
@@ -2512,7 +2594,7 @@
      "value": 10,
      "unit": "px"
     },
-    "$description": "10px (0.625rem)."
+    "$description": "10px micro text: badges, captions, overlines, legal notes and dense counters."
    },
    "12": {
     "$type": "dimension",
@@ -2520,7 +2602,7 @@
      "value": 12,
      "unit": "px"
     },
-    "$description": "12px (0.75rem)."
+    "$description": "12px caption and control text: helper text, labels, tags, table meta and small buttons."
    },
    "14": {
     "$type": "dimension",
@@ -2528,7 +2610,7 @@
      "value": 14,
      "unit": "px"
     },
-    "$description": "14px (0.875rem)."
+    "$description": "14px default UI text: body copy, fields, buttons, tabs and links."
    },
    "16": {
     "$type": "dimension",
@@ -2536,7 +2618,7 @@
      "value": 16,
      "unit": "px"
     },
-    "$description": "16px (1rem)."
+    "$description": "16px body-large text and larger controls; h5 and dialog body."
    },
    "18": {
     "$type": "dimension",
@@ -2544,7 +2626,7 @@
      "value": 18,
      "unit": "px"
     },
-    "$description": "18px (1.125rem)."
+    "$description": "18px subheadings, quotes and larger dialog titles; h4."
    },
    "22": {
     "$type": "dimension",
@@ -2552,7 +2634,7 @@
      "value": 22,
      "unit": "px"
     },
-    "$description": "22px (1.375rem)."
+    "$description": "22px section headings and large amounts; h3."
    },
    "28": {
     "$type": "dimension",
@@ -2560,7 +2642,7 @@
      "value": 28,
      "unit": "px"
     },
-    "$description": "28px (1.75rem)."
+    "$description": "28px page titles, stat values and prominent figures; h2."
    },
    "32": {
     "$type": "dimension",
@@ -2568,15 +2650,7 @@
      "value": 32,
      "unit": "px"
     },
-    "$description": "32px (2rem)."
-   },
-   "40": {
-    "$type": "dimension",
-    "$value": {
-     "value": 40,
-     "unit": "px"
-    },
-    "$description": "40px (2.5rem)."
+    "$description": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40."
    }
   }
  },
@@ -2587,7 +2661,7 @@
     "value": 14,
     "unit": "px"
    },
-   "$description": "Line height 14px (0.875rem)."
+   "$description": "14px line height paired with 10px caption, badge and overline text."
   },
   "18": {
    "$type": "dimension",
@@ -2595,7 +2669,7 @@
     "value": 18,
     "unit": "px"
    },
-   "$description": "Line height 18px (1.125rem)."
+   "$description": "18px line height paired with 12px helper, label, tag and small-button text."
   },
   "22": {
    "$type": "dimension",
@@ -2603,7 +2677,7 @@
     "value": 22,
     "unit": "px"
    },
-   "$description": "Line height 22px (1.375rem)."
+   "$description": "22px line height paired with 14px body, field, button and tab text."
   },
   "24": {
    "$type": "dimension",
@@ -2611,15 +2685,7 @@
     "value": 24,
     "unit": "px"
    },
-   "$description": "Line height 24px (1.5rem)."
-  },
-  "28": {
-   "$type": "dimension",
-   "$value": {
-    "value": 28,
-    "unit": "px"
-   },
-   "$description": "Line height 28px (1.75rem)."
+   "$description": "24px line height paired with 16px body-large and 18px subhead or quote text."
   },
   "30": {
    "$type": "dimension",
@@ -2627,7 +2693,7 @@
     "value": 30,
     "unit": "px"
    },
-   "$description": "Line height 30px (1.875rem)."
+   "$description": "30px line height paired with 22px section headings and amounts."
   },
   "36": {
    "$type": "dimension",
@@ -2635,7 +2701,7 @@
     "value": 36,
     "unit": "px"
    },
-   "$description": "Line height 36px (2.25rem)."
+   "$description": "36px line height paired with 28px headings, stat values and 32px h1 text."
   },
   "48": {
    "$type": "dimension",
@@ -2643,39 +2709,14 @@
     "value": 48,
     "unit": "px"
    },
-   "$description": "Line height 48px (3rem)."
+   "$description": "48px line height paired with the fluid display heading at 32 to 40px."
   }
  },
  "opacity": {
-  "hover": {
-   "$type": "number",
-   "$value": 0.08,
-   "$description": "State layer on pointer hover."
-  },
-  "focus": {
-   "$type": "number",
-   "$value": 0.12,
-   "$description": "State layer on keyboard focus."
-  },
-  "pressed": {
-   "$type": "number",
-   "$value": 0.14,
-   "$description": "State layer while pressed."
-  },
-  "dragged": {
-   "$type": "number",
-   "$value": 0.2,
-   "$description": "State layer on a dragged item."
-  },
   "disabled": {
    "$type": "number",
    "$value": 0.5,
-   "$description": "Whole-element opacity when disabled. Used by switch."
-  },
-  "scrim": {
-   "$type": "number",
-   "$value": 0.55,
-   "$description": "Opacity of a modal backdrop."
+   "$description": "Whole-element opacity when a control is disabled; used by the switch. Used by switch."
   }
  },
  "radius": {
@@ -2685,7 +2726,7 @@
     "value": 0,
     "unit": "px"
    },
-   "$description": "No rounding: edges that meet another part, drawer edges, copy-value blocks."
+   "$description": "No rounding: edges that meet another part, drawer edges and square utility blocks."
   },
   "2xs": {
    "$type": "dimension",
@@ -2741,7 +2782,7 @@
     "value": 24,
     "unit": "px"
    },
-   "$description": "The largest corner: copy-value panels."
+   "$description": "Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet."
   },
   "full": {
    "$type": "dimension",
@@ -2823,7 +2864,7 @@
     "value": 480,
     "unit": "px"
    },
-   "$description": "30rem (480px): phone breakpoint reference."
+   "$description": "30rem (480px) phone breakpoint reference. Beta: media queries cannot read custom properties, so components write 30rem or 480px literally."
   },
   "640": {
    "$type": "dimension",
@@ -2880,154 +2921,160 @@
    "$value": {
     "value": 0,
     "unit": "px"
-   }
+   },
+   "$description": "Zero spacing: resets padding, margin or a gap to none."
   },
   "1": {
    "$type": "dimension",
    "$value": {
     "value": 4,
     "unit": "px"
-   }
+   },
+   "$description": "4px: tightest gap inside controls and between icon and text."
   },
   "2": {
    "$type": "dimension",
    "$value": {
     "value": 8,
     "unit": "px"
-   }
+   },
+   "$description": "8px: base control gap and compact padding (density gap-control)."
   },
   "3": {
    "$type": "dimension",
    "$value": {
     "value": 12,
     "unit": "px"
-   }
+   },
+   "$description": "12px: default stack gap and control padding (density gap-stack and control-padding-x)."
   },
   "4": {
    "$type": "dimension",
    "$value": {
     "value": 16,
     "unit": "px"
-   }
+   },
+   "$description": "16px: field-group gap and card inset (density gap-field)."
   },
   "5": {
    "$type": "dimension",
    "$value": {
     "value": 20,
     "unit": "px"
-   }
+   },
+   "$description": "20px: roomier gap inside small clusters and tours."
   },
   "6": {
    "$type": "dimension",
    "$value": {
     "value": 24,
     "unit": "px"
-   }
+   },
+   "$description": "24px: page-level gap between blocks (density gap-page)."
   },
   "7": {
    "$type": "dimension",
    "$value": {
     "value": 28,
     "unit": "px"
-   }
+   },
+   "$description": "28px: panel padding and navigation-rail spacing."
   },
   "8": {
    "$type": "dimension",
    "$value": {
     "value": 32,
     "unit": "px"
-   }
+   },
+   "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm)."
   },
   "10": {
    "$type": "dimension",
    "$value": {
     "value": 40,
     "unit": "px"
-   }
+   },
+   "$description": "40px: medium control height and large block padding (density control-height-md)."
   },
   "11": {
    "$type": "dimension",
    "$value": {
     "value": 44,
     "unit": "px"
-   }
+   },
+   "$description": "44px: table and list row height (density row-height)."
   },
   "12": {
    "$type": "dimension",
    "$value": {
     "value": 48,
     "unit": "px"
-   }
+   },
+   "$description": "48px: large control height and section separation (density control-height-lg)."
   },
   "14": {
    "$type": "dimension",
    "$value": {
     "value": 56,
     "unit": "px"
-   }
+   },
+   "$description": "56px: minimum large control height and generous row spacing (density control-height-lg)."
   },
   "16": {
    "$type": "dimension",
    "$value": {
     "value": 64,
     "unit": "px"
-   }
+   },
+   "$description": "64px: major section separation and large page rhythm."
   },
   "20": {
    "$type": "dimension",
    "$value": {
     "value": 80,
     "unit": "px"
-   }
+   },
+   "$description": "80px: large-screen section rhythm and navigation spacing."
   },
   "24": {
    "$type": "dimension",
    "$value": {
     "value": 96,
     "unit": "px"
-   }
+   },
+   "$description": "96px: hero and major layout spacing."
   },
   "32": {
    "$type": "dimension",
    "$value": {
     "value": 128,
     "unit": "px"
-   }
-  },
-  "px": {
-   "$type": "dimension",
-   "$value": {
-    "value": 1,
-    "unit": "px"
-   }
+   },
+   "$description": "128px: largest page rhythm step for wide layouts."
   },
   "0-5": {
    "$type": "dimension",
    "$value": {
     "value": 2,
     "unit": "px"
-   }
+   },
+   "$description": "2px: focus-ring offset and tight inline gaps between icon and label."
   },
   "1-5": {
    "$type": "dimension",
    "$value": {
     "value": 6,
     "unit": "px"
-   }
+   },
+   "$description": "6px: compact inline gap between metadata and controls (density gap-inline)."
   },
   "2-5": {
    "$type": "dimension",
    "$value": {
     "value": 10,
     "unit": "px"
-   }
-  },
-  "3-5": {
-   "$type": "dimension",
-   "$value": {
-    "value": 14,
-    "unit": "px"
-   }
+   },
+   "$description": "10px: horizontal padding for medium-density controls (density control-padding-x)."
   }
  },
  "tracking": {
@@ -3037,19 +3084,14 @@
     "value": 0,
     "unit": "px"
    },
-   "$description": "Letter spacing 0 (normal)."
+   "$description": "Normal tracking for body, inputs, links, code and most components."
   }
  },
  "z": {
-  "0": {
-   "$type": "number",
-   "$value": 0,
-   "$description": "Page content."
-  },
   "10": {
    "$type": "number",
    "$value": 10,
-   "$description": "Content that overlaps its neighbours (sticky table column). Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table."
+   "$description": "Content that overlaps its neighbours: sticky table columns, active tabs and focused controls. Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table."
   },
   "1000": {
    "$type": "number",
@@ -3066,30 +3108,15 @@
    "$value": 1150,
    "$description": "Skip link, above every bar. Used by skip-link."
   },
-  "1200": {
-   "$type": "number",
-   "$value": 1200,
-   "$description": "Backdrop behind a modal layer."
-  },
   "1300": {
    "$type": "number",
    "$value": 1300,
-   "$description": "Dialogs and drawers. Used by bottom-sheet."
+   "$description": "Dialogs, drawers and bottom sheets. Used by bottom-sheet."
   },
   "1400": {
    "$type": "number",
    "$value": 1400,
-   "$description": "Popovers and menus: above dialogs so a menu inside a dialog is visible. Used by context-menu and tour."
-  },
-  "1500": {
-   "$type": "number",
-   "$value": 1500,
-   "$description": "Toasts."
-  },
-  "1600": {
-   "$type": "number",
-   "$value": 1600,
-   "$description": "Tooltips, always on top."
+   "$description": "Popovers and menus above dialogs so a menu inside a dialog is visible. Used by context-menu and tour."
   }
  },
  "focus": {

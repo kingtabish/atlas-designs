@@ -2816,16 +2816,6 @@
      }
     }
    },
-   "px": {
-    "$type": "dimension",
-    "$value": "{space.px} * {density.scale}",
-    "$description": "Space step scaled by density. Used by every component padding, margin and gap.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-px"
-     }
-    }
-   },
    "0-5": {
     "$type": "dimension",
     "$value": "{space.0-5} * {density.scale}",
@@ -2883,16 +2873,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-3"
-     }
-    }
-   },
-   "3-5": {
-    "$type": "dimension",
-    "$value": "{space.3-5} * {density.scale}",
-    "$description": "Space step scaled by density. Used by every component padding, margin and gap.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-density-space-3-5"
      }
     }
    },

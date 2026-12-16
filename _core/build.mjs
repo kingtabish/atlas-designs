@@ -107,9 +107,11 @@ function collect(node, trail, layer, file) {
     const id = p.join('.');
     const ext = (v['~$extensions'] && v['~$extensions']['~atlas']) || {};
     const modes = Object.fromEntries(Object.entries(ext['~modes'] || {}).map(([m, x]) => [K(m), x]));
-    const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes };
+    const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes, status: ext['~status'] || '' };
     const where = `${file} ${id}`;
     if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
+    if (t.status && t.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "beta" or omit it.`);
+    if (t.layer === 'primitive' && !String(t.description).trim()) fail(`${where}: $description is required; say when a designer should use this primitive, not only its value.`);
     if (typeof t.value !== 'string') fail(`${where}: $value must be a string.`);
     const expectVar = `--atlas-${p.join('-')}`;
     if (t.cssVar !== expectVar) fail(`${where}: $extensions.atlas.cssVar must be ${expectVar}.`);
@@ -1182,7 +1184,7 @@ D.tokens = tokens.map((t) => {
     // Values are read live from the stylesheet by index.html; only reduced motion, which a page cannot switch on, is stored.
     m[key] = [mode === 'reduced' ? resolve(t, mode) : '', aliasOf(raw)];
   }
-  return { v: t.cssVar, l: t.layer, t: t.type, d: t.description, m };
+  return { v: t.cssVar, l: t.layer, t: t.type, d: t.description, m, ...(t.status ? { s: t.status } : {}) };
 });
 D.scaleDesc = {};
 for (const k of Object.keys(PRIM['~color'] || {}).map(K).filter((x) => !x.startsWith('$'))) D.scaleDesc[k] = groupDesc.get(`color.${k}`) || (byPath.get(`color.${k}`) || {}).description || '';
@@ -1266,6 +1268,7 @@ D.registry.counts = {
   cssSections: [...cssTitles].filter((t) => t.startsWith('Component: ')).length,
   jsEnhancers: specs.filter((s) => s.jsEnhancer).length,
   primitiveTokens: tokens.filter((t) => t.layer === 'primitive').length,
+  betaPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'beta').length,
   semanticTokens: tokens.filter((t) => t.layer === 'semantic').length,
 };
 {
@@ -1480,7 +1483,8 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
-console.log(`Atlas Designs ${version}: ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+console.log(`Atlas Designs ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+if (c.betaPrimitiveTokens) console.log(`beta primitive tokens: ${c.betaPrimitiveTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}` : CHECK ? 'Checked: everything is up to date.' : 'Everything was already up to date.');
 if (errors.length) { console.log(`${errors.length} error(s).${pending.length ? ' Nothing was written; fix them and run again.' : ''}`); process.exit(1); }
 
@@ -1521,12 +1525,12 @@ function buildDocs() {
   const val = (x) => (x.value !== '' ? `\`${cell(x.value)}\`` : '');
   const ali = (x) => (x.alias ? `\`${varOf(x.alias)}\`` : '');
   const simpleTable = (rows, withAlias = true) => [
-    `| Token | Value |${withAlias ? ' Refers to |' : ''} Use |`, `|---|---|${withAlias ? '---|' : ''}---|`,
-    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x)} |` : ''} ${cell(desc(t))} |`; }),
+    `| Token | Value |${withAlias ? ' Refers to |' : ''} Use | Status |`, `|---|---|${withAlias ? '---|' : ''}---|---|`,
+    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x)} |` : ''} ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`; }),
   ].join('\n');
   const modeTable = (rows, keys, labels) => [
-    `| Token | ${labels.join(' | ')} | Use |`, `|---|${keys.map(() => '---').join('|')}|---|`,
-    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} |`),
+    `| Token | ${labels.join(' | ')} | Use | Status |`, `|---|${keys.map(() => '---').join('|')}|---|---|`,
+    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`),
   ].join('\n');
 
   // ---------------------------------------------------------------- sections (body only; the caller adds the heading)
@@ -1773,7 +1777,7 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
   S.scales = () => {
     const fam = (t) => t.cssVar.replace(/^--atlas-color-/, '').replace(/-\d+$/, '');
     const scales = [...new Set(primColor.map(fam))];
-    const row = (s) => { const steps = primColor.filter((t) => fam(t) === s); return `| \`--atlas-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\``).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; };
+    const row = (s) => { const steps = primColor.filter((t) => fam(t) === s); return `| \`--atlas-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\`${t.status === 'beta' ? ' **Beta**' : ''}`).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; };
     const table = (list) => `| Scale | Steps | About |\n|---|---|---|\n${list.map(row).join('\n')}`;
     const pal = D.colorPalettes || {};
     const first = scales.findIndex((x) => pal[x]);
@@ -1951,6 +1955,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     const rows = tokens.map((t) => {
       const base = resolve(t, null);
       const o = { token: t.cssVar, type: t.type, value: base };
+      if (t.status) o.status = t.status;
       const modes = {};
       for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = resolve(t, m); if (v !== base) modes[m] = v; }
       if (Object.keys(modes).length) o.modes = modes;
@@ -1964,8 +1969,9 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   // one compact file any design tool or AI model can take whole: rules, tokens, every component's markup
   const pack = () => {
     const line = (x) => String(x ?? '').replace(/\s*\n\s*/g, ' ').trim();
-    const tok = { semantic: {}, primitives: {} };
+    const tok = { semantic: {}, primitives: {}, beta: [] };
     for (const t of tokens) {
+      if (t.status === 'beta') tok.beta.push(t.cssVar);
       const target = t.layer === 'semantic' ? tok.semantic : tok.primitives;
       const base = resolve(t, null);
       const rest = {};
@@ -2092,7 +2098,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const DOCS = [
     ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules'].map(sec)],
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
-    ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode.', fids.map(sec)],
+    ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];

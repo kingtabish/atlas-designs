@@ -7,7 +7,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-none",
    "l": "primitive",
    "t": "dimension",
-   "d": "No border (0): removes an edge.",
+   "d": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, duration-input, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour.",
    "m": {
     "base": [
      "",
@@ -31,7 +31,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-medium",
    "l": "primitive",
    "t": "dimension",
-   "d": "2px borders, icon strokes, carets and the focus ring. Whole pixels only: Chrome renders 1.5px borders as 1px. Used by accordion, affix, amount, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view.",
+   "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, amount, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view.",
    "m": {
     "base": [
      "",
@@ -55,7 +55,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-white",
    "l": "primitive",
    "t": "color",
-   "d": "Pure white.",
+   "d": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills.",
    "m": {
     "base": [
      "",
@@ -67,7 +67,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-black",
    "l": "primitive",
    "t": "color",
-   "d": "Pure black.",
+   "d": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
    "m": {
     "base": [
      "",
@@ -79,7 +79,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-50",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Lightest brand tint: brand-muted wash, ghost-button hover and secondary text on tonal fills.",
    "m": {
     "base": [
      "",
@@ -91,7 +91,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Light brand tint: selected row, brand-subtle wash, secondary button fill and ghost active state.",
    "m": {
     "base": [
      "",
@@ -103,7 +103,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Soft brand shade: secondary button hover, selected hover, link hover and dark-mode primary active.",
    "m": {
     "base": [
      "",
@@ -115,7 +115,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Bright brand shade: brand borders, focus on inverse, links and brand text on dark, and primary fill in dark.",
    "m": {
     "base": [
      "",
@@ -127,7 +127,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Mid brand blue: primary button hover in dark mode.",
    "m": {
     "base": [
      "",
@@ -139,31 +139,33 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Brand ramp mid-tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-brand-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Brand ramp mid-dark tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-brand-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Core brand shade: primary button fill, brand solid fills, focus ring and brand/selected borders.",
    "m": {
     "base": [
      "",
@@ -175,7 +177,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark brand shade: primary hover, secondary text, ghost text, links and brand text on surfaces.",
    "m": {
     "base": [
      "",
@@ -187,7 +189,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep action shade: primary active, secondary fill, selected background and link hover.",
    "m": {
     "base": [
      "",
@@ -199,7 +201,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-950",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Ink brand shade: brand-subtle and brand-muted washes and ghost hover in dark mode.",
    "m": {
     "base": [
      "",
@@ -211,43 +213,46 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-50",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Lightest accent wash. Beta: only the atlas-bg-accent-subtle utility consumes it; no component inherits it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-accent-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Accent ramp light tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-accent-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Accent active tint. Beta: referenced only by the unused color.accent.bg-active role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-accent-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Light accent shade: accent text and emphasis on dark navigation and inverse surfaces.",
    "m": {
     "base": [
      "",
@@ -259,7 +264,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Mid accent shade: solid accent fill in dark mode.",
    "m": {
     "base": [
      "",
@@ -271,19 +276,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Mid accent fill. Beta: referenced only by the unused color.bg.accent-medium role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-accent-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Accent action shade: solid accent fill and accent text or icons on light surfaces.",
    "m": {
     "base": [
      "",
@@ -295,7 +301,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep accent shade: selected item on dark navigation and accent hover.",
    "m": {
     "base": [
      "",
@@ -307,7 +313,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark accent shade: hover on the dark navigation bar and accent active state.",
    "m": {
     "base": [
      "",
@@ -319,7 +325,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Darkest accent surface: navigation bar background and accent-subtle wash.",
    "m": {
     "base": [
      "",
@@ -331,19 +337,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-950",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Accent ramp darkest shade. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-jade-50",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 50: replaces Brand 50 under data-brand=\"islamic\" (brand-muted and ghost hover).",
    "m": {
     "base": [
      "",
@@ -355,7 +362,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 100: replaces Brand 100 under data-brand=\"islamic\" (selected and secondary fill).",
    "m": {
     "base": [
      "",
@@ -367,7 +374,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 200: replaces Brand 200 under data-brand=\"islamic\" (hover and dark active).",
    "m": {
     "base": [
      "",
@@ -379,7 +386,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 300: replaces Brand 300 under data-brand=\"islamic\" (links, borders, dark primary fill).",
    "m": {
     "base": [
      "",
@@ -391,7 +398,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 400: replaces Brand 400 under data-brand=\"islamic\" (dark primary hover).",
    "m": {
     "base": [
      "",
@@ -403,31 +410,33 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand ramp step 500. Beta: maps over Brand 500, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-jade-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand ramp step 600. Beta: maps over Brand 600, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-jade-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 700: replaces Brand 700 under data-brand=\"islamic\" (primary fill, focus, brand border).",
    "m": {
     "base": [
      "",
@@ -439,7 +448,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 800: replaces Brand 800 under data-brand=\"islamic\" (hover, links, brand text).",
    "m": {
     "base": [
      "",
@@ -451,7 +460,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 900: replaces Brand 900 under data-brand=\"islamic\" (active, secondary fill, link hover).",
    "m": {
     "base": [
      "",
@@ -463,7 +472,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-jade-950",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand action step 950: replaces Brand 950 under data-brand=\"islamic\" (brand washes, dark ghost hover).",
    "m": {
     "base": [
      "",
@@ -475,43 +484,46 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-50",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 50. Beta: maps over Accent 50, whose only role is the utility-only accent-subtle wash.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-gold-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 100. Beta: maps over Accent 100, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-gold-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 200. Beta: maps over Accent 200, referenced only by the unused accent active role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-gold-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 300: replaces Accent 300 under data-brand=\"islamic\" (accent text on dark).",
    "m": {
     "base": [
      "",
@@ -523,7 +535,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 400: replaces Accent 400 under data-brand=\"islamic\" (dark accent fill).",
    "m": {
     "base": [
      "",
@@ -535,19 +547,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 500. Beta: maps over Accent 500, referenced only by the unused accent-medium role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-gold-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 600: replaces Accent 600 under data-brand=\"islamic\" (accent fill, text and icons).",
    "m": {
     "base": [
      "",
@@ -559,7 +572,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 700: replaces Accent 700 under data-brand=\"islamic\" (nav selected, accent hover).",
    "m": {
     "base": [
      "",
@@ -571,7 +584,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 800: replaces Accent 800 under data-brand=\"islamic\" (nav hover, accent active).",
    "m": {
     "base": [
      "",
@@ -583,7 +596,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 900: replaces Accent 900 under data-brand=\"islamic\" (nav bar, accent-subtle wash).",
    "m": {
     "base": [
      "",
@@ -595,31 +608,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-950",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Islamic brand accent step 950. Beta: maps over Accent 950, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
-  },
-  {
-   "v": "--atlas-color-neutral-0",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-neutral-25",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Page canvas background in light theme.",
    "m": {
     "base": [
      "",
@@ -631,7 +633,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-50",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Light surface shade: sunken wells, hover wash, readonly inputs and dark inverse background.",
    "m": {
     "base": [
      "",
@@ -643,7 +645,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Subtle grey: hairline borders, active/disabled washes, skeleton and secondary inverse hover.",
    "m": {
     "base": [
      "",
@@ -655,7 +657,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Default border shade, secondary text in dark and inverse secondary text; disabled inverse fills.",
    "m": {
     "base": [
      "",
@@ -667,7 +669,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Tertiary text and secondary icons; subtle neutral status borders.",
    "m": {
     "base": [
      "",
@@ -679,7 +681,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Placeholder text, disabled text and strong/input borders; inverse muted borders in dark.",
    "m": {
     "base": [
      "",
@@ -691,19 +693,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Neutral ramp mid-grey. Beta: referenced only by the unused color.dataviz.neutral role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-neutral-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Mid grey: input borders, disabled text and secondary icons; crossed with inverse muted borders.",
    "m": {
     "base": [
      "",
@@ -715,7 +718,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Tertiary text, placeholders, strong/default borders and dark hover surfaces.",
    "m": {
     "base": [
      "",
@@ -727,7 +730,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Secondary text, subtle borders, light hover/disabled surfaces in dark mode.",
    "m": {
     "base": [
      "",
@@ -739,7 +742,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark raised and inverse-subtle surfaces, readonly inputs and code line surfaces.",
    "m": {
     "base": [
      "",
@@ -751,7 +754,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-950",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Primary text and icons; inverse surfaces, dark warning text and shadow hue.",
    "m": {
     "base": [
      "",
@@ -763,7 +766,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-1000",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep near-black surface: dark-theme card/input background and solid inverse or neutral button fill.",
    "m": {
     "base": [
      "",
@@ -775,7 +778,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-1050",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Ink black: text on solid brand and status fills, inverse text/border in light theme and dark canvas.",
    "m": {
     "base": [
      "",
@@ -787,7 +790,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Lightest error tint: danger alert background and subtle danger hover/active washes.",
    "m": {
     "base": [
      "",
@@ -799,7 +802,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Soft error shade: danger text on subtle backgrounds and danger hover in dark mode.",
    "m": {
     "base": [
      "",
@@ -811,7 +814,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Error border and subtle accent: invalid outlines, danger status border and danger ghost text.",
    "m": {
     "base": [
      "",
@@ -823,7 +826,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Error icon and solid danger fill in dark mode.",
    "m": {
     "base": [
      "",
@@ -835,7 +838,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Core destructive red: destructive button fill, invalid field outline and solid danger fill.",
    "m": {
     "base": [
      "",
@@ -847,7 +850,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Destructive button hover, danger icon and required-field marker.",
    "m": {
     "base": [
      "",
@@ -859,7 +862,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Error text and active destructive fill: danger alert text, border and ghost destructive text.",
    "m": {
     "base": [
      "",
@@ -871,19 +874,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep error shade. Beta: referenced only by unused danger-ghost active and dataviz diverging roles.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-error-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark error wash: danger alert background in dark theme and subtle danger hover.",
    "m": {
     "base": [
      "",
@@ -895,7 +899,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success alert background in light theme.",
    "m": {
     "base": [
      "",
@@ -907,7 +911,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success text on subtle status backgrounds in dark theme.",
    "m": {
     "base": [
      "",
@@ -919,7 +923,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success alert border.",
    "m": {
     "base": [
      "",
@@ -931,7 +935,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success icon and solid fill in dark mode.",
    "m": {
     "base": [
      "",
@@ -943,19 +947,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Status green mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-success-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success icon and solid badge or banner fill in light theme.",
    "m": {
     "base": [
      "",
@@ -967,7 +972,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Success text and border on subtle green surfaces.",
    "m": {
     "base": [
      "",
@@ -979,19 +984,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-success-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep green step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-success-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark success wash: success alert background in dark theme.",
    "m": {
     "base": [
      "",
@@ -1003,7 +1009,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Warning alert background and code line highlight in light theme.",
    "m": {
     "base": [
      "",
@@ -1015,7 +1021,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Search highlight background and warning text on subtle amber in dark theme.",
    "m": {
     "base": [
      "",
@@ -1027,19 +1033,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Warning border shade. Beta: referenced only by the unused color.status.warning.border role.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-warning-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Active search highlight, warning icon and warning solid fill in dark mode.",
    "m": {
     "base": [
      "",
@@ -1051,19 +1058,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Status amber mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-warning-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Solid warning badge or banner fill in light theme.",
    "m": {
     "base": [
      "",
@@ -1075,7 +1083,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Warning icon, border and active highlight on dark surfaces.",
    "m": {
     "base": [
      "",
@@ -1087,7 +1095,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Warning text on subtle amber surfaces.",
    "m": {
     "base": [
      "",
@@ -1099,7 +1107,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark warning wash: warning alert background in dark theme.",
    "m": {
     "base": [
      "",
@@ -1111,7 +1119,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-100",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info alert background in light theme.",
    "m": {
     "base": [
      "",
@@ -1123,7 +1131,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-200",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info text on subtle cyan backgrounds in dark theme.",
    "m": {
     "base": [
      "",
@@ -1135,19 +1143,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-300",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info border and dataviz mid-step. Beta: referenced only by unused info border and dataviz roles.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-info-400",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info icon and solid info fill in dark mode.",
    "m": {
     "base": [
      "",
@@ -1159,19 +1168,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-500",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info mid-step. Beta: referenced only by unused dataviz diverging and sequential roles.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-info-600",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info icon in light theme.",
    "m": {
     "base": [
      "",
@@ -1183,7 +1193,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-700",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Info solid badge or banner fill and info text on subtle cyan surfaces.",
    "m": {
     "base": [
      "",
@@ -1195,19 +1205,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-800",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Deep info shade. Beta: referenced only by unused dataviz diverging and sequential roles.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-info-900",
    "l": "primitive",
    "t": "color",
-   "d": "",
+   "d": "Dark info wash: info alert background in dark theme.",
    "m": {
     "base": [
      "",
@@ -1219,7 +1230,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-easing-decelerate",
    "l": "primitive",
    "t": "cubicBezier",
-   "d": "Decelerating curve for things entering: arrives fast and settles. Used by alert-dialog, bottom-sheet, checkbox, command-palette, dialog, drawer, field, radio-group, select and toast.",
+   "d": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals. Used by alert-dialog, bottom-sheet, checkbox, command-palette, dialog, drawer, field, radio-group, select and toast.",
    "m": {
     "base": [
      "",
@@ -1231,7 +1242,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-easing-linear",
    "l": "primitive",
    "t": "cubicBezier",
-   "d": "Linear curve for progress bars and spinners only.",
+   "d": "Linear curve for progress bars, spinners and looping loading animations only. Used by button, combobox, field, file-upload, icon-button, listbox, progress-circle, search-field, skeleton and spinner.",
    "m": {
     "base": [
      "",
@@ -1243,19 +1254,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-easing-standard",
    "l": "primitive",
    "t": "cubicBezier",
-   "d": "Standard curve for things moving or resizing on screen. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, limit-bar, link, menu, meter, navbar, navigation-rail, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-easing-accelerate",
-   "l": "primitive",
-   "t": "cubicBezier",
-   "d": "Accelerating curve for things exiting: starts slow and speeds away.",
+   "d": "Standard curve for things moving or resizing on screen, and the default for state transitions. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, limit-bar, link, menu, meter, navbar, navigation-rail, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "base": [
      "",
@@ -1267,7 +1266,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-family-sans",
    "l": "primitive",
    "t": "fontFamily",
-   "d": "ABeeZee has no Arabic glyphs, so Arabic uses the self-hosted Noto Sans Arabic (weight 400, OFL) from assets/fonts, then system fonts.",
+   "d": "Default UI and prose family: ABeeZee with self-hosted Noto Sans Arabic for Arabic glyphs, then system sans fallbacks.",
    "m": {
     "base": [
      "",
@@ -1279,7 +1278,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-family-mono",
    "l": "primitive",
    "t": "fontFamily",
-   "d": "",
+   "d": "Monospaced family for code blocks, kbd, copy-value strings and technical numeric fields.",
    "m": {
     "base": [
      "",
@@ -1291,7 +1290,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-10",
    "l": "primitive",
    "t": "dimension",
-   "d": "10px (0.625rem).",
+   "d": "10px micro text: badges, captions, overlines, legal notes and dense counters.",
    "m": {
     "base": [
      "",
@@ -1303,7 +1302,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-12",
    "l": "primitive",
    "t": "dimension",
-   "d": "12px (0.75rem).",
+   "d": "12px caption and control text: helper text, labels, tags, table meta and small buttons.",
    "m": {
     "base": [
      "",
@@ -1315,7 +1314,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-14",
    "l": "primitive",
    "t": "dimension",
-   "d": "14px (0.875rem).",
+   "d": "14px default UI text: body copy, fields, buttons, tabs and links.",
    "m": {
     "base": [
      "",
@@ -1327,7 +1326,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-16",
    "l": "primitive",
    "t": "dimension",
-   "d": "16px (1rem).",
+   "d": "16px body-large text and larger controls; h5 and dialog body.",
    "m": {
     "base": [
      "",
@@ -1339,7 +1338,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-18",
    "l": "primitive",
    "t": "dimension",
-   "d": "18px (1.125rem).",
+   "d": "18px subheadings, quotes and larger dialog titles; h4.",
    "m": {
     "base": [
      "",
@@ -1351,7 +1350,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-22",
    "l": "primitive",
    "t": "dimension",
-   "d": "22px (1.375rem).",
+   "d": "22px section headings and large amounts; h3.",
    "m": {
     "base": [
      "",
@@ -1363,7 +1362,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-28",
    "l": "primitive",
    "t": "dimension",
-   "d": "28px (1.75rem).",
+   "d": "28px page titles, stat values and prominent figures; h2.",
    "m": {
     "base": [
      "",
@@ -1375,19 +1374,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-32",
    "l": "primitive",
    "t": "dimension",
-   "d": "32px (2rem).",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-font-size-40",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "40px (2.5rem).",
+   "d": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40.",
    "m": {
     "base": [
      "",
@@ -1399,7 +1386,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-size-fluid-32-40",
    "l": "primitive",
    "t": "dimension",
-   "d": "Fluid display size: 32px up to a 500px viewport, growing to 40px from 1000px.",
+   "d": "Fluid display heading: 32px up to a 500px viewport, growing to 40px from 1000px; use for hero and page-header display text.",
    "m": {
     "base": [
      "",
@@ -1411,7 +1398,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-weight-400",
    "l": "primitive",
    "t": "fontWeight",
-   "d": "Regular weight (400).",
+   "d": "Only weight in Atlas: ABeeZee ships one weight; express hierarchy with size and colour, never synthesised bold.",
    "m": {
     "base": [
      "",
@@ -1423,7 +1410,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-14",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 14px (0.875rem).",
+   "d": "14px line height paired with 10px caption, badge and overline text.",
    "m": {
     "base": [
      "",
@@ -1435,7 +1422,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-18",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 18px (1.125rem).",
+   "d": "18px line height paired with 12px helper, label, tag and small-button text.",
    "m": {
     "base": [
      "",
@@ -1447,7 +1434,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-22",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 22px (1.375rem).",
+   "d": "22px line height paired with 14px body, field, button and tab text.",
    "m": {
     "base": [
      "",
@@ -1459,19 +1446,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-24",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 24px (1.5rem).",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-leading-28",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "Line height 28px (1.75rem).",
+   "d": "24px line height paired with 16px body-large and 18px subhead or quote text.",
    "m": {
     "base": [
      "",
@@ -1483,7 +1458,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-30",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 30px (1.875rem).",
+   "d": "30px line height paired with 22px section headings and amounts.",
    "m": {
     "base": [
      "",
@@ -1495,7 +1470,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-36",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 36px (2.25rem).",
+   "d": "36px line height paired with 28px headings, stat values and 32px h1 text.",
    "m": {
     "base": [
      "",
@@ -1507,55 +1482,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-leading-48",
    "l": "primitive",
    "t": "dimension",
-   "d": "Line height 48px (3rem).",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-opacity-hover",
-   "l": "primitive",
-   "t": "number",
-   "d": "State layer on pointer hover.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-opacity-focus",
-   "l": "primitive",
-   "t": "number",
-   "d": "State layer on keyboard focus.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-opacity-pressed",
-   "l": "primitive",
-   "t": "number",
-   "d": "State layer while pressed.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-opacity-dragged",
-   "l": "primitive",
-   "t": "number",
-   "d": "State layer on a dragged item.",
+   "d": "48px line height paired with the fluid display heading at 32 to 40px.",
    "m": {
     "base": [
      "",
@@ -1567,19 +1494,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-opacity-disabled",
    "l": "primitive",
    "t": "number",
-   "d": "Whole-element opacity when disabled. Used by switch.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-opacity-scrim",
-   "l": "primitive",
-   "t": "number",
-   "d": "Opacity of a modal backdrop.",
+   "d": "Whole-element opacity when a control is disabled; used by the switch. Used by switch.",
    "m": {
     "base": [
      "",
@@ -1591,7 +1506,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-none",
    "l": "primitive",
    "t": "dimension",
-   "d": "No rounding: edges that meet another part, drawer edges, copy-value blocks.",
+   "d": "No rounding: edges that meet another part, drawer edges and square utility blocks.",
    "m": {
     "base": [
      "",
@@ -1675,13 +1590,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-2xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "The largest corner: copy-value panels.",
+   "d": "Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-radius-full",
@@ -1807,13 +1723,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-480",
    "l": "primitive",
    "t": "dimension",
-   "d": "30rem (480px): phone breakpoint reference.",
+   "d": "30rem (480px) phone breakpoint reference. Beta: media queries cannot read custom properties, so components write 30rem or 480px literally.",
    "m": {
     "base": [
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-size-640",
@@ -1891,19 +1808,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-0",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-px",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
+   "d": "Zero spacing: resets padding, margin or a gap to none.",
    "m": {
     "base": [
      "",
@@ -1915,7 +1820,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-0-5",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "2px: focus-ring offset and tight inline gaps between icon and label.",
    "m": {
     "base": [
      "",
@@ -1927,7 +1832,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-1",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "4px: tightest gap inside controls and between icon and text.",
    "m": {
     "base": [
      "",
@@ -1939,7 +1844,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-1-5",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "6px: compact inline gap between metadata and controls (density gap-inline).",
    "m": {
     "base": [
      "",
@@ -1951,7 +1856,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-2",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "8px: base control gap and compact padding (density gap-control).",
    "m": {
     "base": [
      "",
@@ -1963,7 +1868,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-2-5",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "10px: horizontal padding for medium-density controls (density control-padding-x).",
    "m": {
     "base": [
      "",
@@ -1975,19 +1880,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-3",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-3-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
+   "d": "12px: default stack gap and control padding (density gap-stack and control-padding-x).",
    "m": {
     "base": [
      "",
@@ -1999,7 +1892,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-4",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "16px: field-group gap and card inset (density gap-field).",
    "m": {
     "base": [
      "",
@@ -2011,7 +1904,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-5",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "20px: roomier gap inside small clusters and tours.",
    "m": {
     "base": [
      "",
@@ -2023,7 +1916,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-6",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "24px: page-level gap between blocks (density gap-page).",
    "m": {
     "base": [
      "",
@@ -2035,7 +1928,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-7",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "28px: panel padding and navigation-rail spacing.",
    "m": {
     "base": [
      "",
@@ -2047,7 +1940,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-8",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm).",
    "m": {
     "base": [
      "",
@@ -2059,7 +1952,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-10",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "40px: medium control height and large block padding (density control-height-md).",
    "m": {
     "base": [
      "",
@@ -2071,7 +1964,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-11",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "44px: table and list row height (density row-height).",
    "m": {
     "base": [
      "",
@@ -2083,7 +1976,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-12",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "48px: large control height and section separation (density control-height-lg).",
    "m": {
     "base": [
      "",
@@ -2095,7 +1988,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-14",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "56px: minimum large control height and generous row spacing (density control-height-lg).",
    "m": {
     "base": [
      "",
@@ -2107,7 +2000,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-16",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "64px: major section separation and large page rhythm.",
    "m": {
     "base": [
      "",
@@ -2119,7 +2012,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-20",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "80px: large-screen section rhythm and navigation spacing.",
    "m": {
     "base": [
      "",
@@ -2131,7 +2024,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-24",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "96px: hero and major layout spacing.",
    "m": {
     "base": [
      "",
@@ -2143,7 +2036,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-space-32",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "128px: largest page rhythm step for wide layouts.",
    "m": {
     "base": [
      "",
@@ -2155,7 +2048,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-tracking-neg-0-01",
    "l": "primitive",
    "t": "dimension",
-   "d": "Letter spacing -0.01em (tight).",
+   "d": "Tight tracking (-0.01em) for large headings, stats and display type so big text does not loosen.",
    "m": {
     "base": [
      "",
@@ -2167,7 +2060,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-tracking-0",
    "l": "primitive",
    "t": "dimension",
-   "d": "Letter spacing 0 (normal).",
+   "d": "Normal tracking for body, inputs, links, code and most components.",
    "m": {
     "base": [
      "",
@@ -2179,7 +2072,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-tracking-0-02",
    "l": "primitive",
    "t": "dimension",
-   "d": "Letter spacing 0.02em.",
+   "d": "Slightly open tracking (0.02em) for small labels, buttons, h6 and badges.",
    "m": {
     "base": [
      "",
@@ -2191,19 +2084,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-tracking-0-08",
    "l": "primitive",
    "t": "dimension",
-   "d": "Letter spacing 0.08em (caps).",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-z-0",
-   "l": "primitive",
-   "t": "number",
-   "d": "Page content.",
+   "d": "Wide tracking (0.08em) for uppercase overline labels only.",
    "m": {
     "base": [
      "",
@@ -2215,7 +2096,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-z-10",
    "l": "primitive",
    "t": "number",
-   "d": "Content that overlaps its neighbours (sticky table column). Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table.",
+   "d": "Content that overlaps its neighbours: sticky table columns, active tabs and focused controls. Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table.",
    "m": {
     "base": [
      "",
@@ -2260,22 +2141,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1200",
-   "l": "primitive",
-   "t": "number",
-   "d": "Backdrop behind a modal layer.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-z-1300",
    "l": "primitive",
    "t": "number",
-   "d": "Dialogs and drawers. Used by bottom-sheet.",
+   "d": "Dialogs, drawers and bottom sheets. Used by bottom-sheet.",
    "m": {
     "base": [
      "",
@@ -2287,31 +2156,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-z-1400",
    "l": "primitive",
    "t": "number",
-   "d": "Popovers and menus: above dialogs so a menu inside a dialog is visible. Used by context-menu and tour.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-z-1500",
-   "l": "primitive",
-   "t": "number",
-   "d": "Toasts.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-z-1600",
-   "l": "primitive",
-   "t": "number",
-   "d": "Tooltips, always on top.",
+   "d": "Popovers and menus above dialogs so a menu inside a dialog is visible. Used by context-menu and tour.",
    "m": {
     "base": [
      "",
@@ -5812,18 +5657,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-density-space-px",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
-   "m": {
-    "base": [
-     "",
-     "space.px"
-    ]
-   }
-  },
-  {
    "v": "--atlas-density-space-0-5",
    "l": "semantic",
    "t": "dimension",
@@ -5892,18 +5725,6 @@ window.ATLAS_DATA = {
     "base": [
      "",
      "space.3"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-density-space-3-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
-   "m": {
-    "base": [
-     "",
-     "space.3-5"
     ]
    }
   },
@@ -6161,17 +5982,17 @@ window.ATLAS_DATA = {
   }
  ],
  "scaleDesc": {
-  "white": "Pure white.",
-  "black": "Pure black.",
+  "white": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills.",
+  "black": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
   "brand": "Primary colour palette of the Conventional (default) brand: the action colour, primary buttons, links and focus. Steps 50 to 950, base 700.",
   "accent": "Secondary colour palette of the Conventional (default) brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
   "jade": "Primary colour palette of the Islamic brand (Brand 2): jade green actions. Same steps and lightness spacing as Brand.",
   "gold": "Secondary colour palette of the Islamic brand (Brand 2): gold structure and navigation. Same steps and lightness spacing as Accent.",
-  "neutral": "Neutral. Grey for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
-  "error": "Error. Rust red.",
-  "success": "Success. Green.",
-  "warning": "Warning. Amber and tan.",
-  "info": "Info. Ice cyan."
+  "neutral": "Neutral. Grey for text, surfaces and borders. Steps 25 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
+  "error": "Error palette: destructive actions, invalid fields and danger status, from 100 light washes to 900 dark washes.",
+  "success": "Success palette: positive alerts, badges and icons, from 100 light washes to 900 dark washes.",
+  "warning": "Warning palette: caution alerts, highlights and pending state, from 100 light washes to 900 dark washes.",
+  "info": "Info palette: informational alerts, badges and icons, from 100 light washes to 900 dark washes."
  },
  "groups": [
   [
@@ -7244,7 +7065,7 @@ window.ATLAS_DATA = {
     {
      "id": "layers",
      "title": "Layers",
-     "lead": "One stacking token per level (`--atlas-z-0` to `--atlas-z-1600`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.",
+     "lead": "One stacking token per level (`--atlas-z-10` to `--atlas-z-1400`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.",
      "examples": [
       {
        "title": "Stacking order, lowest to highest",
@@ -38815,8 +38636,9 @@ window.ATLAS_DATA = {
    "total": 145,
    "cssSections": 122,
    "jsEnhancers": 75,
-   "primitiveTokens": 193,
-   "semanticTokens": 243
+   "primitiveTokens": 178,
+   "betaPrimitiveTokens": 25,
+   "semanticTokens": 241
   }
  },
  "brands": [
@@ -39039,6 +38861,11 @@ window.ATLAS_DATA = {
    "version": "1.30.1",
    "date": "2026-12-16",
    "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _custom/brands.json."
+  },
+  {
+   "version": "1.31.0",
+   "date": "2026-12-16",
+   "summary": "Primitive token audit: all 193 primitive tokens reviewed one by one (153 pass, 25 beta, 15 removed). Removed the duplicate color.neutral.0 and 14 unused tokens (easing.accelerate, font.size.40, leading.28, five opacity state-layer tokens, space.px, space.3-5, z.0, z.1200, z.1500, z.1600) plus the orphaned density.space.px and density.space.3-5 semantic tokens. Wired border.width.none into 59 border:0 declarations and easing.linear into 10 spinner, progress and skeleton animations. Every primitive now has a use-based definition; 25 unreached palette/brand/breakpoint/radius tokens carry $extensions.atlas.status = \"beta\" and are labelled Beta in the live and generated token tables. The build now counts beta primitives and rejects a primitive with no description. Audit record: _core/docs/primitive-audit.md, linked from tokens.md."
   }
  ],
  "colorPalettes": {
