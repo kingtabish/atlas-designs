@@ -5576,6 +5576,22 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-color-border-focus-on-inverse",
+   "l": "semantic",
+   "t": "color",
+   "d": "Focus ring on an inverse surface in both themes.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.brand.300"
+    ],
+    "theme:dark": [
+     "",
+     "color.brand.800"
+    ]
+   }
+  },
+  {
    "v": "--atlas-color-border-focus-inverse",
    "l": "semantic",
    "t": "color",
@@ -6116,6 +6132,150 @@ window.ATLAS_DATA = {
     "theme:dark": [
      "",
      "color.moon.300"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-bg",
+   "l": "semantic",
+   "t": "color",
+   "d": "Solid button on an inverse surface.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.white"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.1000"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-bg-hover",
+   "l": "semantic",
+   "t": "color",
+   "d": "",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.100"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.800"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-bg-active",
+   "l": "semantic",
+   "t": "color",
+   "d": "",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.200"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.700"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-text",
+   "l": "semantic",
+   "t": "color",
+   "d": "Text on the inverse button.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.950"
+    ],
+    "theme:dark": [
+     "",
+     "color.white"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-ghost-text",
+   "l": "semantic",
+   "t": "color",
+   "d": "Ghost / text button on an inverse surface.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.white"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.1050"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-ghost-bg-hover",
+   "l": "semantic",
+   "t": "color",
+   "d": "",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.900"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.100"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-ghost-bg-active",
+   "l": "semantic",
+   "t": "color",
+   "d": "",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.800"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.200"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-disabled-bg",
+   "l": "semantic",
+   "t": "color",
+   "d": "Disabled button on an inverse surface.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.900"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.200"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-action-inverse-disabled-text",
+   "l": "semantic",
+   "t": "color",
+   "d": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.moon.400"
+    ],
+    "theme:dark": [
+     "",
+     "color.moon.600"
     ]
    }
   },
@@ -9344,6 +9504,61 @@ window.ATLAS_DATA = {
     "fg": "color.action.disabled.text",
     "bg": "color.action.disabled.bg",
     "min": 3
+   },
+   {
+    "fg": "color.action.inverse.text",
+    "bg": "color.action.inverse.bg",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse.text",
+    "bg": "color.action.inverse.bg-hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse.text",
+    "bg": "color.action.inverse.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse-ghost.text",
+    "bg": "color.bg.inverse",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse-ghost.text",
+    "bg": "color.action.inverse-ghost.bg-hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse-ghost.text",
+    "bg": "color.action.inverse-ghost.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.inverse-disabled.text",
+    "bg": "color.action.inverse-disabled.bg",
+    "min": 3
+   },
+   {
+    "fg": "color.action.inverse-disabled.text",
+    "bg": "color.bg.inverse",
+    "min": 3
+   },
+   {
+    "fg": "color.border.focus-on-inverse",
+    "bg": "color.bg.inverse",
+    "min": 3
+   },
+   {
+    "fg": "color.text.inverse-secondary",
+    "bg": "color.bg.inverse",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.link-inverse",
+    "bg": "color.bg.inverse",
+    "min": 4.5
    }
   ],
   "pages": {
@@ -11075,7 +11290,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "button",
    "jsEnhancer": null,
-   "description": "Action button with primary, secondary, ghost, danger and link looks, three sizes and a loading state.",
+   "description": "Action button with primary, secondary, ghost, danger, link, inverse and ghost-inverse looks, three sizes and a loading state.",
    "native": "button (type=button, submit, reset)",
    "js": "none",
    "anatomy": [
@@ -11098,7 +11313,9 @@ window.ATLAS_DATA = {
      "secondary",
      "ghost",
      "danger",
-     "link"
+     "link",
+     "inverse",
+     "ghost-inverse"
     ],
     "data-size": [
      "sm",
@@ -11143,6 +11360,15 @@ window.ATLAS_DATA = {
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
+    "--atlas-color-action-inverse-bg",
+    "--atlas-color-action-inverse-bg-active",
+    "--atlas-color-action-inverse-bg-hover",
+    "--atlas-color-action-inverse-disabled-bg",
+    "--atlas-color-action-inverse-disabled-text",
+    "--atlas-color-action-inverse-ghost-bg-active",
+    "--atlas-color-action-inverse-ghost-bg-hover",
+    "--atlas-color-action-inverse-ghost-text",
+    "--atlas-color-action-inverse-text",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
     "--atlas-color-action-primary-bg-hover",
@@ -11153,6 +11379,7 @@ window.ATLAS_DATA = {
     "--atlas-color-action-secondary-border",
     "--atlas-color-action-secondary-text",
     "--atlas-color-bg-disabled",
+    "--atlas-color-border-focus-on-inverse",
     "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
     "--atlas-color-text-link",
@@ -11200,7 +11427,8 @@ window.ATLAS_DATA = {
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
      "Always set type.",
-     "aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler."
+     "aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler.",
+     "inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token"
     ]
    },
    "keyboard": [
@@ -11238,6 +11466,14 @@ window.ATLAS_DATA = {
     {
      "title": "Form actions: submit, reset and a hidden value",
      "html": "<form class=\"atlas-stack\" action=\"#\" method=\"post\" aria-label=\"Add beneficiary\">\n  <input type=\"hidden\" name=\"request-id\" value=\"b7f3c2\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"fa1\">Beneficiary name</label><input class=\"atlas-text-field\" id=\"fa1\" name=\"beneficiary\" autocomplete=\"off\"></div>\n  <div class=\"atlas-button-group\" data-block data-align=\"end\" role=\"group\" aria-label=\"Form actions\">\n    <button type=\"reset\" class=\"atlas-button\" data-variant=\"ghost\">Clear</button>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Save draft</button>\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Add beneficiary</button>\n  </div>\n</form>"
+    },
+    {
+     "title": "Inverse and ghost-inverse on an inverse band",
+     "html": "<div class=\"atlas-section\" data-surface=\"inverse\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"3\">\n      <p class=\"atlas-type-body-sm\">Hover steps the fill, pressing steps it again; Tab shows the focus ring in the inverse colour.</p>\n      <div class=\"atlas-cluster\" data-gap=\"3\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Open an account</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Compare plans</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\" disabled>Unavailable</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\" disabled>Unavailable</button>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Inverse pair in Arabic, right to left, on an inverse band",
+     "html": "<div class=\"atlas-section\" data-surface=\"inverse\" dir=\"rtl\" lang=\"ar\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-cluster\" data-gap=\"3\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">افتح حساب</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">قارن الخطط</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\" disabled>غير متاح</button>\n    </div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
@@ -11264,7 +11500,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "data-variant picks the look, data-size picks sm|md|lg",
      "Loading: aria-busy=\"true\" plus aria-disabled=\"true\"",
-     "No modifier classes, only data attributes"
+     "No modifier classes, only data attributes",
+     "On an inverse surface use data-variant=\"inverse\" and \"ghost-inverse\""
     ],
     "whenToUse": "Any action: submit, save, open a dialog.",
     "whenNotToUse": "Navigation to another page (use link).",
@@ -23476,7 +23713,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "navbar",
    "jsEnhancer": "navbar",
-   "description": "Site header with links, per-item disclosure submenus and a mobile toggle. Disclosure navigation, never ARIA menu roles.",
+   "description": "Site header with links, per-item disclosure submenus, a megamenu panel and a mobile drawer with nested groups. Disclosure navigation, never ARIA menu roles.",
    "native": "header > nav (APG Disclosure Navigation)",
    "js": "progressive",
    "anatomy": [
@@ -23527,6 +23764,102 @@ window.ATLAS_DATA = {
      "selector": ".atlas-navbar__actions",
      "required": false,
      "el": "div"
+    },
+    {
+     "part": "megamenu",
+     "selector": ".atlas-navbar__megamenu",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "megamenu-grid",
+     "selector": ".atlas-navbar__megamenu-grid",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "megamenu-heading",
+     "selector": ".atlas-navbar__megamenu-heading",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "megamenu-list",
+     "selector": ".atlas-navbar__megamenu-list",
+     "required": false,
+     "el": "ul"
+    },
+    {
+     "part": "megamenu-item",
+     "selector": ".atlas-navbar__megamenu-item",
+     "required": false,
+     "el": "li"
+    },
+    {
+     "part": "megamenu-title",
+     "selector": ".atlas-navbar__megamenu-title",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "megamenu-desc",
+     "selector": ".atlas-navbar__megamenu-desc",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "megamenu-footer",
+     "selector": ".atlas-navbar__megamenu-footer",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "megamenu-all",
+     "selector": ".atlas-navbar__megamenu-all",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "drawer",
+     "selector": ".atlas-navbar__drawer",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "drawer-list",
+     "selector": ".atlas-navbar__drawer-list",
+     "required": false,
+     "el": "ul"
+    },
+    {
+     "part": "drawer-link",
+     "selector": ".atlas-navbar__drawer-link",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "drawer-trigger",
+     "selector": ".atlas-navbar__drawer-trigger",
+     "required": false,
+     "el": "button"
+    },
+    {
+     "part": "drawer-sub",
+     "selector": ".atlas-navbar__drawer-sub",
+     "required": false,
+     "el": "ul"
+    },
+    {
+     "part": "drawer-sublabel",
+     "selector": ".atlas-navbar__drawer-sublabel",
+     "required": false,
+     "el": "li"
+    },
+    {
+     "part": "drawer-sublink",
+     "selector": ".atlas-navbar__drawer-sublink",
+     "required": false,
+     "el": "a"
     }
    ],
    "variants": {
@@ -23542,6 +23875,18 @@ window.ATLAS_DATA = {
     {
      "name": "expanded",
      "how": "[aria-expanded=true]"
+    },
+    {
+     "name": "megamenu open",
+     "how": ".atlas-navbar__megamenu:not([hidden])"
+    },
+    {
+     "name": "drawer open",
+     "how": "[aria-expanded=true] shows .atlas-navbar__drawer:not([hidden])"
+    },
+    {
+     "name": "drawer group open",
+     "how": ".atlas-navbar__drawer-trigger[aria-expanded=true] shows .atlas-navbar__drawer-sub:not([hidden])"
     }
    ],
    "tokens": [
@@ -23550,22 +23895,43 @@ window.ATLAS_DATA = {
     "--atlas-border-width-thin",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-nav",
+    "--atlas-color-bg-nav-hover",
+    "--atlas-color-bg-nav-selected",
     "--atlas-color-bg-selected",
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
     "--atlas-color-border-focus-inverse",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
+    "--atlas-color-text-link",
+    "--atlas-color-text-link-hover",
     "--atlas-color-text-on-nav",
     "--atlas-color-text-on-nav-muted",
     "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
     "--atlas-density-control-height-md",
     "--atlas-density-gap-control",
+    "--atlas-density-space-0-5",
+    "--atlas-density-space-1",
+    "--atlas-density-space-2",
+    "--atlas-density-space-3",
+    "--atlas-density-space-4",
+    "--atlas-density-space-5",
+    "--atlas-density-space-6",
+    "--atlas-density-space-8",
+    "--atlas-easing-standard",
     "--atlas-elevation-3",
+    "--atlas-layer-dropdown",
     "--atlas-layout-sticky-offset",
+    "--atlas-motion-duration-quick",
     "--atlas-radius-lg",
     "--atlas-radius-md",
     "--atlas-size-caret-offset",
     "--atlas-size-caret-size",
+    "--atlas-size-container-lg",
+    "--atlas-size-container-md",
+    "--atlas-size-container-sm",
     "--atlas-size-container-xl",
     "--atlas-size-hit-target",
     "--atlas-size-icon-md",
@@ -23577,6 +23943,11 @@ window.ATLAS_DATA = {
     "--atlas-space-4",
     "--atlas-text-body-line-height",
     "--atlas-text-body-size",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size",
+    "--atlas-text-overline-line-height",
+    "--atlas-text-overline-size",
+    "--atlas-text-overline-tracking",
     "--atlas-z-sticky"
    ],
    "a11y": {
@@ -23586,10 +23957,10 @@ window.ATLAS_DATA = {
      "navigation"
     ],
     "aria": [
-     "aria-label",
-     "aria-expanded",
      "aria-controls",
-     "aria-current"
+     "aria-current",
+     "aria-expanded",
+     "aria-label"
     ],
     "wcag": [
      "2.1.1",
@@ -23603,23 +23974,30 @@ window.ATLAS_DATA = {
     "minTarget": "24px (44px on coarse pointers below 48rem)",
     "notes": [
      "No role=menu: site navigation is a list of links with disclosure buttons",
+     "Megamenu and drawer groups are disclosure buttons with aria-expanded and aria-controls; their panels carry hidden when closed",
+     "Hover-intent opens the megamenu on fine pointers only; keyboard and touch use click, Enter or Space",
+     "Escape closes an open megamenu or drawer group and returns focus to its trigger; clicking outside closes it",
      "Sticky variant publishes --atlas-layout-sticky-offset on <html> for scroll-padding (2.4.11)",
      "Help link slot: data-slot=\"help\" in the actions area keeps the same relative order across pages (3.2.6)",
-     "Below 48rem the nav collapses only when JS is ready"
+     "Below 48rem the nav collapses only when JS is ready; a drawer panel takes over when the toggle points at it"
     ]
    },
    "keyboard": [
     {
      "keys": "Enter / Space",
-     "action": "Toggle submenu or mobile menu"
+     "action": "Toggle submenu, megamenu or drawer group"
     },
     {
      "keys": "Escape",
-     "action": "Close open submenu or mobile menu, focus returns to its button"
+     "action": "Close open submenu, megamenu or mobile menu; focus returns to its button"
     },
     {
      "keys": "Tab",
-     "action": "Natural order; closes submenu when focus leaves"
+     "action": "Natural order; closes a panel when focus leaves it"
+    },
+    {
+     "keys": "None",
+     "action": "Hover-intent never takes over keyboard focus; the same panels open by click, Enter or Space"
     }
    ],
    "events": [
@@ -23644,6 +24022,18 @@ window.ATLAS_DATA = {
     {
      "title": "Two submenus, not sticky, actions at the end",
      "html": "<p class=\"atlas-field__hint\">Each submenu opens from its own disclosure button, never an ARIA menu. Without data-sticky the header scrolls away.</p>\n<header class=\"atlas-navbar\">\n  <div class=\"atlas-navbar__inner\">\n    <a class=\"atlas-navbar__brand\" href=\"#home\">Atlas</a>\n    <button type=\"button\" class=\"atlas-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"nav-shop\" aria-label=\"Menu\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 6h14M3 10h14M3 14h14\"/></svg></button>\n    <nav id=\"nav-shop\" class=\"atlas-navbar__nav\" aria-label=\"Shop\">\n      <ul class=\"atlas-navbar__list\" role=\"list\">\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#new\" aria-current=\"page\">New in</a></li>\n        <li class=\"atlas-navbar__item\">\n          <button type=\"button\" class=\"atlas-navbar__link\" aria-expanded=\"false\" aria-controls=\"nav-women\">Women</button>\n          <ul id=\"nav-women\" class=\"atlas-navbar__submenu\" role=\"list\" hidden>\n            <li><a class=\"atlas-navbar__link\" href=\"#coats\">Coats</a></li>\n            <li><a class=\"atlas-navbar__link\" href=\"#knitwear\">Knitwear</a></li>\n          </ul>\n        </li>\n        <li class=\"atlas-navbar__item\">\n          <button type=\"button\" class=\"atlas-navbar__link\" aria-expanded=\"false\" aria-controls=\"nav-men\">Men</button>\n          <ul id=\"nav-men\" class=\"atlas-navbar__submenu\" role=\"list\" hidden>\n            <li><a class=\"atlas-navbar__link\" href=\"#shirts\">Shirts</a></li>\n            <li><a class=\"atlas-navbar__link\" href=\"#trousers\">Trousers</a></li>\n          </ul>\n        </li>\n      </ul>\n    </nav>\n    <div class=\"atlas-navbar__actions\"><a class=\"atlas-navbar__link\" href=\"#bag\">Bag (2)</a></div>\n  </div>\n</header>"
+    },
+    {
+     "title": "Megamenu with three groups and a footer link",
+     "html": "<header class=\"atlas-navbar\">\n  <div class=\"atlas-navbar__inner\">\n    <a class=\"atlas-navbar__brand\" href=\"#home\">Atlas</a>\n    <button type=\"button\" class=\"atlas-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"nav-mega-main\" aria-label=\"Menu\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 6h14M3 10h14M3 14h14\"/></svg></button>\n    <nav id=\"nav-mega-main\" class=\"atlas-navbar__nav\" aria-label=\"Main\">\n      <ul class=\"atlas-navbar__list\" role=\"list\">\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#personal\">Personal</a></li>\n        <li class=\"atlas-navbar__item\">\n          <button type=\"button\" class=\"atlas-navbar__link\" aria-expanded=\"false\" aria-controls=\"nav-mega-solutions\">Solutions</button>\n          <div id=\"nav-mega-solutions\" class=\"atlas-navbar__megamenu\" hidden>\n            <div class=\"atlas-navbar__megamenu-grid\">\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">Banking</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#accounts\">Accounts</a><p class=\"atlas-navbar__megamenu-desc\">Current and savings accounts for every stage.</p></li>\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#cards\">Cards</a><p class=\"atlas-navbar__megamenu-desc\">Spend controls and rewards built in.</p></li>\n                </ul>\n              </div>\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">Payments</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#transfers\">Transfers</a><p class=\"atlas-navbar__megamenu-desc\">Send money locally and across borders.</p></li>\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#invoices\">Invoices</a><p class=\"atlas-navbar__megamenu-desc\">Create, send and track a bill.</p></li>\n                </ul>\n              </div>\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">Grow</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#lending\">Lending</a><p class=\"atlas-navbar__megamenu-desc\">Working capital and term loans.</p></li>\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#insights\">Insights</a><p class=\"atlas-navbar__megamenu-desc\">Cash-flow reports and forecasts.</p></li>\n                </ul>\n              </div>\n            </div>\n            <div class=\"atlas-navbar__megamenu-footer\"><a class=\"atlas-navbar__megamenu-all\" href=\"#solutions\">View all solutions</a></div>\n          </div>\n        </li>\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#support\">Support</a></li>\n      </ul>\n    </nav>\n    <div class=\"atlas-navbar__actions\"><a class=\"atlas-navbar__link\" href=\"#signin\">Sign in</a></div>\n  </div>\n</header>"
+    },
+    {
+     "title": "Mobile drawer with nested groups",
+     "html": "<header class=\"atlas-navbar\">\n  <div class=\"atlas-navbar__inner\">\n    <a class=\"atlas-navbar__brand\" href=\"#home\">Atlas</a>\n    <button type=\"button\" class=\"atlas-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"nav-drawer-panel\" aria-label=\"Menu\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 6h14M3 10h14M3 14h14\"/></svg></button>\n    <nav class=\"atlas-navbar__nav\" aria-label=\"Main\">\n      <ul class=\"atlas-navbar__list\" role=\"list\">\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#personal\" aria-current=\"page\">Personal</a></li>\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#business\">Business</a></li>\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#support\">Support</a></li>\n      </ul>\n    </nav>\n    <div class=\"atlas-navbar__actions\"><a class=\"atlas-navbar__link\" href=\"#signin\">Sign in</a></div>\n    <div id=\"nav-drawer-panel\" class=\"atlas-navbar__drawer\" hidden>\n      <ul class=\"atlas-navbar__drawer-list\" role=\"list\">\n        <li><a class=\"atlas-navbar__drawer-link\" href=\"#personal\" aria-current=\"page\">Personal</a></li>\n        <li>\n          <button type=\"button\" class=\"atlas-navbar__drawer-trigger\" aria-expanded=\"false\" aria-controls=\"nav-drawer-banking\">Banking</button>\n          <ul id=\"nav-drawer-banking\" class=\"atlas-navbar__drawer-sub\" role=\"list\" hidden>\n            <li class=\"atlas-navbar__drawer-sublabel\">Everyday</li>\n            <li><a class=\"atlas-navbar__drawer-sublink\" href=\"#accounts\">Accounts</a></li>\n            <li><a class=\"atlas-navbar__drawer-sublink\" href=\"#cards\">Cards</a></li>\n            <li class=\"atlas-navbar__drawer-sublabel\">Borrowing</li>\n            <li><a class=\"atlas-navbar__drawer-sublink\" href=\"#loans\">Loans</a></li>\n          </ul>\n        </li>\n        <li>\n          <button type=\"button\" class=\"atlas-navbar__drawer-trigger\" aria-expanded=\"false\" aria-controls=\"nav-drawer-company\">Company</button>\n          <ul id=\"nav-drawer-company\" class=\"atlas-navbar__drawer-sub\" role=\"list\" hidden>\n            <li class=\"atlas-navbar__drawer-sublabel\">About</li>\n            <li><a class=\"atlas-navbar__drawer-sublink\" href=\"#about\">About us</a></li>\n            <li><a class=\"atlas-navbar__drawer-sublink\" href=\"#careers\">Careers</a></li>\n          </ul>\n        </li>\n        <li><a class=\"atlas-navbar__drawer-link\" href=\"#support\">Support</a></li>\n      </ul>\n    </div>\n  </div>\n</header>"
+    },
+    {
+     "title": "Megamenu in Arabic, right to left",
+     "html": "<header class=\"atlas-navbar\" dir=\"rtl\" lang=\"ar\">\n  <div class=\"atlas-navbar__inner\">\n    <a class=\"atlas-navbar__brand\" href=\"#home\">أطلس</a>\n    <button type=\"button\" class=\"atlas-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"nav-ar-main\" aria-label=\"القائمة\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 6h14M3 10h14M3 14h14\"/></svg></button>\n    <nav id=\"nav-ar-main\" class=\"atlas-navbar__nav\" aria-label=\"الرئيسية\">\n      <ul class=\"atlas-navbar__list\" role=\"list\">\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#home\">الرئيسية</a></li>\n        <li class=\"atlas-navbar__item\">\n          <button type=\"button\" class=\"atlas-navbar__link\" aria-expanded=\"false\" aria-controls=\"nav-ar-mega\">الحلول</button>\n          <div id=\"nav-ar-mega\" class=\"atlas-navbar__megamenu\" hidden>\n            <div class=\"atlas-navbar__megamenu-grid\">\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">الأعمال</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#accounts\">الحسابات</a><p class=\"atlas-navbar__megamenu-desc\">حسابات جارية وتوفير للشركات.</p></li>\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#payments\">المدفوعات</a><p class=\"atlas-navbar__megamenu-desc\">تحويلات محلية ودولية.</p></li>\n                </ul>\n              </div>\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">الأفراد</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#personal-ar\">الحساب الشخصي</a><p class=\"atlas-navbar__megamenu-desc\">إدارة المال اليومية بسهولة.</p></li>\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#cards-ar\">البطاقات</a><p class=\"atlas-navbar__megamenu-desc\">بطاقات مدى وائتمان.</p></li>\n                </ul>\n              </div>\n              <div>\n                <p class=\"atlas-navbar__megamenu-heading\">التوسع</p>\n                <ul class=\"atlas-navbar__megamenu-list\" role=\"list\">\n                  <li class=\"atlas-navbar__megamenu-item\"><a class=\"atlas-navbar__megamenu-title\" href=\"#lending\">التمويل</a><p class=\"atlas-navbar__megamenu-desc\">رأس مال عامل وقروض لأجل.</p></li>\n                </ul>\n              </div>\n            </div>\n            <div class=\"atlas-navbar__megamenu-footer\"><a class=\"atlas-navbar__megamenu-all\" href=\"#solutions\">كل الحلول</a></div>\n          </div>\n        </li>\n        <li class=\"atlas-navbar__item\"><a class=\"atlas-navbar__link\" href=\"#support\">الدعم</a></li>\n      </ul>\n    </nav>\n    <div class=\"atlas-navbar__actions\"><a class=\"atlas-navbar__link\" href=\"#signin\">دخول</a></div>\n  </div>\n</header>"
     }
    ],
    "doDont": {
@@ -23664,7 +24054,9 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "Sub-lists use button aria-expanded + aria-controls",
-     "Nav links are <a href>"
+     "Nav links are <a href>",
+     "Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id",
+     "Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls"
     ],
     "whenToUse": "Top-level site navigation.",
     "whenNotToUse": "Action lists (menu).",
@@ -29275,7 +29667,7 @@ window.ATLAS_DATA = {
    "type": "foundation",
    "cssSection": "Layout primitives",
    "jsEnhancer": null,
-   "description": "Intrinsic layout primitives: container, stack, cluster, grid, sidebar-layout, switcher, cover, center, frame, box. Spacing via data-gap / data-pad.",
+   "description": "Intrinsic layout primitives: container, stack, cluster, grid, sidebar-layout, switcher, cover, center, frame, box and section. Spacing via data-gap / data-pad; section bands via data-surface.",
    "native": "div",
    "js": "none",
    "anatomy": [
@@ -29328,6 +29720,30 @@ window.ATLAS_DATA = {
      "part": "box",
      "selector": ".atlas-box",
      "required": false
+    },
+    {
+     "part": "section",
+     "selector": ".atlas-section",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "section-head",
+     "selector": ".atlas-section__head",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "section-title",
+     "selector": ".atlas-section__title",
+     "required": false,
+     "el": "h2"
+    },
+    {
+     "part": "section-desc",
+     "selector": ".atlas-section__desc",
+     "required": false,
+     "el": "p"
     }
    ],
    "variants": {
@@ -29384,15 +29800,35 @@ window.ATLAS_DATA = {
      "center",
      "end",
      "between"
+    ],
+    "data-surface": [
+     "subtle",
+     "inverse"
     ]
    },
    "tokens": [
+    "--atlas-color-bg-inverse",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-inverse-secondary",
+    "--atlas-color-text-link-inverse",
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-gap-section",
+    "--atlas-density-space-2",
     "--atlas-size-container-2xl",
     "--atlas-size-container-lg",
     "--atlas-size-container-md",
     "--atlas-size-container-prose",
     "--atlas-size-container-sm",
-    "--atlas-size-container-xl"
+    "--atlas-size-container-xl",
+    "--atlas-text-body-lg-line-height",
+    "--atlas-text-body-lg-size",
+    "--atlas-text-h2-family",
+    "--atlas-text-h2-line-height",
+    "--atlas-text-h2-size",
+    "--atlas-text-h2-tracking"
    ],
    "a11y": {
     "pattern": "Presentational layout",
@@ -29418,13 +29854,14 @@ window.ATLAS_DATA = {
    ],
    "api": {
     "attributes": [
-     "data-gap",
-     "data-pad",
-     "data-cols",
-     "data-size",
-     "data-side",
      "data-align",
-     "data-justify"
+     "data-cols",
+     "data-gap",
+     "data-justify",
+     "data-pad",
+     "data-side",
+     "data-size",
+     "data-surface"
     ],
     "cssHooks": [
      "--atlas-gap",
@@ -29451,7 +29888,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "Prefer layout primitives over custom flex/grid CSS",
      "data-gap takes a space-token step",
-     "grid auto-fits columns of --atlas-grid-min"
+     "grid auto-fits columns of --atlas-grid-min",
+     "section uses data-surface=\"subtle\" or \"inverse\" for a full-bleed band; put .atlas-container inside it"
     ],
     "whenToUse": "Arrange components without bespoke CSS.",
     "whenNotToUse": "Components that already arrange their own parts (cards, tables, forms): use them as they are.",
@@ -29499,6 +29937,14 @@ window.ATLAS_DATA = {
     {
      "title": "Grid placement: spans and dense packing (data-span, data-row-span, data-flow)",
      "html": "<div class=\"atlas-grid\" data-cols=\"4\" data-flow=\"dense\" data-gap=\"3\">\n  <div class=\"atlas-box ds-box\" data-span=\"2\">Balance (span 2)</div>\n  <div class=\"atlas-box ds-box\" data-row-span=\"2\">Alerts (2 rows)</div>\n  <div class=\"atlas-box ds-box\">Cards</div>\n  <div class=\"atlas-box ds-box\">Loans</div>\n  <div class=\"atlas-box ds-box\">Deposits</div>\n  <div class=\"atlas-box ds-box\" data-span=\"full\">Recent transactions (full width)</div>\n</div>"
+    },
+    {
+     "title": "Section: head, title, description and banded surfaces",
+     "html": "<div class=\"atlas-stack\" data-gap=\"0\">\n  <section class=\"atlas-section\" aria-labelledby=\"lay-sec-1\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-1\">Built for everyday banking</h2>\n        <p class=\"atlas-section__desc\">Every section carries its own head, so the title and its description line up the same way across a page.</p>\n      </div>\n      <p class=\"atlas-type-body\">Content goes in the container under the head.</p>\n    </div>\n  </section>\n  <section class=\"atlas-section\" data-surface=\"subtle\" aria-labelledby=\"lay-sec-2\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-2\">A subtle band</h2>\n        <p class=\"atlas-section__desc\">data-surface=\"subtle\" separates neighbouring sections without a heavy rule.</p>\n      </div>\n    </div>\n  </section>\n  <section class=\"atlas-section\" data-surface=\"inverse\" aria-labelledby=\"lay-sec-3\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-3\">An inverse band</h2>\n        <p class=\"atlas-section__desc\">Text and links switch to inverse tokens automatically.</p>\n      </div>\n      <p class=\"atlas-type-body\"><a href=\"#lay-more\">Learn more</a></p>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "Section in Arabic, right to left, on an inverse band",
+     "html": "<section class=\"atlas-section\" data-surface=\"inverse\" dir=\"rtl\" lang=\"ar\" aria-labelledby=\"lay-ar-1\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-section__head\">\n      <h2 class=\"atlas-section__title\" id=\"lay-ar-1\">قسم بصري جديد</h2>\n      <p class=\"atlas-section__desc\">يعرض هذا القسم عنواناً ووصفاً على سطح معكوس، مع محاذاة من اليمين إلى اليسار.</p>\n    </div>\n  </div>\n</section>"
     }
    ],
    "states": [
@@ -29869,7 +30315,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "page-header",
    "jsEnhancer": null,
-   "description": "Header at the top of main: breadcrumb, the page h1, description and actions.",
+   "description": "Header at the top of main: breadcrumb, optional eyebrow, the page h1, description and actions, with a display size for marketing pages.",
    "native": "header",
    "js": "none",
    "anatomy": [
@@ -29877,6 +30323,12 @@ window.ATLAS_DATA = {
      "part": "root",
      "selector": ".atlas-page-header",
      "required": true
+    },
+    {
+     "part": "eyebrow",
+     "selector": ".atlas-page-header__eyebrow",
+     "required": false,
+     "el": "p"
     },
     {
      "part": "breadcrumb",
@@ -29902,6 +30354,9 @@ window.ATLAS_DATA = {
    "variants": {
     "data-borderless": [
      "present"
+    ],
+    "data-size": [
+     "display"
     ]
    },
    "doDont": {
@@ -29928,6 +30383,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-width-thin",
     "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
+    "--atlas-color-text-inverse",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-density-gap-control",
@@ -29937,10 +30394,20 @@ window.ATLAS_DATA = {
     "--atlas-space-1",
     "--atlas-space-2",
     "--atlas-space-4",
+    "--atlas-text-body-lg-line-height",
+    "--atlas-text-body-lg-size",
     "--atlas-text-body-sm-size",
+    "--atlas-text-display-family",
+    "--atlas-text-display-line-height",
+    "--atlas-text-display-size",
+    "--atlas-text-display-tracking",
     "--atlas-text-h2-line-height",
     "--atlas-text-h2-size",
-    "--atlas-text-h2-tracking"
+    "--atlas-text-h2-tracking",
+    "--atlas-text-overline-family",
+    "--atlas-text-overline-line-height",
+    "--atlas-text-overline-size",
+    "--atlas-text-overline-tracking"
    ],
    "a11y": {
     "pattern": "Header inside main",
@@ -29985,6 +30452,14 @@ window.ATLAS_DATA = {
     {
      "title": "Title only",
      "html": "<header class=\"atlas-page-header\">\n    \n    <h2 class=\"atlas-page-header__title\">Settings</h2>\n    \n    \n  </header>"
+    },
+    {
+     "title": "Eyebrow, display title and marketing actions",
+     "html": "<header class=\"atlas-page-header\" data-size=\"display\" data-borderless>\n  <p class=\"atlas-page-header__eyebrow\">Business banking</p>\n  <h1 class=\"atlas-page-header__title\">Banking that moves at the speed of your business</h1>\n  <p class=\"atlas-page-header__description\">Accounts, payments and lending in one place, with the controls a growing company needs.</p>\n  <div class=\"atlas-page-header__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Open an account</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Talk to sales</button></div>\n</header>"
+    },
+    {
+     "title": "Display header in Arabic, right to left",
+     "html": "<header class=\"atlas-page-header\" data-size=\"display\" data-borderless dir=\"rtl\" lang=\"ar\">\n  <p class=\"atlas-page-header__eyebrow\">الخدمات المصرفية للأعمال</p>\n  <h1 class=\"atlas-page-header__title\">مصرفية تتحرك بسرعة أعمالك</h1>\n  <p class=\"atlas-page-header__description\">حسابات ومدفوعات وتمويل في مكان واحد، مع الرقابة التي تحتاجها الشركة النامية.</p>\n  <div class=\"atlas-page-header__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">افتح حساب</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">تحدث إلى المبيعات</button></div>\n</header>"
     }
    ],
    "states": [
@@ -29992,6 +30467,9 @@ window.ATLAS_DATA = {
      "name": "none",
      "how": "static: the header never changes; the actions inside keep their own states"
     }
+   ],
+   "sizes": [
+    "display"
    ]
   },
   {
@@ -33497,6 +33975,489 @@ window.ATLAS_DATA = {
    ]
   },
   {
+   "name": "utility-bar",
+   "status": "stable",
+   "since": "1.19.0",
+   "group": "overlays",
+   "type": "component",
+   "cssSection": "utility-bar",
+   "jsEnhancer": null,
+   "js": "none",
+   "description": "Slim top strip above the navbar for a phone or email and a short note, on the inverse surface.",
+   "native": "div",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-utility-bar",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "inner",
+     "selector": ".atlas-utility-bar__inner",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "note",
+     "selector": ".atlas-utility-bar__note",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "links",
+     "selector": ".atlas-utility-bar__links",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "link",
+     "selector": ".atlas-utility-bar__link",
+     "required": false,
+     "el": "a"
+    }
+   ],
+   "variants": {
+    "none": [
+     "one look: a slim inverse strip above the navbar"
+    ]
+   },
+   "states": [
+    {
+     "name": "link hover",
+     "how": ".atlas-utility-bar__link:hover"
+    },
+    {
+     "name": "focus",
+     "how": ".atlas-utility-bar :focus-visible"
+    }
+   ],
+   "tokens": [
+    "--atlas-color-bg-inverse",
+    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-inverse-secondary",
+    "--atlas-density-space-1",
+    "--atlas-density-space-4",
+    "--atlas-size-container-xl",
+    "--atlas-size-hit-target",
+    "--atlas-size-min-target",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "a11y": {
+    "pattern": "Slim utility strip",
+    "roles": [
+     "none (plain container)"
+    ],
+    "aria": [
+     "aria-label on the links group when it is a nav"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "1.4.11",
+     "2.4.7",
+     "2.5.8"
+    ],
+    "minTarget": "24px on links (44px on coarse pointers)",
+    "notes": [
+     "Use real tel: and mailto: values for the phone and email links",
+     "Text sits on an inverse surface; use the inverse button variants for actions inside it",
+     "Keep the note short: one line that adds context to the navigation"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves through the phone and email links in DOM order"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follow the focused link"
+    }
+   ],
+   "events": [],
+   "examples": [
+    {
+     "title": "Phone, email and a short note",
+     "html": "<div class=\"atlas-utility-bar\">\n  <div class=\"atlas-utility-bar__inner\">\n    <p class=\"atlas-utility-bar__note\">Support 24/7 for personal and business accounts</p>\n    <div class=\"atlas-utility-bar__links\">\n      <a class=\"atlas-utility-bar__link\" href=\"tel:+912261602000\"><bdi>+91 22 6160 2000</bdi></a>\n      <a class=\"atlas-utility-bar__link\" href=\"mailto:care@atlasbank.in\">care@atlasbank.in</a>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Arabic, right to left",
+     "html": "<div class=\"atlas-utility-bar\" dir=\"rtl\" lang=\"ar\">\n  <div class=\"atlas-utility-bar__inner\">\n    <p class=\"atlas-utility-bar__note\">دعم على مدار الساعة للحسابات الشخصية والتجارية</p>\n    <div class=\"atlas-utility-bar__links\">\n      <a class=\"atlas-utility-bar__link\" href=\"tel:+97144000000\"><bdi>+971 4 400 0000</bdi></a>\n      <a class=\"atlas-utility-bar__link\" href=\"mailto:care@atlasbank.ae\">care@atlasbank.ae</a>\n    </div>\n  </div>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Use real tel: and mailto: links",
+     "Keep it above the navbar and on the inverse surface"
+    ],
+    "dont": [
+     "Put a long notice here: use banner or alert",
+     "Use it for primary actions: use the navbar actions or cta-band"
+    ]
+   },
+   "related": [
+    "navbar",
+    "link",
+    "cta-band"
+   ],
+   "ai": {
+    "usageHints": [
+     "Place the utility-bar directly above the navbar",
+     "Links use .atlas-utility-bar__link"
+    ],
+    "whenToUse": "A slim contact and context strip at the very top of a marketing page.",
+    "whenNotToUse": "For dismissible messages (alert or banner)."
+   }
+  },
+  {
+   "name": "cta-band",
+   "status": "stable",
+   "since": "1.19.0",
+   "group": "data",
+   "type": "component",
+   "cssSection": "cta-band",
+   "jsEnhancer": null,
+   "js": "none",
+   "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
+   "native": "section",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-cta-band",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "inner",
+     "selector": ".atlas-cta-band__inner",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "content",
+     "selector": ".atlas-cta-band__content",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-cta-band__title",
+     "required": true,
+     "el": "h2"
+    },
+    {
+     "part": "text",
+     "selector": ".atlas-cta-band__text",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cta-band__actions",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "none": [
+     "one look: a full-bleed inverse band with two actions"
+    ]
+   },
+   "states": [
+    {
+     "name": "none",
+     "how": "static: the band never changes; the buttons inside keep their own states"
+    }
+   ],
+   "tokens": [
+    "--atlas-color-bg-inverse",
+    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-inverse-secondary",
+    "--atlas-density-gap-control",
+    "--atlas-density-space-12",
+    "--atlas-density-space-2",
+    "--atlas-density-space-6",
+    "--atlas-size-container-prose",
+    "--atlas-size-container-xl",
+    "--atlas-text-body-lg-line-height",
+    "--atlas-text-body-lg-size",
+    "--atlas-text-h2-family",
+    "--atlas-text-h2-line-height",
+    "--atlas-text-h2-size",
+    "--atlas-text-h2-tracking"
+   ],
+   "a11y": {
+    "pattern": "Section with a heading and actions",
+    "roles": [
+     "region (section with aria-labelledby)"
+    ],
+    "aria": [
+     "aria-labelledby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "1.4.11",
+     "2.4.3",
+     "2.5.8"
+    ],
+    "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+    "notes": [
+     "Use one heading for the band and one line of supporting text",
+     "Actions use the inverse and ghost-inverse button variants on this dark surface",
+     "Give the section an accessible name with aria-labelledby"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves to the actions in DOM order"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Activate the focused button"
+    }
+   ],
+   "events": [],
+   "examples": [
+    {
+     "title": "Heading, one line and two actions",
+     "html": "<section class=\"atlas-cta-band\" aria-labelledby=\"cta-en-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-en-title\">Ready to open your account?</h2>\n      <p class=\"atlas-cta-band__text\">Apply in minutes with your phone and ID; no branch visit needed.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Open an account</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Talk to us</button>\n    </div>\n  </div>\n</section>"
+    },
+    {
+     "title": "Arabic, right to left",
+     "html": "<section class=\"atlas-cta-band\" dir=\"rtl\" lang=\"ar\" aria-labelledby=\"cta-ar-title\">\n  <div class=\"atlas-cta-band__inner\">\n    <div class=\"atlas-cta-band__content\">\n      <h2 class=\"atlas-cta-band__title\" id=\"cta-ar-title\">جاهز لفتح حسابك؟</h2>\n      <p class=\"atlas-cta-band__text\">قدم طلبك في دقائق بهاتفك وهويتك، من دون زيارة الفرع.</p>\n    </div>\n    <div class=\"atlas-cta-band__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">افتح حساب</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">تحدث إلينا</button>\n    </div>\n  </div>\n</section>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Keep the text to one line",
+     "Use data-variant=\"inverse\" and \"ghost-inverse\" for the actions"
+    ],
+    "dont": [
+     "Put more than two actions in the band",
+     "Use the band as a page hero: use hero"
+    ]
+   },
+   "related": [
+    "button",
+    "layout",
+    "hero"
+   ],
+   "ai": {
+    "usageHints": [
+     "Place cta-band near the end of a marketing page",
+     "Wrap the band around .atlas-cta-band__inner; actions use inverse button variants"
+    ],
+    "whenToUse": "A closing call to action on a marketing page.",
+    "whenNotToUse": "The top of a page (hero) or a long notice (banner)."
+   }
+  },
+  {
+   "name": "hero",
+   "status": "stable",
+   "since": "1.19.0",
+   "group": "data",
+   "type": "component",
+   "cssSection": "hero",
+   "jsEnhancer": null,
+   "js": "none",
+   "description": "Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot.",
+   "native": "section",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-hero",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "inner",
+     "selector": ".atlas-hero__inner",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "content",
+     "selector": ".atlas-hero__content",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "overline",
+     "selector": ".atlas-hero__overline",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-hero__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "lead",
+     "selector": ".atlas-hero__lead",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-hero__actions",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "metrics",
+     "selector": ".atlas-hero__metrics",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "metric",
+     "selector": ".atlas-hero__metric",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "metric-value",
+     "selector": ".atlas-hero__metric-value",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "metric-label",
+     "selector": ".atlas-hero__metric-label",
+     "required": false,
+     "el": "span"
+    }
+   ],
+   "variants": {
+    "data-surface": [
+     "inverse"
+    ]
+   },
+   "states": [
+    {
+     "name": "none",
+     "how": "static: the hero never changes; the actions inside keep their own states"
+    }
+   ],
+   "tokens": [
+    "--atlas-color-bg-inverse",
+    "--atlas-color-bg-surface",
+    "--atlas-color-border-focus",
+    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-border-inverse-muted",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-inverse-secondary",
+    "--atlas-color-text-link-inverse",
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-gap-control",
+    "--atlas-density-space-0-5",
+    "--atlas-density-space-12",
+    "--atlas-density-space-2",
+    "--atlas-density-space-4",
+    "--atlas-density-space-8",
+    "--atlas-size-container-prose",
+    "--atlas-size-container-sm",
+    "--atlas-size-container-xl",
+    "--atlas-text-body-lg-line-height",
+    "--atlas-text-body-lg-size",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size",
+    "--atlas-text-display-family",
+    "--atlas-text-display-line-height",
+    "--atlas-text-display-size",
+    "--atlas-text-display-tracking",
+    "--atlas-text-overline-family",
+    "--atlas-text-overline-line-height",
+    "--atlas-text-overline-size",
+    "--atlas-text-overline-tracking",
+    "--atlas-text-stat-family",
+    "--atlas-text-stat-line-height",
+    "--atlas-text-stat-size",
+    "--atlas-text-stat-tracking"
+   ],
+   "a11y": {
+    "pattern": "Page hero with one h1",
+    "roles": [
+     "region (section with aria-labelledby)"
+    ],
+    "aria": [
+     "aria-labelledby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "1.4.10",
+     "1.4.11",
+     "2.4.6",
+     "2.5.8"
+    ],
+    "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+    "notes": [
+     "One h1 per page: the hero title is the page heading",
+     "The overline is supporting text above the title, not a heading",
+     "Metrics are text labels and values, not images",
+     "The inverse surface uses inverse and ghost-inverse button variants"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves through the actions in DOM order"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Activate the focused button"
+    }
+   ],
+   "events": [],
+   "examples": [
+    {
+     "title": "Overline, h1, lead, two actions and metrics",
+     "html": "<section class=\"atlas-hero\" aria-labelledby=\"hero-en-title\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">Business banking</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-en-title\">Banking that moves as fast as your business</h1>\n      <p class=\"atlas-hero__lead\">One account for payments, cards and lending, with the controls your team needs from day one.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Open an account</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Book a demo</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">Businesses served</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">Payment uptime</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">24/7</span>\n        <span class=\"atlas-hero__metric-label\">Support hours</span>\n      </div>\n    </div>\n  </div>\n</section>"
+    },
+    {
+     "title": "Hero in Arabic, right to left, on an inverse surface",
+     "html": "<section class=\"atlas-hero\" data-surface=\"inverse\" dir=\"rtl\" lang=\"ar\" aria-labelledby=\"hero-ar-title\">\n  <div class=\"atlas-hero__inner\">\n    <div class=\"atlas-hero__content\">\n      <p class=\"atlas-hero__overline\">الخدمات المصرفية للأعمال</p>\n      <h1 class=\"atlas-hero__title\" id=\"hero-ar-title\">مصرفية تتحرك بسرعة أعمالك</h1>\n      <p class=\"atlas-hero__lead\">حساب واحد للمدفوعات والبطاقات والتمويل، مع الرقابة التي يحتاجها فريقك من اليوم الأول.</p>\n      <div class=\"atlas-hero__actions\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">افتح حساب</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">احجز موعد</button>\n      </div>\n    </div>\n    <div class=\"atlas-hero__metrics\">\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">2.4M</span>\n        <span class=\"atlas-hero__metric-label\">شركة حول العالم</span>\n      </div>\n      <div class=\"atlas-hero__metric\">\n        <span class=\"atlas-hero__metric-value\">99.99%</span>\n        <span class=\"atlas-hero__metric-label\">جاهزية المدفوعات</span>\n      </div>\n    </div>\n  </div>\n</section>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Use one h1 in the hero",
+     "Keep the lead to one or two sentences",
+     "Use the metrics slot for two to four numbers"
+    ],
+    "dont": [
+     "Use the overline as the heading",
+     "Put more than two actions in the hero"
+    ]
+   },
+   "related": [
+    "page-header",
+    "cta-band",
+    "button",
+    "layout"
+   ],
+   "ai": {
+    "usageHints": [
+     "The hero title is the page h1",
+     "data-surface=\"inverse\" flips the hero to the inverse surface; use inverse button variants there"
+    ],
+    "whenToUse": "The top of a marketing page.",
+    "whenNotToUse": "Inside an app screen: use page-header."
+   }
+  },
+  {
    "name": "template-accounts",
    "status": "stable",
    "since": "1.12.0",
@@ -35156,14 +36117,14 @@ window.ATLAS_DATA = {
    "foundation": "Styles for native HTML or layout primitives; lives in the Base or Layout section of atlas.css, not in a component section."
   },
   "counts": {
-   "component": 116,
+   "component": 119,
    "foundation": 2,
    "template": 7,
-   "total": 125,
-   "cssSections": 116,
+   "total": 128,
+   "cssSections": 119,
    "jsEnhancers": 73,
    "primitiveTokens": 224,
-   "semanticTokens": 404
+   "semanticTokens": 414
   }
  },
  "brands": [
@@ -35315,6 +36276,11 @@ window.ATLAS_DATA = {
    "version": "1.18.0",
    "date": "2026-12-16",
    "summary": "The import pack, components.md and the Figma file got strict: screens must load atlas.css and atlas.js and never restate them, only names that exist may be written, and the pack ends with a class index of every atlas- class so an output can be checked against it. A checklist tells the tool what to verify before it answers."
+  },
+  {
+   "version": "1.19.0",
+   "date": "2026-12-16",
+   "summary": "The first half of what a marketing site on Atlas needed: section as a layout primitive with head, title, description and subtle or inverse bands; inverse and ghost-inverse button variants on dark surfaces with focus, hover and disabled states; an eyebrow and display size on page-header; a navbar megamenu and mobile drawer with nested groups, driven by a keyboard-complete disclosure enhancer with hover-intent on fine pointers only; and the new utility-bar, cta-band and hero components with Arabic right-to-left examples. 128 specifications, 119 components, 2 foundations, 7 templates, 414 semantic tokens and 11 new contrast pairs."
   }
  ]
 };

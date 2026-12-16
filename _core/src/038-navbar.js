@@ -7,7 +7,7 @@
 const init$J = enhancer('.atlas-navbar', (root) => {
   const d = disposer();
   const toggle = root.querySelector('.atlas-navbar__toggle');
-  const buttons = [...root.querySelectorAll('.atlas-navbar__nav [aria-controls][aria-expanded]')];
+  const buttons = [...root.querySelectorAll('.atlas-navbar__nav [aria-controls][aria-expanded], .atlas-navbar__drawer [aria-controls][aria-expanded]')];
   const setters = new Map();
   let syncMenu = () => {};
 
@@ -28,8 +28,10 @@ const init$J = enhancer('.atlas-navbar', (root) => {
     const narrow = typeof matchMedia === 'function' ? matchMedia('(max-width: 48rem)') : null;
     syncMenu = () => {
       if (!narrow) return; // no matchMedia: leave the reveal to the stylesheet
-      const nav = panel();
-      if (nav) nav.hidden = narrow.matches && toggle.getAttribute('aria-expanded') !== 'true';
+      const target = panel();
+      const nav = root.querySelector('.atlas-navbar__nav');
+      if (target) target.hidden = narrow.matches && toggle.getAttribute('aria-expanded') !== 'true';
+      if (nav && target !== nav) nav.hidden = narrow.matches;
     };
     d.listen(toggle, 'click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
@@ -49,7 +51,12 @@ const init$J = enhancer('.atlas-navbar', (root) => {
       e.preventDefault(); toggle.setAttribute('aria-expanded', 'false'); syncMenu(); toggle.focus(); emit(root, 'toggle', { open: false, source: 'menu' });
     }
   });
-  d.listen(document, 'click', (e) => { if (!root.contains(e.target)) closeSubs(); });
+  d.listen(document, 'click', (e) => {
+    if (!root.contains(e.target)) { closeSubs(); return; }
+    buttons.forEach((b) => {
+      if (b.getAttribute('aria-expanded') === 'true' && !b.parentElement.contains(e.target)) setters.get(b)(false, 'outside');
+    });
+  });
   d.listen(root, 'focusout', (e) => {
     if (e.relatedTarget && !root.contains(e.relatedTarget)) closeSubs();
     else if (e.relatedTarget) buttons.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true' && !b.parentElement.contains(e.relatedTarget)) setters.get(b)(false, 'blur'); });

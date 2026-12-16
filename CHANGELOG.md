@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.19.0 — 16 Dec 2026
+
+The first half of what a marketing site on Atlas needed: section as a layout primitive with head, title, description and subtle or inverse bands; inverse and ghost-inverse button variants on dark surfaces with focus, hover and disabled states; an eyebrow and display size on page-header; a navbar megamenu and mobile drawer with nested groups, driven by a keyboard-complete disclosure enhancer with hover-intent on fine pointers only; and the new utility-bar, cta-band and hero components with Arabic right-to-left examples. 128 specifications, 119 components, 2 foundations, 7 templates, 414 semantic tokens and 11 new contrast pairs.
+
 ## 1.18.0 — 16 Dec 2026
 
 The import pack, components.md and the Figma file got strict: screens must load atlas.css and atlas.js and never restate them, only names that exist may be written, and the pack ends with a class index of every atlas- class so an output can be checked against it. A checklist tells the tool what to verify before it answers.

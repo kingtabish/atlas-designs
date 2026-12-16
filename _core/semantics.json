@@ -2359,6 +2359,19 @@
      }
     }
    },
+   "focus-on-inverse": {
+    "$type": "color",
+    "$value": "{color.brand.300}",
+    "$description": "Focus ring on an inverse surface in both themes.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-border-focus-on-inverse",
+      "modes": {
+       "dark": "{color.brand.800}"
+      }
+     }
+    }
+   },
    "focus-inverse": {
     "$type": "color",
     "$value": "{color.brand.300}",
@@ -2802,6 +2815,125 @@
      }
     }
    },
+    "inverse": {
+     "bg": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Solid button on an inverse surface.",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-bg",
+        "modes": {
+         "dark": "{color.moon.1000}"
+        }
+       }
+      }
+     },
+     "bg-hover": {
+      "$type": "color",
+      "$value": "{color.moon.100}",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-bg-hover",
+        "modes": {
+         "dark": "{color.moon.800}"
+        }
+       }
+      }
+     },
+     "bg-active": {
+      "$type": "color",
+      "$value": "{color.moon.200}",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-bg-active",
+        "modes": {
+         "dark": "{color.moon.700}"
+        }
+       }
+      }
+     },
+     "text": {
+      "$type": "color",
+      "$value": "{color.moon.950}",
+      "$description": "Text on the inverse button.",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-text",
+        "modes": {
+         "dark": "{color.white}"
+        }
+       }
+      }
+     }
+    },
+    "inverse-ghost": {
+     "text": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Ghost / text button on an inverse surface.",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-ghost-text",
+        "modes": {
+         "dark": "{color.moon.1050}"
+        }
+       }
+      }
+     },
+     "bg-hover": {
+      "$type": "color",
+      "$value": "{color.moon.900}",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-ghost-bg-hover",
+        "modes": {
+         "dark": "{color.moon.100}"
+        }
+       }
+      }
+     },
+     "bg-active": {
+      "$type": "color",
+      "$value": "{color.moon.800}",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-ghost-bg-active",
+        "modes": {
+         "dark": "{color.moon.200}"
+        }
+       }
+      }
+     }
+    },
+    "inverse-disabled": {
+     "bg": {
+      "$type": "color",
+      "$value": "{color.moon.900}",
+      "$description": "Disabled button on an inverse surface.",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-disabled-bg",
+        "modes": {
+         "dark": "{color.moon.200}"
+        }
+       }
+      }
+     },
+     "text": {
+      "$type": "color",
+      "$value": "{color.moon.400}",
+      "$description": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button.",
+      "$extensions": {
+       "atlas": {
+        "cssVar": "--atlas-color-action-inverse-disabled-text",
+        "modes": {
+         "dark": "{color.moon.600}"
+        }
+       }
+      }
+     }
+    },
    "danger-ghost": {
     "text": {
      "$type": "color",

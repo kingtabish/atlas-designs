@@ -1,8 +1,8 @@
 // ==========================================================================
-// Atlas Designs 1.18.0: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.19.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
-// Only interactive components have a section here (73 of 116 components); the rest are CSS-only or native HTML.
+// Only interactive components have a section here (73 of 119 components); the rest are CSS-only or native HTML.
 // Public API: window.Atlas (init, prefs, theme, density, language, toast, announce, openDialog, ...).
 //
 // Contents
@@ -44,59 +44,60 @@
 //    36. Component: disclosure (Atlas.overlays)
 //    37. Component: pagination (Atlas.overlays)
 //    38. Component: navbar (Atlas.overlays)
-//    39. Component: sidenav (Atlas.overlays)
-//    40. Component: toolbar (Atlas.overlays)
-//    41. Component: tree-view (Atlas.overlays)
-//    42. Namespace: Atlas.overlays (registers its components)
-//    43. Shared: helpers for Atlas.data
-//    44. Component: table (Atlas.data)
-//    45. Component: tag (Atlas.data)
-//    46. Component: carousel (Atlas.data)
-//    47. Component: code-block (Atlas.data)
-//    48. Component: data-grid (Atlas.data)
-//    49. Namespace: Atlas.data (registers its components)
-//    50. Shared: calendar engine for Atlas.extended
-//    51. Component: calendar (Atlas.extended)
-//    52. Component: date-range (Atlas.extended)
-//    53. Component: time-picker (Atlas.extended)
-//    54. Component: tag-input (Atlas.extended)
-//    55. Component: rating (Atlas.extended)
-//    56. Component: split-button (Atlas.extended)
-//    57. Component: avatar-group (Atlas.extended)
-//    58. Component: meter (Atlas.extended)
-//    59. Component: progress-circle (Atlas.extended)
-//    60. Component: kbd (Atlas.extended)
-//    61. Component: fab (Atlas.extended)
-//    62. Component: bottom-navigation (Atlas.extended)
-//    63. Component: menubar (Atlas.extended)
-//    64. Component: hover-card (Atlas.extended)
-//    65. Component: command-palette (Atlas.extended)
-//    66. Component: toc (Atlas.extended)
-//    67. Component: navigation-rail (Atlas.extended)
-//    68. Component: context-menu (Atlas.extended)
-//    69. Component: sparkline (Atlas.extended)
-//    70. Component: filter-bar (Atlas.extended)
-//    71. Component: split-pane (Atlas.extended)
-//    72. Component: transfer-list (Atlas.extended)
-//    73. Component: inline-edit (Atlas.extended)
-//    74. Component: copy-button (Atlas.extended)
-//    75. Component: bottom-sheet (Atlas.extended)
-//    76. Component: range-slider (Atlas.extended)
-//    77. Component: color-picker (Atlas.extended)
-//    78. Component: masked-input (Atlas.extended)
-//    79. Component: lightbox (Atlas.extended)
-//    80. Component: tour (Atlas.extended)
-//    81. Region: country profiles (Atlas.region, data from _core/regions)
-//    82. Namespace: Atlas.extended (registers its components)
-//    83. Format: money, IBAN, BIC, Emirates ID, Indian IDs and dates
-//    84. Component: country-select (Atlas.forms)
-//    85. Component: passkey-button (Atlas.forms)
-//    86. Component: amount (Atlas.data)
-//    87. Component: limit-bar (Atlas.extended)
-//    88. Component: duration-input (Atlas.extended)
-//    89. Component: notification-row (Atlas.extended)
-//    90. Shared helper: the current year (no specification of its own)
-//    91. Entry
+//    39. Navbar megamenu enhancement (Atlas.overlays)
+//    40. Component: sidenav (Atlas.overlays)
+//    41. Component: toolbar (Atlas.overlays)
+//    42. Component: tree-view (Atlas.overlays)
+//    43. Namespace: Atlas.overlays (registers its components)
+//    44. Shared: helpers for Atlas.data
+//    45. Component: table (Atlas.data)
+//    46. Component: tag (Atlas.data)
+//    47. Component: carousel (Atlas.data)
+//    48. Component: code-block (Atlas.data)
+//    49. Component: data-grid (Atlas.data)
+//    50. Namespace: Atlas.data (registers its components)
+//    51. Shared: calendar engine for Atlas.extended
+//    52. Component: calendar (Atlas.extended)
+//    53. Component: date-range (Atlas.extended)
+//    54. Component: time-picker (Atlas.extended)
+//    55. Component: tag-input (Atlas.extended)
+//    56. Component: rating (Atlas.extended)
+//    57. Component: split-button (Atlas.extended)
+//    58. Component: avatar-group (Atlas.extended)
+//    59. Component: meter (Atlas.extended)
+//    60. Component: progress-circle (Atlas.extended)
+//    61. Component: kbd (Atlas.extended)
+//    62. Component: fab (Atlas.extended)
+//    63. Component: bottom-navigation (Atlas.extended)
+//    64. Component: menubar (Atlas.extended)
+//    65. Component: hover-card (Atlas.extended)
+//    66. Component: command-palette (Atlas.extended)
+//    67. Component: toc (Atlas.extended)
+//    68. Component: navigation-rail (Atlas.extended)
+//    69. Component: context-menu (Atlas.extended)
+//    70. Component: sparkline (Atlas.extended)
+//    71. Component: filter-bar (Atlas.extended)
+//    72. Component: split-pane (Atlas.extended)
+//    73. Component: transfer-list (Atlas.extended)
+//    74. Component: inline-edit (Atlas.extended)
+//    75. Component: copy-button (Atlas.extended)
+//    76. Component: bottom-sheet (Atlas.extended)
+//    77. Component: range-slider (Atlas.extended)
+//    78. Component: color-picker (Atlas.extended)
+//    79. Component: masked-input (Atlas.extended)
+//    80. Component: lightbox (Atlas.extended)
+//    81. Component: tour (Atlas.extended)
+//    82. Region: country profiles (Atlas.region, data from _core/regions)
+//    83. Namespace: Atlas.extended (registers its components)
+//    84. Format: money, IBAN, BIC, Emirates ID, Indian IDs and dates
+//    85. Component: country-select (Atlas.forms)
+//    86. Component: passkey-button (Atlas.forms)
+//    87. Component: amount (Atlas.data)
+//    88. Component: limit-bar (Atlas.extended)
+//    89. Component: duration-input (Atlas.extended)
+//    90. Component: notification-row (Atlas.extended)
+//    91. Shared helper: the current year (no specification of its own)
+//    92. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -3291,7 +3292,7 @@ const init$K = enhancer('.atlas-pagination', (root) => {
 const init$J = enhancer('.atlas-navbar', (root) => {
   const d = disposer();
   const toggle = root.querySelector('.atlas-navbar__toggle');
-  const buttons = [...root.querySelectorAll('.atlas-navbar__nav [aria-controls][aria-expanded]')];
+  const buttons = [...root.querySelectorAll('.atlas-navbar__nav [aria-controls][aria-expanded], .atlas-navbar__drawer [aria-controls][aria-expanded]')];
   const setters = new Map();
   let syncMenu = () => {};
 
@@ -3312,8 +3313,10 @@ const init$J = enhancer('.atlas-navbar', (root) => {
     const narrow = typeof matchMedia === 'function' ? matchMedia('(max-width: 48rem)') : null;
     syncMenu = () => {
       if (!narrow) return; // no matchMedia: leave the reveal to the stylesheet
-      const nav = panel();
-      if (nav) nav.hidden = narrow.matches && toggle.getAttribute('aria-expanded') !== 'true';
+      const target = panel();
+      const nav = root.querySelector('.atlas-navbar__nav');
+      if (target) target.hidden = narrow.matches && toggle.getAttribute('aria-expanded') !== 'true';
+      if (nav && target !== nav) nav.hidden = narrow.matches;
     };
     d.listen(toggle, 'click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
@@ -3333,7 +3336,12 @@ const init$J = enhancer('.atlas-navbar', (root) => {
       e.preventDefault(); toggle.setAttribute('aria-expanded', 'false'); syncMenu(); toggle.focus(); emit(root, 'toggle', { open: false, source: 'menu' });
     }
   });
-  d.listen(document, 'click', (e) => { if (!root.contains(e.target)) closeSubs(); });
+  d.listen(document, 'click', (e) => {
+    if (!root.contains(e.target)) { closeSubs(); return; }
+    buttons.forEach((b) => {
+      if (b.getAttribute('aria-expanded') === 'true' && !b.parentElement.contains(e.target)) setters.get(b)(false, 'outside');
+    });
+  });
   d.listen(root, 'focusout', (e) => {
     if (e.relatedTarget && !root.contains(e.relatedTarget)) closeSubs();
     else if (e.relatedTarget) buttons.forEach((b) => { if (b.getAttribute('aria-expanded') === 'true' && !b.parentElement.contains(e.relatedTarget)) setters.get(b)(false, 'blur'); });
@@ -3348,6 +3356,47 @@ const init$J = enhancer('.atlas-navbar', (root) => {
   return d.run;
 });
 
+// ==========================================================================
+// Navbar megamenu enhancement (Atlas.overlays)
+// ==========================================================================
+// Hover-intent for megamenu disclosures on fine pointers only. Click, keyboard, Escape, focus leave
+// and outside click are handled by the navbar enhancer; this opens on pointerenter and closes after
+// the pointer leaves, unless focus is still inside the item.
+
+const initNavbarMegamenu = enhancer('.atlas-navbar', (root) => {
+  const d = disposer();
+  const fine = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine)') : null;
+  if (!fine) return undefined;
+  const timers = new Set();
+  root.querySelectorAll('.atlas-navbar__megamenu').forEach((panel) => {
+    if (!panel.id) return;
+    const trigger = root.querySelector('[aria-controls="' + cssEscape(panel.id) + '"]');
+    if (!trigger) return;
+    const item = trigger.parentElement || trigger;
+    let timer = 0;
+    const clear = () => { if (timer) { clearTimeout(timer); timers.delete(timer); timer = 0; } };
+    const open = () => {
+      clear();
+      if (!fine.matches) return;
+      if (trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
+    };
+    const close = () => {
+      clear();
+      if (!fine.matches) return;
+      timer = setTimeout(() => {
+        timers.delete(timer);
+        timer = 0;
+        if (trigger.getAttribute('aria-expanded') === 'true' && !item.contains(document.activeElement)) trigger.click();
+      }, 150);
+      timers.add(timer);
+    };
+    d.listen(item, 'pointerenter', open);
+    d.listen(item, 'pointerleave', close);
+    d.listen(item, 'focusin', clear);
+  });
+  d.add(() => { timers.forEach((id) => clearTimeout(id)); timers.clear(); });
+  return d.run;
+});
 // ==========================================================================
 // Component: sidenav (Atlas.overlays)
 // ==========================================================================
@@ -3505,7 +3554,7 @@ const init$G = enhancer('.atlas-tree[role="tree"]', (root) => {
 // Overlay, feedback and navigation enhancers. Import what you use, or call init() for all of them.
 
 const all = [init$X, init$W, init$U, init$V, init$S, init$R, init$T, init$Q, init$P, init$O,
-  init$N, init$M, init$L, init$K, init$J, init$I, init$H, init$G];
+  init$N, init$M, init$L, init$K, init$J, initNavbarMegamenu, init$I, init$H, init$G];
 
 /** Enhance everything under root. Returns one teardown function. Safe to call repeatedly. */
 function init$F(root = document) {
@@ -10585,7 +10634,7 @@ function initYear(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.18.0';
+const version = '1.19.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

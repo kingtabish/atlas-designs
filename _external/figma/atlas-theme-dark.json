@@ -1819,6 +1819,11 @@
     "$value": "{color/brand/300}",
     "$description": "Focus ring colour."
    },
+   "focus-on-inverse": {
+    "$type": "color",
+    "$value": "{color/brand/800}",
+    "$description": "Focus ring on an inverse surface in both themes."
+   },
    "focus-inverse": {
     "$type": "color",
     "$value": "{color/brand/300}",
@@ -1988,6 +1993,53 @@
      "$type": "color",
      "$value": "{color/moon/300}",
      "$description": "Neutral button outline. 3:1."
+    }
+   },
+   "inverse": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color/moon/1000}",
+     "$description": "Solid button on an inverse surface."
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color/moon/800}"
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color/moon/700}"
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color/white}",
+     "$description": "Text on the inverse button."
+    }
+   },
+   "inverse-ghost": {
+    "text": {
+     "$type": "color",
+     "$value": "{color/moon/1050}",
+     "$description": "Ghost / text button on an inverse surface."
+    },
+    "bg-hover": {
+     "$type": "color",
+     "$value": "{color/moon/100}"
+    },
+    "bg-active": {
+     "$type": "color",
+     "$value": "{color/moon/200}"
+    }
+   },
+   "inverse-disabled": {
+    "bg": {
+     "$type": "color",
+     "$value": "{color/moon/200}",
+     "$description": "Disabled button on an inverse surface."
+    },
+    "text": {
+     "$type": "color",
+     "$value": "{color/moon/600}",
+     "$description": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button."
     }
    },
    "danger-ghost": {

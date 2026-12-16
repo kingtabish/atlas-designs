@@ -4,7 +4,7 @@
 // Overlay, feedback and navigation enhancers. Import what you use, or call init() for all of them.
 
 const all = [init$X, init$W, init$U, init$V, init$S, init$R, init$T, init$Q, init$P, init$O,
-  init$N, init$M, init$L, init$K, init$J, init$I, init$H, init$G];
+  init$N, init$M, init$L, init$K, init$J, initNavbarMegamenu, init$I, init$H, init$G];
 
 /** Enhance everything under root. Returns one teardown function. Safe to call repeatedly. */
 function init$F(root = document) {
