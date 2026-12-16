@@ -159,5 +159,81 @@
         }
       }
     }
+  },
+  "mars": {
+    "name": "Mars and Jupiter",
+    "$description": "Mars and Jupiter: Mars is the primary palette (rust red, actions and focus) and Jupiter the secondary (gold, structure and navigation); both ramps generated on Brand’s lightness ladder by node _core/brand.mjs.",
+    "color": {
+      "brand": {
+        "50": {
+          "$value": "#fff4f1"
+        },
+        "100": {
+          "$value": "#ffe8e0"
+        },
+        "200": {
+          "$value": "#ffcfbf"
+        },
+        "300": {
+          "$value": "#ffa688"
+        },
+        "400": {
+          "$value": "#ff6b34"
+        },
+        "500": {
+          "$value": "#df4b00"
+        },
+        "600": {
+          "$value": "#b53b00"
+        },
+        "700": {
+          "$value": "#912e00"
+        },
+        "800": {
+          "$value": "#722200"
+        },
+        "900": {
+          "$value": "#541700"
+        },
+        "950": {
+          "$value": "#390c00"
+        }
+      },
+      "accent": {
+        "50": {
+          "$value": "#fff6e6"
+        },
+        "100": {
+          "$value": "#feebca"
+        },
+        "200": {
+          "$value": "#fcd590"
+        },
+        "300": {
+          "$value": "#f5b300"
+        },
+        "400": {
+          "$value": "#cd9500"
+        },
+        "500": {
+          "$value": "#aa7a00"
+        },
+        "600": {
+          "$value": "#896200"
+        },
+        "700": {
+          "$value": "#6d4e00"
+        },
+        "800": {
+          "$value": "#553b00"
+        },
+        "900": {
+          "$value": "#3e2a00"
+        },
+        "950": {
+          "$value": "#291b00"
+        }
+      }
+    }
   }
 }

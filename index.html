@@ -308,6 +308,7 @@
     const sel = document.querySelector('[data-pref="brand"]');
     const ids = [...new Set([...(D.brands || ['default']), ...Object.keys(st)])];
     if (sel) sel.innerHTML = ids.map((b) => `<option>${esc(b)}</option>`).join('');
+    if (sel) { const cur = document.documentElement.getAttribute('data-brand') || ''; if (ids.includes(cur)) sel.value = cur; }
     const pick = document.getElementById('ds-brand-pick');
     if (pick) pick.hidden = ids.length < 2;
     const list = document.getElementById('ds-pal-list');
@@ -327,12 +328,14 @@
       const st = palStore();
       st[id] = { name, brand: ramp(document.getElementById('ds-pal-brand').value, 7), accent: ramp(document.getElementById('ds-pal-accent').value, 9) };
       palSave(st); palRefresh();
-    } else if (t.dataset.palRemove) { const st = palStore(); delete st[t.dataset.palRemove]; palSave(st); palRefresh(); }
+    } else if (t.dataset.palRemove) { const st = palStore(); delete st[t.dataset.palRemove]; palSave(st); if (document.documentElement.getAttribute('data-brand') === t.dataset.palRemove) { if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: 'default' }); else document.documentElement.setAttribute('data-brand', 'default'); } palRefresh(); }
     else if (t.dataset.palUse) {
       if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: t.dataset.palUse }); else document.documentElement.setAttribute('data-brand', t.dataset.palUse);
       const sel = document.querySelector('[data-pref="brand"]'); if (sel) sel.value = t.dataset.palUse;
     }
   });
+
+  palRefresh();
 
   // ---------------------------------------------------------------- navigation
   const GUIDE = G.pages.guides.map((x) => [x.id, x.title]);

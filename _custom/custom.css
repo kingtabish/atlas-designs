@@ -34,5 +34,30 @@
     --atlas-color-accent-900: var(--atlas-color-gold-900);
     --atlas-color-accent-950: var(--atlas-color-gold-950);
   }
+
+  [data-brand="mars"] {
+    --atlas-color-brand-50: #fff4f1;
+    --atlas-color-brand-100: #ffe8e0;
+    --atlas-color-brand-200: #ffcfbf;
+    --atlas-color-brand-300: #ffa688;
+    --atlas-color-brand-400: #ff6b34;
+    --atlas-color-brand-500: #df4b00;
+    --atlas-color-brand-600: #b53b00;
+    --atlas-color-brand-700: #912e00;
+    --atlas-color-brand-800: #722200;
+    --atlas-color-brand-900: #541700;
+    --atlas-color-brand-950: #390c00;
+    --atlas-color-accent-50: #fff6e6;
+    --atlas-color-accent-100: #feebca;
+    --atlas-color-accent-200: #fcd590;
+    --atlas-color-accent-300: #f5b300;
+    --atlas-color-accent-400: #cd9500;
+    --atlas-color-accent-500: #aa7a00;
+    --atlas-color-accent-600: #896200;
+    --atlas-color-accent-700: #6d4e00;
+    --atlas-color-accent-800: #553b00;
+    --atlas-color-accent-900: #3e2a00;
+    --atlas-color-accent-950: #291b00;
+  }
 }
 /* atlas:brands:end */

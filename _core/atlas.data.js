@@ -38821,7 +38821,8 @@ window.ATLAS_DATA = {
  },
  "brands": [
   "default",
-  "islamic"
+  "islamic",
+  "mars"
  ],
  "releases": [
   {
@@ -39033,6 +39034,11 @@ window.ATLAS_DATA = {
    "version": "1.30.0",
    "date": "2026-12-16",
    "summary": "The layout grid gains Tailwind-style 12, 8 and 6 columns: data-cols now accepts 6, 8 and 12 beside 1–4, with 12 folding to 6 at tablet and 2 on a phone, 8 to 4 and 2 and 6 to 3 and 2, and grid children span columns with data-span 2 through 12 or full, falling to the full row whenever a span is wider than the row. Two new layout examples show a 12-column banking dashboard row and an 8-column approval queue beside a limit. The Canvas gains a Grid lines toggle that overlays 12, 8 or 4 column guides with 16px gutters and 16 or 24px page margins on Desktop, Tablet and Mobile, kept out of the exported markup."
+  },
+  {
+   "version": "1.30.1",
+   "date": "2026-12-16",
+   "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _custom/brands.json."
   }
  ],
  "colorPalettes": {
