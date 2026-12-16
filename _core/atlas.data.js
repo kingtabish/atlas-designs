@@ -1768,7 +1768,43 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-space-px",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-0-5",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-space-1",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-1-5",
    "l": "primitive",
    "t": "dimension",
    "d": "",
@@ -1792,7 +1828,31 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-space-2-5",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-space-3",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-3-5",
    "l": "primitive",
    "t": "dimension",
    "d": "",
@@ -1949,66 +2009,6 @@ window.ATLAS_DATA = {
   },
   {
    "v": "--atlas-space-32",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-px",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-0-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-1-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-2-5",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-space-3-5",
    "l": "primitive",
    "t": "dimension",
    "d": "",
@@ -39736,6 +39736,11 @@ window.ATLAS_DATA = {
    "version": "1.23.0",
    "date": "2026-12-16",
    "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _custom/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
+  },
+  {
+   "version": "1.23.1",
+   "date": "2026-12-16",
+   "summary": "The Spacing page and the token list read in numeric order: --atlas-space-0, --atlas-space-px, --atlas-space-0-5, --atlas-space-1, --atlas-space-1-5, --atlas-space-2 and so on to --atlas-space-32."
   }
  ]
 };

@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.23.1 — 16 Dec 2026
+
+The Spacing page and the token list read in numeric order: --atlas-space-0, --atlas-space-px, --atlas-space-0-5, --atlas-space-1, --atlas-space-1-5, --atlas-space-2 and so on to --atlas-space-32.
+
 ## 1.23.0 — 16 Dec 2026
 
 The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _custom/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component.

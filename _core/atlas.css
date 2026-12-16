@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.23.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.23.1: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -362,9 +362,14 @@
     --atlas-size-container-2xl: 96rem;
     --atlas-size-container-prose: 68ch;
     --atlas-space-0: 0;
+    --atlas-space-px: 1px;
+    --atlas-space-0-5: 0.125rem;
     --atlas-space-1: 0.25rem;
+    --atlas-space-1-5: 0.375rem;
     --atlas-space-2: 0.5rem;
+    --atlas-space-2-5: 0.625rem;
     --atlas-space-3: 0.75rem;
+    --atlas-space-3-5: 0.875rem;
     --atlas-space-4: 1rem;
     --atlas-space-5: 1.25rem;
     --atlas-space-6: 1.5rem;
@@ -378,11 +383,6 @@
     --atlas-space-20: 5rem;
     --atlas-space-24: 6rem;
     --atlas-space-32: 8rem;
-    --atlas-space-px: 1px;
-    --atlas-space-0-5: 0.125rem;
-    --atlas-space-1-5: 0.375rem;
-    --atlas-space-2-5: 0.625rem;
-    --atlas-space-3-5: 0.875rem;
     --atlas-font-family-sans: 'ABeeZee', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
     --atlas-font-family-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
     --atlas-font-size-2xs: 0.625rem;
