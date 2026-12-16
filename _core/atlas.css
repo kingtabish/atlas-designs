@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.22.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.23.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -226,28 +226,6 @@
     --atlas-breakpoint-xl: 1536px;
     --atlas-color-white: #ffffff;
     --atlas-color-black: #000000;
-    --atlas-color-neptune-50: #f2f7ff;
-    --atlas-color-neptune-100: #e3eeff;
-    --atlas-color-neptune-200: #c9ddfa;
-    --atlas-color-neptune-300: #a4c1ed;
-    --atlas-color-neptune-400: #7da2d8;
-    --atlas-color-neptune-500: #5d85bf;
-    --atlas-color-neptune-600: #456ba2;
-    --atlas-color-neptune-700: #355483;
-    --atlas-color-neptune-800: #294164;
-    --atlas-color-neptune-900: #1e2f47;
-    --atlas-color-neptune-950: #131e2e;
-    --atlas-color-earth-50: #f0f8ff;
-    --atlas-color-earth-100: #dff0ff;
-    --atlas-color-earth-200: #bee0fe;
-    --atlas-color-earth-300: #84c7ff;
-    --atlas-color-earth-400: #4da7ee;
-    --atlas-color-earth-500: #108ad7;
-    --atlas-color-earth-600: #066fb0;
-    --atlas-color-earth-700: #05588c;
-    --atlas-color-earth-800: #00446e;
-    --atlas-color-earth-900: #013151;
-    --atlas-color-earth-950: #031f35;
     --atlas-color-moon-0: #ffffff;
     --atlas-color-moon-25: #f7f8f8;
     --atlas-color-moon-50: #f0f1f2;
@@ -299,6 +277,28 @@
     --atlas-color-info-700: #00535e;
     --atlas-color-info-800: #003941;
     --atlas-color-info-900: #002126;
+    --atlas-color-brand-50: #f0f8ff;
+    --atlas-color-brand-100: #dff0ff;
+    --atlas-color-brand-200: #bee0fe;
+    --atlas-color-brand-300: #84c7ff;
+    --atlas-color-brand-400: #4da7ee;
+    --atlas-color-brand-500: #108ad7;
+    --atlas-color-brand-600: #066fb0;
+    --atlas-color-brand-700: #05588c;
+    --atlas-color-brand-800: #00446e;
+    --atlas-color-brand-900: #013151;
+    --atlas-color-brand-950: #031f35;
+    --atlas-color-accent-50: #f2f7ff;
+    --atlas-color-accent-100: #e3eeff;
+    --atlas-color-accent-200: #c9ddfa;
+    --atlas-color-accent-300: #a4c1ed;
+    --atlas-color-accent-400: #7da2d8;
+    --atlas-color-accent-500: #5d85bf;
+    --atlas-color-accent-600: #456ba2;
+    --atlas-color-accent-700: #355483;
+    --atlas-color-accent-800: #294164;
+    --atlas-color-accent-900: #1e2f47;
+    --atlas-color-accent-950: #131e2e;
     --atlas-color-jade-50: #f0f9f4;
     --atlas-color-jade-100: #def4e8;
     --atlas-color-jade-200: #bce7d0;
@@ -321,28 +321,6 @@
     --atlas-color-gold-800: #523d02;
     --atlas-color-gold-900: #3c2c02;
     --atlas-color-gold-950: #271b00;
-    --atlas-color-brand-50: var(--atlas-color-earth-50);
-    --atlas-color-brand-100: var(--atlas-color-earth-100);
-    --atlas-color-brand-200: var(--atlas-color-earth-200);
-    --atlas-color-brand-300: var(--atlas-color-earth-300);
-    --atlas-color-brand-400: var(--atlas-color-earth-400);
-    --atlas-color-brand-500: var(--atlas-color-earth-500);
-    --atlas-color-brand-600: var(--atlas-color-earth-600);
-    --atlas-color-brand-700: var(--atlas-color-earth-700);
-    --atlas-color-brand-800: var(--atlas-color-earth-800);
-    --atlas-color-brand-900: var(--atlas-color-earth-900);
-    --atlas-color-brand-950: var(--atlas-color-earth-950);
-    --atlas-color-accent-50: var(--atlas-color-neptune-50);
-    --atlas-color-accent-100: var(--atlas-color-neptune-100);
-    --atlas-color-accent-200: var(--atlas-color-neptune-200);
-    --atlas-color-accent-300: var(--atlas-color-neptune-300);
-    --atlas-color-accent-400: var(--atlas-color-neptune-400);
-    --atlas-color-accent-500: var(--atlas-color-neptune-500);
-    --atlas-color-accent-600: var(--atlas-color-neptune-600);
-    --atlas-color-accent-700: var(--atlas-color-neptune-700);
-    --atlas-color-accent-800: var(--atlas-color-neptune-800);
-    --atlas-color-accent-900: var(--atlas-color-neptune-900);
-    --atlas-color-accent-950: var(--atlas-color-neptune-950);
     --atlas-duration-instant: 0ms;
     --atlas-duration-fast: 100ms;
     --atlas-duration-normal: 200ms;

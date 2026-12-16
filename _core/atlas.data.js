@@ -136,270 +136,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neptune-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-neptune-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-earth-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-moon-0",
    "l": "primitive",
    "t": "color",
@@ -1012,6 +748,270 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-color-brand-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-accent-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-color-jade-50",
    "l": "primitive",
    "t": "color",
@@ -1272,270 +1272,6 @@ window.ATLAS_DATA = {
     "base": [
      "",
      ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.50"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.100"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.200"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.400"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.500"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.600"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.900"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-brand-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.earth.950"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.50"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.100"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.200"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.400"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.500"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.600"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.900"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     "color.neptune.950"
     ]
    }
   },
@@ -4683,7 +4419,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-brand-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft brand (Earth) wash.",
+   "d": "Soft brand wash.",
    "m": {
     "theme:light": [
      "",
@@ -4699,7 +4435,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-accent-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft accent (Neptune) wash.",
+   "d": "Soft accent wash.",
    "m": {
     "theme:light": [
      "",
@@ -5179,7 +4915,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-link",
    "l": "semantic",
    "t": "color",
-   "d": "Inline link. Earth 800 keeps 4.5:1 on tinted and sunken surfaces.",
+   "d": "Inline link. Brand 800 keeps 4.5:1 on tinted and sunken surfaces.",
    "m": {
     "theme:light": [
      "",
@@ -8659,17 +8395,15 @@ window.ATLAS_DATA = {
  "scaleDesc": {
   "white": "Pure white.",
   "black": "Pure black.",
-  "neptune": "Neptune, deep blue. Structure: navigation, headers, dark brand surfaces. Base is 900.",
-  "earth": "Earth, the blue marble. Action brand: primary buttons, links, focus. Base is 700.",
   "moon": "Moon. Neutral lunar gray for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
   "error": "Error. Mars, rust red.",
-  "success": "Success. Terra, the green of Earth's land.",
+  "success": "Success. Terra, the green of land.",
   "warning": "Warning. Jupiter, amber and tan bands.",
   "info": "Info. Uranus, ice cyan.",
-  "jade": "Jade. Deep green: the action colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune, so it composes with every semantic token they feed.",
-  "gold": "Gold. Warm metal: the structure and navigation colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune; 900 is deep enough to carry white and Moon text as a navigation surface.",
-  "brand": "Brand alias layer. Points at Earth. A brand overrides this whole scale (50 to 950).",
-  "accent": "Accent alias layer. Points at Neptune. A brand may override this scale."
+  "brand": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
+  "accent": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
+  "jade": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand, so it composes with every semantic token Brand feeds.",
+  "gold": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Moon text as a navigation surface."
  },
  "groups": [
   [
@@ -8762,12 +8496,12 @@ window.ATLAS_DATA = {
     {
      "layer": "Primitive",
      "code": "--atlas-color-earth-700",
-     "note": "A blue in the Earth scale."
+     "note": "The action ramp. A brand replaces it."
     },
     {
      "layer": "Primitive (brand)",
      "code": "--atlas-color-brand-700",
-     "note": "The brand scale points at Earth. A brand in brands.json changes only this."
+     "note": "Brand 700. A brand in _custom/brands.json overrides this scale."
     },
     {
      "layer": "Semantic",
@@ -9231,7 +8965,7 @@ window.ATLAS_DATA = {
   ],
   "brand": {
    "character": "Calm, precise product UI for finance and business software. Light surfaces, or near-black in dark mode; one confident blue for actions; a deep navy for navigation; quiet grey borders; generous whitespace.",
-   "palette": "Every colour family is named after a body in the solar system. Earth: action (brand). Neptune: structure (accent, navigation). Moon: neutral. Mars: error. Terra: success. Jupiter: warning. Uranus: info. Chart colours: the eight planets plus the Sun, the Moon and Pluto (11). Islamic banking is a brand palette, jade green and gold, chosen against the same contrast floors as every other brand. Jade and gold are the two families not named after a body, and their green and gold are the brand, never a status colour.",
+   "palette": "Brand and accent are the two working scales: brand is the action colour (primary buttons, links, focus) and accent is structure (navigation, headers, dark brand surfaces). Moon is the neutral. Mars is error, Terra success, Jupiter warning, Uranus info. Chart colours are the eight planets plus the Sun, the Moon and Pluto (11). Brand 2 is Islamic banking: jade green actions and gold structure, held to the same contrast floors as Brand. Jade and gold are the two families not named after a body, and their green and gold are the brand, never a status colour.",
    "writing": [
     "Sentence case everywhere: \"Save changes\", not \"Save Changes\".",
     "Speak to the user as \"you\": \"Your session ends in five minutes.\"",
@@ -9242,7 +8976,7 @@ window.ATLAS_DATA = {
    ],
    "iconography": "No icon font. Inline SVGs on a 20 or 24 unit box, `stroke=\"currentColor\"`, 1.5 to 2 unit strokes, round caps and joins, no fill. Sizes: `--atlas-size-icon-inline` (16px beside text), `--atlas-size-icon-control` (20px in controls), `--atlas-size-icon-nav` (24px), `--atlas-size-icon-feature` (32px in empty states).",
    "logo": "Not supplied yet. Set the name \"Atlas Designs\" in ABeeZee as plain text.",
-   "brands": "A brand replaces the `color.brand` scale (50 to 950, the action colour) and optionally `color.accent` (structure and navigation) with `{...}` references to primitives or #rrggbb values. Copy `_template` in `_custom/brands.json`, rename it, change the values and run `node _core/build.mjs`: it writes the `[data-brand]` block into `_custom/custom.css`, adds the brand to the switcher in `index.html` and fails if a text or focus pair loses contrast. Set `data-brand` on the same element as `data-theme`."
+   "brands": "A brand is a brand scale (50 to 950) and optionally an accent scale, stored in _custom/brands.json as `{...}` references or #rrggbb values. One is shipped besides the default: Islamic banking, Brand 2 (brand from jade, accent from gold). Add another with `node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb]`, which builds both ramps and writes the entry; remove one with `node _core/brand.mjs remove <name>`. After either, `node _core/build.mjs` writes the `[data-brand]` block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand on the same element as data-theme."
   },
   "browsers": {
    "floors": {
@@ -39824,7 +39558,7 @@ window.ATLAS_DATA = {
    "total": 141,
    "cssSections": 122,
    "jsEnhancers": 75,
-   "primitiveTokens": 224,
+   "primitiveTokens": 202,
    "semanticTokens": 414
   }
  },
@@ -39997,6 +39731,11 @@ window.ATLAS_DATA = {
    "version": "1.22.0",
    "date": "2026-12-16",
    "summary": "Five more templates, the second batch of the Phase 2.0.0 list, each with an LTR example and an Arabic right-to-left one. template-clearing: the service request mailbox, with open, closed and sent as filter pills with counts, the chosen request's conversation and reply, Trash with restore and delete forever behind a confirmation, and the empty views. template-documents: document requests for a cheque book, IBAN letter, balance certificate and clearance letter on choice-cards, the leaf count and the delivery mode (branch or courier), the status list with PDF download links and the collection states. template-deposits: a fixed deposit with the amount on the affix control and the maturity value on the amount component, the term in years, months and days on duration-input, the rate and the maturity date in one row, the summary, the refusals, and a standing instruction for maturity. template-notifications: the notifications centre on notification-row with the unread count, the type filter, Mark all read, the notification detail and the empty views. template-estatements: statements by account, year and month or quarter on select, filter-pills and list, with download and email on each row, statement-row in the month-at-a-glance preview, and the enrolment states (enrol, change email, unsubscribe). 141 specifications: 122 components, 2 foundations and 17 templates."
+  },
+  {
+   "version": "1.23.0",
+   "date": "2026-12-16",
+   "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _custom/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
   }
  ]
 };

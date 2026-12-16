@@ -1,165 +1,161 @@
 {
-  "$description": "Atlas Designs brands. A brand replaces the color.brand scale (50 to 950, the action colour) and optionally color.accent (structure and navigation). Values are {...} references to primitives in _core/primitives.json or #rrggbb hex values. Copy \"_template\", rename it (lower case, digits, hyphens), change the values and run node _core/build.mjs: it writes the [data-brand] block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Then set data-brand=\"<name>\" on the same element as data-theme.",
-  "default": {
-    "$description": "Default brand: Earth action colour (color.brand) with Neptune structure (color.accent). Uses the primitives as shipped, so it overrides nothing.",
-    "color": {}
-  },
-  "islamic": {
-    "$description": "Islamic banking: jade green actions, gold structure and navigation. Green and gold here are the brand, not a status colour; every pair is held to the same contrast floors as the default brand.",
-    "color": {
-      "brand": {
-        "50": {
-          "$value": "{color.jade.50}"
-        },
-        "100": {
-          "$value": "{color.jade.100}"
-        },
-        "200": {
-          "$value": "{color.jade.200}"
-        },
-        "300": {
-          "$value": "{color.jade.300}"
-        },
-        "400": {
-          "$value": "{color.jade.400}"
-        },
-        "500": {
-          "$value": "{color.jade.500}"
-        },
-        "600": {
-          "$value": "{color.jade.600}"
-        },
-        "700": {
-          "$value": "{color.jade.700}"
-        },
-        "800": {
-          "$value": "{color.jade.800}"
-        },
-        "900": {
-          "$value": "{color.jade.900}"
-        },
-        "950": {
-          "$value": "{color.jade.950}"
-        },
-        "$type": "color",
-        "$description": "Jade green scale, 50 to 950, the action colour."
-      },
-      "accent": {
-        "50": {
-          "$value": "{color.gold.50}"
-        },
-        "100": {
-          "$value": "{color.gold.100}"
-        },
-        "200": {
-          "$value": "{color.gold.200}"
-        },
-        "300": {
-          "$value": "{color.gold.300}"
-        },
-        "400": {
-          "$value": "{color.gold.400}"
-        },
-        "500": {
-          "$value": "{color.gold.500}"
-        },
-        "600": {
-          "$value": "{color.gold.600}"
-        },
-        "700": {
-          "$value": "{color.gold.700}"
-        },
-        "800": {
-          "$value": "{color.gold.800}"
-        },
-        "900": {
-          "$value": "{color.gold.900}"
-        },
-        "950": {
-          "$value": "{color.gold.950}"
-        },
-        "$type": "color",
-        "$description": "Gold scale, 50 to 950, structure and navigation."
-      }
-    }
-  },
-  "_template": {
-    "$description": "Copy this entry, rename it to the brand name and change the values.",
-    "color": {
-      "brand": {
-        "50": {
-          "$value": "{color.earth.50}"
-        },
-        "100": {
-          "$value": "{color.earth.100}"
-        },
-        "200": {
-          "$value": "{color.earth.200}"
-        },
-        "300": {
-          "$value": "{color.earth.300}"
-        },
-        "400": {
-          "$value": "{color.earth.400}"
-        },
-        "500": {
-          "$value": "{color.earth.500}"
-        },
-        "600": {
-          "$value": "{color.earth.600}"
-        },
-        "700": {
-          "$value": "{color.earth.700}"
-        },
-        "800": {
-          "$value": "{color.earth.800}"
-        },
-        "900": {
-          "$value": "{color.earth.900}"
-        },
-        "950": {
-          "$value": "{color.earth.950}"
-        },
-        "$type": "color",
-        "$description": "Replace every step with your brand scale (50 to 950)."
-      },
-      "accent": {
-        "50": {
-          "$value": "{color.neptune.50}"
-        },
-        "100": {
-          "$value": "{color.neptune.100}"
-        },
-        "200": {
-          "$value": "{color.neptune.200}"
-        },
-        "300": {
-          "$value": "{color.neptune.300}"
-        },
-        "400": {
-          "$value": "{color.neptune.400}"
-        },
-        "500": {
-          "$value": "{color.neptune.500}"
-        },
-        "600": {
-          "$value": "{color.neptune.600}"
-        },
-        "700": {
-          "$value": "{color.neptune.700}"
-        },
-        "800": {
-          "$value": "{color.neptune.800}"
-        },
-        "900": {
-          "$value": "{color.neptune.900}"
-        },
-        "950": {
-          "$value": "{color.neptune.950}"
-        },
-        "$type": "color",
-        "$description": "Optional. Replace every step with your accent scale (50 to 950)."
-      }
-    }
+ "$description": "Atlas Designs brands. A brand replaces the color.brand scale (50 to 950, the action colour) and optionally color.accent (structure and navigation) with {...} references to primitives in _core/primitives.json or #rrggbb values. Add one with node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb], which builds both ramps; remove one with node _core/brand.mjs remove <name>. Then node _core/build.mjs writes the [data-brand] block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand=\"<name>\" on the same element as data-theme.",
+ "default": {
+  "$description": "Default brand: Earth action colour (color.brand) with Neptune structure (color.accent). Uses the primitives as shipped, so it overrides nothing.",
+  "color": {}
+ },
+ "islamic": {
+  "$description": "Brand 2, Islamic banking: jade green actions, gold structure and navigation. Green and gold here are the brand, not a status colour; every pair is held to the same contrast floors as the default brand.",
+  "color": {
+   "brand": {
+    "50": {
+     "$value": "{color.jade.50}"
+    },
+    "100": {
+     "$value": "{color.jade.100}"
+    },
+    "200": {
+     "$value": "{color.jade.200}"
+    },
+    "300": {
+     "$value": "{color.jade.300}"
+    },
+    "400": {
+     "$value": "{color.jade.400}"
+    },
+    "500": {
+     "$value": "{color.jade.500}"
+    },
+    "600": {
+     "$value": "{color.jade.600}"
+    },
+    "700": {
+     "$value": "{color.jade.700}"
+    },
+    "800": {
+     "$value": "{color.jade.800}"
+    },
+    "900": {
+     "$value": "{color.jade.900}"
+    },
+    "950": {
+     "$value": "{color.jade.950}"
+    },
+    "$type": "color",
+    "$description": "Jade green scale, 50 to 950, the action colour."
+   },
+   "accent": {
+    "50": {
+     "$value": "{color.gold.50}"
+    },
+    "100": {
+     "$value": "{color.gold.100}"
+    },
+    "200": {
+     "$value": "{color.gold.200}"
+    },
+    "300": {
+     "$value": "{color.gold.300}"
+    },
+    "400": {
+     "$value": "{color.gold.400}"
+    },
+    "500": {
+     "$value": "{color.gold.500}"
+    },
+    "600": {
+     "$value": "{color.gold.600}"
+    },
+    "700": {
+     "$value": "{color.gold.700}"
+    },
+    "800": {
+     "$value": "{color.gold.800}"
+    },
+    "900": {
+     "$value": "{color.gold.900}"
+    },
+    "950": {
+     "$value": "{color.gold.950}"
+    },
+    "$type": "color",
+    "$description": "Gold scale, 50 to 950, structure and navigation."
+   }
   }
+ },
+ "_template": {
+  "$description": "Copy this entry, rename it to the brand name and change the values, or run node _core/brand.mjs add <name> --brand #rrggbb.",
+  "color": {
+   "brand": {
+    "50": {
+     "$value": "#f0f8ff"
+    },
+    "100": {
+     "$value": "#dff0ff"
+    },
+    "200": {
+     "$value": "#bee0fe"
+    },
+    "300": {
+     "$value": "#84c7ff"
+    },
+    "400": {
+     "$value": "#4da7ee"
+    },
+    "500": {
+     "$value": "#108ad7"
+    },
+    "600": {
+     "$value": "#066fb0"
+    },
+    "700": {
+     "$value": "#05588c"
+    },
+    "800": {
+     "$value": "#00446e"
+    },
+    "900": {
+     "$value": "#013151"
+    },
+    "950": {
+     "$value": "#031f35"
+    }
+   },
+   "accent": {
+    "50": {
+     "$value": "#f2f7ff"
+    },
+    "100": {
+     "$value": "#e3eeff"
+    },
+    "200": {
+     "$value": "#c9ddfa"
+    },
+    "300": {
+     "$value": "#a4c1ed"
+    },
+    "400": {
+     "$value": "#7da2d8"
+    },
+    "500": {
+     "$value": "#5d85bf"
+    },
+    "600": {
+     "$value": "#456ba2"
+    },
+    "700": {
+     "$value": "#355483"
+    },
+    "800": {
+     "$value": "#294164"
+    },
+    "900": {
+     "$value": "#1e2f47"
+    },
+    "950": {
+     "$value": "#131e2e"
+    }
+   }
+  }
+ }
 }

@@ -1388,7 +1388,7 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
 \`\`\`json
 "acme": {
   "$description": "Acme: teal actions, default navy structure.",
-  "color": { "brand": { "50": { "$value": "{color.neptune.50}" }, "...": {}, "950": { "$value": "#06202b" } } }
+  "color": { "brand": { "50": { "$value": "#e6f4f1" }, "...": {}, "950": { "$value": "#06202b" } } }
 }
 \`\`\``;
   };

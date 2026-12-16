@@ -110,210 +110,6 @@
     }
    }
   },
-  "neptune": {
-   "$description": "Neptune, deep blue. Structure: navigation, headers, dark brand surfaces. Base is 900.",
-   "50": {
-    "$type": "color",
-    "$value": "#f2f7ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#e3eeff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#c9ddfa",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#a4c1ed",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#7da2d8",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#5d85bf",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#456ba2",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#355483",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#294164",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#1e2f47",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#131e2e",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-neptune-950"
-     }
-    }
-   }
-  },
-  "earth": {
-   "$description": "Earth, the blue marble. Action brand: primary buttons, links, focus. Base is 700.",
-   "50": {
-    "$type": "color",
-    "$value": "#f0f8ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#dff0ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#bee0fe",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#84c7ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#4da7ee",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#108ad7",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#066fb0",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#05588c",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#00446e",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#013151",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#031f35",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-earth-950"
-     }
-    }
-   }
-  },
   "moon": {
    "$description": "Moon. Neutral lunar gray for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
    "0": {
@@ -537,7 +333,7 @@
    }
   },
   "success": {
-   "$description": "Success. Terra, the green of Earth's land.",
+   "$description": "Success. Terra, the green of land.",
    "100": {
     "$type": "color",
     "$value": "#d5eeda",
@@ -788,8 +584,212 @@
     }
    }
   },
+  "brand": {
+   "$description": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
+   "50": {
+    "$type": "color",
+    "$value": "#f0f8ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#dff0ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#bee0fe",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#84c7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#4da7ee",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#108ad7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#066fb0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#05588c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#00446e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#013151",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#031f35",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-950"
+     }
+    }
+   }
+  },
+  "accent": {
+   "$description": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
+   "50": {
+    "$type": "color",
+    "$value": "#f2f7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#e3eeff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#c9ddfa",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#a4c1ed",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#7da2d8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#5d85bf",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#456ba2",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#355483",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#294164",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1e2f47",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#131e2e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-950"
+     }
+    }
+   }
+  },
   "jade": {
-   "$description": "Jade. Deep green: the action colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune, so it composes with every semantic token they feed.",
+   "$description": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand, so it composes with every semantic token Brand feeds.",
    "50": {
     "$type": "color",
     "$value": "#f0f9f4",
@@ -891,7 +891,7 @@
    }
   },
   "gold": {
-   "$description": "Gold. Warm metal: the structure and navigation colour of the Islamic banking brand. Same steps and lightness spacing as Earth and Neptune; 900 is deep enough to carry white and Moon text as a navigation surface.",
+   "$description": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Moon text as a navigation surface.",
    "50": {
     "$type": "color",
     "$value": "#faf6ee",
@@ -988,210 +988,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-gold-950"
-     }
-    }
-   }
-  },
-  "brand": {
-   "$description": "Brand alias layer. Points at Earth. A brand overrides this whole scale (50 to 950).",
-   "50": {
-    "$type": "color",
-    "$value": "{color.earth.50}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "{color.earth.100}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "{color.earth.200}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "{color.earth.300}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "{color.earth.400}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "{color.earth.500}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "{color.earth.600}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "{color.earth.700}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "{color.earth.800}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "{color.earth.900}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "{color.earth.950}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-950"
-     }
-    }
-   }
-  },
-  "accent": {
-   "$description": "Accent alias layer. Points at Neptune. A brand may override this scale.",
-   "50": {
-    "$type": "color",
-    "$value": "{color.neptune.50}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "{color.neptune.100}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "{color.neptune.200}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "{color.neptune.300}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "{color.neptune.400}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "{color.neptune.500}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "{color.neptune.600}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "{color.neptune.700}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "{color.neptune.800}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "{color.neptune.900}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "{color.neptune.950}",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-950"
      }
     }
    }
