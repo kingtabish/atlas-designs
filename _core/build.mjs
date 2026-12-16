@@ -1848,6 +1848,15 @@ ${simpleTable(pick(/^--atlas-easing-/), false)}`;
 ${G.utilities.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}
 
 ${G.utilitiesNote}`;
+  S.canvas = () => [
+    "The Canvas page (`#canvas`) builds a page from Atlas blocks on a device frame and exports clean markup.",
+    "",
+    "- Palette: click a block to add it (inside the selected container, or at the end of the page), or drag it onto the stage. The search box filters by name.",
+    "- Containers (Stack, Cluster, Grid, Box, Card, Section) take children: drag over one and the drop line shows where the block lands; drag between blocks to reorder, or onto the empty stage for the top level.",
+    "- Outline: click a row to select that block, or drag the row to move it. Inspector: Gap, Columns, Padding, Surface, Justify, Align and Variant where the block type uses them, plus Move up, Move down, Duplicate and Delete. Delete removes the selection, Escape clears it.",
+    "- Load template seeds any of the 21 templates' examples, English or Arabic, as editable blocks; Clear resets to one empty Stack.",
+    "- Code exports the full page with the pack's skeleton (doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
+  ].join("\n");
   S.components = (L) => {
     const list = (a) => (a && a.length ? a.map((x) => `\`${cell(x)}\``).join(', ') : '');
     const block = (s) => {

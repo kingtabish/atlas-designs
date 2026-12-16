@@ -7136,6 +7136,11 @@ window.ATLAS_DATA = {
      "lead": "A screen, specified like a component: built from components and semantic tokens, checked by the build against the specs it names, and shipped in English and Arabic."
     },
     {
+     "id": "canvas",
+     "title": "Canvas",
+     "lead": "Build a page from Atlas blocks on a device frame and take the markup out. Blocks come from the palette, nest in containers, show in the outline and the inspector, and load from any template example; Code writes the full page with the pack’s skeleton."
+    },
+    {
      "id": "banking",
      "title": "Banking blocks",
      "lead": "The ten components a bank screen is assembled from, in the order a screen meets them, with what each one answers and where its data comes from. The money, the identity numbers and the dates behind them are in the JavaScript API.",
@@ -38974,6 +38979,11 @@ window.ATLAS_DATA = {
    "version": "1.28.0",
    "date": "2026-12-16",
    "summary": "Foundation tokens cleaned up: typography, density, border/focus, elevation, layers, motion, layout/breakpoints and sizes/opacity now use unique value-named tokens, merged duplicates, ordered tables and Use cells naming the components; borders focus demo and focus rings fixed."
+  },
+  {
+   "version": "1.29.0",
+   "date": "2026-12-16",
+   "summary": "A Canvas at #canvas: a searchable component palette and layout blocks (Stack, Cluster, Grid, Box, Card, Section) on a Desktop, Tablet or Mobile device frame, drag-and-drop nesting with a drop line, an outline tree, an inspector for gap, columns, padding, surface, justify, align and variant plus move up, move down, duplicate and delete, template seeding from every template example, and a Code panel that exports the full page with the pack’s skeleton and checks every atlas class."
   }
  ],
  "colorPalettes": {

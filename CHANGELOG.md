@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.29.0 — 16 Dec 2026
+
+A Canvas at #canvas: a searchable component palette and layout blocks (Stack, Cluster, Grid, Box, Card, Section) on a Desktop, Tablet or Mobile device frame, drag-and-drop nesting with a drop line, an outline tree, an inspector for gap, columns, padding, surface, justify, align and variant plus move up, move down, duplicate and delete, template seeding from every template example, and a Code panel that exports the full page with the pack’s skeleton and checks every atlas class.
+
 ## 1.28.0 — 16 Dec 2026
 
 Foundation tokens cleaned up: typography, density, border/focus, elevation, layers, motion, layout/breakpoints and sizes/opacity now use unique value-named tokens, merged duplicates, ordered tables and Use cells naming the components; borders focus demo and focus rings fixed.
