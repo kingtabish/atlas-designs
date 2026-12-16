@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.13.1: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.14.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (73 of 116 components); the rest are CSS-only or native HTML.
@@ -4682,7 +4682,7 @@ function init$v(root = document) {
 // Date range: inline range calendar (one or two months) with optional presets. Progressive enhancement of
 // <div class="atlas-date-range" data-atlas-date-range>. Native first: two <input type="date"> inside the root are the no-JS fallback.
 // Attributes: data-atlas-value ("start/end"), -months (1|2), -min, -max, -first-day, -locale, -numerals, -name-start, -name-end,
-// -disabled-dates, -disabled-weekdays, -presets ("today yesterday last-7 last-30 this-month last-month"), -readonly; aria-disabled="true".
+// -disabled-dates, -disabled-weekdays, -presets ("today yesterday last-7 last-30 this-month last-month this-quarter"), -readonly; aria-disabled="true".
 
 const WATCH = ['data-atlas-value', 'data-atlas-min', 'data-atlas-max', 'data-atlas-first-day', 'data-atlas-locale', 'data-atlas-numerals', 'data-atlas-disabled-dates', 'data-atlas-disabled-weekdays', 'data-atlas-readonly', 'aria-disabled', 'lang'];
 const PRESETS = {
@@ -4690,6 +4690,7 @@ const PRESETS = {
   yesterday: ['Yesterday', (t) => [addDays(t, -1), addDays(t, -1)]],
   'last-7': ['Last 7 days', (t) => [addDays(t, -6), t]],
   'last-30': ['Last 30 days', (t) => [addDays(t, -29), t]],
+  'this-quarter': ['This quarter', (t) => [addMonths(monthStart(t), -(t.getUTCMonth() % 3)), t]],
   'this-month': ['This month', (t) => [monthStart(t), utc(t.getUTCFullYear(), t.getUTCMonth(), monthLen(t))]],
   'last-month': ['Last month', (t) => { const f = addMonths(t, -1); return [f, utc(f.getUTCFullYear(), f.getUTCMonth(), monthLen(f))]; }],
 };
@@ -10530,7 +10531,7 @@ function initNotificationList(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.13.1';
+const version = '1.14.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

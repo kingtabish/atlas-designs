@@ -9984,7 +9984,7 @@ window.ATLAS_DATA = {
    ]
   },
   "templates": {
-   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Three of them ship in this release, all with an Arabic example: `template-accounts` and `template-transfer`, and `template-footer`, worked for the UAE and for India because its regulatory lines differ by market.",
+   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Seven of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE and for India because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in.",
    "difference": [
     {
      "kind": "Component",
@@ -10011,13 +10011,14 @@ window.ATLAS_DATA = {
     "A template declares `uses`, and every name in it must be a real spec. That is what keeps a template from drifting away from the system between releases.",
     "Every template ships an Arabic example. The product is bilingual, so right-to-left is part of the specification, not a later pass: logical properties, isolated left-to-right runs for account numbers and references, and month names from `Atlas.format`.",
     "The words are not the system's. Fee schedules, disclosure wording and mandated warnings come from the bank; a template shows where they sit and how they are laid out.",
-    "A number on a template is computed, not typed: the total of the accounts is the sum of the accounts, and a limit bar reads `data-used` and `data-limit`."
+    "A number on a template is computed, not typed: the total of the accounts is the sum of the accounts, and a limit bar reads `data-used` and `data-limit`.",
+    "A form page sets its column count per block, on the grid, not per page: the answers decide one, two, three or four, and every count falls to one column on a phone."
    ],
    "notes": [
     "A template lives in `_core/atlas.data.js` with `type: \"template\"`, `cssSection: null` and its `uses` list. The build holds it to the same ready bar as a component: at least two examples, a release in `since`, anatomy naming real selectors, states naming real selectors, a keyboard table wherever it is interactive, and an accessibility record.",
     "The checks a template skips are the ones about owning a CSS section, and the build says so where it skips them. Nothing else is loosened: a component still cannot ship without its own section.",
     "A template with an empty or unverifiable `uses` fails the build, and so does one that names another template: a template is composed of components and foundations, and a page is where templates meet.",
-    "All three templates work from 320px up. The accounts overview is one column until 44rem, then the limit and the requests share a row; the transfer's confirmation and result share a row from 46rem; the footer's four link columns fall to two at 48rem and to one below that. Nothing is hidden at any width, only reordered.",
+    "All seven templates work from 320px up. The accounts overview is one column until 44rem, then the limit and the requests share a row; the transfer's confirmation and result share a row from 46rem; the result page puts the outcome and the details beside the next steps from 46rem; the form's action bar stays at the block end; the error states sit side by side from 42rem in the examples and never in a product; the footer's four link columns fall to two at 48rem and to one below that. Nothing is hidden at any width, only reordered.",
     "Load the page, not the template: `_core/atlas.css`, then `_custom/custom.css`, then `_core/atlas.js` in the head without `defer`, and the html element carrying `data-theme`, `data-density`, `lang` and `dir`."
    ],
    "atoms": "The words atomic design uses for its layers do not all have a home here, so Atlas keeps three. Sub-atomic is the token layer: the primitive and semantic tokens in section 3 of `_core/atlas.css`, the only place a value is written. Atoms, molecules and organisms are all components, because Atlas does not split them: where a molecule ends and an organism begins is a judgement no build can enforce, and in practice the split drifts within a release while the code stays the same. A component is one element with its own class and, where it needs one, its own script. Templates compose components, and pages compose templates, which is the whole chain."
@@ -26174,6 +26175,9 @@ window.ATLAS_DATA = {
     "aria-orientation": [
      "horizontal",
      "vertical"
+    ],
+    "data-sticky": [
+     "(present)"
     ]
    },
    "states": [
@@ -26184,6 +26188,10 @@ window.ATLAS_DATA = {
     {
      "name": "disabled",
      "how": "[aria-disabled=true]"
+    },
+    {
+     "name": "sticky at the block end",
+     "how": ".atlas-toolbar[data-sticky] stays in view at the end of its scroll container, with the sticky elevation, and keeps its place in the source order"
     }
    ],
    "tokens": [
@@ -26222,13 +26230,15 @@ window.ATLAS_DATA = {
      "2.1.1",
      "2.4.3",
      "2.5.8",
-     "4.1.2"
+     "4.1.2",
+     "2.4.11"
     ],
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
      "Use only with three or more controls",
      "Do not nest inside another composite widget",
-     "Arrow keys are left to text inputs and selects"
+     "Arrow keys are left to text inputs and selects",
+     "Sticky keeps its source position, so the tab order is unchanged, and it never covers the field the customer is typing into because it sits at the block end rather than over the top"
     ]
    },
    "keyboard": [
@@ -26283,7 +26293,8 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "role=toolbar needs aria-label"
+     "role=toolbar needs aria-label",
+     "data-sticky pins the bar at the block end of its scroll container, which is what an action bar at the end of a long form needs on a phone; it changes nothing about the reading order"
     ],
     "whenToUse": "Dense sets of related tools.",
     "whenNotToUse": "A few buttons.",
@@ -29346,6 +29357,7 @@ window.ATLAS_DATA = {
      "12"
     ],
     "data-cols": [
+     "1",
      "2",
      "3",
      "4"
@@ -29493,6 +29505,14 @@ window.ATLAS_DATA = {
     {
      "name": "none",
      "how": "static: containers only; spacing, columns and alignment are attributes, nothing changes state"
+    },
+    {
+     "name": "one column at every width",
+     "how": ".atlas-grid[data-cols=\"1\"]: one field per line, whatever the container is wide, which auto-fit cannot promise"
+    },
+    {
+     "name": "one column at every width",
+     "how": ".atlas-grid[data-cols=\"1\"]: one field per line, whatever the container is wide, which auto-fit cannot promise"
     }
    ],
    "sizes": [
@@ -34103,6 +34123,929 @@ window.ATLAS_DATA = {
      "html": "<footer class=\"atlas-footer\" lang=\"ar\" dir=\"rtl\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"8\">\n      <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"6\">\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-personal\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-personal\">الحسابات</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-everyday\">الحساب الجاري</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-savings\">حساب التوفير</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-cards\">البطاقات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-finance\">التمويل</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-business\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-business\">الأعمال</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-company\">حسابات الشركات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-payables\">المدفوعات</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-trade\">تمويل التجارة</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-merchant\">خدمات التاجر</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-digital\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-digital\">الخدمات الرقمية</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-app\">التطبيق</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-online\">الخدمات المصرفية عبر الإنترنت</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-wallet\">المحافظ الرقمية</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-alerts\">التنبيهات</a></li>\n          </ul>\n        </nav>\n        <nav class=\"atlas-stack\" data-gap=\"2\" aria-labelledby=\"tf3-contact\">\n          <h2 class=\"atlas-type-label atlas-color-primary\" id=\"tf3-contact\">تواصل معنا</h2>\n          <ul class=\"atlas-list\" data-variant=\"plain\" role=\"list\">\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"tel:+97145012000\">اتصل على <bdi dir=\"ltr\">+971 4 501 2000</bdi></a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-branches\">الفروع وأجهزة الصراف</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-lost-card\">الإبلاغ عن بطاقة مفقودة</a></li>\n            <li class=\"atlas-list__item\"><a class=\"atlas-list__link atlas-link\" href=\"#tf3-complaints\">الشكاوى</a></li>\n          </ul>\n        </nav>\n      </div>\n\n      <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">الجانب القانوني والرقابي</h2>\n        <p class=\"atlas-type-body\">مرخّص ومنظّم من مصرف الإمارات العربية المتحدة المركزي. رقم الترخيص <bdi dir=\"ltr\">87/2019</bdi>.</p>\n        <p class=\"atlas-type-body\">السجل التجاري <bdi dir=\"ltr\">2318476</bdi>. العنوان المسجّل: مصرف أطلس، الوحدة 14، الطابق 12، برج دمان، مركز دبي المالي العالمي، ص.ب <bdi dir=\"ltr\">507216</bdi>، دبي، الإمارات العربية المتحدة.</p>\n        <p class=\"atlas-type-body\">الرقم الضريبي <bdi dir=\"ltr\">TRN 100487216500003</bdi>.</p>\n        <p class=\"atlas-type-body\">الودائع مشمولة بتأمين مؤسسة تأمين الودائع الإماراتية (UAE Deposit Insurance Corporation).</p>\n        <p class=\"atlas-type-body\">الشكاوى التي لا يحلّها المصرف تُرفع إلى <a class=\"atlas-link\" href=\"#tf3-sanadak\">«سندك»، برنامج حماية المستهلك لدى مصرف الإمارات العربية المتحدة المركزي</a>.</p>\n      </div>\n\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <h2 class=\"atlas-type-label atlas-color-primary\">معلومات مهمة</h2>\n        <p class=\"atlas-type-body\">تصف هذه الصفحة منتجات وخدمات يقدّمها مصرف أطلس في الإمارات العربية المتحدة. وهي معلومات لا عرض ولا مشورة ولا توصية: الشروط المُلزِمة هي الواردة في الاتفاقية الموقّعة وفي جدول الرسوم الساري، والأسعار والرسوم والشروط قابلة للتغيير. ولا يتحمّل المصرف مسؤولية محتوى المواقع التي لا يديرها.</p>\n      </div>\n\n      <div class=\"atlas-footer__inner\">\n        <p class=\"atlas-footer__legal\">© 2026 مصرف أطلس. جميع الحقوق محفوظة.</p>\n        <nav class=\"atlas-footer__links\" aria-label=\"الخصوصية والشروط\">\n          <a href=\"#tf3-privacy\">سياسة الخصوصية</a>\n          <a href=\"#tf3-terms\">شروط الاستخدام</a>\n          <a href=\"#tf3-cookies\">ملفات تعريف الارتباط</a>\n          <a href=\"#tf3-accessibility\">بيان إمكانية الوصول</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</footer>"
     }
    ]
+  },
+  {
+   "name": "template-statement",
+   "status": "stable",
+   "since": "1.14.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + table",
+   "description": "The statement screen: the account picker for a customer with more than one account, the period on the existing range calendar with two presets, the export menu, the four figures that add up to the closing balance, every movement with its running balance in the table’s stacked mode, and the bank’s own disclosure under it.",
+   "uses": [
+    "page-header",
+    "field",
+    "select",
+    "date-range",
+    "export-menu",
+    "stat",
+    "table",
+    "statement-row",
+    "badge",
+    "card",
+    "button",
+    "link",
+    "divider",
+    "empty-state"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "account picker",
+     "selector": ".atlas-select",
+     "required": true,
+     "el": "select"
+    },
+    {
+     "part": "period",
+     "selector": ".atlas-date-range",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "preset",
+     "selector": ".atlas-date-range__presets",
+     "required": false,
+     "el": "div (built from data-atlas-presets)"
+    },
+    {
+     "part": "export",
+     "selector": ".atlas-export-menu",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "summary figure",
+     "selector": ".atlas-stat",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "movements",
+     "selector": ".atlas-table",
+     "required": true,
+     "el": "table"
+    },
+    {
+     "part": "movement",
+     "selector": ".atlas-statement-row",
+     "required": true,
+     "el": "tr"
+    },
+    {
+     "part": "movement state",
+     "selector": ".atlas-badge",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "disclosure",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "rule",
+     "selector": ".atlas-divider",
+     "required": false,
+     "el": "hr"
+    },
+    {
+     "part": "empty period",
+     "selector": ".atlas-empty-state",
+     "required": false,
+     "el": "section"
+    }
+   ],
+   "variants": {
+    "layout (page, not an attribute)": [
+     "one column at 320",
+     "the four figures in two columns from 48rem and four above 64rem (the grid)",
+     "the account picker and the export menu share a line from 52rem",
+     "the table stacks below 36rem of its own width"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic)"
+    ],
+    "market (data, not an attribute)": [
+     "AE — AED, two decimals, د.إ after the amount, DD/MMM/YYYY",
+     "IN — INR, the rupee before the amount with lakh grouping, the same markup"
+    ],
+    "period (component state)": [
+     "last 30 days (a preset on date-range)",
+     "this quarter (a preset on date-range)",
+     "a range picked by hand"
+    ]
+   },
+   "states": [
+    {
+     "name": "a movement not yet posted",
+     "how": ".atlas-statement-row__status carries a warning badge, the balance cell is empty, and the closing figure does not count it"
+    },
+    {
+     "name": "no movements in the period",
+     "how": ".atlas-empty-state replaces the table and its caption, and the opening figure equals the closing figure"
+    },
+    {
+     "name": "a format this account cannot produce",
+     "how": ".atlas-export-menu__item[aria-disabled=\"true\"] says what would switch it on, in place of the format’s description"
+    },
+    {
+     "name": "stacked table",
+     "how": ".atlas-table[data-responsive=\"stack\"] stacks each movement under 36rem of the table’s own width"
+    },
+    {
+     "name": "period picked",
+     "how": ".atlas-date-range__summary reads the committed range back in polite live text, in DD/MMM/YYYY"
+    }
+   ],
+   "a11y": {
+    "pattern": "Page header, a labelled group for the period, figures in a description list, and a table with a caption and named cells that stack on a phone",
+    "roles": [
+     "banner",
+     "main",
+     "group",
+     "region",
+     "table",
+     "row",
+     "columnheader",
+     "cell"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-current",
+     "aria-label",
+     "aria-haspopup",
+     "aria-expanded"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.2",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "1.4.11",
+     "2.4.1",
+     "2.4.6",
+     "2.5.8",
+     "3.3.2"
+    ],
+    "minTarget": "24px for every control, 44px on coarse pointers",
+    "notes": [
+     "The period is a named group, not an input: the calendar and its two presets are labelled by the field label above them, and the committed range is announced politely after each change",
+     "The account picker names the account the way the customer recognises it, ending in the last four digits, so two accounts with the same product name cannot be confused",
+     "The four figures are a description list each: opening, credits, debits and closing are read with their labels, and the closing figure is the opening plus credits minus debits, never typed",
+     "The table keeps its caption, its column scopes and every cell’s data-label, so the stacked phone view still says what each number is",
+     "A debit carries the minus sign and a credit the plus sign, and the status is a word as well as a tone",
+     "The disclosure is body text at body size above the footer, not caption text at the bottom of the page"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Account picker, then the period presets, the calendar grid, Clear, the export trigger, then the table’s scroll region"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Opens the account list, applies the focused preset, commits a start and then an end date, opens the export menu"
+    },
+    {
+     "keys": "Arrow keys, Home, End, Page Up, Page Down",
+     "action": "Move between days, weeks and months inside the calendar; Escape cancels a half-made range and restores the previous one"
+    },
+    {
+     "keys": "Escape",
+     "action": "Closes the export menu and returns focus to its trigger"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The statement a customer asks for: one account, one period, the four figures that prove the arithmetic, every movement with its running balance, and the disclosure that belongs under it.",
+    "whenNotToUse": "The accounts overview, which summarises several accounts and no movements; or a single transfer’s receipt, which is template-result.",
+    "usageHints": [
+     "The four figures are computed, never typed: closing = opening + credits − debits, and a pending movement is shown but left out of all three, which the caption says in words",
+     "Every date in the period control, the figures and the table goes through Atlas.format.date.dmy, so it is DD/MMM/YYYY in every market, and Arabic month names follow the lang attribute",
+     "The amount and the running balance sit in bdi elements, so a right-to-left screen cannot reorder the digits of a figure",
+     "data-atlas-presets=\"last-30 this-quarter\" is the whole period control: both presets are the date-range component’s own, and the range a customer picks by hand submits as from and to",
+     "The disclosure wording, the fee schedule and the query window are the bank’s: the template fixes their place, their size and their order, not their words",
+     "A market with a different currency mark changes one call, not the markup: India prints the rupee before the figure and the Gulf prints its mark after it"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Show the opening and closing figures with the credits and debits between them, so the customer can add them up",
+     "Put the reference and the running balance on every movement, and the status as a word",
+     "Keep the disclosure at body size directly under the table, where it is read"
+    ],
+    "dont": [
+     "Recalculate a running balance in the browser: it is the bank’s ledger figure, printed as it was posted",
+     "Count a pending card payment into the closing balance, or hide it from the statement",
+     "Print the currency mark inside every cell: the caption names the currency once, the figures stay readable"
+    ]
+   },
+   "related": [
+    "template-accounts",
+    "statement-row",
+    "date-range",
+    "export-menu",
+    "stat",
+    "table"
+   ],
+   "examples": [
+    {
+     "title": "A UAE current account over the last 30 days: two accounts to choose from, four figures, eight movements, and the disclosure",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#ts1-accounts\">Accounts</a> / <a href=\"#ts1-current\">Everyday current account</a> / <span aria-current=\"page\">Statement</span></nav>\n    <h1 class=\"atlas-page-header__title\">Statement</h1>\n    <p class=\"atlas-page-header__description\">Every movement on one account for the period you choose, with the balance after each one. Dates are DD/MMM/YYYY.</p>\n    <div class=\"atlas-page-header__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Print this statement</button></div>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\">\n    <div class=\"atlas-cluster\" data-justify=\"between\" data-align=\"end\" data-gap=\"3\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"ts1-account\">Account</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"ts1-account\" name=\"account\" aria-describedby=\"ts1-account-hint\">\n            <option value=\"ae-current\" selected>Everyday current account · AE07 0331 •••• 3456 · AED</option>\n            <option value=\"ae-savings\">Savings account · AE07 0331 •••• 1098 · AED</option>\n          </select>\n        </div>\n        <p class=\"atlas-field__hint\" id=\"ts1-account-hint\">Two accounts are open in your name. A statement covers one at a time.</p>\n      </div>\n\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" id=\"ts1-exp-trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"ts1-exp-menu\" popovertarget=\"ts1-exp-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>Export</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"ts1-exp-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"ts1-exp-trigger\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Statement</span><span class=\"atlas-export-menu__description\">Every page of the period you picked, laid out for printing or email.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xls\">\n            <span class=\"atlas-export-menu__format\">XLS</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Spreadsheet</span><span class=\"atlas-export-menu__description\">One row per movement, with the running balance, for a reconciliation.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"mt940\">\n            <span class=\"atlas-export-menu__format\">MT940</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">SWIFT file</span><span class=\"atlas-export-menu__description\">The tagged format an accountant imports into their own system.</span></span>\n          </button>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"atlas-field\">\n      <span class=\"atlas-field__label\" id=\"ts1-period-label\">Period</span>\n      <p class=\"atlas-field__hint\" id=\"ts1-period-hint\">Two presets, or pick the start and the end yourself. The statement says which range it used.</p>\n      <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"2\" data-atlas-value=\"2026-11-16/2026-12-15\" data-atlas-presets=\"last-30 this-quarter\" data-atlas-name-start=\"from\" data-atlas-name-end=\"to\" aria-labelledby=\"ts1-period-label\" aria-describedby=\"ts1-period-hint\">\n        <input type=\"date\" name=\"from\" value=\"2026-11-16\" aria-label=\"From\">\n        <input type=\"date\" name=\"to\" value=\"2026-12-15\" aria-label=\"To\">\n      </div>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"ts1-summary\">\n    <h2 class=\"atlas-type-h5\" id=\"ts1-summary\">16/Nov/2026 to 15/Dec/2026</h2>\n    <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Opening balance, 16/Nov/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>118,420.75</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Credits, 3 movements</dt>\n        <dd class=\"atlas-stat__value\"><bdi>+13,335.60</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Debits, 5 posted movements</dt>\n        <dd class=\"atlas-stat__value\"><bdi>−6,949.95</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Closing balance, 15/Dec/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>124,806.40</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n    </div>\n  </section>\n\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"ts1-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-size=\"sm\" data-responsive=\"stack\" role=\"table\">\n      <caption class=\"atlas-table__caption\" id=\"ts1-cap\">Everyday current account, 16/Nov/2026 to 15/Dec/2026, in dirhams. A pending card payment is shown but is not counted in the closing balance.</caption>\n      <thead role=\"rowgroup\"><tr role=\"row\">\n        <th scope=\"col\" role=\"columnheader\">Date</th>\n        <th scope=\"col\" role=\"columnheader\">Description</th>\n        <th scope=\"col\" role=\"columnheader\">Reference</th>\n        <th scope=\"col\" role=\"columnheader\" data-align=\"end\">Amount</th>\n        <th scope=\"col\" role=\"columnheader\" data-align=\"end\">Balance</th>\n        <th scope=\"col\" role=\"columnheader\">Status</th>\n      </tr></thead>\n      <tbody role=\"rowgroup\">\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-20\">20/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Salary credit, Meridian Systems</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">FT2620 4K7A2</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">+ <bdi>12,400.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>130,820.75</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-24\">24/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Bill payment, Dubai Electricity and Water Authority</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">DEWA 2026-11</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− <bdi>412.60</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>130,408.15</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-28\">28/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Card payment, Carrefour, Mall of the Emirates</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">POS 4471</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− <bdi>212.35</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>130,195.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-12-05\">05/Dec/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Transfer to Fatima Al Mansoori, rent</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">FT2605 8823A</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− <bdi>5,800.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>124,395.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-12-12\">12/Dec/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Cash withdrawal, DIFC branch ATM</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">ATM 1180</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− <bdi>500.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>123,895.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-12-14\">14/Dec/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Refund, noon.com</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">RF2614 5510C</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">+ <bdi>698.25</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>124,594.05</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-12-15\">15/Dec/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Transfer from Rahul Menon</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">FT2615 4A9K1</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">+ <bdi>237.35</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><bdi>124,831.40</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-12-15\">15/Dec/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Card payment, Talabat</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">POS 6620</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− <bdi>84.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\"><span class=\"atlas-sr-only\">Not yet in the balance</span></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"warning\">Pending</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n\n  <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n  <section class=\"atlas-card\" aria-labelledby=\"ts1-disclosure\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"ts1-disclosure\">About this statement</h2>\n      <p class=\"atlas-card__subtitle\">Issued 15/Dec/2026 for 16/Nov/2026 to 15/Dec/2026. The words below are the bank’s own.</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <p>This statement is a record of the movements on the account named above. The balance after each movement is the ledger balance at the moment it was posted, not the available balance.</p>\n        <p>Fees are charged under the bank’s current schedule of charges. A movement you do not recognise can be queried from the transaction list in online banking, or by calling the number on the back of your card.</p>\n        <p>A pending card payment is shown for information and enters the closing balance only when the merchant presents it.</p>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <a class=\"atlas-link\" href=\"#ts1-charges\">Schedule of charges</a>\n      <a class=\"atlas-link\" href=\"#ts1-query\">How to query a movement</a>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "The same statement in Arabic, right to left, with the figures and references isolated",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#ts2-accounts\">الحسابات</a> / <a href=\"#ts2-current\">الحساب الجاري اليومي</a> / <span aria-current=\"page\">كشف الحساب</span></nav>\n    <h1 class=\"atlas-page-header__title\">كشف الحساب</h1>\n    <p class=\"atlas-page-header__description\">كل حركة على حساب واحد خلال الفترة التي تختارها، مع الرصيد بعد كل حركة. التواريخ بصيغة يوم/شهر/سنة.</p>\n    <div class=\"atlas-page-header__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">طباعة الكشف</button></div>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\">\n    <div class=\"atlas-cluster\" data-justify=\"between\" data-align=\"end\" data-gap=\"3\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"ts2-account\">الحساب</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"ts2-account\" name=\"account\" aria-describedby=\"ts2-account-hint\">\n            <option value=\"ae-current\" selected>الحساب الجاري اليومي · AE07 0331 •••• 3456 · AED</option>\n            <option value=\"ae-savings\">حساب التوفير · AE07 0331 •••• 1098 · AED</option>\n          </select>\n        </div>\n        <p class=\"atlas-field__hint\" id=\"ts2-account-hint\">لديك حسابان مفتوحان. يغطي الكشف حساباً واحداً في كل مرة.</p>\n      </div>\n\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" id=\"ts2-exp-trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"ts2-exp-menu\" popovertarget=\"ts2-exp-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>تصدير</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"ts2-exp-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"ts2-exp-trigger\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">كشف الحساب</span><span class=\"atlas-export-menu__description\">كل صفحات الفترة التي اخترتها، منسّقة للطباعة أو للبريد.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xls\">\n            <span class=\"atlas-export-menu__format\">XLS</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">جدول بيانات</span><span class=\"atlas-export-menu__description\">صف لكل حركة، مع الرصيد بعدها، للمطابقة.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"mt940\" aria-disabled=\"true\">\n            <span class=\"atlas-export-menu__format\">MT940</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">ملف سويفت</span><span class=\"atlas-export-menu__description\">يحتاج إلى حساب تجاري: اطلب تفعيله من مدير علاقتك.</span></span>\n          </button>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"atlas-field\">\n      <span class=\"atlas-field__label\" id=\"ts2-period-label\">الفترة</span>\n      <p class=\"atlas-field__hint\" id=\"ts2-period-hint\">نطاقان سريعان، أو اختر البداية والنهاية بنفسك. يذكر الكشف الفترة التي استخدمها.</p>\n      <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"2\" data-atlas-value=\"2026-11-16/2026-12-15\" data-atlas-presets=\"last-30 this-quarter\" data-atlas-name-start=\"from\" data-atlas-name-end=\"to\" aria-labelledby=\"ts2-period-label\" aria-describedby=\"ts2-period-hint\" data-atlas-label-date-range=\"الفترة\" data-atlas-label-presets=\"نطاقات سريعة\" data-atlas-label-preset-last-30=\"آخر 30 يوماً\" data-atlas-label-preset-this-quarter=\"هذا الربع\" data-atlas-label-summary=\"{start} إلى {end}\" data-atlas-label-pick-end=\"{start}، اختر تاريخ النهاية\" data-atlas-label-none=\"لم تُحدّد تواريخ\" data-atlas-label-clear=\"مسح\">\n        <input type=\"date\" name=\"from\" value=\"2026-11-16\" aria-label=\"من\">\n        <input type=\"date\" name=\"to\" value=\"2026-12-15\" aria-label=\"إلى\">\n      </div>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"ts2-summary\">\n    <h2 class=\"atlas-type-h5\" id=\"ts2-summary\">16/نوفمبر/2026 إلى 15/ديسمبر/2026</h2>\n    <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">الرصيد الافتتاحي، 16/نوفمبر/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>118,420.75</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">الدائن، 3 حركات</dt>\n        <dd class=\"atlas-stat__value\"><bdi>+13,335.60</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">المدين، 5 حركات مرحّلة</dt>\n        <dd class=\"atlas-stat__value\"><bdi>−6,949.95</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">الرصيد الختامي، 15/ديسمبر/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>124,806.40</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n    </div>\n  </section>\n\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"ts2-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-size=\"sm\" data-responsive=\"stack\" role=\"table\">\n      <caption class=\"atlas-table__caption\" id=\"ts2-cap\">الحساب الجاري اليومي، من 16/نوفمبر/2026 إلى 15/ديسمبر/2026، بالدرهم. حركة البطاقة المعلّقة معروضة للعلم، ولا تدخل في الرصيد الختامي.</caption>\n      <thead role=\"rowgroup\"><tr role=\"row\">\n        <th scope=\"col\" role=\"columnheader\">التاريخ</th>\n        <th scope=\"col\" role=\"columnheader\">الوصف</th>\n        <th scope=\"col\" role=\"columnheader\">المرجع</th>\n        <th scope=\"col\" role=\"columnheader\" data-align=\"end\">المبلغ</th>\n        <th scope=\"col\" role=\"columnheader\" data-align=\"end\">الرصيد</th>\n        <th scope=\"col\" role=\"columnheader\">الحالة</th>\n      </tr></thead>\n      <tbody role=\"rowgroup\">\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-11-20\">20/نوفمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">راتب، ميريديان سيستمز</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">FT2620 4K7A2</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">+ <bdi>12,400.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>130,820.75</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-11-24\">24/نوفمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">دفع فاتورة، هيئة كهرباء ومياه دبي</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">DEWA 2026-11</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">− <bdi>412.60</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>130,408.15</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-11-28\">28/نوفمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">دفع بالبطاقة، كارفور، مول الإمارات</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">POS 4471</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">− <bdi>212.35</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>130,195.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-12-05\">05/ديسمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">تحويل إلى فاطمة المنصوري، إيجار</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">FT2605 8823A</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">− <bdi>5,800.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>124,395.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-12-12\">12/ديسمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">سحب نقدي، جهاز صراف فرع مركز دبي المالي العالمي</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">ATM 1180</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">− <bdi>500.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>123,895.80</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-12-14\">14/ديسمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">استرداد، نون.كوم</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">RF2614 5510C</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">+ <bdi>698.25</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>124,594.05</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-12-15\">15/ديسمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">تحويل من راهول مينون</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">FT2615 4A9K1</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">+ <bdi>237.35</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><bdi>124,831.40</bdi></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"success\">مرحّلة</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"التاريخ\"><time datetime=\"2026-12-15\">15/ديسمبر/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"الوصف\">دفع بالبطاقة، طلبات</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"المرجع\"><bdi dir=\"ltr\">POS 6620</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"المبلغ\" data-align=\"end\">− <bdi>84.00</bdi></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"الرصيد\" data-align=\"end\"><span class=\"atlas-sr-only\">لم تدخل الرصيد بعد</span></td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"الحالة\"><span class=\"atlas-badge\" data-tone=\"warning\">قيد الانتظار</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n\n  <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n  <section class=\"atlas-card\" aria-labelledby=\"ts2-disclosure\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"ts2-disclosure\">عن هذا الكشف</h2>\n      <p class=\"atlas-card__subtitle\">صادر في 15/ديسمبر/2026 عن الفترة من 16/نوفمبر/2026 إلى 15/ديسمبر/2026.</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"2\">\n        <p>هذا الكشف سجل الحركات على الحساب المذكور أعلاه. الرصيد بعد كل حركة هو رصيد الدفتر عند ترحيلها، وليس الرصيد المتاح.</p>\n        <p>تُحتسب الرسوم وفق جدول الرسوم الساري لدى المصرف. وإذا وجدت حركة لا تعرفها، يمكنك الاستعلام عنها من قائمة الحركات في الخدمات المصرفية عبر الإنترنت، أو بالاتصال بالرقم المطبوع على ظهر بطاقتك.</p>\n        <p>تُعرض حركة البطاقة المعلّقة للعلم، ولا تدخل في الرصيد الختامي حتى يقدّم التاجر مطالبتها.</p>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <a class=\"atlas-link\" href=\"#ts2-charges\">جدول الرسوم</a>\n      <a class=\"atlas-link\" href=\"#ts2-query\">كيف تستعلم عن حركة</a>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "A period with no movements: the empty state, and the figures that prove nothing moved",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#ts3-accounts\">Accounts</a> / <a href=\"#ts3-savings\">Savings account</a> / <span aria-current=\"page\">Statement</span></nav>\n    <h1 class=\"atlas-page-header__title\">Statement</h1>\n    <p class=\"atlas-page-header__description\">Every movement on one account for the period you choose, with the balance after each one. Dates are DD/MMM/YYYY.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\">\n    <div class=\"atlas-cluster\" data-justify=\"between\" data-align=\"end\" data-gap=\"3\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"ts3-account\">Account</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"ts3-account\" name=\"account\" aria-describedby=\"ts3-account-hint\">\n            <option value=\"ae-savings\" selected>Savings account · AE07 0331 •••• 1098 · AED</option>\n            <option value=\"ae-current\">Everyday current account · AE07 0331 •••• 3456 · AED</option>\n          </select>\n        </div>\n        <p class=\"atlas-field__hint\" id=\"ts3-account-hint\">Two accounts are open in your name. A statement covers one at a time.</p>\n      </div>\n    </div>\n\n    <div class=\"atlas-field\">\n      <span class=\"atlas-field__label\" id=\"ts3-period-label\">Period</span>\n      <div class=\"atlas-date-range\" data-atlas-date-range data-atlas-months=\"2\" data-atlas-value=\"2026-12-01/2026-12-15\" data-atlas-presets=\"last-30 this-quarter\" data-atlas-name-start=\"from\" data-atlas-name-end=\"to\" aria-labelledby=\"ts3-period-label\">\n        <input type=\"date\" name=\"from\" value=\"2026-12-01\" aria-label=\"From\">\n        <input type=\"date\" name=\"to\" value=\"2026-12-15\" aria-label=\"To\">\n      </div>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"ts3-summary\">\n    <h2 class=\"atlas-type-h5\" id=\"ts3-summary\">01/Dec/2026 to 15/Dec/2026</h2>\n    <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Opening balance, 01/Dec/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>48,215.00</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Credits</dt>\n        <dd class=\"atlas-stat__value\"><bdi>0.00</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Debits</dt>\n        <dd class=\"atlas-stat__value\"><bdi>0.00</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n      <dl class=\"atlas-stat\">\n        <dt class=\"atlas-stat__label\">Closing balance, 15/Dec/2026</dt>\n        <dd class=\"atlas-stat__value\"><bdi>48,215.00</bdi> <span class=\"atlas-stat__unit\">د.إ</span></dd>\n      </dl>\n    </div>\n  </section>\n\n  <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"ts3-empty\">\n    <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM4 9h16M9 13h6\"/></svg>\n    <h2 class=\"atlas-empty-state__title\" id=\"ts3-empty\">No movements in this period</h2>\n    <p class=\"atlas-empty-state__description\">Nothing was paid in or out of the savings account between 01/Dec/2026 and 15/Dec/2026, so the opening balance is also the closing balance. Interest is posted on the last day of the month.</p>\n    <div class=\"atlas-empty-state__actions\">\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Last 30 days</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">This quarter</button>\n    </div>\n  </section>\n\n  <hr class=\"atlas-divider\" data-strength=\"subtle\">\n\n  <section class=\"atlas-card\" aria-labelledby=\"ts3-disclosure\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"ts3-disclosure\">About this statement</h2>\n      <p class=\"atlas-card__subtitle\">Issued 15/Dec/2026 for 01/Dec/2026 to 15/Dec/2026. The words below are the bank’s own.</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <p>A statement with no movements is still a statement: it says the balance held, and it dates the period it covers. Fees are charged under the bank’s current schedule of charges.</p>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <a class=\"atlas-link\" href=\"#ts3-charges\">Schedule of charges</a>\n    </div>\n  </section>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-result",
+   "status": "stable",
+   "since": "1.14.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + aside",
+   "description": "The screen after the customer pressed the button: a success and a failure variant that both restate the amount and the beneficiary, with the reference, the timestamp, what happens next and the three ways out. The failure says in plain words that the money did not leave, and why.",
+   "uses": [
+    "page-header",
+    "alert",
+    "card",
+    "description-list",
+    "badge",
+    "copy-button",
+    "timeline",
+    "link",
+    "button"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "outcome",
+     "selector": ".atlas-alert",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "restated detail",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "status",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "reference copy",
+     "selector": ".atlas-copy-button",
+     "required": false,
+     "el": "button"
+    },
+    {
+     "part": "next steps",
+     "selector": ".atlas-timeline",
+     "required": true,
+     "el": "ol"
+    },
+    {
+     "part": "next step",
+     "selector": ".atlas-timeline__item",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "receipt",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "action",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "a or button"
+    }
+   ],
+   "variants": {
+    "outcome (variant, not an attribute)": [
+     "success — the action happened and the money moved",
+     "failure — the action did not happen and the money did not move"
+    ],
+    "layout (page, not an attribute)": [
+     "one column at 320",
+     "the outcome and the details beside the next steps from 46rem"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic)"
+    ],
+    "market (data, not an attribute)": [
+     "AE — AED, two decimals, the fee stated with its VAT position",
+     "IN — INR before the figure with lakh grouping, the same markup"
+    ]
+   },
+   "states": [
+    {
+     "name": "success",
+     "how": ".atlas-alert[data-tone=\"success\"] with a success badge beside the reference, and every action enabled"
+    },
+    {
+     "name": "failure",
+     "how": ".atlas-alert[data-tone=\"danger\"] with role=\"alert\", a danger badge, and the total debited at 0.00 in the restated details"
+    },
+    {
+     "name": "reference copied",
+     "how": ".atlas-copy-button[data-state=\"copied\"] swaps its label for the confirmation and announces it politely"
+    },
+    {
+     "name": "next steps dismissed",
+     "how": "the timeline stays in the page: it is the record of what happens, not a dismissible notice"
+    }
+   ],
+   "a11y": {
+    "pattern": "Outcome first as an alert, the restated facts in a description list, the sequence as an ordered timeline, and one primary action",
+    "roles": [
+     "banner",
+     "main",
+     "status",
+     "alert",
+     "list",
+     "listitem"
+    ],
+    "aria": [
+     "role",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-live"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.4.1",
+     "2.4.6",
+     "2.5.8",
+     "3.3.1",
+     "3.3.3"
+    ],
+    "minTarget": "24px for every action, 44px on coarse pointers",
+    "notes": [
+     "The outcome is the h1, so the screen is never a title that hides what happened: “Transfer sent” or “Transfer not sent”, not “Result”",
+     "The success alert is a status region; the failure alert is role=\"alert\", because it interrupts with something the customer must know before leaving",
+     "The failure says in the h1 description that nothing left the account, and repeats the total debited as 0.00 in the restated details: the same fact in the two places a customer looks",
+     "No technical string, no code and no reason phrased as a system message: the reason is one sentence about the money",
+     "The reference is text with a copy button beside it, in an isolated left-to-right run, so it survives a right-to-left screen and a phone call",
+     "Every action is a link when it navigates and a button when it acts, so the browser’s own affordances are not faked"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The copy button beside the reference, then the three actions in reading order"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Copies the reference, or follows the focused action"
+    },
+    {
+     "keys": "Tab, then Enter",
+     "action": "Reaches the “View it in activity” link in the receipt footer"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The screen a payment, a transfer, a deposit or a service request lands on when it has been submitted: what happened, to whom, how much, under which reference, and what happens next.",
+    "whenNotToUse": "A confirmation step before the action runs, which is a review screen; or a validation failure inside a form, which is error-summary.",
+    "usageHints": [
+     "The two variants share one layout: only the tone, the words, the status badge and the total debited change, so a customer who has seen one recognises the other",
+     "The amount and the beneficiary are restated from the record, never from what the customer typed, and the total debited includes the fee that was charged or says 0.00 when the transfer failed",
+     "The reference is printed even on a failure: it is what the support desk looks up, and it is the only identifier the customer needs to quote",
+     "The timestamp is the bank’s clock in the market’s zone, written as a time element with the machine value in datetime, and the words beside it give the zone",
+     "The timeline is the bank’s promise about timing, so it comes from the bank’s own service levels; a transfer that never arrives needs a trace, and the step says who to call",
+     "Failure wording follows one order: the money did not leave, the reason in plain words, and what to do. Never a status code, never “invalid request”, never blame",
+     "A failed transfer is not retried automatically: the screen says so, so the customer does not wait for a second attempt that will not come"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Lead with the outcome in the h1 and say whether the money moved, in the first sentence",
+     "Restate the amount, the fee, the beneficiary and the reference, so the screen can be screenshotted and quoted",
+     "Give an action that works from where the customer is: the receipt, another payment, the accounts list"
+    ],
+    "dont": [
+     "Print a decline code, an HTTP status or a stack trace: a customer cannot act on either",
+     "Word a failure as the customer’s mistake when the bank stopped the transfer",
+     "Leave the failure with no date, no reference and no next step"
+    ]
+   },
+   "related": [
+    "template-transfer",
+    "alert",
+    "description-list",
+    "timeline",
+    "copy-button"
+   ],
+   "examples": [
+    {
+     "title": "Success: a local transfer in the UAE, with the fee, the reference and when it lands",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tr1-payments\">Payments</a> / <a href=\"#tr1-transfer\">Transfer</a> / <span aria-current=\"page\">Result</span></nav>\n    <h1 class=\"atlas-page-header__title\">Transfer sent</h1>\n    <p class=\"atlas-page-header__description\"><bdi>4,800.00</bdi> د.إ left Everyday current account at 19:12 on 15/Dec/2026 and is on its way to Fatima Al Mansoori.</p>\n  </header>\n\n  <div class=\"atlas-switcher\" data-gap=\"6\" style=\"--atlas-switch-at: 46rem\">\n    <div class=\"atlas-stack\" data-gap=\"4\">\n      <div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n        <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n        <div class=\"atlas-alert__body\">\n          <p class=\"atlas-alert__title\">The money has left your account</p>\n          <p class=\"atlas-alert__text\">Nothing else is needed from you. Keep the reference below if you ask us about this transfer.</p>\n        </div>\n      </div>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tr1-receipt\">\n        <div class=\"atlas-card__header\">\n          <h2 class=\"atlas-card__title\" id=\"tr1-receipt\">Transfer details</h2>\n          <p class=\"atlas-card__subtitle\">Sent <time datetime=\"2026-12-15T19:12\">15/Dec/2026 at 19:12</time>, Gulf Standard Time</p>\n        </div>\n        <div class=\"atlas-card__body\">\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">To</dt><dd class=\"atlas-description-list__desc\">Fatima Al Mansoori</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Bank</dt><dd class=\"atlas-description-list__desc\">Emirates NBD</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">From</dt><dd class=\"atlas-description-list__desc\">Everyday current account · <bdi dir=\"ltr\">AE07 0331 •••• 3456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Amount</dt><dd class=\"atlas-description-list__desc\"><bdi>4,800.00</bdi> د.إ</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Fee</dt><dd class=\"atlas-description-list__desc\"><bdi>26.25</bdi> د.إ <span class=\"atlas-type-caption atlas-color-tertiary\">local transfer, including VAT</span></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total debited</dt><dd class=\"atlas-description-list__desc\"><bdi>4,826.25</bdi> د.إ</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">FT2615 9B4D2</bdi> <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"ghost\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"FT2615 9B4D2\">Copy reference</button></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\">Sent</span> accepted by the bank, not yet credited to the beneficiary</dd></div>\n          </dl>\n        </div>\n        <div class=\"atlas-card__footer\">\n          <a class=\"atlas-link\" href=\"#tr1-activity\">View it in account activity</a>\n        </div>\n      </section>\n\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <a class=\"atlas-button\" data-variant=\"primary\" href=\"#tr1-download\">Download receipt</a>\n        <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#tr1-another\">Make another payment</a>\n        <a class=\"atlas-button\" data-variant=\"ghost\" href=\"#tr1-accounts\">Go to accounts</a>\n      </div>\n    </div>\n\n    <aside class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"tr1-next\">\n      <h2 class=\"atlas-type-h5\" id=\"tr1-next\">What happens next</h2>\n      <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"What happens next\">\n        <li class=\"atlas-timeline__item\" data-tone=\"success\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T19:12\"><bdi>15/Dec/2026, 19:12</bdi></time>\n            <span class=\"atlas-timeline__title\">Sent from your account</span>\n            <span class=\"atlas-timeline__body\"><bdi>4,826.25</bdi> د.إ left the current account, the fee included.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T19:30\"><bdi>By 19:30</bdi></time>\n            <span class=\"atlas-timeline__title\">Credited at Emirates NBD</span>\n            <span class=\"atlas-timeline__body\">A transfer in dirhams to another UAE bank is usually credited the same working day. A transfer sent after the bank’s cut-off, or to a bank outside the UAE, can take until the next working day.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\" data-tone=\"warning\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T20:00\"><bdi>If it has not arrived by 20:00</bdi></time>\n            <span class=\"atlas-timeline__title\">We trace it for you</span>\n            <span class=\"atlas-timeline__body\">Call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> with the reference and we raise a trace the same day.</span>\n          </div>\n        </li>\n      </ol>\n    </aside>\n  </div>\n</div>"
+    },
+    {
+     "title": "Failure: the bank stopped the transfer, the money did not move, and the reason in one sentence",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tr2-payments\">Payments</a> / <a href=\"#tr2-transfer\">Transfer</a> / <span aria-current=\"page\">Result</span></nav>\n    <h1 class=\"atlas-page-header__title\">Transfer not sent</h1>\n    <p class=\"atlas-page-header__description\">The <bdi>4,800.00</bdi> د.إ is still in Everyday current account. Nothing was taken from your account and no fee was charged.</p>\n  </header>\n\n  <div class=\"atlas-switcher\" data-gap=\"6\" style=\"--atlas-switch-at: 46rem\">\n    <div class=\"atlas-stack\" data-gap=\"4\">\n      <div class=\"atlas-alert\" data-tone=\"danger\" role=\"alert\">\n        <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n        <div class=\"atlas-alert__body\">\n          <p class=\"atlas-alert__title\">We stopped this transfer before the money moved</p>\n          <p class=\"atlas-alert__text\">The beneficiary bank could not confirm that the account number belongs to Fatima Al Mansoori. When the name and the account number do not match, we stop the transfer so the money cannot reach the wrong person.</p>\n        </div>\n      </div>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tr2-receipt\">\n        <div class=\"atlas-card__header\">\n          <h2 class=\"atlas-card__title\" id=\"tr2-receipt\">What you tried to send</h2>\n          <p class=\"atlas-card__subtitle\">Stopped <time datetime=\"2026-12-15T19:14\">15/Dec/2026 at 19:14</time>, Gulf Standard Time</p>\n        </div>\n        <div class=\"atlas-card__body\">\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">To</dt><dd class=\"atlas-description-list__desc\">Fatima Al Mansoori</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Bank</dt><dd class=\"atlas-description-list__desc\">Emirates NBD</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">From</dt><dd class=\"atlas-description-list__desc\">Everyday current account · <bdi dir=\"ltr\">AE07 0331 •••• 3456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Amount</dt><dd class=\"atlas-description-list__desc\"><bdi>4,800.00</bdi> د.إ</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total debited</dt><dd class=\"atlas-description-list__desc\"><bdi>0.00</bdi> د.إ <span class=\"atlas-type-caption atlas-color-tertiary\">no fee, nothing taken</span></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">FT2615 7K2M9</bdi> <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"ghost\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"FT2615 7K2M9\">Copy reference</button></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"danger\">Not sent</span> stopped before the money left the bank</dd></div>\n          </dl>\n        </div>\n        <div class=\"atlas-card__footer\">\n          <a class=\"atlas-link\" href=\"#tr2-activity\">See the attempt in account activity</a>\n        </div>\n      </section>\n\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <a class=\"atlas-button\" data-variant=\"primary\" href=\"#tr2-again\">Try again</a>\n        <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#tr2-edit\">Change the details</a>\n        <a class=\"atlas-button\" data-variant=\"ghost\" href=\"#tr2-accounts\">Go to accounts</a>\n      </div>\n    </div>\n\n    <aside class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"tr2-next\">\n      <h2 class=\"atlas-type-h5\" id=\"tr2-next\">What happens next</h2>\n      <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"What happens next\">\n        <li class=\"atlas-timeline__item\" data-tone=\"danger\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T19:14\"><bdi>15/Dec/2026, 19:14</bdi></time>\n            <span class=\"atlas-timeline__title\">Stopped before sending</span>\n            <span class=\"atlas-timeline__body\">Nothing left your account, and nothing is waiting to leave.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <span class=\"atlas-timeline__title\">Check the account with Fatima</span>\n            <span class=\"atlas-timeline__body\">Ask her for the account number as her bank prints it, and check her full name as it is held there. A nickname, a married name or one digit out is enough to stop the next one too.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <span class=\"atlas-timeline__title\">Send it again when the details match</span>\n            <span class=\"atlas-timeline__body\">The transfer is not retried automatically. If you need us to look at it with you, call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> with the reference.</span>\n          </div>\n        </li>\n      </ol>\n    </aside>\n  </div>\n</div>"
+    },
+    {
+     "title": "The success screen in Arabic, right to left, the figures and the reference isolated",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tr3-payments\">المدفوعات</a> / <a href=\"#tr3-transfer\">تحويل</a> / <span aria-current=\"page\">النتيجة</span></nav>\n    <h1 class=\"atlas-page-header__title\">تم إرسال التحويل</h1>\n    <p class=\"atlas-page-header__description\">خرج <bdi>4,800.00</bdi> د.إ من الحساب الجاري اليومي الساعة 19:12 في 15/ديسمبر/2026، وهو في طريقه إلى فاطمة المنصوري.</p>\n  </header>\n\n  <div class=\"atlas-switcher\" data-gap=\"6\" style=\"--atlas-switch-at: 46rem\">\n    <div class=\"atlas-stack\" data-gap=\"4\">\n      <div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n        <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n        <div class=\"atlas-alert__body\">\n          <p class=\"atlas-alert__title\">خرج المبلغ من حسابك</p>\n          <p class=\"atlas-alert__text\">لا يلزمك أي إجراء آخر. احتفظ بالمرجع أدناه إن احتجت إلى سؤالنا عن التحويل.</p>\n        </div>\n      </div>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tr3-receipt\">\n        <div class=\"atlas-card__header\">\n          <h2 class=\"atlas-card__title\" id=\"tr3-receipt\">تفاصيل التحويل</h2>\n          <p class=\"atlas-card__subtitle\">أُرسل في <time datetime=\"2026-12-15T19:12\">15/ديسمبر/2026 الساعة 19:12</time>، بتوقيت الخليج الرسمي</p>\n        </div>\n        <div class=\"atlas-card__body\">\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">إلى</dt><dd class=\"atlas-description-list__desc\">فاطمة المنصوري</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">البنك</dt><dd class=\"atlas-description-list__desc\">بنك الإمارات دبي الوطني</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">رقم الحساب</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">من</dt><dd class=\"atlas-description-list__desc\">الحساب الجاري اليومي · <bdi dir=\"ltr\">AE07 0331 •••• 3456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المبلغ</dt><dd class=\"atlas-description-list__desc\"><bdi>4,800.00</bdi> د.إ</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرسوم</dt><dd class=\"atlas-description-list__desc\"><bdi>26.25</bdi> د.إ <span class=\"atlas-type-caption atlas-color-tertiary\">تحويل محلي، شاملة ضريبة القيمة المضافة</span></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">إجمالي الخصم</dt><dd class=\"atlas-description-list__desc\"><bdi>4,826.25</bdi> د.إ</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المرجع</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">FT2615 9B4D2</bdi> <button type=\"button\" class=\"atlas-button atlas-copy-button\" data-variant=\"ghost\" data-size=\"sm\" data-atlas-copy-button data-atlas-copy-text=\"FT2615 9B4D2\" data-atlas-label-copied=\"تم النسخ\" data-atlas-label-copy-failed=\"تعذّر النسخ\" data-atlas-label-announce-copied=\"تم نسخ المرجع\">نسخ المرجع</button></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الحالة</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\">تم الإرسال</span> قبله المصرف، ولم يُقيّد بعد في حساب المستفيد</dd></div>\n          </dl>\n        </div>\n        <div class=\"atlas-card__footer\">\n          <a class=\"atlas-link\" href=\"#tr3-activity\">اعرضه في حركات الحساب</a>\n        </div>\n      </section>\n\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <a class=\"atlas-button\" data-variant=\"primary\" href=\"#tr3-download\">تحميل الإيصال</a>\n        <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#tr3-another\">تحويل آخر</a>\n        <a class=\"atlas-button\" data-variant=\"ghost\" href=\"#tr3-accounts\">الحسابات</a>\n      </div>\n    </div>\n\n    <aside class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"tr3-next\">\n      <h2 class=\"atlas-type-h5\" id=\"tr3-next\">ما الخطوة التالية</h2>\n      <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"ما الخطوة التالية\">\n        <li class=\"atlas-timeline__item\" data-tone=\"success\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T19:12\"><bdi>15/ديسمبر/2026، 19:12</bdi></time>\n            <span class=\"atlas-timeline__title\">خرج من حسابك</span>\n            <span class=\"atlas-timeline__body\">خرج <bdi>4,826.25</bdi> د.إ من الحساب الجاري اليومي، بما فيه الرسوم.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T19:30\"><bdi>بحلول 19:30</bdi></time>\n            <span class=\"atlas-timeline__title\">يُقيّد في بنك الإمارات دبي الوطني</span>\n            <span class=\"atlas-timeline__body\">التحويل بالدرهم إلى بنك آخر في الإمارات يُقيّد عادةً في اليوم نفسه خلال ساعات العمل. والتحويل بعد وقت الإقفال، أو إلى بنك خارج الإمارات، قد يصل في يوم العمل التالي.</span>\n          </div>\n        </li>\n        <li class=\"atlas-timeline__item\" data-tone=\"warning\">\n          <span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span>\n          <div class=\"atlas-timeline__content\">\n            <time class=\"atlas-timeline__time\" datetime=\"2026-12-15T20:00\"><bdi>إذا لم يصل قبل 20:00</bdi></time>\n            <span class=\"atlas-timeline__title\">نتبعه لك</span>\n            <span class=\"atlas-timeline__body\">اتصل على <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> واذكر المرجع، ونرفع طلب تتبّع في اليوم نفسه.</span>\n          </div>\n        </li>\n      </ol>\n    </aside>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-error",
+   "status": "stable",
+   "since": "1.14.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "none",
+   "native": "main + section + h1 + a",
+   "description": "The page a customer lands on when a screen is not available: 403, 404, 500 and scheduled maintenance, each with a state line in plain words, a way out that actually works, a support reference, and no technical string and no blame.",
+   "uses": [
+    "card",
+    "button",
+    "link",
+    "layout"
+   ],
+   "anatomy": [
+    {
+     "part": "page",
+     "selector": ".atlas-center",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "states",
+     "selector": ".atlas-grid",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "state",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "state kind",
+     "selector": ".atlas-type-overline",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "state line",
+     "selector": ".atlas-type-h4",
+     "required": true,
+     "el": "h1 or h2"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "action",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "a or button"
+    },
+    {
+     "part": "support reference",
+     "selector": ".atlas-card__footer",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "state (variant, not an attribute)": [
+     "403 — the page exists and this sign-in is not allowed to open it",
+     "404 — the page does not exist, or the link is out of date",
+     "500 — the page exists and the bank could not finish it",
+     "maintenance — the service is off on purpose, until a time the page names"
+    ],
+    "layout (page, not an attribute)": [
+     "one column at 320, the state as a full-width card",
+     "two states side by side from 42rem, which is how they are shown here, never how a customer sees them"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic)"
+    ],
+    "market (data, not an attribute)": [
+     "AE — the bank’s UAE number and Gulf Standard Time",
+     "IN — the bank’s India number and India Standard Time"
+    ]
+   },
+   "states": [
+    {
+     "name": "403",
+     "how": ".atlas-type-overline says Access, the state line says the page is for a different level of access, and the second action reaches the person who can grant it"
+    },
+    {
+     "name": "404",
+     "how": ".atlas-type-overline says Page not found, and every action goes somewhere that exists"
+    },
+    {
+     "name": "500",
+     "how": ".atlas-type-overline says Something went wrong, and the page says what did not happen to the customer’s money"
+    },
+    {
+     "name": "maintenance",
+     "how": ".atlas-type-overline says Scheduled maintenance, the state line names the time service returns, and Try again says when to use it"
+    },
+    {
+     "name": "narrow",
+     "how": ".atlas-grid falls to one column under 42rem, so a phone shows one state at a time, in source order"
+    }
+   ],
+   "a11y": {
+    "pattern": "One main landmark, one h1 naming the state in plain words, a short explanation, and one primary action with a support reference beside it",
+    "roles": [
+     "main",
+     "region",
+     "list"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-describedby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.4.1",
+     "2.4.4",
+     "2.5.8",
+     "3.3.1",
+     "3.3.3"
+    ],
+    "minTarget": "24px for every action, 44px on coarse pointers",
+    "notes": [
+     "The state line is the h1 and is written for a person: “We can’t find that page”, never “404”, “Error” or a code",
+     "The HTTP status is recorded in the support reference, where the support desk can read it and a customer cannot be confused by it: no error message, no exception name, no identifier from the framework",
+     "Each state offers a way out that works while that state is true: accounts and Back for a 404, Try again for a 500, a named time for maintenance, and the person who can grant access for a 403",
+     "Nothing blames the customer: a 500 says the bank could not finish the page, a 403 says which access is missing, and neither uses the word invalid, unauthorised or forbidden",
+     "The maintenance state names the time service returns in the customer’s own zone, and says which services keep working",
+     "The support reference is an isolated left-to-right run, so a phone call reads the same in Arabic"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The primary action, then the second action, then the phone number in the support line"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follows the focused action or dials the support number"
+    },
+    {
+     "keys": "Shift + Tab",
+     "action": "Moves back the same way; the page has no trap and no focus is moved for the customer"
+    }
+   ],
+   "ai": {
+    "whenToUse": "Every state where the screen a customer asked for cannot be shown: no such page, no access, the bank failed, or the service is off for maintenance.",
+    "whenNotToUse": "A validation failure inside a form, which is error-summary; a failed payment, which is template-result; or a signed-in screen with nothing in it, which is empty-state.",
+    "usageHints": [
+     "The words are the state, not the machinery: “We can’t find that page”, “This page is for a different level of access”, “We could not finish loading this page”, “Online banking is paused until 04:00”",
+     "The only code on the page is the support reference, and it is the same width and the same place in every state, so a customer can read it down a phone",
+     "A way out must be true while the error is true: never offer Try again on a 404, and never offer a 403 a retry that will fail again",
+     "The maintenance state carries a real time and a real zone, and a second place to look: a status page, an app, or a branch that is open",
+     "A 500 and a 403 never say what broke inside the bank: no service name, no request id, no stack, no framework string",
+     "The page is server-rendered with the state already in it, so it reads correctly with no script"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Say in one sentence what happened, in the customer’s words, and what still works",
+     "Give one action that resolves the state and one that gets the customer somewhere useful",
+     "Print a support reference and the number to quote it to"
+    ],
+    "dont": [
+     "Print an HTTP status, an exception, a service name or a request id from the framework",
+     "Blame the customer, or call their request invalid, unauthorised or forbidden",
+     "Offer Try again for a page that does not exist, or a retry with no time for maintenance"
+    ]
+   },
+   "related": [
+    "template-result",
+    "alert",
+    "empty-state",
+    "banner"
+   ],
+   "examples": [
+    {
+     "title": "404 and 500 side by side: not found goes back, the bank’s own failure offers a retry",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te1-404\">\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-overline atlas-color-tertiary\">Page not found</p>\n          <h1 class=\"atlas-type-h4\" id=\"te1-404\">We can’t find that page</h1>\n          <p>It may have moved, or the link you followed may be out of date. Your accounts, your cards and your money are as you left them.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\">\n            <a class=\"atlas-button\" data-variant=\"primary\" href=\"#te1-accounts\">Go to accounts</a>\n            <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te1-back\">Go back</a>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">If you need us, call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">404-F3A2-71C0</bdi>.</p>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te1-500\">\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-overline atlas-color-tertiary\">Something went wrong</p>\n          <h2 class=\"atlas-type-h4\" id=\"te1-500\">We could not finish loading this page</h2>\n          <p>The page stopped before it was ready, and the problem is on our side. Nothing was changed in your accounts, and no payment was made from this page.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\">\n            <a class=\"atlas-button\" data-variant=\"primary\" href=\"#te1-retry\">Try again</a>\n            <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te1-accounts-2\">Go to accounts</a>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">If it happens again, call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">500-8D14-2B6E</bdi>.</p>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "403 and maintenance: an access the customer can ask for, and a time service returns",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te2-403\">\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-overline atlas-color-tertiary\">Access</p>\n          <h1 class=\"atlas-type-h4\" id=\"te2-403\">This page is for a different level of access</h1>\n          <p>Your sign-in can see the accounts and the payments, but not the company’s user administration. If you need it, your branch or your company’s administrator can add it to your profile; nothing about your accounts changes while you wait.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\">\n            <a class=\"atlas-button\" data-variant=\"primary\" href=\"#te2-accounts\">Go to accounts</a>\n            <a class=\"atlas-button\" data-variant=\"secondary\" href=\"tel:+912261602000\">Call your branch</a>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">Your branch can see the request with support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">403-6C90-1A47</bdi>, or call <a class=\"atlas-link\" href=\"tel:+912261602000\">+91 22 6160 2000</a>.</p>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te2-maint\">\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-overline atlas-color-tertiary\">Scheduled maintenance</p>\n          <h2 class=\"atlas-type-h4\" id=\"te2-maint\">Online banking is paused until 04:00</h2>\n          <p>We are upgrading the payments system from 02:00 to 04:00 on Sunday 20/Dec/2026, India Standard Time. Card payments, cash withdrawals and UPI transfers keep working; balances and new transfers do not work until we are back.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\">\n            <a class=\"atlas-button\" data-variant=\"primary\" href=\"#te2-after\">Try again after 04:00</a>\n            <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te2-status\">Service status</a>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">A payment already sent is not affected. If you need us before 04:00, call <a class=\"atlas-link\" href=\"tel:+912261602000\">+91 22 6160 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">MAINT-0420-7F13</bdi>.</p>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "The maintenance state in Arabic, right to left, with the time and the reference isolated",
+     "html": "<div class=\"atlas-center\" lang=\"ar\" dir=\"rtl\">\n  <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te3-maint\">\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"3\">\n        <p class=\"atlas-type-overline atlas-color-tertiary\">صيانة مجدولة</p>\n        <h1 class=\"atlas-type-h4\" id=\"te3-maint\">الخدمات المصرفية عبر الإنترنت متوقفة حتى الساعة 04:00</h1>\n        <p>نُحدّث نظام المدفوعات من الساعة 02:00 إلى الساعة 04:00 يوم الأحد <bdi>20/ديسمبر/2026</bdi>، بتوقيت الإمارات. الدفع بالبطاقة والسحب النقدي تعمل كالمعتاد؛ الأرصدة والتحويلات الجديدة لا تعمل حتى نعود.</p>\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <a class=\"atlas-button\" data-variant=\"primary\" href=\"#te3-after\">حاول بعد الساعة 04:00</a>\n          <a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te3-status\">حالة الخدمة</a>\n        </div>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">الدفعات التي أُرسلت بالفعل غير متأثرة. وإن احتجت إلينا قبل الساعة 04:00، اتصل على <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> واذكر رمز الدعم <bdi class=\"atlas-type-code\" dir=\"ltr\">MAINT-0420-7F13</bdi>.</p>\n    </div>\n  </section>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-form",
+   "status": "stable",
+   "since": "1.14.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + form + section + fieldset",
+   "description": "The data-entry page: a section heading with help text above each block of fields, the field grid on the layout primitive at one, two, three or four columns, the error summary at the top where the customer lands, and an action bar that stays in view on a phone.",
+   "uses": [
+    "page-header",
+    "layout",
+    "error-summary",
+    "field",
+    "text-field",
+    "select",
+    "button",
+    "toolbar"
+   ],
+   "anatomy": [
+    {
+     "part": "page",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "form",
+     "selector": ".atlas-form",
+     "required": true,
+     "el": "form"
+    },
+    {
+     "part": "error summary",
+     "selector": ".atlas-error-summary",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "field grid",
+     "selector": ".atlas-grid",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-field__label",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "help text",
+     "selector": ".atlas-field__hint",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "error",
+     "selector": ".atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "action bar",
+     "selector": ".atlas-toolbar",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "columns (data-cols on the grid)": [
+     "1 — one field per line, the default on a phone and the right choice for a long answer",
+     "2 — two related fields on a line, from 48rem",
+     "3 — three short fields on a line, from 48rem",
+     "4 — four short fields on a line, from 64rem"
+    ],
+    "layout (page, not an attribute)": [
+     "one column at 320",
+     "the action bar stays at the block end on a phone (data-sticky on the toolbar)"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic)"
+    ],
+    "validation (state)": [
+     "submitted and valid",
+     "submitted with errors: the summary at the top, each field marked and described"
+    ]
+   },
+   "states": [
+    {
+     "name": "errors on submit",
+     "how": ".atlas-error-summary visible at the top, its links going to .atlas-field__error’s field, each one aria-invalid=\"true\" and described by its hint and its error"
+    },
+    {
+     "name": "field with a hint",
+     "how": ".atlas-field__hint, joined to the control with aria-describedby so the hint is read with the field"
+    },
+    {
+     "name": "field in error",
+     "how": ".atlas-field__error visible, the control carrying aria-invalid=\"true\" and the error in its aria-describedby"
+    },
+    {
+     "name": "narrow container",
+     "how": ".atlas-grid[data-cols=\"2\"], [data-cols=\"3\"] and [data-cols=\"4\"] fall to one column under 48rem, and one column stays one column at every width"
+    },
+    {
+     "name": "action bar on a phone",
+     "how": ".atlas-toolbar[data-sticky] stays at the block end of the viewport while the fields scroll under it"
+    }
+   ],
+   "a11y": {
+    "pattern": "A form with an error summary that takes focus, a fieldset legend per block, and every field labelled, hinted and described",
+    "roles": [
+     "banner",
+     "main",
+     "form",
+     "group",
+     "alert",
+     "toolbar"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-required",
+     "aria-live"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.10",
+     "1.4.12",
+     "2.1.1",
+     "2.4.1",
+     "2.4.3",
+     "2.5.8",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "3.3.7"
+    ],
+    "minTarget": "24px for every control, 44px on coarse pointers",
+    "notes": [
+     "The error summary is first in the form and is where focus goes on a failed submit: it names each problem and links to the field that carries it",
+     "Every control has a visible label, and the hint and the error are joined to it with aria-describedby, so nothing relies on the placeholder",
+     "A block of fields is one section with its own heading and one line of help text above the grid, not a pile of inputs",
+     "The grid changes columns by data-cols, and every count falls to one column under 48rem: the customer never scrolls sideways to finish a field",
+     "The action bar is a toolbar, so its buttons are one tab stop with the arrow keys inside, and it stays at the block end while a long form scrolls",
+     "A field in error carries the error text beside the field as well as in the summary, because the summary scrolls away"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "From the error summary into the first field, then each control in source order, then the action bar"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the buttons of the action bar once it has focus"
+    },
+    {
+     "keys": "Enter",
+     "action": "Submits from the field that is focused; Space submits from the primary button"
+    },
+    {
+     "keys": "Escape",
+     "action": "Closes an open select; the form keeps what was typed"
+    }
+   ],
+   "ai": {
+    "whenToUse": "Any screen that collects data: a beneficiary, a company profile, a service request, an address change. The layout is the same and the grid changes count.",
+    "whenNotToUse": "A sign-in or a one-field search, which are their own small forms; or a review screen with no inputs, which is template-result.",
+    "usageHints": [
+     "The count is a property of the block, not of the page: one block of long answers at data-cols=\"1\", a pair at 2, three short codes at 3, four short fields at 4, all on the same page",
+     "Every count falls to one column under 48rem and four columns only reach four from 64rem, so the switch never squeezes a control below a usable width",
+     "A field that spans the row it is in carries data-span=\"full\", which is how an account number sits alone above a pair of shorter fields",
+     "The error summary is server-rendered with the errors in it and takes focus on load; a summary built by script is the fallback, not the pattern",
+     "The heading and the help text come before the grid: a customer reads what the block is for before the first field",
+     "The action bar is one toolbar with the primary first, so a phone pins it with data-sticky and a keyboard reaches all three actions in one stop",
+     "When a field is not required, say so: the optional marker, not the required one, is what stops a customer guessing"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Give each block a heading and one line of help text that says what it is for",
+     "Keep the label visible and put the hint under it, then the field, then the error",
+     "Use the smallest column count the answers allow, and let the grid fall to one column on a phone"
+    ],
+    "dont": [
+     "Put four long answers on one line because the screen is wide",
+     "Rely on a placeholder as a label, or shrink the help text below body-sm",
+     "Leave the customer at the bottom of a long form with the submit button out of view on a phone"
+    ]
+   },
+   "related": [
+    "layout",
+    "field",
+    "error-summary",
+    "toolbar"
+   ],
+   "examples": [
+    {
+     "title": "One column and two columns in one form: a UAE beneficiary, submitted once with two errors",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tfo1-payments\">Payments</a> / <a href=\"#tfo1-beneficiaries\">Beneficiaries</a> / <span aria-current=\"page\">Add</span></nav>\n    <h1 class=\"atlas-page-header__title\">Add a beneficiary</h1>\n    <p class=\"atlas-page-header__description\">An account you add here can receive transfers from you. We check the name against the account number with the beneficiary’s bank before the first payment.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-error-summary\" aria-labelledby=\"tfo1-errors\">\n      <h2 class=\"atlas-error-summary__title\" id=\"tfo1-errors\">There are 2 problems</h2>\n      <ul class=\"atlas-error-summary__list\">\n        <li><a class=\"atlas-error-summary__link\" href=\"#tfo1-name\">Full name: enter the name her bank holds, without a nickname</a></li>\n        <li><a class=\"atlas-error-summary__link\" href=\"#tfo1-iban\">IBAN: the check digits do not match this account number</a></li>\n      </ul>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo1-who\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo1-who\">Beneficiary</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">One column: the name is long, and the bank compares every character of it.</p>\n      <div class=\"atlas-grid\" data-cols=\"1\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo1-name\">Full name <span class=\"atlas-field__required\">(required)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo1-name-hint\">As it appears on her bank statement, in the order her bank prints it.</p>\n          <input class=\"atlas-text-field\" id=\"tfo1-name\" name=\"name\" autocomplete=\"name\" required aria-invalid=\"true\" aria-describedby=\"tfo1-name-hint tfo1-name-error\" value=\"Fatima\">\n          <p class=\"atlas-field__error\" id=\"tfo1-name-error\">Enter the name her bank holds, without a nickname.</p>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo1-nickname\">Your name for her <span class=\"atlas-type-caption atlas-color-tertiary\">(optional)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo1-nickname-hint\">Only you see this. It never reaches the payment.</p>\n          <input class=\"atlas-text-field\" id=\"tfo1-nickname\" name=\"nickname\" aria-describedby=\"tfo1-nickname-hint\" value=\"Fatima, rent\">\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo1-account\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo1-account\">Her account</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Two columns: the IBAN takes the full row, then the bank and the currency sit side by side. The IBAN is 23 characters for a UAE account, so it never shares a line.</p>\n      <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n        <div class=\"atlas-field\" data-span=\"full\">\n          <label class=\"atlas-field__label\" for=\"tfo1-iban\">IBAN <span class=\"atlas-field__required\">(required)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo1-iban-hint\">Two letters, two check digits, then the account. Spaces are ignored.</p>\n          <input class=\"atlas-text-field\" id=\"tfo1-iban\" name=\"iban\" spellcheck=\"false\" autocomplete=\"off\" dir=\"ltr\" required aria-invalid=\"true\" aria-describedby=\"tfo1-iban-hint tfo1-iban-error\" value=\"AE07 0331 2345 6789 0123 456\">\n          <p class=\"atlas-field__error\" id=\"tfo1-iban-error\">The check digits do not match this account number. Check the last four digits against her statement.</p>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo1-bank\">Bank <span class=\"atlas-field__required\">(required)</span></label>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo1-bank\" name=\"bank\">\n              <option value=\"\" selected>Choose a bank</option>\n              <option>Emirates NBD</option>\n              <option>First Abu Dhabi Bank</option>\n              <option>Mashreq</option>\n              <option>Abu Dhabi Commercial Bank</option>\n            </select>\n          </div>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo1-currency\">Account currency</label>\n          <p class=\"atlas-field__hint\" id=\"tfo1-currency-hint\">The currency her account is held in, not the one you send.</p>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo1-currency\" name=\"currency\" aria-describedby=\"tfo1-currency-hint\">\n              <option selected>AED — UAE dirham</option>\n              <option>USD — US dollar</option>\n              <option>EUR — euro</option>\n            </select>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"Form actions\" data-sticky>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Save beneficiary</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Save and add another</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n    </div>\n  </form>\n</div>"
+    },
+    {
+     "title": "Three columns and four columns: the short codes of a company at three, the four contact fields at four",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tfo2-settings\">Settings</a> / <a href=\"#tfo2-company\">Company</a> / <span aria-current=\"page\">Company details</span></nav>\n    <h1 class=\"atlas-page-header__title\">Company details</h1>\n    <p class=\"atlas-page-header__description\">The registration numbers and the contact we hold for the company. Three short codes go on one line; the four contact fields go on one line only when the screen is wide enough for four.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo2-registration\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo2-registration\">Registration</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Three columns from 48rem. Each one is short enough to share a line, and each one falls to a line of its own on a phone.</p>\n      <div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-legal\">Legal name</label>\n          <input class=\"atlas-text-field\" id=\"tfo2-legal\" name=\"legal\" autocomplete=\"organization\" value=\"Gulf Horizon Real Estate\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-cr\">Commercial registration</label>\n          <p class=\"atlas-field__hint\" id=\"tfo2-cr-hint\">Seven digits, from the licence.</p>\n          <input class=\"atlas-text-field\" id=\"tfo2-cr\" name=\"cr\" inputmode=\"numeric\" dir=\"ltr\" aria-describedby=\"tfo2-cr-hint\" value=\"2318476\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-trn\">TRN</label>\n          <p class=\"atlas-field__hint\" id=\"tfo2-trn-hint\">Fifteen digits, on the tax certificate.</p>\n          <input class=\"atlas-text-field\" id=\"tfo2-trn\" name=\"trn\" inputmode=\"numeric\" dir=\"ltr\" aria-describedby=\"tfo2-trn-hint\" value=\"100487216500003\">\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo2-contact\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo2-contact\">Contact at the company</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Four columns from 64rem, two from 48rem, one on a phone. This block is why the count is a property of the block: nothing here needs the width the registration block does.</p>\n      <div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-first\">First name</label>\n          <input class=\"atlas-text-field\" id=\"tfo2-first\" name=\"first\" autocomplete=\"given-name\" value=\"Layla\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-last\">Last name</label>\n          <input class=\"atlas-text-field\" id=\"tfo2-last\" name=\"last\" autocomplete=\"family-name\" value=\"Haddad\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-mobile\">Mobile</label>\n          <input class=\"atlas-text-field\" id=\"tfo2-mobile\" name=\"mobile\" type=\"tel\" autocomplete=\"tel\" dir=\"ltr\" value=\"+971 50 123 4567\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo2-email\">Email</label>\n          <input class=\"atlas-text-field\" id=\"tfo2-email\" name=\"email\" type=\"email\" autocomplete=\"email\" dir=\"ltr\" value=\"layla.haddad@gulfhorizon.example\">\n        </div>\n      </div>\n    </section>\n\n    <div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"Form actions\" data-sticky>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Save changes</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Save and close</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n    </div>\n  </form>\n</div>"
+    },
+    {
+     "title": "The form in Arabic, right to left, at one column and at two",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tfo3-payments\">المدفوعات</a> / <a href=\"#tfo3-beneficiaries\">المستفيدون</a> / <span aria-current=\"page\">إضافة</span></nav>\n    <h1 class=\"atlas-page-header__title\">إضافة مستفيد</h1>\n    <p class=\"atlas-page-header__description\">الحساب الذي تضيفه هنا يمكنه استلام تحويلاتك. نتحقق من الاسم مع رقم الحساب لدى بنك المستفيد قبل أول دفعة.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo3-who\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo3-who\">المستفيد</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">عمود واحد: الاسم طويل، والبنك يقارن كل حرف فيه.</p>\n      <div class=\"atlas-grid\" data-cols=\"1\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-name\">الاسم الكامل <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-name-hint\">كما هو مكتوب في كشف حسابها البنكي.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-name\" name=\"name\" autocomplete=\"name\" required aria-describedby=\"tfo3-name-hint\" value=\"فاطمة المنصوري\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-nickname\">اسمك أنت لها <span class=\"atlas-type-caption atlas-color-tertiary\">(اختياري)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-nickname-hint\">يظهر لك وحدك، ولا يصل إلى الدفع.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-nickname\" name=\"nickname\" aria-describedby=\"tfo3-nickname-hint\" value=\"فاطمة، الإيجار\">\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo3-account\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo3-account\">حسابها</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">عمودان: رقم الآيبان يأخذ السطر كاملاً، ثم يقف البنك والعملة جنباً إلى جنب.</p>\n      <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n        <div class=\"atlas-field\" data-span=\"full\">\n          <label class=\"atlas-field__label\" for=\"tfo3-iban\">رقم الآيبان (IBAN) <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-iban-hint\">حرفان، ثم رقما تحقق، ثم رقم الحساب. المسافات لا تُحتسب.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-iban\" name=\"iban\" spellcheck=\"false\" autocomplete=\"off\" dir=\"ltr\" required aria-describedby=\"tfo3-iban-hint\" value=\"AE07 0331 2345 6789 0123 456\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-bank\">البنك <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo3-bank\" name=\"bank\">\n              <option>بنك الإمارات دبي الوطني</option>\n              <option>بنك أبوظبي الأول</option>\n              <option>بنك المشرق</option>\n            </select>\n          </div>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-currency\">عملة الحساب</label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-currency-hint\">عملة حسابها هي، لا العملة التي تُرسل بها.</p>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo3-currency\" name=\"currency\" aria-describedby=\"tfo3-currency-hint\">\n              <option selected>AED — الدرهم الإماراتي</option>\n              <option>USD — الدولار الأمريكي</option>\n            </select>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"إجراءات النموذج\" data-sticky>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">حفظ المستفيد</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">حفظ وإضافة آخر</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء</button>\n    </div>\n  </form>\n</div>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -34114,8 +35057,8 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 116,
    "foundation": 2,
-   "template": 3,
-   "total": 121,
+   "template": 7,
+   "total": 125,
    "cssSections": 116,
    "jsEnhancers": 73,
    "primitiveTokens": 224,
@@ -34246,6 +35189,11 @@ window.ATLAS_DATA = {
    "version": "1.13.1",
    "date": "2026-12-15",
    "summary": "A customizable select's inner button is a real control in WebKit, where it rendered 22px tall and failed the 24px floor in the width check; it now carries the control height. Found by the first WebKit run, on a Mac, at 1280px."
+  },
+  {
+   "version": "1.14.0",
+   "date": "2026-12-15",
+   "summary": "Four more templates, and the two small gaps they found. `template-statement`: the account picker for a customer with more than one account, the period on `date-range` with two presets, the `export-menu`, the four figures that add up to the closing balance, every movement as `statement-row` in the table's stacked mode, and the bank's own disclosure under it — worked for a UAE current account and in Arabic. `template-result`: the screen after the button, a success and a failure that both restate the amount, the fee, the beneficiary, the reference and the timestamp, with a copy button on the reference and a timeline of what happens next; the failure says in plain words that nothing left the account and why. `template-error`: 404 and 500 in one example, 403 and maintenance in the other, each with a state line written for a person, a way out that works while the state is true, and a support reference that carries the status code where only the desk reads it, with no error string and no blame anywhere on the page. `template-form`: a data-entry page whose blocks set the field grid to one, two, three or four columns, the error summary at the top, and an action bar that stays at the block end on a phone. Two things the four needed that did not exist: the grid could not say one column, because auto-fit decides for itself, so `data-cols=\"1\"` is now a value of the layout primitive; and nothing made an action bar stay in view, so `data-sticky` is now a modifier on `toolbar`, with its elevation. `date-range` gains `this-quarter` as a preset beside `last-30`. The Templates guide picks all four up with no edit, because the table reads each template's `uses`, and now says seven."
   }
  ]
 };

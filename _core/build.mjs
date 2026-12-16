@@ -1073,7 +1073,7 @@ write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 
 if (!errors.length && !CHECK) {
   for (const f of fs.readdirSync(CORE)) {
     const keep = `atlas-${version}.md`;
-    if (/^atlas(-[\d.]+)?\.md$/.test(f) && f !== keep) {
+    if (/^atlas-[\d.]+\.md$/.test(f) && f !== keep) {
       fs.rmSync(path.join(CORE, f));
       warnings.push('removed a superseded reference file: _core/' + f + ' (the current one is _core/' + keep + ')');
     }
@@ -1653,7 +1653,11 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     ].join('\n');
   };
 
-  out[`_core/atlas-${version}.md`] = tidy(pack());
+  // The pack ships twice: a stable name a visitor can always download, and the versioned one for
+  // anyone pinning a release. The stable one is rewritten every build, so it is never stale.
+  const packText = tidy(pack());
+  out[`_core/atlas-${version}.md`] = packText;
+  out['_core/atlas.md'] = packText;
 
   // the same, split for people
   const L2 = { index: '../../index.html' };
