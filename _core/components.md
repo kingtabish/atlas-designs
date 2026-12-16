@@ -1,4 +1,4 @@
-# Atlas Designs components, v1.15.0
+# Atlas Designs components, v1.16.0
 
 The component layer on its own: every component, what it is for, the markup to paste and the
 classes it owns. Include `_core/atlas.css` and `_core/atlas.js` beside it and the components work.
