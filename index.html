@@ -63,6 +63,16 @@
      measure the same height in a preview. */
   :where(.ds-main) :where(.atlas-cluster a:not(.atlas-button)) { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
   .ds-lead { color: var(--atlas-color-text-secondary); max-width: 48rem; margin: 0 0 var(--atlas-space-6); }
+  /* Restore the original heading size when a preview copy is demoted to keep one h1 per page.
+     Inside atlas.base so component classes in atlas.components still win. */
+  @layer atlas.base {
+    :where(.ds-preview) :where([data-ds-h="1"]) { font-size: var(--atlas-font-size-32); line-height: var(--atlas-leading-36); letter-spacing: var(--atlas-tracking-neg-0-01); }
+    :where(.ds-preview) :where([data-ds-h="2"]) { font-size: var(--atlas-font-size-28); line-height: var(--atlas-leading-36); letter-spacing: var(--atlas-tracking-neg-0-01); }
+    :where(.ds-preview) :where([data-ds-h="3"]) { font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); letter-spacing: var(--atlas-tracking-0); }
+    :where(.ds-preview) :where([data-ds-h="4"]) { font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
+    :where(.ds-preview) :where([data-ds-h="5"]) { font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
+    :where(.ds-preview) :where([data-ds-h="6"]) { font-size: var(--atlas-font-size-14); line-height: var(--atlas-leading-22); letter-spacing: var(--atlas-tracking-0-02); }
+  }
   .ds-main h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
   .ds-main h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }
   .ds-sw { display: inline-block; inline-size: 2.25rem; block-size: 1.5rem; border-radius: var(--atlas-radius-xs); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); vertical-align: middle; }
@@ -401,7 +411,6 @@
     const about = (s) => { if (s.startsWith('swatch-')) return `Chart swatch: ${cap(s.slice(7))}. Charts use the data visualisation tokens.`; return D.scaleDesc[s.split('-')[0]] || ''; };
     return `${head('scales')}` +
       scales.map((s) => { const steps = prim.filter((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `<h2 class="atlas-type-h5">${esc(title(s))}</h2><p class="atlas-type-body-sm atlas-color-secondary">${esc(about(s))}</p><div class="ds-scale">${steps.map((t) => `<div class="ds-chip"><div style="background:var(${t.v})"></div><p><span data-copy="${esc(t.v)}" class="ds-tok">${esc(t.v.split('-').pop())}</span>${betaTag(t)}<br>${esc(mv(t, 'base')[0])}</p></div>`).join('')}</div>`; }).join('') + palBuilderHtml();
-    if (window.requestAnimationFrame) requestAnimationFrame(palRefresh);
   };
   P.type = () => {
     const val = (v) => (mv(byVar[v] || { m: {} }, 'base')[0] || '');
@@ -479,7 +488,7 @@
       <h2 class="atlas-type-h3">A template, a component and a page</h2>
       ${table(['Kind', 'What it is', 'Who owns it', 'Example'], TE.difference.map((d) => `<tr><td>${esc(d.kind)}</td><td>${md(d.what)}</td><td>${md(d.who)}</td><td>${md(d.example)}</td></tr>`))}
       <h2 class="atlas-type-h3">The templates in this release</h2>
-      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} components it composes · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
+      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} specs it composes · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
       <h2 class="atlas-type-h3">What each template composes</h2>
       <p class="atlas-type-body-sm atlas-color-secondary">Read from each template's <code>uses</code> array, which the build checks against the real specs, so this list cannot go stale.</p>
       ${table(['Template', 'Components it composes'], list.map((s) => `<tr><td><a class="atlas-link" href="#c/${esc(s.name)}">${esc(title(s.name))}</a></td><td>${s.uses.map((u) => `<a class="atlas-link" href="#c/${esc(u)}">${esc(title(u))}</a>`).join(', ')}</td></tr>`))}
@@ -658,7 +667,7 @@
     for (const g of groups) {
       const items = g.items.filter((it) => !q || it.label.toLowerCase().includes(q) || it.key.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q));
       if (!items.length) continue;
-      parts.push(`<h3 class="atlas-type-overline ds-cv-pal-h">${esc(g.label)}</h3><div class="ds-cv-pal-grid">${items.map((it) => `<button type="button" class="ds-cv-pal-item" data-pal="${esc(it.key)}" data-label="${esc(it.label)}">${esc(it.label)}</button>`).join('')}</div>`);
+      parts.push(`<h2 class="atlas-type-overline ds-cv-pal-h">${esc(g.label)}</h2><div class="ds-cv-pal-grid">${items.map((it) => `<button type="button" class="ds-cv-pal-item" data-pal="${esc(it.key)}" data-label="${esc(it.label)}">${esc(it.label)}</button>`).join('')}</div>`);
     }
     return parts.join('') || '<p class="atlas-type-body-sm atlas-color-secondary">No block matches.</p>';
   }
@@ -1338,8 +1347,27 @@
     return h;
   };
   const exHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><h3 class="atlas-type-h6">${esc(e.title)}</h3><div class="ds-preview" data-ex="${i}"></div><div class="ds-codebar"><details><summary>Code</summary><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre></details><button type="button" class="atlas-button" data-variant="ghost" data-size="sm" data-copyex="${i}">Copy markup</button></div></section>`).join('');
+  // Preview copies demote their own headings so the docs page keeps one h1 and no skipped
+  // levels; the code panel and Copy markup still use the untouched example source.
+  const demotePreviewHeadings = (root) => {
+    const hs = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+    if (!hs.length) return;
+    const min = Math.min(...hs.map((h) => +h.tagName[1]));
+    let prev = 3; // the example title above the preview is an h3
+    for (const h of hs) {
+      const orig = +h.tagName[1];
+      const level = Math.min(6, 4 + (orig - min), prev + 1);
+      prev = level;
+      if (level === orig) continue;
+      const next = document.createElement('h' + level);
+      for (const a of [...h.attributes]) next.setAttribute(a.name, a.value);
+      next.setAttribute('data-ds-h', String(orig));
+      next.innerHTML = h.innerHTML;
+      h.replaceWith(next);
+    }
+  };
   const fillEx = (list) => {
-    $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; runScripts(el, src); });
+    $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; demotePreviewHeadings(el); runScripts(el, src); });
     if (window.Atlas && Atlas.init) Atlas.init($main);
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim())));
   };

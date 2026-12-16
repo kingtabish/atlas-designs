@@ -31,6 +31,7 @@ function init$13(root = document) {
       b.type = 'button';
       b.className = 'atlas-number-field__step';
       b.setAttribute('data-atlas-step', kind);
+      b.setAttribute('aria-label', kind === 'down' ? 'Decrease' : 'Increase');
       b.innerHTML = svg;
       return b;
     };

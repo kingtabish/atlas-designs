@@ -17,7 +17,7 @@
   "decimals": 2,
   "grouping": "western",
   "symbol": null,
-  "symbolPosition": "prefix",
+  "symbolPosition": "suffix",
   "note": "The riyal's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"\u0631.\u0633.\u200f\"; the full stop and the right-to-left mark are dropped here because the layout supplies the spacing.",
   "symbolNote": "New Riyal symbol approved 20 February 2025 (SAMA), encoded U+20C1 in Unicode 17. Until a font in the stack renders it reliably the code SAR is shown, per the owner's instruction of 15 December 2026."
  },

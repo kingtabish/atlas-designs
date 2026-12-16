@@ -17,7 +17,7 @@
   "decimals": 2,
   "grouping": "western",
   "symbol": null,
-  "symbolPosition": "prefix",
+  "symbolPosition": "suffix",
   "note": "The dirham's own mark, set after the amount with a space. Read from CLDR 47 (unicode-org/cldr-json), read 15 Dec 2026: ar gives \"\u062f.\u0625.\u200f\" (the mark plus a full stop and a right-to-left mark); the full stop and the mark are dropped here because the layout supplies the spacing. An English screen that wants the ISO code uses money(value, { showCode: true }).",
   "symbolNote": "New Dirham symbol unveiled 27 March 2025 (CBUAE); Arabic form (\u062f \u0647\u0640 \u0625) per rulebook Article 52, in force 16 September 2025. The symbol is a graphic, not a character, so until the official asset is in place the code AED is shown, per the owner's instruction of 15 December 2026."
  },

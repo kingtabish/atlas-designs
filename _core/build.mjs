@@ -13,7 +13,7 @@
 //   _core/src/*.js                                the script, one file per section,
 //                                               assembled in filename order
 //                                               (000-header.js first, then 001-... in section order)
-//   const version in _core/src/083-entry.js       the version
+//   const version in _core/src/086-entry.js       the version
 //
 // Written by this script (do not edit by hand):
 //   _core/atlas.css    section 3 (Tokens), the version line and the contents list
@@ -89,7 +89,7 @@ const BRANDS = parseJson('_custom/brands.json');
 const customCss = read('_custom/custom.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
-if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/atlas.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
+if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
 
 // ---------------------------------------------------------------- 2. tokens
 const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow', 'string']);
@@ -399,7 +399,7 @@ const regions = {};
       if (/\d/.test(cur.symbol)) fail(`${where} "currency.symbol": ${JSON.stringify(cur.symbol)} carries a digit. A code belongs in "currency.code", not in the symbol.`);
       if (cur.symbol === cur.code) fail(`${where} "currency.symbol": ${JSON.stringify(cur.symbol)} is the ISO code. The symbol is the market's own mark, or the profile says in its note that the market prints the code.`);
     }
-    if (cur.symbol !== null && !SYMBOL_POSITIONS.has(cur.symbolPosition)) fail(`${where} "currency.symbolPosition": must be prefix (before the amount) or suffix (after it), not ${JSON.stringify(cur.symbolPosition)}.`);
+    if (!SYMBOL_POSITIONS.has(cur.symbolPosition)) fail(`${where} "currency.symbolPosition": must be prefix (before the amount) or suffix (after it), not ${JSON.stringify(cur.symbolPosition)}.`);
     if (!hasNote(cur, 'note')) fail(`${where} "currency.note": required, naming where the symbol and its placement were read.`);
     if (F && KNOWN_CURRENCIES.has(cur.code)) {
       const one = F.money(1, { currency: cur.code });
@@ -539,6 +539,19 @@ const regions = {};
     if (!regions[p.code]) regions[p.code] = p;
   }
 
+  if (fmtSource) {
+    try {
+      const F2 = new Function('REGION_DATA', `${fmtSource}
+return format;`)(regions);
+      for (const p of Object.values(regions)) {
+        const cur = p.currency;
+        const sym = F2.moneySymbol(1234.5, { currency: cur.code });
+        const mark = cur.symbol || cur.code;
+        if (cur.symbolPosition === 'suffix' && !sym.endsWith(mark)) fail(`${REGION_DIR}/${p.code}.json "currency.symbolPosition": suffix, but Atlas.format.moneySymbol gives ${JSON.stringify(sym)} for ${cur.code}.`);
+        if (cur.symbolPosition === 'prefix' && !sym.startsWith(mark)) fail(`${REGION_DIR}/${p.code}.json "currency.symbolPosition": prefix, but Atlas.format.moneySymbol gives ${JSON.stringify(sym)} for ${cur.code}.`);
+      }
+    } catch (e) { fail(`_core/src: Atlas.format.moneySymbol could not be checked against the region profiles. ${e.message}`); }
+  }
   if (!REGION_MARKERS.test(js)) fail('_core/src/081-region.js: the atlas:regions:start and atlas:regions:end markers are missing; the build writes the profiles between them.');
   else js = js.replace(REGION_MARKERS, `/* atlas:regions:start */${JSON.stringify(regions)}/* atlas:regions:end */`);
   warnings.push(`regions checked: ${Object.keys(regions).length} profiles, ${Object.values(regions).reduce((n, p) => n + p.identity.length, 0)} identity documents`);
@@ -1259,6 +1272,21 @@ const classCheck = (where, html) => { for (const m of String(html).matchAll(/cla
 for (const tree of G.decisions || []) for (const step of tree.steps || []) classCheck(`decision "${tree.id}"`, step.code);
 for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) classCheck(`page "${pg.id}" example "${e.title}"`, e.html);
 for (const pair of G.codeDoDont || []) if (pair.lang === 'html') classCheck(`do and don't "${pair.title}"`, pair.do);
+{
+  const definedVars = new Set([...css.matchAll(/(--atlas-[\w-]+)\s*:/g), ...customCss.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]));
+  let varsChecked = 0;
+  const checkVars = (where, text) => {
+    for (const m of String(text || '').matchAll(/var\(\s*(--atlas-[\w-]+)\s*[,)]/g)) {
+      varsChecked += 1;
+      if (!definedVars.has(m[1]) && !byVar.has(m[1])) fail(`_core/atlas.data.js ${where}: var(${m[1]}) is not a defined token or CSS variable.`);
+    }
+  };
+  for (const sp of specs) for (const ex of sp.examples || []) checkVars(`spec "${sp.name}" example "${ex.title}"`, ex.html);
+  for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkVars(`page "${pg.id}" example "${e.title}"`, e.html);
+  for (const pair of G.codeDoDont || []) { checkVars(`do and don't "${pair.title}" (do)`, pair.do); checkVars(`do and don't "${pair.title}" (don't)`, pair.dont); }
+  for (const tree of G.decisions || []) for (const step of tree.steps || []) checkVars(`decision "${tree.id}"`, step.code);
+  warnings.push(`atlas variables checked in examples: ${varsChecked}`);
+}
 D.registry = D.registry || {};
 D.registry.counts = {
   component: specs.filter((s) => s.type === 'component').length,

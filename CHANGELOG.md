@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.33.0 — 16 Dec 2026
+
+Full QA sweep of every page, guide, foundation, component and template: the brand guide now lists all three brands including Mars and Jupiter; the templates guide says twenty-one templates; stale example tokens are gone (layers rewritten on the six real z tokens, motion easing row dropped for accelerate, opacity and state-layer examples reduced to the audited disabled opacity, skip-link note points at layout-sticky-offset, code-block sample uses a project variable); the build now rejects any var(--atlas-...) in examples and guides that resolves to no defined token or CSS variable; Gulf amounts carry the ISO code after the figure (4,500.00 AED) with the UAE and Saudi profiles and Atlas.format.moneySymbol fixed to match; every example date uses DD/MMM/YYYY; bare canonical field examples and number-field step buttons carry accessible names; documentation previews demote example headings in the rendered copy only so every page has one h1 and no skipped levels; the folder guide lists the primitive and semantic audit docs and the Figma README.
+
 ## 1.32.0 — 16 Dec 2026
 
 Semantic token audit: all 241 semantic tokens reviewed one by one (146 pass, 43 beta, 48 removed, 4 merged). Merged bg.input into bg.surface, code.bg into bg.surface-sunken, code.text into text.primary and text.on-accent into accent.on; removed 48 redundant, duplicate-purpose or unused roles, and wired the skeleton component to bg.skeleton and bg.skeleton-shimmer, mark to bg.highlight and text.on-highlight, and field required markers to text.required. Every semantic token now has a use-based definition and the build rejects a semantic token with no description. 43 unreached scale, chart and code-palette roles carry $extensions.atlas.status = "beta" and are labelled Beta in the live and generated token tables; the build counts beta semantic tokens separately from primitives. Audit record: _core/docs/semantic-audit.md, linked from tokens.md.

@@ -117,13 +117,13 @@ function fmtCurrencyMark(code) {
     // A market whose official mark is not yet shippable (the UAE's is a graphic, not a character;
     // Saudi's needs a font that carries it) sets symbol null, and the ISO code is printed instead.
     // A mark is never invented, and a blank is never left where money should be.
-    if (!cur.symbol) return { code: want, symbol: want, position: 'prefix', spaced: true };
+    if (!cur.symbol) return { code: want, symbol: want, position: cur.symbolPosition === 'suffix' ? 'suffix' : 'prefix', spaced: true };
     return { code: want, symbol: cur.symbol, position: cur.symbolPosition === 'suffix' ? 'suffix' : 'prefix' };
   }
   return null;
 }
 
-/** The mark a market prints for its money: \`₹\` for INR, \`د.إ\` for AED, \`ر.س\` for SAR. '' when no profile carries that currency, so a template can test for it and print the ISO code instead. */
+/** The mark a market prints for its money: \`₹\` for INR, and the ISO code (\`AED\`, \`SAR\`) for a market whose own mark has no shippable glyph yet. '' when no profile carries that currency, so a template can test for it and print the ISO code instead. */
 function fmtSymbol(code) {
   const mark = fmtCurrencyMark(code);
   return mark ? mark.symbol : '';
