@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.20.0 — 16 Dec 2026
+
+The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current="step", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _custom folder.
+
 ## 1.19.0 — 16 Dec 2026
 
 The first half of what a marketing site on Atlas needed: section as a layout primitive with head, title, description and subtle or inverse bands; inverse and ghost-inverse button variants on dark surfaces with focus, hover and disabled states; an eyebrow and display size on page-header; a navbar megamenu and mobile drawer with nested groups, driven by a keyboard-complete disclosure enhancer with hover-intent on fine pointers only; and the new utility-bar, cta-band and hero components with Arabic right-to-left examples. 128 specifications, 119 components, 2 foundations, 7 templates, 414 semantic tokens and 11 new contrast pairs.

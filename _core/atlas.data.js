@@ -9559,6 +9559,51 @@ window.ATLAS_DATA = {
     "fg": "color.text.link-inverse",
     "bg": "color.bg.inverse",
     "min": 4.5
+   },
+   {
+    "fg": "color.text.inverse",
+    "bg": "color.bg.inverse-subtle",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.inverse-secondary",
+    "bg": "color.bg.inverse-subtle",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.selected",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.secondary",
+    "bg": "color.bg.selected",
+    "min": 4.5
+   },
+   {
+    "fg": "color.border.selected",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.text.brand",
+    "bg": "color.bg.brand-subtle",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.surface-sunken",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.secondary",
+    "bg": "color.bg.hover",
+    "min": 4.5
    }
   ],
   "pages": {
@@ -11971,6 +12016,12 @@ window.ATLAS_DATA = {
      "selector": ".atlas-checkbox__hint",
      "required": false,
      "el": "span"
+    },
+    {
+     "part": "description",
+     "selector": ".atlas-checkbox__description",
+     "required": false,
+     "el": "span"
     }
    ],
    "states": [
@@ -12016,7 +12067,8 @@ window.ATLAS_DATA = {
     "--atlas-text-body-line-height",
     "--atlas-text-body-size",
     "--atlas-text-body-sm-line-height",
-    "--atlas-text-body-sm-size"
+    "--atlas-text-body-sm-size",
+    "--atlas-density-space-1"
    ],
    "a11y": {
     "pattern": "Native checkbox",
@@ -12034,7 +12086,8 @@ window.ATLAS_DATA = {
     "minTarget": "24px (44px on coarse pointers)",
     "notes": [
      "Group related boxes in fieldset + legend.",
-     "Mixed state is a dash glyph."
+     "Mixed state is a dash glyph.",
+     "A long consent or statement label puts its explanatory sentence in .atlas-checkbox__description inside the label, so the whole statement is clicked and read as the control name."
     ]
    },
    "keyboard": [
@@ -12077,6 +12130,10 @@ window.ATLAS_DATA = {
     {
      "title": "Hover, active and focus",
      "html": "<p class=\"atlas-field__hint\">Hovering the label darkens the box border; a focused box gets the ring. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\"><label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\"><span class=\"atlas-checkbox__label\">Subscribe to updates</span></label></div>"
+    },
+    {
+     "title": "Consent statement with a two-line description",
+     "html": "<label class=\"atlas-checkbox\">\n  <input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"consent\">\n  <span class=\"atlas-checkbox__label\">I agree to the consent statement<span class=\"atlas-checkbox__description\">Atlas Bank may verify my identity, keep this consent record and share it with the regulator. I can withdraw it at any time.</span></span>\n</label>"
     }
    ],
    "doDont": {
@@ -12094,10 +12151,14 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "data-atlas-indeterminate sets the mixed state",
-     "data-atlas-all=\"selector\" makes a select-all parent"
+     "data-atlas-all=\"selector\" makes a select-all parent",
+     "Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it"
     ],
     "whenToUse": "Pick any of several; consent.",
-    "whenNotToUse": "Settings that apply immediately."
+    "whenNotToUse": "Settings that apply immediately.",
+    "commonMistakes": [
+     "Putting a long consent statement in __label with no __description"
+    ]
    },
    "variants": {
     "none": [
@@ -14329,6 +14390,10 @@ window.ATLAS_DATA = {
     {
      "title": "Floating label",
      "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf1\">Full name <span class=\"atlas-field__required\">(required)</span></label>\n    <p class=\"atlas-field__hint\" id=\"flf1-hint\">As on your ID.</p><input class=\"atlas-text-field\" id=\"flf1\" name=\"flf1\" placeholder=\" \" value=\"Sam Taylor\" aria-describedby=\"flf1-hint\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf2\">Message</label>\n    <textarea class=\"atlas-textarea\" id=\"flf2\" name=\"flf2\" rows=\"3\" placeholder=\" \"></textarea>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf3\">Country</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"flf3\" name=\"flf3\"><option value=\"\">Choose a country</option><option>Egypt</option><option>Jordan</option><option>Saudi Arabia</option><option>United Arab Emirates</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf4\">Quantity</label>\n    <div class=\"atlas-number-field\" data-atlas-steppers><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"down\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><input class=\"atlas-number-field__input\" id=\"flf4\" name=\"flf4\" type=\"number\" min=\"0\" max=\"10\" placeholder=\" \"><button type=\"button\" class=\"atlas-number-field__step\" data-atlas-step=\"up\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf5\">Password</label>\n    <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"flf5\" name=\"flf5\" type=\"password\" autocomplete=\"current-password\" placeholder=\" \"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf6\">Search</label>\n    <form class=\"atlas-search-field\" role=\"search\" aria-label=\"Search flf6\" action=\"#\" onsubmit=\"return false\"><svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input class=\"atlas-search-field__input\" id=\"flf6\" name=\"q\" type=\"search\" placeholder=\" \" autocomplete=\"off\"><button type=\"button\" class=\"atlas-search-field__clear\" aria-label=\"Clear search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></form>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf7\">City</label>\n    <atlas-combobox name=\"flf7\"><input class=\"atlas-combobox__input\" id=\"flf7\" list=\"flf7-list\" autocomplete=\"off\" placeholder=\" \">\n      <datalist id=\"flf7-list\"><option value=\"eg\" label=\"Egypt\"><option value=\"jo\" label=\"Jordan\"><option value=\"sa\" label=\"Saudi Arabia\"><option value=\"ae\" label=\"United Arab Emirates\"></datalist>\n    </atlas-combobox>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf8\">Start date</label>\n    <atlas-date-picker name=\"flf8\" value=\"2026-12-09\"><input type=\"date\" id=\"flf8\"></atlas-date-picker>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"flf9\">Email</label><input class=\"atlas-text-field\" id=\"flf9\" name=\"flf9\" placeholder=\" \" value=\"sam@\" type=\"email\" aria-describedby=\"flf9-err\" aria-invalid=\"true\">\n    <p class=\"atlas-field__error\" id=\"flf9-err\">Enter an email like name@example.com.</p></div>\n</div>"
+    },
+    {
+     "title": "Max length with counter (0 / 2000)",
+     "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"f-max\">Description</label>\n  <textarea class=\"atlas-textarea\" id=\"f-max\" rows=\"3\" maxlength=\"2000\" aria-describedby=\"f-max-hint\"></textarea>\n  <p class=\"atlas-field__hint\" id=\"f-max-hint\">Shown on your public profile.</p>\n  <p class=\"atlas-field__counter\" aria-hidden=\"true\">0 / 2000</p>\n</div>"
     }
    ],
    "doDont": {
@@ -14338,7 +14403,8 @@ window.ATLAS_DATA = {
     ],
     "dont": [
      "Use placeholder as the label",
-     "Use role=alert on page load errors"
+     "Use role=alert on page load errors",
+     "Put the counter inside the label"
     ]
    },
    "related": [
@@ -14348,10 +14414,14 @@ window.ATLAS_DATA = {
    "ai": {
     "usageHints": [
      "JS wires ids; markup works without it",
-     "data-atlas-validate shows native messages on blur"
+     "data-atlas-validate shows native messages on blur",
+     "The counter is a sibling after the control, never inside the label: <p class=\"atlas-field__counter\" aria-hidden=\"true\">0 / 2000</p>"
     ],
     "whenToUse": "Every form control.",
-    "whenNotToUse": "Standalone buttons."
+    "whenNotToUse": "Standalone buttons.",
+    "commonMistakes": [
+     "Counter inside the label"
+    ]
    },
    "variants": {
     "data-label-position": [
@@ -25588,10 +25658,10 @@ window.ATLAS_DATA = {
    "group": "overlays",
    "type": "component",
    "cssSection": "stepper",
-   "jsEnhancer": null,
-   "description": "Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical.",
+   "jsEnhancer": "stepper",
+   "description": "Wizard progress as an ordered list. State uses marker shape and text, not colour alone. Horizontal or vertical. The wizard variant makes each step a button that switches its panel (aria-current=\"step\", aria-controls, panels with hidden); it is a stepper, not tabs (never role=\"tablist\").",
    "native": "ol[aria-current=step]",
-   "js": "none",
+   "js": "progressive",
    "anatomy": [
     {
      "part": "root",
@@ -25609,7 +25679,7 @@ window.ATLAS_DATA = {
      "part": "link",
      "selector": ".atlas-stepper__link",
      "required": true,
-     "el": "a|div"
+     "el": "a|button|span"
     },
     {
      "part": "marker",
@@ -25628,6 +25698,18 @@ window.ATLAS_DATA = {
      "selector": ".atlas-stepper__hint",
      "required": false,
      "el": "span"
+    },
+    {
+     "part": "panels",
+     "selector": ".atlas-stepper__panels",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "panel",
+     "selector": ".atlas-stepper__panel",
+     "required": false,
+     "el": "div"
     }
    ],
    "variants": {
@@ -25639,6 +25721,9 @@ window.ATLAS_DATA = {
      "complete",
      "current",
      "upcoming"
+    ],
+    "data-variant": [
+     "wizard"
     ]
    },
    "states": [
@@ -25649,6 +25734,10 @@ window.ATLAS_DATA = {
     {
      "name": "complete",
      "how": "[data-state=complete]"
+    },
+    {
+     "name": "wizard",
+     "how": ".atlas-stepper[data-variant=\"wizard\"] with button.atlas-stepper__link steps and aria-controls"
     }
    ],
    "tokens": [
@@ -25673,10 +25762,14 @@ window.ATLAS_DATA = {
     "--atlas-text-body-sm-size"
    ],
    "a11y": {
-    "pattern": "Ordered list with aria-current=step",
-    "roles": [],
+    "pattern": "Ordered list with aria-current=step; wizard steps are buttons with aria-controls and a region panel",
+    "roles": [
+     "region"
+    ],
     "aria": [
-     "aria-current"
+     "aria-current",
+     "aria-controls",
+     "aria-labelledby"
     ],
     "wcag": [
      "1.4.1",
@@ -25688,7 +25781,9 @@ window.ATLAS_DATA = {
     "minTarget": "24px",
     "notes": [
      "Completed steps are links when revisitable",
-     "Each step has a visually hidden status: \"(completed)\", \"(current step)\"",
+     "Each static step has a visually hidden status: \"(completed)\", \"(current step)\"",
+     "In the wizard variant the active li carries aria-current=\"step\", its button carries aria-controls, and inactive panels carry hidden; JS updates aria-current, data-state and the live announcement",
+     "Why this is a stepper and not tabs: a stepper is one ordered workflow with a current step and completed/upcoming states. Tabs are peer views of the same object. Never add role=\"tablist\", role=\"tab\" or aria-selected to a stepper; use tabs for peer views.",
      "Redundant entry: do not ask again for data already given (3.3.7)"
     ]
    },
@@ -25696,13 +25791,49 @@ window.ATLAS_DATA = {
     {
      "keys": "Enter",
      "action": "Follow link to a completed step"
+    },
+    {
+     "keys": "Tab, Shift+Tab",
+     "action": "In the wizard: move through the step buttons, then into the visible panel"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "In the wizard: open the panel for the focused step"
+    },
+    {
+     "keys": "Arrow toward inline-end / inline-start",
+     "action": "In the wizard: open the next / previous step",
+     "rtl": "flips in RTL"
+    },
+    {
+     "keys": "ArrowDown / ArrowUp",
+     "action": "In a vertical wizard: open the next / previous step"
+    },
+    {
+     "keys": "Home / End",
+     "action": "In the wizard: open the first / last step"
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "name": "atlas:change",
+     "detail": "{value, index, label, panel, step, source, reason}"
+    }
+   ],
    "api": {
     "attributes": [
      "data-orientation",
-     "data-state"
+     "data-state",
+     "data-variant",
+     "data-atlas-value (step button)",
+     "aria-current",
+     "aria-controls"
+    ],
+    "properties": [
+     "atlasStepper.step"
+    ],
+    "methods": [
+     "atlasStepper.goTo(indexOrValue)"
     ],
     "cssHooks": [
      "--atlas-stepper-bg"
@@ -25716,16 +25847,27 @@ window.ATLAS_DATA = {
     {
      "title": "Vertical with a hint under each label",
      "html": "<p class=\"atlas-field__hint\">data-orientation=\"vertical\" stacks the steps and draws the connector down the marker column.</p>\n<ol class=\"atlas-stepper\" data-orientation=\"vertical\" aria-label=\"Application progress\">\n  <li class=\"atlas-stepper__step\" data-state=\"complete\"><a class=\"atlas-stepper__link\" href=\"#v1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg></span><span><span class=\"atlas-stepper__label\">Details<span class=\"atlas-sr-only\"> (completed)</span></span><span class=\"atlas-stepper__hint\">Name, email and address</span></span></a></li>\n  <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span><span class=\"atlas-stepper__label\">Documents<span class=\"atlas-sr-only\"> (current step)</span></span><span class=\"atlas-stepper__hint\">Upload proof of address</span></span></span></li>\n  <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span><span class=\"atlas-stepper__label\">Review<span class=\"atlas-sr-only\"> (not started)</span></span><span class=\"atlas-stepper__hint\">Check and submit</span></span></span></li>\n</ol>"
+    },
+    {
+     "title": "Wizard: steps as buttons that switch panels",
+     "html": "<ol class=\"atlas-stepper\" data-variant=\"wizard\" aria-label=\"Application steps\">\n  <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\">\n    <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-a-s1\" aria-controls=\"wz-a-p1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">1</span><span class=\"atlas-stepper__label\">Details</span></button>\n  </li>\n  <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n    <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-a-s2\" aria-controls=\"wz-a-p2\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"atlas-stepper__label\">Documents</span></button>\n  </li>\n  <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n    <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-a-s3\" aria-controls=\"wz-a-p3\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"atlas-stepper__label\">Review</span></button>\n  </li>\n</ol>\n<div class=\"atlas-stepper__panels\">\n  <div class=\"atlas-stepper__panel\" id=\"wz-a-p1\" role=\"region\" aria-labelledby=\"wz-a-s1\" tabindex=\"0\">\n    <h3 class=\"atlas-type-h6\">Your details</h3>\n    <p>Name, email and address. Selecting another step switches the panel; the arrow keys move and open steps too.</p>\n  </div>\n  <div class=\"atlas-stepper__panel\" id=\"wz-a-p2\" role=\"region\" aria-labelledby=\"wz-a-s2\" tabindex=\"0\" hidden>\n    <h3 class=\"atlas-type-h6\">Documents</h3>\n    <p>Upload proof of identity and address. The step marker changes to a tick when you move on.</p>\n  </div>\n  <div class=\"atlas-stepper__panel\" id=\"wz-a-p3\" role=\"region\" aria-labelledby=\"wz-a-s3\" tabindex=\"0\" hidden>\n    <h3 class=\"atlas-type-h6\">Review and submit</h3>\n    <p>Check the details from the earlier steps before submitting.</p>\n  </div>\n</div>"
+    },
+    {
+     "title": "Vertical wizard in Arabic, right to left",
+     "html": "<div dir=\"rtl\" lang=\"ar\">\n  <ol class=\"atlas-stepper\" data-orientation=\"vertical\" data-variant=\"wizard\" aria-label=\"خطوات الطلب\">\n    <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\">\n      <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-b-s1\" aria-controls=\"wz-b-p1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">١</span><span class=\"atlas-stepper__label\">البيانات</span></button>\n    </li>\n    <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n      <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-b-s2\" aria-controls=\"wz-b-p2\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٢</span><span class=\"atlas-stepper__label\">المستندات</span></button>\n    </li>\n    <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n      <button type=\"button\" class=\"atlas-stepper__link\" id=\"wz-b-s3\" aria-controls=\"wz-b-p3\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٣</span><span class=\"atlas-stepper__label\">المراجعة</span></button>\n    </li>\n  </ol>\n  <div class=\"atlas-stepper__panels\">\n    <div class=\"atlas-stepper__panel\" id=\"wz-b-p1\" role=\"region\" aria-labelledby=\"wz-b-s1\" tabindex=\"0\">\n      <h3 class=\"atlas-type-h6\">بياناتك</h3>\n      <p>الاسم والبريد الإلكتروني والعنوان. اختيار خطوة أخرى يبدّل اللوحة، والأسهم تتنقل بين الخطوات.</p>\n    </div>\n    <div class=\"atlas-stepper__panel\" id=\"wz-b-p2\" role=\"region\" aria-labelledby=\"wz-b-s2\" tabindex=\"0\" hidden>\n      <h3 class=\"atlas-type-h6\">المستندات</h3>\n      <p>ارفع إثبات الهوية والعنوان. تتحول علامة الخطوة إلى علامة صح عند الانتقال.</p>\n    </div>\n    <div class=\"atlas-stepper__panel\" id=\"wz-b-p3\" role=\"region\" aria-labelledby=\"wz-b-s3\" tabindex=\"0\" hidden>\n      <h3 class=\"atlas-type-h6\">المراجعة والإرسال</h3>\n      <p>راجع البيانات من الخطوات السابقة قبل الإرسال.</p>\n    </div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
     "do": [
      "Prefill data from earlier steps",
-     "Let users go back to completed steps"
+     "Let users go back to completed steps",
+     "Use a button in each step with aria-controls pointing at its panel, and hidden on the others"
     ],
     "dont": [
      "Use colour as the only state cue",
-     "Use for tab-like content"
+     "Use for tab-like content",
+     "Put role=\"tablist\" or role=\"tab\" on the stepper",
+     "Use a stepper for peer views (use tabs)"
     ]
    },
    "related": [
@@ -25734,12 +25876,16 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "aria-current=\"step\" on the li for the current step"
+     "aria-current=\"step\" on the active li; data-state is complete, current or upcoming",
+     "Wizard variant: data-variant=\"wizard\" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones",
+     "The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step"
     ],
-    "whenToUse": "Linear multi-step flows.",
-    "whenNotToUse": "Peer views (tabs).",
+    "whenToUse": "Linear multi-step flows, including a wizard that switches its own panels.",
+    "whenNotToUse": "Peer views of the same object (tabs); never role=\"tablist\" on a stepper.",
     "commonMistakes": [
-     "Hidden state text missing"
+     "Hidden state text missing",
+     "Putting role=\"tablist\" on a stepper",
+     "Missing aria-controls or hidden on panels"
     ]
    }
   },
@@ -27837,7 +27983,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "card",
    "jsEnhancer": null,
-   "description": "Surface that groups related content with at most one primary action (stretched title link).",
+   "description": "Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface.",
    "native": "article",
    "js": "none",
    "anatomy": [
@@ -27880,13 +28026,20 @@ window.ATLAS_DATA = {
      "part": "subtitle",
      "selector": ".atlas-card__subtitle",
      "required": false
+    },
+    {
+     "part": "meta",
+     "selector": ".atlas-card__meta",
+     "required": false,
+     "el": "p"
     }
    ],
    "variants": {
     "data-variant": [
      "outlined",
      "raised",
-     "filled"
+     "filled",
+     "inverse"
     ],
     "data-orientation": [
      "vertical",
@@ -27895,16 +28048,22 @@ window.ATLAS_DATA = {
     "data-pad": [
      "0",
      "6"
+    ],
+    "data-interactive": [
+     "(present): the whole surface opens one target (a link or button in the title, or the only control in __actions)"
     ]
    },
    "doDont": {
     "do": [
-     "Put one link in the title",
-     "Use a real heading level for the context"
+     "Put the meta row in the header for a date, author or read time",
+     "Set data-interactive only when the whole card opens one destination through one link or button",
+     "Keep any second control in __actions so it stays separately clickable above the stretched target",
+     "Use data-variant=\"inverse\" for one featured card on a light page, and pair its actions with data-variant=\"inverse\" buttons"
     ],
     "dont": [
-     "Make the whole card a <a>",
-     "Nest several competing links"
+     "Make the whole card an <a> or add role=link or a click handler to the article",
+     "Nest several competing links or put role=tablist anywhere on a card",
+     "Use inverse on every card in a grid; use a section with data-surface=\"inverse\" for a whole dark band"
     ]
    },
    "related": [
@@ -27913,14 +28072,19 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
-     "Title link carries the primary action",
-     "Use __actions for extra buttons"
+     "Title link carries the primary action; add data-interactive when the whole surface should open it",
+     "Without data-interactive a card is a static surface and a title link stays a normal inline link",
+     "data-interactive with no title control stretches the only link or button in __actions",
+     "The meta row sits inside the header above or below the title: date, author, read time",
+     "Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme"
     ],
-    "whenToUse": "Group a summary with one destination.",
-    "whenNotToUse": "Tabular data: use table.",
+    "whenToUse": "Group a summary with one destination. Meta is for a date or read-time line; interactive is for a card that is one target; inverse is for emphasis on a dark card.",
+    "whenNotToUse": "Tabular data: use table. Never for a card with several equal actions as one surface.",
     "commonMistakes": [
      "Whole card as anchor",
-     "No heading"
+     "No heading",
+     "data-interactive with two stretched targets",
+     "Inverse used for a whole grid instead of one feature card"
     ]
    },
    "tokens": [
@@ -27949,7 +28113,16 @@ window.ATLAS_DATA = {
     "--atlas-text-body-sm-size",
     "--atlas-text-h5-line-height",
     "--atlas-text-h5-size",
-    "--atlas-text-h5-tracking"
+    "--atlas-text-h5-tracking",
+    "--atlas-color-bg-inverse",
+    "--atlas-color-bg-inverse-subtle",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-inverse-secondary",
+    "--atlas-color-border-inverse",
+    "--atlas-color-border-focus-on-inverse",
+    "--atlas-text-caption-size",
+    "--atlas-text-caption-line-height",
+    "--atlas-color-border-strong"
    ],
    "a11y": {
     "pattern": "Article with heading; stretched link",
@@ -27982,33 +28155,49 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Outlined, raised and filled variants",
-     "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\">\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23cfe3d6%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%232f6b4a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Green hills under a pale sky with a low sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#quarterly-report\">Quarterly report</a></h3><p class=\"atlas-card__subtitle\">Updated 2 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Revenue, retention and support volume for Q3.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Published</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"raised\">\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23d8e2f0%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f4a259%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%233d5a80%22%2F%3E%3C%2Fsvg%3E\" alt=\"Blue hills under a grey sky with an orange sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#risk-review\">Risk review</a></h3><p class=\"atlas-card__subtitle\">Updated 5 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Exposure by region and the three largest open items.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"filled\">\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23f0e1cf%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%235b8c5a%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%238a5a2b%22%2F%3E%3C%2Fsvg%3E\" alt=\"Brown hills with a green sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#payments-audit\">Payments audit</a></h3><p class=\"atlas-card__subtitle\">Updated last week</p></div>\n      <div class=\"atlas-card__body\"><p>Reconciliation results for November.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\">Draft</span></div>\n    </article>\n  </div>"
+     "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23cfe3d6%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%232f6b4a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Green hills under a pale sky with a low sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#quarterly-report\">Quarterly report</a></h3><p class=\"atlas-card__subtitle\">Updated 2 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Revenue, retention and support volume for Q3.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Published</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"raised\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23d8e2f0%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%23f4a259%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%233d5a80%22%2F%3E%3C%2Fsvg%3E\" alt=\"Blue hills under a grey sky with an orange sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#risk-review\">Risk review</a></h3><p class=\"atlas-card__subtitle\">Updated 5 days ago</p></div>\n      <div class=\"atlas-card__body\"><p>Exposure by region and the three largest open items.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In review</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"filled\" data-interactive>\n      <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23f0e1cf%22%2F%3E%3Ccircle%20cx%3D%2212.16%22%20cy%3D%222.5200000000000005%22%20r%3D%221.17%22%20fill%3D%22%235b8c5a%22%2F%3E%3Cpath%20d%3D%22M0%209V5.58L4.48%203.6L8%205.58L11.52%204.32L16%206.3V9z%22%20fill%3D%22%238a5a2b%22%2F%3E%3C%2Fsvg%3E\" alt=\"Brown hills with a green sun\" width=\"640\" height=\"360\"></div>\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#payments-audit\">Payments audit</a></h3><p class=\"atlas-card__subtitle\">Updated last week</p></div>\n      <div class=\"atlas-card__body\"><p>Reconciliation results for November.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\">Draft</span></div>\n    </article>\n  </div>"
     },
     {
      "title": "Equal heights in a row, footers on one line, long titles wrap",
-     "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\">\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#short\">Short</a></h3></div>\n      <div class=\"atlas-card__body\"><p>One line.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Paid</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\">\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#a-much-longer-card-title\">A much longer card title that needs to wrap onto several lines without breaking the layout</a></h3><p class=\"atlas-card__subtitle\">Gulf Horizon Real Estate, December 2026 statement</p></div>\n      <div class=\"atlas-card__body\"><p>This card carries a longer description so its content is taller than its neighbours. The footer still sits at the bottom of every card in the row, and the three cards share one height.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\">\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#supercalifragilisticexpi\">Supercalifragilisticexpialidocious_reference_2026_12_0001</a></h3></div>\n      <div class=\"atlas-card__body\"><p>A long unbroken reference breaks inside the card instead of overflowing it.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Due soon</span></div>\n    </article>\n  </div>"
+     "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#short\">Short</a></h3></div>\n      <div class=\"atlas-card__body\"><p>One line.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Paid</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#a-much-longer-card-title\">A much longer card title that needs to wrap onto several lines without breaking the layout</a></h3><p class=\"atlas-card__subtitle\">Gulf Horizon Real Estate, December 2026 statement</p></div>\n      <div class=\"atlas-card__body\"><p>This card carries a longer description so its content is taller than its neighbours. The footer still sits at the bottom of every card in the row, and the three cards share one height.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></div>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#supercalifragilisticexpi\">Supercalifragilisticexpialidocious_reference_2026_12_0001</a></h3></div>\n      <div class=\"atlas-card__body\"><p>A long unbroken reference breaks inside the card instead of overflowing it.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Due soon</span></div>\n    </article>\n  </div>"
     },
     {
      "title": "Horizontal orientation",
-     "html": "<article class=\"atlas-card\" data-variant=\"outlined\" data-orientation=\"horizontal\">\n    <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%203%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%224%22%20height%3D%223%22%20fill%3D%22%23e3dcef%22%2F%3E%3Ccircle%20cx%3D%223.04%22%20cy%3D%220.8400000000000001%22%20r%3D%220.39%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%203V1.8599999999999999L1.12%201.2000000000000002L2%201.8599999999999999L2.88%201.44L4%202.0999999999999996V3z%22%20fill%3D%22%235c4b8a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Purple hills with a yellow sun\" width=\"160\" height=\"120\"></div>\n    <div class=\"atlas-card__content\">\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#horizontal\">Year in review</a></h3><p class=\"atlas-card__subtitle\">8 min read</p></div>\n      <div class=\"atlas-card__body\"><p>The image sits at the inline start and stacks above the text on narrow screens.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"brand\">New</span></div>\n    </div>\n  </article>"
+     "html": "<article class=\"atlas-card\" data-variant=\"outlined\" data-orientation=\"horizontal\" data-interactive>\n    <div class=\"atlas-card__media\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%203%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%224%22%20height%3D%223%22%20fill%3D%22%23e3dcef%22%2F%3E%3Ccircle%20cx%3D%223.04%22%20cy%3D%220.8400000000000001%22%20r%3D%220.39%22%20fill%3D%22%23f2c14e%22%2F%3E%3Cpath%20d%3D%22M0%203V1.8599999999999999L1.12%201.2000000000000002L2%201.8599999999999999L2.88%201.44L4%202.0999999999999996V3z%22%20fill%3D%22%235c4b8a%22%2F%3E%3C%2Fsvg%3E\" alt=\"Purple hills with a yellow sun\" width=\"160\" height=\"120\"></div>\n    <div class=\"atlas-card__content\">\n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#horizontal\">Year in review</a></h3><p class=\"atlas-card__subtitle\">8 min read</p></div>\n      <div class=\"atlas-card__body\"><p>The image sits at the inline start and stacks above the text on narrow screens.</p></div>\n      <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"brand\">New</span></div>\n    </div>\n  </article>"
     },
     {
      "title": "Padding: none (media and list flush to the edge) and spacious",
-     "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-pad=\"0\">\n      <div class=\"atlas-card__header ds-card-pad\"><h3 class=\"atlas-card__title\">Recent clients</h3></div>\n      <ul class=\"atlas-list\" role=\"list\" data-variant=\"divided\">\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Acme Trading Co.</span><span class=\"atlas-list__meta\">Last invoice <bdi>12 Dec 2026</bdi></span></span><span class=\"atlas-list__end\"><bdi>1,250.00</bdi></span></li>\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Birch &amp; Sons</span><span class=\"atlas-list__meta\">Last invoice <bdi>5 Dec 2026</bdi></span></span><span class=\"atlas-list__end\"><bdi>980.00</bdi></span></li>\n      </ul>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-pad=\"6\">\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#spacious-padding\">Spacious padding</a></h3></div>\n      <div class=\"atlas-card__body\"><p>data-pad=\"6\" gives the content more room.</p></div>\n      \n    </article>\n  </div>"
+     "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-pad=\"0\">\n      <div class=\"atlas-card__header ds-card-pad\"><h3 class=\"atlas-card__title\">Recent clients</h3></div>\n      <ul class=\"atlas-list\" role=\"list\" data-variant=\"divided\">\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Acme Trading Co.</span><span class=\"atlas-list__meta\">Last invoice <bdi>12 Dec 2026</bdi></span></span><span class=\"atlas-list__end\"><bdi>1,250.00</bdi></span></li>\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Birch &amp; Sons</span><span class=\"atlas-list__meta\">Last invoice <bdi>5 Dec 2026</bdi></span></span><span class=\"atlas-list__end\"><bdi>980.00</bdi></span></li>\n      </ul>\n    </article>\n    <article class=\"atlas-card\" data-variant=\"outlined\" data-pad=\"6\" data-interactive>\n      \n      <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#spacious-padding\">Spacious padding</a></h3></div>\n      <div class=\"atlas-card__body\"><p>data-pad=\"6\" gives the content more room.</p></div>\n      \n    </article>\n  </div>"
     },
     {
      "title": "Actions that stay separately clickable above the card link",
-     "html": "<article class=\"atlas-card\" data-variant=\"raised\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#plan\">Business plan</a></h3><p class=\"atlas-card__subtitle\">49 USD per month</p></div>\n    <div class=\"atlas-card__body\"><p>Up to 20 seats, priority support and audit logs.</p></div>\n    <div class=\"atlas-card__footer\"><div class=\"atlas-card__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Choose plan</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Compare</button></div></div>\n  </article>"
+     "html": "<article class=\"atlas-card\" data-variant=\"raised\" data-interactive>\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\"><a href=\"#plan\">Business plan</a></h3><p class=\"atlas-card__subtitle\">49 USD per month</p></div>\n    <div class=\"atlas-card__body\"><p>Up to 20 seats, priority support and audit logs.</p></div>\n    <div class=\"atlas-card__footer\"><div class=\"atlas-card__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Choose plan</button><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Compare</button></div></div>\n  </article>"
+    },
+    {
+     "title": "Meta row with date and read time",
+     "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>12 Dec 2026</span><span aria-hidden=\"true\">·</span><span>6 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#payments-2026\">What changed in UAE payments in 2026</a></h3></div>\n    <div class=\"atlas-card__body\"><p>Instant transfers, open banking and the rules behind them, in one short read.</p></div>\n    <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"brand\">Insights</span></div>\n  </article>\n  <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>9 Dec 2026</span><span aria-hidden=\"true\">·</span><span>4 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#statement-guide\">Reading your monthly statement</a></h3></div>\n    <div class=\"atlas-card__body\"><p>Where every fee, transfer and balance line comes from and how to check it.</p></div>\n    <div class=\"atlas-card__footer\"><span class=\"atlas-badge\" data-tone=\"info\">Guide</span></div>\n  </article>\n</div>"
+    },
+    {
+     "title": "Interactive card whose target is the single button in the action row",
+     "html": "<article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n  <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>Updated 12 Dec 2026</span></p><h3 class=\"atlas-card__title\">Compare account plans</h3></div>\n  <div class=\"atlas-card__body\"><p>There is no title link here: the one button in the action row is the stretched target for the whole card.</p></div>\n  <div class=\"atlas-card__footer\"><div class=\"atlas-card__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Compare plans</button></div></div>\n</article>"
+    },
+    {
+     "title": "Inverse variant: one featured card on a light page",
+     "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <article class=\"atlas-card\" data-variant=\"inverse\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>Annual report</span><span aria-hidden=\"true\">·</span><span>10 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#annual-report\">Banking in 2027</a></h3></div>\n    <div class=\"atlas-card__body\"><p>One featured card uses the inverse variant for emphasis on the page; the card beside it stays on the normal surface.</p></div>\n    <div class=\"atlas-card__footer\"><div class=\"atlas-card__actions\"><a class=\"atlas-button\" data-variant=\"inverse\" href=\"#report-download\">Download report</a></div></div>\n  </article>\n  <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>Quarterly update</span><span aria-hidden=\"true\">·</span><span>3 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#quarterly-update\">Quarterly update</a></h3></div>\n    <div class=\"atlas-card__body\"><p>The regular surface card beside an inverse one: the same structure, no emphasis.</p></div>\n    <div class=\"atlas-card__footer\"><span class=\"atlas-badge\">News</span></div>\n  </article>\n</div>"
     }
    ],
    "states": [
     {
      "name": "hover",
-     "how": ".atlas-card:has(.atlas-card__title a):hover fills the card with bg-hover and underlines the title link"
+     "how": ".atlas-card[data-interactive]:hover fills the card with bg-hover (bg-inverse-subtle on the inverse variant)"
     },
     {
      "name": "focus-visible",
-     "how": ".atlas-card__title a:focus-visible: the ring is drawn on the card, the link's own outline is transparent"
+     "how": ".atlas-card[data-interactive]:has(... :focus-visible): the ring is drawn on the card, the control keeps a transparent outline"
+    },
+    {
+     "name": "interactive",
+     "how": ".atlas-card[data-interactive] stretches the one target over the whole surface"
     }
    ]
   },
@@ -36108,6 +36297,584 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tfo3-payments\">المدفوعات</a> / <a href=\"#tfo3-beneficiaries\">المستفيدون</a> / <span aria-current=\"page\">إضافة</span></nav>\n    <h1 class=\"atlas-page-header__title\">إضافة مستفيد</h1>\n    <p class=\"atlas-page-header__description\">الحساب الذي تضيفه هنا يمكنه استلام تحويلاتك. نتحقق من الاسم مع رقم الحساب لدى بنك المستفيد قبل أول دفعة.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo3-who\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo3-who\">المستفيد</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">عمود واحد: الاسم طويل، والبنك يقارن كل حرف فيه.</p>\n      <div class=\"atlas-grid\" data-cols=\"1\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-name\">الاسم الكامل <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-name-hint\">كما هو مكتوب في كشف حسابها البنكي.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-name\" name=\"name\" autocomplete=\"name\" required aria-describedby=\"tfo3-name-hint\" value=\"فاطمة المنصوري\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-nickname\">اسمك أنت لها <span class=\"atlas-type-caption atlas-color-tertiary\">(اختياري)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-nickname-hint\">يظهر لك وحدك، ولا يصل إلى الدفع.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-nickname\" name=\"nickname\" aria-describedby=\"tfo3-nickname-hint\" value=\"فاطمة، الإيجار\">\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tfo3-account\">\n      <h2 class=\"atlas-type-h5\" id=\"tfo3-account\">حسابها</h2>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">عمودان: رقم الآيبان يأخذ السطر كاملاً، ثم يقف البنك والعملة جنباً إلى جنب.</p>\n      <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n        <div class=\"atlas-field\" data-span=\"full\">\n          <label class=\"atlas-field__label\" for=\"tfo3-iban\">رقم الآيبان (IBAN) <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-iban-hint\">حرفان، ثم رقما تحقق، ثم رقم الحساب. المسافات لا تُحتسب.</p>\n          <input class=\"atlas-text-field\" id=\"tfo3-iban\" name=\"iban\" spellcheck=\"false\" autocomplete=\"off\" dir=\"ltr\" required aria-describedby=\"tfo3-iban-hint\" value=\"AE07 0331 2345 6789 0123 456\">\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-bank\">البنك <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo3-bank\" name=\"bank\">\n              <option>بنك الإمارات دبي الوطني</option>\n              <option>بنك أبوظبي الأول</option>\n              <option>بنك المشرق</option>\n            </select>\n          </div>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tfo3-currency\">عملة الحساب</label>\n          <p class=\"atlas-field__hint\" id=\"tfo3-currency-hint\">عملة حسابها هي، لا العملة التي تُرسل بها.</p>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tfo3-currency\" name=\"currency\" aria-describedby=\"tfo3-currency-hint\">\n              <option selected>AED — الدرهم الإماراتي</option>\n              <option>USD — الدولار الأمريكي</option>\n            </select>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <div class=\"atlas-toolbar\" role=\"toolbar\" aria-label=\"إجراءات النموذج\" data-sticky>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">حفظ المستفيد</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">حفظ وإضافة آخر</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء</button>\n    </div>\n  </form>\n</div>"
     }
    ]
+  },
+  {
+   "name": "filter-pills",
+   "status": "stable",
+   "since": "1.20.0",
+   "group": "forms",
+   "type": "component",
+   "cssSection": "filter-pills",
+   "jsEnhancer": "filter-pills",
+   "description": "Single-select row of pills that filters a list. Each pill is a button with aria-pressed; counts live in the button label (\"All (8)\"). Distinct from filter-bar (applied chips) and segmented-control (radio modes).",
+   "native": "div role=group of buttons with aria-pressed",
+   "js": "progressive",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-filter-pills",
+     "required": true,
+     "el": "div role=group"
+    },
+    {
+     "part": "pill",
+     "selector": ".atlas-filter-pill",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "count",
+     "selector": ".atlas-filter-pill__count",
+     "required": false,
+     "el": "span"
+    }
+   ],
+   "variants": {
+    "data-size": [
+     "sm",
+     "md"
+    ]
+   },
+   "sizes": [
+    "sm",
+    "md"
+   ],
+   "states": [
+    {
+     "name": "pressed",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"]"
+    },
+    {
+     "name": "hover",
+     "how": ".atlas-filter-pill:hover"
+    },
+    {
+     "name": "focus-visible",
+     "how": ".atlas-filter-pill:focus-visible"
+    },
+    {
+     "name": "disabled",
+     "how": ".atlas-filter-pill:disabled"
+    }
+   ],
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-action-primary-bg",
+    "--atlas-color-action-primary-bg-hover",
+    "--atlas-color-action-primary-text",
+    "--atlas-color-bg-disabled",
+    "--atlas-color-bg-hover",
+    "--atlas-color-bg-surface",
+    "--atlas-color-border-focus",
+    "--atlas-color-border-input",
+    "--atlas-color-border-strong",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-disabled",
+    "--atlas-color-text-primary",
+    "--atlas-density-control-height-md",
+    "--atlas-density-control-height-sm",
+    "--atlas-density-control-padding-x",
+    "--atlas-density-gap-control",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-motion-duration-quick",
+    "--atlas-easing-standard",
+    "--atlas-radius-full",
+    "--atlas-size-hit-target",
+    "--atlas-size-min-target",
+    "--atlas-space-1",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size"
+   ],
+   "a11y": {
+    "pattern": "Group of toggle buttons with aria-pressed (single select); change announced through a polite live region",
+    "roles": [
+     "group",
+     "button"
+    ],
+    "aria": [
+     "aria-pressed",
+     "aria-label"
+    ],
+    "wcag": [
+     "1.4.1",
+     "1.4.11",
+     "2.1.1",
+     "2.4.7",
+     "2.5.8",
+     "4.1.2",
+     "4.1.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+     "Exactly one pill has aria-pressed=\"true\" at a time; the selected state is pressed, not a visual class.",
+     "The count is part of the button label (\"All (8)\"), so the accessible name carries it; never move the count to aria-label.",
+     "The enhancer announces the selected label (default \"Showing {name}\") and emits atlas:change; listen to it to filter the list.",
+     "Distinct from filter-bar, which shows applied removable chips, and segmented-control, which is a radio group for modes."
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab, Shift+Tab",
+     "action": "Move through the pills (one tab stop each)"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Select the focused pill"
+    }
+   ],
+   "events": [
+    {
+     "name": "atlas:change",
+     "detail": "{value, label, pill, source}"
+    }
+   ],
+   "api": {
+    "attributes": [
+     "data-atlas-filter-pills",
+     "data-atlas-value",
+     "data-atlas-label-selected",
+     "data-size"
+    ],
+    "properties": [
+     "atlasFilterPills.value"
+    ],
+    "methods": [
+     "atlasFilterPills.select(value)"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Put the count inside the button label",
+     "Use for filtering a list by one category at a time",
+     "Listen to atlas:change to re-render the list"
+    ],
+    "dont": [
+     "Use for applied removable chips (filter-bar)",
+     "Use for one on/off toggle (switch or toggle-button)",
+     "Put two pills pressed at once"
+    ]
+   },
+   "related": [
+    "filter-bar",
+    "segmented-control",
+    "toggle-button",
+    "toolbar"
+   ],
+   "ai": {
+    "usageHints": [
+     "Root: .atlas-filter-pills[data-atlas-filter-pills] role=\"group\" aria-label=\"Filter by ...\"",
+     "Each pill is button.atlas-filter-pill with aria-pressed true/false and optional data-atlas-value",
+     "Counts go in the label: All <span class=\"atlas-filter-pill__count\">(8)</span>",
+     "Selection sets aria-pressed, announces \"Showing {name}\" and emits atlas:change on the root",
+     "data-size=\"sm\" for toolbars; md is the default"
+    ],
+    "whenToUse": "Filtering a list by one category at a time with visible result counts.",
+    "whenNotToUse": "Showing applied filters that are removed one by one (filter-bar), choosing a mode (segmented-control), or toggling a single option (toggle-button).",
+    "commonMistakes": [
+     "Using aria-pressed like tabs with multiple selected",
+     "Putting the count in aria-label instead of the label"
+    ]
+   },
+   "examples": [
+    {
+     "title": "Categories with counts, All selected",
+     "html": "<div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter articles by category\">\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(8)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(3)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"cards\">Cards <span class=\"atlas-filter-pill__count\">(2)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"savings\">Savings <span class=\"atlas-filter-pill__count\">(2)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(1)</span></button>\n</div>"
+    },
+    {
+     "title": "Small size for a toolbar",
+     "html": "<div class=\"atlas-filter-pills\" data-size=\"sm\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter requests by status\">\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"open\">Open <span class=\"atlas-filter-pill__count\">(5)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"closed\">Closed <span class=\"atlas-filter-pill__count\">(7)</span></button>\n</div>"
+    },
+    {
+     "title": "Arabic, right to left",
+     "html": "<div class=\"atlas-filter-pills\" dir=\"rtl\" lang=\"ar\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"تصفية الأخبار حسب الفئة\">\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">الكل <span class=\"atlas-filter-pill__count\">(8)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">المدفوعات <span class=\"atlas-filter-pill__count\">(3)</span></button>\n  <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"cards\">البطاقات <span class=\"atlas-filter-pill__count\">(2)</span></button>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "choice-card",
+   "status": "stable",
+   "since": "1.20.0",
+   "group": "forms",
+   "type": "component",
+   "cssSection": "choice-card",
+   "jsEnhancer": null,
+   "description": "Selectable cards in a group, built on native radio inputs in a fieldset. One choice, badge, title and description; the selected state comes from :checked and the keyboard is the native radio arrow keys.",
+   "native": "fieldset + input[type=radio]",
+   "js": "none",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-choice-group",
+     "required": true,
+     "el": "fieldset"
+    },
+    {
+     "part": "legend",
+     "selector": ".atlas-choice-group__legend",
+     "required": false,
+     "el": "legend"
+    },
+    {
+     "part": "item",
+     "selector": ".atlas-choice-card",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "input",
+     "selector": ".atlas-choice-card__input",
+     "required": true,
+     "el": "input"
+    },
+    {
+     "part": "content",
+     "selector": ".atlas-choice-card__content",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "badge",
+     "selector": ".atlas-choice-card__badge",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-choice-card__title",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "description",
+     "selector": ".atlas-choice-card__description",
+     "required": false,
+     "el": "span"
+    }
+   ],
+   "variants": {
+    "none": [
+     "one look: one card per choice in a responsive group; checked, focus and disabled are states, not variants"
+    ]
+   },
+   "states": [
+    {
+     "name": "checked",
+     "how": ".atlas-choice-card:has(.atlas-choice-card__input:checked)"
+    },
+    {
+     "name": "focus-visible",
+     "how": ".atlas-choice-card:has(.atlas-choice-card__input:focus-visible)"
+    },
+    {
+     "name": "disabled",
+     "how": ".atlas-choice-card:has(.atlas-choice-card__input:disabled)"
+    }
+   ],
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-action-primary-bg",
+    "--atlas-color-bg-brand-subtle",
+    "--atlas-color-bg-disabled",
+    "--atlas-color-bg-hover",
+    "--atlas-color-bg-selected",
+    "--atlas-color-bg-surface",
+    "--atlas-color-border-focus",
+    "--atlas-color-border-input",
+    "--atlas-color-border-selected",
+    "--atlas-color-border-strong",
+    "--atlas-color-border-subtle",
+    "--atlas-color-text-brand",
+    "--atlas-color-text-disabled",
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-0-5",
+    "--atlas-density-space-1",
+    "--atlas-density-space-2",
+    "--atlas-density-space-3",
+    "--atlas-density-space-4",
+    "--atlas-density-space-6",
+    "--atlas-easing-standard",
+    "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-motion-duration-quick",
+    "--atlas-radius-full",
+    "--atlas-radius-lg",
+    "--atlas-size-hit-target",
+    "--atlas-size-icon-sm",
+    "--atlas-size-min-target",
+    "--atlas-text-body-sm-line-height",
+    "--atlas-text-body-sm-size",
+    "--atlas-text-caption-line-height",
+    "--atlas-text-caption-size",
+    "--atlas-text-label-lg-line-height",
+    "--atlas-text-label-lg-size",
+    "--atlas-text-label-lg-tracking",
+    "--atlas-text-label-line-height",
+    "--atlas-text-label-size",
+    "--atlas-text-label-tracking"
+   ],
+   "a11y": {
+    "pattern": "Native radio group inside a fieldset; cards are labels around the inputs",
+    "roles": [
+     "radio",
+     "group"
+    ],
+    "aria": [
+     "aria-invalid"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.1",
+     "1.4.11",
+     "2.1.1",
+     "2.4.7",
+     "2.5.8",
+     "3.3.2",
+     "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+     "Inputs stay focusable (opacity 0, covering the card), so keyboard navigation is the native radio set: one Tab stop, arrow keys move and select.",
+     "The selected style is driven by :checked on the input plus a check mark and a thicker border, so selection is not colour alone.",
+     "Do not add role=radiogroup to the fieldset; legend is the group label."
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Arrow keys",
+     "action": "Move and select the next / previous card (native radio, RTL aware)"
+    },
+    {
+     "keys": "Tab",
+     "action": "Enter the group on the checked card and leave the group"
+    },
+    {
+     "keys": "Space",
+     "action": "Select the focused card"
+    }
+   ],
+   "events": [],
+   "api": {
+    "attributes": [
+     "name",
+     "value",
+     "checked",
+     "disabled"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Preselect a safe default when one exists",
+     "Use 2 to 5 cards with short titles and one-line descriptions",
+     "Wrap the group in a fieldset with a legend"
+    ],
+    "dont": [
+     "Use for multiple selection (checkbox)",
+     "Use for more than 7 options (select or radio-group)",
+     "Put interactive controls inside a choice card"
+    ]
+   },
+   "related": [
+    "radio-group",
+    "segmented-control",
+    "card"
+   ],
+   "ai": {
+    "usageHints": [
+     "Root fieldset.atlas-choice-group with legend.atlas-choice-group__legend",
+     "Each card is label.atlas-choice-card wrapping input.atlas-choice-card__input[type=radio] with one shared name",
+     "Card content: badge (optional), title, description inside span.atlas-choice-card__content",
+     "Selected state comes from the checked input; no JS and no extra class",
+     "In RTL set dir=\"rtl\" on the group; layout uses logical properties"
+    ],
+    "whenToUse": "Choosing one option from a few rich options such as plans, account types or delivery methods.",
+    "whenNotToUse": "Multiple selection (checkbox), long lists (radio-group or select), or switching views (tabs).",
+    "commonMistakes": [
+     "Using buttons instead of radios",
+     "Adding a selected class instead of relying on :checked",
+     "Nesting a link inside the card label"
+    ]
+   },
+   "examples": [
+    {
+     "title": "Plan cards, one selected",
+     "html": "<fieldset class=\"atlas-choice-group\">\n  <legend class=\"atlas-choice-group__legend\">Choose a plan</legend>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"plan-choice\" value=\"starter\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">Starter</span>\n      <span class=\"atlas-choice-card__title\">Everyday banking</span>\n      <span class=\"atlas-choice-card__description\">Local transfers, a debit card and statements by email.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"plan-choice\" value=\"growth\" checked>\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">Most popular</span>\n      <span class=\"atlas-choice-card__title\">Business growth</span>\n      <span class=\"atlas-choice-card__description\">Higher limits, multi-user access and priority support.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"plan-choice\" value=\"enterprise\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">Enterprise</span>\n      <span class=\"atlas-choice-card__title\">Corporate treasury</span>\n      <span class=\"atlas-choice-card__description\">Dedicated manager, bulk payments and API access.</span>\n    </span>\n  </label>\n</fieldset>"
+    },
+    {
+     "title": "Arabic, right to left",
+     "html": "<fieldset class=\"atlas-choice-group\" dir=\"rtl\" lang=\"ar\">\n  <legend class=\"atlas-choice-group__legend\">اختر نوع الحساب</legend>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"current\" checked>\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">الأكثر اختياراً</span>\n      <span class=\"atlas-choice-card__title\">الحساب الجاري</span>\n      <span class=\"atlas-choice-card__description\">تحويلات محلية وبطاقة خصم وكشف حساب شهري.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"savings\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">ادخار</span>\n      <span class=\"atlas-choice-card__title\">حساب التوفير</span>\n      <span class=\"atlas-choice-card__description\">عائد شهري على الرصيد مع سحب عند الطلب.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"business\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">أعمال</span>\n      <span class=\"atlas-choice-card__title\">حساب الأعمال</span>\n      <span class=\"atlas-choice-card__description\">حدود أعلى وصلاحيات متعددة للمستخدمين.</span>\n    </span>\n  </label>\n</fieldset>"
+    }
+   ]
+  },
+  {
+   "name": "copy-value",
+   "status": "stable",
+   "since": "1.20.0",
+   "group": "data",
+   "type": "component",
+   "cssSection": "copy-value",
+   "jsEnhancer": null,
+   "description": "One-line monospace value (a DNS TXT record, a reference code) with the existing copy-button beside it. The button announces the copy through the shared polite live region.",
+   "native": "div + code",
+   "js": "none (copy-button handles copying and announcement)",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-copy-value",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "value",
+     "selector": ".atlas-copy-value__value",
+     "required": true,
+     "el": "code"
+    },
+    {
+     "part": "copy",
+     "selector": ".atlas-copy-button",
+     "required": true,
+     "el": "button.atlas-icon-button"
+    }
+   ],
+   "variants": {
+    "none": [
+     "one look: a sunken one-line row with the monospace value and a copy button"
+    ]
+   },
+   "states": [
+    {
+     "name": "copied",
+     "how": ".atlas-copy-button[data-state=\"copied\"]"
+    },
+    {
+     "name": "copy failed",
+     "how": ".atlas-copy-button[data-state=\"error\"]"
+    },
+    {
+     "name": "focus-visible",
+     "how": ".atlas-copy-value :focus-visible"
+    }
+   ],
+   "tokens": [
+    "--atlas-border-width-thin",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-default",
+    "--atlas-color-text-primary",
+    "--atlas-density-gap-control",
+    "--atlas-density-space-1",
+    "--atlas-density-space-3",
+    "--atlas-radius-md",
+    "--atlas-text-code-family",
+    "--atlas-text-code-size",
+    "--atlas-text-code-line-height",
+    "--atlas-text-code-tracking"
+   ],
+   "a11y": {
+    "pattern": "One-line code value with the Atlas copy-button (button plus polite live-region status)",
+    "roles": [
+     "button"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-describedby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.1",
+     "1.4.10",
+     "1.4.11",
+     "2.1.1",
+     "2.4.7",
+     "2.5.8",
+     "4.1.2",
+     "4.1.3"
+    ],
+    "minTarget": "24px (44px coarse pointer, from the copy button)",
+    "notes": [
+     "The copy button is the existing .atlas-icon-button.atlas-copy-button with data-atlas-copy-target pointing at the value id; the copy-button enhancer performs the copy and announces it.",
+     "Give the icon-only button an aria-label that names what it copies (\"Copy SPF record\", \"Copy reference code\").",
+     "The value stays on one line and scrolls horizontally if it is longer than the row; it never wraps or truncates.",
+     "The value is monospace and bidi-isolated, so a DNS record or reference code reads left to right inside RTL pages."
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab, Shift+Tab",
+     "action": "Move to and from the copy button"
+    },
+    {
+     "keys": "Enter, Space",
+     "action": "Copy the value; focus stays on the button and the result is announced"
+    }
+   ],
+   "events": [
+    {
+     "name": "atlas:beforecopy",
+     "detail": "{text, source} (from copy-button)",
+     "cancelable": true
+    },
+    {
+     "name": "atlas:copy",
+     "detail": "{text, method, source} (from copy-button)"
+    },
+    {
+     "name": "atlas:copyerror",
+     "detail": "{reason, source} (from copy-button)"
+    }
+   ],
+   "api": {
+    "attributes": [
+     "data-atlas-copy-button",
+     "data-atlas-copy-target",
+     "data-atlas-label-copied",
+     "data-atlas-label-copied",
+     "data-atlas-label-announce-copied"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Give the copy button an aria-label naming the value it copies",
+     "Translate the confirmation with data-atlas-label-announce-copied",
+     "Use for DNS records, reference numbers, keys and one-line codes"
+    ],
+    "dont": [
+     "Use for multi-line code (code-block)",
+     "Rely on colour alone for copied confirmation",
+     "Put the button without a value target"
+    ]
+   },
+   "related": [
+    "copy-button",
+    "code-block",
+    "kbd"
+   ],
+   "ai": {
+    "usageHints": [
+     "Root: div.atlas-copy-value with code.atlas-copy-value__value id and button.atlas-icon-button.atlas-copy-button data-variant=\"secondary\"",
+     "data-atlas-copy-button + data-atlas-copy-target=\"#value-id\" on the button; aria-label names what it copies",
+     "The copy-button enhancer copies, swaps the icon to a check and announces \"Copied to clipboard\" (or data-atlas-label-announce-copied)",
+     "The value is one line: long values scroll horizontally inside the row"
+    ],
+    "whenToUse": "Showing a single copyable value such as a DNS TXT record, reference code or API token.",
+    "whenNotToUse": "Multi-line code or configuration (code-block).",
+    "commonMistakes": [
+     "Missing aria-label on the icon-only copy button",
+     "Missing data-atlas-copy-target or mismatched id",
+     "Wrapping the value over several lines"
+    ]
+   },
+   "examples": [
+    {
+     "title": "DNS TXT record",
+     "html": "<div class=\"atlas-copy-value\">\n  <code class=\"atlas-copy-value__value\" id=\"cv-spf\">v=spf1 include:_spf.atlas.example ~all</code>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#cv-spf\" aria-label=\"Copy SPF record\"></button>\n</div>"
+    },
+    {
+     "title": "Reference code in Arabic, right to left",
+     "html": "<div class=\"atlas-copy-value\" dir=\"rtl\" lang=\"ar\">\n  <code class=\"atlas-copy-value__value\" id=\"cv-ref-ar\">ATL-2026-004182</code>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#cv-ref-ar\" data-atlas-label-announce-copied=\"تم نسخ الرمز\" aria-label=\"نسخ الرمز المرجعي\"></button>\n</div>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -36117,12 +36884,12 @@ window.ATLAS_DATA = {
    "foundation": "Styles for native HTML or layout primitives; lives in the Base or Layout section of atlas.css, not in a component section."
   },
   "counts": {
-   "component": 119,
+   "component": 122,
    "foundation": 2,
    "template": 7,
-   "total": 128,
-   "cssSections": 119,
-   "jsEnhancers": 73,
+   "total": 131,
+   "cssSections": 122,
+   "jsEnhancers": 75,
    "primitiveTokens": 224,
    "semanticTokens": 414
   }
@@ -36281,6 +37048,11 @@ window.ATLAS_DATA = {
    "version": "1.19.0",
    "date": "2026-12-16",
    "summary": "The first half of what a marketing site on Atlas needed: section as a layout primitive with head, title, description and subtle or inverse bands; inverse and ghost-inverse button variants on dark surfaces with focus, hover and disabled states; an eyebrow and display size on page-header; a navbar megamenu and mobile drawer with nested groups, driven by a keyboard-complete disclosure enhancer with hover-intent on fine pointers only; and the new utility-bar, cta-band and hero components with Arabic right-to-left examples. 128 specifications, 119 components, 2 foundations, 7 templates, 414 semantic tokens and 11 new contrast pairs."
+  },
+  {
+   "version": "1.20.0",
+   "date": "2026-12-16",
+   "summary": "The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current=\"step\", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _custom folder."
   }
  ]
 };

@@ -41,6 +41,7 @@ const inits = {
   'limit-bar': initLimitBar,
   'duration-input': initDurationInput,
   'notification-row': initNotificationList,
+  'filter-pills': initFilterPills,
 };
 const defines = [];
 

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Atlas Designs 1.19.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.20.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
    Project changes go in _custom/custom.css (loaded after this file), never here.
    Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
 
-   119 component sections cover 119 components: every component has its own section, and the two
+   122 component sections cover 122 components: every component has its own section, and the two
    foundations (text, layout) live in Base and Layout primitives. A template owns no section of its own:
    it is a screen composed from both, so it adds none. The one !important (section 4, Reset) keeps the
    native hidden attribute winning; nothing else may use !important.
@@ -137,8 +137,11 @@
    123. Component: utility-bar (Overlays, feedback and navigation)
    124. Component: cta-band (Data display and layout)
    125. Component: hero (Data display and layout)
-   126. Utilities
-   127. Right-to-left (Arabic)
+   126. Component: filter-pills (Forms)
+   127. Component: choice-card (Forms)
+   128. Component: copy-value (Data display and layout)
+   129. Utilities
+   130. Right-to-left (Arabic)
    ========================================================================== */
 
 /* ==========================================================================
@@ -3577,7 +3580,8 @@
 
   .atlas-checkbox__label { min-inline-size: 0; overflow-wrap: anywhere; }
   .atlas-checkbox__hint { display: block; color: var(--atlas-color-text-secondary); font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
-  .atlas-checkbox:has(.atlas-checkbox__input:disabled) .atlas-checkbox__hint { color: var(--atlas-color-text-disabled); }
+  .atlas-checkbox__description { display: block; margin-block-start: var(--atlas-density-space-1); color: var(--atlas-color-text-secondary); font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
+  .atlas-checkbox:has(.atlas-checkbox__input:disabled) :is(.atlas-checkbox__hint, .atlas-checkbox__description) { color: var(--atlas-color-text-disabled); }
 
   @media (prefers-reduced-motion: reduce) { .atlas-checkbox__input::before { transition: none; } }
 }
@@ -6604,6 +6608,22 @@
   }
   a.atlas-stepper__link { color: var(--atlas-color-text-link); }
   a.atlas-stepper__link:hover { text-decoration: underline; }
+  button.atlas-stepper__link {
+    appearance: none;
+    margin: 0;
+    padding-block: 0;
+    padding-inline-start: 0;
+    border: 0;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  button.atlas-stepper__link:hover { text-decoration: underline; }
+  button.atlas-stepper__link:focus-visible { outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  button.atlas-stepper__link:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; text-decoration: none; }
+  .atlas-stepper__step[aria-current="step"] .atlas-stepper__link { color: var(--atlas-color-text-primary); }
+  .atlas-stepper[data-variant="wizard"] .atlas-stepper__step[data-state="complete"] .atlas-stepper__link,
+  .atlas-stepper[data-variant="wizard"] .atlas-stepper__step[data-state="upcoming"] .atlas-stepper__link { color: var(--atlas-color-text-secondary); }
 
   .atlas-stepper__marker {
     flex: none;
@@ -6624,6 +6644,9 @@
 
   .atlas-stepper__label { min-inline-size: 0; overflow-wrap: anywhere; line-height: var(--atlas-size-icon-lg); }
   .atlas-stepper__hint { display: block; color: var(--atlas-color-text-secondary); font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
+  .atlas-stepper__panels { margin-block-start: var(--atlas-density-space-6); }
+  .atlas-stepper__panel { min-inline-size: 0; }
+  .atlas-stepper__panel:focus-visible { outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
 
   .atlas-stepper__step[data-state="complete"] .atlas-stepper__marker { border-color: var(--atlas-color-action-primary-bg); color: var(--atlas-color-action-primary-bg); }
   .atlas-stepper__step[aria-current="step"] .atlas-stepper__marker,
@@ -7014,21 +7037,60 @@
   .atlas-card__header { display: flex; flex-direction: column; gap: var(--atlas-density-space-1); padding: var(--_pad) var(--_pad) 0; }
   .atlas-card__title { font-size: var(--atlas-text-h5-size); line-height: var(--atlas-text-h5-line-height); letter-spacing: var(--atlas-text-h5-tracking); color: var(--atlas-color-text-primary); }
   .atlas-card__subtitle { font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); color: var(--atlas-color-text-secondary); }
+  .atlas-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--atlas-density-space-1) var(--atlas-density-space-2);
+    margin: 0;
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-caption-size);
+    line-height: var(--atlas-text-caption-line-height);
+  }
   .atlas-card__body { flex: 1 1 auto; padding: var(--_pad); color: var(--atlas-color-text-secondary); }
   .atlas-card__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-gap-control); padding: 0 var(--_pad) var(--_pad); }
   /* Anything interactive that must stay separately clickable sits above the stretched link. */
   .atlas-card__actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--atlas-density-gap-control); }
 
-  .atlas-card__title a { color: inherit; text-decoration: none; }
-  .atlas-card__title a::after { content: ""; position: absolute; inset: 0; }
-  .atlas-card__title a:hover { text-decoration: underline; text-decoration-thickness: var(--atlas-border-width-medium); }
-  /* The card shows the ring (it is the real target); the link keeps a transparent outline. */
-  .atlas-card:has(.atlas-card__title a:focus-visible) {
+  .atlas-card__title :is(a, button) { color: inherit; text-decoration: none; }
+  .atlas-card__title button { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; }
+  .atlas-card__title :is(a, button):hover { text-decoration: underline; text-decoration-thickness: var(--atlas-border-width-medium); }
+  /* Interactive card (data-interactive): the whole surface opens the one target. The card stays an
+     <article> and the real link or button keeps focus, its name and its own ring drawn on the card. */
+  .atlas-card[data-interactive] { cursor: pointer; }
+  .atlas-card[data-interactive] .atlas-card__title :is(a, button)::after,
+  .atlas-card[data-interactive]:not(:has(.atlas-card__title :is(a, button))) .atlas-card__actions > :is(a, button):only-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  /* The stretched control needs the card as its containing block; an action row that holds only the
+     target has nothing to keep above it, so it stops being a positioning context. */
+  .atlas-card[data-interactive] .atlas-card__title :is(a, button),
+  .atlas-card[data-interactive]:not(:has(.atlas-card__title :is(a, button))) .atlas-card__actions:has(> :is(a, button):only-child),
+  .atlas-card[data-interactive]:not(:has(.atlas-card__title :is(a, button))) .atlas-card__actions > :is(a, button):only-child { position: static; }
+  .atlas-card[data-interactive]:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-card[data-interactive]:has(:is(.atlas-card__title, .atlas-card__actions) :focus-visible) {
     outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
     outline-offset: var(--atlas-focus-ring-offset);
   }
-  .atlas-card__title a:focus-visible { outline-color: transparent; }
-  .atlas-card:has(.atlas-card__title a):hover { background: var(--atlas-color-bg-hover); }
+  .atlas-card[data-interactive] :is(.atlas-card__title, .atlas-card__actions) :focus-visible { outline-color: transparent; }
+
+  /* Inverse card: emphasis on a dark surface in a light page (and the reverse in dark theme). */
+  .atlas-card[data-variant="inverse"] {
+    --_bg: var(--atlas-color-bg-inverse);
+    --_bd: var(--atlas-color-border-inverse);
+    color: var(--atlas-color-text-inverse);
+  }
+  .atlas-card[data-variant="inverse"] .atlas-card__title,
+  .atlas-card[data-variant="inverse"] .atlas-card__title :is(a, button) { color: var(--atlas-color-text-inverse); }
+  .atlas-card[data-variant="inverse"] .atlas-card__subtitle,
+  .atlas-card[data-variant="inverse"] .atlas-card__meta,
+  .atlas-card[data-variant="inverse"] .atlas-card__body { color: var(--atlas-color-text-inverse-secondary); }
+  .atlas-card[data-variant="inverse"][data-interactive]:hover { background: var(--atlas-color-bg-inverse-subtle); }
+  .atlas-card[data-variant="inverse"][data-interactive]:has(:is(.atlas-card__title, .atlas-card__actions) :focus-visible) {
+    outline-color: var(--atlas-color-border-focus-on-inverse);
+  }
 
   .atlas-card[data-orientation="horizontal"] { flex-direction: row; }
   .atlas-card[data-orientation="horizontal"] > .atlas-card__media { inline-size: 33%; max-inline-size: calc(var(--atlas-space-24) * 3); aspect-ratio: auto; }
@@ -12293,7 +12355,220 @@
 }
 
 /* ==========================================================================
-   126. Utilities
+   126. Component: filter-pills (Forms)
+   ========================================================================== */
+
+/* Atlas filter-pills. A single-select row of pills that filters a list. Each pill is a button with
+   aria-pressed; the count stays in the button label ("All (8)"). Distinct from filter-bar (removable
+   applied chips) and segmented-control (radio group for modes). data-size takes sm or md. */
+@layer atlas.components {
+  .atlas-filter-pills {
+    --_h: var(--atlas-density-control-height-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--atlas-density-gap-control);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .atlas-filter-pills[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); }
+  .atlas-filter-pills[data-size="md"] { --_h: var(--atlas-density-control-height-md); }
+
+  .atlas-filter-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--atlas-density-space-1);
+    box-sizing: border-box;
+    min-block-size: max(var(--_h), var(--atlas-size-min-target));
+    max-inline-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--atlas-density-control-padding-x);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border-radius: var(--atlas-radius-full);
+    background: var(--atlas-color-bg-surface);
+    color: var(--atlas-color-text-primary);
+    font: inherit;
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--atlas-motion-duration-quick) var(--atlas-easing-standard),
+      border-color var(--atlas-motion-duration-quick) var(--atlas-easing-standard),
+      color var(--atlas-motion-duration-quick) var(--atlas-easing-standard);
+  }
+  .atlas-filter-pills[data-size="sm"] .atlas-filter-pill { font-size: var(--atlas-text-caption-size); line-height: var(--atlas-text-caption-line-height); }
+  .atlas-filter-pills[data-size="md"] .atlas-filter-pill { font-size: var(--atlas-text-body-sm-size); line-height: var(--atlas-text-body-sm-line-height); }
+  .atlas-filter-pill:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); }
+  .atlas-filter-pill[aria-pressed="true"] {
+    background: var(--atlas-color-action-primary-bg);
+    border-color: var(--atlas-color-action-primary-bg);
+    color: var(--atlas-color-action-primary-text);
+  }
+  .atlas-filter-pill[aria-pressed="true"]:hover { background: var(--atlas-color-action-primary-bg-hover); border-color: var(--atlas-color-action-primary-bg-hover); }
+  .atlas-filter-pill:focus-visible { outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
+  .atlas-filter-pill:disabled { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); color: var(--atlas-color-text-disabled); cursor: not-allowed; }
+  .atlas-filter-pill__count { font-variant-numeric: tabular-nums; }
+  @media (pointer: coarse) { .atlas-filter-pill { min-block-size: var(--atlas-size-hit-target); } }
+  @media (prefers-reduced-motion: reduce) { .atlas-filter-pill { transition: none; } }
+}
+
+/* ==========================================================================
+   127. Component: choice-card (Forms)
+   ========================================================================== */
+
+/* Atlas choice-card. Selectable cards built on native radios inside a fieldset: one choice, native
+   arrow-key roving like segmented-control. The selected look comes from :checked on the input. */
+@layer atlas.components {
+  .atlas-choice-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--atlas-density-space-4);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .atlas-choice-group__legend {
+    grid-column: 1 / -1;
+    padding: 0;
+    margin-block-end: var(--atlas-density-space-1);
+    color: var(--atlas-color-text-primary);
+    font-size: var(--atlas-text-label-size);
+    line-height: var(--atlas-text-label-line-height);
+    letter-spacing: var(--atlas-text-label-tracking);
+  }
+  .atlas-choice-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--atlas-density-space-3);
+    box-sizing: border-box;
+    min-block-size: var(--atlas-size-min-target);
+    padding: var(--atlas-density-space-4);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border-radius: var(--atlas-radius-lg);
+    background: var(--atlas-color-bg-surface);
+    color: var(--atlas-color-text-primary);
+    cursor: pointer;
+    transition: background-color var(--atlas-motion-duration-quick) var(--atlas-easing-standard),
+      border-color var(--atlas-motion-duration-quick) var(--atlas-easing-standard);
+  }
+  .atlas-choice-card:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); }
+  .atlas-choice-card__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .atlas-choice-card__content { display: grid; gap: var(--atlas-density-space-1); flex: 1 1 auto; min-inline-size: 0; padding-inline-end: var(--atlas-density-space-6); }
+  .atlas-choice-card__badge {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--atlas-density-space-0-5);
+    padding-inline: var(--atlas-density-space-2);
+    border-radius: var(--atlas-radius-full);
+    background: var(--atlas-color-bg-brand-subtle);
+    color: var(--atlas-color-text-brand);
+    font-size: var(--atlas-text-caption-size);
+    line-height: var(--atlas-text-caption-line-height);
+  }
+  .atlas-choice-card__title {
+    color: inherit;
+    font-size: var(--atlas-text-label-lg-size);
+    line-height: var(--atlas-text-label-lg-line-height);
+    letter-spacing: var(--atlas-text-label-lg-tracking);
+  }
+  .atlas-choice-card__description {
+    color: var(--atlas-color-text-secondary);
+    font-size: var(--atlas-text-body-sm-size);
+    line-height: var(--atlas-text-body-sm-line-height);
+  }
+  /* Selected: tinted surface, thicker selected border and a check mark, so it is not colour alone. */
+  .atlas-choice-card:has(.atlas-choice-card__input:checked) {
+    background: var(--atlas-color-bg-selected);
+    border-color: var(--atlas-color-border-selected);
+    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-border-selected);
+  }
+  .atlas-choice-card::after {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--atlas-density-space-4);
+    inset-inline-end: var(--atlas-density-space-4);
+    inline-size: var(--atlas-size-icon-sm);
+    block-size: var(--atlas-size-icon-sm);
+    background: currentColor;
+    clip-path: polygon(14% 52%, 24% 42%, 42% 60%, 78% 22%, 88% 32%, 42% 80%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--atlas-motion-duration-quick) var(--atlas-easing-standard);
+  }
+  .atlas-choice-card:has(.atlas-choice-card__input:checked)::after { opacity: 1; }
+  .atlas-choice-card:has(.atlas-choice-card__input:focus-visible) {
+    outline: var(--atlas-focus-ring-width) solid var(--atlas-color-border-focus);
+    outline-offset: var(--atlas-focus-ring-offset);
+  }
+  .atlas-choice-card__input:focus-visible { outline-color: transparent; }
+  .atlas-choice-card:has(.atlas-choice-card__input:disabled) {
+    background: var(--atlas-color-bg-disabled);
+    border-color: var(--atlas-color-border-subtle);
+    color: var(--atlas-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .atlas-choice-card:has(.atlas-choice-card__input:disabled) .atlas-choice-card__description,
+  .atlas-choice-card:has(.atlas-choice-card__input:disabled) .atlas-choice-card__badge { color: var(--atlas-color-text-disabled); }
+  @media (pointer: coarse) { .atlas-choice-card { min-block-size: var(--atlas-size-hit-target); } }
+  @media (prefers-reduced-motion: reduce) {
+    .atlas-choice-card, .atlas-choice-card::after { transition: none; }
+  }
+}
+
+/* ==========================================================================
+   128. Component: copy-value (Data display and layout)
+   ========================================================================== */
+
+/* Atlas copy-value. A one-line monospace value (a DNS TXT record, a reference code) beside the existing
+   copy-button, which handles the copy, the confirmation and the live-region announcement. */
+@layer atlas.components {
+  .atlas-copy-value {
+    display: flex;
+    align-items: center;
+    gap: var(--atlas-density-gap-control);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding-block: var(--atlas-density-space-1);
+    padding-inline: var(--atlas-density-space-3);
+    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-radius: var(--atlas-radius-md);
+    background: var(--atlas-color-bg-surface-sunken);
+    color: var(--atlas-color-text-primary);
+  }
+  .atlas-copy-value__value {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    color: inherit;
+    font-family: var(--atlas-text-code-family);
+    font-size: var(--atlas-text-code-size);
+    line-height: var(--atlas-text-code-line-height);
+    letter-spacing: var(--atlas-text-code-tracking);
+    unicode-bidi: isolate;
+    scrollbar-width: thin;
+  }
+  .atlas-copy-value > .atlas-copy-button { flex: none; }
+}
+
+/* ==========================================================================
+   129. Utilities
    ========================================================================== */
 
 /* Atlas utilities. Token-backed helper classes. Prefer components and layout primitives first. */
@@ -12484,7 +12759,7 @@
 }
 
 /* ==========================================================================
-   127. Right-to-left (Arabic)
+   130. Right-to-left (Arabic)
    ========================================================================== */
 
 /* Atlas RTL. Components use logical properties, so this file only holds what logic cannot solve. */

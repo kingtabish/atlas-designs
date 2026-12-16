@@ -998,6 +998,23 @@ const cmpVersion = (a, b) => {
     }
   }
   warnings.push(`id references checked in examples: ${refChecked}`);
+  // A <dl> reads term then description: reject any example where a <dd> comes before its <dt>
+  // inside a definition list (the marketing pages wrote dd first 16 times).
+  let dlChecked = 0;
+  const checkDl = (where, html) => {
+    for (const m of String(html || '').matchAll(/<dl\b[^>]*>([\s\S]*?)<\/dl>/gi)) {
+      dlChecked += 1;
+      const tags = [...m[1].matchAll(/<(dt|dd)\b[^>]*>/gi)].map((x) => x[1].toLowerCase());
+      if (tags[0] === 'dd') fail(`${where}: a <dd> comes before its <dt> inside a <dl>. Write the <dt> first.`);
+    }
+  };
+  for (const sp of specs) for (const ex of sp.examples || []) checkDl(`${sp.name} example "${ex.title}"`, ex.html);
+  for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) {
+    for (const e of pg.examples || []) checkDl(`_core/atlas.data.js page "${pg.id}" example "${e.title}"`, e.html);
+  }
+  for (const pair of G.codeDoDont || []) { checkDl(`_core/atlas.data.js do and don't "${pair.title}" (do)`, pair.do); checkDl(`_core/atlas.data.js do and don't "${pair.title}" (don't)`, pair.dont); }
+  for (const tree of G.decisions || []) for (const step of tree.steps || []) checkDl(`_core/atlas.data.js decision "${tree.id}" step`, step.code);
+  warnings.push(`definition lists checked: ${dlChecked}`);
   // A spec's `since` has to name a release that exists, and every spec has to carry a second example:
   // the bar the owner set for "ready".
   const releases = D.releases || [];
@@ -1072,10 +1089,10 @@ write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 
 
 if (!errors.length && !CHECK) {
   for (const f of fs.readdirSync(CORE)) {
-    // The twins carry the same rule as the pack: only the current version keeps its copy.
-    if (/^components(-figma)?-\d+\.md$/.test(f) && f !== `components-${version}.md` && f !== `components-figma-${version}.md`) {
+    // The components-only downloads are retired: one pack, one kit. Clear any copy left behind.
+    if (/^components.*\.md$/.test(f)) {
       fs.rmSync(path.join(CORE, f));
-      warnings.push('removed a superseded twin: _core/' + f);
+      warnings.push('removed a retired components-only file: _core/' + f);
     }
     const keep = `atlas-${version}.md`;
     if (/^atlas-[\d.]+\.md$/.test(f) && f !== keep) {
@@ -1673,75 +1690,6 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const packText = tidy(pack());
   out[`_core/atlas-${version}.md`] = packText;
   out['_core/atlas.md'] = packText;
-
-  // Components only: the stylesheet, the script and this file are what a coding tool needs to build
-  // screens. No tokens reference, no guides, no templates, a smaller door than the whole pack.
-  const compOnly = () => {
-    const comps = D.specs.filter((x) => x.type === 'component');
-    const lines = [
-      `# Atlas Designs components, v${version}`,
-      '',
-      'The component layer on its own: every component, what it is for, the markup to paste and the',
-      'classes it owns. Include `_core/atlas.css` and `_core/atlas.js` beside it and the components work.',
-      'Tokens, guides and templates are in the full pack (`atlas.md`).',
-      '',
-      'Every example below is real markup that ships in the docs, not a sketch: paste it and it renders.',
-      '',
-      'Rules',
-      '',
-      '1. Link `_core/atlas.css` then `_custom/custom.css`, and load `_core/atlas.js`, exactly as above. Never copy, inline or re-declare the stylesheet, and never define a --atlas-* variable yourself.',
-      '2. Every atlas-* class you write must appear in this file or in the Class index at the end. If something you need has no entry, say so and compose from the layout primitives; never invent a class (atlas-input, atlas-hero, atlas-section and atlas-page-head do not exist).',
-      '3. Copy the markup exactly; change text, values, ids and href only. Variants are data-* attributes with the listed values only. Drop preview-only inline styles and add none of your own.',
-      '4. Custom CSS only in `_custom/custom.css`, semantic tokens only, no hex value, no !important, never restyling a component class.',
-      '5. Every page: doctype, lang and dir, one h1, landmarks, a skip link, headings in order, a label on every field, no control under 24px; in a dl, dt comes before dd.',
-      '6. Before returning, check: no <style> block, the asset links present, every atlas- class in the index, no hex or rgb() colours, no --atlas- variable in :root, no inline style on a component.',
-      '',
-    ];
-    for (const c of comps) {
-      lines.push(`## ${c.name}`, '', c.description || '', '');
-      if (c.anatomy && c.anatomy.length) {
-        lines.push('Parts:', '');
-        for (const a of c.anatomy) lines.push(`- \`${a.selector}\`${a.el ? ' (' + a.el + ')' : ''}${a.required ? '' : ', optional'}${a.part ? ' — ' + a.part : ''}`);
-        lines.push('');
-      }
-      const ex = (c.examples || [])[0];
-      if (ex) {
-        lines.push(`Example: ${ex.title}`, '', '```html', String(ex.html).trim(), '```', '');
-      }
-    }
-    lines.push('## Class index', '', 'Every `atlas-` class that exists in the stylesheet, sorted. A class outside this list does not exist.', '', '```', [...new Set([...css.matchAll(/\.(atlas-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort().join(' '), '```', '');
-    return lines.join('\n');
-  };
-  const compText = tidy(compOnly());
-  out['_core/components.md'] = compText;
-  // The versioned twin, so a file someone downloaded can be traced; the plain name is the one
-  // a shared link always gets, and both carry the version on their first line.
-  out[`_core/components-${version}.md`] = compText;
-
-  // Figma takes an instruction file of 65,536 characters or fewer, so this is the same component
-  // reference cut to fit: class names, parts and the smallest working snippet, no long examples.
-  const compFigma = () => {
-    const head = [
-      `# Atlas components, v${version}`,
-      '',
-      'Paste `_core/atlas.css` and `_core/atlas.js` beside this. Each component lists its root class,',
-      'the classes it owns and a minimal markup skeleton. Full examples are in `components.md`.',
-      'Rules: link `_core/atlas.css` then `_custom/custom.css` and load `_core/atlas.js`; never copy or re-declare the stylesheet or a --atlas-* token; write only atlas-* classes that appear here, never atlas-input, atlas-hero, atlas-section or atlas-page-head; copy markup exactly, variants by data-* value only; no inline styles, no hex colours.',
-      '',
-    ].join('\n');
-    const body = D.specs.filter((x) => x.type === 'component').map((c) => {
-      const cls = (c.anatomy || []).map((a) => a.selector).join(', ');
-      const ex = (c.examples || [])[0];
-      let snippet = ex ? String(ex.html).replace(/\n\s*/g, ' ').trim() : '';
-      if (snippet.length > 400) snippet = snippet.slice(0, 397).replace(/<[^>]*$/, '') + '...';
-      return `- **${c.name}** (${cls}) ${String(c.description || '').split('. ')[0]}.\n  ${snippet}`;
-    }).join('\n');
-    return head + '\n' + body;
-  };
-  const cut = compFigma();
-  const figText = cut.length > 65000 ? cut.slice(0, 64900) + '\n\n(cut to fit Figma)' : cut;
-  out[`_core/components-figma-${version}.md`] = figText;
-  out['_core/components-figma.md'] = figText;
 
   // the same, split for people
   const L2 = { index: '../../index.html' };
