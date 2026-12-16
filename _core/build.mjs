@@ -1604,13 +1604,14 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '</html>',
     ].join('\n');
     const rules = [
-      '1. Build with a component from the list below before inventing anything. Arrange it with the layout primitives in the Data display and layout group.',
-      '2. Never invent a class, a `data-*` attribute or a token. A name that is not in this file does not exist.',
-      '3. In custom CSS use semantic tokens only (`var(--atlas-...)` as listed under Tokens), never a primitive and never a hex value.',
-      '4. Variants are `data-*` attributes. State is ARIA or native: `aria-expanded`, `aria-current`, `aria-busy`, `aria-disabled`, `disabled`.',
-      '5. Every page: one `h1`, header, main and footer landmarks, a skip link, a label on every field, and no target under 24px.',
-      '6. Copy the markup exactly and change only text, values and ids. Do not restyle a component with custom CSS.',
-      '7. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events. An inline `style` in an example sizes the preview only; drop it when you copy.',
+      '1. Load the system, never restate it. The page links `_core/atlas.css`, then `_custom/custom.css`, then `_core/atlas.js`, exactly as under The page above. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
+      '2. Only names in this file. Every atlas-* class, data-* attribute, attribute value and --atlas-* token you write must appear in this file. The Class index at the end lists every class that exists. If the thing you need has no entry, say so in one line and compose from the layout primitives; never invent a name. Names that do not exist include atlas-input, atlas-hero, atlas-section and atlas-page-head: the real ones are atlas-text-field, atlas-page-header and the layout primitives.',
+      '3. Copy the markup exactly. Change text, values, ids and href only. Keep every wrapper, role, aria-* attribute and class. Drop a style that sizes a preview in an example; never add your own inline style.',
+      '4. Variants are data-* attributes with the exact values listed. State is ARIA or native: aria-expanded, aria-current, aria-busy, aria-disabled, disabled. No other variant values.',
+      '5. Custom CSS goes in _custom/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
+      '6. Every page: doctype, lang and dir, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
+      '7. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
+      '8. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; every atlas- class matches the Class index; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
     ];
     return [
       `${GEN2}# Atlas Designs ${version}: import pack`,
@@ -1655,6 +1656,15 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '',
       templates.map(comp).join('\n\n'),
       '',
+      '## Class index',
+      '',
+      'Every `atlas-` class that exists in the stylesheet, sorted. A class outside this list does not exist; check your output against it before returning.',
+      '',
+      '```',
+      [...new Set([...css.matchAll(/\.(atlas-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort().join(' '),
+      '```',
+      '',
+      '',
     ].join('\n');
   };
 
@@ -1677,6 +1687,15 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '',
       'Every example below is real markup that ships in the docs, not a sketch: paste it and it renders.',
       '',
+      'Rules',
+      '',
+      '1. Link `_core/atlas.css` then `_custom/custom.css`, and load `_core/atlas.js`, exactly as above. Never copy, inline or re-declare the stylesheet, and never define a --atlas-* variable yourself.',
+      '2. Every atlas-* class you write must appear in this file or in the Class index at the end. If something you need has no entry, say so and compose from the layout primitives; never invent a class (atlas-input, atlas-hero, atlas-section and atlas-page-head do not exist).',
+      '3. Copy the markup exactly; change text, values, ids and href only. Variants are data-* attributes with the listed values only. Drop preview-only inline styles and add none of your own.',
+      '4. Custom CSS only in `_custom/custom.css`, semantic tokens only, no hex value, no !important, never restyling a component class.',
+      '5. Every page: doctype, lang and dir, one h1, landmarks, a skip link, headings in order, a label on every field, no control under 24px; in a dl, dt comes before dd.',
+      '6. Before returning, check: no <style> block, the asset links present, every atlas- class in the index, no hex or rgb() colours, no --atlas- variable in :root, no inline style on a component.',
+      '',
     ];
     for (const c of comps) {
       lines.push(`## ${c.name}`, '', c.description || '', '');
@@ -1690,6 +1709,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
         lines.push(`Example: ${ex.title}`, '', '```html', String(ex.html).trim(), '```', '');
       }
     }
+    lines.push('## Class index', '', 'Every `atlas-` class that exists in the stylesheet, sorted. A class outside this list does not exist.', '', '```', [...new Set([...css.matchAll(/\.(atlas-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort().join(' '), '```', '');
     return lines.join('\n');
   };
   const compText = tidy(compOnly());
@@ -1706,6 +1726,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '',
       'Paste `_core/atlas.css` and `_core/atlas.js` beside this. Each component lists its root class,',
       'the classes it owns and a minimal markup skeleton. Full examples are in `components.md`.',
+      'Rules: link `_core/atlas.css` then `_custom/custom.css` and load `_core/atlas.js`; never copy or re-declare the stylesheet or a --atlas-* token; write only atlas-* classes that appear here, never atlas-input, atlas-hero, atlas-section or atlas-page-head; copy markup exactly, variants by data-* value only; no inline styles, no hex colours.',
       '',
     ].join('\n');
     const body = D.specs.filter((x) => x.type === 'component').map((c) => {

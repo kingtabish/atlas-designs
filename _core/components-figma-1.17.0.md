@@ -2,6 +2,7 @@
 
 Paste `_core/atlas.css` and `_core/atlas.js` beside this. Each component lists its root class,
 the classes it owns and a minimal markup skeleton. Full examples are in `components.md`.
+Rules: link `_core/atlas.css` then `_custom/custom.css` and load `_core/atlas.js`; never copy or re-declare the stylesheet or a --atlas-* token; write only atlas-* classes that appear here, never atlas-input, atlas-hero, atlas-section or atlas-page-head; copy markup exactly, variants by data-* value only; no inline styles, no hex colours.
 
 - **show-more** (.atlas-show-more, .atlas-show-more__summary, .atlas-show-more__excerpt, .atlas-show-more__label, .atlas-show-more__more) A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script..
   <details class="atlas-show-more"> <summary class="atlas-show-more__summary"> <span class="atlas-show-more__excerpt">A scheduled transfer moves money on a date you choose, repeating until you stop it.</span> <span class="atlas-show-more__label"><span class="atlas-show-more__label-closed">Show more</span><span class="atlas-show-more__label-open">Show less</span></span> </summary> ...

@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.18.0 — 16 Dec 2026
+
+The import pack, components.md and the Figma file got strict: screens must load atlas.css and atlas.js and never restate them, only names that exist may be written, and the pack ends with a class index of every atlas- class so an output can be checked against it. A checklist tells the tool what to verify before it answers.
+
 ## 1.17.0 — 16 Dec 2026
 
 The seven defects he sent back from 1.15.0’s templates, closed. Layout: an anchor inside a cluster no longer loses its button height to the documentation stylesheet (an anchor button and a real button both measure 40px), and a field inside a grid no longer takes the sibling margin, so the first row of a form lines up (label tops 591/607/607/607 became 575/575/575/575 at 1280px) with the error sorted after the helper instead of above the control. Copy: the error and result pages are cut to four lines and the actions, with no paragraph anywhere. Statement: the table’s own sortable headers on date, amount and balance with aria-sort and data-atlas-sort-value, the currency rule applied both ways — “Amount (AED)” with bare numbers where the column holds one currency, and a separate ISO column with a fourth mixed-currency example. Footer: the navigation columns are gone, the legal and regulatory block and its heading stay, the bar carries the copyright, the disclaimer and the four legal links, Saudi Arabia joins the UAE and India, and the year is written at render time by the new shared helper, so 01/Jan needs no release. Accounts: the balance’s mask gains three settings as a segmented control — dots, bullets and tap to reveal — on the existing amount component, documented as the convention. Transfer: the helper text under its control was measured rather than assumed (5px under the control in both examples). 125 specifications, no new component, no new token.
