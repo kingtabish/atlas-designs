@@ -111,7 +111,7 @@
    }
   },
   "brand": {
-   "$description": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
+   "$description": "Primary colour palette of the Conventional (default) brand: the action colour, primary buttons, links and focus. Steps 50 to 950, base 700.",
    "50": {
     "$type": "color",
     "$value": "#f0f8ff",
@@ -214,7 +214,7 @@
    "$palette": "Conventional"
   },
   "accent": {
-   "$description": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
+   "$description": "Secondary colour palette of the Conventional (default) brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
    "50": {
     "$type": "color",
     "$value": "#f2f7ff",
@@ -317,7 +317,7 @@
    "$palette": "Conventional"
   },
   "jade": {
-   "$description": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand.",
+   "$description": "Primary colour palette of the Islamic brand (Brand 2): jade green actions. Same steps and lightness spacing as Brand.",
    "50": {
     "$type": "color",
     "$value": "#f0f9f4",
@@ -420,7 +420,7 @@
    "$palette": "Islamic"
   },
   "gold": {
-   "$description": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Neutral text as a navigation surface.",
+   "$description": "Secondary colour palette of the Islamic brand (Brand 2): gold structure and navigation. Same steps and lightness spacing as Accent.",
    "50": {
     "$type": "color",
     "$value": "#faf6ee",
@@ -661,7 +661,7 @@
    }
   },
   "error": {
-   "$description": "Error. Mars, rust red.",
+   "$description": "Error. Rust red.",
    "100": {
     "$type": "color",
     "$value": "#ffddd9",
@@ -745,7 +745,7 @@
    }
   },
   "success": {
-   "$description": "Success. Terra, the green of land.",
+   "$description": "Success. Green.",
    "100": {
     "$type": "color",
     "$value": "#d5eeda",
@@ -829,7 +829,7 @@
    }
   },
   "warning": {
-   "$description": "Warning. Jupiter, amber and tan bands.",
+   "$description": "Warning. Amber and tan.",
    "100": {
     "$type": "color",
     "$value": "#ffebd6",
@@ -913,7 +913,7 @@
    }
   },
   "info": {
-   "$description": "Info. Uranus, ice cyan.",
+   "$description": "Info. Ice cyan.",
    "100": {
     "$type": "color",
     "$value": "#d0ecf1",

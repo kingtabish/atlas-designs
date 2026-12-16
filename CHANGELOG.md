@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.27.0 — 16 Dec 2026
+
+The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _custom/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs.
+
 ## 1.26.0 — 16 Dec 2026
 
 The first of the 2.1.0 foundations: two new templates and five new validated JSON catalogues. template-approvals: the maker and checker approval queue with status filters and counts, rows carrying reference, beneficiary, amount, maker, date and status, search, pagination and an empty state; the detail view at stage N of M with what remains in the corporate payment approval workflow, and approve or reject with a reason and a one-time code signature, including the reject confirmation and an Arabic right-to-left example. template-workflow-history: the stage timeline of one payment with actor, time, decision and comment at each step, who holds it now, what remains, a closed rejection and an Arabic example. New directory data, each checked by the build for shape, unique ids and markets that exist in the regional profiles: documents.json (8 document types), deposits.json (6 deposit products), limits.json (16 limit rows), personas.json (6 personas) and workflows.json (the corporate payment approval workflow with states, transitions, roles, stages and SLAs). 145 specifications: 122 components, 2 foundations and 21 templates.

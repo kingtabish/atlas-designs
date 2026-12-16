@@ -8287,15 +8287,15 @@ window.ATLAS_DATA = {
  "scaleDesc": {
   "white": "Pure white.",
   "black": "Pure black.",
-  "brand": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
-  "accent": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
-  "jade": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand.",
-  "gold": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Neutral text as a navigation surface.",
+  "brand": "Primary colour palette of the Conventional (default) brand: the action colour, primary buttons, links and focus. Steps 50 to 950, base 700.",
+  "accent": "Secondary colour palette of the Conventional (default) brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
+  "jade": "Primary colour palette of the Islamic brand (Brand 2): jade green actions. Same steps and lightness spacing as Brand.",
+  "gold": "Secondary colour palette of the Islamic brand (Brand 2): gold structure and navigation. Same steps and lightness spacing as Accent.",
   "neutral": "Neutral. Grey for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
-  "error": "Error. Mars, rust red.",
-  "success": "Success. Terra, the green of land.",
-  "warning": "Warning. Jupiter, amber and tan bands.",
-  "info": "Info. Uranus, ice cyan."
+  "error": "Error. Rust red.",
+  "success": "Success. Green.",
+  "warning": "Warning. Amber and tan.",
+  "info": "Info. Ice cyan."
  },
  "groups": [
   [
@@ -8353,7 +8353,7 @@ window.ATLAS_DATA = {
      "name": "Primitive tokens",
      "source": "_core/primitives.json",
      "count": "primitiveTokens",
-     "what": "Raw values with no meaning: the Solar System palette, the 4px space scale, type sizes, radii, durations and easings.",
+     "what": "Raw values with no meaning: the colour palettes, the 4px space scale, type sizes, radii, durations and easings.",
      "rule": "Reference only. Product code never uses them; brands swap the brand and accent scales here."
     },
     {
@@ -8857,7 +8857,7 @@ window.ATLAS_DATA = {
   ],
   "brand": {
    "character": "Calm, precise product UI for finance and business software. Light surfaces, or near-black in dark mode; one confident blue for actions; a deep navy for navigation; quiet grey borders; generous whitespace.",
-   "palette": "Conventional is the default palette: brand is the action colour (primary buttons, links, focus) and accent is structure (navigation, headers, dark brand surfaces). Brand 2, Islamic banking, swaps them for jade green actions and gold structure, held to the same contrast floors. Neutral is the grey for text, surfaces and borders. Mars is error, Terra success, Jupiter warning, Uranus info. Chart colours are the eight planets plus the Sun, the Moon and Pluto (11). Jade and gold are the two families not named after a body, and their green and gold are the brand, never a status colour.",
+   "palette": "Two brands ship. Conventional, the default: Brand is its primary colour palette (actions, links, focus) and Accent its secondary (structure and navigation, headers, dark brand surfaces). Islamic, Brand 2: Jade is the primary palette and Gold the secondary, held to the same contrast floors. Neutral is the grey for text, surfaces and borders; error, success, warning and info are the status colours; chart colours are eleven data-visualisation tones. A brand of your own is a name, a primary colour and optionally a secondary one, stored as JSON in _custom/brands.json.",
    "writing": [
     "Sentence case everywhere: \"Save changes\", not \"Save Changes\".",
     "Speak to the user as \"you\": \"Your session ends in five minutes.\"",
@@ -41154,6 +41154,11 @@ window.ATLAS_DATA = {
    "version": "1.26.0",
    "date": "2026-12-16",
    "summary": "The first of the 2.1.0 foundations: two new templates and five new validated JSON catalogues. template-approvals: the maker and checker approval queue with status filters and counts, rows carrying reference, beneficiary, amount, maker, date and status, search, pagination and an empty state; the detail view at stage N of M with what remains in the corporate payment approval workflow, and approve or reject with a reason and a one-time code signature, including the reject confirmation and an Arabic right-to-left example. template-workflow-history: the stage timeline of one payment with actor, time, decision and comment at each step, who holds it now, what remains, a closed rejection and an Arabic example. New directory data, each checked by the build for shape, unique ids and markets that exist in the regional profiles: documents.json (8 document types), deposits.json (6 deposit products), limits.json (16 limit rows), personas.json (6 personas) and workflows.json (the corporate payment approval workflow with states, transitions, roles, stages and SLAs). 145 specifications: 122 components, 2 foundations and 21 templates."
+  },
+  {
+   "version": "1.27.0",
+   "date": "2026-12-16",
+   "summary": "The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _custom/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs."
   }
  ],
  "colorPalettes": {

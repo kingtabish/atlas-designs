@@ -1705,7 +1705,7 @@ ${kb.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${cell(s.keyboard.map((
 
   S.brand = () => {
     const B = G.brand;
-    return `**Solar System palette.** ${B.palette}
+    return `**Brand palettes.** ${B.palette}
 
 **Writing.**
 ${B.writing.map((w) => `- ${w}`).join('\n')}
