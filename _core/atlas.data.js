@@ -7352,8 +7352,8 @@ window.ATLAS_DATA = {
    },
    {
     "classes": "atlas-grid",
-    "attributes": "data-cols 2, 3, 4; data-gap",
-    "what": "Responsive grid."
+    "attributes": "data-cols 1, 2, 3, 4, 6, 8, 12; data-gap",
+    "what": "Responsive grid: auto-fit columns, or fixed columns from 1 to 12."
    },
    {
     "classes": "atlas-sidebar-layout, atlas-switcher, atlas-center, atlas-cover, atlas-frame, atlas-box",
@@ -7377,8 +7377,8 @@ window.ATLAS_DATA = {
    },
    {
     "classes": "atlas-grid children",
-    "attributes": "data-span 2, full; data-row-span 2; grid data-flow=\"dense\", data-rows=\"equal\"",
-    "what": "Span columns or rows and pack small items into gaps."
+    "attributes": "data-span 2–12, full; data-row-span 2; grid data-flow=\"dense\", data-rows=\"equal\"",
+    "what": "Span columns or rows and pack small items into gaps; a span wider than the row folds to full width."
    },
    {
     "classes": "atlas-sr-only",
@@ -27320,7 +27320,7 @@ window.ATLAS_DATA = {
    "type": "foundation",
    "cssSection": "Layout primitives",
    "jsEnhancer": null,
-   "description": "Intrinsic layout primitives: container, stack, cluster, grid, sidebar-layout, switcher, cover, center, frame, box and section. Spacing via data-gap / data-pad; section bands via data-surface.",
+   "description": "Intrinsic layout primitives: container, stack, cluster, grid, sidebar-layout, switcher, cover, center, frame, box and section. Spacing via data-gap / data-pad; section bands via data-surface. The grid auto-fits columns from --atlas-grid-min, or fixes 1, 2, 3, 4, 6, 8 or 12 columns with data-cols and spans them with data-span.",
    "native": "div",
    "js": "none",
    "anatomy": [
@@ -27342,6 +27342,11 @@ window.ATLAS_DATA = {
     {
      "part": "grid",
      "selector": ".atlas-grid",
+     "required": false
+    },
+    {
+     "part": "grid-item",
+     "selector": ".atlas-grid > *",
      "required": false
     },
     {
@@ -27429,7 +27434,24 @@ window.ATLAS_DATA = {
      "1",
      "2",
      "3",
-     "4"
+     "4",
+     "6",
+     "8",
+     "12"
+    ],
+    "data-span": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "full"
     ],
     "data-size": [
      "sm",
@@ -27509,11 +27531,15 @@ window.ATLAS_DATA = {
     "attributes": [
      "data-align",
      "data-cols",
+     "data-flow",
      "data-gap",
      "data-justify",
      "data-pad",
+     "data-row-span",
+     "data-rows",
      "data-side",
      "data-size",
+     "data-span",
      "data-surface"
     ],
     "cssHooks": [
@@ -27528,10 +27554,13 @@ window.ATLAS_DATA = {
    "doDont": {
     "do": [
      "Set spacing with data-gap, not margins on children",
-     "Nest a stack inside a cluster, not the reverse, for form rows"
+     "Nest a stack inside a cluster, not the reverse, for form rows",
+     "Use data-cols=\"12\" with data-span=\"8\" and data-span=\"4\" for a dashboard row, and data-cols=\"8\" with spans of 5 and 3 for a main column beside a side panel",
+     "Choose a span within the grid's column count at every width: 12 columns fold to 6 at tablet and 2 on a phone, 8 to 4 and 2, 6 to 3 and 2"
     ],
     "dont": [
-     "Use for visual order that differs from DOM order"
+     "Use for visual order that differs from DOM order",
+     "Put data-span on a child of an auto-fit grid: without a fixed data-cols count there is no track count to span against"
     ]
    },
    "related": [
@@ -27541,13 +27570,16 @@ window.ATLAS_DATA = {
     "usageHints": [
      "Prefer layout primitives over custom flex/grid CSS",
      "data-gap takes a space-token step",
-     "grid auto-fits columns of --atlas-grid-min",
+     "grid auto-fits columns of --atlas-grid-min when data-cols is absent",
+     "data-cols fixes 1, 2, 3, 4, 6, 8 or 12 columns: 1–4 stack to one column below tablet; 6, 8 and 12 are 2 on a phone, 3, 4 and 6 at tablet and 6, 8 and 12 from desktop",
+     "a child spans columns with data-span 2 through 12 or full; a span wider than the row at a breakpoint folds to the full row",
      "section uses data-surface=\"subtle\" or \"inverse\" for a full-bleed band; put .atlas-container inside it"
     ],
     "whenToUse": "Arrange components without bespoke CSS.",
     "whenNotToUse": "Components that already arrange their own parts (cards, tables, forms): use them as they are.",
     "commonMistakes": [
-     "Fixed pixel widths on children"
+     "Fixed pixel widths on children",
+     "Spans on an auto-fit grid with no data-cols count"
     ]
    },
    "examples": [
@@ -27592,6 +27624,14 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-grid\" data-cols=\"4\" data-flow=\"dense\" data-gap=\"3\">\n  <div class=\"atlas-box ds-box\" data-span=\"2\">Balance (span 2)</div>\n  <div class=\"atlas-box ds-box\" data-row-span=\"2\">Alerts (2 rows)</div>\n  <div class=\"atlas-box ds-box\">Cards</div>\n  <div class=\"atlas-box ds-box\">Loans</div>\n  <div class=\"atlas-box ds-box\">Deposits</div>\n  <div class=\"atlas-box ds-box\" data-span=\"full\">Recent transactions (full width)</div>\n</div>"
     },
     {
+     "title": "Grid: 12 columns (data-cols=\"12\") with spans for a banking dashboard row",
+     "html": "<div class=\"atlas-grid\" data-cols=\"12\" data-gap=\"4\">\n  <section class=\"atlas-card\" data-span=\"8\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Spending this month</h3><p class=\"atlas-card__subtitle\">1–16 Dec 2026 · AED</p></div>\n    <div class=\"atlas-card__body\">\n      <p class=\"atlas-type-h4\">14,280.50</p>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Groceries, utilities, travel and three card payments, up to 16 Dec 2026.</p>\n    </div>\n  </section>\n  <section class=\"atlas-card\" data-span=\"4\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Available balance</h3><p class=\"atlas-card__subtitle\">Current account ···· 4821</p></div>\n    <div class=\"atlas-card__body\">\n      <p class=\"atlas-type-h4\">48,200.00</p>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Next statement 31 Dec 2026</p>\n    </div>\n  </section>\n  <div class=\"atlas-card\" data-span=\"3\"><div class=\"atlas-card__body\"><p class=\"atlas-type-caption atlas-color-secondary\">Groceries</p><p class=\"atlas-type-h5\">2,140.00</p></div></div>\n  <div class=\"atlas-card\" data-span=\"3\"><div class=\"atlas-card__body\"><p class=\"atlas-type-caption atlas-color-secondary\">Utilities</p><p class=\"atlas-type-h5\">860.50</p></div></div>\n  <div class=\"atlas-card\" data-span=\"3\"><div class=\"atlas-card__body\"><p class=\"atlas-type-caption atlas-color-secondary\">Travel</p><p class=\"atlas-type-h5\">3,450.00</p></div></div>\n  <div class=\"atlas-card\" data-span=\"3\"><div class=\"atlas-card__body\"><p class=\"atlas-type-caption atlas-color-secondary\">Card payments</p><p class=\"atlas-type-h5\">7,830.00</p></div></div>\n</div>"
+    },
+    {
+     "title": "Grid: 8 columns (data-cols=\"8\") for an approval queue beside a limit",
+     "html": "<div class=\"atlas-grid\" data-cols=\"8\" data-gap=\"4\">\n  <section class=\"atlas-card\" data-span=\"5\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Payments to approve</h3><p class=\"atlas-card__subtitle\">Awaiting checker · 2 items</p></div>\n    <div class=\"atlas-card__body\">\n      <ul class=\"atlas-list\" role=\"list\" data-variant=\"divided\">\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Gulf Freight Trading LLC</span><span class=\"atlas-list__meta\">PAY-2026-0418 · 17 Dec 2026</span></span><span class=\"atlas-list__end\"><bdi>48,500.00 AED</bdi></span></li>\n        <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Al Noor Medical Supplies</span><span class=\"atlas-list__meta\">PAY-2026-0419 · 18 Dec 2026</span></span><span class=\"atlas-list__end\"><bdi>12,300.00 AED</bdi></span></li>\n      </ul>\n    </div>\n  </section>\n  <section class=\"atlas-card\" data-span=\"3\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Daily transfer limit</h3><p class=\"atlas-card__subtitle\">Business current account ···· 4821</p></div>\n    <div class=\"atlas-card__body\">\n      <p class=\"atlas-type-h4\">25,700.00 <span class=\"atlas-type-body-sm atlas-color-secondary\">of 150,000.00 left</span></p>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Resets at midnight Gulf Standard Time.</p>\n    </div>\n  </section>\n</div>"
+    },
+    {
      "title": "Section: head, title, description and banded surfaces",
      "html": "<div class=\"atlas-stack\" data-gap=\"0\">\n  <section class=\"atlas-section\" aria-labelledby=\"lay-sec-1\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-1\">Built for everyday banking</h2>\n        <p class=\"atlas-section__desc\">Every section carries its own head, so the title and its description line up the same way across a page.</p>\n      </div>\n      <p class=\"atlas-type-body\">Content goes in the container under the head.</p>\n    </div>\n  </section>\n  <section class=\"atlas-section\" data-surface=\"subtle\" aria-labelledby=\"lay-sec-2\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-2\">A subtle band</h2>\n        <p class=\"atlas-section__desc\">data-surface=\"subtle\" separates neighbouring sections without a heavy rule.</p>\n      </div>\n    </div>\n  </section>\n  <section class=\"atlas-section\" data-surface=\"inverse\" aria-labelledby=\"lay-sec-3\">\n    <div class=\"atlas-container\">\n      <div class=\"atlas-section__head\">\n        <h2 class=\"atlas-section__title\" id=\"lay-sec-3\">An inverse band</h2>\n        <p class=\"atlas-section__desc\">Text and links switch to inverse tokens automatically.</p>\n      </div>\n      <p class=\"atlas-type-body\"><a href=\"#lay-more\">Learn more</a></p>\n    </div>\n  </section>\n</div>"
     },
@@ -27610,8 +27650,12 @@ window.ATLAS_DATA = {
      "how": ".atlas-grid[data-cols=\"1\"]: one field per line, whatever the container is wide, which auto-fit cannot promise"
     },
     {
-     "name": "one column at every width",
-     "how": ".atlas-grid[data-cols=\"1\"]: one field per line, whatever the container is wide, which auto-fit cannot promise"
+     "name": "twelve, eight and six columns",
+     "how": ".atlas-grid[data-cols=\"12\"] is 12 columns from 64rem, 6 from 48rem and 2 below; 8 is 8, 4 and 2; 6 is 6, 3 and 2"
+    },
+    {
+     "name": "column spans",
+     "how": ".atlas-grid > [data-span] spans 2 to 12 columns or full; below 48rem wide spans take the full row, and at tablet a span wider than the row does the same"
     }
    ],
    "sizes": [
@@ -38984,6 +39028,11 @@ window.ATLAS_DATA = {
    "version": "1.29.0",
    "date": "2026-12-16",
    "summary": "A Canvas at #canvas: a searchable component palette and layout blocks (Stack, Cluster, Grid, Box, Card, Section) on a Desktop, Tablet or Mobile device frame, drag-and-drop nesting with a drop line, an outline tree, an inspector for gap, columns, padding, surface, justify, align and variant plus move up, move down, duplicate and delete, template seeding from every template example, and a Code panel that exports the full page with the pack’s skeleton and checks every atlas class."
+  },
+  {
+   "version": "1.30.0",
+   "date": "2026-12-16",
+   "summary": "The layout grid gains Tailwind-style 12, 8 and 6 columns: data-cols now accepts 6, 8 and 12 beside 1–4, with 12 folding to 6 at tablet and 2 on a phone, 8 to 4 and 2 and 6 to 3 and 2, and grid children span columns with data-span 2 through 12 or full, falling to the full row whenever a span is wider than the row. Two new layout examples show a 12-column banking dashboard row and an 8-column approval queue beside a limit. The Canvas gains a Grid lines toggle that overlays 12, 8 or 4 column guides with 16px gutters and 16 or 24px page margins on Desktop, Tablet and Mobile, kept out of the exported markup."
   }
  ],
  "colorPalettes": {

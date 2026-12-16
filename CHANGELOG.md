@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.30.0 — 16 Dec 2026
+
+The layout grid gains Tailwind-style 12, 8 and 6 columns: data-cols now accepts 6, 8 and 12 beside 1–4, with 12 folding to 6 at tablet and 2 on a phone, 8 to 4 and 2 and 6 to 3 and 2, and grid children span columns with data-span 2 through 12 or full, falling to the full row whenever a span is wider than the row. Two new layout examples show a 12-column banking dashboard row and an 8-column approval queue beside a limit. The Canvas gains a Grid lines toggle that overlays 12, 8 or 4 column guides with 16px gutters and 16 or 24px page margins on Desktop, Tablet and Mobile, kept out of the exported markup.
+
 ## 1.29.0 — 16 Dec 2026
 
 A Canvas at #canvas: a searchable component palette and layout blocks (Stack, Cluster, Grid, Box, Card, Section) on a Desktop, Tablet or Mobile device frame, drag-and-drop nesting with a drop line, an outline tree, an inspector for gap, columns, padding, surface, justify, align and variant plus move up, move down, duplicate and delete, template seeding from every template example, and a Code panel that exports the full page with the pack’s skeleton and checks every atlas class.

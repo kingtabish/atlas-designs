@@ -82,6 +82,18 @@ for (const engine of engines) {
   const navLink = await page.evaluate(() => [...document.querySelectorAll('a[href="#canvas"]')].length);
   check(navLink >= 2, 'canvas is not linked from both the top bar and the sidebar', fails);
 
+  // 0. Grid overlay: on by default, 12 columns on desktop, 16px gutters, 24px margins, pointer events off
+  const grid0 = await page.evaluate(() => {
+    const g = document.getElementById('cv-grid'); if (!g) return null;
+    const cs = getComputedStyle(g);
+    return { hidden: g.hidden, cols: g.getAttribute('data-cols'), gap: g.getAttribute('data-gap'), margin: g.getAttribute('data-margin'), n: g.children.length, pe: cs.pointerEvents, z: Number(cs.zIndex) };
+  });
+  check(!!grid0 && !grid0.hidden, 'grid overlay is missing or hidden by default', fails);
+  check(grid0 && grid0.cols === '12' && grid0.n === 12, `desktop grid overlay has ${grid0 && grid0.n} columns, expected 12`, fails);
+  check(grid0 && grid0.gap === '16' && grid0.margin === '24', `desktop grid overlay gap/margin is ${grid0 && grid0.gap}/${grid0 && grid0.margin}, expected 16/24`, fails);
+  check(grid0 && grid0.pe === 'none', 'grid overlay blocks pointer events', fails);
+  check(grid0 && grid0.z > 0, 'grid overlay is not layered above the stage', fails);
+
   // 1. Clear, then add a button and a stack from the palette by click
   await page.click('#cv-clear');
   await sleep(80);
@@ -135,14 +147,30 @@ for (const engine of engines) {
   check((await page.textContent('#cv-device-label')).includes('Mobile · 390px'), 'mobile label missing', fails);
   const wm = await page.evaluate(() => Math.round(document.getElementById('cv-frame').getBoundingClientRect().width));
   check(wm === 390, `mobile frame is ${wm}px wide, expected 390`, fails);
+  const gm = await page.evaluate(() => { const g = document.getElementById('cv-grid'); return { cols: g.getAttribute('data-cols'), n: g.children.length, margin: g.getAttribute('data-margin') }; });
+  check(gm.cols === '4' && gm.n === 4 && gm.margin === '16', `mobile grid overlay is ${gm.n} columns with ${gm.margin}px margins, expected 4 and 16`, fails);
   await page.click('#cv-device-tablet');
   await sleep(60);
   const wt = await page.evaluate(() => Math.round(document.getElementById('cv-frame').getBoundingClientRect().width));
   check(wt === 768 && (await page.textContent('#cv-device-label')).includes('768px'), `tablet frame is ${wt}px`, fails);
+  const gt = await page.evaluate(() => { const g = document.getElementById('cv-grid'); return { cols: g.getAttribute('data-cols'), n: g.children.length, margin: g.getAttribute('data-margin') }; });
+  check(gt.cols === '8' && gt.n === 8 && gt.margin === '24', `tablet grid overlay is ${gt.n} columns with ${gt.margin}px margins, expected 8 and 24`, fails);
   await page.click('#cv-device-desktop');
   await sleep(60);
   check(await page.evaluate(() => document.getElementById('cv-frame').getAttribute('data-device') === 'desktop'), 'device did not switch back to desktop', fails);
   check((await page.textContent('#cv-device-label')).includes('Desktop · 1280px'), 'desktop label missing', fails);
+  const gd = await page.evaluate(() => { const g = document.getElementById('cv-grid'); return { cols: g.getAttribute('data-cols'), n: g.children.length }; });
+  check(gd.cols === '12' && gd.n === 12, `desktop grid overlay is ${gd.n} columns after switching back, expected 12`, fails);
+
+  // grid overlay toggle
+  await page.click('#cv-grid-btn');
+  await sleep(60);
+  const gridOff = await page.evaluate(() => ({ hidden: document.getElementById('cv-grid').hidden, pressed: document.getElementById('cv-grid-btn').getAttribute('aria-pressed'), n: document.getElementById('cv-grid').children.length }));
+  check(gridOff.hidden && gridOff.pressed === 'false' && gridOff.n === 0, 'grid overlay toggle did not hide the guides', fails);
+  await page.click('#cv-grid-btn');
+  await sleep(60);
+  const gridOn = await page.evaluate(() => ({ hidden: document.getElementById('cv-grid').hidden, pressed: document.getElementById('cv-grid-btn').getAttribute('aria-pressed'), n: document.getElementById('cv-grid').children.length }));
+  check(!gridOn.hidden && gridOn.pressed === 'true' && gridOn.n === 12, 'grid overlay toggle did not bring the 12 guides back', fails);
 
   // 5. Select the first stack in the outline, change Gap to 6 in the inspector
   await page.click('#cv-tree [data-cv-tree] >> nth=0');
@@ -224,6 +252,7 @@ for (const engine of engines) {
   check(!/\sstyle\s*=/i.test(m), 'export contains an inline style', fails);
   check(!/class="[^"]*\bds-/.test(m), 'export contains a ds- scaffolding class', fails);
   check(!/<script/i.test(m.replace(/<script src="_core\/atlas\.js"><\/script>/, '')), 'export contains an example script', fails);
+  check(!/ds-cv-grid|ds-cv-col|cv-grid/.test(m), 'grid overlay leaked into the exported markup', fails);
   const exportedClasses = new Set();
   for (const x of m.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c.startsWith('atlas-')) exportedClasses.add(c);
   const unknown = [...exportedClasses].filter((c) => !atlasClasses.has(c));
@@ -254,6 +283,17 @@ for (const engine of engines) {
   check(rowsAfter === rowsBefore, `blocks did not survive a reload (${rowsBefore} then ${rowsAfter})`, fails);
   check(after === before, 'exported markup changed after a reload', fails);
   check(after.includes('Transfer money') && after.includes('data-gap="6"'), 'persisted markup lost the seeded template or inspector change', fails);
+  const gAfter = await page.evaluate(() => { const g = document.getElementById('cv-grid'); return { hidden: g.hidden, cols: g.getAttribute('data-cols'), n: g.children.length }; });
+  check(!gAfter.hidden && gAfter.cols === '8' && gAfter.n === 8, `grid overlay after reload is ${gAfter.n} columns, expected 8 on tablet`, fails);
+
+  // grid overlay off state survives a reload
+  await page.click('#cv-grid-btn');
+  await sleep(60);
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(200);
+  const gOffAfter = await page.evaluate(() => ({ hidden: document.getElementById('cv-grid').hidden, pressed: document.getElementById('cv-grid-btn').getAttribute('aria-pressed') }));
+  check(gOffAfter.hidden && gOffAfter.pressed === 'false', 'grid overlay off state did not survive a reload', fails);
 
   check(errors.length === 0, `console/page errors: ${errors.slice(0, 3).join(' | ')}`, fails);
 

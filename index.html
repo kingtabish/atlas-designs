@@ -148,6 +148,10 @@
   .ds-cv-frame-dot { inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--atlas-radius-full); background: var(--atlas-color-border-strong); }
   .ds-cv-device-label { margin-inline-start: auto; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-secondary); }
   .ds-cv-screen { position: relative; block-size: 40rem; overflow: auto; background: var(--atlas-color-bg-canvas); }
+  .ds-cv-screen-wrap { position: relative; }
+  .ds-cv-grid { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--cv-cols, 12), minmax(0, 1fr)); column-gap: 16px; padding-inline: var(--cv-margin, 24px); pointer-events: none; }
+  .ds-cv-grid[hidden] { display: none; }
+  .ds-cv-col { background: var(--atlas-color-border-focus); opacity: 0.16; pointer-events: none; }
   #cv-blocks { box-sizing: border-box; min-block-size: 100%; padding: var(--atlas-space-4); }
   #cv-blocks .ds-cv-sel { outline: 2px solid var(--atlas-color-border-focus); outline-offset: 2px; }
   #cv-blocks [data-cv-container]:empty { min-block-size: 3.5rem; outline: 1px dashed var(--atlas-color-border-strong); outline-offset: -1px; border-radius: var(--atlas-radius-md); }
@@ -534,7 +538,7 @@
     cluster: { label: 'Cluster', tag: 'div', cls: 'atlas-cluster', def: { 'data-gap': '3' }, controls: ['data-gap', 'data-justify', 'data-align'],
       attrs: { 'data-gap': CV_GAPS, 'data-justify': ['start', 'center', 'end', 'between'], 'data-align': ['start', 'stretch'] } },
     grid: { label: 'Grid', tag: 'div', cls: 'atlas-grid', def: { 'data-gap': '4' }, controls: ['data-gap', 'data-cols'],
-      attrs: { 'data-gap': CV_GAPS, 'data-cols': ['1', '2', '3', '4'] } },
+      attrs: { 'data-gap': CV_GAPS, 'data-cols': ['1', '2', '3', '4', '6', '8', '12'] } },
     box: { label: 'Box', tag: 'div', cls: 'atlas-box', def: { 'data-pad': '4' }, controls: ['data-pad'],
       attrs: { 'data-pad': CV_PADS } },
     card: { label: 'Card', tag: 'article', cls: 'atlas-card', def: {}, controls: ['data-variant', 'data-pad'],
@@ -544,6 +548,7 @@
   };
   const CV_ATTR_LABEL = { 'data-gap': 'Gap', 'data-cols': 'Columns', 'data-pad': 'Padding', 'data-surface': 'Surface', 'data-justify': 'Justify', 'data-align': 'Align', 'data-variant': 'Variant' };
   const CV_DEVICE = { desktop: { label: 'Desktop', width: 1280 }, tablet: { label: 'Tablet', width: 768 }, mobile: { label: 'Mobile', width: 390 } };
+  const CV_GRID = { desktop: { cols: 12, margin: 24 }, tablet: { cols: 8, margin: 24 }, mobile: { cols: 4, margin: 16 } };
   const CV_INTERACTIVE = 'a[href], button, input, select, textarea, label, summary, [contenteditable], [role="button"], [role="link"], [role="tab"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="combobox"], [role="listbox"], [role="menuitem"], [tabindex]';
   // Classes the script creates at run time, which the stylesheet therefore never names. Used only
   // when the class list cannot be read from atlas.css itself (a file:// page).
@@ -557,7 +562,7 @@
   function cvSpecTitle(name) { return title(name); }
   function cvNewId() { CV.seq = (CV.seq || 0) + 1; return 'b' + CV.seq; }
   function cvFreshStack() { return { id: cvNewId(), k: 'layout', type: 'stack', tag: 'div', attrs: { 'data-gap': '4' }, kids: [] }; }
-  function cvFresh() { CV = { device: 'desktop', seq: 0, root: [] }; CV.root = [cvFreshStack()]; cvSel = null; }
+  function cvFresh() { CV = { device: 'desktop', grid: true, seq: 0, root: [] }; CV.root = [cvFreshStack()]; cvSel = null; }
   function cvValidBlock(b) {
     if (!b || typeof b !== 'object' || !b.id) return false;
     if (b.k === 'layout') return !!CV_LAYOUT[b.type] && Array.isArray(b.kids) && b.kids.every(cvValidBlock);
@@ -567,7 +572,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(CV_KEY) || 'null');
       if (raw && typeof raw === 'object' && Array.isArray(raw.root) && raw.root.every(cvValidBlock)) {
-        CV = { device: CV_DEVICE[raw.device] ? raw.device : 'desktop', seq: Number(raw.seq) || 0, root: raw.root };
+        CV = { device: CV_DEVICE[raw.device] ? raw.device : 'desktop', grid: raw.grid !== false, seq: Number(raw.seq) || 0, root: raw.root };
         let max = 0;
         const scan = (l) => l.forEach((b) => { const n = parseInt(String(b.id).replace(/^b/, ''), 10); if (n > max) max = n; if (b.kids) scan(b.kids); });
         scan(CV.root);
@@ -733,6 +738,23 @@
       b.setAttribute('data-variant', on ? 'primary' : 'secondary');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    cvRenderGrid();
+  }
+  function cvRenderGrid() {
+    const grid = document.getElementById('cv-grid'); if (!grid || !CV) return;
+    const g = CV_GRID[CV.device] || CV_GRID.desktop;
+    grid.hidden = !CV.grid;
+    grid.setAttribute('data-cols', String(g.cols));
+    grid.setAttribute('data-gap', '16');
+    grid.setAttribute('data-margin', String(g.margin));
+    grid.style.setProperty('--cv-cols', String(g.cols));
+    grid.style.setProperty('--cv-margin', g.margin + 'px');
+    grid.replaceChildren(...(CV.grid ? Array.from({ length: g.cols }, () => { const c = document.createElement('span'); c.className = 'ds-cv-col'; return c; }) : []));
+    const btn = document.getElementById('cv-grid-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', CV.grid ? 'true' : 'false');
+      btn.setAttribute('data-variant', CV.grid ? 'primary' : 'secondary');
+    }
   }
 
   // ---- outline
@@ -1155,6 +1177,7 @@
     if (row) { if (e.detail === 0) cvSelect(row.getAttribute('data-cv-tree')); return; }
     const db = t.closest('[data-device-btn]');
     if (db) { CV.device = db.getAttribute('data-device-btn'); cvRenderDevice(); cvSave(); return; }
+    if (t.closest('#cv-grid-btn')) { CV.grid = !CV.grid; cvRenderGrid(); cvSave(); return; }
     const act = t.closest('[data-cv-act]');
     if (act) { cvAct(act.getAttribute('data-cv-act')); return; }
     if (t.closest('#cv-clear')) { CV.root = [cvFreshStack()]; cvSel = null; cvRender(); return; }
@@ -1195,10 +1218,11 @@
   P.canvas = () => `${head('canvas')}
     <div class="ds-cv ds-cv-app" id="cv-app">
       <div class="ds-cv-bar" role="toolbar" aria-label="Canvas controls">
-        <div class="ds-cv-group" role="group" aria-label="Device">
+        <div class="ds-cv-group" role="group" aria-label="Device and grid">
           <button type="button" class="atlas-button" data-size="sm" data-variant="primary" data-device-btn="desktop" id="cv-device-desktop" aria-pressed="true">Desktop</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-device-btn="tablet" id="cv-device-tablet" aria-pressed="false">Tablet</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-device-btn="mobile" id="cv-device-mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="atlas-button" data-size="sm" data-variant="primary" id="cv-grid-btn" aria-pressed="true" title="Show or hide the column grid overlay">Grid lines</button>
         </div>
         <div class="ds-cv-group">
           <label class="atlas-sr-only" for="cv-tpl">Template</label>
@@ -1233,9 +1257,12 @@
                 <span class="ds-cv-frame-dot" aria-hidden="true"></span><span class="ds-cv-frame-dot" aria-hidden="true"></span><span class="ds-cv-frame-dot" aria-hidden="true"></span>
                 <span class="ds-cv-device-label" id="cv-device-label">Desktop · 1280px</span>
               </div>
-              <div class="ds-cv-screen" id="cv-stage">
-                <div id="cv-blocks" data-cv-container="root"></div>
-                <div id="cv-indicator" hidden></div>
+              <div class="ds-cv-screen-wrap">
+                <div class="ds-cv-screen" id="cv-stage">
+                  <div id="cv-blocks" data-cv-container="root"></div>
+                  <div id="cv-indicator" hidden></div>
+                </div>
+                <div class="ds-cv-grid" id="cv-grid" aria-hidden="true" hidden></div>
               </div>
             </div>
           </div>
@@ -1262,6 +1289,7 @@
           <li>Delete removes the selected block; Escape clears the selection.</li>
           <li>Load template puts any of the 21 templates on the canvas as editable blocks; the second list picks which of its examples, English or Arabic. Clear resets the page to one empty Stack.</li>
           <li>The device buttons switch between Desktop 1280px, Tablet 768px and Mobile 390px. The page tree and the device stay in this browser, so a reload brings the canvas back.</li>
+          <li>Grid lines overlays the device frame with the layout grid: 12 columns on Desktop, 8 on Tablet and 4 on Mobile, with 16px gutters and 16px page margins on mobile or 24px otherwise. It is a visual guide only, pointer events pass through it, and it never enters the exported markup.</li>
         </ul>
         <h2 class="atlas-type-h4">The markup out</h2>
         <p>Code shows the full page: doctype, html with lang, dir, data-theme, data-brand and data-density from the current preview settings, head with atlas.css, custom.css and atlas.js exactly as the pack's skeleton, and body holding the canvas blocks. Copy markup copies it; Download canvas.html saves it.</p>

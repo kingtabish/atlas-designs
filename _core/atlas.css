@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.29.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.30.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -1599,20 +1599,32 @@
     gap: var(--atlas-gap, var(--atlas-density-space-4));
   }
   /* data-cols="1" is one column at every width, which auto-fit cannot promise once the container is wide: a
-     form block that must stack as one field per line says so, rather than trusting the intrinsic minimum. */
+     form block that must stack as one field per line says so, rather than trusting the intrinsic minimum.
+     Six, eight and twelve columns take a half-step down: 2 below tablet, half (3, 4, 6) at tablet, full from desktop. */
   .atlas-grid[data-cols="1"],
   .atlas-grid[data-cols="2"],
   .atlas-grid[data-cols="3"],
   .atlas-grid[data-cols="4"] {
     grid-template-columns: minmax(0, 1fr);
   }
+  .atlas-grid[data-cols="6"],
+  .atlas-grid[data-cols="8"],
+  .atlas-grid[data-cols="12"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   @media (min-width: 768px) {
     .atlas-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .atlas-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .atlas-grid[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="8"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="12"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
     .atlas-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .atlas-grid[data-cols="12"] { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   }
 
   /* Sidebar layout: a fixed-width side and a fluid main, wraps when main gets too narrow.
@@ -1703,10 +1715,147 @@
   .atlas-grid[data-flow="dense"] { grid-auto-flow: dense; }
   .atlas-grid[data-rows="equal"] { grid-auto-rows: 1fr; }
   .atlas-grid > [data-span="2"] { grid-column: span 2; }
+  .atlas-grid > [data-span="3"] { grid-column: span 3; }
+  .atlas-grid > [data-span="4"] { grid-column: span 4; }
+  .atlas-grid > [data-span="5"] { grid-column: span 5; }
+  .atlas-grid > [data-span="6"] { grid-column: span 6; }
+  .atlas-grid > [data-span="7"] { grid-column: span 7; }
+  .atlas-grid > [data-span="8"] { grid-column: span 8; }
+  .atlas-grid > [data-span="9"] { grid-column: span 9; }
+  .atlas-grid > [data-span="10"] { grid-column: span 10; }
+  .atlas-grid > [data-span="11"] { grid-column: span 11; }
+  .atlas-grid > [data-span="12"] { grid-column: span 12; }
   .atlas-grid > [data-span="full"] { grid-column: 1 / -1; }
   .atlas-grid > [data-row-span="2"] { grid-row: span 2; }
   @media (max-width: 767px) {
     .atlas-grid > [data-span="2"] { grid-column: auto; }
+    .atlas-grid > [data-span="3"],
+    .atlas-grid > [data-span="4"],
+    .atlas-grid > [data-span="5"],
+    .atlas-grid > [data-span="6"],
+    .atlas-grid > [data-span="7"],
+    .atlas-grid > [data-span="8"],
+    .atlas-grid > [data-span="9"],
+    .atlas-grid > [data-span="10"],
+    .atlas-grid > [data-span="11"],
+    .atlas-grid > [data-span="12"] { grid-column: 1 / -1; }
+  }
+  /* At tablet widths a 12-column grid is 6 columns, an 8-column grid 4, a 6-column grid 3 and a 4-column grid 2:
+     a span wider than the row takes the full row instead of opening implicit tracks. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .atlas-grid[data-cols="1"] > [data-span="2"],
+    .atlas-grid[data-cols="1"] > [data-span="3"],
+    .atlas-grid[data-cols="1"] > [data-span="4"],
+    .atlas-grid[data-cols="1"] > [data-span="5"],
+    .atlas-grid[data-cols="1"] > [data-span="6"],
+    .atlas-grid[data-cols="1"] > [data-span="7"],
+    .atlas-grid[data-cols="1"] > [data-span="8"],
+    .atlas-grid[data-cols="1"] > [data-span="9"],
+    .atlas-grid[data-cols="1"] > [data-span="10"],
+    .atlas-grid[data-cols="1"] > [data-span="11"],
+    .atlas-grid[data-cols="1"] > [data-span="12"],
+    .atlas-grid[data-cols="2"] > [data-span="3"],
+    .atlas-grid[data-cols="2"] > [data-span="4"],
+    .atlas-grid[data-cols="2"] > [data-span="5"],
+    .atlas-grid[data-cols="2"] > [data-span="6"],
+    .atlas-grid[data-cols="2"] > [data-span="7"],
+    .atlas-grid[data-cols="2"] > [data-span="8"],
+    .atlas-grid[data-cols="2"] > [data-span="9"],
+    .atlas-grid[data-cols="2"] > [data-span="10"],
+    .atlas-grid[data-cols="2"] > [data-span="11"],
+    .atlas-grid[data-cols="2"] > [data-span="12"],
+    .atlas-grid[data-cols="3"] > [data-span="4"],
+    .atlas-grid[data-cols="3"] > [data-span="5"],
+    .atlas-grid[data-cols="3"] > [data-span="6"],
+    .atlas-grid[data-cols="3"] > [data-span="7"],
+    .atlas-grid[data-cols="3"] > [data-span="8"],
+    .atlas-grid[data-cols="3"] > [data-span="9"],
+    .atlas-grid[data-cols="3"] > [data-span="10"],
+    .atlas-grid[data-cols="3"] > [data-span="11"],
+    .atlas-grid[data-cols="3"] > [data-span="12"],
+    .atlas-grid[data-cols="4"] > [data-span="3"],
+    .atlas-grid[data-cols="4"] > [data-span="4"],
+    .atlas-grid[data-cols="4"] > [data-span="5"],
+    .atlas-grid[data-cols="4"] > [data-span="6"],
+    .atlas-grid[data-cols="4"] > [data-span="7"],
+    .atlas-grid[data-cols="4"] > [data-span="8"],
+    .atlas-grid[data-cols="4"] > [data-span="9"],
+    .atlas-grid[data-cols="4"] > [data-span="10"],
+    .atlas-grid[data-cols="4"] > [data-span="11"],
+    .atlas-grid[data-cols="4"] > [data-span="12"],
+    .atlas-grid[data-cols="6"] > [data-span="4"],
+    .atlas-grid[data-cols="6"] > [data-span="5"],
+    .atlas-grid[data-cols="6"] > [data-span="6"],
+    .atlas-grid[data-cols="6"] > [data-span="7"],
+    .atlas-grid[data-cols="6"] > [data-span="8"],
+    .atlas-grid[data-cols="6"] > [data-span="9"],
+    .atlas-grid[data-cols="6"] > [data-span="10"],
+    .atlas-grid[data-cols="6"] > [data-span="11"],
+    .atlas-grid[data-cols="6"] > [data-span="12"],
+    .atlas-grid[data-cols="8"] > [data-span="5"],
+    .atlas-grid[data-cols="8"] > [data-span="6"],
+    .atlas-grid[data-cols="8"] > [data-span="7"],
+    .atlas-grid[data-cols="8"] > [data-span="8"],
+    .atlas-grid[data-cols="8"] > [data-span="9"],
+    .atlas-grid[data-cols="8"] > [data-span="10"],
+    .atlas-grid[data-cols="8"] > [data-span="11"],
+    .atlas-grid[data-cols="8"] > [data-span="12"],
+    .atlas-grid[data-cols="12"] > [data-span="7"],
+    .atlas-grid[data-cols="12"] > [data-span="8"],
+    .atlas-grid[data-cols="12"] > [data-span="9"],
+    .atlas-grid[data-cols="12"] > [data-span="10"],
+    .atlas-grid[data-cols="12"] > [data-span="11"],
+    .atlas-grid[data-cols="12"] > [data-span="12"] { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .atlas-grid[data-cols="1"] > [data-span="2"],
+    .atlas-grid[data-cols="1"] > [data-span="3"],
+    .atlas-grid[data-cols="1"] > [data-span="4"],
+    .atlas-grid[data-cols="1"] > [data-span="5"],
+    .atlas-grid[data-cols="1"] > [data-span="6"],
+    .atlas-grid[data-cols="1"] > [data-span="7"],
+    .atlas-grid[data-cols="1"] > [data-span="8"],
+    .atlas-grid[data-cols="1"] > [data-span="9"],
+    .atlas-grid[data-cols="1"] > [data-span="10"],
+    .atlas-grid[data-cols="1"] > [data-span="11"],
+    .atlas-grid[data-cols="1"] > [data-span="12"],
+    .atlas-grid[data-cols="2"] > [data-span="3"],
+    .atlas-grid[data-cols="2"] > [data-span="4"],
+    .atlas-grid[data-cols="2"] > [data-span="5"],
+    .atlas-grid[data-cols="2"] > [data-span="6"],
+    .atlas-grid[data-cols="2"] > [data-span="7"],
+    .atlas-grid[data-cols="2"] > [data-span="8"],
+    .atlas-grid[data-cols="2"] > [data-span="9"],
+    .atlas-grid[data-cols="2"] > [data-span="10"],
+    .atlas-grid[data-cols="2"] > [data-span="11"],
+    .atlas-grid[data-cols="2"] > [data-span="12"],
+    .atlas-grid[data-cols="3"] > [data-span="4"],
+    .atlas-grid[data-cols="3"] > [data-span="5"],
+    .atlas-grid[data-cols="3"] > [data-span="6"],
+    .atlas-grid[data-cols="3"] > [data-span="7"],
+    .atlas-grid[data-cols="3"] > [data-span="8"],
+    .atlas-grid[data-cols="3"] > [data-span="9"],
+    .atlas-grid[data-cols="3"] > [data-span="10"],
+    .atlas-grid[data-cols="3"] > [data-span="11"],
+    .atlas-grid[data-cols="3"] > [data-span="12"],
+    .atlas-grid[data-cols="4"] > [data-span="5"],
+    .atlas-grid[data-cols="4"] > [data-span="6"],
+    .atlas-grid[data-cols="4"] > [data-span="7"],
+    .atlas-grid[data-cols="4"] > [data-span="8"],
+    .atlas-grid[data-cols="4"] > [data-span="9"],
+    .atlas-grid[data-cols="4"] > [data-span="10"],
+    .atlas-grid[data-cols="4"] > [data-span="11"],
+    .atlas-grid[data-cols="4"] > [data-span="12"],
+    .atlas-grid[data-cols="6"] > [data-span="7"],
+    .atlas-grid[data-cols="6"] > [data-span="8"],
+    .atlas-grid[data-cols="6"] > [data-span="9"],
+    .atlas-grid[data-cols="6"] > [data-span="10"],
+    .atlas-grid[data-cols="6"] > [data-span="11"],
+    .atlas-grid[data-cols="6"] > [data-span="12"],
+    .atlas-grid[data-cols="8"] > [data-span="9"],
+    .atlas-grid[data-cols="8"] > [data-span="10"],
+    .atlas-grid[data-cols="8"] > [data-span="11"],
+    .atlas-grid[data-cols="8"] > [data-span="12"] { grid-column: 1 / -1; }
   }
 
   /* Section: a page section with a head, title and description; data-surface adds a full-bleed band. */
