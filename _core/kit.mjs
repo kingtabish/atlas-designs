@@ -29,7 +29,7 @@ const gallery = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas components, v${version}</title>
 <link rel="stylesheet" href="_core/atlas.css">
-<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary)}h1{font-size:var(--atlas-text-h1-size)}section{margin-block:3rem}h2{font-size:var(--atlas-text-h2-size)}.ex{border:1px solid var(--atlas-color-border-subtle);border-radius:var(--atlas-radius-lg);padding:1.5rem;margin-block:1rem;background:var(--atlas-color-bg-surface)}.ex h3{font-size:var(--atlas-text-body-size);margin:0 0 1rem}.ex h3 .n{display:inline-block;min-inline-size:2.75rem;color:var(--atlas-color-text-tertiary);font-variant-numeric:tabular-nums}</style>
+<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary)}h1{font-size:var(--atlas-font-size-32)}section{margin-block:3rem}h2{font-size:var(--atlas-font-size-28)}.ex{border:1px solid var(--atlas-color-border-subtle);border-radius:var(--atlas-radius-lg);padding:1.5rem;margin-block:1rem;background:var(--atlas-color-bg-surface)}.ex h3{font-size:var(--atlas-font-size-14);margin:0 0 1rem}.ex h3 .n{display:inline-block;min-inline-size:2.75rem;color:var(--atlas-color-text-tertiary);font-variant-numeric:tabular-nums}</style>
 </head>
 <body>
 <h1>Atlas components, v${version}</h1>
@@ -51,7 +51,7 @@ const index = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Designs kit, v${version}</title>
 <link rel="stylesheet" href="_core/atlas.css">
-<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary);max-inline-size:48rem}h1{font-size:var(--atlas-text-h1-size)}ol{columns:2;gap:2rem}</style>
+<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary);max-inline-size:48rem}h1{font-size:var(--atlas-font-size-32)}ol{columns:2;gap:2rem}</style>
 </head>
 <body>
 <h1>Atlas Designs, v${version}</h1>

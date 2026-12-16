@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.28.0 — 16 Dec 2026
+
+Foundation tokens cleaned up: typography, density, border/focus, elevation, layers, motion, layout/breakpoints and sizes/opacity now use unique value-named tokens, merged duplicates, ordered tables and Use cells naming the components; borders focus demo and focus rings fixed.
+
 ## 1.27.0 — 16 Dec 2026
 
 The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _custom/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs.

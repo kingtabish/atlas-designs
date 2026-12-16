@@ -1,87 +1,53 @@
 {
  "motion": {
   "duration": {
-   "instant": {
+   "0": {
     "$type": "duration",
     "$value": {
      "value": 0,
      "unit": "s"
     },
-    "$description": "No animation: state changes that must not animate."
+    "$description": "No animation (0ms). Reduced motion drops to 0.01ms."
    },
-   "quick": {
-    "$type": "duration",
-    "$value": {
-     "value": 0,
-     "unit": "s"
-    }
-   },
-   "normal": {
-    "$type": "duration",
-    "$value": {
-     "value": 0,
-     "unit": "s"
-    }
-   },
-   "gentle": {
-    "$type": "duration",
-    "$value": {
-     "value": 0,
-     "unit": "s"
-    }
-   },
-   "expressive": {
+   "100": {
     "$type": "duration",
     "$value": {
      "value": 0,
      "unit": "s"
     },
-    "$description": "Full-screen or onboarding transitions. Use rarely."
+    "$description": "Quick transition (100ms). Reduced motion drops to 0.01ms. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
-   "loop": {
+   "200": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    },
+    "$description": "Normal transition (200ms). Reduced motion drops to 0.01ms. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour."
+   },
+   "300": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    },
+    "$description": "Gentle transition (300ms). Reduced motion drops to 0.01ms."
+   },
+   "500": {
+    "$type": "duration",
+    "$value": {
+     "value": 0,
+     "unit": "s"
+    },
+    "$description": "Expressive transition (500ms). Reduced motion drops to 0.01ms."
+   },
+   "1200": {
     "$type": "duration",
     "$value": {
      "value": 1.2,
      "unit": "s"
     },
-    "$description": "One cycle of an infinite animation (skeleton, spinner). Same in both modes; components stop looping animations when the operating system asks for reduced motion."
-   }
-  }
- },
- "duration": {
-  "instant": {
-   "$type": "duration",
-   "$value": {
-    "value": 0,
-    "unit": "s"
-   }
-  },
-  "fast": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.1,
-    "unit": "s"
-   }
-  },
-  "normal": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.2,
-    "unit": "s"
-   }
-  },
-  "slow": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.3,
-    "unit": "s"
-   }
-  },
-  "slower": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.5,
-    "unit": "s"
+    "$description": "One cycle of an infinite animation (1200ms) such as a skeleton or spinner; components stop looping when reduced motion is asked for. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner."
    }
   }
  }

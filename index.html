@@ -11,23 +11,23 @@
 <script src="_core/atlas.data.js"></script>
 <style>
   body { margin: 0; background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); }
-  .ds-top { position: sticky; top: 0; z-index: var(--atlas-layer-sticky); background: var(--atlas-color-bg-nav); color: var(--atlas-color-text-on-nav); }
+  .ds-top { position: sticky; top: 0; z-index: var(--atlas-z-1100); background: var(--atlas-color-bg-nav); color: var(--atlas-color-text-on-nav); }
   .ds-top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-4); padding: var(--atlas-space-3) var(--atlas-space-6); }
   .ds-brand { display: flex; align-items: baseline; gap: var(--atlas-space-2); margin-inline-end: auto; color: var(--atlas-color-text-on-nav); text-decoration: none; }
   .ds-top a.ds-brand, .ds-top a.ds-brand:visited, .ds-top a.ds-brand:hover { color: var(--atlas-color-text-on-nav); text-decoration: none; }
-  .ds-brand b { font-weight: 400; font-size: var(--atlas-text-h4-size); color: var(--atlas-color-text-on-nav); }
+  .ds-brand b { font-weight: 400; font-size: var(--atlas-font-size-18); color: var(--atlas-color-text-on-nav); }
   .ds-main:focus { outline: none; }
-  .ds-brand small { color: var(--atlas-color-text-on-nav-muted); font-size: var(--atlas-text-caption-size); }
+  .ds-brand small { color: var(--atlas-color-text-on-nav-muted); font-size: var(--atlas-font-size-10); }
   .ds-prefs { display: flex; flex-wrap: wrap; gap: var(--atlas-space-3); }
-  .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-space-2); font-size: var(--atlas-text-label-size); color: var(--atlas-color-text-on-nav-muted); }
+  .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-space-2); font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-on-nav-muted); }
   .ds-shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: calc(100vh - 4rem); }
   .ds-side { border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-space-4); position: sticky; top: 3.75rem; align-self: start; max-height: calc(100vh - 3.75rem); overflow: auto; }
-  .ds-side h2 { margin: var(--atlas-space-5) 0 var(--atlas-space-1); font-size: var(--atlas-text-overline-size); letter-spacing: var(--atlas-text-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
+  .ds-side h2 { margin: var(--atlas-space-5) 0 var(--atlas-space-1); font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
   .ds-side ul { list-style: none; margin: 0; padding: 0; }
-  .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-text-body-size); }
+  .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-font-size-14); }
   .ds-side a:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
   .ds-side a[aria-current="page"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); }
-  .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-text-caption-size); }
+  .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); }
   .ds-main { padding: var(--atlas-space-8) var(--atlas-space-8) var(--atlas-space-16); min-width: 0; max-width: 72rem; }
   .ds-main h1 { margin: 0 0 var(--atlas-space-2); }
   /* Preview scaffolding. These classes exist only in this documentation browser, so an example that needs a
@@ -61,7 +61,7 @@
      rule sits in :where() so its specificity is zero and any component rule outranks it. An anchor that
      carries .atlas-button is a button and is left alone, which is why an anchor button and a real button
      measure the same height in a preview. */
-  :where(.ds-main) :where(.atlas-cluster a:not(.atlas-button)) { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-min-target); }
+  :where(.ds-main) :where(.atlas-cluster a:not(.atlas-button)) { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
   .ds-lead { color: var(--atlas-color-text-secondary); max-width: 48rem; margin: 0 0 var(--atlas-space-6); }
   .ds-main h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
   .ds-main h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }
@@ -72,7 +72,7 @@
   .ds-scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--atlas-space-2); }
   .ds-chip { border-radius: var(--atlas-radius-md); overflow: hidden; border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
   .ds-chip div { block-size: 3rem; }
-  .ds-chip p { margin: 0; padding: var(--atlas-space-1) var(--atlas-space-2); font-size: var(--atlas-text-caption-size); line-height: var(--atlas-text-caption-line-height); color: var(--atlas-color-text-secondary); }
+  .ds-chip p { margin: 0; padding: var(--atlas-space-1) var(--atlas-space-2); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-secondary); }
   .ds-bar { block-size: var(--atlas-space-3); background: var(--atlas-color-bg-brand); border-radius: var(--atlas-radius-xs); }
   .ds-box { inline-size: 4rem; block-size: 4rem; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-medium) solid var(--atlas-color-border-brand); }
   .ds-elev { block-size: 4rem; border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
@@ -83,7 +83,7 @@
   .ds-example h3 { margin: 0 0 var(--atlas-space-2); }
   .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--atlas-space-2); padding: var(--atlas-space-2) var(--atlas-space-3); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-block-start: 0; border-radius: 0 0 var(--atlas-radius-lg) var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
   .ds-codebar details { flex: 1; min-width: 0; }
-  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-text-body-sm-size); }
+  .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-font-size-12); }
   .ds-codebar pre { margin: var(--atlas-space-2) 0 0; max-height: 24rem; overflow: auto; }
   .ds-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--atlas-space-4); margin-block: var(--atlas-space-6); }
   .ds-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--atlas-space-3); }
@@ -93,21 +93,21 @@
   .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-space-4); }
   .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-space-4); }
   .ds-main td, .ds-main th { vertical-align: top; }
-  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-text-body-sm-size); opacity: 0; transition: opacity var(--atlas-motion-duration-normal); pointer-events: none; }
+  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-font-size-12); opacity: 0; transition: opacity var(--atlas-motion-duration-200); pointer-events: none; }
   .ds-toast[data-show] { opacity: 1; }
   .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); }
   .ds-flow > .ds-card { flex: 1 1 9rem; padding: var(--atlas-space-4); }
   .ds-flow > .ds-arrow { align-self: center; color: var(--atlas-color-text-tertiary); }
   .ds-flow > .ds-arrow:dir(rtl) { transform: scaleX(-1); }
-  .ds-big { font-size: var(--atlas-text-h3-size); line-height: var(--atlas-text-h3-line-height); color: var(--atlas-color-text-brand); margin: 0; }
+  .ds-big { font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); color: var(--atlas-color-text-brand); margin: 0; }
   .ds-tree { list-style: none; margin: 0 0 var(--atlas-space-8); padding: 0; display: grid; gap: var(--atlas-space-2); }
   .ds-tree li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-space-3); }
   .ds-tree .ds-q { background: var(--atlas-color-bg-surface); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-3) var(--atlas-space-4); }
-  .ds-tree .ds-q small { display: block; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-text-caption-size); }
+  .ds-tree .ds-q small { display: block; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); }
   .ds-tree .ds-a { display: block; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-3) var(--atlas-space-4); color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-tree .ds-a:hover { border-color: var(--atlas-color-border-strong); }
-  .ds-tree .ds-a code { display: block; margin-block-start: var(--atlas-space-1); font-size: var(--atlas-text-caption-size); color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
-  .ds-tree .ds-yes { min-inline-size: 2rem; color: var(--atlas-color-text-secondary); font-size: var(--atlas-text-caption-size); }
+  .ds-tree .ds-a code { display: block; margin-block-start: var(--atlas-space-1); font-size: var(--atlas-font-size-10); color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
+  .ds-tree .ds-yes { min-inline-size: 2rem; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-10); }
   .ds-tree .ds-else .ds-q { border-style: dashed; }
   .ds-dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--atlas-space-4); margin-block-end: var(--atlas-space-8); }
   .ds-dd > div { border: var(--atlas-border-width-medium) solid var(--atlas-color-status-success-border); border-radius: var(--atlas-radius-lg); overflow: hidden; background: var(--atlas-color-bg-surface); }
@@ -337,29 +337,32 @@
     if (window.requestAnimationFrame) requestAnimationFrame(palRefresh);
   };
   P.type = () => {
-    const names = [...new Set(T.map((t) => (t.v.match(/^--atlas-text-(.+)-size$/) || [])[1]).filter(Boolean))];
-    const g = (n, k) => mv(byVar[`--atlas-text-${n}-${k}`] || { m: {} }, 'base')[0];
+    const val = (v) => (mv(byVar[v] || { m: {} }, 'base')[0] || '');
     return `${head('type')}` +
-      table(['Style', 'Sample', 'Size', 'Line height', 'Tracking'], names.map((n) => `<tr><td>${tok('--atlas-text-' + n)}</td><td><span style="font-family:var(--atlas-text-${n}-family);font-size:var(--atlas-text-${n}-size);line-height:var(--atlas-text-${n}-line-height);letter-spacing:var(--atlas-text-${n}-tracking)${n === 'overline' ? ';text-transform:uppercase' : ''}">${n.startsWith('code') ? 'const total = 48200;' : 'Monthly revenue grew 4.2%'}</span></td><td><code>${esc(g(n, 'size'))}</code></td><td><code>${esc(g(n, 'line-height'))}</code></td><td><code>${esc(g(n, 'tracking'))}</code></td></tr>`)) +
+      table(['Style', 'Sample', 'Size', 'Leading', 'Tracking', 'Family'], (D.typeStyles || []).map((g) => {
+        const roles = g.roles.map((r) => `<code>${esc(r)}</code>`).join(', ');
+        const sample = `<span class="atlas-type-${g.roles[0]}">${g.family.includes('mono') ? 'const total = 48200;' : 'Monthly revenue grew 4.2%'}</span>`;
+        return `<tr><td>${roles}</td><td>${sample}</td><td>${tok(g.size)}<br><code>${esc(val(g.size))}</code></td><td>${tok(g.leading)}<br><code>${esc(val(g.leading))}</code></td><td>${tok(g.tracking)}<br><code>${esc(val(g.tracking))}</code></td><td>${g.family.includes('mono') ? 'mono' : 'sans'}</td></tr>`;
+      })) +
+      `<p class="atlas-type-body-sm atlas-color-secondary">Tokens are named by value: <code>--atlas-font-size-&lt;px&gt;</code>, <code>--atlas-leading-&lt;px&gt;</code>, <code>--atlas-tracking-&lt;em&gt;</code> (em value, <code>neg-0-01</code> for negative), <code>--atlas-font-weight-400</code>, <code>--atlas-font-family-sans|mono</code>. The fluid display size is <code>--atlas-font-size-fluid-32-40</code>: 32px up to a 500px viewport, 40px from 1000px. Each <code>atlas-type-&lt;style&gt;</code> class composes these value tokens.</p>` +
       `<h2 class="atlas-type-h4">Families</h2>` + simple(pick(/^--atlas-font-family-/)) +
-      `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-font-(size|weight|line-height|tracking)-/));
-  };
-  P.space = () => `${head('space')}` +
+      `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/));
+  };  P.space = () => `${head('space')}` +
     table(['Token', 'Value', 'Scale'], pick(/^--atlas-space-/).map((t) => `<tr><td>${tok(t.v)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td><div class="ds-bar" style="inline-size:var(${t.v})"></div></td></tr>`));
   P.density = () => `${head('density')}
     <div class="ds-cols">${['compact', 'comfortable', 'spacious'].map((d) => `<div class="ds-card" data-density="${d}"><div class="atlas-stack" data-gap="3"><p class="atlas-type-h6">${cap(d)}</p><div class="atlas-field"><label class="atlas-field__label" for="dn-${d}">Account name</label><input class="atlas-text-field" id="dn-${d}" value="Operating account"></div><div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Save changes</button><button type="button" class="atlas-button" data-variant="secondary">Cancel</button></div></div></div>`).join('')}</div>
-    <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']);
+    <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
   P.radius = () => `${head('radius')}` +
     table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`));
   P.borders = () => `${head('borders')}` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
   P.elevation = () => `${head('elevation')}
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
     modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']);
-  P.layers = () => `${head('layers')}` + simple([...pick(/^--atlas-layer-/), ...pick(/^--atlas-z-/)]);
+  P.layers = () => `${head('layers')}` + simple(pick(/^--atlas-z-/));
   P.motion = () => `${head('motion')}` +
-    modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced']) + `<h2 class="atlas-type-h4">Primitives</h2>` + simple([...pick(/^--atlas-duration-/), ...pick(/^--atlas-easing-/)]);
-  P.layout = () => `${head('layout')}` + simple([...pick(/^--atlas-layout-/), ...pick(/^--atlas-breakpoint-/)]);
-  P.other = () => `${head('other')}` + simple([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/), ...pick(/^--atlas-state-/)]);
+    modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced']) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/));
+  P.layout = () => `${head('layout')}` + simple([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)]);
+  P.other = () => `${head('other')}` + simple([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)]);
   P.utilities = () => `${head('utilities')}` +
     table(['Class', 'Attributes', 'What it does'], G.utilities.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`)) +
     `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.utilitiesNote)}</p>`;

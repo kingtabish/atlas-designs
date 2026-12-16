@@ -171,7 +171,7 @@ function tokenSection() {
 ${decls(prim, null, P2)}
   }
 
-  /* Mode-independent semantic tokens (type styles, focus) */
+  /* Mode-independent semantic tokens (focus) */
   :root {
 ${decls(base, null, P2)}
   }
@@ -1125,6 +1125,50 @@ for (const name of brandNames) {
 }
 
 // ---------------------------------------------------------------- 5. atlas.data.js (tokens, scale descriptions, brands, counts)
+// Usage text for foundation tokens: every component section that references a token is named in its Use cell.
+{
+  const b = cssBanners(css);
+  const use = new Map();
+  for (let i = 0; i < b.length; i += 1) {
+    const title = b[i].title;
+    if (title === 'Tokens') continue;
+    let label = '';
+    const cm = title.match(/^Component: ([\w-]+) \(/);
+    if (cm) label = cm[1];
+    else if (title === 'Base: native HTML elements') label = 'base elements';
+    else if (title === 'Layout primitives') label = 'layout primitives';
+    else continue;
+    const body = css.slice(b[i].at, i + 1 < b.length ? b[i + 1].at : css.length);
+    const seen = new Set();
+    for (const m of body.matchAll(/--atlas-[\w-]+/g)) {
+      const v = m[0];
+      if (seen.has(v)) continue;
+      seen.add(v);
+      if (!use.has(v)) use.set(v, []);
+      use.get(v).push(label);
+    }
+  }
+  const list = (a) => (a.length === 1 ? a[0] : a.length === 2 ? `${a[0]} and ${a[1]}` : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+  const FOUND = /^--atlas-(density-(?!space-)|border-width-|focus-|elevation-|z-|motion-duration-|easing-|layout-|size-|opacity-)/;
+  for (const t of tokens) {
+    const used = [...new Set(use.get(t.cssVar) || [])].sort();
+    const extra = t.cssVar === '--atlas-density-scale' ? '' : used.length ? `Used by ${list(used)}.` : '';
+    if (FOUND.test(t.cssVar) && extra) t.description = `${t.description ? t.description.replace(/\s+$/, '') + ' ' : ''}${extra}`;
+  }
+}
+// Type styles: the atlas-type-* classes in the stylesheet are the single source; group the roles that share one set of tokens.
+const typeRoles = [...css.matchAll(/\.atlas-type-([\w-]+)\s*\{\s*font-family:\s*var\((--atlas-[\w-]+)\);\s*font-size:\s*var\((--atlas-[\w-]+)\);\s*line-height:\s*var\((--atlas-[\w-]+)\);\s*letter-spacing:\s*var\((--atlas-[\w-]+)\)/g)].map((m) => ({ role: m[1], family: m[2], size: m[3], leading: m[4], tracking: m[5] }));
+for (const r of typeRoles) for (const v of [r.family, r.size, r.leading, r.tracking]) if (!byVar.has(v)) fail(`_core/atlas.css: .atlas-type-${r.role} uses ${v}, which is not a token.`);
+D.typeStyles = [];
+{
+  const at = new Map();
+  for (const r of typeRoles) {
+    const key = [r.size, r.leading, r.tracking, r.family].join('|');
+    if (!at.has(key)) { at.set(key, D.typeStyles.length); D.typeStyles.push({ roles: [], size: r.size, leading: r.leading, tracking: r.tracking, family: r.family }); }
+    D.typeStyles[at.get(key)].roles.push(r.role);
+  }
+}
+
 const aliasOf = (v) => { const m = String(v).match(/^\{([^{}]+)\}$/); return m ? m[1] : (refsOf(v)[0] || ''); };
 const SET_MODES = {
   theme: [['theme:light', null], ['theme:dark', 'dark']],
@@ -1748,23 +1792,22 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
 ${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}`;
   };
   S.type = () => {
-    const names = [...new Set(tokens.map((t) => (t.cssVar.match(/^--atlas-text-(.+)-size$/) || [])[1]).filter(Boolean))];
-    const tv = (n, k) => { const t = byVar.get(`--atlas-text-${n}-${k}`); return t ? resolve(t, null) : ''; };
-    const fam = (n) => (aliasOf((byVar.get(`--atlas-text-${n}-family`) || {}).value || '').includes('mono') ? 'mono' : 'sans');
-    const groups = new Map();
-    for (const n of names) { const k = [tv(n, 'size'), tv(n, 'line-height'), tv(n, 'tracking'), fam(n)].join('|'); if (!groups.has(k)) groups.set(k, { size: tv(n, 'size'), lh: tv(n, 'line-height'), tr: tv(n, 'tracking'), fam: fam(n), list: [] }); groups.get(k).list.push(n); }
-    const rows = [...groups.values()].map((g) => `| ${g.list.join(', ')} | \`${g.size}\` | \`${g.lh}\` | \`${g.tr}\` | ${g.fam} |`).join('\n');
+    const styleRows = (D.typeStyles || []).map((g) => {
+      const v = (name) => { const t = byVar.get(name); return t ? resolve(t, null) : ''; };
+      const fam = g.family.includes('mono') ? 'mono' : 'sans';
+      return `| ${g.roles.join(', ')} | \`${g.size}\` (${v(g.size)}) | \`${g.leading}\` (${v(g.leading)}) | \`${g.tracking}\` (${v(g.tracking)}) | ${fam} |`;
+    }).join('\n');
     return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1.
 
 ### Type styles
 
-Class \`atlas-type-<style>\` in markup, or the \`--atlas-text-<style>-*\` tokens in CSS. Weight is always 400. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share a size, line height and tracking share one row.
+Class \`atlas-type-<style>\` in markup composes the value tokens below. Tokens are named by value only: \`--atlas-font-size-<px>\` (font size; suffix is px, the value is rem), \`--atlas-leading-<px>\` (line height), \`--atlas-tracking-<em>\` (letter spacing in em, \`neg-0-01\` for negative), \`--atlas-font-weight-400\` and \`--atlas-font-family-sans|mono\`. Weight is always 400. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share size, leading, tracking and family share one row.
 
-| Style | Size | Line height | Tracking | Family |
+| Style | Size | Leading | Tracking | Family |
 |---|---|---|---|---|
-${rows}
+${styleRows}
 
-\`display\` is fluid: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other style is a fixed size.
+\`--atlas-font-size-fluid-32-40\` is fluid: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other size is fixed.
 
 ### Families
 
@@ -1772,7 +1815,7 @@ ${simpleTable(pick(/^--atlas-font-family-/), false)}
 
 ### Type primitives
 
-${simpleTable(pick(/^--atlas-font-(size|weight|line-height|tracking)-/), false)}`;
+${simpleTable(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/), false)}`;
   };
   S.space = () => simpleTable(pick(/^--atlas-space-/), false);
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
@@ -1792,14 +1835,14 @@ ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
   S.radius = () => simpleTable(pick(/^--atlas-radius-/));
   S.borders = () => simpleTable([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
   S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']);
-  S.layers = () => simpleTable([...pick(/^--atlas-layer-/), ...pick(/^--atlas-z-/)]);
+  S.layers = () => simpleTable(pick(/^--atlas-z-/));
   S.motion = () => `${modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}
 
-### Motion primitives
+### Easing primitives
 
-${simpleTable([...pick(/^--atlas-duration-/), ...pick(/^--atlas-easing-/)], false)}`;
-  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(/^--atlas-breakpoint-/)]);
-  S.other = () => simpleTable([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/), ...pick(/^--atlas-state-/)]);
+${simpleTable(pick(/^--atlas-easing-/), false)}`;
+  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], false);
+  S.other = () => simpleTable([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)]);
   S.utilities = () => `| Class | Attributes | What it does |
 |---|---|---|
 ${G.utilities.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}

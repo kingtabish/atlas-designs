@@ -9,7 +9,8 @@
      "atlas": {
       "cssVar": "--atlas-border-width-none"
      }
-    }
+    },
+    "$description": "No border (0): removes an edge."
    },
    "thin": {
     "$type": "dimension",
@@ -18,12 +19,13 @@
      "atlas": {
       "cssVar": "--atlas-border-width-thin"
      }
-    }
+    },
+    "$description": "1px borders: fields, buttons, cards, dividers and rules."
    },
    "medium": {
     "$type": "dimension",
     "$value": "2px",
-    "$description": "Strokes, carets, rings. Whole pixels only: Chrome renders 1.5px borders as 1px.",
+    "$description": "2px borders, icon strokes, carets and the focus ring. Whole pixels only: Chrome renders 1.5px borders as 1px.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-border-width-medium"
@@ -33,58 +35,11 @@
    "thick": {
     "$type": "dimension",
     "$value": "3px",
-    "$description": "Selection indicators and emphasis bars.",
+    "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-border-width-thick"
      }
-    }
-   }
-  }
- },
- "breakpoint": {
-  "xs": {
-   "$type": "dimension",
-   "$value": "480px",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-breakpoint-xs"
-    }
-   }
-  },
-  "sm": {
-   "$type": "dimension",
-   "$value": "768px",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-breakpoint-sm"
-    }
-   }
-  },
-  "md": {
-   "$type": "dimension",
-   "$value": "1024px",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-breakpoint-md"
-    }
-   }
-  },
-  "lg": {
-   "$type": "dimension",
-   "$value": "1280px",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-breakpoint-lg"
-    }
-   }
-  },
-  "xl": {
-   "$type": "dimension",
-   "$value": "1536px",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-breakpoint-xl"
     }
    }
   }
@@ -997,63 +952,7 @@
    }
   }
  },
- "duration": {
-  "instant": {
-   "$type": "duration",
-   "$value": "0ms",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-duration-instant"
-    }
-   }
-  },
-  "fast": {
-   "$type": "duration",
-   "$value": "100ms",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-duration-fast"
-    }
-   }
-  },
-  "normal": {
-   "$type": "duration",
-   "$value": "200ms",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-duration-normal"
-    }
-   }
-  },
-  "slow": {
-   "$type": "duration",
-   "$value": "300ms",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-duration-slow"
-    }
-   }
-  },
-  "slower": {
-   "$type": "duration",
-   "$value": "500ms",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-duration-slower"
-    }
-   }
-  }
- },
  "easing": {
-  "standard": {
-   "$type": "cubicBezier",
-   "$value": "cubic-bezier(0.2, 0, 0, 1)",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-easing-standard"
-    }
-   }
-  },
   "decelerate": {
    "$type": "cubicBezier",
    "$value": "cubic-bezier(0, 0, 0, 1)",
@@ -1061,16 +960,8 @@
     "atlas": {
      "cssVar": "--atlas-easing-decelerate"
     }
-   }
-  },
-  "accelerate": {
-   "$type": "cubicBezier",
-   "$value": "cubic-bezier(0.3, 0, 1, 1)",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-easing-accelerate"
-    }
-   }
+   },
+   "$description": "Decelerating curve for things entering: arrives fast and settles."
   },
   "linear": {
    "$type": "cubicBezier",
@@ -1079,22 +970,254 @@
     "atlas": {
      "cssVar": "--atlas-easing-linear"
     }
+   },
+   "$description": "Linear curve for progress bars and spinners only."
+  },
+  "standard": {
+   "$type": "cubicBezier",
+   "$value": "cubic-bezier(0.2, 0, 0, 1)",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-standard"
+    }
+   },
+   "$description": "Standard curve for things moving or resizing on screen."
+  },
+  "accelerate": {
+   "$type": "cubicBezier",
+   "$value": "cubic-bezier(0.3, 0, 1, 1)",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-easing-accelerate"
+    }
+   },
+   "$description": "Accelerating curve for things exiting: starts slow and speeds away."
+  }
+ },
+ "font": {
+  "family": {
+   "sans": {
+    "$type": "fontFamily",
+    "$value": "'ABeeZee', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif",
+    "$description": "ABeeZee has no Arabic glyphs, so Arabic uses the self-hosted Noto Sans Arabic (weight 400, OFL) from assets/fonts, then system fonts.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-family-sans"
+     }
+    }
+   },
+   "mono": {
+    "$type": "fontFamily",
+    "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-family-mono"
+     }
+    }
+   }
+  },
+  "size": {
+   "10": {
+    "$type": "dimension",
+    "$value": "0.625rem",
+    "$description": "10px (0.625rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-10"
+     }
+    }
+   },
+   "12": {
+    "$type": "dimension",
+    "$value": "0.75rem",
+    "$description": "12px (0.75rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-12"
+     }
+    }
+   },
+   "14": {
+    "$type": "dimension",
+    "$value": "0.875rem",
+    "$description": "14px (0.875rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-14"
+     }
+    }
+   },
+   "16": {
+    "$type": "dimension",
+    "$value": "1rem",
+    "$description": "16px (1rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-16"
+     }
+    }
+   },
+   "18": {
+    "$type": "dimension",
+    "$value": "1.125rem",
+    "$description": "18px (1.125rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-18"
+     }
+    }
+   },
+   "22": {
+    "$type": "dimension",
+    "$value": "1.375rem",
+    "$description": "22px (1.375rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-22"
+     }
+    }
+   },
+   "28": {
+    "$type": "dimension",
+    "$value": "1.75rem",
+    "$description": "28px (1.75rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-28"
+     }
+    }
+   },
+   "32": {
+    "$type": "dimension",
+    "$value": "2rem",
+    "$description": "32px (2rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-32"
+     }
+    }
+   },
+   "40": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$description": "40px (2.5rem).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-40"
+     }
+    }
+   },
+   "fluid-32-40": {
+    "$type": "dimension",
+    "$value": "clamp(2rem, 1.5rem + 1.6vw, 2.5rem)",
+    "$description": "Fluid display size: 32px up to a 500px viewport, growing to 40px from 1000px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-size-fluid-32-40"
+     }
+    }
+   }
+  },
+  "weight": {
+   "400": {
+    "$type": "fontWeight",
+    "$value": "400",
+    "$description": "Regular weight (400).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-font-weight-400"
+     }
+    }
+   }
+  }
+ },
+ "leading": {
+  "14": {
+   "$type": "dimension",
+   "$value": "0.875rem",
+   "$description": "Line height 14px (0.875rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-14"
+    }
+   }
+  },
+  "18": {
+   "$type": "dimension",
+   "$value": "1.125rem",
+   "$description": "Line height 18px (1.125rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-18"
+    }
+   }
+  },
+  "22": {
+   "$type": "dimension",
+   "$value": "1.375rem",
+   "$description": "Line height 22px (1.375rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-22"
+    }
+   }
+  },
+  "24": {
+   "$type": "dimension",
+   "$value": "1.5rem",
+   "$description": "Line height 24px (1.5rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-24"
+    }
+   }
+  },
+  "28": {
+   "$type": "dimension",
+   "$value": "1.75rem",
+   "$description": "Line height 28px (1.75rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-28"
+    }
+   }
+  },
+  "30": {
+   "$type": "dimension",
+   "$value": "1.875rem",
+   "$description": "Line height 30px (1.875rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-30"
+    }
+   }
+  },
+  "36": {
+   "$type": "dimension",
+   "$value": "2.25rem",
+   "$description": "Line height 36px (2.25rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-36"
+    }
+   }
+  },
+  "48": {
+   "$type": "dimension",
+   "$value": "3rem",
+   "$description": "Line height 48px (3rem).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-leading-48"
+    }
    }
   }
  },
  "opacity": {
-  "disabled": {
-   "$type": "number",
-   "$value": "0.5",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-opacity-disabled"
-    }
-   }
-  },
   "hover": {
    "$type": "number",
    "$value": "0.08",
+   "$description": "State layer on pointer hover.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-opacity-hover"
@@ -1114,6 +1237,7 @@
   "pressed": {
    "$type": "number",
    "$value": "0.14",
+   "$description": "State layer while pressed.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-opacity-pressed"
@@ -1130,9 +1254,20 @@
     }
    }
   },
+  "disabled": {
+   "$type": "number",
+   "$value": "0.5",
+   "$description": "Whole-element opacity when disabled.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-opacity-disabled"
+    }
+   }
+  },
   "scrim": {
    "$type": "number",
    "$value": "0.55",
+   "$description": "Opacity of a modal backdrop.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-opacity-scrim"
@@ -1233,155 +1368,163 @@
   }
  },
  "size": {
-  "icon": {
-   "xs": {
-    "$type": "dimension",
-    "$value": "0.75rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-xs"
-     }
-    }
-   },
-   "sm": {
-    "$type": "dimension",
-    "$value": "1rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-sm"
-     }
-    }
-   },
-   "md": {
-    "$type": "dimension",
-    "$value": "1.25rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-md"
-     }
-    }
-   },
-   "lg": {
-    "$type": "dimension",
-    "$value": "1.5rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-lg"
-     }
-    }
-   },
-   "xl": {
-    "$type": "dimension",
-    "$value": "2rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-xl"
-     }
-    }
-   },
-   "2xl": {
-    "$type": "dimension",
-    "$value": "2.5rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-icon-2xl"
-     }
-    }
-   }
-  },
-  "hit-target": {
-   "$type": "dimension",
-   "$value": "2.75rem",
-   "$description": "44px. Minimum touch target on coarse pointers.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-size-hit-target"
-    }
-   }
-  },
-  "min-target": {
-   "$type": "dimension",
-   "$value": "1.5rem",
-   "$description": "24px. WCAG 2.2 AA 2.5.8 minimum.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-size-min-target"
-    }
-   }
-  },
-  "caret-size": {
-   "$type": "dimension",
-   "$value": "0.5rem",
-   "$description": "Edge of the square whose right and bottom borders draw a chevron caret (stroke: border.width.medium). Use it for every caret in every component.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-size-caret-size"
-    }
-   }
-  },
-  "caret-offset": {
+  "neg-3": {
    "$type": "dimension",
    "$value": "-0.1875rem",
-   "$description": "Shift (3px up) that centres the rotated 8px caret optically on the control mid-line. A rotated square sits 0.354 x size low.",
+   "$description": "Caret optical offset: -3px (-0.1875rem).",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-caret-offset"
+     "cssVar": "--atlas-size-neg-3"
     }
    }
   },
-  "container": {
-   "sm": {
-    "$type": "dimension",
-    "$value": "40rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-sm"
-     }
+  "8": {
+   "$type": "dimension",
+   "$value": "0.5rem",
+   "$description": "8px (0.5rem): caret square edge.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-8"
     }
-   },
-   "md": {
-    "$type": "dimension",
-    "$value": "48rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-md"
-     }
+   }
+  },
+  "12": {
+   "$type": "dimension",
+   "$value": "0.75rem",
+   "$description": "12px (0.75rem): smallest icon.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-12"
     }
-   },
-   "lg": {
-    "$type": "dimension",
-    "$value": "64rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-lg"
-     }
+   }
+  },
+  "16": {
+   "$type": "dimension",
+   "$value": "1rem",
+   "$description": "16px (1rem): icon beside text.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-16"
     }
-   },
-   "xl": {
-    "$type": "dimension",
-    "$value": "80rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-xl"
-     }
+   }
+  },
+  "20": {
+   "$type": "dimension",
+   "$value": "1.25rem",
+   "$description": "20px (1.25rem): icon inside a control.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-20"
     }
-   },
-   "2xl": {
-    "$type": "dimension",
-    "$value": "96rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-2xl"
-     }
+   }
+  },
+  "24": {
+   "$type": "dimension",
+   "$value": "1.5rem",
+   "$description": "24px (1.5rem): navigation icon and minimum pointer target.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-24"
     }
-   },
-   "prose": {
-    "$type": "dimension",
-    "$value": "68ch",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-size-container-prose"
-     }
+   }
+  },
+  "32": {
+   "$type": "dimension",
+   "$value": "2rem",
+   "$description": "32px (2rem): empty-state and feature icon.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-32"
+    }
+   }
+  },
+  "40": {
+   "$type": "dimension",
+   "$value": "2.5rem",
+   "$description": "40px (2.5rem): largest icon.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-40"
+    }
+   }
+  },
+  "44": {
+   "$type": "dimension",
+   "$value": "2.75rem",
+   "$description": "44px (2.75rem): touch target.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-44"
+    }
+   }
+  },
+  "480": {
+   "$type": "dimension",
+   "$value": "30rem",
+   "$description": "30rem (480px): phone breakpoint reference.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-480"
+    }
+   }
+  },
+  "640": {
+   "$type": "dimension",
+   "$value": "40rem",
+   "$description": "40rem (640px): form container width.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-640"
+    }
+   }
+  },
+  "768": {
+   "$type": "dimension",
+   "$value": "48rem",
+   "$description": "48rem (768px): narrow container width and tablet breakpoint reference.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-768"
+    }
+   }
+  },
+  "1024": {
+   "$type": "dimension",
+   "$value": "64rem",
+   "$description": "64rem (1024px): content container width and desktop breakpoint reference.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-1024"
+    }
+   }
+  },
+  "1280": {
+   "$type": "dimension",
+   "$value": "80rem",
+   "$description": "80rem (1280px): page container width and wide breakpoint reference.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-1280"
+    }
+   }
+  },
+  "1536": {
+   "$type": "dimension",
+   "$value": "96rem",
+   "$description": "96rem (1536px): widest container width and ultrawide breakpoint reference.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-1536"
+    }
+   }
+  },
+  "68ch": {
+   "$type": "dimension",
+   "$value": "68ch",
+   "$description": "68ch: prose reading width.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-68ch"
     }
    }
   }
@@ -1586,324 +1729,146 @@
    }
   }
  },
- "font": {
-  "family": {
-   "sans": {
-    "$type": "fontFamily",
-    "$value": "'ABeeZee', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif",
-    "$description": "ABeeZee has no Arabic glyphs, so Arabic uses the self-hosted Noto Sans Arabic (weight 400, OFL) from assets/fonts, then system fonts.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-family-sans"
-     }
-    }
-   },
-   "mono": {
-    "$type": "fontFamily",
-    "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-family-mono"
-     }
+ "tracking": {
+  "neg-0-01": {
+   "$type": "dimension",
+   "$value": "-0.01em",
+   "$description": "Letter spacing -0.01em (tight).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-tracking-neg-0-01"
     }
    }
   },
-  "size": {
-   "2xs": {
-    "$type": "dimension",
-    "$value": "0.625rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-2xs"
-     }
-    }
-   },
-   "xs": {
-    "$type": "dimension",
-    "$value": "0.75rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-xs"
-     }
-    }
-   },
-   "sm": {
-    "$type": "dimension",
-    "$value": "0.875rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-sm"
-     }
-    }
-   },
-   "md": {
-    "$type": "dimension",
-    "$value": "1rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-md"
-     }
-    }
-   },
-   "lg": {
-    "$type": "dimension",
-    "$value": "1.125rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-lg"
-     }
-    }
-   },
-   "xl": {
-    "$type": "dimension",
-    "$value": "1.375rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-xl"
-     }
-    }
-   },
-   "2xl": {
-    "$type": "dimension",
-    "$value": "1.75rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-2xl"
-     }
-    }
-   },
-   "3xl": {
-    "$type": "dimension",
-    "$value": "2rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-3xl"
-     }
-    }
-   },
-   "4xl": {
-    "$type": "dimension",
-    "$value": "2.5rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-size-4xl"
-     }
+  "0": {
+   "$type": "dimension",
+   "$value": "0",
+   "$description": "Letter spacing 0 (normal).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-tracking-0"
     }
    }
   },
-  "weight": {
-   "regular": {
-    "$type": "fontWeight",
-    "$value": "400",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-weight-regular"
-     }
+  "0-02": {
+   "$type": "dimension",
+   "$value": "0.02em",
+   "$description": "Letter spacing 0.02em.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-tracking-0-02"
     }
    }
   },
-  "line-height": {
-   "14": {
-    "$type": "dimension",
-    "$value": "0.875rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-14"
-     }
-    }
-   },
-   "18": {
-    "$type": "dimension",
-    "$value": "1.125rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-18"
-     }
-    }
-   },
-   "22": {
-    "$type": "dimension",
-    "$value": "1.375rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-22"
-     }
-    }
-   },
-   "24": {
-    "$type": "dimension",
-    "$value": "1.5rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-24"
-     }
-    }
-   },
-   "28": {
-    "$type": "dimension",
-    "$value": "1.75rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-28"
-     }
-    }
-   },
-   "30": {
-    "$type": "dimension",
-    "$value": "1.875rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-30"
-     }
-    }
-   },
-   "36": {
-    "$type": "dimension",
-    "$value": "2.25rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-36"
-     }
-    }
-   },
-   "48": {
-    "$type": "dimension",
-    "$value": "3rem",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-line-height-48"
-     }
-    }
-   }
-  },
-  "tracking": {
-   "tight": {
-    "$type": "dimension",
-    "$value": "-0.01em",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-tracking-tight"
-     }
-    }
-   },
-   "normal": {
-    "$type": "dimension",
-    "$value": "0",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-tracking-normal"
-     }
-    }
-   },
-   "wide": {
-    "$type": "dimension",
-    "$value": "0.02em",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-tracking-wide"
-     }
-    }
-   },
-   "caps": {
-    "$type": "dimension",
-    "$value": "0.08em",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-font-tracking-caps"
-     }
+  "0-08": {
+   "$type": "dimension",
+   "$value": "0.08em",
+   "$description": "Letter spacing 0.08em (caps).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-tracking-0-08"
     }
    }
   }
  },
  "z": {
-  "base": {
+  "0": {
    "$type": "number",
    "$value": "0",
+   "$description": "Page content.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-base"
+     "cssVar": "--atlas-z-0"
     }
    }
   },
-  "raised": {
+  "10": {
    "$type": "number",
    "$value": "10",
+   "$description": "Content that overlaps its neighbours (sticky table column).",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-raised"
+     "cssVar": "--atlas-z-10"
     }
    }
   },
-  "dropdown": {
+  "1000": {
    "$type": "number",
    "$value": "1000",
+   "$description": "Open select, combobox and menu lists inside the page.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-dropdown"
+     "cssVar": "--atlas-z-1000"
     }
    }
   },
-  "sticky": {
+  "1100": {
    "$type": "number",
    "$value": "1100",
+   "$description": "Sticky headers, toolbars and fixed navigation bars.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-sticky"
+     "cssVar": "--atlas-z-1100"
     }
    }
   },
-  "skip-link": {
+  "1150": {
    "$type": "number",
    "$value": "1150",
-   "$description": "Above sticky bars so the skip link is never covered.",
+   "$description": "Skip link, above every bar.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-skip-link"
+     "cssVar": "--atlas-z-1150"
     }
    }
   },
-  "overlay": {
+  "1200": {
    "$type": "number",
    "$value": "1200",
+   "$description": "Backdrop behind a modal layer.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-overlay"
+     "cssVar": "--atlas-z-1200"
     }
    }
   },
-  "modal": {
+  "1300": {
    "$type": "number",
    "$value": "1300",
+   "$description": "Dialogs and drawers.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-modal"
+     "cssVar": "--atlas-z-1300"
     }
    }
   },
-  "popover": {
+  "1400": {
    "$type": "number",
    "$value": "1400",
+   "$description": "Popovers and menus: above dialogs so a menu inside a dialog is visible.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-popover"
+     "cssVar": "--atlas-z-1400"
     }
    }
   },
-  "toast": {
+  "1500": {
    "$type": "number",
    "$value": "1500",
+   "$description": "Toasts.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-toast"
+     "cssVar": "--atlas-z-1500"
     }
    }
   },
-  "tooltip": {
+  "1600": {
    "$type": "number",
    "$value": "1600",
+   "$description": "Tooltips, always on top.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-tooltip"
+     "cssVar": "--atlas-z-1600"
     }
    }
   }
