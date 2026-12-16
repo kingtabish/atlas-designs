@@ -10244,7 +10244,7 @@ window.ATLAS_DATA = {
    ]
   },
   "templates": {
-   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Twelve of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, and `template-payments` for a bill paid over the Indian rails.",
+   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Seventeen of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, `template-payments` for a bill paid over the Indian rails; and the second batch of the Phase 2.0.0 list, `template-clearing` for the service request mailbox with its Trash, `template-documents` for document requests, `template-deposits` for fixed deposits and what happens at maturity, `template-notifications` for the notifications centre, and `template-estatements` for the eStatements library with its enrolment states.",
    "difference": [
     {
      "kind": "Component",
@@ -38251,6 +38251,1564 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tpy4-payments\">المدفوعات</a> / <span aria-current=\"page\">دفع فاتورة</span></nav>\n    <h1 class=\"atlas-page-header__title\">دفع فاتورة</h1>\n    <p class=\"atlas-page-header__description\">اختر جهة فاتورة محفوظة والحساب الذي تدفع منه والمبلغ وطريقة سير المال. تظهر الرسوم والإجمالي قبل التأكيد، ولا يُرسل شيء حتى تؤكد في الخطوة التالية.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tpy4-who\">\n      <h2 class=\"atlas-type-h5\" id=\"tpy4-who\">من تدفع له</h2>\n      <ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"اختر جهة فاتورة محفوظة\">\n      <li class=\"atlas-listbox__option atlas-biller-row\" role=\"option\" aria-selected=\"true\">\n        <span class=\"atlas-biller-row__logo\" aria-hidden=\"true\">BE</span>\n        <span class=\"atlas-biller-row__name\">BESCOM</span>\n        <span class=\"atlas-biller-row__reference\">رقم المستهلك 000123456789</span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-biller-row\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-biller-row__logo\" aria-hidden=\"true\">AI</span>\n        <span class=\"atlas-biller-row__name\">Airtel</span>\n        <span class=\"atlas-biller-row__reference\">معرّف العميل 000234567890</span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-biller-row\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-biller-row__logo\" aria-hidden=\"true\">JI</span>\n        <span class=\"atlas-biller-row__name\">Jio</span>\n        <span class=\"atlas-biller-row__reference\">معرّف العميل 000345678901</span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-biller-row\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-biller-row__logo\" aria-hidden=\"true\">MA</span>\n        <span class=\"atlas-biller-row__name\">Mahanagar Gas</span>\n        <span class=\"atlas-biller-row__reference\">رقم المستهلك 000456789012</span>\n      </li>\n      <li class=\"atlas-listbox__option atlas-biller-row\" role=\"option\" aria-selected=\"false\">\n        <span class=\"atlas-biller-row__logo\" aria-hidden=\"true\">LI</span>\n        <span class=\"atlas-biller-row__name\">LIC</span>\n        <span class=\"atlas-biller-row__reference\">معرّف العميل 000567890123</span>\n      </li>\n      </ul>\n      <p class=\"atlas-type-body-sm\"><a class=\"atlas-link\" href=\"#tpy4-add-biller\">إضافة جهة فاتورة جديدة</a></p>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"tpy4-amount-title\">\n      <h2 class=\"atlas-type-h5\" id=\"tpy4-amount-title\">المبلغ والحساب</h2>\n      <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tpy4-from\">الدفع من</label>\n          <div class=\"atlas-select-wrap\">\n            <select class=\"atlas-select\" id=\"tpy4-from\" name=\"from\" aria-describedby=\"tpy4-from-hint\">\n              <option value=\"2145\" selected>الحساب الجاري اليومي · •••• 2145 · INR</option>\n              <option value=\"8810\">حساب التوفير · •••• 8810 · INR</option>\n            </select>\n          </div>\n          <p class=\"atlas-field__hint\" id=\"tpy4-from-hint\">الحساب الذي يخرج منه المبلغ والرسم.</p>\n        </div>\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tpy4-amount\">المبلغ <span class=\"atlas-field__required\">(مطلوب)</span></label>\n          <div class=\"atlas-affix\">\n            <span class=\"atlas-affix__item\">₹</span>\n            <input class=\"atlas-text-field atlas-affix__control\" id=\"tpy4-amount\" name=\"amount\" inputmode=\"decimal\" value=\"2480.00\" aria-describedby=\"tpy4-amount-hint\">\n          </div>\n          <p class=\"atlas-field__hint\" id=\"tpy4-amount-hint\">المبلغ كما هو مطبوع على الفاتورة، بخانتين عشريتين: 2480.00 تعني <bdi dir=\"ltr\">₹2,480.00</bdi>.</p>\n        </div>\n      </div>\n\n      <dl class=\"atlas-description-list\" aria-label=\"المبلغ والرسوم والإجمالي\">\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المبلغ</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">₹2,480.00</bdi></dd></div>\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرسوم</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">₹12.00</bdi> <span class=\"atlas-type-caption atlas-color-tertiary\"><!-- slot: the fee wording from the bank's schedule of charges -->[صياغة الرسوم]</span></dd></div>\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">إجمالي الخصم</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">₹2,492.00</bdi></dd></div>\n      </dl>\n    </section>\n\n    <section class=\"atlas-stack\" data-gap=\"3\" aria-label=\"كيف يسير المال\">\n      <fieldset class=\"atlas-choice-group\" aria-describedby=\"tpy4-rail-hint\">\n        <legend class=\"atlas-choice-group__legend\">كيف يسير المال</legend>\n        <label class=\"atlas-choice-card\">\n          <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"tpy4-rail\" value=\"upi\">\n          <span class=\"atlas-choice-card__content\">\n            <span class=\"atlas-choice-card__badge\">فوري · 24×7</span>\n            <span class=\"atlas-choice-card__title\">UPI</span>\n            <span class=\"atlas-choice-card__description\">من حساب إلى حساب بعنوان UPI. لفواتير كل يوم والمبالغ الصغيرة.</span>\n          </span>\n        </label>\n        <label class=\"atlas-choice-card\">\n          <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"tpy4-rail\" value=\"imps\" checked>\n          <span class=\"atlas-choice-card__content\">\n            <span class=\"atlas-choice-card__badge\">فوري · 24×7</span>\n            <span class=\"atlas-choice-card__title\">IMPS</span>\n            <span class=\"atlas-choice-card__description\">تحويل فوري بين البنوك على مدار الساعة. للمبالغ ضمن حد البنك لـ IMPS.</span>\n          </span>\n        </label>\n        <label class=\"atlas-choice-card\">\n          <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"tpy4-rail\" value=\"rtgs\">\n          <span class=\"atlas-choice-card__content\">\n            <span class=\"atlas-choice-card__badge\">قيمة عالية</span>\n            <span class=\"atlas-choice-card__title\">RTGS</span>\n            <span class=\"atlas-choice-card__description\">تسوية فورية إجمالية للمدفوعات الكبيرة من ₹2,00,000 فما فوق.</span>\n          </span>\n        </label>\n        <label class=\"atlas-choice-card\">\n          <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"tpy4-rail\" value=\"neft\">\n          <span class=\"atlas-choice-card__content\">\n            <span class=\"atlas-choice-card__badge\">دفعات</span>\n            <span class=\"atlas-choice-card__title\">NEFT</span>\n            <span class=\"atlas-choice-card__description\">تسوية مؤجلة على دفعات كل نصف ساعة، على مدار الساعة. للمدفوعات التي يمكن أن تُسوّى ضمن دفعة.</span>\n          </span>\n        </label>\n      </fieldset>\n      <p class=\"atlas-field__hint\" id=\"tpy4-rail-hint\">أربع قنوات، واحدة لكل دفعة. البنك يحدد حد كل قناة، والمبلغ يحدد أيها يمر.</p>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\"><!-- slot: the cut-off sentence for the chosen rail, from the bank -->[صياغة وقت الإقفال لـ IMPS]</p>\n    </section>\n\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">مراجعة الدفعة</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء</button>\n    </div>\n  </form>\n</div>"
     }
    ]
+  },
+  {
+   "name": "template-clearing",
+   "status": "stable",
+   "since": "1.22.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + ul + form + textarea + dl",
+   "description": "The service request mailbox: a list of requests with their status and a state filter for open, closed and sent, the chosen request's conversation with a reply box, moving a request to Trash, the Trash view with restore and delete forever, and the empty views for each of them.",
+   "uses": [
+    "page-header",
+    "layout",
+    "filter-pills",
+    "list",
+    "badge",
+    "alert",
+    "button",
+    "card",
+    "field",
+    "textarea",
+    "link",
+    "empty-state",
+    "divider"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "state filter",
+     "selector": ".atlas-filter-pills",
+     "required": true,
+     "el": "div role=group"
+    },
+    {
+     "part": "state pill",
+     "selector": ".atlas-filter-pill",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "request count",
+     "selector": ".atlas-filter-pill__count",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "request list",
+     "selector": ".atlas-list",
+     "required": true,
+     "el": "ul role=list"
+    },
+    {
+     "part": "request row",
+     "selector": ".atlas-list__item",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "request link",
+     "selector": ".atlas-list__link",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "request status",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "detail",
+     "selector": ".atlas-card",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "reply field",
+     "selector": ".atlas-field",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "reply box",
+     "selector": ".atlas-textarea",
+     "required": false,
+     "el": "textarea"
+    },
+    {
+     "part": "reversibility note",
+     "selector": ".atlas-alert",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "empty view",
+     "selector": ".atlas-empty-state",
+     "required": false,
+     "el": "section"
+    }
+   ],
+   "variants": {
+    "view (page, not an attribute)": [
+     "requests: the state filter, the count, the list and the chosen request's conversation",
+     "trash: what was moved, the undo note, restore and delete forever, and the confirmation before a delete for good",
+     "empty: no requests yet, a filter that matched nothing, or an empty trash"
+    ],
+    "request state (data, not an attribute)": [
+     "sent: with the bank, not acknowledged yet",
+     "open: acknowledged, in progress with a branch",
+     "closed: answered and finished, still readable with its replies"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), every row, badge and action mirrors through logical properties"
+    ]
+   },
+   "states": [
+    {
+     "name": "request chosen",
+     "how": ".atlas-list__link[aria-current=\"true\"] marks the open request whose conversation sits in the card below"
+    },
+    {
+     "name": "status pill pressed",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"] marks one state; the count in its label says how many it matches"
+    },
+    {
+     "name": "moved to Trash",
+     "how": ".atlas-alert[data-tone=\"success\"] names the request, the 30 days and the Undo, and the row is gone from the list"
+    },
+    {
+     "name": "delete for good",
+     "how": ".atlas-alert[data-tone=\"danger\"] restates what is lost and that it cannot be undone before the danger button"
+    },
+    {
+     "name": "empty requests",
+     "how": ".atlas-empty-state[data-variant=\"bordered\"] says the customer has asked nothing yet and keeps Start a request as the one primary action"
+    },
+    {
+     "name": "empty filter",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"] on a count of 0, with the empty state beneath and Show all as the way back"
+    },
+    {
+     "name": "empty trash",
+     "how": ".atlas-empty-state says there is nothing to restore or delete, with no action"
+    },
+    {
+     "name": "bank reply",
+     "how": ".atlas-card names the sender and the minute of each message, and .atlas-field carries the reply"
+    }
+   ],
+   "a11y": {
+    "pattern": "A page header, a filter-pill group with counts as its own labelled controls, a list of links where the current request carries aria-current, a card holding the conversation, and empty states that announce nothing by themselves",
+    "roles": [
+     "banner",
+     "main",
+     "region",
+     "group",
+     "status",
+     "list",
+     "listitem"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-current",
+     "aria-pressed",
+     "aria-describedby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every pill, link and button, 44px on coarse pointers",
+    "notes": [
+     "The filter pills carry their counts in the label, so a screen reader hears Open (1) rather than a bare word",
+     "The request list is a list of links, and the open request carries aria-current so the conversation below is tied to it",
+     "The status is written in the badge text as well as its tone: Open, Closed and Sent never rely on colour alone",
+     "The reply is a labelled textarea with a hint that names what never goes in a message; the error and the hint are wired with aria-describedby",
+     "Moving to Trash is announced in an alert with role=status and names the 30 days and the Undo, so the request can be recovered",
+     "Delete forever is a danger button behind an alert that says what is lost; it is never one tap from the list",
+     "A count of 0 stays a pill, and the empty state beneath it names the filter and offers the action that clears it",
+     "In Arabic the whole screen sets dir and lang, references stay in a bdi run, and every action mirrors to the start edge"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Breadcrumb, the filter pills as one stop each, New request, the request links, the reply box, then Send reply and Move to trash"
+    },
+    {
+     "keys": "Space, Enter",
+     "action": "Presses the focused filter pill; follows the focused request link"
+    },
+    {
+     "keys": "Enter",
+     "action": "In the reply box inserts a new line; the buttons submit and act"
+    },
+    {
+     "keys": "Tab",
+     "action": "In Trash: Restore, Delete forever, then the confirmation buttons, in that order"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The secure mailbox where a customer reads what they asked the bank, replies to it, and clears away the requests they no longer need.",
+    "whenNotToUse": "A support chat with a live agent, or a notification feed the customer only reads: use template-notifications for alerts.",
+    "usageHints": [
+     "The three states are Sent (with the bank, not acknowledged), Open (acknowledged, with a branch) and Closed (answered): the pills, the badges and the count all use these words",
+     "The list carries the request title, the reference in a bdi run, the last update in DD/MMM/YYYY and the status badge at the end",
+     "The conversation shows the sender and the minute of each message: You on one side, the branch or the team that owns the request on the other",
+     "The reply box is a labelled textarea with a hint that names what never goes in a message: no PIN, password or one-time code",
+     "Trash is kept for 30 days, and the alert after a move says the date it is deleted for good and offers Undo",
+     "Delete forever sits behind an alert that says what is lost and that it cannot be undone; the bank's retention wording is a slot, [retention period wording from the bank]",
+     "Slots the bank supplies: the reply time, after-hours wording and the retention period; never state a service level or a fee in the template itself"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Name the state in words in the badge as well as the count in the filter",
+     "Keep the conversation and the reply on the same screen as the chosen request",
+     "Say when a trashed request is deleted for good, and offer Undo the moment it moves"
+    ],
+    "dont": [
+     "Delete a request on one tap, or hide the Trash behind a second menu",
+     "Ask for a card PIN or a one-time code in a reply",
+     "Write a reply service level or a retention period into the template: those are the bank's words in a slot"
+    ]
+   },
+   "related": [
+    "list",
+    "filter-pills",
+    "badge",
+    "alert",
+    "empty-state",
+    "card",
+    "template-notifications"
+   ],
+   "examples": [
+    {
+     "title": "Requests and messages: open, closed and sent as filter pills with counts, five requests, and the chosen request's conversation with a reply",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tcl1-home\">Home</a> / <a href=\"#tcl1-service\">Service</a> / <span aria-current=\"page\">Requests and messages</span></nav>\n    <h1 class=\"atlas-page-header__title\">Requests and messages</h1>\n    <p class=\"atlas-page-header__description\">Everything you have asked the bank and everything it has answered, in one place. Open a request to read the conversation and reply; a request you no longer need can be moved to Trash for 30 days.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"Your requests\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter requests by status\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(5)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"open\">Open <span class=\"atlas-filter-pill__count\">(1)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"closed\">Closed <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"sent\">Sent <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">New request</button>\n    </div>\n\n    <p class=\"atlas-type-body-sm\" role=\"status\">5 requests. Sent sits with the bank but has not been acknowledged yet, Open is acknowledged and in progress, Closed is answered and finished.</p>\n\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl1-r1\" aria-current=\"true\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Cheque book not received</span><span class=\"atlas-list__meta\">SR-2026-0418 · Updated 16/Dec/2026 · With the branch</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Open</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl1-r2\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Update the mobile number on my savings account</span><span class=\"atlas-list__meta\">SR-2026-0402 · Closed 13/Dec/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Closed</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl1-r3\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Duplicate debit on my debit card</span><span class=\"atlas-list__meta\">SR-2026-0389 · Closed 11/Dec/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Closed</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl1-r4\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Change of nominee on my fixed deposit</span><span class=\"atlas-list__meta\">SR-2026-0421 · Sent 16/Dec/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"brand\">Sent</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl1-r5\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Request for a balance certificate</span><span class=\"atlas-list__meta\">SR-2026-0425 · Sent 16/Dec/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"brand\">Sent</span></span></a></li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tcl1-detail\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tcl1-detail\">Cheque book not received</h2>\n      <p class=\"atlas-card__subtitle\"><bdi>SR-2026-0418</bdi> · Opened 14/Dec/2026 · With the branch</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">You · 14/Dec/2026, 10:12</p>\n          <p>I ordered a cheque book on 02/Dec/2026 and it has not arrived. The address on my account has not changed.</p>\n        </div>\n        <hr class=\"atlas-divider\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">Branch services · 15/Dec/2026, 16:40</p>\n          <p>The book was printed on 03/Dec/2026 and handed to the courier on 04/Dec/2026. We have asked the courier to trace it and will write again by 18/Dec/2026. If it has not arrived by then, we will cancel the book and order a new one at no charge.</p>\n        </div>\n        <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Replies usually arrive within 2 working days</p>\n    <p class=\"atlas-alert__text\">Messages you send here reach the branch that owns the request. [After-hours and holiday wording from the bank.]</p>\n  </div>\n</div>\n        <form class=\"atlas-form\" novalidate>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tcl1-reply\">Reply to the bank</label>\n            <p class=\"atlas-field__hint\" id=\"tcl1-reply-hint\">Write only what the branch needs. Never send a card PIN, a password or a one-time code in a message.</p>\n            <textarea class=\"atlas-textarea\" id=\"tcl1-reply\" name=\"reply\" rows=\"4\" aria-describedby=\"tcl1-reply-hint\"></textarea>\n          </div>\n        </form>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\" data-justify=\"between\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Send reply</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Move to trash</button>\n        </div>\n        <a class=\"atlas-link\" href=\"#tcl1-print\">Print the conversation</a>\n      </div>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "Trash: the moved request with Undo, restore and delete forever on each row, and the confirmation before a delete for good",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tcl2-home\">Home</a> / <a href=\"#tcl2-service\">Service</a> / <a href=\"#tcl2-requests\">Requests and messages</a> / <span aria-current=\"page\">Trash</span></nav>\n    <h1 class=\"atlas-page-header__title\">Trash</h1>\n    <p class=\"atlas-page-header__description\">Requests you moved to Trash stay here for 30 days and then are deleted for good. Restore a request to put it back in your list; the bank keeps its own record of every request whether it is in Trash or not.</p>\n    <div class=\"atlas-page-header__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"danger\">Empty trash</button></div>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Request moved to Trash</p>\n    <p class=\"atlas-alert__text\"><bdi>SR-2026-0398</bdi>, Change of nominee on my fixed deposit, is in Trash. It is deleted for good after 30 days, on 15/Jan/2027. Restoring it puts it back with its replies.</p>\n    <div class=\"atlas-alert__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"link\">Undo move</button></div>\n  </div>\n</div>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tcl2-trash\">\n    <h2 class=\"atlas-type-h5\" id=\"tcl2-trash\">In Trash (2)</h2>\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Change of nominee on my fixed deposit</span><span class=\"atlas-list__meta\"><bdi>SR-2026-0398</bdi> · Moved to Trash 16/Dec/2026 · Deleted for good 15/Jan/2027</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Restore</button><button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" data-size=\"sm\">Delete forever</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Old address on my statement</span><span class=\"atlas-list__meta\"><bdi>SR-2026-0371</bdi> · Moved to Trash 02/Dec/2026 · Deleted for good 01/Jan/2027</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Restore</button><button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" data-size=\"sm\">Delete forever</button></span></span>\n      </li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tcl2-confirm\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tcl2-confirm\">Delete <bdi>SR-2026-0398</bdi> for good?</h2>\n      <p class=\"atlas-card__subtitle\">Asked because Delete forever cannot be undone</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-alert\" data-tone=\"danger\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">This cannot be undone</p>\n    <p class=\"atlas-alert__text\">Deleting the request removes it and its three replies from your list and from Trash. The bank keeps its own record for [retention period wording from the bank], and you can ask for a copy by calling the number on the back of your card.</p>\n  </div>\n</div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"danger\">Delete forever</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Keep it</button>\n      </div>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "The empty views: no requests yet, a filter with no matches, and a trash with nothing in it",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When there is nothing to show</h1>\n    <p class=\"atlas-page-header__description\">Three empty views, each saying which one it is: a customer who has never written to the bank, a filter with no matches while the request is still on the page, and a Trash with nothing in it. Every empty view keeps the way out on the page.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tcl3-a\">\n    <h2 class=\"atlas-type-h5\" id=\"tcl3-a\">No requests yet</h2>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tcl3-a-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18v12H3z\"/><path d=\"m3 7 9 6 9-6\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tcl3-a-title\">You have not asked us anything yet</h3>\n      <p class=\"atlas-empty-state__description\">A request is a question, a change to your account or a document you need. You can also write to us about a payment or a card. Replies arrive here, not in your email.</p>\n      <div class=\"atlas-empty-state__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Start a request</button><a class=\"atlas-link\" href=\"#tcl3-help\">See what we can help with</a></div>\n    </section>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tcl3-b\">\n    <h2 class=\"atlas-type-h5\" id=\"tcl3-b\">A filter with no matches</h2>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter requests by status\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(4)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"open\">Open <span class=\"atlas-filter-pill__count\">(0)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"closed\">Closed <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"sent\">Sent <span class=\"atlas-filter-pill__count\">(2)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">0 open requests. All 4 requests you have are closed or sent.</p>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tcl3-b-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M16 16l5 5\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tcl3-b-title\">No open requests</h3>\n      <p class=\"atlas-empty-state__description\">Everything you have asked us is closed or still being sent. Clear the filter to see the other 4 requests.</p>\n      <div class=\"atlas-empty-state__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Show all 4 requests</button></div>\n    </section>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tcl3-c\">\n    <h2 class=\"atlas-type-h5\" id=\"tcl3-c\">Trash is empty</h2>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tcl3-c-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tcl3-c-title\">Nothing in Trash</h3>\n      <p class=\"atlas-empty-state__description\">A request you move to Trash stays here for 30 days so you can restore it. There is nothing to restore or delete right now.</p>\n    </section>\n  </section>\n</div>"
+    },
+    {
+     "title": "The mailbox in Arabic, right to left",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tcl4-home\">الرئيسية</a> / <a href=\"#tcl4-service\">الخدمات</a> / <span aria-current=\"page\">الطلبات والرسائل</span></nav>\n    <h1 class=\"atlas-page-header__title\">الطلبات والرسائل</h1>\n    <p class=\"atlas-page-header__description\">كل ما سألت عنه البنك وكل ما أجاب عنه في مكان واحد. افتح الطلب لتقرأ المحادثة وترد عليها، والطلب الذي لم تعد تحتاجه يمكن نقله إلى المهملات لمدة 30 يوماً.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"طلباتك\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"تصفية الطلبات حسب الحالة\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">الكل <span class=\"atlas-filter-pill__count\">(5)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"open\">مفتوحة <span class=\"atlas-filter-pill__count\">(1)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"closed\">مغلقة <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"sent\">مُرسلة <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">طلب جديد</button>\n    </div>\n\n    <p class=\"atlas-type-body-sm\" role=\"status\">5 طلبات. المُرسلة لدى البنك ولم تُستلم بعد، والمفتوحة مستلمة وقيد المعالجة، والمغلقة مُجابة ومنتهية.</p>\n\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl4-r1\" aria-current=\"true\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">لم يصل دفتر الشيكات</span><span class=\"atlas-list__meta\"><bdi dir=\"ltr\">SR-2026-0418</bdi> · آخر تحديث 16/ديسمبر/2026 · لدى الفرع</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>مفتوح</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl4-r2\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">تحديث رقم الجوال على حساب التوفير</span><span class=\"atlas-list__meta\"><bdi dir=\"ltr\">SR-2026-0402</bdi> · أُغلق 13/ديسمبر/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>مغلق</span></span></a></li>\n      <li class=\"atlas-list__item\"><a class=\"atlas-list__link\" href=\"#tcl4-r3\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">تغيير المستفيد في وديعة لأجل</span><span class=\"atlas-list__meta\"><bdi dir=\"ltr\">SR-2026-0421</bdi> · أُرسل 16/ديسمبر/2026</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"brand\">مُرسل</span></span></a></li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tcl4-detail\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tcl4-detail\">لم يصل دفتر الشيكات</h2>\n      <p class=\"atlas-card__subtitle\"><bdi dir=\"ltr\">SR-2026-0418</bdi> · فُتح 14/ديسمبر/2026 · لدى الفرع</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">أنت · 14/ديسمبر/2026، 10:12</p>\n          <p>طلبت دفتر شيكات في 02/ديسمبر/2026 ولم يصل. العنوان المسجل على حسابي لم يتغير.</p>\n        </div>\n        <hr class=\"atlas-divider\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">خدمات الفرع · 15/ديسمبر/2026، 16:40</p>\n          <p>طُبع الدفتر في 03/ديسمبر/2026 وسُلّم إلى شركة التوصيل في 04/ديسمبر/2026. طلبنا من الشركة تتبعه وسنكتب إليك مجدداً قبل 18/ديسمبر/2026. إن لم يصل حتى ذلك الحين فسنلغي الدفتر ونطلب بديلاً دون رسوم.</p>\n        </div>\n        <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">عادةً نرد خلال يومَي عمل</p>\n    <p class=\"atlas-alert__text\">تصل الرسائل التي ترسلها من هنا إلى الفرع المسؤول عن الطلب. [صياغة أوقات العمل والعطلات من البنك.]</p>\n  </div>\n</div>\n        <form class=\"atlas-form\" novalidate>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tcl4-reply\">الرد على البنك</label>\n            <p class=\"atlas-field__hint\" id=\"tcl4-reply-hint\">اكتب فقط ما يحتاجه الفرع. لا ترسل رقم البطاقة السري ولا كلمة المرور ولا رمز التحقق في رسالة.</p>\n            <textarea class=\"atlas-textarea\" id=\"tcl4-reply\" name=\"reply\" rows=\"4\" aria-describedby=\"tcl4-reply-hint\"></textarea>\n          </div>\n        </form>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\" data-justify=\"between\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">إرسال الرد</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">نقل إلى المهملات</button>\n        </div>\n        <a class=\"atlas-link\" href=\"#tcl4-print\">طباعة المحادثة</a>\n      </div>\n    </div>\n  </section>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-documents",
+   "status": "stable",
+   "since": "1.22.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + form + fieldset + select + input + ul",
+   "description": "Document requests: a cheque book, an IBAN letter, a balance certificate and a clearance letter as choice cards, the account, the leaf count and the delivery mode (a branch or a courier), the page-level notice and the collection states, and the list of requests with their status and a PDF download link.",
+   "uses": [
+    "page-header",
+    "layout",
+    "banner",
+    "choice-card",
+    "radio-group",
+    "field",
+    "select",
+    "alert",
+    "card",
+    "list",
+    "badge",
+    "button",
+    "link",
+    "description-list"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "notice",
+     "selector": ".atlas-banner",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "document choices",
+     "selector": ".atlas-choice-group",
+     "required": true,
+     "el": "fieldset"
+    },
+    {
+     "part": "document",
+     "selector": ".atlas-choice-card",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "document badge",
+     "selector": ".atlas-choice-card__badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "document name",
+     "selector": ".atlas-choice-card__title",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "document note",
+     "selector": ".atlas-choice-card__description",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "account and leaves",
+     "selector": ".atlas-select",
+     "required": true,
+     "el": "select"
+    },
+    {
+     "part": "delivery mode",
+     "selector": ".atlas-radio-group",
+     "required": true,
+     "el": "fieldset"
+    },
+    {
+     "part": "delivery choice",
+     "selector": ".atlas-radio-group__item",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "delivery note",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "field error",
+     "selector": ".atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "next steps or receipt",
+     "selector": ".atlas-card",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "request list",
+     "selector": ".atlas-list",
+     "required": false,
+     "el": "ul role=list"
+    },
+    {
+     "part": "request row",
+     "selector": ".atlas-list__item",
+     "required": false,
+     "el": "li"
+    },
+    {
+     "part": "request status",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "download link",
+     "selector": ".atlas-link",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "document (data, not an attribute)": [
+     "cheque book: a leaf count of 25, 50 or 100 and a delivery mode",
+     "IBAN letter: the account and the delivery mode, no leaf count",
+     "balance certificate: the date the balance is stated for, and the fee",
+     "clearance letter: the cheque or transfer reference and a date to issue it"
+    ],
+    "delivery (component state)": [
+     "collect from a branch: the branch select and what to bring",
+     "by courier: the address on record, restated before the request is sent"
+    ],
+    "request state (data, not an attribute)": [
+     "in progress: being printed or signed, with the day it is expected",
+     "ready: a PDF download link beside the badge",
+     "needs information: the reason in the page notice and a link to the request",
+     "delivered: collected or couriered, with the date and no download"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), cards, fields and badges mirror; references stay isolated"
+    ],
+    "market (data, not an attribute)": [
+     "AE: AED, Emirates ID at the branch, IBAN letter in the list",
+     "IN: INR, a cheque book of 25, 50 or 100 leaves and a passbook, no IBAN letter"
+    ]
+   },
+   "states": [
+    {
+     "name": "document chosen",
+     "how": ".atlas-choice-card:has(.atlas-choice-card__input:checked) marks the one document the request is for"
+    },
+    {
+     "name": "field invalid",
+     "how": "[aria-invalid=\"true\"] on the select with .atlas-field__error beneath it, wired by aria-describedby"
+    },
+    {
+     "name": "delivery chosen",
+     "how": ".atlas-radio-group__input:checked shows one mode, and the note under the group changes with it"
+    },
+    {
+     "name": "request ready",
+     "how": ".atlas-badge[data-tone=\"success\"] beside the download link in .atlas-list__end"
+    },
+    {
+     "name": "request needs information",
+     "how": ".atlas-badge[data-tone=\"warning\"] and the same reason in the page banner above the list"
+    },
+    {
+     "name": "request in progress",
+     "how": ".atlas-badge[data-tone=\"info\"] with the expected day in the row's meta line"
+    }
+   ],
+   "a11y": {
+    "pattern": "A document request form built from a choice-card fieldset, labelled selects, a radio group for delivery and one primary action; the status list beside it is a list of rows with the status in words",
+    "roles": [
+     "banner",
+     "main",
+     "form",
+     "group",
+     "radiogroup",
+     "list",
+     "listitem"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-required"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every radio, select, link and button, 44px on coarse pointers",
+    "notes": [
+     "The document is a choice-card group, so each option is a real radio with its badge, name and sentence read together",
+     "The leaf count and the account are labelled selects inside a field, with the hint linked by aria-describedby",
+     "The delivery mode is one radio group, so the choice between a branch and a courier is a single question with two answers",
+     "An error sits directly under the control it belongs to and says what the bank will print and what to choose instead",
+     "The status list writes every state in words: In progress, Ready, Needs information, Delivered; colour only reinforces it",
+     "A ready document has a download link with its own name (the PDF), not an icon on its own",
+     "The page banner carries a notice about one request and links to that request; it is not an alert beside the field",
+     "In Arabic the form is right to left, references are isolated in a bdi run, and the fee and turnaround wording stay slots"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The document choices as one stop (arrow keys move between cards), then account, leaves, delivery, the address link, then Send request and Cancel"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the four documents in the choice group and between the two delivery modes"
+    },
+    {
+     "keys": "Space",
+     "action": "Chooses the focused card or delivery mode"
+    },
+    {
+     "keys": "Enter",
+     "action": "Opens the focused select, or follows the download link in the list"
+    }
+   ],
+   "ai": {
+    "whenToUse": "A document the customer needs from the bank: a cheque book, an IBAN letter, a balance certificate or a clearance letter, requested in one form and tracked until it arrives.",
+    "whenNotToUse": "A statement or a transaction list, which is template-estatements or template-statement; or a service request that is only a message, which is template-clearing.",
+    "usageHints": [
+     "The four documents are choice-cards in one group: a cheque book, an IBAN letter, a balance certificate and a clearance letter, each with its badge (Free or Fee applies) and a sentence",
+     "The cheque book asks for the account and the leaves (25, 50 or 100); the other documents do not show a leaf count",
+     "Delivery is one radio group: collect from a branch or by courier. The branch adds the branch select and what to bring; the courier restates the address on record",
+     "The form is one column: the leaf count and the account sit side by side in two columns, never three",
+     "The status list uses the list component: the document and its reference in a bdi run, the dates in DD/MMM/YYYY, the badge at the end and the PDF download link beside it",
+     "The fee, courier charge, turnaround, collection and retention wording are slots the bank supplies; the template never states a fee amount or a turnaround itself",
+     "A document that needs something from the customer is a warning badge in the list and the same reason in the page banner, with a link to the request"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Name each document and what it is for in its own sentence",
+     "Keep the delivery mode and the address on record on the same screen as the request",
+     "Put the download link beside the Ready badge on the row that owns the document"
+    ],
+    "dont": [
+     "Write a fee amount, a courier charge or a turnaround into the template",
+     "Hide the reason a request is waiting in a separate help page",
+     "Offer a PDF download on a request that is still being printed"
+    ]
+   },
+   "related": [
+    "choice-card",
+    "radio-group",
+    "select",
+    "list",
+    "badge",
+    "banner",
+    "template-clearing"
+   ],
+   "examples": [
+    {
+     "title": "Request a document: four documents as choice cards, the account, the leaf count, the delivery mode with the courier address, and the steps that follow",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tdc1-home\">Home</a> / <a href=\"#tdc1-services\">Services</a> / <span aria-current=\"page\">Request a document</span></nav>\n    <h1 class=\"atlas-page-header__title\">Request a document</h1>\n    <p class=\"atlas-page-header__description\">Ask for a cheque book, an IBAN letter, a balance certificate or a clearance letter. You choose how it reaches you, and the request appears under Your requests with its status until the document is in your hands.</p>\n  </header>\n\n  <section class=\"atlas-banner\" data-tone=\"info\" aria-label=\"Turnaround time\">\n  <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <p class=\"atlas-banner__text\">Most documents are ready in 2 working days. [Turnaround wording from the bank.]</p>\n  <div class=\"atlas-banner__actions\"><a class=\"atlas-link\" href=\"#tdc1-fees\">Fees for documents</a></div>\n  <button type=\"button\" class=\"atlas-banner__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n</section>\n\n  <form class=\"atlas-form\" novalidate>\n    <div class=\"atlas-stack\" data-gap=\"6\">\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc1-type\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc1-type\">What do you need?</h2>\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">One document per request. The fee on your schedule of charges applies where one is marked. [Fee wording]</p>\n        <fieldset class=\"atlas-choice-group\">\n          <legend class=\"atlas-choice-group__legend\">Document</legend>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document\" value=\"cheque-book\" checked>\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">Free</span>\n              <span class=\"atlas-choice-card__title\">Cheque book</span>\n              <span class=\"atlas-choice-card__description\">25, 50 or 100 leaves, posted to your registered address or collected from a branch.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document\" value=\"iban-letter\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">Free</span>\n              <span class=\"atlas-choice-card__title\">IBAN letter</span>\n              <span class=\"atlas-choice-card__description\">A signed letter with your IBAN, account number and branch, dated and stamped.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document\" value=\"balance-certificate\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">Fee applies</span>\n              <span class=\"atlas-choice-card__title\">Balance certificate</span>\n              <span class=\"atlas-choice-card__description\">Your balance on a date you choose, for a bank, a visa application or a landlord.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document\" value=\"clearance-letter\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">Fee applies</span>\n              <span class=\"atlas-choice-card__title\">Clearance letter</span>\n              <span class=\"atlas-choice-card__description\">A letter confirming that a named cheque or transfer has cleared, and the day it cleared.</span>\n            </span>\n          </label>\n        </fieldset>\n      </section>\n\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc1-where\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc1-where\">Which account and how many</h2>\n        <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc1-account\">Account <span class=\"atlas-field__required\">(required)</span></label>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc1-account\" name=\"account\">\n                <option selected>Business current account ···· 4821</option>\n                <option>Savings account ···· 7713</option>\n              </select>\n            </div>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc1-leaves\">Leaves in the cheque book</label>\n            <p class=\"atlas-field__hint\" id=\"tdc1-leaves-hint\">A book of 25 leaves is free. 50 and 100 leaves: [fee wording].</p>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc1-leaves\" name=\"leaves\" aria-describedby=\"tdc1-leaves-hint\">\n                <option selected>25 leaves</option>\n                <option>50 leaves</option>\n                <option>100 leaves</option>\n              </select>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc1-mode\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc1-mode\">How it reaches you</h2>\n        <fieldset class=\"atlas-radio-group\">\n          <legend class=\"atlas-radio-group__legend\">Delivery</legend>\n          <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery\" value=\"branch\"><span class=\"atlas-radio-group__label\">Collect from a branch</span></label>\n          <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery\" value=\"courier\" checked><span class=\"atlas-radio-group__label\">By courier to my registered address</span></label>\n        </fieldset>\n        <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Courier goes to the address we hold</p>\n    <p class=\"atlas-alert__text\">Flat 1204, Marina Heights, Al Marsa Street, Dubai Marina, Dubai. [Courier wording and courier fee from the bank.] Collection from a branch needs the Emirates ID of the account holder.</p>\n    <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#tdc1-address\">Check your address</a></div>\n  </div>\n</div>\n      </section>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tdc1-next\">\n        <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"tdc1-next\">What happens next</h2></div>\n        <div class=\"atlas-card__body\">\n          <ul class=\"atlas-list\" role=\"list\" data-variant=\"divided\">\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">1. We check the request</span><span class=\"atlas-list__meta\">The account and the signature are matched before anything is printed.</span></span></li>\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">2. The document is prepared</span><span class=\"atlas-list__meta\">It appears under Your requests as Ready, with a PDF you can download.</span></span></li>\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">3. You collect it or it is couriered</span><span class=\"atlas-list__meta\">A branch collection needs photo ID. A courier leaves the document with [courier wording].</span></span></li>\n          </ul>\n        </div>\n      </section>\n\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Send request</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n      </div>\n    </div>\n  </form>\n</div>"
+    },
+    {
+     "title": "Your document requests: a status list with download links, one request that needs information, and the notice above the list",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tdc2-home\">Home</a> / <a href=\"#tdc2-services\">Services</a> / <span aria-current=\"page\">Your document requests</span></nav>\n    <h1 class=\"atlas-page-header__title\">Your document requests</h1>\n    <p class=\"atlas-page-header__description\">Every document you have asked for and where it stands. A ready document can be downloaded here as a PDF; one that needs something from you says what before it moves on.</p>\n    <div class=\"atlas-page-header__actions\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#tdc2-new\">Request a document</a></div>\n  </header>\n\n  <section class=\"atlas-banner\" data-tone=\"warning\" aria-label=\"Clearance letter waiting\">\n  <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <p class=\"atlas-banner__text\">A clearance letter needs one more detail: the clearance letter for cheque 004512 cannot be issued until the cheque has cleared. It is expected to clear on 18/Dec/2026, and the letter follows after that.</p>\n  <div class=\"atlas-banner__actions\"><a class=\"atlas-link\" href=\"#tdc2-r4\">Read the request</a></div>\n  <button type=\"button\" class=\"atlas-banner__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n</section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc2-list\">\n    <h2 class=\"atlas-type-h5\" id=\"tdc2-list\">All requests (5)</h2>\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\">\n          <span class=\"atlas-list__title\">Balance certificate, 30/Nov/2026</span>\n          <span class=\"atlas-list__meta\"><bdi>DOC-2026-1187</bdi> · Requested 28/Nov/2026 · Ready 29/Nov/2026 · PDF</span>\n        </span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Ready</span><a class=\"atlas-link\" href=\"#tdc2-dl-1187\">Download PDF</a></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\">\n          <span class=\"atlas-list__title\">IBAN letter</span>\n          <span class=\"atlas-list__meta\"><bdi>DOC-2026-1179</bdi> · Requested 24/Nov/2026 · Ready 25/Nov/2026 · PDF</span>\n        </span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Ready</span><a class=\"atlas-link\" href=\"#tdc2-dl-1179\">Download PDF</a></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\">\n          <span class=\"atlas-list__title\">Cheque book, 50 leaves</span>\n          <span class=\"atlas-list__meta\"><bdi>DOC-2026-1164</bdi> · Requested 15/Dec/2026 · Being printed, ready by 18/Dec/2026</span>\n        </span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>In progress</span></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\">\n          <span class=\"atlas-list__title\">Clearance letter, cheque 004512</span>\n          <span class=\"atlas-list__meta\"><bdi>DOC-2026-1201</bdi> · Requested 16/Dec/2026 · Waiting for the cheque to clear</span>\n        </span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Needs information</span><a class=\"atlas-link\" href=\"#tdc2-r4\">Read the request</a></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\">\n          <span class=\"atlas-list__title\">Cheque book, 25 leaves</span>\n          <span class=\"atlas-list__meta\"><bdi>DOC-2026-1098</bdi> · Requested 18/Nov/2026 · Delivered to the branch 21/Nov/2026</span>\n        </span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Delivered</span></span></span>\n      </li>\n    </ul>\n  </section>\n\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">A document stays downloadable here for 90 days after it is ready. After that, request it again. [Retention wording from the bank.]</p>\n</div>"
+    },
+    {
+     "title": "The states around the form: a leaf count the bank will not print and the error beside it, the branch collection, and a ready document's details",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When something needs fixing or collecting</h1>\n    <p class=\"atlas-page-header__description\">Two states of the same request: a leaf count the bank will not print, said beside the field it belongs to, and collection from a branch, where the branch and what to bring replace the courier note.</p>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"6\">\n    <section class=\"atlas-card\" aria-labelledby=\"tdc3-a\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tdc3-a\">A leaf count we cannot print</h2>\n        <p class=\"atlas-card__subtitle\">Cheque book, Business current account ···· 4821</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc3-leaves\">Leaves in the cheque book</label>\n            <p class=\"atlas-field__hint\" id=\"tdc3-leaves-hint\">A book of 25 leaves is free. 50 and 100 leaves: [fee wording].</p>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc3-leaves\" name=\"leaves\" aria-invalid=\"true\" aria-describedby=\"tdc3-leaves-hint tdc3-leaves-error\">\n                <option selected>10 leaves</option>\n                <option>25 leaves</option>\n                <option>50 leaves</option>\n                <option>100 leaves</option>\n              </select>\n            </div>\n            <p class=\"atlas-field__error\" id=\"tdc3-leaves-error\">A cheque book is printed in 25, 50 or 100 leaves. Choose one of those.</p>\n          </div>\n          <fieldset class=\"atlas-radio-group\">\n            <legend class=\"atlas-radio-group__legend\">Delivery</legend>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery3\" value=\"branch\" checked><span class=\"atlas-radio-group__label\">Collect from a branch</span></label>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery3\" value=\"courier\"><span class=\"atlas-radio-group__label\">By courier to my registered address</span></label>\n          </fieldset>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc3-branch\">Branch</label>\n            <p class=\"atlas-field__hint\" id=\"tdc3-branch-hint\">The branch holds the book for 14 days after it is ready. [Branch hours wording.]</p>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc3-branch\" name=\"branch\" aria-describedby=\"tdc3-branch-hint\">\n                <option selected>Dubai Marina branch, Al Marsa Street</option>\n                <option>Jumeirah branch, Beach Road</option>\n                <option>Business Bay branch, Sheikh Zayed Road</option>\n              </select>\n            </div>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">Bring the Emirates ID of the account holder. [Collection wording from the bank.]</p>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tdc3-b\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tdc3-b\">A ready document and its receipt</h2>\n        <p class=\"atlas-card__subtitle\">What is listed beside the document once it is ready</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Document</dt><dd class=\"atlas-description-list__desc\">Balance certificate, as on 30/Nov/2026</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi>DOC-2026-1187</bdi></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Account</dt><dd class=\"atlas-description-list__desc\">Business current account ···· 4821</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Ready</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Collected</dt><dd class=\"atlas-description-list__desc\">Not yet</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Keep until</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2027-02-27\">27/Feb/2027</time></dd></div></dl>\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <a class=\"atlas-button\" data-variant=\"primary\" href=\"#tdc3-dl\">Download PDF</a>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Email it to me</button>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "The document request in Arabic, right to left",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tdc4-home\">الرئيسية</a> / <a href=\"#tdc4-services\">الخدمات</a> / <span aria-current=\"page\">طلب مستند</span></nav>\n    <h1 class=\"atlas-page-header__title\">طلب مستند</h1>\n    <p class=\"atlas-page-header__description\">اطلب دفتر شيكات أو خطاب آيبان أو شهادة رصيد أو خطاب تأكيد التحصيل. أنت تختار كيف يصل إليك، ويظهر الطلب ضمن طلباتك مع حالته حتى يصل المستند إلى يدك.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <div class=\"atlas-stack\" data-gap=\"6\">\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc4-type\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc4-type\">ما الذي تحتاجه؟</h2>\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">مستند واحد في كل طلب. تُطبَّق الرسوم المذكورة في جدول الرسوم حيث يُشار إلى ذلك. [صياغة الرسوم]</p>\n        <fieldset class=\"atlas-choice-group\">\n          <legend class=\"atlas-choice-group__legend\">المستند</legend>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document-ar\" value=\"cheque-book\" checked>\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">مجاناً</span>\n              <span class=\"atlas-choice-card__title\">دفتر شيكات</span>\n              <span class=\"atlas-choice-card__description\">25 أو 50 أو 100 ورقة، يُرسل إلى عنوانك المسجل أو يُستلم من الفرع.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document-ar\" value=\"iban-letter\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">مجاناً</span>\n              <span class=\"atlas-choice-card__title\">خطاب آيبان</span>\n              <span class=\"atlas-choice-card__description\">خطاب موقع يحمل الآيبان ورقم الحساب والفرع، مؤرخ ومختوم.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document-ar\" value=\"balance-certificate\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">توجد رسوم</span>\n              <span class=\"atlas-choice-card__title\">شهادة رصيد</span>\n              <span class=\"atlas-choice-card__description\">رصيدك في تاريخ تختاره، لبنك أو طلب تأشيرة أو مالك العقار.</span>\n            </span>\n          </label>\n          <label class=\"atlas-choice-card\">\n            <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"document-ar\" value=\"clearance-letter\">\n            <span class=\"atlas-choice-card__content\">\n              <span class=\"atlas-choice-card__badge\">توجد رسوم</span>\n              <span class=\"atlas-choice-card__title\">خطاب تأكيد التحصيل</span>\n              <span class=\"atlas-choice-card__description\">خطاب يؤكد تحصيل شيك أو تحويل بالاسم ويذكر يوم التحصيل.</span>\n            </span>\n          </label>\n        </fieldset>\n      </section>\n\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc4-where\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc4-where\">أي حساب وكم ورقة</h2>\n        <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc4-account\">الحساب <span class=\"atlas-field__required\">(مطلوب)</span></label>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc4-account\" name=\"account\">\n                <option selected>الحساب الجاري للأعمال ···· 4821</option>\n                <option>حساب التوفير ···· 7713</option>\n              </select>\n            </div>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdc4-leaves\">عدد أوراق دفتر الشيكات</label>\n            <p class=\"atlas-field__hint\" id=\"tdc4-leaves-hint\">دفتر 25 ورقة مجاني. 50 و100 ورقة: [صياغة الرسوم].</p>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdc4-leaves\" name=\"leaves\" aria-describedby=\"tdc4-leaves-hint\">\n                <option selected>25 ورقة</option>\n                <option>50 ورقة</option>\n                <option>100 ورقة</option>\n              </select>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdc4-mode\">\n        <h2 class=\"atlas-type-h5\" id=\"tdc4-mode\">كيف يصل إليك</h2>\n        <fieldset class=\"atlas-radio-group\">\n          <legend class=\"atlas-radio-group__legend\">التسليم</legend>\n          <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery-ar\" value=\"branch\"><span class=\"atlas-radio-group__label\">الاستلام من الفرع</span></label>\n          <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"delivery-ar\" value=\"courier\" checked><span class=\"atlas-radio-group__label\">عبر البريد السريع إلى عنواني المسجل</span></label>\n        </fieldset>\n        <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">يُرسل البريد السريع إلى العنوان المسجل لدينا</p>\n    <p class=\"atlas-alert__text\">شقة 1204، مارينا هايتس، شارع المرسى، دبي مارينا، دبي. [صياغة البريد السريع ورسومه من البنك.] الاستلام من الفرع يتطلب هوية إماراتية لصاحب الحساب.</p>\n    <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#tdc4-address\">تحقق من عنوانك</a></div>\n  </div>\n</div>\n      </section>\n\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">إرسال الطلب</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء</button>\n      </div>\n    </div>\n  </form>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-deposits",
+   "status": "stable",
+   "since": "1.22.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + form + fieldset + select + input + dl",
+   "description": "A fixed or term deposit: the account and currency it comes from, the amount on the affix control, the term in years, months and days on duration-input, the rate and the maturity date in one date row, and the summary that restates the maturity value on the amount component; plus a standing instruction that says what happens at maturity, the refusals and an Arabic example.",
+   "uses": [
+    "page-header",
+    "layout",
+    "field",
+    "select",
+    "affix",
+    "duration-input",
+    "radio-group",
+    "choice-card",
+    "amount",
+    "description-list",
+    "card",
+    "alert",
+    "button",
+    "link"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "form",
+     "selector": ".atlas-form",
+     "required": true,
+     "el": "form"
+    },
+    {
+     "part": "form and summary",
+     "selector": ".atlas-sidebar-layout",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "account and currency",
+     "selector": ".atlas-select",
+     "required": true,
+     "el": "select"
+    },
+    {
+     "part": "amount entry",
+     "selector": ".atlas-affix",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "currency mark",
+     "selector": ".atlas-affix__item",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "term",
+     "selector": ".atlas-duration-input",
+     "required": true,
+     "el": "fieldset"
+    },
+    {
+     "part": "term unit",
+     "selector": ".atlas-duration-input__field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "term total",
+     "selector": ".atlas-duration-input__total",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "interest payout",
+     "selector": ".atlas-radio-group",
+     "required": false,
+     "el": "fieldset"
+    },
+    {
+     "part": "summary",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "maturity value",
+     "selector": ".atlas-amount",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "maturity figure",
+     "selector": ".atlas-amount__digits",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "rate and dates",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "date",
+     "selector": ".atlas-description-list__desc",
+     "required": true,
+     "el": "dd"
+    },
+    {
+     "part": "field error",
+     "selector": ".atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "term error",
+     "selector": ".atlas-duration-input .atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "warning or note",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "screen (page, not an attribute)": [
+     "book a deposit: amount, currency, term, payout and the summary with the maturity value",
+     "standing instruction: what happens at maturity, the account it pays into and the instruction it saves",
+     "refusal: an amount below the minimum, or a day count that cannot be placed"
+    ],
+    "term (component state)": [
+     "two years and six months: the total reads 910 days (2 years, 6 months)",
+     "one year: the total reads 365 days (1 year)",
+     "days with no month: refused above 29 with the error under the days field"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the amount, currency code and dates mirror with the page"
+    ],
+    "market (data, not an attribute)": [
+     "IN: INR with the rupee before the figure and lakh grouping (₹5,00,000.00)",
+     "AE: AED after the figure (100,000.00 AED), the UI in Arabic in the right-to-left example"
+    ]
+   },
+   "states": [
+    {
+     "name": "amount shown",
+     "how": ".atlas-amount at display size with the market-formatted figure in its value and .atlas-amount__currency carrying the mark or code"
+    },
+    {
+     "name": "term valid",
+     "how": ".atlas-duration-input__total reads the day total and the years, months and days in words"
+    },
+    {
+     "name": "days refused",
+     "how": "[aria-invalid=\"true\"] on the days control with .atlas-field__error inside the duration fieldset"
+    },
+    {
+     "name": "amount refused",
+     "how": "[aria-invalid=\"true\"] on the amount field with .atlas-field__error beneath the affix"
+    },
+    {
+     "name": "maturity instruction chosen",
+     "how": ".atlas-choice-card:has(.atlas-choice-card__input:checked) picks what happens on the maturity date"
+    },
+    {
+     "name": "rate fixed",
+     "how": ".atlas-alert[data-tone=\"warning\"] says the rate holds until maturity and leaves the withdrawal and tax wording to the bank"
+    }
+   ],
+   "a11y": {
+    "pattern": "A deposit form with labelled selects and an affixed amount, the term as one fieldset of three unit fields, the payout as a radio group, and a summary card that restates every figure a customer must agree to",
+    "roles": [
+     "banner",
+     "main",
+     "form",
+     "group",
+     "radiogroup",
+     "status"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-required"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every control, 44px on coarse pointers and for the duration fields",
+    "notes": [
+     "The term is one fieldset with three inputs in the order years, months, days, each with its own label, and the total in days is read under them",
+     "A day count above 29 with no month chosen is refused in place, with aria-invalid on the days field and the error text wired to it",
+     "The amount entry is an affix control with the currency mark as a fixed part; the figure that will leave the account is restated in words under it",
+     "The summary reads the rate, the term and the maturity date as description-list terms, and the maturity value as a display-size amount, so a screen reader meets the same numbers the button commits",
+     "Dates are DD/MMM/YYYY inside a time element with the ISO date, in the summary and in the standing instruction alike",
+     "The standing instruction is one choice-card group, so the three outcomes at maturity are one question with three answers",
+     "The warning alert says the rate is fixed and leaves premature withdrawal and tax wording to the bank; it never states a penalty or a rate itself",
+     "In Arabic the layout is right to left, the AED code follows the figure as the market prints it, and the duration units are labelled سنوات، أشهر، أيام"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Account, currency, amount, the three term fields in order, the payout radios as one stop, then the summary buttons"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the payout radios; Page Up and Page Down have no effect in the term fields"
+    },
+    {
+     "keys": "Enter",
+     "action": "Submits the form from a field; follows the focused link"
+    },
+    {
+     "keys": "Space",
+     "action": "Chooses the focused payout radio or the focused button"
+    }
+   ],
+   "ai": {
+    "whenToUse": "Opening a fixed or term deposit: the amount, the currency, the term in years, months and days, the rate and the maturity date, and the maturity value the customer agrees to.",
+    "whenNotToUse": "A savings account or a transfer into one: those are template-accounts and template-transfer. A deposit's standing instruction is a second example of this template, not a new screen.",
+    "usageHints": [
+     "Every figure goes through Atlas.format.money with the market's currency: ₹5,00,000.00 with Indian grouping in rupees, 100,000.00 AED with the code after the figure in dirhams; the summary uses the amount component, not typed numbers",
+     "The amount entry is the affix control with the market's mark at the start (₹) or the code (AED); the input holds the digits and the summary shows the formatted figure",
+     "The term is duration-input in years, months and days, with the nominal total under it (a year 365 days, a month 30) and the real maturity date in the summary",
+     "The rate and the maturity date sit in one description-list: the term row reads the booking date to the maturity date, and the maturity date has its own row in DD/MMM/YYYY",
+     "The maturity value is the amount component at display size: principal plus interest, compounded quarterly unless the bank's product says otherwise, computed rather than typed",
+     "The standing instruction is a second example: one choice-card group (renew principal and interest, renew the principal only, pay everything out), the account it pays into, and the date it runs",
+     "The minimum amount, premature withdrawal, compounding, payout, renewal and tax wording are slots: the template never states a rate, a fee or a penalty itself",
+     "On the Arabic example the market is the UAE: AED follows the figure, dates stay DD/Month/YYYY, and the currency, term and summary labels are Arabic"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Show the maturity value and the interest earned before the customer confirms",
+     "Keep the rate, the term and the maturity date in one summary the button commits",
+     "Use duration-input for the term so a customer can type years, months and days"
+    ],
+    "dont": [
+     "Type a maturity value into the markup without computing it from the amount, rate and term",
+     "Ask for the term as a single number of days or a dropdown of months only",
+     "State a premature-withdrawal penalty or a tax rule the bank has not supplied"
+    ]
+   },
+   "related": [
+    "duration-input",
+    "amount",
+    "affix",
+    "description-list",
+    "choice-card",
+    "template-accounts"
+   ],
+   "examples": [
+    {
+     "title": "Open a fixed deposit in India: ₹5,00,000.00 for 2 years and 6 months at 7.25% a year, with the rate and maturity dates and the maturity value ₹5,98,385.44",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tdp1-home\">Home</a> / <a href=\"#tdp1-accounts\">Accounts</a> / <a href=\"#tdp1-fixed\">Fixed deposits</a> / <span aria-current=\"page\">Open a deposit</span></nav>\n    <h1 class=\"atlas-page-header__title\">Open a fixed deposit</h1>\n    <p class=\"atlas-page-header__description\">Lock money away for a term you choose and earn a fixed rate until the maturity date. The money leaves the account when you confirm. The least for this product is [minimum amount wording].</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <div class=\"atlas-sidebar-layout\" data-gap=\"6\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdp1-from\">\n          <h2 class=\"atlas-type-h5\" id=\"tdp1-from\">From and how much</h2>\n          <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tdp1-account\">Take the money from <span class=\"atlas-field__required\">(required)</span></label>\n              <div class=\"atlas-select-wrap\">\n                <select class=\"atlas-select\" id=\"tdp1-account\" name=\"account\">\n                  <option selected>Savings account ···· 4821 · ₹2,41,090.55 available</option>\n                  <option>Current account ···· 1190 · ₹84,320.00 available</option>\n                </select>\n              </div>\n            </div>\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tdp1-currency\">Currency</label>\n              <p class=\"atlas-field__hint\" id=\"tdp1-currency-hint\">The deposit is held in this currency; it cannot be changed after booking.</p>\n              <div class=\"atlas-select-wrap\">\n                <select class=\"atlas-select\" id=\"tdp1-currency\" name=\"currency\" aria-describedby=\"tdp1-currency-hint\">\n                  <option selected>INR — Indian rupee</option>\n                </select>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdp1-amount\">Deposit amount <span class=\"atlas-field__required\">(required)</span></label>\n            <div class=\"atlas-affix\">\n              <span class=\"atlas-affix__item\">₹</span>\n              <input class=\"atlas-text-field atlas-affix__control\" id=\"tdp1-amount\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" value=\"500000\" aria-describedby=\"tdp1-amount-hint\">\n            </div>\n            <p class=\"atlas-field__hint\" id=\"tdp1-amount-hint\">Shown as ₹5,00,000.00. The money leaves the savings account when you confirm, and no more than the available balance can be locked.</p>\n          </div>\n        </section>\n\n        <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdp1-term\">\n          <h2 class=\"atlas-type-h5\" id=\"tdp1-term\">For how long</h2>\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">Years, months and days. The rate follows the term; the maturity date is counted from the day the deposit is booked.</p>\n          <fieldset class=\"atlas-duration-input\" data-atlas-duration-input data-atlas-max-years=\"10\">\n              <legend class=\"atlas-duration-input__label\">Term</legend>\n              <div class=\"atlas-duration-input__fields\">\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp1-years\" data-unit=\"years\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"2\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp1-years\">Years</label>\n                </div>\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp1-months\" data-unit=\"months\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"6\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp1-months\">Months</label>\n                </div>\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp1-days\" data-unit=\"days\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"0\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp1-days\">Days</label>\n                </div>\n              </div>\n              <p class=\"atlas-duration-input__total\">910 days (2 years, 6 months)</p>\n            </fieldset>\n        </section>\n\n        <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdp1-payout\">\n          <h2 class=\"atlas-type-h5\" id=\"tdp1-payout\">Where the interest goes</h2>\n          <fieldset class=\"atlas-radio-group\" data-orientation=\"horizontal\">\n            <legend class=\"atlas-radio-group__legend\">Interest payout</legend>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"payout\" value=\"maturity\" checked><span class=\"atlas-radio-group__label\">With the principal at maturity</span></label>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"payout\" value=\"monthly\"><span class=\"atlas-radio-group__label\">Every month</span></label>\n          </fieldset>\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">Interest left to the maturity date is compounded quarterly. [Payout and compounding wording from the bank.]</p>\n        </section>\n      </div>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tdp1-sum\">\n        <div class=\"atlas-card__header\">\n          <h2 class=\"atlas-card__title\" id=\"tdp1-sum\">Summary</h2>\n          <p class=\"atlas-card__subtitle\">Fixed deposit · 2 years, 6 months · 7.25% a year</p>\n        </div>\n        <div class=\"atlas-card__body\">\n          <div class=\"atlas-stack\" data-gap=\"5\">\n            <div class=\"atlas-stack\" data-gap=\"1\">\n              <p class=\"atlas-type-label atlas-color-secondary\">Maturity value on 16/Jun/2029</p>\n              <div class=\"atlas-amount\" data-size=\"display\">\n  <span class=\"atlas-amount__currency\">₹</span>\n  <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">5,98,385.44</span></span>\n</div>\n              <p class=\"atlas-type-body-sm atlas-color-secondary\">Interest earned ₹98,385.44, compounded quarterly.</p>\n            </div>\n            <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Deposit amount</dt><dd class=\"atlas-description-list__desc\">₹5,00,000.00</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Interest rate</dt><dd class=\"atlas-description-list__desc\">7.25% a year, fixed for the term</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Term</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">16/Dec/2026</time> to <time datetime=\"2029-06-16\">16/Jun/2029</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Maturity date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2029-06-16\">16/Jun/2029</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Money comes from</dt><dd class=\"atlas-description-list__desc\">Savings account ···· 4821</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Interest goes</dt><dd class=\"atlas-description-list__desc\">With the principal at maturity</dd></div></dl>\n          </div>\n        </div>\n        <div class=\"atlas-card__footer\">\n          <div class=\"atlas-stack\" data-gap=\"3\">\n            <div class=\"atlas-alert\" data-tone=\"warning\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">The rate is fixed until the maturity date</p>\n    <p class=\"atlas-alert__text\">The bank pays simple or compound interest as the product states, and [premature withdrawal wording]. [Tax and TDS wording for this market.]</p>\n  </div>\n</div>\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Confirm deposit</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n            </div>\n          </div>\n        </div>\n      </section>\n    </div>\n  </form>\n</div>"
+    },
+    {
+     "title": "The standing instruction: what happens at maturity as three choice cards, the account it pays into, and the instruction restated before saving",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tdp2-home\">Home</a> / <a href=\"#tdp2-fixed\">Fixed deposits</a> / <a href=\"#tdp2-fd\">Deposit 4418 2091</a> / <span aria-current=\"page\">Standing instruction</span></nav>\n    <h1 class=\"atlas-page-header__title\">What happens at maturity</h1>\n    <p class=\"atlas-page-header__description\">Deposit 4418 2091 of ₹5,00,000.00 matures on 16/Jun/2029. Tell us once what to do with the principal and the interest; until then the money is paid into the account it came from.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-card\" aria-labelledby=\"tdp2-card\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tdp2-card\">Standing instruction on maturity</h2>\n        <p class=\"atlas-card__subtitle\">Runs once, on 16/Jun/2029</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"5\">\n          <fieldset class=\"atlas-choice-group\">\n            <legend class=\"atlas-choice-group__legend\">On the maturity date</legend>\n            <label class=\"atlas-choice-card\">\n              <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"on-maturity\" value=\"renew-both\" checked>\n              <span class=\"atlas-choice-card__content\">\n                <span class=\"atlas-choice-card__badge\">Keeps the rate</span>\n                <span class=\"atlas-choice-card__title\">Renew principal and interest</span>\n                <span class=\"atlas-choice-card__description\">₹5,98,385.44 is booked for another 2 years, 6 months at the rate on that day.</span>\n              </span>\n            </label>\n            <label class=\"atlas-choice-card\">\n              <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"on-maturity\" value=\"renew-principal\">\n              <span class=\"atlas-choice-card__content\">\n                <span class=\"atlas-choice-card__badge\">Interest paid out</span>\n                <span class=\"atlas-choice-card__title\">Renew the principal only</span>\n                <span class=\"atlas-choice-card__description\">₹5,00,000.00 is booked again for 2 years, 6 months and ₹98,385.44 goes to your account.</span>\n              </span>\n            </label>\n            <label class=\"atlas-choice-card\">\n              <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"on-maturity\" value=\"pay-out\">\n              <span class=\"atlas-choice-card__content\">\n                <span class=\"atlas-choice-card__badge\">No renewal</span>\n                <span class=\"atlas-choice-card__title\">Pay everything to my account</span>\n                <span class=\"atlas-choice-card__description\">₹5,98,385.44 is paid into the account you choose and the deposit closes.</span>\n              </span>\n            </label>\n          </fieldset>\n\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdp2-account\">Pay interest and maturity value into</label>\n            <p class=\"atlas-field__hint\" id=\"tdp2-account-hint\">Used when any part of the maturity value is paid out rather than renewed.</p>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"tdp2-account\" name=\"account\" aria-describedby=\"tdp2-account-hint\">\n                <option selected>Savings account ···· 4821</option>\n                <option>Current account ···· 1190</option>\n              </select>\n            </div>\n          </div>\n\n          <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Deposit</dt><dd class=\"atlas-description-list__desc\">Fixed deposit 4418 2091</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Principal</dt><dd class=\"atlas-description-list__desc\">₹5,00,000.00</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Interest rate</dt><dd class=\"atlas-description-list__desc\">7.25% a year</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Term</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">16/Dec/2026</time> to <time datetime=\"2029-06-16\">16/Jun/2029</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Maturity value</dt><dd class=\"atlas-description-list__desc\">₹5,98,385.44 on <time datetime=\"2029-06-16\">16/Jun/2029</time></dd></div></dl>\n\n          <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">The instruction runs on the maturity date</p>\n    <p class=\"atlas-alert__text\">Change or cancel it until 17:00 on 15/Jun/2029, the day before maturity. After that the deposit renews or pays out as the instruction says. A renewal books the rate in force on that day, not today’s rate; [renewal rate wording].</p>\n  </div>\n</div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Save instruction</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n        </div>\n      </div>\n    </section>\n  </form>\n</div>"
+    },
+    {
+     "title": "Refusals: an amount below the minimum and 45 days with no month chosen, each error beside the field it belongs to",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When the deposit cannot be booked as typed</h1>\n    <p class=\"atlas-page-header__description\">Two refusals on the same form: an amount below the least the bank accepts, and a day count above 29 with no month beside it. Each error sits directly under the field it belongs to and says what to enter instead.</p>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"6\">\n    <section class=\"atlas-card\" aria-labelledby=\"tdp3-a\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tdp3-a\">An amount below the minimum</h2>\n        <p class=\"atlas-card__subtitle\">Fixed deposit · 2 years, 6 months</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdp3-amount\">Deposit amount <span class=\"atlas-field__required\">(required)</span></label>\n            <div class=\"atlas-affix\">\n              <span class=\"atlas-affix__item\">₹</span>\n              <input class=\"atlas-text-field atlas-affix__control\" id=\"tdp3-amount\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" value=\"5000\" aria-invalid=\"true\" aria-describedby=\"tdp3-amount-error\">\n            </div>\n            <p class=\"atlas-field__error\" id=\"tdp3-amount-error\">The least for this product is ₹10,000.00. Enter ₹10,000.00 or more, or choose a shorter term.</p>\n          </div>\n          <div class=\"atlas-alert\" data-tone=\"warning\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">The rate for this term is quoted at the minimum</p>\n    <p class=\"atlas-alert__text\">Rates for this product are set by term and amount. [Rate and minimum wording from the bank.]</p>\n  </div>\n</div>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tdp3-b\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tdp3-b\">45 days with no month chosen</h2>\n        <p class=\"atlas-card__subtitle\">duration-input refuses a day count it cannot place</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <fieldset class=\"atlas-duration-input\" data-atlas-duration-input data-atlas-max-years=\"10\">\n              <legend class=\"atlas-duration-input__label\">Term</legend>\n              <div class=\"atlas-duration-input__fields\">\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp3-years\" data-unit=\"years\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"0\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp3-years\">Years</label>\n                </div>\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp3-months\" data-unit=\"months\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"0\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp3-months\">Months</label>\n                </div>\n                <div class=\"atlas-duration-input__field\">\n                  <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp3-days\" data-unit=\"days\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"45\" aria-invalid=\"true\" aria-describedby=\"tdp3-dur-error\">\n                  <label class=\"atlas-duration-input__unit\" for=\"tdp3-days\">Days</label>\n                </div>\n              </div>\n              <p class=\"atlas-duration-input__total\">45 days (45 days)</p>\n              <p class=\"atlas-field__error\" id=\"tdp3-dur-error\">Choose a month as well, or enter 29 days or fewer.</p>\n            </fieldset>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <p class=\"atlas-type-body-sm atlas-color-secondary\">The day total is nominal: a year counts 365 days and a month 30. The real maturity date is counted from the booking date and shown in the summary.</p>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "Opening a deposit in Arabic, right to left, in UAE dirhams",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tdp4-home\">الرئيسية</a> / <a href=\"#tdp4-accounts\">الحسابات</a> / <a href=\"#tdp4-fixed\">الودائع لأجل</a> / <span aria-current=\"page\">فتح وديعة</span></nav>\n    <h1 class=\"atlas-page-header__title\">فتح وديعة لأجل</h1>\n    <p class=\"atlas-page-header__description\">احبس مبلغاً لمدة تختارها واكسب سعراً ثابتاً حتى تاريخ الاستحقاق. يخرج المبلغ من الحساب عند التأكيد. الحد الأدنى لهذا المنتج [صياغة الحد الأدنى].</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <div class=\"atlas-sidebar-layout\" data-gap=\"6\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdp4-from\">\n          <h2 class=\"atlas-type-h5\" id=\"tdp4-from\">من أين وبكم</h2>\n          <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tdp4-account\">خذ المبلغ من <span class=\"atlas-field__required\">(مطلوب)</span></label>\n              <div class=\"atlas-select-wrap\">\n                <select class=\"atlas-select\" id=\"tdp4-account\" name=\"account\">\n                  <option selected>حساب التوفير ···· 4821 · المتاح 48,215.00 AED</option>\n                </select>\n              </div>\n            </div>\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tdp4-currency\">العملة</label>\n              <p class=\"atlas-field__hint\" id=\"tdp4-currency-hint\">تُحفظ الوديعة بهذه العملة ولا تتغير بعد الحجز.</p>\n              <div class=\"atlas-select-wrap\">\n                <select class=\"atlas-select\" id=\"tdp4-currency\" name=\"currency\" aria-describedby=\"tdp4-currency-hint\">\n                  <option selected>AED — درهم إماراتي</option>\n                </select>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tdp4-amount\">مبلغ الوديعة <span class=\"atlas-field__required\">(مطلوب)</span></label>\n            <div class=\"atlas-affix\">\n              <span class=\"atlas-affix__item\">AED</span>\n              <input class=\"atlas-text-field atlas-affix__control\" id=\"tdp4-amount\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" value=\"100000\" aria-describedby=\"tdp4-amount-hint\">\n            </div>\n            <p class=\"atlas-field__hint\" id=\"tdp4-amount-hint\">يُعرض 100,000.00 AED. يخرج المبلغ من حساب التوفير عند التأكيد، ولا يُقفل أكثر من الرصيد المتاح.</p>\n          </div>\n        </section>\n\n        <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tdp4-term\">\n          <h2 class=\"atlas-type-h5\" id=\"tdp4-term\">ولأي مدة</h2>\n          <fieldset class=\"atlas-duration-input\" data-atlas-duration-input data-atlas-max-years=\"10\">\n            <legend class=\"atlas-duration-input__label\">المدة</legend>\n            <div class=\"atlas-duration-input__fields\">\n              <div class=\"atlas-duration-input__field\">\n                <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp4-years\" data-unit=\"years\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"1\">\n                <label class=\"atlas-duration-input__unit\" for=\"tdp4-years\">سنوات</label>\n              </div>\n              <div class=\"atlas-duration-input__field\">\n                <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp4-months\" data-unit=\"months\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"0\">\n                <label class=\"atlas-duration-input__unit\" for=\"tdp4-months\">أشهر</label>\n              </div>\n              <div class=\"atlas-duration-input__field\">\n                <input class=\"atlas-text-field atlas-duration-input__control\" id=\"tdp4-days\" data-unit=\"days\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"0\">\n                <label class=\"atlas-duration-input__unit\" for=\"tdp4-days\">أيام</label>\n              </div>\n            </div>\n            <p class=\"atlas-duration-input__total\">365 يوماً (سنة واحدة)</p>\n          </fieldset>\n        </section>\n      </div>\n\n      <section class=\"atlas-card\" aria-labelledby=\"tdp4-sum\">\n        <div class=\"atlas-card__header\">\n          <h2 class=\"atlas-card__title\" id=\"tdp4-sum\">الملخص</h2>\n          <p class=\"atlas-card__subtitle\">وديعة لأجل · سنة واحدة · 4.25% سنوياً</p>\n        </div>\n        <div class=\"atlas-card__body\">\n          <div class=\"atlas-stack\" data-gap=\"5\">\n            <div class=\"atlas-stack\" data-gap=\"1\">\n              <p class=\"atlas-type-label atlas-color-secondary\">قيمة الاستحقاق في 16/ديسمبر/2027</p>\n              <div class=\"atlas-amount\" data-size=\"display\">\n  <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">104,318.22</span></span>\n  <span class=\"atlas-amount__currency\">AED</span>\n</div>\n              <p class=\"atlas-type-body-sm atlas-color-secondary\">الفائدة المكتسبة 4,318.22 AED، بفائدة مركبة كل ربع سنة.</p>\n            </div>\n            <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">مبلغ الوديعة</dt><dd class=\"atlas-description-list__desc\">100,000.00 AED</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">سعر الفائدة</dt><dd class=\"atlas-description-list__desc\">4.25% سنوياً، ثابت للمدة</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المدة</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">16/ديسمبر/2026</time> إلى <time datetime=\"2027-12-16\">16/ديسمبر/2027</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الاستحقاق</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2027-12-16\">16/ديسمبر/2027</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المصدر</dt><dd class=\"atlas-description-list__desc\">حساب التوفير ···· 4821</dd></div></dl>\n          </div>\n        </div>\n        <div class=\"atlas-card__footer\">\n          <div class=\"atlas-stack\" data-gap=\"3\">\n            <div class=\"atlas-alert\" data-tone=\"warning\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">السعر ثابت حتى تاريخ الاستحقاق</p>\n    <p class=\"atlas-alert__text\">يدفع البنك الفائدة كما ينص المنتج، و[صياغة السحب المبكر]. [صياغة الضريبة والاستقطاع في هذا السوق.]</p>\n  </div>\n</div>\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">تأكيد الوديعة</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء</button>\n            </div>\n          </div>\n        </div>\n      </section>\n    </div>\n  </form>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-notifications",
+   "status": "stable",
+   "since": "1.22.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + ul + a + time",
+   "description": "The notifications centre: a list of notification rows with their unread state and the unread count the list keeps, a filter for the type of notification, Mark all read, the notification detail built on the same row, and the empty views for all read, a type with no matches and an account with nothing yet.",
+   "uses": [
+    "page-header",
+    "layout",
+    "filter-pills",
+    "notification-row",
+    "button",
+    "card",
+    "description-list",
+    "alert",
+    "divider",
+    "link",
+    "empty-state"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "type filter",
+     "selector": ".atlas-filter-pills",
+     "required": true,
+     "el": "div role=group"
+    },
+    {
+     "part": "type pill",
+     "selector": ".atlas-filter-pill",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "type count",
+     "selector": ".atlas-filter-pill__count",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "mark all read",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "notification list",
+     "selector": ".atlas-notification-list",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "unread count",
+     "selector": ".atlas-notification-list__count",
+     "required": true,
+     "el": "p role=status"
+    },
+    {
+     "part": "rows",
+     "selector": ".atlas-notification-list__items",
+     "required": true,
+     "el": "ul"
+    },
+    {
+     "part": "row",
+     "selector": ".atlas-notification-row",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "row icon",
+     "selector": ".atlas-notification-row__icon",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "row title",
+     "selector": ".atlas-notification-row__title",
+     "required": true,
+     "el": "a"
+    },
+    {
+     "part": "row body",
+     "selector": ".atlas-notification-row__body",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "row time",
+     "selector": ".atlas-notification-row__time",
+     "required": true,
+     "el": "time"
+    },
+    {
+     "part": "detail card",
+     "selector": ".atlas-card",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "detail facts",
+     "selector": ".atlas-description-list",
+     "required": false,
+     "el": "dl"
+    },
+    {
+     "part": "security note",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "empty view",
+     "selector": ".atlas-empty-state",
+     "required": false,
+     "el": "section"
+    }
+   ],
+   "variants": {
+    "type (data, not an attribute)": [
+     "payments: money in, money out, a bill or a card payment",
+     "security: a new device, a password change, a limit change",
+     "account: a detail changed or a deposit booked",
+     "statements: a statement or a document is ready"
+    ],
+    "state (page, not an attribute)": [
+     "unread rows: the list counts them and each row carries the unread dot",
+     "all read: the count reads All read and Mark all read is off",
+     "filtered to nothing: the filter stays pressed and the empty state offers the way back",
+     "never notified: an account with no history says so"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the row, its icon, title and time mirror while the time and reference stay isolated"
+    ]
+   },
+   "states": [
+    {
+     "name": "unread row",
+     "how": ".atlas-notification-row[data-unread=\"true\"] draws the unread dot beside the title, and the list counts it"
+    },
+    {
+     "name": "unread count",
+     "how": ".atlas-notification-list__count reads All read, 1 unread or N unread and is a polite status"
+    },
+    {
+     "name": "filter pressed",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"] marks one type, and the count in its label says how many it matches"
+    },
+    {
+     "name": "all read",
+     "how": "the count reads All read and Mark all read is disabled; no row carries the unread attribute"
+    },
+    {
+     "name": "no matches for a type",
+     "how": ".atlas-empty-state names the type and the period and offers Show all"
+    },
+    {
+     "name": "never notified",
+     "how": ".atlas-empty-state says nothing has happened yet and links to the alert settings"
+    }
+   ],
+   "a11y": {
+    "pattern": "A filter-pill group for the type, a list whose count is a live status and whose rows are one link each, a detail card that repeats the same row and adds the facts, and empty states that keep the way back",
+    "roles": [
+     "banner",
+     "main",
+     "region",
+     "status",
+     "list",
+     "listitem",
+     "alert"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-pressed",
+     "aria-current"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every pill, row link and button, 44px on coarse pointers",
+    "notes": [
+     "The unread count lives once at the top of the list and is a polite status, so a screen reader hears how many are unread without each row repeating it",
+     "Each row is one link whose title covers the row, so the whole row is the tap target and the focus ring is drawn on the row",
+     "The unread state is drawn on the title and announced in the count; it is never colour alone, and the row text does not change",
+     "The type filter is a filter-pill group with the count in each label: Payments (4), Security (3)",
+     "Mark all read is a button; when nothing is unread it is disabled rather than removed, so the toolbar does not move",
+     "The detail repeats the notification row and adds the facts behind it in a description-list: when, device, where, where it was sent and the reference",
+     "The security note is an alert with role=alert because it appears as the customer reads, with the action to secure the account",
+     "In Arabic the list is right to left, the time and the reference stay in a bdi run, and the unread count is Arabic"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The type pills, Mark all read, each notification row as one link, then the detail actions"
+    },
+    {
+     "keys": "Space, Enter",
+     "action": "Presses the focused filter pill; follows the focused notification link"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follows the link in the detail card or activates the focused button"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The list of everything the bank has told the customer: payments, security alerts, account changes and statements, with the unread state and a detail for one notification.",
+    "whenNotToUse": "A conversation the customer can reply to, which is template-clearing; a page-level notice during a task, which is banner or alert.",
+    "usageHints": [
+     "The list is notification-row inside the notification list: the list counts the unread rows itself and writes the count as a polite status",
+     "Each row is one tone (success, warning, info, danger), a title link, a body sentence and a time in a time element with the ISO minute; a short time (09:12, Yesterday, 12 Dec) is enough",
+     "The unread dot is the row's data-unread attribute; the row never repeats the count",
+     "The type filter is filter-pills with counts in the labels, and the pills always show every type even at 0",
+     "Mark all read is a secondary button in the toolbar; it is disabled once nothing is unread",
+     "The detail is the same notification-row at the top of a card, then What happened, the facts in a description-list and a security alert where the customer must act",
+     "An empty view names its cause: everything read, a type with no matches, or an account that has never been sent a notification",
+     "Arabic: the title, body and count are Arabic; times and references stay in a bdi run; the icon column sits at the start edge"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Count the unread rows once, in the list, and announce it as a status",
+     "Keep one tone per notification so the icon and the border mean the same thing",
+     "Give each empty view its own words and the action that clears it"
+    ],
+    "dont": [
+     "Repeat the unread count in every row",
+     "Use the notification list for a message the customer has to answer",
+     "Hide the type filter when a type has no matches"
+    ]
+   },
+   "related": [
+    "notification-row",
+    "filter-pills",
+    "empty-state",
+    "list",
+    "template-clearing"
+   ],
+   "examples": [
+    {
+     "title": "The notifications centre: type filter with counts, Mark all read, the unread count and six notification rows, three of them unread",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tnt1-home\">Home</a> / <span aria-current=\"page\">Notifications</span></nav>\n    <h1 class=\"atlas-page-header__title\">Notifications</h1>\n    <p class=\"atlas-page-header__description\">Payments, security alerts, account changes and statements, newest first. Unread items carry a dot beside the title and are counted at the top of the list; opening one marks it read.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"Filter and mark read\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter notifications by type\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(4)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"account\">Account <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"statements\">Statements <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Mark all read</button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">12 notifications in the last 30 days. Showing 6, newest first.</p>\n  </section>\n\n  <div class=\"atlas-notification-list\" data-atlas-notification-list>\n    <p class=\"atlas-notification-list__count\" role=\"status\">3 unread</p>\n    <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n1\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">₹1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-16T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n2\">Daily limit nearly used</a>\n          <p class=\"atlas-notification-row__body\">₹2,000.00 of the ₹1,00,000.00 daily transfer limit is left. The limit resets at midnight.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T18:40\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n3\">New device signed in</a>\n          <p class=\"atlas-notification-row__body\">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T14:02\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n4\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\">01 to 30 Nov 2026, savings account ···· 4821. Download it from eStatements.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n5\">Fixed deposit booked</a>\n          <p class=\"atlas-notification-row__body\">₹5,00,000.00 for 2 years, 6 months at 7.25% a year. It matures on 16/Jun/2029.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-10\">10 Dec</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"danger\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n6\">Card payment declined</a>\n          <p class=\"atlas-notification-row__body\">₹3,120.40 at Carrefour was declined because the daily card limit was reached. The card is not blocked.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-11\">11 Dec</time>\n      </div>\n    </li>\n    </ul>\n  </div>\n</div>"
+    },
+    {
+     "title": "One notification: the same row at the top of a card, what happened, the facts in a description list and the security alert",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tnt2-home\">Home</a> / <a href=\"#tnt2-list\">Notifications</a> / <span aria-current=\"page\">New device signed in</span></nav>\n    <h1 class=\"atlas-page-header__title\">New device signed in</h1>\n    <p class=\"atlas-page-header__description\">The notification as it was sent, with the detail behind it. Opening it has marked it read; the sign-in it names is one you can review or end from Security.</p>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tnt2-title\">\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <div class=\"atlas-notification-row\">\n          <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n          <div class=\"atlas-notification-row__text\">\n            <a class=\"atlas-notification-row__title\" id=\"tnt2-title\" href=\"#tnt2-this\">New device signed in</a>\n            <p class=\"atlas-notification-row__body\">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us on the number on the back of your card.</p>\n          </div>\n          <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T14:02\">15 Dec, 14:02</time>\n        </div>\n        <hr class=\"atlas-divider\">\n        <div class=\"atlas-stack\" data-gap=\"2\">\n          <h2 class=\"atlas-type-h5\" id=\"tnt2-what\">What happened</h2>\n          <p>Your internet banking password was used to sign in from a device we have not seen before. We let the sign-in finish because the one-time code sent to your mobile ending 3210 was entered correctly.</p>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">When</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-15T14:02\">15/Dec/2026, 14:02</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Device</dt><dd class=\"atlas-description-list__desc\">Chrome on Windows 11</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Where</dt><dd class=\"atlas-description-list__desc\">Mumbai, India (approximate, from the network address)</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Sent to</dt><dd class=\"atlas-description-list__desc\">Mobile ••••3210 and email r••••••@example.com</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi>SEC-9F2K41</bdi></dd></div></dl>\n        <div class=\"atlas-alert\" data-tone=\"danger\" role=\"alert\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">If this was not you</p>\n    <p class=\"atlas-alert__text\">Sign out of every device and change your password now. Our team can freeze internet banking while you call.</p>\n    <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#tnt2-secure\">Secure my account</a></div>\n  </div>\n</div>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">That was me</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">This was not me</button>\n        <a class=\"atlas-link\" href=\"#tnt2-signins\">Review recent sign-ins</a>\n      </div>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "The empty views: everything read, a type with nothing this month, and an account with no notifications yet",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When there is nothing new</h1>\n    <p class=\"atlas-page-header__description\">Three views with nothing unread: everything read, a type filter with no matches this month, and an account that has never been sent a notification. Each says which one it is.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-a\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <h2 class=\"atlas-type-h5\" id=\"tnt3-a\">Everything read</h2>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\" disabled>Mark all read</button>\n    </div>\n    <div class=\"atlas-notification-list\" data-atlas-notification-list>\n      <p class=\"atlas-notification-list__count\" role=\"status\">All read</p>\n      <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications, all read\">\n      <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt3-n1\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">₹1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-16T09:12\">09:12</time>\n      </div>\n    </li>\n      <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt3-n2\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\">01 to 30 Nov 2026, savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n      </ul>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-b\">\n    <h2 class=\"atlas-type-h5\" id=\"tnt3-b\">A type with nothing this month</h2>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter notifications by type\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(4)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(0)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"account\">Account <span class=\"atlas-filter-pill__count\">(3)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"statements\">Statements <span class=\"atlas-filter-pill__count\">(2)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">0 security notifications in the last 30 days.</p>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tnt3-b-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z\"/><path d=\"M9.5 19a2.5 2.5 0 0 0 5 0\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tnt3-b-title\">No security notifications</h3>\n      <p class=\"atlas-empty-state__description\">Nothing has been sent about sign-ins or security in the last 30 days. Clear the filter to see the other 12 notifications.</p>\n      <div class=\"atlas-empty-state__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Show all 12 notifications</button></div>\n    </section>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-c\">\n    <h2 class=\"atlas-type-h5\" id=\"tnt3-c\">No notifications yet</h2>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tnt3-c-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z\"/><path d=\"M9.5 19a2.5 2.5 0 0 0 5 0\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tnt3-c-title\">Nothing has happened yet</h3>\n      <p class=\"atlas-empty-state__description\">Alerts about payments, sign-ins, account changes and statements appear here as they happen. An account opened today has none.</p>\n      <div class=\"atlas-empty-state__actions\"><a class=\"atlas-link\" href=\"#tnt3-settings\">Choose which alerts you get</a></div>\n    </section>\n  </section>\n</div>"
+    },
+    {
+     "title": "The notifications centre in Arabic, right to left",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tnt4-home\">الرئيسية</a> / <span aria-current=\"page\">الإشعارات</span></nav>\n    <h1 class=\"atlas-page-header__title\">الإشعارات</h1>\n    <p class=\"atlas-page-header__description\">المدفوعات وتنبيهات الأمان وتغييرات الحساب وكشوف الحساب، الأحدث أولاً. تحمل العناصر غير المقروءة نقطة بجانب العنوان ويُعدّها رأس القائمة؛ فتح الإشعار يعلّمه كمقروء.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"تصفية وتعليم الكل كمقروء\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"تصفية الإشعارات حسب النوع\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">الكل <span class=\"atlas-filter-pill__count\">(12)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">المدفوعات <span class=\"atlas-filter-pill__count\">(4)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"security\">الأمان <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"account\">الحساب <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"statements\">الكشوف <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">تعليم الكل كمقروء</button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">12 إشعاراً خلال آخر 30 يوماً. المعروض 4، الأحدث أولاً.</p>\n  </section>\n\n  <div class=\"atlas-notification-list\" data-atlas-notification-list>\n    <p class=\"atlas-notification-list__count\" role=\"status\">3 غير مقروءة</p>\n    <ul class=\"atlas-notification-list__items\" aria-label=\"الإشعارات\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt4-n1\">تم إيداع الراتب</a>\n          <p class=\"atlas-notification-row__body\">وصل 18,450.00 AED من شركة ميريديان سيستمز إلى حساب التوفير ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-16T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt4-n2\">الحد اليومي شارف على الانتهاء</a>\n          <p class=\"atlas-notification-row__body\">تبقى 2,000.00 AED من حد التحويل اليومي البالغ 100,000.00 AED. يُعاد الحد عند منتصف الليل.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T18:40\">أمس</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt4-n3\">تسجيل دخول من جهاز جديد</a>\n          <p class=\"atlas-notification-row__body\">تسجيل دخول من Chrome على Windows في دبي. إن لم تكن أنت، فغيّر كلمة المرور واتصل بنا.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T14:02\">أمس</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt4-n4\">كشف شهر نوفمبر جاهز</a>\n          <p class=\"atlas-notification-row__body\">من 01 إلى 30 نوفمبر 2026، حساب التوفير ···· 4821. نزّله من كشوف الحساب الإلكترونية.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 ديسمبر</time>\n      </div>\n    </li>\n    </ul>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-estatements",
+   "status": "stable",
+   "since": "1.22.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + select + ul + dl + table",
+   "description": "eStatements: an account and a year select with a monthly or quarterly filter, the list of statements with a PDF download and an Email action on each, a not-yet-filed statement, the month at a glance with statement rows, the enrolment states (enrol, change the email, unsubscribe), the empty periods and an Arabic example.",
+   "uses": [
+    "page-header",
+    "layout",
+    "field",
+    "select",
+    "filter-pills",
+    "alert",
+    "list",
+    "badge",
+    "button",
+    "link",
+    "card",
+    "description-list",
+    "table",
+    "statement-row",
+    "empty-state"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "notice",
+     "selector": ".atlas-alert",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "account and year",
+     "selector": ".atlas-select",
+     "required": true,
+     "el": "select"
+    },
+    {
+     "part": "period filter",
+     "selector": ".atlas-filter-pills",
+     "required": true,
+     "el": "div role=group"
+    },
+    {
+     "part": "period pill",
+     "selector": ".atlas-filter-pill",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "statement list",
+     "selector": ".atlas-list",
+     "required": true,
+     "el": "ul role=list"
+    },
+    {
+     "part": "statement item",
+     "selector": ".atlas-list__item",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "statement period",
+     "selector": ".atlas-list__title",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "statement meta",
+     "selector": ".atlas-list__meta",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "statement state",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "download",
+     "selector": ".atlas-link",
+     "required": true,
+     "el": "a"
+    },
+    {
+     "part": "email or action",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "month at a glance",
+     "selector": ".atlas-card",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "totals",
+     "selector": ".atlas-description-list",
+     "required": false,
+     "el": "dl"
+    },
+    {
+     "part": "movements",
+     "selector": ".atlas-table",
+     "required": false,
+     "el": "table"
+    },
+    {
+     "part": "movement",
+     "selector": ".atlas-statement-row",
+     "required": false,
+     "el": "tr"
+    },
+    {
+     "part": "enrolment field",
+     "selector": ".atlas-text-field",
+     "required": false,
+     "el": "input"
+    },
+    {
+     "part": "empty period",
+     "selector": ".atlas-empty-state",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "period (component state)": [
+     "monthly: one statement per month, all twelve months are pills with counts",
+     "quarterly: one statement per quarter, four a year, in a 12-column year",
+     "a month not yet filed: the row carries a Not ready badge and no download"
+    ],
+    "enrolment (page, not an attribute)": [
+     "not enrolled: what enrolling changes, and Enrol for eStatements as the one action",
+     "enrolled: where the statements go, the frequency and format, and the form to change the email",
+     "unsubscribing: a warning that stops the emails, not the statements, with Unsubscribe behind it"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the list, selects and badges mirror; amounts and references stay isolated"
+    ],
+    "market (data, not an attribute)": [
+     "AE: AED, the statement date DD/MMM/YYYY, English and Arabic",
+     "IN: INR with the rupee before the figure and lakh grouping, the same markup"
+    ]
+   },
+   "states": [
+    {
+     "name": "period filter pressed",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"] marks Monthly or Quarterly, and the count in its label says how many statements match"
+    },
+    {
+     "name": "not yet filed",
+     "how": ".atlas-badge[data-tone=\"warning\"] reads Not ready and the row offers no download or email"
+    },
+    {
+     "name": "ready statement",
+     "how": ".atlas-list__end holds the Download PDF link and the Email button beside it"
+    },
+    {
+     "name": "not enrolled",
+     "how": ".atlas-badge plus Enrol for eStatements as the primary action on the card"
+    },
+    {
+     "name": "enrolled",
+     "how": ".atlas-description-list restates the address, frequency and format, and .atlas-field changes the email"
+    },
+    {
+     "name": "unsubscribing",
+     "how": ".atlas-alert[data-tone=\"warning\"] says the emails stop, the statements stay, and the danger button sits under it"
+    },
+    {
+     "name": "empty period",
+     "how": ".atlas-empty-state names the filter and the year, with Show monthly statements as the way back"
+    },
+    {
+     "name": "movement in the preview",
+     "how": ".atlas-statement-row[data-direction=\"credit\"] or debit, with the badge in the status cell"
+    }
+   ],
+   "a11y": {
+    "pattern": "Two labelled selects and a period pill group above a list of statements, each row offering its own download link and email button; enrolment is a set of cards with one action each; the preview is a table with captions and row headers",
+    "roles": [
+     "banner",
+     "main",
+     "region",
+     "group",
+     "status",
+     "list",
+     "listitem",
+     "table",
+     "rowgroup",
+     "row",
+     "columnheader",
+     "cell"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-pressed",
+     "aria-describedby",
+     "aria-invalid"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every link, button and pill, 44px on coarse pointers",
+    "notes": [
+     "Each statement row names its period and account in the title and meta, and its actions are links and buttons with their own names (Download PDF, Email), never an icon alone",
+     "The Monthly and Quarterly filter pills carry their counts in the label, and the filter stays pressed when it matches nothing with the empty state beneath",
+     "The account and year selects sit in labelled fields; the account select says which account and ends with the last four digits, isolated in a bdi run",
+     "The preview table carries a caption and stacked roles below 36rem, so a row reads as date, description, reference, amount, balance on a phone",
+     "A statement that is not filed yet has no download and no email, and its badge says Not ready with the date it will be available",
+     "Enrolment uses a description-list for the address, frequency, format and status, so the enrolled state is read as terms and values",
+     "Unsubscribing is a warning alert followed by a danger button, with Keep me enrolled beside it, so the destructive choice is never the only one",
+     "The empty periods say which one they are: a filter with no matches or an account too new for a statement",
+     "In Arabic the page is right to left and the dates read 01/ديسمبر/2026; references and amounts stay isolated"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Account, year, the period pills, each statement's Download and Email, then the enrolment actions"
+    },
+    {
+     "keys": "Space, Enter",
+     "action": "Presses the focused period pill, follows the focused download link, or activates the Email button"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the account, the year and between the period pills"
+    }
+   ],
+   "ai": {
+    "whenToUse": "The eStatements library: choosing an account and a period, downloading or emailing a statement, and enrolling, changing the email or unsubscribing from statement emails.",
+    "whenNotToUse": "Reading the movements of one statement, which is template-statement; or asking for a balance certificate, which is template-documents.",
+    "usageHints": [
+     "The filters are an account select, a year select and filter-pills for Monthly or Quarterly with the number of statements in each label",
+     "Each statement is a list row: the period in the title, the account, filed date, format and page count in the meta, and the actions at the end (Download PDF, Email)",
+     "A statement that is not filed yet is a row with a Not ready warning badge and no actions; the alert at the top gives the rule for when statements are filed",
+     "The month at a glance is a description-list of opening balance, total credits, total debits and closing balance, then a table of statement rows for the first movements with the currency named once in the header",
+     "Every figure follows Atlas.format.money with the market's currency and every date Atlas.format.date.dmy: 01/Nov/2026",
+     "Enrolment is three separate cards: not enrolled (Enrol for eStatements), enrolled (the address, frequency and format with the change-email form), and unsubscribing (warning alert, Unsubscribe, Keep me enrolled)",
+     "The enrolment form is a single labelled email field with the hint that a code is sent to the new address; the error, when it happens, sits under the field",
+     "Slots the bank supplies: the day statements are filed, the retention period, the enrolment and paper-statement wording, and the unsubscribe rule; never write a fee or a retention period into the template",
+     "The empty states are told apart: a filter that matched nothing keeps the filter and offers Show monthly statements; an account opened this month says when its first statement is filed"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Name the currency once in the table header of a single-currency preview, not in every cell",
+     "Say on the row whether a statement can be downloaded now, and offer no action until it can",
+     "Keep the enrolled address visible beside the form that changes it"
+    ],
+    "dont": [
+     "Offer a download on a month that has not closed",
+     "Mix monthly and quarterly statements in one undifferentiated list",
+     "Hide the unsubscribe warning behind the button"
+    ]
+   },
+   "related": [
+    "statement-row",
+    "table",
+    "list",
+    "filter-pills",
+    "description-list",
+    "alert",
+    "empty-state",
+    "template-statement",
+    "template-documents"
+   ],
+   "examples": [
+    {
+     "title": "eStatements for a UAE current account: account and year selects, monthly and quarterly filters, seven monthly statements with download and email, a visible notice, and the November statement at a glance",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tes1-home\">Home</a> / <a href=\"#tes1-accounts\">Accounts</a> / <span aria-current=\"page\">eStatements</span></nav>\n    <h1 class=\"atlas-page-header__title\">eStatements</h1>\n    <p class=\"atlas-page-header__description\">Every statement for the accounts you hold, by month or by quarter. A statement can be downloaded as a PDF or sent to the email address you choose, and the last seven years are kept here.</p>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Statements are ready on the 5th working day of the next month</p>\n    <p class=\"atlas-alert__text\">A statement is filed after the month or quarter closes. [Statement-ready and retention wording from the bank.]</p>\n  </div>\n</div>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"Statement filters\">\n    <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes1-account\">Account</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes1-account\" name=\"account\">\n            <option selected>Business current account ···· 4821</option>\n            <option>Savings account ···· 7713</option>\n            <option>All accounts</option>\n          </select>\n        </div>\n      </div>\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes1-year\">Year</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes1-year\" name=\"year\">\n            <option selected>2026</option>\n            <option>2025</option>\n            <option>2024</option>\n          </select>\n        </div>\n      </div>\n    </div>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Statement period\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"monthly\">Monthly <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"quarterly\">Quarterly <span class=\"atlas-filter-pill__count\">(4)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">7 monthly statements for 2026: six ready and December not yet filed.</p>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tes1-list\">\n    <h2 class=\"atlas-type-h5\" id=\"tes1-list\">Monthly statements, 2026</h2>\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 31 Dec 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Available after 05/Jan/2027 · PDF</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Not ready</span></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 30 Nov 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Dec/2026 · PDF · 4 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-nov\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 31 Oct 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Nov/2026 · PDF · 4 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-oct\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 30 Sep 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Oct/2026 · PDF · 3 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-sep\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 31 Aug 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Sep/2026 · PDF · 3 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-aug\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 31 Jul 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Aug/2026 · PDF · 3 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-jul\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Statement, 01 to 30 Jun 2026</span><span class=\"atlas-list__meta\">Business current account ···· 4821 · Filed 01/Jul/2026 · PDF · 3 pages</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes1-dl-jun\">Download PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Email</button></span></span>\n      </li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tes1-glance\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tes1-glance\">November 2026 at a glance</h2>\n      <p class=\"atlas-card__subtitle\">Business current account ···· 4821 · 01 to 30 Nov 2026</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Opening balance</dt><dd class=\"atlas-description-list__desc\">12,480.50 AED</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total credits</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-color-success\">+34,250.00 AED</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total debits</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-color-danger\">−18,812.60 AED</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Closing balance</dt><dd class=\"atlas-description-list__desc\"><strong>27,917.90 AED</strong></dd></div></dl>\n        <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"tes1-preview-cap\" tabindex=\"0\">\n          <table class=\"atlas-table\" data-size=\"sm\" data-responsive=\"stack\" role=\"table\">\n            <caption class=\"atlas-table__caption\" id=\"tes1-preview-cap\">First movements of the November 2026 statement, amounts in AED</caption>\n            <thead role=\"rowgroup\"><tr role=\"row\">\n              <th scope=\"col\" role=\"columnheader\">Date</th>\n              <th scope=\"col\" role=\"columnheader\">Description</th>\n              <th scope=\"col\" role=\"columnheader\">Reference</th>\n              <th scope=\"col\" role=\"columnheader\" data-align=\"end\">Amount (AED)</th>\n              <th scope=\"col\" role=\"columnheader\" data-align=\"end\">Balance (AED)</th>\n            </tr></thead>\n            <tbody role=\"rowgroup\">\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-01\">01/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Opening balance</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">—</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\"></td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\">12,480.50</td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\">Opening</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-03\">03/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Card payment, Waitrose</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">POS 4412</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− 412.60</td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\">12,067.90</td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"credit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-12\">12/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Incoming transfer, Gulf Horizon Trading</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">FT2612 8K2P1</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">+ 34,250.00</td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\">46,317.90</td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n        <tr class=\"atlas-statement-row\" data-direction=\"debit\" role=\"row\">\n          <td class=\"atlas-statement-row__date\" role=\"cell\" data-label=\"Date\"><time datetime=\"2026-11-28\">28/Nov/2026</time></td>\n          <td class=\"atlas-statement-row__description\" role=\"cell\" data-label=\"Description\">Rent payment, Marina Heights</td>\n          <td class=\"atlas-statement-row__reference\" role=\"cell\" data-label=\"Reference\"><bdi dir=\"ltr\">SO 1180</bdi></td>\n          <td class=\"atlas-statement-row__amount\" role=\"cell\" data-label=\"Amount\" data-align=\"end\">− 18,400.00</td>\n          <td class=\"atlas-statement-row__balance\" role=\"cell\" data-label=\"Balance\" data-align=\"end\">27,917.90</td>\n          <td class=\"atlas-statement-row__status\" role=\"cell\" data-label=\"Status\"><span class=\"atlas-badge\" data-tone=\"success\">Posted</span></td>\n        </tr>\n            </tbody>\n          </table>\n        </div>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <a class=\"atlas-link\" href=\"#tes1-view-nov\">Open the November statement</a>\n        <a class=\"atlas-link\" href=\"#tes1-dispute\">Something here is not right</a>\n      </div>\n    </div>\n  </section>\n</div>"
+    },
+    {
+     "title": "Enrolment states: not enrolled with Enrol, enrolled with the address and the change-email form, and the warning before unsubscribing",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">Enrolment: not enrolled, enrolled and unsubscribed</h1>\n    <p class=\"atlas-page-header__description\">The three states of eStatements on one account: not enrolled yet, enrolled with the address that receives the statements and the form to change it, and the warning before unsubscribing.</p>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"tes2-a\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tes2-a\">Not enrolled yet</h2>\n        <p class=\"atlas-card__subtitle\">Business current account ···· 4821</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <p>Statements are not being emailed to you. You can still download every statement from this page, but they are not sent to you.</p>\n          <div class=\"atlas-card__meta\">\n            <span class=\"atlas-badge\" data-tone=\"neutral\">Not enrolled</span>\n          </div>\n          <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">What enrolling changes</p>\n    <p class=\"atlas-alert__text\">Monthly PDF statements go to one email address you choose. [Enrolment and paper-statement wording from the bank.]</p>\n  </div>\n</div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Enrol for eStatements</button>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tes2-b\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tes2-b\">Enrolled, changing the email</h2>\n        <p class=\"atlas-card__subtitle\">Where the statements are sent</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Enrolled</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Sent to</dt><dd class=\"atlas-description-list__desc\">l.haddad@gulfhorizon.example</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Frequency</dt><dd class=\"atlas-description-list__desc\">Monthly, on the day it is filed</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Format</dt><dd class=\"atlas-description-list__desc\">PDF</dd></div></dl>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tes2-email\">New email address <span class=\"atlas-field__required\">(required)</span></label>\n            <p class=\"atlas-field__hint\" id=\"tes2-email-hint\">We send a code to the new address before the statements move to it.</p>\n            <input class=\"atlas-text-field\" id=\"tes2-email\" name=\"email\" type=\"email\" autocomplete=\"email\" aria-describedby=\"tes2-email-hint\" value=\"layla.haddad@meridian.example\">\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Save email</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tes2-c\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tes2-c\">Unsubscribing</h2>\n        <p class=\"atlas-card__subtitle\">Stops the emails, not the statements</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-alert\" data-tone=\"warning\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Unsubscribing stops all statement emails</p>\n    <p class=\"atlas-alert__text\">You will stop receiving statement emails for this account. Every statement stays downloadable on this page for seven years. [Paper-statement and re-enrolment wording from the bank.]</p>\n  </div>\n</div>\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">If you unsubscribe, we do not enrol you again unless you ask or the bank does so under [unsubscribe wording].</p>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"danger\">Unsubscribe</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Keep me enrolled</button>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "The empty periods: a quarterly filter with no matches for 2025, and an account opened in December with no statement yet",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When there is no statement to show</h1>\n    <p class=\"atlas-page-header__description\">Two empty periods told apart: a filter that matched nothing while the account still has statements, and an account opened so recently that no statement has been filed.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tes3-a\">\n    <h2 class=\"atlas-type-h5\" id=\"tes3-a\">A period with nothing in it</h2>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Statement period\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"monthly\">Monthly <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"quarterly\">Quarterly <span class=\"atlas-filter-pill__count\">(0)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">0 quarterly statements for 2025 on the savings account. Its quarterly statements start in 2026.</p>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tes3-a-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 12h6M9 16h6\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tes3-a-title\">No quarterly statements for 2025</h3>\n      <p class=\"atlas-empty-state__description\">The savings account ···· 7713 only started quarterly statements in 2026. Show the monthly statements for 2025 instead, or pick another year.</p>\n      <div class=\"atlas-empty-state__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Show monthly statements</button></div>\n    </section>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tes3-b\">\n    <h2 class=\"atlas-type-h5\" id=\"tes3-b\">An account with no statement yet</h2>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tes3-b-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 12h6M9 16h6\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tes3-b-title\">No statements yet</h3>\n      <p class=\"atlas-empty-state__description\">This account was opened on 10/Dec/2026. Its first statement is filed after December closes, by 05/Jan/2027, and appears here then.</p>\n      <div class=\"atlas-empty-state__actions\"><a class=\"atlas-link\" href=\"#tes3-enrol\">Enrol for statement emails</a></div>\n    </section>\n  </section>\n</div>"
+    },
+    {
+     "title": "eStatements in Arabic, right to left",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tes4-home\">الرئيسية</a> / <a href=\"#tes4-accounts\">الحسابات</a> / <span aria-current=\"page\">كشوف الحساب الإلكترونية</span></nav>\n    <h1 class=\"atlas-page-header__title\">كشوف الحساب الإلكترونية</h1>\n    <p class=\"atlas-page-header__description\">كل كشف حساب لحساباتك، شهرياً أو ربع سنوي. يمكن تنزيل الكشف بصيغة PDF أو إرساله إلى البريد الإلكتروني الذي تختاره، وآخر سبع سنوات محفوظة هنا.</p>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">تصدر الكشوف في يوم العمل الخامس من الشهر التالي</p>\n    <p class=\"atlas-alert__text\">يُحفظ الكشف بعد إغلاق الشهر أو الربع. [صياغة موعد الإصدار ومدة الحفظ من البنك.]</p>\n  </div>\n</div>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"مرشحات الكشوف\">\n    <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes4-account\">الحساب</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes4-account\" name=\"account\">\n            <option selected>الحساب الجاري للأعمال ···· 4821</option>\n            <option>حساب التوفير ···· 7713</option>\n          </select>\n        </div>\n      </div>\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes4-year\">السنة</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes4-year\" name=\"year\">\n            <option selected>2026</option>\n            <option>2025</option>\n          </select>\n        </div>\n      </div>\n    </div>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"فترة الكشف\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"monthly\">شهري <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"quarterly\">ربع سنوي <span class=\"atlas-filter-pill__count\">(4)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">3 كشوف شهرية لسنة 2026، وديسمبر لم يُحفظ بعد.</p>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tes4-list\">\n    <h2 class=\"atlas-type-h5\" id=\"tes4-list\">الكشوف الشهرية، 2026</h2>\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 31 ديسمبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · متاح بعد 05/يناير/2027 · PDF</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>غير جاهز</span></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 30 نوفمبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · حُفظ 01/ديسمبر/2026 · PDF · 4 صفحات</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes4-dl-nov\">تنزيل PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">إرسال بالبريد</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 31 أكتوبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · حُفظ 01/نوفمبر/2026 · PDF · 4 صفحات</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes4-dl-oct\">تنزيل PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">إرسال بالبريد</button></span></span>\n      </li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tes4-enrol\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tes4-enrol\">إرسال الكشوف بالبريد الإلكتروني</h2>\n      <p class=\"atlas-card__subtitle\">حالة التسجيل للحساب الجاري للأعمال ···· 4821</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الحالة</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>مُسجَّل</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">يُرسل إلى</dt><dd class=\"atlas-description-list__desc\">l.haddad@gulfhorizon.example</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">التكرار</dt><dd class=\"atlas-description-list__desc\">شهرياً، في يوم حفظ الكشف</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الصيغة</dt><dd class=\"atlas-description-list__desc\">PDF</dd></div></dl>\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">تغيير البريد الإلكتروني</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء الاشتراك</button>\n      </div>\n    </div>\n  </section>\n</div>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -38262,8 +39820,8 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 122,
    "foundation": 2,
-   "template": 12,
-   "total": 136,
+   "template": 17,
+   "total": 141,
    "cssSections": 122,
    "jsEnhancers": 75,
    "primitiveTokens": 224,
@@ -38434,6 +39992,11 @@ window.ATLAS_DATA = {
    "version": "1.21.0",
    "date": "2026-12-16",
    "summary": "Five more templates, the first batch of the rest of the Phase 2.0.0 list, each with an LTR example and an Arabic right-to-left one. template-auth-password: change password with the current one, a new one measured by the strength meter and the rule list, forgot password by email link or mobile code with the sent state, reset from the link with the error, the strength and the rules, and the changed state. template-otp: the 6-digit code on pin-input, the code sent to ••••1234, the resend countdown and the tries left, the wrong code, the expired box and the sign-in locked after five wrong codes. template-cif: the customer picker after sign-in, in choice-card and listbox/entity-option form, the name, CIF, segment and relationship, and the session the choice sets. template-search: the search field, filter pills with counts, the result count, statement rows, pagination, and the no-results and empty states told apart. template-payments: billers from the directory on biller-row, the amount with fee and total, the four India rails (UPI, IMPS, RTGS, NEFT) on choice-cards, confirmation, result, and RTGS under its minimum as a state of the same page; fee and cut-off wording stay slots. 136 specifications: 122 components, 2 foundations and 12 templates."
+  },
+  {
+   "version": "1.22.0",
+   "date": "2026-12-16",
+   "summary": "Five more templates, the second batch of the Phase 2.0.0 list, each with an LTR example and an Arabic right-to-left one. template-clearing: the service request mailbox, with open, closed and sent as filter pills with counts, the chosen request's conversation and reply, Trash with restore and delete forever behind a confirmation, and the empty views. template-documents: document requests for a cheque book, IBAN letter, balance certificate and clearance letter on choice-cards, the leaf count and the delivery mode (branch or courier), the status list with PDF download links and the collection states. template-deposits: a fixed deposit with the amount on the affix control and the maturity value on the amount component, the term in years, months and days on duration-input, the rate and the maturity date in one row, the summary, the refusals, and a standing instruction for maturity. template-notifications: the notifications centre on notification-row with the unread count, the type filter, Mark all read, the notification detail and the empty views. template-estatements: statements by account, year and month or quarter on select, filter-pills and list, with download and email on each row, statement-row in the month-at-a-glance preview, and the enrolment states (enrol, change email, unsubscribe). 141 specifications: 122 components, 2 foundations and 17 templates."
   }
  ]
 };
