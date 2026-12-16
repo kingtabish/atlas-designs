@@ -9978,7 +9978,7 @@ window.ATLAS_DATA = {
    ]
   },
   "templates": {
-   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Seventeen of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, `template-payments` for a bill paid over the Indian rails; and the second batch of the Phase 2.0.0 list, `template-clearing` for the service request mailbox with its Trash, `template-documents` for document requests, `template-deposits` for fixed deposits and what happens at maturity, `template-notifications` for the notifications centre, and `template-estatements` for the eStatements library with its enrolment states.",
+   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Nineteen of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, `template-payments` for a bill paid over the Indian rails; and the second batch of the Phase 2.0.0 list, `template-clearing` for the service request mailbox with its Trash, `template-documents` for document requests, `template-deposits` for fixed deposits and what happens at maturity, `template-notifications` for the notifications centre, and `template-estatements` for the eStatements library with its enrolment states; and the last two of the Phase 2.0.0 list, `template-onboarding` for the account-opening wizard with its steps, its returned-for-more-information state and its outcomes, and `template-vat-invoice` for the tax invoice with its totals in figures and words and its paid or overdue state.",
    "difference": [
     {
      "kind": "Component",
@@ -39543,6 +39543,773 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tes4-home\">الرئيسية</a> / <a href=\"#tes4-accounts\">الحسابات</a> / <span aria-current=\"page\">كشوف الحساب الإلكترونية</span></nav>\n    <h1 class=\"atlas-page-header__title\">كشوف الحساب الإلكترونية</h1>\n    <p class=\"atlas-page-header__description\">كل كشف حساب لحساباتك، شهرياً أو ربع سنوي. يمكن تنزيل الكشف بصيغة PDF أو إرساله إلى البريد الإلكتروني الذي تختاره، وآخر سبع سنوات محفوظة هنا.</p>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"info\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">تصدر الكشوف في يوم العمل الخامس من الشهر التالي</p>\n    <p class=\"atlas-alert__text\">يُحفظ الكشف بعد إغلاق الشهر أو الربع. [صياغة موعد الإصدار ومدة الحفظ من البنك.]</p>\n  </div>\n</div>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"مرشحات الكشوف\">\n    <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes4-account\">الحساب</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes4-account\" name=\"account\">\n            <option selected>الحساب الجاري للأعمال ···· 4821</option>\n            <option>حساب التوفير ···· 7713</option>\n          </select>\n        </div>\n      </div>\n      <div class=\"atlas-field\">\n        <label class=\"atlas-field__label\" for=\"tes4-year\">السنة</label>\n        <div class=\"atlas-select-wrap\">\n          <select class=\"atlas-select\" id=\"tes4-year\" name=\"year\">\n            <option selected>2026</option>\n            <option>2025</option>\n          </select>\n        </div>\n      </div>\n    </div>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"فترة الكشف\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"monthly\">شهري <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"quarterly\">ربع سنوي <span class=\"atlas-filter-pill__count\">(4)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">3 كشوف شهرية لسنة 2026، وديسمبر لم يُحفظ بعد.</p>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tes4-list\">\n    <h2 class=\"atlas-type-h5\" id=\"tes4-list\">الكشوف الشهرية، 2026</h2>\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"bordered\">\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 31 ديسمبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · متاح بعد 05/يناير/2027 · PDF</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>غير جاهز</span></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 30 نوفمبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · حُفظ 01/ديسمبر/2026 · PDF · 4 صفحات</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes4-dl-nov\">تنزيل PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">إرسال بالبريد</button></span></span>\n      </li>\n      <li class=\"atlas-list__item\">\n        <span class=\"atlas-list__main\"><span class=\"atlas-list__title\">كشف الحساب، من 01 إلى 31 أكتوبر 2026</span><span class=\"atlas-list__meta\">الحساب الجاري للأعمال ···· 4821 · حُفظ 01/نوفمبر/2026 · PDF · 4 صفحات</span></span>\n        <span class=\"atlas-list__end\"><span class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-link\" href=\"#tes4-dl-oct\">تنزيل PDF</a><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">إرسال بالبريد</button></span></span>\n      </li>\n    </ul>\n  </section>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tes4-enrol\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"tes4-enrol\">إرسال الكشوف بالبريد الإلكتروني</h2>\n      <p class=\"atlas-card__subtitle\">حالة التسجيل للحساب الجاري للأعمال ···· 4821</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الحالة</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>مُسجَّل</span></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">يُرسل إلى</dt><dd class=\"atlas-description-list__desc\">l.haddad@gulfhorizon.example</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">التكرار</dt><dd class=\"atlas-description-list__desc\">شهرياً، في يوم حفظ الكشف</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الصيغة</dt><dd class=\"atlas-description-list__desc\">PDF</dd></div></dl>\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">تغيير البريد الإلكتروني</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">إلغاء الاشتراك</button>\n      </div>\n    </div>\n  </section>\n</div>"
     }
    ]
+  },
+  {
+   "name": "template-onboarding",
+   "status": "stable",
+   "since": "1.24.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + form + ol + input + select + dl + button",
+   "description": "Opening an account: the stepper wizard with five steps (your details with nationality on the country picker, the identity document by type as the market profile allows, the address, work and the described consent checkbox, then the review), the error-summary and alert when the bank returns the application for more information, and the outcomes, submitted with a reference or rejected with the reason; in English and Arabic.",
+   "uses": [
+    "page-header",
+    "layout",
+    "stepper",
+    "field",
+    "text-field",
+    "select",
+    "country-select",
+    "date-picker",
+    "checkbox",
+    "error-summary",
+    "alert",
+    "button",
+    "card",
+    "description-list",
+    "copy-value",
+    "link"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "eyebrow",
+     "selector": ".atlas-page-header__eyebrow",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "breadcrumb",
+     "selector": ".atlas-page-header__breadcrumb",
+     "required": false,
+     "el": "nav"
+    },
+    {
+     "part": "form",
+     "selector": ".atlas-form",
+     "required": true,
+     "el": "form"
+    },
+    {
+     "part": "wizard",
+     "selector": ".atlas-stepper",
+     "required": true,
+     "el": "ol"
+    },
+    {
+     "part": "step",
+     "selector": ".atlas-stepper__step",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "step button",
+     "selector": ".atlas-stepper__link",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "step marker",
+     "selector": ".atlas-stepper__marker",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "step label",
+     "selector": ".atlas-stepper__label",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "panels",
+     "selector": ".atlas-stepper__panels",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "panel",
+     "selector": ".atlas-stepper__panel",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "step card",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "step title",
+     "selector": ".atlas-card__title",
+     "required": true,
+     "el": "h2"
+    },
+    {
+     "part": "field",
+     "selector": ".atlas-field",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-field__label",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "text input",
+     "selector": ".atlas-text-field",
+     "required": true,
+     "el": "input"
+    },
+    {
+     "part": "select",
+     "selector": ".atlas-select",
+     "required": true,
+     "el": "select"
+    },
+    {
+     "part": "country picker",
+     "selector": "atlas-country-select",
+     "required": true,
+     "el": "atlas-country-select"
+    },
+    {
+     "part": "date picker",
+     "selector": ".atlas-date-picker",
+     "required": true,
+     "el": "atlas-date-picker"
+    },
+    {
+     "part": "consent checkbox",
+     "selector": ".atlas-checkbox",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "consent description",
+     "selector": ".atlas-checkbox__description",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "field hint",
+     "selector": ".atlas-field__hint",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "field error",
+     "selector": ".atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "error summary",
+     "selector": ".atlas-error-summary",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "error summary link",
+     "selector": ".atlas-error-summary__link",
+     "required": false,
+     "el": "a"
+    },
+    {
+     "part": "notice",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "status badge",
+     "selector": ".atlas-badge",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "reference",
+     "selector": ".atlas-copy-value",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "reference value",
+     "selector": ".atlas-copy-value__value",
+     "required": false,
+     "el": "code"
+    },
+    {
+     "part": "summary list",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "summary term",
+     "selector": ".atlas-description-list__term",
+     "required": true,
+     "el": "dt"
+    },
+    {
+     "part": "summary value",
+     "selector": ".atlas-description-list__desc",
+     "required": true,
+     "el": "dd"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "action",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "link",
+     "selector": ".atlas-link",
+     "required": false,
+     "el": "a"
+    }
+   ],
+   "variants": {
+    "screen (page, not an attribute)": [
+     "wizard: the five steps at Your details, with the other four panels hidden behind their own step buttons",
+     "returned for more information: the error-summary, the alert and the identity document step with its fields in error",
+     "outcome: submitted with its copyable reference and badge, or rejected with the reason and the options"
+    ],
+    "step (component state)": [
+     "complete: an earlier step the customer can go back to",
+     "current: aria-current=\"step\" on the step, its panel shown and every other panel hidden",
+     "upcoming: not reached yet"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the stepper, the fields, the panels and the figures mirror with the page and the markers read ١ to ٥"
+    ],
+    "market (data, not an attribute)": [
+     "AE: Emirates ID and passport; the seven emirates; the Emirates ID number 784-YYYY-NNNNNNN-C",
+     "IN: Aadhaar, PAN and passport; the PIN code on the address step; the Aadhaar of 12 digits, a Virtual ID refused"
+    ]
+   },
+   "states": [
+    {
+     "name": "step current",
+     "how": ".atlas-stepper__step[aria-current=\"step\"] with one .atlas-stepper__panel shown; the enhancer sets data-state complete, current or upcoming"
+    },
+    {
+     "name": "panel hidden",
+     "how": "[hidden] on every .atlas-stepper__panel not chosen, switched by its .atlas-stepper__link button through aria-controls"
+    },
+    {
+     "name": "country on the picker",
+     "how": "the atlas-country-select element inside .atlas-field, with a .atlas-combobox__input as its field; the value posted is the two-letter code"
+    },
+    {
+     "name": "date typed or picked",
+     "how": "the .atlas-date-picker around an input type=date, typed entry always allowed and the popup a dialog grid"
+    },
+    {
+     "name": "consent described",
+     "how": ".atlas-checkbox with .atlas-checkbox__description inside .atlas-checkbox__label, so the whole statement is the control name"
+    },
+    {
+     "name": "field refused",
+     "how": "[aria-invalid=\"true\"] on the control with .atlas-field__error beneath it and wired through aria-describedby"
+    },
+    {
+     "name": "returned listed",
+     "how": ".atlas-error-summary at the top of the form, one .atlas-error-summary__link per problem pointing at its field"
+    },
+    {
+     "name": "submitted",
+     "how": ".atlas-alert[data-tone=\"success\"] beside the reference on .atlas-copy-value and the .atlas-badge in review"
+    },
+    {
+     "name": "rejected",
+     "how": ".atlas-alert[data-tone=\"danger\"] with the reason in a slot and the .atlas-alert__actions link to the options"
+    }
+   ],
+   "a11y": {
+    "pattern": "A five-step wizard as one ordered flow: each step is a button with aria-controls pointing at the panel it opens, the current step carries aria-current=\"step\", and every field has a visible label, its helper text under the control and its error beside it",
+    "roles": [
+     "banner",
+     "main",
+     "form",
+     "region",
+     "combobox",
+     "listbox",
+     "dialog",
+     "grid",
+     "checkbox",
+     "status"
+    ],
+    "aria": [
+     "aria-current",
+     "aria-controls",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-required"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "3.3.7",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every control, 44px on coarse pointers, and each wizard step is a button at the minimum target height",
+    "notes": [
+     "The stepper is the wizard variant, not tabs: each step is a button with aria-controls, the current li carries aria-current=\"step\", and every inactive panel carries hidden; never role=\"tablist\" on a stepper",
+     "Each panel holds one field grid, so the form keeps one column count and one label position on every step, and a two-column grid falls to one column on a phone",
+     "Nationality and issuing country are the country picker over all 249 countries, searched by name, code or dialling code, and it posts the two-letter code",
+     "The date fields are date-picker with typed entry always allowed; the value is ISO 8601 and the screen prints DD/MMM/YYYY, with the Hijri companion on a market that shows both",
+     "The identity document list is the market profile's: Emirates ID and passport in the UAE, Aadhaar, PAN and passport in India; the template never offers a document the profile does not carry",
+     "The consent is one checkbox whose whole statement is its label, with the explanatory sentence in .atlas-checkbox__description inside the label, so a reader hears the statement as the control name",
+     "On the returned state the error-summary sits at the top of the form, lists each problem as a link to its field, and the field carries aria-invalid with the error wired through aria-describedby; both are server-rendered so they work without JavaScript",
+     "The outcome cards state the reference on one line on .atlas-copy-value, read as one left-to-right run inside Arabic, and the rejected state names the reason and the options only inside slots",
+     "In Arabic the wizard, its panels and the fields are right to left, the step markers read ١ to ٥, and Latin values such as the Emirates ID number and the reference are isolated left to right"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The breadcrumb, then each step button in order, then the fields of the panel shown and its buttons"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the steps of the wizard and open the one focused; Left and Right on a horizontal stepper, Up and Down on a vertical one"
+    },
+    {
+     "keys": "Home and End",
+     "action": "The first and the last step of the wizard"
+    },
+    {
+     "keys": "Enter",
+     "action": "Opens the focused step; submits the form from a field; follows the focused link"
+    },
+    {
+     "keys": "Space",
+     "action": "Opens the focused step, ticks the focused checkbox or presses the focused button"
+    }
+   ],
+   "ai": {
+    "whenToUse": "Opening an account or starting a KYC review: a multi-step wizard that collects the customer's details, identity document, address, work and consent, then shows the review and the outcome the bank reached.",
+    "whenNotToUse": "A one-step data-entry form, which is template-form; signing in or a password reset, which are template-auth-password and template-otp; or a document request on an existing account, which is template-documents.",
+    "usageHints": [
+     "The wizard is stepper with data-variant=\"wizard\": one li.atlas-stepper__step per step, a button.atlas-stepper__link with an id and aria-controls pointing at its div.atlas-stepper__panel, and hidden on every panel but the current one; the enhancer switches on click and the arrow keys, and it is never role=\"tablist\"",
+     "A Continue or Back button advances the application's own state: wire it to the step it goes to, because the stepper does not move a form on submit by itself",
+     "Nationality and issuing country are atlas-country-select with a name, a value and a visible field label; the field posts the two-letter ISO code and the 249 countries are bundled in atlas.js, so it searches offline",
+     "The document type options come from the market profile: Emirates ID and passport where the residency is AE, Aadhaar, PAN and passport where it is IN; the hint names the document's shape, 784-YYYY-NNNNNNN-C or 12 digits",
+     "Dates are date-picker with the value in ISO 8601 and the hints in DD/MMM/YYYY; on a market that shows both calendars the read-only dates print the Hijri day first, as Atlas.format.date.dmy.both gives them",
+     "The consent is one checkbox with the explanatory sentence in .atlas-checkbox__description inside .atlas-checkbox__label and the hint under it; the statement wording is a bracketed slot",
+     "A returned application puts the error-summary at the top of the form, one .atlas-error-summary__link per problem pointing at the field, and marks each field aria-invalid with its .atlas-field__error wired through aria-describedby",
+     "The outcome states are cards: submitted carries the reference on copy-value and the badge In review, rejected carries the danger alert, the reason in a slot and what the customer can do; neither invents a reason, a time or a fee",
+     "Every acknowledgement, eligibility, document, consent and reason wording is a bracketed slot: the template shows where it sits and never states a requirement the bank has not given",
+     "On the Arabic example the whole flow is right to left, the markers read ١ to ٥, and the Emirates ID number and the reference are wrapped in bdi dir=\"ltr\""
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Keep the wizard to the steps the bank's process names, each step with one job and its own panel",
+     "Use the country picker for nationality and issuing country rather than a typed country name",
+     "Show the outcome the bank decided, with its reference, and leave the wording in slots",
+     "Put the error-summary at the top of the returned form and link each problem to its field"
+    ],
+    "dont": [
+     "Put role=\"tablist\" or aria-selected on the stepper; it is a stepper, not tabs",
+     "Ask for a document type the market profile does not carry, or list every market's documents in one select",
+     "Write a reason, a deadline or a consent sentence the bank has not supplied",
+     "Give a success alert that is already on the page role=alert; role=status is for a page that loads with it"
+    ]
+   },
+   "related": [
+    "stepper",
+    "country-select",
+    "date-picker",
+    "checkbox",
+    "error-summary",
+    "template-form"
+   ],
+   "examples": [
+    {
+     "title": "UAE account opening, step 1 of 5: the wizard at Your details, with the identity document, address, work and consent, and review panels behind the other steps",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#onb1-home\">Home</a> / <span aria-current=\"page\">Open a current account</span></nav>\n    <p class=\"atlas-page-header__eyebrow\">Atlas Bank · Current account</p>\n    <h1 class=\"atlas-page-header__title\">Open a current account</h1>\n    <p class=\"atlas-page-header__description\">Five steps: your details, your identity document, your address, your work and consent, then review. Each step is saved when you leave it, so you can stop and come back. [Account-opening requirements and eligibility wording from the bank.]</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <ol class=\"atlas-stepper\" data-variant=\"wizard\" aria-label=\"Account opening steps\">\n      <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb1-s1\" aria-controls=\"onb1-p1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">1</span><span class=\"atlas-stepper__label\">Your details</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb1-s2\" aria-controls=\"onb1-p2\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"atlas-stepper__label\">Identity document</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb1-s3\" aria-controls=\"onb1-p3\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"atlas-stepper__label\">Address</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb1-s4\" aria-controls=\"onb1-p4\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"atlas-stepper__label\">Work and consent</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb1-s5\" aria-controls=\"onb1-p5\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">5</span><span class=\"atlas-stepper__label\">Review</span></button>\n      </li>\n    </ol>\n\n    <div class=\"atlas-stepper__panels\">\n      <div class=\"atlas-stepper__panel\" id=\"onb1-p1\" role=\"region\" aria-labelledby=\"onb1-s1\" tabindex=\"0\">\n        <section class=\"atlas-card\" aria-labelledby=\"onb1-h1\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb1-h1\">Your details</h2>\n            <p class=\"atlas-card__subtitle\">Step 1 of 5 · as printed on your identity document</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-first\">First name <span class=\"atlas-field__required\">(required)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-first\" name=\"firstName\" type=\"text\" autocomplete=\"given-name\" value=\"Aarav\" aria-describedby=\"onb1-name-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb1-name-hint\">Exactly as printed on your passport or Emirates ID.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-last\">Last name <span class=\"atlas-field__required\">(required)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-last\" name=\"lastName\" type=\"text\" autocomplete=\"family-name\" value=\"Mehta\">\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-dob\">Date of birth <span class=\"atlas-field__required\">(required)</span></label>\n                <atlas-date-picker name=\"dob\" value=\"1991-04-18\" max=\"2008-12-16\" locale=\"en-AE\"><input type=\"date\" id=\"onb1-dob\" aria-describedby=\"onb1-dob-hint\"></atlas-date-picker>\n                <p class=\"atlas-field__hint\" id=\"onb1-dob-hint\">DD/MMM/YYYY, as 18/Apr/1991. You must be 18 or older to open the account.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-nat\">Nationality <span class=\"atlas-field__required\">(required)</span></label>\n                <atlas-country-select name=\"nationality\" value=\"IN\" aria-describedby=\"onb1-nat-hint\"><input class=\"atlas-combobox__input\" id=\"onb1-nat\" placeholder=\"Search a country or a dialling code\"></atlas-country-select>\n                <p class=\"atlas-field__hint\" id=\"onb1-nat-hint\">The country on your passport. Type in, ind or 91 for India.</p>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Continue</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Save and exit</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb1-p2\" role=\"region\" aria-labelledby=\"onb1-s2\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb1-h2\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb1-h2\">Identity document</h2>\n            <p class=\"atlas-card__subtitle\">Step 2 of 5 · the document the bank verifies your identity against</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-doctype\">Document type <span class=\"atlas-field__required\">(required)</span></label>\n                <div class=\"atlas-select-wrap\">\n                  <select class=\"atlas-select\" id=\"onb1-doctype\" name=\"docType\" aria-describedby=\"onb1-doctype-hint\">\n                    <option selected>Emirates ID</option>\n                    <option>Passport</option>\n                  </select>\n                </div>\n                <p class=\"atlas-field__hint\" id=\"onb1-doctype-hint\">A UAE resident gives an Emirates ID or a passport. [Accepted documents and residency wording from the bank.]</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-docnum\">Emirates ID number <span class=\"atlas-field__required\">(required)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-docnum\" name=\"docNumber\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"784-1990-1234567-6\" aria-describedby=\"onb1-docnum-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb1-docnum-hint\">15 digits as printed: 784-YYYY-NNNNNNN-C. The last digit is the check digit.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-expiry\">Expiry date <span class=\"atlas-field__required\">(required)</span></label>\n                <atlas-date-picker name=\"docExpiry\" value=\"2030-08-21\" min=\"2026-12-16\" locale=\"en-AE\"><input type=\"date\" id=\"onb1-expiry\" aria-describedby=\"onb1-expiry-hint\"></atlas-date-picker>\n                <p class=\"atlas-field__hint\" id=\"onb1-expiry-hint\">The document must be valid for at least [validity period wording from the bank].</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-issue\">Issuing country <span class=\"atlas-field__required\">(required)</span></label>\n                <atlas-country-select name=\"issueCountry\" value=\"AE\"><input class=\"atlas-combobox__input\" id=\"onb1-issue\" placeholder=\"Search a country or a dialling code\"></atlas-country-select>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Continue</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Back</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb1-p3\" role=\"region\" aria-labelledby=\"onb1-s3\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb1-h3\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb1-h3\">Address</h2>\n            <p class=\"atlas-card__subtitle\">Step 3 of 5 · where you live now, as printed on a proof of address</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-addr1\">Address line 1 <span class=\"atlas-field__required\">(required)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-addr1\" name=\"address1\" type=\"text\" autocomplete=\"address-line1\" value=\"1204, Pearl Tower, Sheikh Zayed Road\" aria-describedby=\"onb1-addr-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb1-addr-hint\">Building, street and flat, in the order the address is printed.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-addr2\">Address line 2 <span class=\"atlas-color-secondary\">(optional)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-addr2\" name=\"address2\" type=\"text\" autocomplete=\"address-line2\" value=\"Al Wasl area\">\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-emirate\">Emirate <span class=\"atlas-field__required\">(required)</span></label>\n                <div class=\"atlas-select-wrap\">\n                  <select class=\"atlas-select\" id=\"onb1-emirate\" name=\"emirate\">\n                    <option>Abu Dhabi</option>\n                    <option selected>Dubai</option>\n                    <option>Sharjah</option>\n                    <option>Ajman</option>\n                    <option>Umm Al Quwain</option>\n                    <option>Ras Al Khaimah</option>\n                    <option>Fujairah</option>\n                  </select>\n                </div>\n                <p class=\"atlas-field__hint\">Choose the emirate the address is in.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb1-pobox\">PO Box <span class=\"atlas-color-secondary\">(optional)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb1-pobox\" name=\"poBox\" type=\"text\" autocomplete=\"postal-code\" value=\"507216\" inputmode=\"numeric\">\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Continue</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Back</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb1-p4\" role=\"region\" aria-labelledby=\"onb1-s4\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb1-h4\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb1-h4\">Work and consent</h2>\n            <p class=\"atlas-card__subtitle\">Step 4 of 5 · your occupation, where the money comes from and your consent</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-stack\" data-gap=\"4\">\n              <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb1-occ\">Occupation <span class=\"atlas-field__required\">(required)</span></label>\n                  <div class=\"atlas-select-wrap\">\n                    <select class=\"atlas-select\" id=\"onb1-occ\" name=\"occupation\">\n                      <option selected>Salaried employee</option>\n                      <option>Self-employed</option>\n                      <option>Business owner</option>\n                      <option>Student</option>\n                      <option>Retired</option>\n                      <option>Not employed</option>\n                      <option>Other</option>\n                    </select>\n                  </div>\n                </div>\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb1-employer\">Employer or business name <span class=\"atlas-field__required\">(required)</span></label>\n                  <input class=\"atlas-text-field\" id=\"onb1-employer\" name=\"employer\" type=\"text\" autocomplete=\"organization\" value=\"Meridian Systems FZ-LLC\">\n                </div>\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb1-funds\">Main source of funds <span class=\"atlas-field__required\">(required)</span></label>\n                  <div class=\"atlas-select-wrap\">\n                    <select class=\"atlas-select\" id=\"onb1-funds\" name=\"funds\">\n                      <option selected>Salary</option>\n                      <option>Business income</option>\n                      <option>Savings</option>\n                      <option>Investments</option>\n                      <option>Family support</option>\n                      <option>Other</option>\n                    </select>\n                  </div>\n                </div>\n              </div>\n              <label class=\"atlas-checkbox\">\n                <input class=\"atlas-checkbox__input\" type=\"checkbox\" id=\"onb1-consent\" name=\"consent\" aria-describedby=\"onb1-consent-hint\">\n                <span class=\"atlas-checkbox__label\">I confirm the details are true and I consent to the bank checking them<span class=\"atlas-checkbox__description\">The bank verifies your identity and address against [verification source wording] and keeps the result with your application. [Data-sharing and consent wording from the bank.]</span></span>\n              </label>\n              <p class=\"atlas-field__hint\" id=\"onb1-consent-hint\">You can withdraw this consent until the account is opened. [Withdrawal wording from the bank.]</p>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Continue</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Back</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb1-p5\" role=\"region\" aria-labelledby=\"onb1-s5\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb1-h5\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb1-h5\">Review and submit</h2>\n            <p class=\"atlas-card__subtitle\">Step 5 of 5 · check every answer before you submit</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <dl class=\"atlas-description-list\" data-divided>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Name</dt><dd class=\"atlas-description-list__desc\">Aarav Mehta</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Date of birth</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"1991-04-18\">18/Apr/1991</time></dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Nationality</dt><dd class=\"atlas-description-list__desc\">India</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Identity document</dt><dd class=\"atlas-description-list__desc\">Emirates ID <bdi dir=\"ltr\">784-1990-1234567-6</bdi>, expires <time datetime=\"2030-08-21\">21/Aug/2030</time></dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Address</dt><dd class=\"atlas-description-list__desc\">1204, Pearl Tower, Sheikh Zayed Road, Al Wasl area, Dubai, PO Box 507216</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Occupation</dt><dd class=\"atlas-description-list__desc\">Salaried employee, Meridian Systems FZ-LLC</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Consent</dt><dd class=\"atlas-description-list__desc\">Given on <time datetime=\"2026-12-16\">16/Dec/2026</time></dd></div>\n            </dl>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Submit application</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Back</button>\n            </div>\n          </div>\n        </section>\n      </div>\n    </div>\n  </form>\n</div>"
+    },
+    {
+     "title": "Returned for one more document in India: the error-summary, the alert and the identity document step with Aadhaar and its fields in error",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#onb2-home\">Home</a> / <a href=\"#onb2-apply\">Open an account</a> / <span aria-current=\"page\">Identity document</span></nav>\n    <p class=\"atlas-page-header__eyebrow\">Atlas Bank · Savings account</p>\n    <h1 class=\"atlas-page-header__title\">We need one more document</h1>\n    <p class=\"atlas-page-header__description\">Your application is saved and no money has moved. The bank could not verify the identity document you gave, so it has asked for it again. [What the bank needs, and by when, from the bank.]</p>\n  </header>\n\n  <section class=\"atlas-error-summary\" aria-labelledby=\"onb2-es\">\n    <h2 class=\"atlas-error-summary__title\" id=\"onb2-es\">There are 2 problems</h2>\n    <ul class=\"atlas-error-summary__list\">\n      <li><a class=\"atlas-error-summary__link\" href=\"#onb2-aadhaar\">Aadhaar number: enter the 12 digits again</a></li>\n      <li><a class=\"atlas-error-summary__link\" href=\"#onb2-addr1\">Address line 1: use the address printed on your Aadhaar letter</a></li>\n    </ul>\n  </section>\n\n  <div class=\"atlas-alert\" data-tone=\"warning\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">Send it by 22/Dec/2026 and the application carries on</p>\n      <p class=\"atlas-alert__text\">The application picks up at the identity step. If the document has not arrived by then, the application closes and you start again. [Deadline and re-submission wording from the bank.]</p>\n    </div>\n  </div>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-card\" aria-labelledby=\"onb2-h\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"onb2-h\">Identity document</h2>\n        <p class=\"atlas-card__subtitle\">Aadhaar, PAN or passport · the same step you filled in before</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"onb2-doctype\">Document type <span class=\"atlas-field__required\">(required)</span></label>\n            <div class=\"atlas-select-wrap\">\n              <select class=\"atlas-select\" id=\"onb2-doctype\" name=\"docType\" aria-describedby=\"onb2-doctype-hint\">\n                <option selected>Aadhaar</option>\n                <option>PAN</option>\n                <option>Passport</option>\n              </select>\n            </div>\n            <p class=\"atlas-field__hint\" id=\"onb2-doctype-hint\">An Indian resident gives an Aadhaar, a PAN or a passport. [Accepted documents wording from the bank.]</p>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"onb2-aadhaar\">Aadhaar number <span class=\"atlas-field__required\">(required)</span></label>\n            <input class=\"atlas-text-field\" id=\"onb2-aadhaar\" name=\"aadhaar\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"1234 5678 9012\" aria-invalid=\"true\" aria-describedby=\"onb2-aadhaar-err\">\n            <p class=\"atlas-field__error\" id=\"onb2-aadhaar-err\">This number did not pass the check. Enter the 12 digits as printed on the Aadhaar letter; a 16-digit Virtual ID is not accepted.</p>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"onb2-addr1\">Address line 1 <span class=\"atlas-field__required\">(required)</span></label>\n            <input class=\"atlas-text-field\" id=\"onb2-addr1\" name=\"address1\" type=\"text\" autocomplete=\"address-line1\" value=\"Flat 4B, Rose Apartments\" aria-invalid=\"true\" aria-describedby=\"onb2-addr1-err\">\n            <p class=\"atlas-field__error\" id=\"onb2-addr1-err\">Enter the full address as printed on your Aadhaar letter, house and street first.</p>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"onb2-pin\">PIN code <span class=\"atlas-field__required\">(required)</span></label>\n            <input class=\"atlas-text-field\" id=\"onb2-pin\" name=\"pin\" type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" value=\"400053\" aria-describedby=\"onb2-pin-hint\">\n            <p class=\"atlas-field__hint\" id=\"onb2-pin-hint\">Six digits, as on the Aadhaar letter.</p>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Send it again</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Save and exit</button>\n        </div>\n      </div>\n    </section>\n  </form>\n</div>"
+    },
+    {
+     "title": "The two final outcomes side by side: submitted with a copyable reference, and rejected with the reason in the bank's own words",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#onb3-home\">Home</a> / <span aria-current=\"page\">Open an account</span></nav>\n    <h1 class=\"atlas-page-header__title\">After you submit</h1>\n    <p class=\"atlas-page-header__description\">The two outcomes an application can end in. Both restate the application and the reference the customer keeps. A submitted application is not an open account: the account opens after the checks the bank describes. [What happens next, and how long it takes, from the bank.]</p>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"6\">\n    <section class=\"atlas-card\" aria-labelledby=\"onb3-a\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"onb3-a\">Application submitted</h2>\n        <p class=\"atlas-card__subtitle\">Sent 16/Dec/2026 at 15:04 · Atlas Bank current account</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n            <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n            <div class=\"atlas-alert__body\">\n              <p class=\"atlas-alert__title\">Your application is with the bank</p>\n              <p class=\"atlas-alert__text\">Nothing else is needed from you today. The account opens only after the identity checks are complete.</p>\n            </div>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\">\n              <div class=\"atlas-copy-value\">\n                <code class=\"atlas-copy-value__value\" id=\"onb3-ref\">APP-2026-004182</code>\n                <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#onb3-ref\" aria-label=\"Copy application reference\"></button>\n              </div>\n            </dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Application</dt><dd class=\"atlas-description-list__desc\">Current account, Atlas Bank, UAE</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Submitted</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16T15:04\">16/Dec/2026 at 15:04</time></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Status</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"info\">In review</span> with the identity team</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Next step</dt><dd class=\"atlas-description-list__desc\">[Decision time wording from the bank.] We message you on the number ending 0120 when the decision is made.</dd></div>\n          </dl>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <a class=\"atlas-link\" href=\"#onb3-track\">Track this application</a>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Go to accounts</button>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"onb3-b\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"onb3-b\">Application not approved</h2>\n        <p class=\"atlas-card__subtitle\">Decided 16/Dec/2026 at 11:20 · Atlas Bank current account</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-alert\" data-tone=\"danger\">\n            <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n            <div class=\"atlas-alert__body\">\n              <p class=\"atlas-alert__title\">We could not open this account</p>\n              <p class=\"atlas-alert__text\">The decision rests on the checks [check wording from the bank]. No account was opened and no money was taken.</p>\n              <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#onb3-reason\">Read the reason and your options</a></div>\n            </div>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">APP-2026-003964</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Decided</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">16/Dec/2026</time></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reason</dt><dd class=\"atlas-description-list__desc\">[The reason the bank gives, in the bank’s own words.]</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">What you can do</dt><dd class=\"atlas-description-list__desc\">Ask for the decision to be reviewed, or start a new application with [the document the bank asks for].</dd></div>\n          </dl>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Ask for a review</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Start again</button>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
+    },
+    {
+     "title": "The wizard in Arabic, right to left, at step 2 of 5: the Emirates ID details, with the other steps in Arabic behind their buttons",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#onb4-home\">الرئيسية</a> / <span aria-current=\"page\">فتح حساب جارٍ</span></nav>\n    <p class=\"atlas-page-header__eyebrow\">مصرف أطلس · حساب جارٍ</p>\n    <h1 class=\"atlas-page-header__title\">افتح حساباً جارياً</h1>\n    <p class=\"atlas-page-header__description\">خمس خطوات: بياناتك، ثم مستند هويتك، ثم عنوانك، ثم عملك وموافقتك، ثم المراجعة. تُحفظ كل خطوة عند مغادرتها، فتستطيع التوقف والعودة. [صياغة متطلبات فتح الحساب وأهليته من المصرف.]</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <ol class=\"atlas-stepper\" data-variant=\"wizard\" aria-label=\"خطوات فتح الحساب\">\n      <li class=\"atlas-stepper__step\" data-state=\"complete\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb4-s1\" aria-controls=\"onb4-p1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">١</span><span class=\"atlas-stepper__label\">بياناتك</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb4-s2\" aria-controls=\"onb4-p2\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٢</span><span class=\"atlas-stepper__label\">مستند الهوية</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb4-s3\" aria-controls=\"onb4-p3\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٣</span><span class=\"atlas-stepper__label\">العنوان</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb4-s4\" aria-controls=\"onb4-p4\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٤</span><span class=\"atlas-stepper__label\">العمل والموافقة</span></button>\n      </li>\n      <li class=\"atlas-stepper__step\" data-state=\"upcoming\">\n        <button type=\"button\" class=\"atlas-stepper__link\" id=\"onb4-s5\" aria-controls=\"onb4-p5\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">٥</span><span class=\"atlas-stepper__label\">المراجعة</span></button>\n      </li>\n    </ol>\n\n    <div class=\"atlas-stepper__panels\">\n      <div class=\"atlas-stepper__panel\" id=\"onb4-p1\" role=\"region\" aria-labelledby=\"onb4-s1\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb4-h1\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb4-h1\">بياناتك</h2>\n            <p class=\"atlas-card__subtitle\">الخطوة 1 من 5 · كما هي مدوّنة في مستند هويتك</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-first\">الاسم الأول <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-first\" name=\"firstName\" type=\"text\" autocomplete=\"given-name\" value=\"آراف\" aria-describedby=\"onb4-name-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb4-name-hint\">كما هو مدوّن في جواز سفرك أو بطاقة الهوية الإماراتية.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-last\">اسم العائلة <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-last\" name=\"lastName\" type=\"text\" autocomplete=\"family-name\" value=\"ميهتا\">\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-dob\">تاريخ الميلاد <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <atlas-date-picker name=\"dob\" value=\"1991-04-18\" max=\"2008-12-16\" locale=\"ar-AE\"><input type=\"date\" id=\"onb4-dob\" aria-describedby=\"onb4-dob-hint\"></atlas-date-picker>\n                <p class=\"atlas-field__hint\" id=\"onb4-dob-hint\">يوم/شهر/سنة، كما في <bdi dir=\"ltr\">18/أبريل/1991</bdi>. يجب أن يكون عمرك 18 عاماً أو أكثر.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-nat\">الجنسية <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <atlas-country-select name=\"nationality\" value=\"IN\" aria-describedby=\"onb4-nat-hint\"><input class=\"atlas-combobox__input\" id=\"onb4-nat\" placeholder=\"ابحث عن دولة أو رمز اتصال\"></atlas-country-select>\n                <p class=\"atlas-field__hint\" id=\"onb4-nat-hint\">الدولة المدوّنة في جواز سفرك. اكتب الهند أو IN أو 91.</p>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">متابعة</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">احفظ واخرج</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb4-p2\" role=\"region\" aria-labelledby=\"onb4-s2\" tabindex=\"0\">\n        <section class=\"atlas-card\" aria-labelledby=\"onb4-h2\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb4-h2\">مستند الهوية</h2>\n            <p class=\"atlas-card__subtitle\">الخطوة 2 من 5 · المستند الذي يتحقق المصرف منه هويتك</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-doctype\">نوع المستند <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <div class=\"atlas-select-wrap\">\n                  <select class=\"atlas-select\" id=\"onb4-doctype\" name=\"docType\" aria-describedby=\"onb4-doctype-hint\">\n                    <option selected>بطاقة الهوية الإماراتية</option>\n                    <option>جواز السفر</option>\n                  </select>\n                </div>\n                <p class=\"atlas-field__hint\" id=\"onb4-doctype-hint\">المقيم في الإمارات يقدّم بطاقة الهوية الإماراتية أو جواز السفر. [صياغة المستندات المقبولة والإقامة من المصرف.]</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-docnum\">رقم بطاقة الهوية الإماراتية <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-docnum\" name=\"docNumber\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" value=\"784-1990-1234567-6\" aria-describedby=\"onb4-docnum-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb4-docnum-hint\">15 رقماً كما هي مطبوعة: <bdi dir=\"ltr\">784-YYYY-NNNNNNN-C</bdi>. الرقم الأخير هو رقم التحقق.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-expiry\">تاريخ الانتهاء <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <atlas-date-picker name=\"docExpiry\" value=\"2030-08-21\" min=\"2026-12-16\" locale=\"ar-AE\"><input type=\"date\" id=\"onb4-expiry\" aria-describedby=\"onb4-expiry-hint\"></atlas-date-picker>\n                <p class=\"atlas-field__hint\" id=\"onb4-expiry-hint\">يجب أن يكون المستند ساري المفعول لمدة [صياغة مدة الصلاحية من المصرف].</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-issue\">بلد الإصدار <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <atlas-country-select name=\"issueCountry\" value=\"AE\"><input class=\"atlas-combobox__input\" id=\"onb4-issue\" placeholder=\"ابحث عن دولة أو رمز اتصال\"></atlas-country-select>\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">متابعة</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">رجوع</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb4-p3\" role=\"region\" aria-labelledby=\"onb4-s3\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb4-h3\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb4-h3\">العنوان</h2>\n            <p class=\"atlas-card__subtitle\">الخطوة 3 من 5 · العنوان الذي تسكن فيه الآن، كما هو في إثبات العنوان</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-addr1\">العنوان — السطر الأول <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-addr1\" name=\"address1\" type=\"text\" autocomplete=\"address-line1\" value=\"شقة 1204، برج اللؤلؤة، شارع الشيخ زايد\" aria-describedby=\"onb4-addr-hint\">\n                <p class=\"atlas-field__hint\" id=\"onb4-addr-hint\">المبنى والشارع والشقة بالترتيب المدوّن في العنوان.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-addr2\">العنوان — السطر الثاني <span class=\"atlas-color-secondary\">(اختياري)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-addr2\" name=\"address2\" type=\"text\" autocomplete=\"address-line2\" value=\"منطقة الوصل\">\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-emirate\">الإمارة <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                <div class=\"atlas-select-wrap\">\n                  <select class=\"atlas-select\" id=\"onb4-emirate\" name=\"emirate\">\n                    <option>أبوظبي</option>\n                    <option selected>دبي</option>\n                    <option>الشارقة</option>\n                    <option>عجمان</option>\n                    <option>أم القيوين</option>\n                    <option>رأس الخيمة</option>\n                    <option>الفجيرة</option>\n                  </select>\n                </div>\n                <p class=\"atlas-field__hint\">اختر الإمارة التي يقع فيها العنوان.</p>\n              </div>\n              <div class=\"atlas-field\">\n                <label class=\"atlas-field__label\" for=\"onb4-pobox\">صندوق البريد <span class=\"atlas-color-secondary\">(اختياري)</span></label>\n                <input class=\"atlas-text-field\" id=\"onb4-pobox\" name=\"poBox\" type=\"text\" autocomplete=\"postal-code\" value=\"507216\" inputmode=\"numeric\">\n              </div>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">متابعة</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">رجوع</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb4-p4\" role=\"region\" aria-labelledby=\"onb4-s4\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb4-h4\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb4-h4\">العمل والموافقة</h2>\n            <p class=\"atlas-card__subtitle\">الخطوة 4 من 5 · مهنتك ومصدر أموالك وموافقتك</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <div class=\"atlas-stack\" data-gap=\"4\">\n              <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb4-occ\">المهنة <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                  <div class=\"atlas-select-wrap\">\n                    <select class=\"atlas-select\" id=\"onb4-occ\" name=\"occupation\">\n                      <option selected>موظف</option>\n                      <option>عمل حر</option>\n                      <option>صاحب عمل</option>\n                      <option>طالب</option>\n                      <option>متقاعد</option>\n                      <option>غير موظف</option>\n                      <option>أخرى</option>\n                    </select>\n                  </div>\n                </div>\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb4-employer\">جهة العمل أو اسم النشاط <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                  <input class=\"atlas-text-field\" id=\"onb4-employer\" name=\"employer\" type=\"text\" autocomplete=\"organization\" value=\"ميريديان سيستمز\">\n                </div>\n                <div class=\"atlas-field\">\n                  <label class=\"atlas-field__label\" for=\"onb4-funds\">مصدر الأموال الرئيسي <span class=\"atlas-field__required\">(مطلوب)</span></label>\n                  <div class=\"atlas-select-wrap\">\n                    <select class=\"atlas-select\" id=\"onb4-funds\" name=\"funds\">\n                      <option selected>الراتب</option>\n                      <option>دخل الأعمال</option>\n                      <option>المدخرات</option>\n                      <option>الاستثمارات</option>\n                      <option>دعم عائلي</option>\n                      <option>أخرى</option>\n                    </select>\n                  </div>\n                </div>\n              </div>\n              <label class=\"atlas-checkbox\">\n                <input class=\"atlas-checkbox__input\" type=\"checkbox\" id=\"onb4-consent\" name=\"consent\" aria-describedby=\"onb4-consent-hint\">\n                <span class=\"atlas-checkbox__label\">أقرّ بأن البيانات صحيحة وأوافق على أن يتحقق منها المصرف<span class=\"atlas-checkbox__description\">يتحقق المصرف من هويتك وعنوانك لدى [صياغة جهة التحقق] ويحفظ النتيجة مع طلبك. [صياغة الإفصاح والموافقة على مشاركة البيانات من المصرف.]</span></span>\n              </label>\n              <p class=\"atlas-field__hint\" id=\"onb4-consent-hint\">يمكنك سحب هذه الموافقة إلى أن يُفتح الحساب. [صياغة السحب من المصرف.]</p>\n            </div>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">متابعة</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">رجوع</button>\n            </div>\n          </div>\n        </section>\n      </div>\n\n      <div class=\"atlas-stepper__panel\" id=\"onb4-p5\" role=\"region\" aria-labelledby=\"onb4-s5\" tabindex=\"0\" hidden>\n        <section class=\"atlas-card\" aria-labelledby=\"onb4-h5\">\n          <div class=\"atlas-card__header\">\n            <h2 class=\"atlas-card__title\" id=\"onb4-h5\">المراجعة والإرسال</h2>\n            <p class=\"atlas-card__subtitle\">الخطوة 5 من 5 · راجع كل إجابة قبل الإرسال</p>\n          </div>\n          <div class=\"atlas-card__body\">\n            <dl class=\"atlas-description-list\" data-divided>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الاسم</dt><dd class=\"atlas-description-list__desc\">آراف ميهتا</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الميلاد</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"1991-04-18\">18/أبريل/1991</time></dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الجنسية</dt><dd class=\"atlas-description-list__desc\">الهند</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">مستند الهوية</dt><dd class=\"atlas-description-list__desc\">بطاقة الهوية الإماراتية <bdi dir=\"ltr\">784-1990-1234567-6</bdi>، تنتهي في <time datetime=\"2030-08-21\">21/أغسطس/2030</time></dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العنوان</dt><dd class=\"atlas-description-list__desc\">شقة 1204، برج اللؤلؤة، شارع الشيخ زايد، منطقة الوصل، دبي، ص.ب 507216</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المهنة</dt><dd class=\"atlas-description-list__desc\">موظف، ميريديان سيستمز</dd></div>\n              <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الموافقة</dt><dd class=\"atlas-description-list__desc\">أُعطيت في <time datetime=\"2026-12-16\">16/ديسمبر/2026</time></dd></div>\n            </dl>\n          </div>\n          <div class=\"atlas-card__footer\">\n            <div class=\"atlas-cluster\" data-gap=\"2\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">إرسال الطلب</button>\n              <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">رجوع</button>\n            </div>\n          </div>\n        </section>\n      </div>\n    </div>\n  </form>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-vat-invoice",
+   "status": "stable",
+   "since": "1.24.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + section + table + dl + button",
+   "description": "A tax invoice page: the header with the invoice number and its dates on both calendars, the seller and buyer blocks with their tax registration numbers, the line items on a table with quantity, rate and amount, the subtotal, the VAT rate and amount and the total in figures on the amount component and in words, the payment terms, the download export menu and Print beside a paid or overdue badge; in English and Arabic.",
+   "uses": [
+    "page-header",
+    "layout",
+    "table",
+    "badge",
+    "description-list",
+    "amount",
+    "button",
+    "export-menu",
+    "copy-value",
+    "card",
+    "alert",
+    "link"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "eyebrow",
+     "selector": ".atlas-page-header__eyebrow",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "status badge",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "header actions",
+     "selector": ".atlas-page-header__actions",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "download menu",
+     "selector": ".atlas-export-menu",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "download trigger",
+     "selector": ".atlas-export-menu__trigger",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "menu item",
+     "selector": ".atlas-menu__item",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "invoice details",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "invoice number",
+     "selector": ".atlas-copy-value",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "number value",
+     "selector": ".atlas-copy-value__value",
+     "required": true,
+     "el": "code"
+    },
+    {
+     "part": "dates and parties",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "date",
+     "selector": ".atlas-description-list__desc",
+     "required": true,
+     "el": "dd"
+    },
+    {
+     "part": "line items",
+     "selector": ".atlas-table",
+     "required": true,
+     "el": "table"
+    },
+    {
+     "part": "table wrap",
+     "selector": ".atlas-table-wrap",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "caption",
+     "selector": ".atlas-table__caption",
+     "required": true,
+     "el": "caption"
+    },
+    {
+     "part": "total figure",
+     "selector": ".atlas-amount",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "total digits",
+     "selector": ".atlas-amount__digits",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "currency",
+     "selector": ".atlas-amount__currency",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "overdue notice",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "action",
+     "selector": ".atlas-button",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "link",
+     "selector": ".atlas-link",
+     "required": false,
+     "el": "a"
+    }
+   ],
+   "variants": {
+    "screen (page, not an attribute)": [
+     "paid: the badge at the title, the paid date in the details and the totals in figures and words",
+     "overdue: the danger badge, the warning alert with the days overdue and the Pay action",
+     "download: the export menu open with PDF, XML and CSV, each with its one-line description"
+    ],
+    "status (data, not an attribute)": [
+     "paid: data-tone=\"success\" on the badge with the word Paid",
+     "overdue: data-tone=\"danger\" on the badge with the word Overdue and the warning alert above the invoice"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the header, cards, table and totals mirror with the page and the figures stay left to right"
+    ],
+    "market (data, not an attribute)": [
+     "AE: AED with two decimals and the code after the figure, VAT at 5%, the dates on the Gregorian and the Hijri calendar",
+     "a market with another rate or currency prints its own; the rate is the seller's data, never the template's"
+    ]
+   },
+   "states": [
+    {
+     "name": "paid",
+     "how": ".atlas-badge[data-tone=\"success\"] in the title with its icon and the word Paid, and the paid date in the .atlas-description-list"
+    },
+    {
+     "name": "overdue",
+     "how": ".atlas-badge[data-tone=\"danger\"] in the title with the .atlas-alert[data-tone=\"warning\"] stating the days overdue above the invoice"
+    },
+    {
+     "name": "total figure",
+     "how": "the amount component at display size with its digits and the currency code in .atlas-amount__currency after the figure for the UAE market"
+    },
+    {
+     "name": "subtotal, VAT and total",
+     "how": "three rows in the .atlas-table footer in the amount column: subtotal, VAT at the rate, total"
+    },
+    {
+     "name": "date on two calendars",
+     "how": "a time element with the ISO date inside .atlas-description-list__desc, printed as 07/Rajab/1448 · 16/Dec/2026"
+    },
+    {
+     "name": "invoice number copied",
+     "how": ".atlas-copy-value with .atlas-copy-value__value and the .atlas-icon-button copy button pointing at it"
+    },
+    {
+     "name": "download open",
+     "how": ".atlas-export-menu__trigger opening its .atlas-menu with role=\"menu\" and one .atlas-menu__item per format"
+    }
+   ],
+   "a11y": {
+    "pattern": "A read-only tax invoice: a page header with the invoice number and its status, the seller and buyer as definition lists, the line items as a semantic table with a caption and scoped headers, and the total restated in figures on the amount component and in words",
+    "roles": [
+     "banner",
+     "main",
+     "region",
+     "table",
+     "menu",
+     "menuitem"
+    ],
+    "aria": [
+     "aria-labelledby",
+     "aria-label",
+     "aria-haspopup",
+     "aria-controls",
+     "aria-expanded"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every control, 44px on coarse pointers",
+    "notes": [
+     "The line items table carries a caption naming the period and the currency, each column a th scope=\"col\", each line its description as th scope=\"row\", and the numeric cells data-align=\"end\" with the currency named once in the column header",
+     "The subtotal, VAT and total rows sit in the table footer as th scope=\"row\" with the value in the last cell, so a reader meets them in the same column as the line amounts",
+     "The total is restated on the amount component at display size with the currency code after the figure for the UAE market, and in words in one sentence that agrees with the table footer",
+     "The export menu is the menu component: the trigger names Download invoice, carries aria-haspopup=\"menu\", aria-controls and popovertarget, and each item is role=\"menuitem\" with the format in its own span",
+     "The copy button is an icon button with an aria-label naming what it copies; the value is one left-to-right line, bidi-isolated inside the Arabic page",
+     "The dates are time elements with the ISO date, printed DD/MMM/YYYY with the Hijri day beside it (07/Rajab/1448 · 16/Dec/2026, and its Arabic form)",
+     "The invoice number, the tax registration numbers, the IBAN and the reference are bdi dir=\"ltr\" inside the Arabic example, so each reads left to right",
+     "Colour is never the only signal: the paid or overdue badge carries an icon and its word, and the overdue state is stated again in words in the alert"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "The breadcrumb, the download trigger, Print, Pay when shown, the invoice number copy button, then the table wrapper as a scroll region"
+    },
+    {
+     "keys": "Enter",
+     "action": "Opens the focused menu trigger or follows the focused link"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move through the export menu items once open, and scroll the table wrapper left and right"
+    },
+    {
+     "keys": "Escape",
+     "action": "Closes the export menu and returns focus to its trigger"
+    }
+   ],
+   "ai": {
+    "whenToUse": "A tax invoice page for a customer in a VAT market: the invoice number and dates, the seller and buyer blocks, the line items with VAT, the total in figures and words, the payment terms and the download and print actions.",
+    "whenNotToUse": "A payment receipt or result, which is template-result; an account statement, which is template-statement; or a document request, which is template-documents.",
+    "usageHints": [
+     "The invoice is a document, not a form: every figure is computed by the app through Atlas.format.money with the market's currency, 2,782.50 with AED after the figure in the UAE and the rupee before the figure in India, and the amount component prints the total, never a typed number",
+     "The VAT rate is the seller's data: the template prints the rate where it sits (VAT at 5%) and never states a rate itself; a market with another rate carries that rate in the same row",
+     "Dates print with Atlas.format.date.dmy.both on a market that shows both calendars: 07/Rajab/1448 · 16/Dec/2026 in English and 07/رجب/1448 · 16/ديسمبر/2026 in Arabic",
+     "The table names the currency once in its column headers (Rate (AED), Amount (AED)) and the cells hold bare grouped numbers; an invoice with mixed currencies adds the ISO column instead",
+     "The subtotal, VAT and total rows sit in the table footer; the total card restates the total on the amount component and in words, and the words are one sentence the app writes from the same figure",
+     "The paid or overdue state is the badge in the title (success Paid, danger Overdue) and, when overdue, one warning alert carrying the days overdue and the bank's reminder wording in a slot",
+     "The download action is export-menu (PDF tax invoice, XML e-invoice file, CSV line items, each with a sentence); Print is a button beside it and the app runs its own print",
+     "The invoice number on copy-value is the one value a customer copies to quote; the IBAN and the reference in the payment terms are bdi dir=\"ltr\" so they read left to right inside Arabic",
+     "Seller and buyer carry the bank's and the customer's registered addresses and tax registration numbers; the foot line about the tax legislation is a bracketed slot",
+     "All payment, late-payment, dispute and tax wording is a bracketed slot: the template never states a fee, a penalty or a legal reference itself"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Print the rate and currency the market profile carries, and let the app compute every figure with Atlas.format",
+     "Keep the subtotal, the VAT amount and the total in one column so they add up down the page",
+     "Restate the total in figures and in words, and show the paid or overdue state as a badge with its word",
+     "Name the currency once in the column header where a column holds one currency"
+    ],
+    "dont": [
+     "Type a total or a VAT amount into the markup instead of computing it from the lines and the rate",
+     "Write a late-payment penalty, a tax reference or a payment term the bank has not supplied",
+     "Use the badge colour alone for the status: the badge carries its icon and its word, and the overdue state is stated again in the alert",
+     "Put a different currency symbol on a market that prints the ISO code"
+    ]
+   },
+   "related": [
+    "table",
+    "amount",
+    "badge",
+    "export-menu",
+    "copy-value",
+    "description-list",
+    "template-statement",
+    "template-result"
+   ],
+   "examples": [
+    {
+     "title": "A paid UAE tax invoice in English: INV-2026-004182 for Atlas Bank PJSC to Marina Trading LLC, subtotal 2,650.00 AED, VAT at 5% 132.50 AED, total 2,782.50 AED, in figures and in words",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#vat1-home\">Home</a> / <a href=\"#vat1-accounts\">Accounts</a> / <a href=\"#vat1-invoices\">Invoices</a> / <span aria-current=\"page\">INV-2026-004182</span></nav>\n    <p class=\"atlas-page-header__eyebrow\">Atlas Bank PJSC · Tax invoice</p>\n    <h1 class=\"atlas-page-header__title\">Tax invoice <bdi>INV-2026-004182</bdi> <span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Paid</span></h1>\n    <p class=\"atlas-page-header__description\">Issued on <time datetime=\"2026-12-16\">07/Rajab/1448 · 16/Dec/2026</time> for services supplied on <time datetime=\"2026-12-10\">01/Rajab/1448 · 10/Dec/2026</time>. Due <time datetime=\"2027-01-15\">07/Shaʻban/1448 · 15/Jan/2027</time> and paid on <time datetime=\"2026-12-20\">11/Rajab/1448 · 20/Dec/2026</time>.</p>\n    <div class=\"atlas-page-header__actions\">\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" id=\"vat1-dl\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"vat1-dl-menu\" popovertarget=\"vat1-dl-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>Download invoice</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"vat1-dl-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"vat1-dl\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Tax invoice</span><span class=\"atlas-export-menu__description\">The invoice as issued, laid out for printing or email.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xml\">\n            <span class=\"atlas-export-menu__format\">XML</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">e-invoice file</span><span class=\"atlas-export-menu__description\">The structured invoice your accounting system imports.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"csv\">\n            <span class=\"atlas-export-menu__format\">CSV</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Line items</span><span class=\"atlas-export-menu__description\">One row per line, for a reconciliation in a spreadsheet.</span></span>\n          </button>\n        </div>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Print</button>\n    </div>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"vat1-details\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"vat1-details\">Invoice details</h2>\n      <p class=\"atlas-card__subtitle\">Tax invoice · two calendars, Gregorian and Hijri</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"4\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">Invoice number</p>\n          <div class=\"atlas-copy-value\">\n            <code class=\"atlas-copy-value__value\" id=\"vat1-num\">INV-2026-004182</code>\n            <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#vat1-num\" aria-label=\"Copy invoice number\"></button>\n          </div>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Invoice date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">07/Rajab/1448 · 16/Dec/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Supply date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-10\">01/Rajab/1448 · 10/Dec/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Due date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2027-01-15\">07/Shaʻban/1448 · 15/Jan/2027</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Paid on</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-20\">11/Rajab/1448 · 20/Dec/2026</time>, by bank transfer</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Currency</dt><dd class=\"atlas-description-list__desc\">UAE dirham (AED)</dd></div>\n        </dl>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat1-seller\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat1-seller\">Seller</h2>\n        <p class=\"atlas-card__subtitle\">Atlas Bank PJSC</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Registered office</dt><dd class=\"atlas-description-list__desc\">Unit 14, Level 12, Burj Daman, DIFC, PO Box 507216, Dubai, United Arab Emirates</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">TRN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100487216500003</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n    <section class=\"atlas-card\" aria-labelledby=\"vat1-buyer\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat1-buyer\">Buyer</h2>\n        <p class=\"atlas-card__subtitle\">Marina Trading LLC</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Address</dt><dd class=\"atlas-description-list__desc\">Warehouse 12, Al Quoz Industrial Area 3, PO Box 27418, Dubai, United Arab Emirates</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">TRN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100987654321003</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Attention</dt><dd class=\"atlas-description-list__desc\">Nadia Rahman, Finance</dd></div>\n        </dl>\n      </div>\n    </section>\n  </div>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"vat1-items\">\n    <h2 class=\"atlas-type-h5\" id=\"vat1-items\">Line items</h2>\n    <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"vat1-cap\" tabindex=\"0\">\n      <table class=\"atlas-table\">\n        <caption class=\"atlas-table__caption\" id=\"vat1-cap\">Services supplied from 10/Dec/2026 to 16/Dec/2026, in AED</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">Description</th>\n            <th scope=\"col\" data-align=\"end\">Qty</th>\n            <th scope=\"col\" data-align=\"end\">Rate (AED)</th>\n            <th scope=\"col\" data-align=\"end\">Amount (AED)</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr><th scope=\"row\">Business current account fee, monthly</th><td data-align=\"end\">3</td><td data-align=\"end\"><bdi>250.00</bdi></td><td data-align=\"end\"><bdi>750.00</bdi></td></tr>\n          <tr><th scope=\"row\">Outward SWIFT transfer fee</th><td data-align=\"end\">8</td><td data-align=\"end\"><bdi>125.00</bdi></td><td data-align=\"end\"><bdi>1,000.00</bdi></td></tr>\n          <tr><th scope=\"row\">Trade finance document handling</th><td data-align=\"end\">2</td><td data-align=\"end\"><bdi>400.00</bdi></td><td data-align=\"end\"><bdi>800.00</bdi></td></tr>\n          <tr><th scope=\"row\">Cheque book, 50 leaves</th><td data-align=\"end\">1</td><td data-align=\"end\"><bdi>100.00</bdi></td><td data-align=\"end\"><bdi>100.00</bdi></td></tr>\n        </tbody>\n        <tfoot>\n          <tr><th scope=\"row\" colspan=\"3\">Subtotal</th><td data-align=\"end\"><bdi>2,650.00</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">VAT at 5%</th><td data-align=\"end\"><bdi>132.50</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">Total</th><td data-align=\"end\"><bdi>2,782.50</bdi></td></tr>\n        </tfoot>\n      </table>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat1-total\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat1-total\">Total payable</h2>\n        <p class=\"atlas-card__subtitle\">Including VAT at 5% · paid in full</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-amount\" data-size=\"display\">\n            <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">2,782.50</span></span>\n            <span class=\"atlas-amount__currency\">AED</span>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total in words</dt><dd class=\"atlas-description-list__desc\">Two thousand seven hundred and eighty-two dirhams and fifty fils only</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Subtotal</dt><dd class=\"atlas-description-list__desc\"><bdi>2,650.00</bdi> AED</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">VAT at 5%</dt><dd class=\"atlas-description-list__desc\"><bdi>132.50</bdi> AED</dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"vat1-terms\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat1-terms\">Payment terms</h2>\n        <p class=\"atlas-card__subtitle\">Due <time datetime=\"2027-01-15\">07/Shaʻban/1448 · 15/Jan/2027</time></p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body\">Pay within 30 days of the invoice date by bank transfer, quoting the invoice number. [Payment, late-payment and dispute wording from the bank.]</p>\n          <dl class=\"atlas-description-list\">\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Beneficiary</dt><dd class=\"atlas-description-list__desc\">Atlas Bank PJSC</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">IBAN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">INV-2026-004182</bdi></dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n  </div>\n\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">This tax invoice is issued in the United Arab Emirates under [tax invoicing and record-keeping wording from the bank or the regulator].</p>\n</div>"
+    },
+    {
+     "title": "An overdue UAE tax invoice: the danger badge, the warning alert with the days overdue, and INV-2026-003964 for 1,417.50 AED with the Pay action",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#vat2-home\">Home</a> / <a href=\"#vat2-accounts\">Accounts</a> / <a href=\"#vat2-invoices\">Invoices</a> / <span aria-current=\"page\">INV-2026-003964</span></nav>\n    <p class=\"atlas-page-header__eyebrow\">Atlas Bank PJSC · Tax invoice</p>\n    <h1 class=\"atlas-page-header__title\">Tax invoice <bdi>INV-2026-003964</bdi> <span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Overdue</span></h1>\n    <p class=\"atlas-page-header__description\">Issued on <time datetime=\"2026-11-05\">25/Jumada I/1448 · 05/Nov/2026</time> for services supplied on <time datetime=\"2026-10-31\">20/Jumada I/1448 · 31/Oct/2026</time>. Due <time datetime=\"2026-12-05\">25/Jumada II/1448 · 05/Dec/2026</time> and not paid.</p>\n    <div class=\"atlas-page-header__actions\">\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" id=\"vat2-dl\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"vat2-dl-menu\" popovertarget=\"vat2-dl-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>Download invoice</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"vat2-dl-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"vat2-dl\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Tax invoice</span><span class=\"atlas-export-menu__description\">The invoice as issued, laid out for printing or email.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xml\">\n            <span class=\"atlas-export-menu__format\">XML</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">e-invoice file</span><span class=\"atlas-export-menu__description\">The structured invoice your accounting system imports.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"csv\">\n            <span class=\"atlas-export-menu__format\">CSV</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">Line items</span><span class=\"atlas-export-menu__description\">One row per line, for a reconciliation in a spreadsheet.</span></span>\n          </button>\n        </div>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Print</button>\n      <a class=\"atlas-button\" data-variant=\"primary\" href=\"#vat2-pay\">Pay invoice</a>\n    </div>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"warning\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">This invoice is 11 days overdue</p>\n      <p class=\"atlas-alert__text\">It was due on <time datetime=\"2026-12-05\">25/Jumada II/1448 · 05/Dec/2026</time>. [Reminder, late-payment and service wording from the bank.]</p>\n      <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#vat2-pay\">Pay this invoice</a></div>\n    </div>\n  </div>\n\n  <section class=\"atlas-card\" aria-labelledby=\"vat2-details\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"vat2-details\">Invoice details</h2>\n      <p class=\"atlas-card__subtitle\">Tax invoice · two calendars, Gregorian and Hijri</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"4\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">Invoice number</p>\n          <div class=\"atlas-copy-value\">\n            <code class=\"atlas-copy-value__value\" id=\"vat2-num\">INV-2026-003964</code>\n            <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#vat2-num\" aria-label=\"Copy invoice number\"></button>\n          </div>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Invoice date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-11-05\">25/Jumada I/1448 · 05/Nov/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Supply date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-10-31\">20/Jumada I/1448 · 31/Oct/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Due date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-05\">25/Jumada II/1448 · 05/Dec/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Days overdue</dt><dd class=\"atlas-description-list__desc\">11 days as at <time datetime=\"2026-12-16\">16/Dec/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Currency</dt><dd class=\"atlas-description-list__desc\">UAE dirham (AED)</dd></div>\n        </dl>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat2-seller\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat2-seller\">Seller</h2>\n        <p class=\"atlas-card__subtitle\">Atlas Bank PJSC</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Registered office</dt><dd class=\"atlas-description-list__desc\">Unit 14, Level 12, Burj Daman, DIFC, PO Box 507216, Dubai, United Arab Emirates</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">TRN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100487216500003</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n    <section class=\"atlas-card\" aria-labelledby=\"vat2-buyer\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat2-buyer\">Buyer</h2>\n        <p class=\"atlas-card__subtitle\">Gulf Horizon Real Estate LLC</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Address</dt><dd class=\"atlas-description-list__desc\">Office 803, Gulf Tower, Business Bay, PO Box 112233, Dubai, United Arab Emirates</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">TRN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100555444333003</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Attention</dt><dd class=\"atlas-description-list__desc\">Omar Al Suwaidi, Accounts</dd></div>\n        </dl>\n      </div>\n    </section>\n  </div>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"vat2-items\">\n    <h2 class=\"atlas-type-h5\" id=\"vat2-items\">Line items</h2>\n    <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"vat2-cap\" tabindex=\"0\">\n      <table class=\"atlas-table\">\n        <caption class=\"atlas-table__caption\" id=\"vat2-cap\">Services supplied from 31/Oct/2026 to 05/Nov/2026, in AED</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">Description</th>\n            <th scope=\"col\" data-align=\"end\">Qty</th>\n            <th scope=\"col\" data-align=\"end\">Rate (AED)</th>\n            <th scope=\"col\" data-align=\"end\">Amount (AED)</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr><th scope=\"row\">Business current account fee, monthly</th><td data-align=\"end\">3</td><td data-align=\"end\"><bdi>250.00</bdi></td><td data-align=\"end\"><bdi>750.00</bdi></td></tr>\n          <tr><th scope=\"row\">Local transfer fee (UAEFTS)</th><td data-align=\"end\">16</td><td data-align=\"end\"><bdi>25.00</bdi></td><td data-align=\"end\"><bdi>400.00</bdi></td></tr>\n          <tr><th scope=\"row\">Cheque book, 50 leaves</th><td data-align=\"end\">2</td><td data-align=\"end\"><bdi>100.00</bdi></td><td data-align=\"end\"><bdi>200.00</bdi></td></tr>\n        </tbody>\n        <tfoot>\n          <tr><th scope=\"row\" colspan=\"3\">Subtotal</th><td data-align=\"end\"><bdi>1,350.00</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">VAT at 5%</th><td data-align=\"end\"><bdi>67.50</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">Total</th><td data-align=\"end\"><bdi>1,417.50</bdi></td></tr>\n        </tfoot>\n      </table>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat2-total\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat2-total\">Total payable</h2>\n        <p class=\"atlas-card__subtitle\">Including VAT at 5% · unpaid</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-amount\" data-size=\"display\">\n            <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">1,417.50</span></span>\n            <span class=\"atlas-amount__currency\">AED</span>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Total in words</dt><dd class=\"atlas-description-list__desc\">One thousand four hundred and seventeen dirhams and fifty fils only</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Subtotal</dt><dd class=\"atlas-description-list__desc\"><bdi>1,350.00</bdi> AED</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">VAT at 5%</dt><dd class=\"atlas-description-list__desc\"><bdi>67.50</bdi> AED</dd></div>\n          </dl>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <a class=\"atlas-button\" data-variant=\"primary\" href=\"#vat2-pay\">Pay invoice</a>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Send a reminder to finance</button>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"vat2-terms\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat2-terms\">Payment terms</h2>\n        <p class=\"atlas-card__subtitle\">Due <time datetime=\"2026-12-05\">25/Jumada II/1448 · 05/Dec/2026</time></p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body\">Pay within 30 days of the invoice date by bank transfer, quoting the invoice number. [Payment, late-payment and dispute wording from the bank.]</p>\n          <dl class=\"atlas-description-list\">\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Beneficiary</dt><dd class=\"atlas-description-list__desc\">Atlas Bank PJSC</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">IBAN</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">INV-2026-003964</bdi></dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n  </div>\n\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">This tax invoice is issued in the United Arab Emirates under [tax invoicing and record-keeping wording from the bank or the regulator].</p>\n</div>"
+    },
+    {
+     "title": "The UAE tax invoice in Arabic, right to left: the same settled invoice with its figures isolated left to right and the dates on both calendars",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#vat3-home\">الرئيسية</a> / <a href=\"#vat3-accounts\">الحسابات</a> / <a href=\"#vat3-invoices\">الفواتير</a> / <span aria-current=\"page\"><bdi dir=\"ltr\">INV-2026-004182</bdi></span></nav>\n    <p class=\"atlas-page-header__eyebrow\">مصرف أطلس ش.م.ع · فاتورة ضريبية</p>\n    <h1 class=\"atlas-page-header__title\">فاتورة ضريبية <bdi dir=\"ltr\">INV-2026-004182</bdi> <span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>مدفوعة</span></h1>\n    <p class=\"atlas-page-header__description\">صدرت في <time datetime=\"2026-12-16\">07/رجب/1448 · 16/ديسمبر/2026</time> عن خدمات قُدّمت في <time datetime=\"2026-12-10\">01/رجب/1448 · 10/ديسمبر/2026</time>. تستحق في <time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time> وسُدّدت في <time datetime=\"2026-12-20\">11/رجب/1448 · 20/ديسمبر/2026</time>.</p>\n    <div class=\"atlas-page-header__actions\">\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" id=\"vat3-dl\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"vat3-dl-menu\" popovertarget=\"vat3-dl-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>تنزيل الفاتورة</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"vat3-dl-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"vat3-dl\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">فاتورة ضريبية</span><span class=\"atlas-export-menu__description\">الفاتورة كما صدرت، بتنسيق جاهز للطباعة أو البريد.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xml\">\n            <span class=\"atlas-export-menu__format\">XML</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">ملف الفاتورة الإلكترونية</span><span class=\"atlas-export-menu__description\">الفاتورة المهيكلة التي يستوردها نظام المحاسبة.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"csv\">\n            <span class=\"atlas-export-menu__format\">CSV</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">بنود الفاتورة</span><span class=\"atlas-export-menu__description\">سطر لكل بند، للمطابقة في جدول بيانات.</span></span>\n          </button>\n        </div>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">طباعة</button>\n    </div>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"vat3-details\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"vat3-details\">بيانات الفاتورة</h2>\n      <p class=\"atlas-card__subtitle\">فاتورة ضريبية · بالتقويمين الميلادي والهجري</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"4\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">رقم الفاتورة</p>\n          <div class=\"atlas-copy-value\">\n            <code class=\"atlas-copy-value__value\" id=\"vat3-num\">INV-2026-004182</code>\n            <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#vat3-num\" aria-label=\"نسخ رقم الفاتورة\"></button>\n          </div>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الفاتورة</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">07/رجب/1448 · 16/ديسمبر/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ التوريد</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-10\">01/رجب/1448 · 10/ديسمبر/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الاستحقاق</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ السداد</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-20\">11/رجب/1448 · 20/ديسمبر/2026</time>، بتحويل مصرفي</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العملة</dt><dd class=\"atlas-description-list__desc\">درهم إماراتي (AED)</dd></div>\n        </dl>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-seller\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-seller\">البائع</h2>\n        <p class=\"atlas-card__subtitle\">مصرف أطلس ش.م.ع</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العنوان المسجّل</dt><dd class=\"atlas-description-list__desc\">الوحدة 14، الطابق 12، برج دمان، مركز دبي المالي العالمي، ص.ب 507216، دبي، الإمارات العربية المتحدة</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرقم الضريبي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100487216500003</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-buyer\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-buyer\">المشتري</h2>\n        <p class=\"atlas-card__subtitle\">شركة النور للتجارة</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العنوان</dt><dd class=\"atlas-description-list__desc\">مستودع 12، منطقة القوز الصناعية 3، ص.ب 27418، دبي، الإمارات العربية المتحدة</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرقم الضريبي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100987654321003</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">عناية</dt><dd class=\"atlas-description-list__desc\">نادية رحمن، المالية</dd></div>\n        </dl>\n      </div>\n    </section>\n  </div>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"vat3-items\">\n    <h2 class=\"atlas-type-h5\" id=\"vat3-items\">بنود الفاتورة</h2>\n    <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"vat3-cap\" tabindex=\"0\">\n      <table class=\"atlas-table\">\n        <caption class=\"atlas-table__caption\" id=\"vat3-cap\">الخدمات المقدّمة من 10/ديسمبر/2026 إلى 16/ديسمبر/2026، بالدرهم</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">البيان</th>\n            <th scope=\"col\" data-align=\"end\">الكمية</th>\n            <th scope=\"col\" data-align=\"end\">السعر (درهم)</th>\n            <th scope=\"col\" data-align=\"end\">المبلغ (درهم)</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr><th scope=\"row\">رسوم الحساب الجاري للأعمال، شهرياً</th><td data-align=\"end\"><bdi dir=\"ltr\">3</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">250.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">750.00</bdi></td></tr>\n          <tr><th scope=\"row\">رسوم حوالة دولية صادرة (SWIFT)</th><td data-align=\"end\"><bdi dir=\"ltr\">8</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">125.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">1,000.00</bdi></td></tr>\n          <tr><th scope=\"row\">معالجة مستندات تمويل التجارة</th><td data-align=\"end\"><bdi dir=\"ltr\">2</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">400.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">800.00</bdi></td></tr>\n          <tr><th scope=\"row\">دفتر شيكات، 50 ورقة</th><td data-align=\"end\"><bdi dir=\"ltr\">1</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">100.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">100.00</bdi></td></tr>\n        </tbody>\n        <tfoot>\n          <tr><th scope=\"row\" colspan=\"3\">المجموع الفرعي</th><td data-align=\"end\"><bdi dir=\"ltr\">2,650.00</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">ضريبة القيمة المضافة 5%</th><td data-align=\"end\"><bdi dir=\"ltr\">132.50</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">الإجمالي</th><td data-align=\"end\"><bdi dir=\"ltr\">2,782.50</bdi></td></tr>\n        </tfoot>\n      </table>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-total\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-total\">الإجمالي المستحق</h2>\n        <p class=\"atlas-card__subtitle\">شاملاً ضريبة القيمة المضافة 5% · مدفوعة بالكامل</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-amount\" data-size=\"display\">\n            <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">2,782.50</span></span>\n            <span class=\"atlas-amount__currency\">AED</span>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الإجمالي كتابةً</dt><dd class=\"atlas-description-list__desc\">ألفان وسبعمائة واثنان وثمانون درهماً وخمسون فلساً فقط</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المجموع الفرعي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">2,650.00</bdi> AED</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">ضريبة القيمة المضافة 5%</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">132.50</bdi> AED</dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-terms\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-terms\">شروط الدفع</h2>\n        <p class=\"atlas-card__subtitle\">تستحق في <time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time></p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body\">يُسدّد خلال 30 يوماً من تاريخ الفاتورة بتحويل مصرفي مع ذكر رقم الفاتورة. [صياغة الدفع والتأخر في السداد والنزاعات من المصرف.]</p>\n          <dl class=\"atlas-description-list\">\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المستفيد</dt><dd class=\"atlas-description-list__desc\">مصرف أطلس ش.م.ع</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الآيبان (IBAN)</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المرجع</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">INV-2026-004182</bdi></dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n  </div>\n\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">صدرت هذه الفاتورة الضريبية في الإمارات العربية المتحدة وفق [صياغة الفوترة الضريبية وحفظ السجلات من المصرف أو الجهة الرقابية].</p>\n</div>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -39554,8 +40321,8 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 122,
    "foundation": 2,
-   "template": 17,
-   "total": 141,
+   "template": 19,
+   "total": 143,
    "cssSections": 122,
    "jsEnhancers": 75,
    "primitiveTokens": 202,
@@ -39741,6 +40508,11 @@ window.ATLAS_DATA = {
    "version": "1.23.1",
    "date": "2026-12-16",
    "summary": "The Spacing page and the token list read in numeric order: --atlas-space-0, --atlas-space-px, --atlas-space-0-5, --atlas-space-1, --atlas-space-1-5, --atlas-space-2 and so on to --atlas-space-32."
+  },
+  {
+   "version": "1.24.0",
+   "date": "2026-12-16",
+   "summary": "The last two templates of the Phase 2.0.0 list, each with an English left-to-right example and an Arabic right-to-left one. template-onboarding: the account-opening wizard on the stepper wizard variant, five steps (details with nationality on the country picker, the identity document by type — Emirates ID and passport in the UAE, Aadhaar, PAN and passport in India — the address, work and the described consent checkbox, and the review), the error-summary and alert of a returned application, and the outcomes, submitted with a copyable reference or rejected with the reason in a slot. template-vat-invoice: the UAE tax invoice with its number and dates on both calendars, the seller and buyer blocks with their TRNs, the line items on a table with quantity, rate and amount, subtotal, VAT at 5% and total, the total in figures on amount and in words, the payment terms, the export menu and Print, and the paid or overdue badge. 143 specifications: 122 components, 2 foundations and 19 templates."
   }
  ]
 };

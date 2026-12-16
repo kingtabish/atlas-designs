@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.24.0 — 16 Dec 2026
+
+The last two templates of the Phase 2.0.0 list, each with an English left-to-right example and an Arabic right-to-left one. template-onboarding: the account-opening wizard on the stepper wizard variant, five steps (details with nationality on the country picker, the identity document by type — Emirates ID and passport in the UAE, Aadhaar, PAN and passport in India — the address, work and the described consent checkbox, and the review), the error-summary and alert of a returned application, and the outcomes, submitted with a copyable reference or rejected with the reason in a slot. template-vat-invoice: the UAE tax invoice with its number and dates on both calendars, the seller and buyer blocks with their TRNs, the line items on a table with quantity, rate and amount, subtotal, VAT at 5% and total, the total in figures on amount and in words, the payment terms, the export menu and Print, and the paid or overdue badge. 143 specifications: 122 components, 2 foundations and 19 templates.
+
 ## 1.23.1 — 16 Dec 2026
 
 The Spacing page and the token list read in numeric order: --atlas-space-0, --atlas-space-px, --atlas-space-0-5, --atlas-space-1, --atlas-space-1-5, --atlas-space-2 and so on to --atlas-space-32.
