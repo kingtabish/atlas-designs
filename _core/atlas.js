@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.16.0: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.17.0: all component scripting in one file. Edit this file directly.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (73 of 116 components); the rest are CSS-only or native HTML.
@@ -95,7 +95,8 @@
 //    87. Component: limit-bar (Atlas.extended)
 //    88. Component: duration-input (Atlas.extended)
 //    89. Component: notification-row (Atlas.extended)
-//    90. Entry
+//    90. Shared helper: the current year (no specification of its own)
+//    91. Entry
 // ==========================================================================
 
 // ==========================================================================
@@ -10283,6 +10284,16 @@ function define$6(tag = 'atlas-passkey-button') {
 //     </button>
 //   </div>
 // A server-rendered mask (data-mask="on" with the pieces already hidden) is honoured as it stands.
+//
+// Masking has three settings, all on the same mask and the same button, picked by data-mask-style:
+//   dots    (default) ••••••••  the mask stays until the customer shows it
+//   bullets ●●●●●●●●  a heavier round, for a display-size figure
+//   reveal  ••••••••  a tap shows the figure for ten seconds, then it hides itself again
+// A segmented control of radios carrying data-atlas-mask-style="dots|bullets|reveal" inside the amount
+// switches the setting; the component reads them, so no other script is needed.
+
+const AMOUNT_REVEAL_MS = 10000;
+const AMOUNT_MASK_GLYPH = { dots: '••••••••', bullets: '●●●●●●●●', reveal: '••••••••' };
 
 function initAmount(root = document) {
   return enhance('amount', root, '.atlas-amount[data-atlas-amount]', (el) => {
@@ -10292,6 +10303,9 @@ function initAmount(root = document) {
     const note = el.querySelector('.atlas-amount__note');
     if (!toggle || !digits) return undefined;
     const labelEl = toggle.querySelector('.atlas-amount__toggle-label');
+    const styleOf = () => { const v = el.getAttribute('data-mask-style'); return AMOUNT_MASK_GLYPH[v] ? v : 'dots'; };
+    let revealTimer;
+    const clearReveal = () => { if (revealTimer) { clearTimeout(revealTimer); revealTimer = undefined; } };
     const apply = (masked, source) => {
       el.setAttribute('data-mask', masked ? 'on' : 'off');
       toggle.setAttribute('aria-pressed', String(masked));
@@ -10304,10 +10318,33 @@ function initAmount(root = document) {
       announce(masked ? label$2(el, 'hidden', 'Amount hidden') : label$2(el, 'shown', 'Amount shown'));
       emit(el, 'change', { masked, source });
     };
-    const onClick = () => apply(el.getAttribute('data-mask') !== 'on', 'toggle');
+    // The mask glyph belongs to the setting, so the character is set here rather than written four ways in markup.
+    const paintMask = () => { if (mask) mask.textContent = AMOUNT_MASK_GLYPH[styleOf()]; };
+    const setStyle = (value) => {
+      if (!AMOUNT_MASK_GLYPH[value]) return;
+      clearReveal();
+      el.setAttribute('data-mask-style', value);
+      paintMask();
+      if (value === 'reveal' && el.getAttribute('data-mask') !== 'on') apply(true, 'style');
+    };
+    const onClick = () => {
+      const masked = el.getAttribute('data-mask') === 'on';
+      clearReveal();
+      if (!masked) { apply(true, 'toggle'); return; }
+      apply(false, 'toggle');
+      // reveal: the figure is shown for ten seconds and then hides itself, so a shoulder behind the customer sees dots again.
+      if (styleOf() === 'reveal') revealTimer = setTimeout(() => apply(true, 'reveal'), AMOUNT_REVEAL_MS);
+    };
+    // The segmented control that sets the mask style usually sits beside the amount, so it is found in the
+    // nearest group wrapper when there is one; two amounts on a page never share a group.
+    const group = el.closest('[data-atlas-amount-group]') || el;
+    const radios = [...group.querySelectorAll('[data-atlas-mask-style]')];
+    const onStyle = (event) => setStyle(event.target.getAttribute('data-atlas-mask-style'));
+    const stopStyle = radios.map((radio) => { radio.addEventListener('change', onStyle); return () => radio.removeEventListener('change', onStyle); });
+    paintMask();
     toggle.addEventListener('click', onClick);
     if (el.getAttribute('data-mask') === 'on') apply(true, 'init');
-    return () => toggle.removeEventListener('click', onClick);
+    return () => { clearReveal(); toggle.removeEventListener('click', onClick); stopStyle.forEach((stop) => stop()); };
   });
 }
 // ==========================================================================
@@ -10527,17 +10564,35 @@ function initNotificationList(root = document) {
   });
 }
 // ==========================================================================
+// Shared helper: the current year (no specification of its own)
+// ==========================================================================
+// A copyright line reads the calendar at render time rather than the year the build ran in, so a footer
+// shipped once does not go stale on 1 January.
+//   <p class="atlas-footer__legal">© <span data-atlas-year>2026</span> Atlas Bank. All rights reserved.</p>
+// The server may print a year as a fallback; this replaces it with the reader's own year on every init, so
+// a page rendered from cache still shows the right one. It exports nothing: it is a fill, not an API.
+
+function initYear(root = document) {
+  if (!root || !root.querySelectorAll) return undefined;
+  const year = String(new Date().getFullYear());
+  root.querySelectorAll('[data-atlas-year]').forEach((el) => {
+    if (el.textContent.trim() !== year) el.textContent = year;
+  });
+  return undefined;
+}
+// ==========================================================================
 // Entry
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.16.0';
+const version = '1.17.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
 
 /** Enhance every Atlas component under root. Idempotent. Returns one teardown function. */
 function init(root = document) {
+  initYear(root);
   const stops = [init$Y(root), init$F(root), initAll(root), init$1(root)];
   return () => stops.forEach((s) => s && s());
 }

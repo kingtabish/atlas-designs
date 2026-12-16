@@ -1,4 +1,4 @@
-# Atlas Designs components, v1.16.0
+# Atlas Designs components, v1.17.0
 
 The component layer on its own: every component, what it is for, the markup to paste and the
 classes it owns. Include `_core/atlas.css` and `_core/atlas.js` beside it and the components work.
@@ -2794,7 +2794,7 @@ Example: Order history with tones and a current step (events from datasets/event
 
 ## amount
 
-A money figure at display size with its currency, an optional sign and trend, and a hide/show mask that swaps the digits for bullets.
+A money figure at display size with its currency, an optional sign and trend, and a hide/show mask that swaps the digits for bullets. The mask has three settings — dots, bullets and tap to reveal — picked by a segmented control beside the figure.
 
 Parts:
 

@@ -1072,6 +1072,11 @@ write('_core/atlas.data.js', dataPreamble + DATA_HEAD + JSON.stringify(D, null, 
 
 if (!errors.length && !CHECK) {
   for (const f of fs.readdirSync(CORE)) {
+    // The twins carry the same rule as the pack: only the current version keeps its copy.
+    if (/^components(-figma)?-\d+\.md$/.test(f) && f !== `components-${version}.md` && f !== `components-figma-${version}.md`) {
+      fs.rmSync(path.join(CORE, f));
+      warnings.push('removed a superseded twin: _core/' + f);
+    }
     const keep = `atlas-${version}.md`;
     if (/^atlas-[\d.]+\.md$/.test(f) && f !== keep) {
       fs.rmSync(path.join(CORE, f));
@@ -1687,7 +1692,35 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     }
     return lines.join('\n');
   };
-  out['_core/components.md'] = tidy(compOnly());
+  const compText = tidy(compOnly());
+  out['_core/components.md'] = compText;
+  // The versioned twin, so a file someone downloaded can be traced; the plain name is the one
+  // a shared link always gets, and both carry the version on their first line.
+  out[`_core/components-${version}.md`] = compText;
+
+  // Figma takes an instruction file of 65,536 characters or fewer, so this is the same component
+  // reference cut to fit: class names, parts and the smallest working snippet, no long examples.
+  const compFigma = () => {
+    const head = [
+      `# Atlas components, v${version}`,
+      '',
+      'Paste `_core/atlas.css` and `_core/atlas.js` beside this. Each component lists its root class,',
+      'the classes it owns and a minimal markup skeleton. Full examples are in `components.md`.',
+      '',
+    ].join('\n');
+    const body = D.specs.filter((x) => x.type === 'component').map((c) => {
+      const cls = (c.anatomy || []).map((a) => a.selector).join(', ');
+      const ex = (c.examples || [])[0];
+      let snippet = ex ? String(ex.html).replace(/\n\s*/g, ' ').trim() : '';
+      if (snippet.length > 400) snippet = snippet.slice(0, 397).replace(/<[^>]*$/, '') + '...';
+      return `- **${c.name}** (${cls}) ${String(c.description || '').split('. ')[0]}.\n  ${snippet}`;
+    }).join('\n');
+    return head + '\n' + body;
+  };
+  const cut = compFigma();
+  const figText = cut.length > 65000 ? cut.slice(0, 64900) + '\n\n(cut to fit Figma)' : cut;
+  out[`_core/components-figma-${version}.md`] = figText;
+  out['_core/components-figma.md'] = figText;
 
   // the same, split for people
   const L2 = { index: '../../index.html' };

@@ -3,13 +3,14 @@
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.16.0';
+const version = '1.17.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
 
 /** Enhance every Atlas component under root. Idempotent. Returns one teardown function. */
 function init(root = document) {
+  initYear(root);
   const stops = [init$Y(root), init$F(root), initAll(root), init$1(root)];
   return () => stops.forEach((s) => s && s());
 }

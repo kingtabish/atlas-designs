@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.16.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.17.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -2293,6 +2293,14 @@
   }
   /* Spacing between consecutive fields follows density. */
   .atlas-field + .atlas-field { margin-block-start: var(--atlas-density-gap-field); }
+  /* Inside a grid the gap is the grid's: the sibling margin would push every field after the first down
+     within one row, so the second, third and fourth field drop below the first and the row stops reading
+     as a row. The grid gap already separates the fields on every axis, so the margin goes. */
+  .atlas-grid > :is(.atlas-field, fieldset.atlas-field) + :is(.atlas-field, fieldset.atlas-field) { margin-block-start: 0; }
+  /* Each field starts at the top of its cell, so a helper line under one field never moves another
+     field's label or control: the helper row is the field's own, and fields with one and without one
+     keep the same label and control tops in the same row. */
+  .atlas-grid > .atlas-field { align-content: start; }
 
   .atlas-field__label {
     display: block;
@@ -2331,6 +2339,7 @@
 
   /* Error message: no tinted box. Danger-coloured text on the page surface, led by a solid icon disc, so it reads as a message tied to the control rather than a banner. Never colour alone: icon plus text. */
   .atlas-field__error {
+    order: 4;
     display: flex;
     align-items: flex-start;
     gap: var(--atlas-density-space-2);
@@ -2362,6 +2371,7 @@
   @media (prefers-reduced-motion: reduce) { .atlas-field__error { animation: none; } }
 
   .atlas-field__counter {
+    order: 5;
     align-self: flex-end;
     margin: 0;
     color: var(--atlas-color-text-secondary);
@@ -11350,6 +11360,13 @@
   .atlas-amount__value { min-inline-size: 0; overflow-wrap: anywhere; }
   /* The bullets are a shape change as well as a colour change, so a masked amount never reads as a real one. */
   .atlas-amount__mask { letter-spacing: var(--atlas-font-tracking-caps); }
+  /* Masking has three settings on the same mask, picked by data-mask-style: dots (the default, ••••••••),
+     bullets (●●●●●●●●, a heavier round so a large figure still reads as hidden) and reveal (the dots, and
+     a tap on the toggle shows the figure for ten seconds before it hides again). The glyph is written by
+     the script from the same attribute, so no character is invented in CSS; these rules carry the spacing. */
+  .atlas-amount[data-mask-style="dots"] .atlas-amount__mask,
+  .atlas-amount[data-mask-style="reveal"] .atlas-amount__mask { letter-spacing: var(--atlas-font-tracking-caps); }
+  .atlas-amount[data-mask-style="bullets"] .atlas-amount__mask { letter-spacing: calc(var(--atlas-font-tracking-caps) * 0.4); font-size: 0.8em; }
   .atlas-amount[data-mask="on"] .atlas-amount__value { color: var(--atlas-color-text-secondary); }
 
   .atlas-amount__trend {

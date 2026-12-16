@@ -2,3 +2,4 @@
 node_modules/
 package.json
 package-lock.json
+dist/atlas-components-[0-9]*.zip
