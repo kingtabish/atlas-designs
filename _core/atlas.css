@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.33.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.34.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -2821,10 +2821,6 @@
   /* Native selects have no readonly. Use disabled (with a stated reason) or render the value as text. */
   .atlas-select[multiple], .atlas-select[size]:not([size="1"]) { padding-inline-end: var(--atlas-density-control-padding-x); background-image: none; cursor: default; }
   .atlas-select option { background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); }
-  /* A customisable select puts a <button> inside the <select> to host selectedcontent. Engines without the
-     feature ignore it; WebKit renders it as a bare control 22px tall, under the 24px floor. Give it the
-     control's own height so it is a real target wherever it appears, and never a thin strip. */
-  .atlas-select > button { box-sizing: border-box; min-block-size: var(--atlas-density-control-height-md); inline-size: 100%; }
 
   /* Chevron on a wrapper keeps it clear of the select's own box and mirrors in RTL with inset-inline-end. */
   .atlas-select-wrap { position: relative; display: block; inline-size: 100%; min-inline-size: 0; }
@@ -2908,10 +2904,6 @@
     .atlas-select optgroup + optgroup { margin-block-start: var(--atlas-density-space-1); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
     .atlas-select optgroup :is(legend, option) { padding-inline: var(--atlas-density-space-2); }
     .atlas-select optgroup option { color: var(--atlas-color-text-primary); font-size: var(--atlas-font-size-14); letter-spacing: normal; text-transform: none; }
-    .atlas-select > button { display: flex; align-items: center; gap: var(--atlas-density-space-2); inline-size: 100%; padding: 0; border: var(--atlas-border-width-none); background: none; color: inherit; font: inherit; }
-    .atlas-select :is(option, selectedcontent) { display: flex; align-items: center; gap: var(--atlas-density-space-2); }
-    .atlas-select selectedcontent .atlas-select__meta { display: none; }
-    .atlas-select__meta { margin-inline-start: auto; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
   }
 
 }
@@ -3260,7 +3252,6 @@
     outline-offset: calc(var(--atlas-border-width-medium) * -1);
   }
   .atlas-listbox__option[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; background: transparent; }
-  .atlas-listbox__option-hint { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
 }
 
 /* ==========================================================================
@@ -3411,7 +3402,6 @@
   }
   .atlas-radio-group__item:has(.atlas-radio-group__input:disabled) { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
   .atlas-radio-group__label { min-inline-size: 0; overflow-wrap: anywhere; }
-  .atlas-radio-group__hint { display: block; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
 
   @media (prefers-reduced-motion: reduce) { .atlas-radio-group__input::before { transition: none; } }
 }
@@ -3616,9 +3606,6 @@
   .atlas-slider__number { inline-size: var(--atlas-space-24); font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
   .atlas-slider__number::-webkit-inner-spin-button,
   .atlas-slider__number::-webkit-outer-spin-button { appearance: none; margin: 0; }
-
-  /* Tick marks from a <datalist> are not styled; value labels use .atlas-slider__ticks. */
-  .atlas-slider__ticks { display: flex; justify-content: space-between; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-10); font-variant-numeric: tabular-nums; }
 }
 
 /* ==========================================================================
@@ -3701,8 +3688,6 @@
   .atlas-segmented__item:has(.atlas-segmented__input:disabled) { cursor: not-allowed; }
   .atlas-segmented__input:disabled:checked + .atlas-segmented__label { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
   .atlas-segmented:has(:is([aria-invalid="true"], :user-invalid)) { border-color: var(--atlas-color-action-danger-bg); }
-
-  .atlas-segmented__icon { flex: none; inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); fill: none; stroke: currentColor; }
 
   @media (pointer: coarse) { .atlas-segmented__label { min-block-size: var(--atlas-size-44); } .atlas-segmented__input { inset-block: 0; } }
   @media (prefers-reduced-motion: reduce) { .atlas-segmented__label { transition: none; } }
@@ -6216,13 +6201,11 @@
 
   .atlas-sidenav__icon { flex: none; inline-size: var(--atlas-size-20); block-size: var(--atlas-size-20); }
   .atlas-sidenav__label { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
-  .atlas-sidenav__heading { padding-block: var(--atlas-density-space-2) var(--atlas-density-space-1); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; }
 
   .atlas-sidenav__collapse { margin-block-start: var(--atlas-density-space-2); }
 
   /* Rail: labels stay in the accessibility tree (visually hidden), only icons show. Pair icons with tooltips. */
-  .atlas-sidenav[data-state="collapsed"] .atlas-sidenav__label,
-  .atlas-sidenav[data-state="collapsed"] .atlas-sidenav__heading {
+  .atlas-sidenav[data-state="collapsed"] .atlas-sidenav__label {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -7247,28 +7230,28 @@
 
 /* Atlas description-list. <dl> with <div> groups of dt/dd. Layout adapts to its own container. */
 @layer atlas.components {
-  :is(.atlas-description-list, .atlas-dl) {
+  .atlas-description-list {
     container-type: inline-size;
     container-name: atlas-dl;
     margin: 0;
     display: grid;
     gap: var(--atlas-density-gap-stack);
   }
-  :is(.atlas-description-list__group, .atlas-dl__group) { display: flex; flex-direction: column; gap: var(--atlas-density-space-0-5); min-inline-size: 0; }
-  :is(.atlas-description-list__term, .atlas-dl__term) {
+  .atlas-description-list__group { display: flex; flex-direction: column; gap: var(--atlas-density-space-0-5); min-inline-size: 0; }
+  .atlas-description-list__term {
     color: var(--atlas-color-text-secondary);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0);
   }
-  :is(.atlas-description-list__desc, .atlas-dl__desc) { margin: 0; color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  :is(.atlas-description-list, .atlas-dl)[data-divided] > :is(.atlas-description-list__group, .atlas-dl__group) { padding-block-end: var(--atlas-density-space-3); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
+  .atlas-description-list__desc { margin: 0; color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
+  .atlas-description-list[data-divided] > .atlas-description-list__group { padding-block-end: var(--atlas-density-space-3); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
 
   /* Wide container: term and description side by side (term column keeps a stable width). */
   @container atlas-dl (inline-size >= 30rem) {
-    :is(.atlas-description-list, .atlas-dl):not([data-layout="stacked"]) > :is(.atlas-description-list__group, .atlas-dl__group) { flex-direction: row; gap: var(--atlas-density-space-6); align-items: baseline; }
-    :is(.atlas-description-list, .atlas-dl):not([data-layout="stacked"]) :is(.atlas-description-list__term, .atlas-dl__term) { flex: 0 0 var(--atlas-dl-term-size, 12rem); }
-    :is(.atlas-description-list, .atlas-dl):not([data-layout="stacked"]) :is(.atlas-description-list__desc, .atlas-dl__desc) { flex: 1 1 0; }
+    .atlas-description-list:not([data-layout="stacked"]) > .atlas-description-list__group { flex-direction: row; gap: var(--atlas-density-space-6); align-items: baseline; }
+    .atlas-description-list:not([data-layout="stacked"]) .atlas-description-list__term { flex: 0 0 var(--atlas-dl-term-size, 12rem); }
+    .atlas-description-list:not([data-layout="stacked"]) .atlas-description-list__desc { flex: 1 1 0; }
   }
 }
 
@@ -8351,8 +8334,7 @@
   }
   .atlas-fab[data-shape="square"] { border-radius: var(--atlas-radius-xl); }
 
-  .atlas-fab > svg,
-  .atlas-fab__icon {
+  .atlas-fab > svg {
     flex: none;
     inline-size: var(--_icon);
     block-size: var(--_icon);
@@ -12476,12 +12458,12 @@
   /* Fade the edges of a scrolling row or column so people can tell there is more. */
   .atlas-scroll-fade {
     --_fade: var(--atlas-space-6);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--_fade), #000 calc(100% - var(--_fade)), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 var(--_fade), #000 calc(100% - var(--_fade)), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--atlas-color-black) var(--_fade), var(--atlas-color-black) calc(100% - var(--_fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--atlas-color-black) var(--_fade), var(--atlas-color-black) calc(100% - var(--_fade)), transparent);
   }
   .atlas-scroll-fade[data-axis="block"] {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--_fade), #000 calc(100% - var(--_fade)), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 var(--_fade), #000 calc(100% - var(--_fade)), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--atlas-color-black) var(--_fade), var(--atlas-color-black) calc(100% - var(--_fade)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, var(--atlas-color-black) var(--_fade), var(--atlas-color-black) calc(100% - var(--_fade)), transparent);
   }
 
   /* Scrolling: contain scroll inside a panel, snap a list, keep the snap point on fast swipes. */

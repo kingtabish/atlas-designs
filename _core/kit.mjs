@@ -22,14 +22,45 @@ let serial = 0;
 const byGroup = groups.map((g) => ({ group: g, items: parts.filter((p) => p.group === g).map((p) => ({ n: ++serial, p })) }));
 const flat = byGroup.flatMap((g) => g.items);
 
+// Demo headings are demoted so the kit page keeps one h1 and no skipped levels; data-ds-h restores the
+// original type size from the token scale. The example source in atlas.data.js is unchanged.
+function demoteHeadings(html) {
+  const opens = [...html.matchAll(/<h([1-6])([\s][^>]*)?>/gi)];
+  if (!opens.length) return html;
+  const min = Math.min(...opens.map((m) => +m[1]));
+  const levels = [];
+  let prev = 3;
+  for (const m of opens) {
+    const orig = +m[1];
+    const lvl = Math.min(6, 4 + (orig - min), prev + 1);
+    prev = lvl;
+    levels.push(lvl);
+  }
+  let k = 0;
+  const stack = [];
+  return html.replace(/<(\/?)h([1-6])([\s][^>]*)?>/gi, (m, close, origS, attrs = '') => {
+    const orig = +origS;
+    if (!close) {
+      const lvl = levels[k++];
+      stack.push(lvl);
+      return lvl === orig ? `<h${lvl}${attrs}>` : `<h${lvl} data-ds-h="${orig}"${attrs}>`;
+    }
+    const lvl = stack.pop() || orig;
+    return `</h${lvl}>`;
+  });
+}
+
 const gallery = `<!doctype html>
 <html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Atlas components, v${version}</title>
 <link rel="stylesheet" href="_core/atlas.css">
-<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary)}h1{font-size:var(--atlas-font-size-32)}section{margin-block:3rem}h2{font-size:var(--atlas-font-size-28)}.ex{border:1px solid var(--atlas-color-border-subtle);border-radius:var(--atlas-radius-lg);padding:1.5rem;margin-block:1rem;background:var(--atlas-color-bg-surface)}.ex h3{font-size:var(--atlas-font-size-14);margin:0 0 1rem}.ex h3 .n{display:inline-block;min-inline-size:2.75rem;color:var(--atlas-color-text-tertiary);font-variant-numeric:tabular-nums}</style>
+<style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary)}h1{font-size:var(--atlas-font-size-32)}section{margin-block:3rem}h2{font-size:var(--atlas-font-size-28)}.ex{border:1px solid var(--atlas-color-border-subtle);border-radius:var(--atlas-radius-lg);padding:1.5rem;margin-block:1rem;background:var(--atlas-color-bg-surface)}.ex h3{font-size:var(--atlas-font-size-14);margin:0 0 1rem}.ex h3 .n{display:inline-block;min-inline-size:2.75rem;color:var(--atlas-color-text-tertiary);font-variant-numeric:tabular-nums}.ex-body [data-ds-h="1"]{font-size:var(--atlas-font-size-32);line-height:var(--atlas-leading-36);letter-spacing:var(--atlas-tracking-neg-0-01)}.ex-body [data-ds-h="2"]{font-size:var(--atlas-font-size-28);line-height:var(--atlas-leading-36);letter-spacing:var(--atlas-tracking-neg-0-01)}.ex-body [data-ds-h="3"]{font-size:var(--atlas-font-size-22);line-height:var(--atlas-leading-30);letter-spacing:var(--atlas-tracking-0)}.ex-body [data-ds-h="4"]{font-size:var(--atlas-font-size-18);line-height:var(--atlas-leading-24);letter-spacing:var(--atlas-tracking-0)}.ex-body [data-ds-h="5"]{font-size:var(--atlas-font-size-16);line-height:var(--atlas-leading-24);letter-spacing:var(--atlas-tracking-0)}.ex-body [data-ds-h="6"]{font-size:var(--atlas-font-size-14);line-height:var(--atlas-leading-22);letter-spacing:var(--atlas-tracking-0-02)}</style>
+<script src="_core/atlas.data.js"></script>
+<script src="_core/atlas.js"></script>
 </head>
 <body>
 <h1>Atlas components, v${version}</h1>
@@ -37,9 +68,8 @@ const gallery = `<!doctype html>
 ${byGroup.map(({ group, items }) => `
 <section>
   <h2>${group}</h2>
-${items.map(({ n, p }) => `  <div class="ex" id="c${n}"><h3><span class="n">${n}.</span> ${p.name}</h3>${p.examples[0].html}</div>`).join('\n')}
+${items.map(({ n, p }) => `  <div class="ex" id="c${n}"><h3><span class="n">${n}.</span> ${p.name}</h3><div class="ex-body">${demoteHeadings(p.examples[0].html)}</div></div>`).join('\n')}
 </section>`).join('\n')}
-<script src="_core/atlas.js"></script>
 </body>
 </html>
 `;
@@ -49,9 +79,12 @@ const index = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Atlas Designs kit, v${version}</title>
 <link rel="stylesheet" href="_core/atlas.css">
 <style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary);max-inline-size:48rem}h1{font-size:var(--atlas-font-size-32)}ol{columns:2;gap:2rem}</style>
+<script src="_core/atlas.data.js"></script>
+<script src="_core/atlas.js"></script>
 </head>
 <body>
 <h1>Atlas Designs, v${version}</h1>
@@ -62,6 +95,17 @@ const index = `<!doctype html>
 </html>
 `;
 
+function walk(dir) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p));
+    else out.push(path.relative(root, p).split(path.sep).join('/'));
+  }
+  return out;
+}
+const fontFiles = walk(path.join(core, 'assets', 'fonts')).sort().map((f) => [f, fs.readFileSync(path.join(root, f))]);
+
 const files = [
   ['index.html', index],
   ['components.html', gallery],
@@ -70,7 +114,36 @@ const files = [
   ['_core/atlas.data.js', dataSrc],
   ['_core/primitives.json', fs.readFileSync(path.join(core, 'primitives.json'), 'utf8')],
   ['_core/semantics.json', fs.readFileSync(path.join(core, 'semantics.json'), 'utf8')],
+  ...fontFiles,
 ];
+
+// Build checks: the kit must be self-contained (every referenced local file present, fonts included)
+// and every generated page must carry exactly one h1.
+{
+  const problems = [];
+  const map = new Map(files.map(([n, c]) => [n, c]));
+  for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
+  if (!fontFiles.length) problems.push('the kit has no font files');
+  for (const [name, content] of files) {
+    if (!name.endsWith('.html')) continue;
+    const text = String(content);
+    const h1 = (text.match(/<h1\b/gi) || []).length;
+    if (h1 !== 1) problems.push(`${name}: ${h1} h1 elements, expected 1`);
+    for (const m of text.matchAll(/(?:src|href)="(_core\/[^"]+)"/g)) if (!map.has(m[1])) problems.push(`${name}: missing ${m[1]}`);
+  }
+  const cssText = fs.readFileSync(path.join(core, 'atlas.css'), 'utf8');
+  for (const m of cssText.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
+    const u = m[2];
+    if (/^(data:|https?:|#)/.test(u)) continue;
+    const relPath = path.posix.normalize('_core/' + u);
+    if (!map.has(relPath)) problems.push(`atlas.css references missing ${relPath}`);
+  }
+  if (problems.length) {
+    for (const p of problems) console.error('error    ' + p);
+    console.error(`${problems.length} kit problem(s). Nothing was written.`);
+    process.exit(1);
+  }
+}
 
 // A small zip writer: deflate each entry, no dependencies, so the build works anywhere.
 const crcTable = (() => {
@@ -94,7 +167,7 @@ let offset = 0;
 const base = `atlas-design-${version}/`;
 for (const [name, content] of files) {
   const nameBuf = Buffer.from(base + name, 'utf8');
-  const raw = Buffer.from(content, 'utf8');
+  const raw = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
   const deflated = zlib.deflateRawSync(raw, { level: 9 });
   const crc = crc32(raw);
   const head = Buffer.alloc(30);
@@ -134,4 +207,4 @@ const zip = Buffer.concat([...local, cenBuf, end]);
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', `atlas-design-${version}.zip`), zip);
 fs.writeFileSync(path.join(root, 'dist', 'atlas-design.zip'), zip);
-console.log(`dist/atlas-design-${version}.zip`, (zip.length / 1024).toFixed(0) + ' KB', files.length + ' files');
+console.log(`dist/atlas-design-${version}.zip`, (zip.length / 1024).toFixed(0) + ' KB', files.length + ' files (' + fontFiles.length + ' font assets)');

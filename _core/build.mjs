@@ -1244,7 +1244,7 @@ for (const s of specs) {
   if (D.groups && !D.groups.some(([g]) => g === s.group)) fail(`${w}: group "${s.group}" is not in groups.`);
   if (s.jsEnhancer && !jsTitles.includes(s.jsEnhancer)) fail(`${w}: jsEnhancer "${s.jsEnhancer}" has no section in _core/atlas.js.`);
   if (!s.jsEnhancer && jsTitles.includes(s.name)) fail(`${w}: _core/atlas.js has a section for it but jsEnhancer is null.`);
-  for (const v of s.tokens || []) if (!byVar.has(v) && !declared.has(v)) fail(`${w}: token ${v} does not exist.`);
+  for (const v of s.tokens || []) if (!byVar.has(v) && !declared.has(v) && !css.includes('var(' + v)) fail(`${w}: token ${v} does not exist.`);
   for (const r of s.related || []) if (!specNames.has(r)) fail(`${w}: related "${r}" does not exist.`);
   if (!(s.examples || []).length) fail(`${w}: needs at least one example.`);
   for (const e of s.examples || []) {
@@ -1382,8 +1382,28 @@ const cmpVersion = (a, b) => {
       if (!cssNorm.includes(cls) && !js.includes(cls)) fail(`${sp.name}: anatomy names ${cls}, which neither the stylesheet nor the script creates.`);
     }
     for (const t of sp.tokens || []) {
-      if (!byVar.has(t) && !cssRaw.includes(t + ':')) fail(`${sp.name}: tokens used lists ${t}, which is neither a token nor a property the stylesheet sets.`);
+      const usedInCss = cssRaw.includes('var(' + t) || cssRaw.includes('var( ' + t);
+      if (!byVar.has(t) && !cssRaw.includes(t + ':') && !usedInCss) fail(`${sp.name}: tokens used lists ${t}, which is neither a token nor a property the stylesheet sets.`);
     }
+  }
+  {
+    const bs = cssBanners(css);
+    let listsChecked = 0;
+    for (const sp of specs) {
+      if (sp.type !== 'component') continue;
+      const bi = bs.findIndex((b) => b.title.startsWith(`Component: ${sp.name} (`));
+      if (bi < 0) continue;
+      const body = css.slice(bs[bi].end, bi + 1 < bs.length ? bs[bi + 1].at : css.length).replace(/\/\*[\s\S]*?\*\//g, '');
+      const used = [...new Set([...body.matchAll(/var\((--atlas-[\w-]+)/g)].map((m) => m[1]))].sort();
+      const listed = [...(sp.tokens || [])].sort();
+      if (used.join(',') !== listed.join(',')) {
+        const missing = used.filter((x) => !listed.includes(x));
+        const extra = listed.filter((x) => !used.includes(x));
+        fail(`${sp.name}: tokens list does not match the tokens its stylesheet section reads (missing: ${missing.join(', ') || 'none'}; extra: ${extra.join(', ') || 'none'}).`);
+      }
+      listsChecked += 1;
+    }
+    warnings.push(`spec token lists matched to stylesheet sections: ${listsChecked}`);
   }
   // Every id reference an example makes must resolve inside that same example, so a copied snippet never
   // ships an aria-labelledby pointing at nothing.
@@ -1422,6 +1442,43 @@ const cmpVersion = (a, b) => {
   for (const pair of G.codeDoDont || []) { checkDl(`_core/atlas.data.js do and don't "${pair.title}" (do)`, pair.do); checkDl(`_core/atlas.data.js do and don't "${pair.title}" (don't)`, pair.dont); }
   for (const tree of G.decisions || []) for (const step of tree.steps || []) checkDl(`_core/atlas.data.js decision "${tree.id}" step`, step.code);
   warnings.push(`definition lists checked: ${dlChecked}`);
+  {
+    const cssAllNoComments = cssNoComments;
+    const allowedNames = new Set([...[...cssAllNoComments.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]), ...[...customCss.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]), ...byVar.keys(), ...[...cssAllNoComments.matchAll(/var\((--atlas-[\w-]+)/g)].map((m) => m[1])]);
+    let namesChecked = 0;
+    const scanNames = (where, text) => {
+      for (const m of String(text || '').matchAll(/--atlas-[a-z0-9-]+/g)) {
+        const name = m[0];
+        if (name.endsWith('-')) continue;
+        namesChecked += 1;
+        if (!allowedNames.has(name)) fail(`_core/atlas.data.js ${where}: ${name} is not a defined token or CSS custom property.`);
+      }
+    };
+    for (const sp of specs) {
+      scanNames(`spec "${sp.name}"`, sp.description);
+      for (const st of sp.states || []) scanNames(`spec "${sp.name}" state "${st.name}"`, st.how);
+      for (const n of sp.a11y?.notes || []) scanNames(`spec "${sp.name}" a11y`, n);
+      for (const n of sp.ai?.usageHints || []) scanNames(`spec "${sp.name}" hints`, n);
+      for (const d of sp.doDont?.do || []) scanNames(`spec "${sp.name}" do`, d);
+      for (const d of sp.doDont?.dont || []) scanNames(`spec "${sp.name}" dont`, d);
+      for (const e of sp.examples || []) scanNames(`spec "${sp.name}" example "${e.title}"`, e.html);
+    }
+    for (const [k, v] of Object.entries(G)) {
+      if (k === '$description' || k === 'contrast') continue;
+      scanNames(`guides.${k}`, JSON.stringify(v));
+    }
+    warnings.push(`atlas token names checked in prose and examples: ${namesChecked}`);
+  }
+  {
+    const seenResize = [];
+    const checkResize = (where, html) => {
+      const text = String(html || '');
+      if (/addEventListener\(\s*['"]resize/.test(text) && !/isConnected|removeEventListener/.test(text)) seenResize.push(where);
+    };
+    for (const sp of specs) for (const ex of sp.examples || []) checkResize(`spec ${sp.name} / ${ex.title}`, ex.html);
+    for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkResize(`page ${pg.id} / ${e.title}`, e.html);
+    if (seenResize.length) fail(`examples add a resize listener without removing it when the preview leaves the DOM: ${seenResize.join(', ')}.`);
+  }
   // A spec's `since` has to name a release that exists, and every spec has to carry a second example:
   // the bar the owner set for "ready".
   const releases = D.releases || [];
@@ -1875,8 +1932,9 @@ ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
 ### Easing primitives
 
 ${simpleTable(pick(/^--atlas-easing-/), false)}`;
-  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], false);
-  S.other = () => simpleTable([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)]);
+  const layoutSizeRe = /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/;
+  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false);
+  S.other = () => simpleTable([...pick(/^--atlas-size-/).filter((t) => !layoutSizeRe.test(t.cssVar)), ...pick(/^--atlas-opacity-/)]);
   S.utilities = () => `| Class | Attributes | What it does |
 |---|---|---|
 ${G.utilities.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}
@@ -1888,7 +1946,7 @@ ${G.utilitiesNote}`;
     "- Palette: click a block to add it (inside the selected container, or at the end of the page), or drag it onto the stage. The search box filters by name.",
     "- Containers (Stack, Cluster, Grid, Box, Card, Section) take children: drag over one and the drop line shows where the block lands; drag between blocks to reorder, or onto the empty stage for the top level.",
     "- Outline: click a row to select that block, or drag the row to move it. Inspector: Gap, Columns, Padding, Surface, Justify, Align and Variant where the block type uses them, plus Move up, Move down, Duplicate and Delete. Delete removes the selection, Escape clears it.",
-    "- Load template seeds any of the 21 templates' examples, English or Arabic, as editable blocks; Clear resets to one empty Stack.",
+    "- Load template seeds any of the ${nType('template')} templates' examples, English or Arabic, as editable blocks; Clear resets to one empty Stack.",
     "- Code exports the full page with the pack's skeleton (doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
   ].join("\n");
   S.components = (L) => {
@@ -2269,6 +2327,19 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     '',
     'These files are generated: rebuild them with `node _core/build.mjs`, never by hand.',
   ].join('\n');
+
+  {
+    const tokMd = out['_core/docs/tokens.md'] || '';
+    const names = [...tokMd.matchAll(/^\| `(--atlas-[\w-]+)` \|/gm)].map((m) => m[1]);
+    const counts = new Map();
+    for (const n of names) counts.set(n, (counts.get(n) || 0) + 1);
+    const dups = [...counts.entries()].filter(([, c]) => c > 1).map(([n]) => n);
+    if (dups.length) fail(`_core/docs/tokens.md: token rows appear more than once: ${dups.join(', ')}.`);
+    const seen = new Set(names);
+    const expected = tokens.filter((t) => !(t.layer === 'primitive' && t.type === 'color')).map((t) => t.cssVar);
+    const missing = expected.filter((v) => !seen.has(v));
+    if (missing.length) fail(`_core/docs/tokens.md: tokens missing from the tables: ${missing.join(', ')}.`);
+  }
 
   return out;
 }

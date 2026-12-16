@@ -186,9 +186,9 @@
   .ds-cv-ghost { position: fixed; z-index: 3000; pointer-events: none; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-sm); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); font-size: var(--atlas-font-size-12); box-shadow: var(--atlas-elevation-2); max-inline-size: 16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ds-cv-ghost[hidden] { display: none; }
   .ds-cv-guide { margin-block-start: var(--atlas-space-10); max-width: 48rem; }
-  @media (max-width: 1000px) { .ds-cv-body { grid-template-columns: 1fr; } .ds-cv-palette { max-block-size: none; } }
+  @media (max-width: 1000px) { .ds-cv-body, .ds-canvas-on .ds-cv-body { grid-template-columns: 1fr; } .ds-cv-palette { max-block-size: none; } }
   .ds-canvas-on .ds-main { max-inline-size: none; padding-inline: var(--atlas-space-5); }
-  .ds-canvas-on .ds-cv-body { grid-template-columns: minmax(8rem, 10.5rem) minmax(0, 1fr) minmax(10rem, 12rem); }
+  @media (min-width: 1001px) { .ds-canvas-on .ds-cv-body { grid-template-columns: minmax(8rem, 10.5rem) minmax(0, 1fr) minmax(10rem, 12rem); } }
   .ds-cv-center, .ds-cv-side, .ds-cv-palette { min-inline-size: 0; }
   .ds-cv-vp { max-inline-size: 100%; }
 </style>
@@ -1301,7 +1301,7 @@
           <li>Stack, Cluster, Grid, Box, Card and Section take children. Drag a block over one and a drop line shows where it lands; drag between two blocks to reorder, or onto the empty stage to move the block to the top level.</li>
           <li>The outline lists the page tree; click a row to select that block, or drag the row to move it. A selected layout block shows its Gap, Columns, Padding, Surface, Justify, Align and Variant controls, plus Move up, Move down, Duplicate and Delete.</li>
           <li>Delete removes the selected block; Escape clears the selection.</li>
-          <li>Load template puts any of the 21 templates on the canvas as editable blocks; the second list picks which of its examples, English or Arabic. Clear resets the page to one empty Stack.</li>
+          <li>Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples, English or Arabic. Clear resets the page to one empty Stack.</li>
           <li>The device buttons switch between Desktop 1280px, Tablet 768px and Mobile 390px. The page tree and the device stay in this browser, so a reload brings the canvas back.</li>
           <li>Grid lines overlays the device frame with the layout grid: 12 columns on Desktop, 8 on Tablet and 4 on Mobile, with 16px gutters and 16px page margins on mobile or 24px otherwise. It is a visual guide only, pointer events pass through it, and it never enters the exported markup.</li>
         </ul>
