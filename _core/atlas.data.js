@@ -35194,6 +35194,11 @@ window.ATLAS_DATA = {
    "version": "1.14.0",
    "date": "2026-12-15",
    "summary": "Four more templates, and the two small gaps they found. `template-statement`: the account picker for a customer with more than one account, the period on `date-range` with two presets, the `export-menu`, the four figures that add up to the closing balance, every movement as `statement-row` in the table's stacked mode, and the bank's own disclosure under it — worked for a UAE current account and in Arabic. `template-result`: the screen after the button, a success and a failure that both restate the amount, the fee, the beneficiary, the reference and the timestamp, with a copy button on the reference and a timeline of what happens next; the failure says in plain words that nothing left the account and why. `template-error`: 404 and 500 in one example, 403 and maintenance in the other, each with a state line written for a person, a way out that works while the state is true, and a support reference that carries the status code where only the desk reads it, with no error string and no blame anywhere on the page. `template-form`: a data-entry page whose blocks set the field grid to one, two, three or four columns, the error summary at the top, and an action bar that stays at the block end on a phone. Two things the four needed that did not exist: the grid could not say one column, because auto-fit decides for itself, so `data-cols=\"1\"` is now a value of the layout primitive; and nothing made an action bar stay in view, so `data-sticky` is now a modifier on `toolbar`, with its elevation. `date-range` gains `this-quarter` as a preset beside `last-30`. The Templates guide picks all four up with no edit, because the table reads each template's `uses`, and now says seven."
+  },
+  {
+   "version": "1.15.0",
+   "date": "2026-12-16",
+   "summary": "A components-only download beside the full pack: `_core/components.md` carries every component with its parts, classes and a real example, written by the build next to `atlas.md`, so a coding tool can take the component layer on its own."
   }
  ]
 };

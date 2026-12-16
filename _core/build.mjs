@@ -1659,6 +1659,36 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   out[`_core/atlas-${version}.md`] = packText;
   out['_core/atlas.md'] = packText;
 
+  // Components only: the stylesheet, the script and this file are what a coding tool needs to build
+  // screens. No tokens reference, no guides, no templates, a smaller door than the whole pack.
+  const compOnly = () => {
+    const comps = D.specs.filter((x) => x.type === 'component');
+    const lines = [
+      `# Atlas Designs components, v${version}`,
+      '',
+      'The component layer on its own: every component, what it is for, the markup to paste and the',
+      'classes it owns. Include `_core/atlas.css` and `_core/atlas.js` beside it and the components work.',
+      'Tokens, guides and templates are in the full pack (`atlas.md`).',
+      '',
+      'Every example below is real markup that ships in the docs, not a sketch: paste it and it renders.',
+      '',
+    ];
+    for (const c of comps) {
+      lines.push(`## ${c.name}`, '', c.description || '', '');
+      if (c.anatomy && c.anatomy.length) {
+        lines.push('Parts:', '');
+        for (const a of c.anatomy) lines.push(`- \`${a.selector}\`${a.el ? ' (' + a.el + ')' : ''}${a.required ? '' : ', optional'}${a.part ? ' — ' + a.part : ''}`);
+        lines.push('');
+      }
+      const ex = (c.examples || [])[0];
+      if (ex) {
+        lines.push(`Example: ${ex.title}`, '', '```html', String(ex.html).trim(), '```', '');
+      }
+    }
+    return lines.join('\n');
+  };
+  out['_core/components.md'] = tidy(compOnly());
+
   // the same, split for people
   const L2 = { index: '../../index.html' };
   const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
