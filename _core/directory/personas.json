@@ -1,0 +1,61 @@
+{
+ "$shape": "atlas-directory/1",
+ "kind": "personas",
+ "note": "Sample personas for retail, SME, corporate and back-office screens. The descriptions, capabilities and market lists are invented examples, not a real bank's access model.",
+ "personas": [
+  {
+   "id": "retail",
+   "name": "Retail customer",
+   "segment": "retail",
+   "role": "customer",
+   "description": "An individual managing personal accounts, cards, bills and day-to-day payments.",
+   "can": ["view accounts", "transfer funds", "pay bills", "request documents", "manage cards"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  },
+  {
+   "id": "sme",
+   "name": "SME owner",
+   "segment": "sme",
+   "role": "customer",
+   "description": "A small business owner who prepares and releases payments and checks balances.",
+   "can": ["view accounts", "prepare payments", "pay bills", "request documents", "add beneficiaries"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate administrator",
+   "segment": "corporate",
+   "role": "customer",
+   "description": "A finance team administrator who sets users, roles, limits and approval rules for the company.",
+   "can": ["view accounts", "manage users", "set approval rules", "approve payments", "export statements"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  },
+  {
+   "id": "maker",
+   "name": "Payment maker",
+   "segment": "corporate",
+   "role": "maker",
+   "description": "A corporate user who prepares payments and submits them for checking, and cannot release them.",
+   "can": ["view accounts", "prepare payments", "submit for approval", "view workflow history"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  },
+  {
+   "id": "checker",
+   "name": "Payment checker",
+   "segment": "corporate",
+   "role": "checker",
+   "description": "A corporate approver who reviews submitted payments, approves them or rejects them with a reason.",
+   "can": ["view accounts", "view approval queue", "approve payments", "reject payments", "view workflow history"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  },
+  {
+   "id": "ops",
+   "name": "Bank operations",
+   "segment": "corporate",
+   "role": "ops",
+   "description": "A bank operations user who releases approved payments and monitors the queue across customers.",
+   "can": ["view approval queue", "release payments", "reject payments", "view workflow history", "export audit trail"],
+   "markets": ["AE", "BH", "EG", "IN", "JO", "KW", "OM", "QA", "SA"]
+  }
+ ]
+}

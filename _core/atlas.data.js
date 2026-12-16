@@ -9870,7 +9870,7 @@ window.ATLAS_DATA = {
    ]
   },
   "templates": {
-   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Nineteen of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, `template-payments` for a bill paid over the Indian rails; and the second batch of the Phase 2.0.0 list, `template-clearing` for the service request mailbox with its Trash, `template-documents` for document requests, `template-deposits` for fixed deposits and what happens at maturity, `template-notifications` for the notifications centre, and `template-estatements` for the eStatements library with its enrolment states; and the last two of the Phase 2.0.0 list, `template-onboarding` for the account-opening wizard with its steps, its returned-for-more-information state and its outcomes, and `template-vat-invoice` for the tax invoice with its totals in figures and words and its paid or overdue state.",
+   "intro": "A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a bank team copies when it needs a screen, and the unit a model is given when it is asked for one. Twenty-one of them ship in this release, every one with an Arabic example: `template-accounts` and `template-transfer`; `template-footer`, worked for the UAE, India and Saudi Arabia because its regulatory lines differ by market; `template-statement`, `template-result`, `template-error` and `template-form`, the four screens a customer meets after signing in; and the five that complete the Phase 2.0.0 list, `template-auth-password` and `template-otp` for the way in, `template-cif` for the customer picker a corporate user meets after signing in, `template-search` for search with filters, `template-payments` for a bill paid over the Indian rails; and the second batch of the Phase 2.0.0 list, `template-clearing` for the service request mailbox with its Trash, `template-documents` for document requests, `template-deposits` for fixed deposits and what happens at maturity, `template-notifications` for the notifications centre, and `template-estatements` for the eStatements library with its enrolment states; and the last two of the Phase 2.0.0 list, `template-onboarding` for the account-opening wizard with its steps, its returned-for-more-information state and its outcomes, and `template-vat-invoice` for the tax invoice with its totals in figures and words and its paid or overdue state; and the first two of the 2.1.0 list, `template-approvals` for the maker and checker queue with its stage N of M detail, reason and one-time code signature, and `template-workflow-history` for the timeline of stages with actor, time, decision and comment, who holds it now and what remains.",
    "difference": [
     {
      "kind": "Component",
@@ -40202,6 +40202,745 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#vat3-home\">الرئيسية</a> / <a href=\"#vat3-accounts\">الحسابات</a> / <a href=\"#vat3-invoices\">الفواتير</a> / <span aria-current=\"page\"><bdi dir=\"ltr\">INV-2026-004182</bdi></span></nav>\n    <p class=\"atlas-page-header__eyebrow\">مصرف أطلس ش.م.ع · فاتورة ضريبية</p>\n    <h1 class=\"atlas-page-header__title\">فاتورة ضريبية <bdi dir=\"ltr\">INV-2026-004182</bdi> <span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>مدفوعة</span></h1>\n    <p class=\"atlas-page-header__description\">صدرت في <time datetime=\"2026-12-16\">07/رجب/1448 · 16/ديسمبر/2026</time> عن خدمات قُدّمت في <time datetime=\"2026-12-10\">01/رجب/1448 · 10/ديسمبر/2026</time>. تستحق في <time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time> وسُدّدت في <time datetime=\"2026-12-20\">11/رجب/1448 · 20/ديسمبر/2026</time>.</p>\n    <div class=\"atlas-page-header__actions\">\n      <div class=\"atlas-export-menu\">\n        <button type=\"button\" id=\"vat3-dl\" class=\"atlas-button atlas-export-menu__trigger\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"vat3-dl-menu\" popovertarget=\"vat3-dl-menu\">\n          <svg class=\"atlas-button__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3v9m0 0L6.5 8.5M10 12l3.5-3.5M4 15.5h12\"/></svg>\n          <span>تنزيل الفاتورة</span>\n          <svg class=\"atlas-export-menu__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5.5 8 4.5 4.5L14.5 8z\"/></svg>\n        </button>\n        <div id=\"vat3-dl-menu\" class=\"atlas-menu atlas-export-menu__menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"vat3-dl\">\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"pdf\">\n            <span class=\"atlas-export-menu__format\">PDF</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">فاتورة ضريبية</span><span class=\"atlas-export-menu__description\">الفاتورة كما صدرت، بتنسيق جاهز للطباعة أو البريد.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"xml\">\n            <span class=\"atlas-export-menu__format\">XML</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">ملف الفاتورة الإلكترونية</span><span class=\"atlas-export-menu__description\">الفاتورة المهيكلة التي يستوردها نظام المحاسبة.</span></span>\n          </button>\n          <button type=\"button\" class=\"atlas-menu__item atlas-export-menu__item\" role=\"menuitem\" data-atlas-value=\"csv\">\n            <span class=\"atlas-export-menu__format\">CSV</span>\n            <span class=\"atlas-export-menu__text\"><span class=\"atlas-menu__label\">بنود الفاتورة</span><span class=\"atlas-export-menu__description\">سطر لكل بند، للمطابقة في جدول بيانات.</span></span>\n          </button>\n        </div>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">طباعة</button>\n    </div>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"vat3-details\">\n    <div class=\"atlas-card__header\">\n      <h2 class=\"atlas-card__title\" id=\"vat3-details\">بيانات الفاتورة</h2>\n      <p class=\"atlas-card__subtitle\">فاتورة ضريبية · بالتقويمين الميلادي والهجري</p>\n    </div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"4\">\n        <div class=\"atlas-stack\" data-gap=\"1\">\n          <p class=\"atlas-type-label atlas-color-secondary\">رقم الفاتورة</p>\n          <div class=\"atlas-copy-value\">\n            <code class=\"atlas-copy-value__value\" id=\"vat3-num\">INV-2026-004182</code>\n            <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#vat3-num\" aria-label=\"نسخ رقم الفاتورة\"></button>\n          </div>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الفاتورة</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16\">07/رجب/1448 · 16/ديسمبر/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ التوريد</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-10\">01/رجب/1448 · 10/ديسمبر/2026</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ الاستحقاق</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">تاريخ السداد</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-20\">11/رجب/1448 · 20/ديسمبر/2026</time>، بتحويل مصرفي</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العملة</dt><dd class=\"atlas-description-list__desc\">درهم إماراتي (AED)</dd></div>\n        </dl>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-seller\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-seller\">البائع</h2>\n        <p class=\"atlas-card__subtitle\">مصرف أطلس ش.م.ع</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العنوان المسجّل</dt><dd class=\"atlas-description-list__desc\">الوحدة 14، الطابق 12، برج دمان، مركز دبي المالي العالمي، ص.ب 507216، دبي، الإمارات العربية المتحدة</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرقم الضريبي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100487216500003</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-buyer\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-buyer\">المشتري</h2>\n        <p class=\"atlas-card__subtitle\">شركة النور للتجارة</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">العنوان</dt><dd class=\"atlas-description-list__desc\">مستودع 12، منطقة القوز الصناعية 3، ص.ب 27418، دبي، الإمارات العربية المتحدة</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الرقم الضريبي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">100987654321003</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">عناية</dt><dd class=\"atlas-description-list__desc\">نادية رحمن، المالية</dd></div>\n        </dl>\n      </div>\n    </section>\n  </div>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"vat3-items\">\n    <h2 class=\"atlas-type-h5\" id=\"vat3-items\">بنود الفاتورة</h2>\n    <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"vat3-cap\" tabindex=\"0\">\n      <table class=\"atlas-table\">\n        <caption class=\"atlas-table__caption\" id=\"vat3-cap\">الخدمات المقدّمة من 10/ديسمبر/2026 إلى 16/ديسمبر/2026، بالدرهم</caption>\n        <thead>\n          <tr>\n            <th scope=\"col\">البيان</th>\n            <th scope=\"col\" data-align=\"end\">الكمية</th>\n            <th scope=\"col\" data-align=\"end\">السعر (درهم)</th>\n            <th scope=\"col\" data-align=\"end\">المبلغ (درهم)</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr><th scope=\"row\">رسوم الحساب الجاري للأعمال، شهرياً</th><td data-align=\"end\"><bdi dir=\"ltr\">3</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">250.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">750.00</bdi></td></tr>\n          <tr><th scope=\"row\">رسوم حوالة دولية صادرة (SWIFT)</th><td data-align=\"end\"><bdi dir=\"ltr\">8</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">125.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">1,000.00</bdi></td></tr>\n          <tr><th scope=\"row\">معالجة مستندات تمويل التجارة</th><td data-align=\"end\"><bdi dir=\"ltr\">2</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">400.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">800.00</bdi></td></tr>\n          <tr><th scope=\"row\">دفتر شيكات، 50 ورقة</th><td data-align=\"end\"><bdi dir=\"ltr\">1</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">100.00</bdi></td><td data-align=\"end\"><bdi dir=\"ltr\">100.00</bdi></td></tr>\n        </tbody>\n        <tfoot>\n          <tr><th scope=\"row\" colspan=\"3\">المجموع الفرعي</th><td data-align=\"end\"><bdi dir=\"ltr\">2,650.00</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">ضريبة القيمة المضافة 5%</th><td data-align=\"end\"><bdi dir=\"ltr\">132.50</bdi></td></tr>\n          <tr><th scope=\"row\" colspan=\"3\">الإجمالي</th><td data-align=\"end\"><bdi dir=\"ltr\">2,782.50</bdi></td></tr>\n        </tfoot>\n      </table>\n    </div>\n  </section>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-total\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-total\">الإجمالي المستحق</h2>\n        <p class=\"atlas-card__subtitle\">شاملاً ضريبة القيمة المضافة 5% · مدفوعة بالكامل</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <div class=\"atlas-amount\" data-size=\"display\">\n            <span class=\"atlas-amount__value\"><span class=\"atlas-amount__digits\">2,782.50</span></span>\n            <span class=\"atlas-amount__currency\">AED</span>\n          </div>\n          <dl class=\"atlas-description-list\" data-divided>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الإجمالي كتابةً</dt><dd class=\"atlas-description-list__desc\">ألفان وسبعمائة واثنان وثمانون درهماً وخمسون فلساً فقط</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المجموع الفرعي</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">2,650.00</bdi> AED</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">ضريبة القيمة المضافة 5%</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">132.50</bdi> AED</dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"vat3-terms\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"vat3-terms\">شروط الدفع</h2>\n        <p class=\"atlas-card__subtitle\">تستحق في <time datetime=\"2027-01-15\">07/شعبان/1448 · 15/يناير/2027</time></p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body\">يُسدّد خلال 30 يوماً من تاريخ الفاتورة بتحويل مصرفي مع ذكر رقم الفاتورة. [صياغة الدفع والتأخر في السداد والنزاعات من المصرف.]</p>\n          <dl class=\"atlas-description-list\">\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المستفيد</dt><dd class=\"atlas-description-list__desc\">مصرف أطلس ش.م.ع</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">الآيبان (IBAN)</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">AE07 0331 2345 6789 0123 456</bdi></dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">المرجع</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">INV-2026-004182</bdi></dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n  </div>\n\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">صدرت هذه الفاتورة الضريبية في الإمارات العربية المتحدة وفق [صياغة الفوترة الضريبية وحفظ السجلات من المصرف أو الجهة الرقابية].</p>\n</div>"
     }
    ]
+  },
+  {
+   "name": "template-approvals",
+   "status": "stable",
+   "since": "1.26.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + form + table + fieldset + input + textarea + dialog",
+   "description": "Maker and checker approvals: the queue of corporate payments with status, amount, maker and date, filters with counts, search, pagination and an empty state; the detail view showing stage N of M and what remains in the corporate payment approval workflow from workflows.json; and approve or reject with a reason and a one-time code signature.",
+   "uses": [
+    "page-header",
+    "layout",
+    "banner",
+    "filter-pills",
+    "search-field",
+    "button",
+    "table",
+    "badge",
+    "avatar",
+    "link",
+    "pagination",
+    "empty-state",
+    "card",
+    "description-list",
+    "stepper",
+    "alert",
+    "alert-dialog",
+    "dialog",
+    "field",
+    "textarea",
+    "radio-group",
+    "pin-input",
+    "checkbox"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "breadcrumb",
+     "selector": ".atlas-page-header__breadcrumb",
+     "required": false,
+     "el": "nav"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "notice",
+     "selector": ".atlas-banner",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "filters",
+     "selector": ".atlas-filter-pills",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "filter",
+     "selector": ".atlas-filter-pill",
+     "required": true,
+     "el": "button"
+    },
+    {
+     "part": "filter count",
+     "selector": ".atlas-filter-pill__count",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "search",
+     "selector": ".atlas-search-field",
+     "required": false,
+     "el": "form"
+    },
+    {
+     "part": "table",
+     "selector": ".atlas-table",
+     "required": false,
+     "el": "table"
+    },
+    {
+     "part": "table caption",
+     "selector": ".atlas-table__caption",
+     "required": false,
+     "el": "caption"
+    },
+    {
+     "part": "status badge",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "maker",
+     "selector": ".atlas-avatar",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "row link",
+     "selector": ".atlas-link",
+     "required": true,
+     "el": "a"
+    },
+    {
+     "part": "pagination",
+     "selector": ".atlas-pagination",
+     "required": false,
+     "el": "nav"
+    },
+    {
+     "part": "empty state",
+     "selector": ".atlas-empty-state",
+     "required": false,
+     "el": "section"
+    },
+    {
+     "part": "detail grid",
+     "selector": ".atlas-grid",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "card",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "card title",
+     "selector": ".atlas-card__title",
+     "required": true,
+     "el": "h2"
+    },
+    {
+     "part": "facts",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "fact term",
+     "selector": ".atlas-description-list__term",
+     "required": true,
+     "el": "dt"
+    },
+    {
+     "part": "fact value",
+     "selector": ".atlas-description-list__desc",
+     "required": true,
+     "el": "dd"
+    },
+    {
+     "part": "stages",
+     "selector": ".atlas-stepper",
+     "required": true,
+     "el": "ol"
+    },
+    {
+     "part": "stage",
+     "selector": ".atlas-stepper__step",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "stage marker",
+     "selector": ".atlas-stepper__marker",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "stage label",
+     "selector": ".atlas-stepper__label",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "stage hint",
+     "selector": ".atlas-stepper__hint",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "what remains",
+     "selector": ".atlas-alert",
+     "required": false,
+     "el": "div"
+    },
+    {
+     "part": "decision form",
+     "selector": ".atlas-form",
+     "required": true,
+     "el": "form"
+    },
+    {
+     "part": "decision group",
+     "selector": ".atlas-radio-group",
+     "required": true,
+     "el": "fieldset"
+    },
+    {
+     "part": "decision option",
+     "selector": ".atlas-radio-group__item",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "reason",
+     "selector": ".atlas-textarea",
+     "required": true,
+     "el": "textarea"
+    },
+    {
+     "part": "field hint",
+     "selector": ".atlas-field__hint",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "field error",
+     "selector": ".atlas-field__error",
+     "required": false,
+     "el": "p"
+    },
+    {
+     "part": "signature code",
+     "selector": ".atlas-pin-input",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "signature digit",
+     "selector": ".atlas-pin-input__cell",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "confidence checkbox",
+     "selector": ".atlas-checkbox",
+     "required": false,
+     "el": "label"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "confirmation dialog",
+     "selector": ".atlas-dialog",
+     "required": false,
+     "el": "dialog"
+    },
+    {
+     "part": "rejection dialog",
+     "selector": ".atlas-alert-dialog",
+     "required": false,
+     "el": "dialog"
+    }
+   ],
+   "variants": {
+    "screen (page, not an attribute)": [
+     "queue: filters, columns and pagination",
+     "detail: stage 2 of 3, facts and what remains",
+     "reject: reason required and the rejection confirmation",
+     "empty: no payment awaiting approval"
+    ],
+    "decision (data, not an attribute)": [
+     "approve: moves the payment to the next stage or to release",
+     "reject: needs a reason and closes the workflow"
+    ],
+    "workflow (data, not an attribute)": [
+     "corporate-payment-approval from workflows.json: Prepared by maker, Checker approval, Operations release, stages 1 to 3"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), table, badges and stepper mirror; references stay isolated"
+    ],
+    "market (data, not an attribute)": [
+     "AE: AED after the figure, value date in DD/MMM/YYYY",
+     "SA: SAR with the same columns and the Arabic example"
+    ]
+   },
+   "states": [
+    {
+     "name": "filter active",
+     "how": ".atlas-filter-pill[aria-pressed=\"true\"] marks the chosen status and the status line restates the count"
+    },
+    {
+     "name": "status shown",
+     "how": ".atlas-badge[data-tone=\"info\"] for awaiting checker, [data-tone=\"warning\"] for awaiting operations, [data-tone=\"success\"] for approved and [data-tone=\"danger\"] for rejected"
+    },
+    {
+     "name": "stage current",
+     "how": ".atlas-stepper__step[data-state=\"current\"] with aria-current=\"step\" names the stage N of M that holds the payment"
+    },
+    {
+     "name": "stage complete",
+     "how": ".atlas-stepper__step[data-state=\"complete\"] with a tick marker"
+    },
+    {
+     "name": "decision chosen",
+     "how": ".atlas-radio-group__input:checked picks Approve or Reject"
+    },
+    {
+     "name": "reason invalid",
+     "how": "[aria-invalid=\"true\"] on .atlas-textarea with .atlas-field__error beneath it, wired by aria-describedby"
+    },
+    {
+     "name": "signature entered",
+     "how": ".atlas-pin-input[data-atlas-complete] once all six digits are typed"
+    },
+    {
+     "name": "confirmation open",
+     "how": "dialog.atlas-dialog[open] opened by the primary button, with the amount and next stage restated"
+    },
+    {
+     "name": "empty queue",
+     "how": ".atlas-empty-state[data-variant=\"bordered\"] with the filters still above it"
+    }
+   ],
+   "a11y": {
+    "pattern": "An approval queue and detail screen built from a filter-pills group, a table with a caption, a vertical stepper for the workflow stages, a radio group for the decision, a labelled reason, a pin-input for the one-time signature code and a dialog for the final confirmation",
+    "roles": [
+     "banner",
+     "main",
+     "navigation",
+     "group",
+     "table",
+     "tablerow",
+     "list",
+     "radiogroup",
+     "dialog",
+     "alertdialog",
+     "status"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-describedby",
+     "aria-invalid",
+     "aria-required",
+     "aria-current",
+     "aria-pressed"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.1.1",
+     "2.4.3",
+     "2.4.7",
+     "3.3.1",
+     "3.3.2",
+     "3.3.3",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every pill, link, radio, input and button, 44px on coarse pointers",
+    "notes": [
+     "The status is carried in words inside the badge, not by tone alone; the table caption names the queue",
+     "Stage N of M is in the card heading and each stepper marker carries its state in text for a screen reader",
+     "Rejecting needs a reason: the textarea is required and the error sits under the control, wired by aria-describedby",
+     "The one-time code signs the decision; the hint says what it signs and that it expires, and the wording itself is a slot",
+     "The confirmation dialog restates the beneficiary, amount and next stage before the decision is recorded, so an approval is never a single unconfirmed click",
+     "In Arabic the layout is right to left, references stay isolated with bdi dir=\"ltr\", and amounts keep the market's currency code"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Filter pills, search, table links, the stepper links, decision radios, reason, code input and the action buttons in order"
+    },
+    {
+     "keys": "Arrow keys",
+     "action": "Move between the decision radios and between filter pills"
+    },
+    {
+     "keys": "Enter",
+     "action": "Opens the focused link or submits the focused button"
+    },
+    {
+     "keys": "Space",
+     "action": "Chooses the focused radio, checkbox or button"
+    },
+    {
+     "keys": "Escape",
+     "action": "Closes the confirmation dialog without recording a decision"
+    }
+   ],
+   "ai": {
+    "whenToUse": "A maker/checker queue for corporate payments: a filtered queue of submitted payments, the detail view at stage N of M with what remains, and an approve or reject decision signed with a reason and a one-time code.",
+    "whenNotToUse": "The stage-by-stage audit trail of one payment, which is template-workflow-history; a customer's own payment form, which is template-transfer; or a single biller payment, which is template-payments.",
+    "usageHints": [
+     "The workflow comes from _core/directory/workflows.json: corporate-payment-approval has three stages (Prepared by maker, Checker approval, Operations release) and transitions for submit, approve, reject, return and release",
+     "Rows carry the reference, beneficiary, amount, maker and submitted date, with the status in a badge whose tone matches the state; never put the status only in colour",
+     "The detail view restates the facts in a description-list, shows the stages on the vertical stepper with the current stage marked aria-current=\"step\" and its hint saying what remains",
+     "The decision is a radio group of Approve and Reject, a reason textarea (required for a rejection) and a six-digit pin-input for the one-time code signature; the signature and SLA wording are bracketed slots",
+     "The confirmation dialog restates the beneficiary, the amount and the next stage before the decision is recorded, and a rejection uses an alert-dialog because it closes the workflow",
+     "Figures are sample amounts with no sample label in the markup; the currency and its position follow the market profile (48,500.00 AED in the UAE)",
+     "On the Arabic example references stay isolated as bdi dir=\"ltr\" and the table, filters and stepper mirror right to left"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Show stage N of M and name what remains after the current stage",
+     "Require a reason and the one-time code before a rejection is recorded",
+     "Keep the workflow states and stages aligned with workflows.json"
+    ],
+    "dont": [
+     "Let a maker approve their own payment",
+     "State an SLA, a fee or a cutoff the bank has not supplied; use a bracketed slot",
+     "Hide the status in colour alone or drop the amount from the decision"
+    ]
+   },
+   "related": [
+    "template-workflow-history",
+    "stepper",
+    "pin-input",
+    "dialog",
+    "table",
+    "filter-pills"
+   ],
+   "examples": [
+    {
+     "title": "Approvals queue: status filters with counts, six corporate payments from workflows.json, and the columns status, amount, maker and date",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tap1-home\">Home</a> / <a href=\"#tap1-payments\">Payments</a> / <span aria-current=\"page\">Approvals</span></nav>\n    <h1 class=\"atlas-page-header__title\">Approvals</h1>\n    <p class=\"atlas-page-header__description\">Corporate payments submitted for checking, in the order they arrived. Open one to see its stage in the workflow, what remains and the decision form.</p>\n    <div class=\"atlas-page-header__actions\"><a class=\"atlas-button\" data-variant=\"secondary\" href=\"#tap1-export\">Export queue</a></div>\n  </header>\n\n  <section class=\"atlas-banner\" data-tone=\"info\" aria-label=\"Workflow SLA\">\n    <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <p class=\"atlas-banner__text\">Checker approval is stage 2 of 3 and operations release is stage 3 of 3. [SLA wording from the bank]</p>\n    <div class=\"atlas-banner__actions\"><a class=\"atlas-link\" href=\"#tap1-workflow\">View workflow definition</a></div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"Filter the queue\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter payments by status\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(6)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"checker\">Awaiting checker <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"operations\">Awaiting operations <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"approved\">Approved <span class=\"atlas-filter-pill__count\">(1)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"rejected\">Rejected <span class=\"atlas-filter-pill__count\">(1)</span></button>\n      </div>\n      <form class=\"atlas-search-field\" role=\"search\">\n        <svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n        <input class=\"atlas-search-field__input\" type=\"search\" name=\"q\" aria-label=\"Search by reference or beneficiary\" placeholder=\"Search reference or beneficiary\">\n      </form>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">6 payments. Awaiting checker is stage 2 of 3, Awaiting operations is stage 3 of 3.</p>\n  </section>\n\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"tap1-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-hover>\n      <caption class=\"atlas-table__caption\" id=\"tap1-cap\">Corporate payments awaiting a decision</caption>\n      <thead><tr>\n        <th scope=\"col\">Reference</th>\n        <th scope=\"col\">Beneficiary</th>\n        <th scope=\"col\" data-align=\"end\">Amount</th>\n        <th scope=\"col\">Maker</th>\n        <th scope=\"col\">Submitted</th>\n        <th scope=\"col\">Status</th>\n      </tr></thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0418</a></th>\n          <td><bdi>Gulf Freight Trading LLC</bdi></td>\n          <td data-align=\"end\"><bdi>48,500.00 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">LH</span></span><span><bdi>Layla Haddad</bdi></span></span></td>\n          <td><time datetime=\"2026-12-16T09:14\"><bdi>16 Dec 2026, 09:14</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Awaiting checker</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0417</a></th>\n          <td><bdi>Meridian Systems</bdi></td>\n          <td data-align=\"end\"><bdi>12,300.50 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">OS</span></span><span><bdi>Omar Al Suwaidi</bdi></span></span></td>\n          <td><time datetime=\"2026-12-16T08:02\"><bdi>16 Dec 2026, 08:02</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Awaiting operations</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0415</a></th>\n          <td><bdi>Horizon Facilities LLC</bdi></td>\n          <td data-align=\"end\"><bdi>3,750.00 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">PN</span></span><span><bdi>Priya Nair</bdi></span></span></td>\n          <td><time datetime=\"2026-12-15T17:40\"><bdi>15 Dec 2026, 17:40</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>Approved</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0412</a></th>\n          <td><bdi>Crescent Logistics FZE</bdi></td>\n          <td data-align=\"end\"><bdi>92,000.00 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">KR</span></span><span><bdi>Khalid Rahman</bdi></span></span></td>\n          <td><time datetime=\"2026-12-15T14:05\"><bdi>15 Dec 2026, 14:05</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Rejected</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0410</a></th>\n          <td><bdi>Sahara Trading Co.</bdi></td>\n          <td data-align=\"end\"><bdi>7,845.00 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">SQ</span></span><span><bdi>Sana Qureshi</bdi></span></span></td>\n          <td><time datetime=\"2026-12-15T11:20\"><bdi>15 Dec 2026, 11:20</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Awaiting checker</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap1-detail\">PAY-2026-0408</a></th>\n          <td><bdi>Nile Freight LLC</bdi></td>\n          <td data-align=\"end\"><bdi>26,000.00 AED</bdi></td>\n          <td><span class=\"atlas-cluster\" data-gap=\"2\"><span class=\"atlas-avatar\" data-size=\"sm\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">AF</span></span><span><bdi>Ahmed Fathy</bdi></span></span></td>\n          <td><time datetime=\"2026-12-14T16:30\"><bdi>14 Dec 2026, 16:30</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>Awaiting operations</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n\n  <nav class=\"atlas-pagination\" aria-label=\"Pagination\" data-atlas-total=\"2\">\n    <ul class=\"atlas-pagination__list\" role=\"list\">\n      <li><span class=\"atlas-pagination__link\" aria-disabled=\"true\" aria-label=\"Previous page\"><svg class=\"atlas-flip-rtl\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 5-5 5 5 5\"/></svg></span></li>\n      <li><a class=\"atlas-pagination__link\" href=\"#tap1-page1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n      <li><a class=\"atlas-pagination__link\" href=\"#tap1-page2\" aria-label=\"Page 2\">2</a></li>\n      <li><a class=\"atlas-pagination__link\" href=\"#tap1-page2\" aria-label=\"Next page\"><svg class=\"atlas-flip-rtl\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 5 5 5-5 5\"/></svg></a></li>\n    </ul>\n  </nav>\n</div>"
+    },
+    {
+     "title": "Detail view at stage 2 of 3: the payment facts, the three stages with what remains, and the decision form with reason, checkbox and one-time code",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tap2-home\">Home</a> / <a href=\"#tap2-approvals\">Approvals</a> / <span aria-current=\"page\">PAY-2026-0418</span></nav>\n    <h1 class=\"atlas-page-header__title\">PAY-2026-0418</h1>\n    <p class=\"atlas-page-header__description\">Corporate payment to Gulf Freight Trading LLC, submitted by Layla Haddad on 16 Dec 2026. You are at stage 2 of 3, checker approval.</p>\n    <div class=\"atlas-page-header__actions\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Awaiting checker</span></div>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"6\">\n    <section class=\"atlas-card\" aria-labelledby=\"tap2-facts\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"tap2-facts\">Payment</h2><p class=\"atlas-card__subtitle\">Workflow: corporate-payment-approval</p></div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Beneficiary</dt><dd class=\"atlas-description-list__desc\"><bdi>Gulf Freight Trading LLC</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Amount</dt><dd class=\"atlas-description-list__desc\"><bdi>48,500.00 AED</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Value date</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-17\"><bdi>17 Dec 2026</bdi></time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Debit account</dt><dd class=\"atlas-description-list__desc\"><bdi>Business current account ···· 4821</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Maker</dt><dd class=\"atlas-description-list__desc\"><bdi>Layla Haddad</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">PAY-2026-0418</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tap2-flow\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"tap2-flow\">Stage 2 of 3 · Checker approval</h2><p class=\"atlas-card__subtitle\">Remains after this step: Operations release, stage 3 of 3</p></div>\n      <div class=\"atlas-card__body\">\n        <ol class=\"atlas-stepper\" data-orientation=\"vertical\" aria-label=\"Corporate payment approval workflow\">\n          <li class=\"atlas-stepper__step\" data-state=\"complete\"><a class=\"atlas-stepper__link\" href=\"#tap2-step1\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg></span><span><span class=\"atlas-stepper__label\">Prepared by maker<span class=\"atlas-sr-only\"> (completed)</span></span><span class=\"atlas-stepper__hint\">Layla Haddad · 16 Dec 2026, 09:14</span></span></a></li>\n          <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span><span class=\"atlas-stepper__label\">Checker approval<span class=\"atlas-sr-only\"> (current step)</span></span><span class=\"atlas-stepper__hint\">Waiting on you · [SLA wording from the bank]</span></span></span></li>\n          <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span><span class=\"atlas-stepper__label\">Operations release<span class=\"atlas-sr-only\"> (not started)</span></span><span class=\"atlas-stepper__hint\">Remaining · Bank operations</span></span></span></li>\n        </ol>\n      </div>\n    </section>\n  </div>\n\n  <div class=\"atlas-alert\" data-tone=\"info\" role=\"status\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">What remains</p>\n      <p class=\"atlas-alert__text\">Approving moves the payment to Operations release (stage 3 of 3), where a bank operations user releases it. Rejecting ends the workflow and returns the reason to the maker.</p>\n    </div>\n  </div>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-card\" aria-labelledby=\"tap2-decision\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"tap2-decision\">Your decision</h2><p class=\"atlas-card__subtitle\">Signed with a one-time code sent to your registered mobile</p></div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <fieldset class=\"atlas-radio-group\" data-orientation=\"horizontal\">\n            <legend class=\"atlas-radio-group__legend\">Decision</legend>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"tap2-decision\" value=\"approve\" checked><span class=\"atlas-radio-group__label\">Approve</span></label>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"tap2-decision\" value=\"reject\"><span class=\"atlas-radio-group__label\">Reject</span></label>\n          </fieldset>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tap2-reason\">Reason <span class=\"atlas-field__required\">(required for a rejection)</span></label>\n            <textarea class=\"atlas-textarea\" id=\"tap2-reason\" name=\"reason\" rows=\"3\" maxlength=\"240\" aria-describedby=\"tap2-reason-hint\"></textarea>\n            <p class=\"atlas-field__hint\" id=\"tap2-reason-hint\">Given to the maker with the decision. Keep it to what they need to change.</p>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tap2-code\">One-time code sent to •••• 1234</label>\n            <div class=\"atlas-pin-input\" data-atlas-length=\"6\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tap2-code\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-describedby=\"tap2-code-hint\"></div>\n            <p class=\"atlas-field__hint\" id=\"tap2-code-hint\">The code signs this decision and expires in 5 minutes. [Signature wording from the bank]</p>\n          </div>\n          <label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"checked\" required><span class=\"atlas-checkbox__label\">I checked the beneficiary, the amount and the value date</span></label>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"3\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" command=\"show-modal\" commandfor=\"tap2-confirm\">Approve payment</button>\n          <a class=\"atlas-button\" data-variant=\"danger\" href=\"#tap2-reject\">Reject payment</a>\n          <a class=\"atlas-link\" href=\"#tap2-history\">View full workflow history</a>\n        </div>\n      </div>\n    </section>\n  </form>\n\n  <dialog id=\"tap2-confirm\" class=\"atlas-dialog\" aria-labelledby=\"tap2-confirm-title\" aria-describedby=\"tap2-confirm-desc\">\n    <div class=\"atlas-dialog__header\">\n      <h2 id=\"tap2-confirm-title\" class=\"atlas-dialog__title\">Approve PAY-2026-0418?</h2>\n      <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" command=\"close\" commandfor=\"tap2-confirm\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n    </div>\n    <div class=\"atlas-dialog__body\">\n      <p id=\"tap2-confirm-desc\">48,500.00 AED to Gulf Freight Trading LLC moves to Operations release, stage 3 of 3. The decision is signed with the one-time code you entered.</p>\n    </div>\n    <form method=\"dialog\" class=\"atlas-dialog__footer\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\">Back</button>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\" value=\"approve\">Confirm approval</button>\n    </form>\n  </dialog>\n</div>"
+    },
+    {
+     "title": "Rejecting: the reason in error and the rejection confirmation that closes the workflow at stage 2 of 3",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tap3-home\">Home</a> / <a href=\"#tap3-approvals\">Approvals</a> / <span aria-current=\"page\">PAY-2026-0412</span></nav>\n    <h1 class=\"atlas-page-header__title\">Reject PAY-2026-0412</h1>\n    <p class=\"atlas-page-header__description\">Crescent Logistics FZE, 92,000.00 AED. A rejection needs a reason and the same one-time code signature as an approval, and it closes the workflow.</p>\n  </header>\n\n  <div class=\"atlas-alert\" data-tone=\"warning\" role=\"status\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">Stage 2 of 3 · Checker approval</p>\n      <p class=\"atlas-alert__text\">Rejecting ends the workflow at this stage. Operations release (stage 3 of 3) will not run.</p>\n    </div>\n  </div>\n\n  <form class=\"atlas-form\" novalidate>\n    <section class=\"atlas-card\" aria-labelledby=\"tap3-decision\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"tap3-decision\">Decision</h2><p class=\"atlas-card__subtitle\">Reason required</p></div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n          <fieldset class=\"atlas-radio-group\" data-orientation=\"horizontal\">\n            <legend class=\"atlas-radio-group__legend\">Decision</legend>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"tap3-decision\" value=\"approve\"><span class=\"atlas-radio-group__label\">Approve</span></label>\n            <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"tap3-decision\" value=\"reject\" checked><span class=\"atlas-radio-group__label\">Reject</span></label>\n          </fieldset>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tap3-reason\">Reason <span class=\"atlas-field__required\">(required)</span></label>\n            <textarea class=\"atlas-textarea\" id=\"tap3-reason\" name=\"reason\" rows=\"3\" maxlength=\"240\" aria-invalid=\"true\" aria-describedby=\"tap3-reason-error\" required></textarea>\n            <p class=\"atlas-field__error\" id=\"tap3-reason-error\">Give the maker a reason for the rejection.</p>\n          </div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tap3-code\">One-time code sent to •••• 1234</label>\n            <div class=\"atlas-pin-input\" data-atlas-length=\"6\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tap3-code\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-describedby=\"tap3-code-hint\"></div>\n            <p class=\"atlas-field__hint\" id=\"tap3-code-hint\">The code signs the rejection. [Signature wording from the bank]</p>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"3\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" command=\"show-modal\" commandfor=\"tap3-confirm\">Reject payment</button>\n          <a class=\"atlas-link\" href=\"#tap3-history\">View workflow history</a>\n        </div>\n      </div>\n    </section>\n  </form>\n\n  <dialog id=\"tap3-confirm\" class=\"atlas-alert-dialog\" role=\"alertdialog\" data-tone=\"danger\" aria-labelledby=\"tap3-confirm-title\" aria-describedby=\"tap3-confirm-desc\">\n    <svg class=\"atlas-alert-dialog__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 18 17H2z\"/><path d=\"M10 8v4M10 14.5v.01\"/></svg>\n    <h2 id=\"tap3-confirm-title\" class=\"atlas-alert-dialog__title\">Reject PAY-2026-0412?</h2>\n    <p id=\"tap3-confirm-desc\" class=\"atlas-alert-dialog__description\">The reason goes to the maker and the workflow closes at checker approval. This cannot be undone.</p>\n    <form method=\"dialog\" class=\"atlas-alert-dialog__footer\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\" data-atlas-initial-focus>Back</button>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"danger\" value=\"reject\">Confirm rejection</button>\n    </form>\n  </dialog>\n</div>"
+    },
+    {
+     "title": "The empty state: nothing awaiting approval, with the status filters still above it",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tap4-home\">Home</a> / <a href=\"#tap4-payments\">Payments</a> / <span aria-current=\"page\">Approvals</span></nav>\n    <h1 class=\"atlas-page-header__title\">Approvals</h1>\n    <p class=\"atlas-page-header__description\">Corporate payments submitted for checking, in the order they arrived.</p>\n  </header>\n\n  <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter payments by status\">\n    <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(0)</span></button>\n    <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"checker\">Awaiting checker <span class=\"atlas-filter-pill__count\">(0)</span></button>\n    <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"operations\">Awaiting operations <span class=\"atlas-filter-pill__count\">(0)</span></button>\n  </div>\n\n  <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tap4-empty-title\">\n    <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" stroke-width=\"1.5\"><path d=\"M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5\"/></svg>\n    <h2 class=\"atlas-empty-state__title\" id=\"tap4-empty-title\">Nothing awaiting your approval</h2>\n    <p class=\"atlas-empty-state__description\">Payments submitted by a maker appear here when a checker step needs your decision. Newest first.</p>\n    <div class=\"atlas-empty-state__actions\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#tap4-queue\">View all payments</a><a href=\"#tap4-filters\">Clear filters</a></div>\n  </section>\n</div>"
+    },
+    {
+     "title": "The approvals queue in Arabic, right to left: filters, table columns and status badges with references isolated",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#tap5-home\">الرئيسية</a> / <a href=\"#tap5-payments\">المدفوعات</a> / <span aria-current=\"page\">الموافقات</span></nav>\n    <h1 class=\"atlas-page-header__title\">الموافقات</h1>\n    <p class=\"atlas-page-header__description\">مدفوعات الشركات المرسلة للتدقيق، بالترتيب الذي وصلت به. افتح أي دفعة لمعرفة مرحلتها في سير العمل وما بقي منها ونموذج القرار.</p>\n  </header>\n\n  <section class=\"atlas-banner\" data-tone=\"info\" aria-label=\"اتفاقية مستوى الخدمة\">\n    <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <p class=\"atlas-banner__text\">موافقة المدقق هي المرحلة 2 من 3، وإطلاق العمليات هو المرحلة 3 من 3. [نص اتفاقية مستوى الخدمة من البنك]</p>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"تصفية القائمة\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills data-atlas-label-selected=\"عرض {name}\" role=\"group\" aria-label=\"تصفية المدفوعات حسب الحالة\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">الكل <span class=\"atlas-filter-pill__count\">(6)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"checker\">بانتظار المدقق <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"operations\">بانتظار العمليات <span class=\"atlas-filter-pill__count\">(2)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"approved\">معتمدة <span class=\"atlas-filter-pill__count\">(1)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"rejected\">مرفوضة <span class=\"atlas-filter-pill__count\">(1)</span></button>\n      </div>\n      <form class=\"atlas-search-field\" role=\"search\">\n        <svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n        <input class=\"atlas-search-field__input\" type=\"search\" name=\"q\" aria-label=\"ابحث بالمرجع أو المستفيد\" placeholder=\"ابحث بالمرجع أو المستفيد\">\n      </form>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">6 مدفوعات. بانتظار المدقق هي المرحلة 2 من 3، وبانتظار العمليات هي المرحلة 3 من 3.</p>\n  </section>\n\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"tap5-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-hover>\n      <caption class=\"atlas-table__caption\" id=\"tap5-cap\">مدفوعات الشركات بانتظار القرار</caption>\n      <thead><tr>\n        <th scope=\"col\">المرجع</th>\n        <th scope=\"col\">المستفيد</th>\n        <th scope=\"col\" data-align=\"end\">المبلغ</th>\n        <th scope=\"col\">المُعدّ</th>\n        <th scope=\"col\">تاريخ الإرسال</th>\n        <th scope=\"col\">الحالة</th>\n      </tr></thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap5-detail\"><bdi dir=\"ltr\">PAY-2026-0418</bdi></a></th>\n          <td><bdi>شركة جلف فريت للتجارة</bdi></td>\n          <td data-align=\"end\"><bdi>48,500.00 AED</bdi></td>\n          <td><bdi>ليلى حداد</bdi></td>\n          <td><time datetime=\"2026-12-16T09:14\"><bdi>16 ديسمبر 2026، 09:14</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>بانتظار المدقق</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap5-detail\"><bdi dir=\"ltr\">PAY-2026-0417</bdi></a></th>\n          <td><bdi>ميريديان سيستمز</bdi></td>\n          <td data-align=\"end\"><bdi>12,300.50 AED</bdi></td>\n          <td><bdi>عمر السويدي</bdi></td>\n          <td><time datetime=\"2026-12-16T09:14\"><bdi>16 ديسمبر 2026، 08:02</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"warning\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2l6.5 11.5h-13zM7.25 6h1.5v3.5h-1.5zM7.25 10.5h1.5V12h-1.5z\"/></svg>بانتظار العمليات</span></td>\n        </tr>\n        <tr>\n          <th scope=\"row\"><a class=\"atlas-link\" href=\"#tap5-detail\"><bdi dir=\"ltr\">PAY-2026-0415</bdi></a></th>\n          <td><bdi>الهورايزن للمرافق</bdi></td>\n          <td data-align=\"end\"><bdi>3,750.00 AED</bdi></td>\n          <td><bdi>بريا ناير</bdi></td>\n          <td><time datetime=\"2026-12-16T09:14\"><bdi>15 ديسمبر 2026، 17:40</bdi></time></td>\n          <td><span class=\"atlas-badge\" data-tone=\"success\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6.5 11.5L3 8l1-1 2.5 2.5L12 4l1 1z\"/></svg>معتمدة</span></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
+    }
+   ]
+  },
+  {
+   "name": "template-workflow-history",
+   "status": "stable",
+   "since": "1.26.0",
+   "type": "template",
+   "group": "templates",
+   "cssSection": null,
+   "jsEnhancer": null,
+   "js": "progressive",
+   "native": "header + main + ol + dl + section",
+   "description": "The workflow history of one transaction: a timeline of stages with the actor, time, decision and comment at each step, who holds the payment now, and what remains, following the corporate payment approval workflow in workflows.json; plus a closed rejection and an Arabic right-to-left example.",
+   "uses": [
+    "page-header",
+    "layout",
+    "card",
+    "description-list",
+    "badge",
+    "avatar",
+    "timeline",
+    "alert",
+    "link"
+   ],
+   "anatomy": [
+    {
+     "part": "screen",
+     "selector": ".atlas-stack",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "header",
+     "selector": ".atlas-page-header",
+     "required": true,
+     "el": "header"
+    },
+    {
+     "part": "breadcrumb",
+     "selector": ".atlas-page-header__breadcrumb",
+     "required": false,
+     "el": "nav"
+    },
+    {
+     "part": "title",
+     "selector": ".atlas-page-header__title",
+     "required": true,
+     "el": "h1"
+    },
+    {
+     "part": "state badge",
+     "selector": ".atlas-badge",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "summary",
+     "selector": ".atlas-card",
+     "required": true,
+     "el": "section"
+    },
+    {
+     "part": "card title",
+     "selector": ".atlas-card__title",
+     "required": true,
+     "el": "h2"
+    },
+    {
+     "part": "facts",
+     "selector": ".atlas-description-list",
+     "required": true,
+     "el": "dl"
+    },
+    {
+     "part": "fact term",
+     "selector": ".atlas-description-list__term",
+     "required": true,
+     "el": "dt"
+    },
+    {
+     "part": "fact value",
+     "selector": ".atlas-description-list__desc",
+     "required": true,
+     "el": "dd"
+    },
+    {
+     "part": "holder",
+     "selector": ".atlas-avatar",
+     "required": false,
+     "el": "span"
+    },
+    {
+     "part": "timeline",
+     "selector": ".atlas-timeline",
+     "required": true,
+     "el": "ol"
+    },
+    {
+     "part": "stage",
+     "selector": ".atlas-timeline__item",
+     "required": true,
+     "el": "li"
+    },
+    {
+     "part": "stage marker",
+     "selector": ".atlas-timeline__marker",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "stage time",
+     "selector": ".atlas-timeline__time",
+     "required": true,
+     "el": "time"
+    },
+    {
+     "part": "stage title",
+     "selector": ".atlas-timeline__title",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "stage detail",
+     "selector": ".atlas-timeline__body",
+     "required": true,
+     "el": "span"
+    },
+    {
+     "part": "what remains",
+     "selector": ".atlas-alert",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "alert title",
+     "selector": ".atlas-alert__title",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "alert text",
+     "selector": ".atlas-alert__text",
+     "required": true,
+     "el": "p"
+    },
+    {
+     "part": "actions",
+     "selector": ".atlas-cluster",
+     "required": false,
+     "el": "div"
+    }
+   ],
+   "variants": {
+    "screen (page, not an attribute)": [
+     "in progress: stages done, the current stage marked, what remains below",
+     "rejected: a terminal rejection with the reason in the timeline and nothing remaining"
+    ],
+    "workflow (data, not an attribute)": [
+     "corporate-payment-approval from workflows.json; states draft to released or rejected; three stages"
+    ],
+    "direction (page, not an attribute)": [
+     "ltr (English, default)",
+     "rtl (Arabic), the timeline mirrors and references stay isolated"
+    ],
+    "market (data, not an attribute)": [
+     "AE: AED after the figure, times in DD/MMM/YYYY HH:mm"
+    ]
+   },
+   "states": [
+    {
+     "name": "current holder",
+     "how": ".atlas-timeline__item[data-tone=\"brand\"] with aria-current=\"step\" marks who holds the payment now"
+    },
+    {
+     "name": "stage completed",
+     "how": ".atlas-timeline__item[data-tone=\"success\"] marks a stage that was decided"
+    },
+    {
+     "name": "stage rejected",
+     "how": ".atlas-timeline__item[data-tone=\"danger\"] marks a rejection with the reason in the body"
+    },
+    {
+     "name": "stage upcoming",
+     "how": ".atlas-timeline__item with no data-tone marks a stage that has not started"
+    },
+    {
+     "name": "closed workflow",
+     "how": ".atlas-badge[data-tone=\"danger\"] beside the terminal state and the alert says nothing remains"
+    }
+   ],
+   "a11y": {
+    "pattern": "A workflow history screen: a summary card, a card naming who holds the payment now with the stage and SLA, an ordered timeline where each stage names its actor, time, decision and comment, and an alert stating what remains",
+    "roles": [
+     "banner",
+     "main",
+     "list",
+     "listitem",
+     "status"
+    ],
+    "aria": [
+     "aria-label",
+     "aria-labelledby",
+     "aria-current"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.3.5",
+     "1.4.1",
+     "1.4.3",
+     "1.4.10",
+     "2.4.3",
+     "2.4.7",
+     "4.1.2"
+    ],
+    "minTarget": "24px for every link and button, 44px on coarse pointers",
+    "notes": [
+     "Every stage says the actor, the time, the decision and the comment in words, so the timeline is readable without the tone markers",
+     "The current stage carries aria-current=\"step\" and the holder card names the person and role, the stage N of M and the SLA slot",
+     "The alert below the timeline says what remains, or that nothing remains after a rejection",
+     "Times are in a time element with the ISO value; in Arabic the timeline is right to left and the reference is isolated with bdi dir=\"ltr\""
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "Tab",
+     "action": "Moves through the header links and the timeline links"
+    },
+    {
+     "keys": "Enter",
+     "action": "Follows the focused link"
+    }
+   ],
+   "ai": {
+    "whenToUse": "Showing where one transaction is in a multi-stage approval workflow: the timeline of stages with actor, time, decision and comment, who holds it now and what remains.",
+    "whenNotToUse": "The queue of payments waiting for a decision, which is template-approvals; or a customer's own payment progress, which is template-result.",
+    "usageHints": [
+     "Read the states and stages from _core/directory/workflows.json (corporate-payment-approval: Prepared by maker, Checker approval, Operations release)",
+     "Each timeline item is one stage or event with the actor and role, the time, the decision and the comment; put the decision word and comment in words, not only in tone",
+     "The holder card names the person, the role and the stage N of M, and the alert below says what remains or that the workflow is closed",
+     "The SLA and any bank wording are bracketed slots; times use DD/MMM/YYYY HH:mm in a time element",
+     "The rejected example ends the timeline at stage 2 of 3 with the reason as the comment and states that nothing remains"
+    ]
+   },
+   "doDont": {
+    "do": [
+     "Name the actor, time, decision and comment at every stage",
+     "Say who holds the payment now and what remains next",
+     "Mark the terminal state in words when a rejection closes the workflow"
+    ],
+    "dont": [
+     "Show only the current step and drop the earlier stages",
+     "Promise an SLA the bank has not supplied",
+     "Use tone alone to distinguish a rejection from completion"
+    ]
+   },
+   "related": [
+    "template-approvals",
+    "timeline",
+    "description-list",
+    "alert"
+   ],
+   "examples": [
+    {
+     "title": "In progress at stage 2 of 3: the payment facts, who holds it now, the stage timeline with actor, time, decision and comment, and what remains",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#twh1-home\">Home</a> / <a href=\"#twh1-payments\">Payments</a> / <a href=\"#twh1-queue\">Workflow</a> / <span aria-current=\"page\">PAY-2026-0418</span></nav>\n    <h1 class=\"atlas-page-header__title\">Workflow history</h1>\n    <p class=\"atlas-page-header__description\">Every stage of PAY-2026-0418 in the corporate payment approval workflow, who acted at each stage, who holds it now and which stages remain.</p>\n    <div class=\"atlas-page-header__actions\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Awaiting checker</span></div>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"6\">\n    <section class=\"atlas-card\" aria-labelledby=\"twh1-facts\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"twh1-facts\">Payment</h2><p class=\"atlas-card__subtitle\">Workflow: corporate-payment-approval</p></div>\n      <div class=\"atlas-card__body\">\n        <dl class=\"atlas-description-list\">\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Beneficiary</dt><dd class=\"atlas-description-list__desc\"><bdi>Gulf Freight Trading LLC</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Amount</dt><dd class=\"atlas-description-list__desc\"><bdi>48,500.00 AED</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Maker</dt><dd class=\"atlas-description-list__desc\"><bdi>Layla Haddad</bdi></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Submitted</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-16T09:14\"><bdi>16 Dec 2026, 09:14</bdi></time></dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Current state</dt><dd class=\"atlas-description-list__desc\">Checker review</dd></div>\n          <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">PAY-2026-0418</bdi></dd></div>\n        </dl>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"twh1-holder\">\n      <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"twh1-holder\">Who holds it now</h2><p class=\"atlas-card__subtitle\">Stage 2 of 3 with the checker</p></div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <div class=\"atlas-cluster\" data-gap=\"3\">\n            <span class=\"atlas-avatar\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">MM</span></span>\n            <span class=\"atlas-stack\" data-gap=\"1\"><strong>Mona Al Marzooqi</strong><span class=\"atlas-type-body-sm\">Checker · holds the payment since 16 Dec 2026, 09:20</span></span>\n          </div>\n          <dl class=\"atlas-description-list\">\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Stage</dt><dd class=\"atlas-description-list__desc\">2 of 3, Checker approval</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">SLA</dt><dd class=\"atlas-description-list__desc\">[SLA wording from the bank]</dd></div>\n            <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Next holder</dt><dd class=\"atlas-description-list__desc\">Bank operations, after approval</dd></div>\n          </dl>\n        </div>\n      </div>\n    </section>\n  </div>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"twh1-timeline\">\n    <h2 class=\"atlas-type-h5\" id=\"twh1-timeline\">Stages</h2>\n    <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"Workflow timeline for PAY-2026-0418\">\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:14\"><bdi>16 Dec 2026, 09:14</bdi></time><span class=\"atlas-timeline__title\">Stage 1 of 3 · Prepared by maker</span><span class=\"atlas-timeline__body\">Actor: Layla Haddad (maker) · Decision: Submitted · Comment: Invoice 8841 for November haulage.</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:20\"><bdi>16 Dec 2026, 09:20</bdi></time><span class=\"atlas-timeline__title\">Stage 2 of 3 · Checker approval started</span><span class=\"atlas-timeline__body\">Actor: Bank operations · Decision: Assigned · Comment: Assigned to Mona Al Marzooqi (checker).</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"brand\" aria-current=\"step\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:20\"><bdi>16 Dec 2026, 09:20</bdi></time><span class=\"atlas-timeline__title\">Stage 2 of 3 · Waiting for a checker decision</span><span class=\"atlas-timeline__body\">Held by Mona Al Marzooqi (checker). No decision yet. [SLA wording from the bank]</span></div></li>\n      <li class=\"atlas-timeline__item\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-17T09:00\"><bdi>Pending</bdi></time><span class=\"atlas-timeline__title\">Stage 3 of 3 · Operations release</span><span class=\"atlas-timeline__body\">Remains after checker approval. Bank operations releases the payment.</span></div></li>\n    </ol>\n  </section>\n\n  <div class=\"atlas-alert\" data-tone=\"info\" role=\"status\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">What remains</p>\n      <p class=\"atlas-alert__text\">One stage after the current one: Operations release (stage 3 of 3), held by the ops role. The payment is released when that stage approves, or rejected if it rejects.</p>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Rejected at checker approval: the timeline closes with the reason and the alert says nothing remains",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#twh2-home\">Home</a> / <a href=\"#twh2-payments\">Payments</a> / <span aria-current=\"page\">PAY-2026-0412</span></nav>\n    <h1 class=\"atlas-page-header__title\">Workflow history</h1>\n    <p class=\"atlas-page-header__description\">PAY-2026-0412 was rejected at checker approval. Nobody holds it now and no stage remains.</p>\n    <div class=\"atlas-page-header__actions\"><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Rejected</span></div>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"twh2-facts\">\n    <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"twh2-facts\">Payment</h2><p class=\"atlas-card__subtitle\">Workflow: corporate-payment-approval</p></div>\n    <div class=\"atlas-card__body\">\n      <dl class=\"atlas-description-list\">\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Beneficiary</dt><dd class=\"atlas-description-list__desc\"><bdi>Crescent Logistics FZE</bdi></dd></div>\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Amount</dt><dd class=\"atlas-description-list__desc\"><bdi>92,000.00 AED</bdi></dd></div>\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Current state</dt><dd class=\"atlas-description-list__desc\"><span class=\"atlas-badge\" data-tone=\"danger\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 4h1.5v5h-1.5zM7.25 10h1.5v1.5h-1.5z\"/></svg>Rejected</span> terminal</dd></div>\n        <div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi dir=\"ltr\">PAY-2026-0412</bdi></dd></div>\n      </dl>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"twh2-timeline\">\n    <h2 class=\"atlas-type-h5\" id=\"twh2-timeline\">Stages</h2>\n    <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"Workflow timeline for PAY-2026-0412\">\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-15T14:05\"><bdi>15 Dec 2026, 14:05</bdi></time><span class=\"atlas-timeline__title\">Stage 1 of 3 · Prepared by maker</span><span class=\"atlas-timeline__body\">Actor: Khalid Rahman (maker) · Decision: Submitted · Comment: Supplier settlement, invoice 2291.</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-15T14:12\"><bdi>15 Dec 2026, 14:12</bdi></time><span class=\"atlas-timeline__title\">Stage 2 of 3 · Checker approval started</span><span class=\"atlas-timeline__body\">Actor: Bank operations · Decision: Assigned · Comment: Assigned to Mona Al Marzooqi (checker).</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"danger\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-15T15:02\"><bdi>15 Dec 2026, 15:02</bdi></time><span class=\"atlas-timeline__title\">Stage 2 of 3 · Rejected by checker</span><span class=\"atlas-timeline__body\">Actor: Mona Al Marzooqi (checker) · Decision: Rejected · Comment: Beneficiary IBAN does not match the invoice; correct it and resubmit a new payment.</span></div></li>\n      <li class=\"atlas-timeline__item\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-15T15:02\"><bdi>15 Dec 2026, 15:02</bdi></time><span class=\"atlas-timeline__title\">Stage 3 of 3 · Operations release</span><span class=\"atlas-timeline__body\">Not run. The workflow closed at rejection.</span></div></li>\n    </ol>\n  </section>\n\n  <div class=\"atlas-alert\" data-tone=\"danger\" role=\"status\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">What remains</p>\n      <p class=\"atlas-alert__text\">Nothing. The workflow ended at stage 2 of 3 and no one holds the payment. The maker can start a new payment with the corrected beneficiary.</p>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "The workflow history in Arabic, right to left: the holder, the stages and what remains",
+     "html": "<div class=\"atlas-stack\" data-gap=\"6\" lang=\"ar\" dir=\"rtl\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"مسار التنقل\"><a href=\"#twh3-home\">الرئيسية</a> / <a href=\"#twh3-payments\">المدفوعات</a> / <span aria-current=\"page\"><bdi dir=\"ltr\">PAY-2026-0418</bdi></span></nav>\n    <h1 class=\"atlas-page-header__title\">سجل سير العمل</h1>\n    <p class=\"atlas-page-header__description\">كل مرحلة من مراحل <bdi dir=\"ltr\">PAY-2026-0418</bdi> في مسار اعتماد مدفوعات الشركات، ومن تصرّف في كل مرحلة، ومن يحتفظ بها الآن، وما بقي منها.</p>\n    <div class=\"atlas-page-header__actions\"><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>بانتظار المدقق</span></div>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"twh3-holder\">\n    <div class=\"atlas-card__header\"><h2 class=\"atlas-card__title\" id=\"twh3-holder\">من يحتفظ بها الآن</h2><p class=\"atlas-card__subtitle\">المرحلة 2 من 3 لدى المدقق</p></div>\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-cluster\" data-gap=\"3\">\n        <span class=\"atlas-avatar\" aria-hidden=\"true\"><span class=\"atlas-avatar__initials\">MM</span></span>\n        <span class=\"atlas-stack\" data-gap=\"1\"><strong>منى المرزوقي</strong><span class=\"atlas-type-body-sm\">مدقق · تحتفظ بالدفعة منذ 16 ديسمبر 2026، 09:20</span></span>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-labelledby=\"twh3-timeline\">\n    <h2 class=\"atlas-type-h5\" id=\"twh3-timeline\">المراحل</h2>\n    <ol class=\"atlas-timeline\" role=\"list\" aria-label=\"الخط الزمني لسير عمل PAY-2026-0418\">\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:14\"><bdi>16 ديسمبر 2026، 09:14</bdi></time><span class=\"atlas-timeline__title\">المرحلة 1 من 3 · أعدّها المُعدّ</span><span class=\"atlas-timeline__body\">الفاعل: ليلى حداد (المُعدّ) · القرار: إرسال · التعليق: فاتورة 8841 عن نقل نوفمبر.</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"success\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:20\"><bdi>16 ديسمبر 2026، 09:20</bdi></time><span class=\"atlas-timeline__title\">المرحلة 2 من 3 · بدء تدقيق المدقق</span><span class=\"atlas-timeline__body\">الفاعل: عمليات البنك · القرار: إسناد · التعليق: أُسندت إلى منى المرزوقي (مدقق).</span></div></li>\n      <li class=\"atlas-timeline__item\" data-tone=\"brand\" aria-current=\"step\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-16T09:20\"><bdi>16 ديسمبر 2026، 09:20</bdi></time><span class=\"atlas-timeline__title\">المرحلة 2 من 3 · بانتظار قرار المدقق</span><span class=\"atlas-timeline__body\">لدى منى المرزوقي (مدقق). لا قرار بعد. [نص اتفاقية مستوى الخدمة من البنك]</span></div></li>\n      <li class=\"atlas-timeline__item\"><span class=\"atlas-timeline__marker\" aria-hidden=\"true\"></span><div class=\"atlas-timeline__content\"><time class=\"atlas-timeline__time\" datetime=\"2026-12-17T09:00\"><bdi>بالانتظار</bdi></time><span class=\"atlas-timeline__title\">المرحلة 3 من 3 · إطلاق العمليات</span><span class=\"atlas-timeline__body\">تبقى بعد موافقة المدقق. عمليات البنك تطلق الدفعة.</span></div></li>\n    </ol>\n  </section>\n\n  <div class=\"atlas-alert\" data-tone=\"info\" role=\"status\">\n    <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\">\n      <p class=\"atlas-alert__title\">ما بقي</p>\n      <p class=\"atlas-alert__text\">مرحلة واحدة بعد الحالية: إطلاق العمليات (المرحلة 3 من 3)، لدى دور العمليات. تُطلق الدفعة عند موافقة تلك المرحلة أو تُرفض إذا رفضت.</p>\n    </div>\n  </div>\n</div>"
+    }
+   ]
   }
  ],
  "registry": {
@@ -40213,8 +40952,8 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 122,
    "foundation": 2,
-   "template": 19,
-   "total": 143,
+   "template": 21,
+   "total": 145,
    "cssSections": 122,
    "jsEnhancers": 75,
    "primitiveTokens": 202,
@@ -40410,6 +41149,11 @@ window.ATLAS_DATA = {
    "version": "1.25.0",
    "date": "2026-12-16",
    "summary": "Radius aliases removed: the nine semantic tokens are gone (control, control-inner, selector, tag, tooltip, popover, card, dialog, pill) and every reference uses the primitive directly, with the Use column folded into each primitive row. Moon is renamed Neutral. Primitive colours run white, black, Conventional (brand, accent), Islamic Brand 2 (jade, gold), Neutral, error, success, warning, info; palettes are named and brand.mjs add takes --name. The Type styles table lists one row per size, line height and tracking, naming every style that shares it."
+  },
+  {
+   "version": "1.26.0",
+   "date": "2026-12-16",
+   "summary": "The first of the 2.1.0 foundations: two new templates and five new validated JSON catalogues. template-approvals: the maker and checker approval queue with status filters and counts, rows carrying reference, beneficiary, amount, maker, date and status, search, pagination and an empty state; the detail view at stage N of M with what remains in the corporate payment approval workflow, and approve or reject with a reason and a one-time code signature, including the reject confirmation and an Arabic right-to-left example. template-workflow-history: the stage timeline of one payment with actor, time, decision and comment at each step, who holds it now, what remains, a closed rejection and an Arabic example. New directory data, each checked by the build for shape, unique ids and markets that exist in the regional profiles: documents.json (8 document types), deposits.json (6 deposit products), limits.json (16 limit rows), personas.json (6 personas) and workflows.json (the corporate payment approval workflow with states, transitions, roles, stages and SLAs). 145 specifications: 122 components, 2 foundations and 21 templates."
   }
  ],
  "colorPalettes": {

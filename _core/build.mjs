@@ -754,6 +754,335 @@ const statesByMarket = {};
   warnings.push(`subdivisions checked: ${total} first-level subdivisions across ${Object.keys(statesByMarket).length} markets (${counts})`);
 }
 
+// ---------------------------------------------------------------- 3e. directory data
+// The catalogues a screen reads beside the billers and beneficiaries: documents, deposit products,
+// limits, personas and workflows. Each file is validated here for its fixed shape, unique ids, and
+// every market it names matching a profile in _core/regions. Sample figures live in the files and
+// each file's "note" says they are invented; bank wording is a bracketed slot.
+const DIRECTORY_DIR = '_core/directory';
+const DIRECTORY_SHAPE = 'atlas-directory/1';
+const DIRECTORY_CHANNELS = new Set(['branch', 'courier', 'online']);
+const DIRECTORY_FORMATS = new Set(['physical', 'pdf', 'both']);
+const DIRECTORY_ROLES = new Set(['customer', 'maker', 'checker', 'ops']);
+const isText = (v) => typeof v === 'string' && v.trim().length > 0;
+const isSlot = (v) => isText(v) && /^\[.+\]$/.test(v.trim());
+const isMarket = (c) => typeof c === 'string' && /^[A-Z]{2}$/.test(c) && Boolean(regions[c]);
+const isWhole = (n) => Number.isInteger(n) && n > 0;
+const shapeKeys = (obj, required, optional, where) => {
+  for (const k of required) if (!(k in obj)) fail(`${where} "${k}": missing.`);
+  for (const k of Object.keys(obj)) if (!required.includes(k) && !optional.includes(k)) fail(`${where} "${k}": unknown key. The shape is fixed in ${DIRECTORY_DIR}/README.md.`);
+};
+const readDirectory = (file) => {
+  const where = `${DIRECTORY_DIR}/${file}`;
+  let doc;
+  try {
+    doc = JSON.parse(read(where));
+  } catch (e) {
+    fail(`${where}: invalid JSON. ${e.message}`);
+    return null;
+  }
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    fail(`${where}: the file must hold one JSON object.`);
+    return null;
+  }
+  for (const k of ['$shape', 'kind', 'note']) if (!(k in doc)) fail(`${where} "${k}": missing.`);
+  if (doc.$shape !== DIRECTORY_SHAPE) fail(`${where} "$shape": must be "${DIRECTORY_SHAPE}".`);
+  if (!isText(doc.note)) fail(`${where} "note": required, saying the data is sample and what is invented.`);
+  return doc;
+};
+const marketList = (list, where, field, label) => {
+  if (!Array.isArray(list) || !list.length) {
+    fail(`${where} "${field}": must be a non-empty list of ${label}.`);
+    return;
+  }
+  const seen = new Set();
+  for (const m of list) {
+    if (!isMarket(m)) fail(`${where} "${field}": ${JSON.stringify(m)} has no market profile in ${REGION_DIR}/.`);
+    else if (seen.has(m)) fail(`${where} "${field}": ${m} is used twice.`);
+    seen.add(m);
+  }
+};
+const directoryCounts = [];
+{
+  const personaIds = new Set();
+  // documents.json
+  {
+    const doc = readDirectory('documents.json');
+    if (doc) {
+      const where = `${DIRECTORY_DIR}/documents.json`;
+      if (doc.kind !== 'documents') fail(`${where} "kind": must be "documents".`);
+      shapeKeys(doc, ['$shape', 'kind', 'note', 'documents'], [], where);
+      const list = doc.documents;
+      if (!Array.isArray(list) || !list.length) fail(`${where} "documents": must be a non-empty array.`);
+      else {
+        const ids = new Set();
+        for (const [i, d] of list.entries()) {
+          const w = `${where} "documents[${i}]"`;
+          if (!d || typeof d !== 'object' || Array.isArray(d)) {
+            fail(`${w}: must be an object.`);
+            continue;
+          }
+          shapeKeys(d, ['id', 'name', 'description', 'channels', 'fee', 'turnaround', 'format', 'markets'], [], w);
+          if (!isText(d.id)) fail(`${w} "id": missing.`);
+          else if (ids.has(d.id)) fail(`${w} "id": ${JSON.stringify(d.id)} is used twice.`);
+          else ids.add(d.id);
+          if (!isText(d.name)) fail(`${w} "name": missing.`);
+          if (!isText(d.description)) fail(`${w} "description": missing.`);
+          if (!Array.isArray(d.channels) || !d.channels.length) fail(`${w} "channels": must list at least one of ${[...DIRECTORY_CHANNELS].join(', ')}.`);
+          else {
+            const seen = new Set();
+            for (const c of d.channels) {
+              if (!DIRECTORY_CHANNELS.has(c)) fail(`${w} "channels": ${JSON.stringify(c)} is not branch, courier or online.`);
+              else if (seen.has(c)) fail(`${w} "channels": ${c} is used twice.`);
+              seen.add(c);
+            }
+          }
+          if (!isSlot(d.fee)) fail(`${w} "fee": must be a bracketed slot [...], the bank's fee wording.`);
+          if (!isSlot(d.turnaround)) fail(`${w} "turnaround": must be a bracketed slot [...], the bank's turnaround wording.`);
+          if (!DIRECTORY_FORMATS.has(d.format)) fail(`${w} "format": ${JSON.stringify(d.format)} is not physical, pdf or both.`);
+          marketList(d.markets, w, 'markets', 'market codes');
+        }
+        directoryCounts.push(`${list.length} documents`);
+      }
+    }
+  }
+  // deposits.json
+  {
+    const doc = readDirectory('deposits.json');
+    if (doc) {
+      const where = `${DIRECTORY_DIR}/deposits.json`;
+      if (doc.kind !== 'deposits') fail(`${where} "kind": must be "deposits".`);
+      shapeKeys(doc, ['$shape', 'kind', 'note', 'products'], [], where);
+      const list = doc.products;
+      if (!Array.isArray(list) || !list.length) fail(`${where} "products": must be a non-empty array.`);
+      else {
+        const ids = new Set();
+        for (const [i, p] of list.entries()) {
+          const w = `${where} "products[${i}]"`;
+          if (!p || typeof p !== 'object' || Array.isArray(p)) {
+            fail(`${w}: must be an object.`);
+            continue;
+          }
+          shapeKeys(p, ['id', 'name', 'market', 'currency', 'tenureOptions', 'indicativeRate', 'earlyWithdrawal'], [], w);
+          if (!isText(p.id)) fail(`${w} "id": missing.`);
+          else if (ids.has(p.id)) fail(`${w} "id": ${JSON.stringify(p.id)} is used twice.`);
+          else ids.add(p.id);
+          if (!isText(p.name)) fail(`${w} "name": missing.`);
+          if (!isMarket(p.market)) fail(`${w} "market": ${JSON.stringify(p.market)} has no market profile in ${REGION_DIR}/.`);
+          else if (p.currency !== regions[p.market].currency.code) fail(`${w} "currency": the ${p.market} profile says ${regions[p.market].currency.code}, not ${JSON.stringify(p.currency)}.`);
+          if (!Array.isArray(p.tenureOptions) || !p.tenureOptions.length) fail(`${w} "tenureOptions": must be a non-empty array.`);
+          else {
+            const optIds = new Set();
+            for (const [j, o] of p.tenureOptions.entries()) {
+              const ow = `${w} "tenureOptions[${j}]"`;
+              if (!o || typeof o !== 'object' || Array.isArray(o)) {
+                fail(`${ow}: must be an object.`);
+                continue;
+              }
+              shapeKeys(o, ['id', 'label', 'years', 'months', 'days'], [], ow);
+              if (!isText(o.id)) fail(`${ow} "id": missing.`);
+              else if (optIds.has(o.id)) fail(`${ow} "id": ${JSON.stringify(o.id)} is used twice in this product.`);
+              else optIds.add(o.id);
+              if (!isText(o.label)) fail(`${ow} "label": missing.`);
+              for (const k of ['years', 'months', 'days']) if (!Number.isInteger(o[k]) || o[k] < 0) fail(`${ow} "${k}": must be a whole number of 0 or more.`);
+              const total = (o.years || 0) * 365 + (o.months || 0) * 30 + (o.days || 0);
+              if (!(total > 0)) fail(`${ow}: the term must be longer than zero days.`);
+            }
+          }
+          if (!isSlot(p.indicativeRate)) fail(`${w} "indicativeRate": must be a bracketed slot [...], the bank's indicative rate wording.`);
+          if (!isSlot(p.earlyWithdrawal)) fail(`${w} "earlyWithdrawal": must be a bracketed slot [...], the bank's early-withdrawal wording.`);
+        }
+        directoryCounts.push(`${list.length} deposit products`);
+      }
+    }
+  }
+  // limits.json
+  {
+    const doc = readDirectory('limits.json');
+    if (doc) {
+      const where = `${DIRECTORY_DIR}/limits.json`;
+      if (doc.kind !== 'limits') fail(`${where} "kind": must be "limits".`);
+      shapeKeys(doc, ['$shape', 'kind', 'note', 'limits'], [], where);
+      const list = doc.limits;
+      if (!Array.isArray(list) || !list.length) fail(`${where} "limits": must be a non-empty array.`);
+      else {
+        const ids = new Set();
+        for (const [i, l] of list.entries()) {
+          const w = `${where} "limits[${i}]"`;
+          if (!l || typeof l !== 'object' || Array.isArray(l)) {
+            fail(`${w}: must be an object.`);
+            continue;
+          }
+          shapeKeys(l, ['id', 'market', 'segment', 'channel', 'currency', 'perTransaction', 'daily', 'channelCap'], [], w);
+          if (!isText(l.id)) fail(`${w} "id": missing.`);
+          else if (ids.has(l.id)) fail(`${w} "id": ${JSON.stringify(l.id)} is used twice.`);
+          else ids.add(l.id);
+          if (!isMarket(l.market)) {
+            fail(`${w} "market": ${JSON.stringify(l.market)} has no market profile in ${REGION_DIR}/.`);
+          } else {
+            const prof = regions[l.market];
+            if (!prof.segments.includes(l.segment)) fail(`${w} "segment": ${JSON.stringify(l.segment)} is not served in ${l.market} (${prof.segments.join(', ')}).`);
+            const rails = prof.rails.map((r) => r.code);
+            if (!rails.includes(l.channel) && !['branch', 'online', 'cheque'].includes(l.channel)) fail(`${w} "channel": ${JSON.stringify(l.channel)} is not a ${l.market} rail (${rails.join(', ')}) or branch, online, cheque.`);
+            if (l.currency !== prof.currency.code) fail(`${w} "currency": the ${l.market} profile says ${prof.currency.code}, not ${JSON.stringify(l.currency)}.`);
+          }
+          for (const k of ['perTransaction', 'daily', 'channelCap']) if (!isWhole(l[k])) fail(`${w} "${k}": must be a whole number above zero.`);
+          if (isWhole(l.perTransaction) && isWhole(l.daily) && l.perTransaction > l.daily) fail(`${w} "perTransaction": ${l.perTransaction} is above the daily limit ${l.daily}.`);
+          if (isWhole(l.daily) && isWhole(l.channelCap) && l.daily > l.channelCap) fail(`${w} "daily": ${l.daily} is above the channel cap ${l.channelCap}.`);
+        }
+        directoryCounts.push(`${list.length} limit rows`);
+      }
+    }
+  }
+  // personas.json
+  {
+    const doc = readDirectory('personas.json');
+    if (doc) {
+      const where = `${DIRECTORY_DIR}/personas.json`;
+      if (doc.kind !== 'personas') fail(`${where} "kind": must be "personas".`);
+      shapeKeys(doc, ['$shape', 'kind', 'note', 'personas'], [], where);
+      const list = doc.personas;
+      if (!Array.isArray(list) || !list.length) fail(`${where} "personas": must be a non-empty array.`);
+      else {
+        const ids = new Set();
+        for (const [i, p] of list.entries()) {
+          const w = `${where} "personas[${i}]"`;
+          if (!p || typeof p !== 'object' || Array.isArray(p)) {
+            fail(`${w}: must be an object.`);
+            continue;
+          }
+          shapeKeys(p, ['id', 'name', 'segment', 'role', 'description', 'can', 'markets'], [], w);
+          if (!isText(p.id)) fail(`${w} "id": missing.`);
+          else if (ids.has(p.id)) fail(`${w} "id": ${JSON.stringify(p.id)} is used twice.`);
+          else ids.add(p.id);
+          if (!isText(p.name)) fail(`${w} "name": missing.`);
+          if (!SEGMENTS.has(p.segment)) fail(`${w} "segment": ${JSON.stringify(p.segment)} is not a market segment (${[...SEGMENTS].join(', ')}).`);
+          if (!DIRECTORY_ROLES.has(p.role)) fail(`${w} "role": ${JSON.stringify(p.role)} is not customer, maker, checker or ops.`);
+          if (!isText(p.description)) fail(`${w} "description": missing.`);
+          if (!Array.isArray(p.can) || !p.can.length) fail(`${w} "can": must be a non-empty list of capabilities.`);
+          else {
+            const seen = new Set();
+            for (const c of p.can) {
+              if (!isText(c)) fail(`${w} "can": every entry must be a sentence fragment.`);
+              else if (seen.has(c)) fail(`${w} "can": ${JSON.stringify(c)} is used twice.`);
+              seen.add(c);
+            }
+          }
+          marketList(p.markets, w, 'markets', 'market codes');
+        }
+        for (const id of ['retail', 'sme', 'corporate', 'maker', 'checker', 'ops']) if (!ids.has(id)) fail(`${where}: the persona "${id}" is missing; the folder documents six.`);
+        for (const id of ids) personaIds.add(id);
+        directoryCounts.push(`${list.length} personas`);
+      }
+    }
+  }
+  // workflows.json
+  {
+    const doc = readDirectory('workflows.json');
+    if (doc) {
+      const where = `${DIRECTORY_DIR}/workflows.json`;
+      if (doc.kind !== 'workflows') fail(`${where} "kind": must be "workflows".`);
+      shapeKeys(doc, ['$shape', 'kind', 'note', 'workflows'], [], where);
+      const list = doc.workflows;
+      if (!Array.isArray(list) || !list.length) fail(`${where} "workflows": must be a non-empty array.`);
+      else {
+        const wfIds = new Set();
+        for (const [i, wf] of list.entries()) {
+          const w = `${where} "workflows[${i}]"`;
+          if (!wf || typeof wf !== 'object' || Array.isArray(wf)) {
+            fail(`${w}: must be an object.`);
+            continue;
+          }
+          shapeKeys(wf, ['id', 'name', 'description', 'markets', 'roles', 'states', 'stages', 'transitions', 'slaWording'], [], w);
+          if (!isText(wf.id)) fail(`${w} "id": missing.`);
+          else if (wfIds.has(wf.id)) fail(`${w} "id": ${JSON.stringify(wf.id)} is used twice.`);
+          else wfIds.add(wf.id);
+          if (!isText(wf.name)) fail(`${w} "name": missing.`);
+          if (!isText(wf.description)) fail(`${w} "description": missing.`);
+          marketList(wf.markets, w, 'markets', 'market codes');
+          const roles = new Set();
+          if (!Array.isArray(wf.roles) || !wf.roles.length) fail(`${w} "roles": must be a non-empty array of persona ids.`);
+          else {
+            for (const r of wf.roles) {
+              if (!isText(r)) fail(`${w} "roles": every role must be a persona id.`);
+              else if (roles.has(r)) fail(`${w} "roles": ${r} is used twice.`);
+              else if (personaIds.size && !personaIds.has(r)) fail(`${w} "roles": ${JSON.stringify(r)} is not a persona in personas.json.`);
+              roles.add(r);
+            }
+          }
+          const stateIds = new Set();
+          let anyTerminal = false;
+          if (!Array.isArray(wf.states) || !wf.states.length) fail(`${w} "states": must be a non-empty array.`);
+          else {
+            for (const [j, s] of wf.states.entries()) {
+              const sw = `${w} "states[${j}]"`;
+              if (!s || typeof s !== 'object' || Array.isArray(s)) {
+                fail(`${sw}: must be an object.`);
+                continue;
+              }
+              shapeKeys(s, ['id', 'name', 'terminal'], [], sw);
+              if (!isText(s.id)) fail(`${sw} "id": missing.`);
+              else if (stateIds.has(s.id)) fail(`${sw} "id": ${JSON.stringify(s.id)} is used twice.`);
+              else stateIds.add(s.id);
+              if (!isText(s.name)) fail(`${sw} "name": missing.`);
+              if (typeof s.terminal !== 'boolean') fail(`${sw} "terminal": must be true or false.`);
+              if (s.terminal === true) anyTerminal = true;
+            }
+            if (!anyTerminal) fail(`${w} "states": needs at least one terminal state.`);
+          }
+          if (!Array.isArray(wf.stages) || !wf.stages.length) fail(`${w} "stages": must be a non-empty array.`);
+          else {
+            const stageIds = new Set();
+            const orders = new Set();
+            for (const [j, s] of wf.stages.entries()) {
+              const sw = `${w} "stages[${j}]"`;
+              if (!s || typeof s !== 'object' || Array.isArray(s)) {
+                fail(`${sw}: must be an object.`);
+                continue;
+              }
+              shapeKeys(s, ['id', 'order', 'name', 'role', 'slaHours'], [], sw);
+              if (!isText(s.id)) fail(`${sw} "id": missing.`);
+              else if (stageIds.has(s.id)) fail(`${sw} "id": ${JSON.stringify(s.id)} is used twice.`);
+              else stageIds.add(s.id);
+              if (!Number.isInteger(s.order) || s.order < 1) fail(`${sw} "order": must be a whole number from 1.`);
+              else if (orders.has(s.order)) fail(`${sw} "order": ${s.order} is used twice.`);
+              else orders.add(s.order);
+              if (!isText(s.name)) fail(`${sw} "name": missing.`);
+              if (!roles.has(s.role)) fail(`${sw} "role": ${JSON.stringify(s.role)} is not in the workflow roles.`);
+              if (!isWhole(s.slaHours)) fail(`${sw} "slaHours": must be a whole number of hours above zero.`);
+            }
+            for (let n = 1; n <= wf.stages.length; n += 1) if (!orders.has(n)) fail(`${w} "stages": stage order ${n} is missing; orders run 1..${wf.stages.length}.`);
+          }
+          if (!Array.isArray(wf.transitions) || !wf.transitions.length) fail(`${w} "transitions": must be a non-empty array.`);
+          else {
+            const trIds = new Set();
+            for (const [j, t] of wf.transitions.entries()) {
+              const tw = `${w} "transitions[${j}]"`;
+              if (!t || typeof t !== 'object' || Array.isArray(t)) {
+                fail(`${tw}: must be an object.`);
+                continue;
+              }
+              shapeKeys(t, ['id', 'from', 'to', 'action', 'roles', 'slaHours'], [], tw);
+              if (!isText(t.id)) fail(`${tw} "id": missing.`);
+              else if (trIds.has(t.id)) fail(`${tw} "id": ${JSON.stringify(t.id)} is used twice.`);
+              else trIds.add(t.id);
+              if (!stateIds.has(t.from)) fail(`${tw} "from": ${JSON.stringify(t.from)} is not a state.`);
+              if (!stateIds.has(t.to)) fail(`${tw} "to": ${JSON.stringify(t.to)} is not a state.`);
+              if (!isText(t.action)) fail(`${tw} "action": missing.`);
+              if (!Array.isArray(t.roles) || !t.roles.length) fail(`${tw} "roles": must list at least one workflow role.`);
+              else for (const r of t.roles) if (!roles.has(r)) fail(`${tw} "roles": ${JSON.stringify(r)} is not in the workflow roles.`);
+              if (!isWhole(t.slaHours)) fail(`${tw} "slaHours": must be a whole number of hours above zero.`);
+            }
+          }
+          if (!isSlot(wf.slaWording)) fail(`${w} "slaWording": must be a bracketed slot [...], the bank's SLA wording.`);
+        }
+        directoryCounts.push(`${list.length} workflows`);
+      }
+    }
+  }
+  if (directoryCounts.length) warnings.push(`directory data checked: ${directoryCounts.join(', ')}`);
+}
+
 // ---------------------------------------------------------------- 4. brands
 const brandNames = Object.keys(BRANDS).map(K).filter((k) => !k.startsWith('$') && !k.startsWith('_'));
 const brandOverrides = {}; // name -> Map(cssVar -> raw value)

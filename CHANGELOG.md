@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.26.0 — 16 Dec 2026
+
+The first of the 2.1.0 foundations: two new templates and five new validated JSON catalogues. template-approvals: the maker and checker approval queue with status filters and counts, rows carrying reference, beneficiary, amount, maker, date and status, search, pagination and an empty state; the detail view at stage N of M with what remains in the corporate payment approval workflow, and approve or reject with a reason and a one-time code signature, including the reject confirmation and an Arabic right-to-left example. template-workflow-history: the stage timeline of one payment with actor, time, decision and comment at each step, who holds it now, what remains, a closed rejection and an Arabic example. New directory data, each checked by the build for shape, unique ids and markets that exist in the regional profiles: documents.json (8 document types), deposits.json (6 deposit products), limits.json (16 limit rows), personas.json (6 personas) and workflows.json (the corporate payment approval workflow with states, transitions, roles, stages and SLAs). 145 specifications: 122 components, 2 foundations and 21 templates.
+
 ## 1.25.0 — 16 Dec 2026
 
 Radius aliases removed: the nine semantic tokens are gone (control, control-inner, selector, tag, tooltip, popover, card, dialog, pill) and every reference uses the primitive directly, with the Use column folded into each primitive row. Moon is renamed Neutral. Primitive colours run white, black, Conventional (brand, accent), Islamic Brand 2 (jade, gold), Neutral, error, success, warning, info; palettes are named and brand.mjs add takes --name. The Type styles table lists one row per size, line height and tracking, naming every style that shares it.
