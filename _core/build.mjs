@@ -111,7 +111,7 @@ function collect(node, trail, layer, file) {
     const where = `${file} ${id}`;
     if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
     if (t.status && t.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "beta" or omit it.`);
-    if (t.layer === 'primitive' && !String(t.description).trim()) fail(`${where}: $description is required; say when a designer should use this primitive, not only its value.`);
+    if (!String(t.description).trim()) fail(`${where}: $description is required; say when a designer should use this token, not only its value.`);
     if (typeof t.value !== 'string') fail(`${where}: $value must be a string.`);
     const expectVar = `--atlas-${p.join('-')}`;
     if (t.cssVar !== expectVar) fail(`${where}: $extensions.atlas.cssVar must be ${expectVar}.`);
@@ -1270,6 +1270,7 @@ D.registry.counts = {
   primitiveTokens: tokens.filter((t) => t.layer === 'primitive').length,
   betaPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'beta').length,
   semanticTokens: tokens.filter((t) => t.layer === 'semantic').length,
+  betaSemanticTokens: tokens.filter((t) => t.layer === 'semantic' && t.status === 'beta').length,
 };
 {
   const c = D.registry.counts;
@@ -1483,8 +1484,9 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
-console.log(`Atlas Designs ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+console.log(`Atlas Designs ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
 if (c.betaPrimitiveTokens) console.log(`beta primitive tokens: ${c.betaPrimitiveTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
+if (c.betaSemanticTokens) console.log(`beta semantic tokens: ${c.betaSemanticTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}` : CHECK ? 'Checked: everything is up to date.' : 'Everything was already up to date.');
 if (errors.length) { console.log(`${errors.length} error(s).${pending.length ? ' Nothing was written; fix them and run again.' : ''}`); process.exit(1); }
 
@@ -1791,7 +1793,7 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
   };
   S.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.cssVar.split('-')[4]))];
-    return `Light and dark values are shown with the primitive each one points at in brackets. Chart and code colours have fixed values. The build checks every text and UI pair in light and dark (see Accessibility).
+    return `Light and dark values are shown with the primitive each one points at in brackets. Chart and code colours have fixed values. Rows marked Beta in the Status column are documented roles not yet inherited by a component. The build checks every text and UI pair in light and dark (see Accessibility).
 
 ${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}`;
   };
@@ -2098,7 +2100,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const DOCS = [
     ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules'].map(sec)],
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
-    ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md).', fids.map(sec)],
+    ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];

@@ -213,7 +213,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-50",
    "l": "primitive",
    "t": "color",
-   "d": "Lightest accent wash. Beta: only the atlas-bg-accent-subtle utility consumes it; no component inherits it yet.",
+   "d": "Lightest accent wash. Beta: consumed only by the utility-only bg.accent-subtle role; no component inherits it yet.",
    "m": {
     "base": [
      "",
@@ -239,7 +239,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-200",
    "l": "primitive",
    "t": "color",
-   "d": "Accent active tint. Beta: referenced only by the unused color.accent.bg-active role.",
+   "d": "Accent active tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
@@ -276,7 +276,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-500",
    "l": "primitive",
    "t": "color",
-   "d": "Mid accent fill. Beta: referenced only by the unused color.bg.accent-medium role.",
+   "d": "Mid accent fill. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
    "m": {
     "base": [
      "",
@@ -510,7 +510,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-200",
    "l": "primitive",
    "t": "color",
-   "d": "Islamic brand accent step 200. Beta: maps over Accent 200, referenced only by the unused accent active role.",
+   "d": "Islamic brand accent step 200. Beta: maps over Accent 200, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
@@ -547,7 +547,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-gold-500",
    "l": "primitive",
    "t": "color",
-   "d": "Islamic brand accent step 500. Beta: maps over Accent 500, referenced only by the unused accent-medium role.",
+   "d": "Islamic brand accent step 500. Beta: maps over Accent 500, which no semantic role consumes yet.",
    "m": {
     "base": [
      "",
@@ -693,7 +693,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-neutral-500",
    "l": "primitive",
    "t": "color",
-   "d": "Neutral ramp mid-grey. Beta: referenced only by the unused color.dataviz.neutral role.",
+   "d": "Neutral ramp mid-grey. Beta: referenced only by the beta color.dataviz.neutral role.",
    "m": {
     "base": [
      "",
@@ -874,7 +874,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-error-800",
    "l": "primitive",
    "t": "color",
-   "d": "Deep error shade. Beta: referenced only by unused danger-ghost active and dataviz diverging roles.",
+   "d": "Deep error shade. Beta: referenced only by the beta dataviz diverging role.",
    "m": {
     "base": [
      "",
@@ -1033,7 +1033,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-warning-300",
    "l": "primitive",
    "t": "color",
-   "d": "Warning border shade. Beta: referenced only by the unused color.status.warning.border role.",
+   "d": "Warning border shade. Beta: referenced only by the beta color.status.warning.border role.",
    "m": {
     "base": [
      "",
@@ -1143,7 +1143,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-300",
    "l": "primitive",
    "t": "color",
-   "d": "Info border and dataviz mid-step. Beta: referenced only by unused info border and dataviz roles.",
+   "d": "Info border and dataviz mid-step. Beta: referenced only by beta status.info.border and dataviz roles.",
    "m": {
     "base": [
      "",
@@ -1168,7 +1168,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-500",
    "l": "primitive",
    "t": "color",
-   "d": "Info mid-step. Beta: referenced only by unused dataviz diverging and sequential roles.",
+   "d": "Info mid-step. Beta: referenced only by the beta dataviz diverging and sequential roles.",
    "m": {
     "base": [
      "",
@@ -1205,7 +1205,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-info-800",
    "l": "primitive",
    "t": "color",
-   "d": "Deep info shade. Beta: referenced only by unused dataviz diverging and sequential roles.",
+   "d": "Deep info shade. Beta: referenced only by the beta dataviz diverging and sequential roles.",
    "m": {
     "base": [
      "",
@@ -2168,7 +2168,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-focus-ring-offset",
    "l": "semantic",
    "t": "dimension",
-   "d": "Gap between element and focus ring (2px). Used by affix, amount, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list.",
+   "d": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, amount, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list.",
    "m": {
     "base": [
      "",
@@ -2180,7 +2180,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-layout-sticky-offset",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height of fixed or sticky bars at the block start. JS may override it on the root; use it for scroll-padding-block-start and scroll-margin-block-start so focus is never obscured (WCAG 2.4.11). Used by navbar and skip-link.",
+   "d": "Block-start height of fixed or sticky bars; JS updates it on the root, and scrolling code uses it for scroll-padding and scroll-margin so anchored targets are never hidden. Used by navbar and skip-link.",
    "m": {
     "base": [
      "",
@@ -2192,7 +2192,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-canvas",
    "l": "semantic",
    "t": "color",
-   "d": "Page background.",
+   "d": "Page background behind all surfaces; use on the body and full-page wrappers, never on cards or fields.",
    "m": {
     "theme:light": [
      "",
@@ -2208,7 +2208,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-surface",
    "l": "semantic",
    "t": "color",
-   "d": "Default card, panel, input surface.",
+   "d": "Default card, panel and field surface; the base layer for content placed on the page.",
    "m": {
     "theme:light": [
      "",
@@ -2224,7 +2224,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-surface-raised",
    "l": "semantic",
    "t": "color",
-   "d": "Popovers, menus, dialogs.",
+   "d": "Raised layer above surface: popovers, menus, select lists, dialogs and toasts.",
    "m": {
     "theme:light": [
      "",
@@ -2240,7 +2240,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-surface-sunken",
    "l": "semantic",
    "t": "color",
-   "d": "Wells, table headers, code blocks.",
+   "d": "Recessed surface: wells, table headers, code blocks and skeleton placeholders.",
    "m": {
     "theme:light": [
      "",
@@ -2256,7 +2256,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Tooltips, snackbars.",
+   "d": "Inverse surface for tooltips, snackbars and inverse sections; text on it uses text.inverse.",
    "m": {
     "theme:light": [
      "",
@@ -2272,7 +2272,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-brand-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft brand wash.",
+   "d": "Soft brand wash for badges, tags, avatars and selected brand surfaces.",
    "m": {
     "theme:light": [
      "",
@@ -2288,7 +2288,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-accent-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft accent wash.",
+   "d": "Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -2298,13 +2298,14 @@ window.ATLAS_DATA = {
      "",
      "color.accent.900"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-bg-nav",
    "l": "semantic",
    "t": "color",
-   "d": "Navigation bar, tab bar, dark brand surfaces.",
+   "d": "Navigation bar, tab bar and other dark brand surfaces; text on it uses text.on-nav.",
    "m": {
     "theme:light": [
      "",
@@ -2320,7 +2321,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "Neutral hover wash.",
+   "d": "Neutral hover wash for rows, list items and interactive surfaces.",
    "m": {
     "theme:light": [
      "",
@@ -2336,7 +2337,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "Neutral pressed wash.",
+   "d": "Neutral pressed wash for interactive surfaces while active.",
    "m": {
     "theme:light": [
      "",
@@ -2352,7 +2353,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-selected",
    "l": "semantic",
    "t": "color",
-   "d": "Selected row, item.",
+   "d": "Selected row, item or option background; pair with border.selected or a check mark so selection is not colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -2368,7 +2369,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-disabled",
    "l": "semantic",
    "t": "color",
-   "d": "Disabled control background.",
+   "d": "Disabled control background; pair with text.disabled and a non-colour cue.",
    "m": {
     "theme:light": [
      "",
@@ -2384,7 +2385,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-scrim",
    "l": "semantic",
    "t": "color",
-   "d": "Modal backdrop.",
+   "d": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind.",
    "m": {
     "theme:light": [
      "",
@@ -2393,22 +2394,6 @@ window.ATLAS_DATA = {
     "theme:dark": [
      "",
      ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-bg-brand",
-   "l": "semantic",
-   "t": "color",
-   "d": "Solid brand fill that is not a button: indicators, avatars, progress.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.brand.700"
-    ],
-    "theme:dark": [
-     "",
-     "color.brand.300"
     ]
    }
   },
@@ -2416,7 +2401,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-brand-muted",
    "l": "semantic",
    "t": "color",
-   "d": "Quietest brand wash. In dark it equals bg.brand-subtle.",
+   "d": "Quietest brand wash for emphasised table columns and notification rows.",
    "m": {
     "theme:light": [
      "",
@@ -2429,26 +2414,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-bg-surface-strong",
-   "l": "semantic",
-   "t": "color",
-   "d": "Third neutral surface level: segmented tracks, chips, inactive tabs.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.100"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.800"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-bg-inverse-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Second inverse surface, for hover or a raised region inside bg.inverse.",
+   "d": "Second inverse surface inside bg.inverse for hover or a raised region.",
    "m": {
     "theme:light": [
      "",
@@ -2464,7 +2433,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-nav-hover",
    "l": "semantic",
    "t": "color",
-   "d": "Hover on bg.nav.",
+   "d": "Hover background for an item on bg.nav.",
    "m": {
     "theme:light": [
      "",
@@ -2480,7 +2449,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-nav-selected",
    "l": "semantic",
    "t": "color",
-   "d": "Selected item on bg.nav.",
+   "d": "Selected item background on bg.nav.",
    "m": {
     "theme:light": [
      "",
@@ -2489,54 +2458,6 @@ window.ATLAS_DATA = {
     "theme:dark": [
      "",
      "color.accent.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-bg-accent-medium",
-   "l": "semantic",
-   "t": "color",
-   "d": "Mid brand fill for charts, progress and illustration. No text on it.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.500"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.500"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-bg-selected-hover",
-   "l": "semantic",
-   "t": "color",
-   "d": "Hover on a selected row or item.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.brand.200"
-    ],
-    "theme:dark": [
-     "",
-     "color.brand.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-bg-input",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text field and select background. A brand can tint it without touching bg.surface.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1000"
     ]
    }
   },
@@ -2544,7 +2465,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-input-readonly",
    "l": "semantic",
    "t": "color",
-   "d": "Read-only field background.",
+   "d": "Read-only field background; use instead of bg.surface when a field cannot be edited.",
    "m": {
     "theme:light": [
      "",
@@ -2560,7 +2481,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-skeleton",
    "l": "semantic",
    "t": "color",
-   "d": "Skeleton placeholder base. Decorative.",
+   "d": "Skeleton placeholder base block while content loads; decorative and hidden from assistive technology.",
    "m": {
     "theme:light": [
      "",
@@ -2576,7 +2497,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-skeleton-shimmer",
    "l": "semantic",
    "t": "color",
-   "d": "Skeleton shimmer highlight. Decorative.",
+   "d": "Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion.",
    "m": {
     "theme:light": [
      "",
@@ -2592,7 +2513,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-highlight",
    "l": "semantic",
    "t": "color",
-   "d": "Mark or search match.",
+   "d": "Mark and search-match highlight background; text on it uses text.on-highlight.",
    "m": {
     "theme:light": [
      "",
@@ -2605,42 +2526,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-bg-highlight-active",
-   "l": "semantic",
-   "t": "color",
-   "d": "The current search match.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.warning.400"
-    ],
-    "theme:dark": [
-     "",
-     "color.warning.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-bg-scrim-subtle",
-   "l": "semantic",
-   "t": "color",
-   "d": "Lighter backdrop for non-modal layers (side panels). Neutral 950 at 32%, black at 50%.",
-   "m": {
-    "theme:light": [
-     "",
-     ""
-    ],
-    "theme:dark": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-text-primary",
    "l": "semantic",
    "t": "color",
-   "d": "Body and headings.",
+   "d": "Body text, headings and primary labels on surfaces and canvas.",
    "m": {
     "theme:light": [
      "",
@@ -2656,7 +2545,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-secondary",
    "l": "semantic",
    "t": "color",
-   "d": "Supporting text.",
+   "d": "Supporting text, descriptions, captions and labels beside primary text.",
    "m": {
     "theme:light": [
      "",
@@ -2672,7 +2561,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-tertiary",
    "l": "semantic",
    "t": "color",
-   "d": "Hints, meta. Still AA.",
+   "d": "Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface.",
    "m": {
     "theme:light": [
      "",
@@ -2688,7 +2577,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-placeholder",
    "l": "semantic",
    "t": "color",
-   "d": "Input placeholder. Meets AA contrast.",
+   "d": "Placeholder text inside empty inputs; meets 4.5:1 on input surfaces.",
    "m": {
     "theme:light": [
      "",
@@ -2704,7 +2593,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-disabled",
    "l": "semantic",
    "t": "color",
-   "d": "Disabled text. Exempt from contrast rules.",
+   "d": "Disabled text and labels; exempt from contrast minimums but keep the disabled styling.",
    "m": {
     "theme:light": [
      "",
@@ -2720,7 +2609,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Text on bg.inverse.",
+   "d": "Primary text on bg.inverse, such as tooltips, snackbars and inverse sections.",
    "m": {
     "theme:light": [
      "",
@@ -2736,7 +2625,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-on-nav",
    "l": "semantic",
    "t": "color",
-   "d": "Text on bg.nav.",
+   "d": "Primary text and icons on bg.nav.",
    "m": {
     "theme:light": [
      "",
@@ -2752,7 +2641,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-on-nav-muted",
    "l": "semantic",
    "t": "color",
-   "d": "Secondary text on bg.nav.",
+   "d": "Secondary text and icons on bg.nav, such as inactive navigation items.",
    "m": {
     "theme:light": [
      "",
@@ -2768,7 +2657,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-link",
    "l": "semantic",
    "t": "color",
-   "d": "Inline link. Brand 800 keeps 4.5:1 on tinted and sunken surfaces.",
+   "d": "Inline links and link-styled buttons on surfaces; keep the underline so colour is not the only cue.",
    "m": {
     "theme:light": [
      "",
@@ -2784,7 +2673,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-link-hover",
    "l": "semantic",
    "t": "color",
-   "d": "Inline link hover.",
+   "d": "Hover state of inline links.",
    "m": {
     "theme:light": [
      "",
@@ -2800,7 +2689,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-brand",
    "l": "semantic",
    "t": "color",
-   "d": "Brand-coloured text on surfaces.",
+   "d": "Brand-coloured text on surfaces when it is not a link, such as a checked option mark.",
    "m": {
     "theme:light": [
      "",
@@ -2816,7 +2705,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-accent",
    "l": "semantic",
    "t": "color",
-   "d": "Accent-coloured text on surfaces.",
+   "d": "Accent-coloured text on surfaces for accent emphasis.",
    "m": {
     "theme:light": [
      "",
@@ -2829,106 +2718,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-text-on-brand",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on bg.brand.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-accent",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on accent.bg (same value as accent.on).",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-danger",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on status.danger.solid-bg and action.danger.bg.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-success",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on status.success.solid-bg.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-warning",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on status.warning.solid-bg.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.950"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-info",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on status.info.solid-bg.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-text-on-highlight",
    "l": "semantic",
    "t": "color",
-   "d": "Text on bg.highlight and bg.highlight-active.",
+   "d": "Text on bg.highlight and bg.highlight-active, keeping 4.5:1 contrast.",
    "m": {
     "theme:light": [
      "",
@@ -2944,7 +2737,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-inverse-secondary",
    "l": "semantic",
    "t": "color",
-   "d": "Supporting text on bg.inverse.",
+   "d": "Supporting text on bg.inverse and inverse sections.",
    "m": {
     "theme:light": [
      "",
@@ -2957,74 +2750,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-text-inverse-tertiary",
-   "l": "semantic",
-   "t": "color",
-   "d": "Hints and meta on bg.inverse. Still AA.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.300"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-inverse-disabled",
-   "l": "semantic",
-   "t": "color",
-   "d": "Disabled text on bg.inverse. Exempt from contrast rules.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.600"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.400"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-on-nav-accent",
-   "l": "semantic",
-   "t": "color",
-   "d": "Emphasised text on bg.nav (active section, counts).",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.300"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-link-visited",
-   "l": "semantic",
-   "t": "color",
-   "d": "Visited link.",
-   "m": {
-    "theme:light": [
-     "",
-     ""
-    ],
-    "theme:dark": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-text-link-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Link on bg.inverse (snackbar action).",
+   "d": "Links on bg.inverse and inverse sections.",
    "m": {
     "theme:light": [
      "",
@@ -3040,7 +2769,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-text-required",
    "l": "semantic",
    "t": "color",
-   "d": "Required-field marker. Do not rely on colour alone: pair with the word or an asterisk.",
+   "d": "Required-field marker text; pair with the word required or an asterisk, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -3053,42 +2782,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-text-static-dark",
-   "l": "semantic",
-   "t": "color",
-   "d": "Always dark, in every theme. Only for text on a surface that is always light, such as a photo overlay.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.1050"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-text-static-light",
-   "l": "semantic",
-   "t": "color",
-   "d": "Always white, in every theme. Only for text on a surface that is always dark.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.white"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-border-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Hairline dividers.",
+   "d": "Hairline dividers inside components, such as table row lines and section separators.",
    "m": {
     "theme:light": [
      "",
@@ -3104,7 +2801,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-default",
    "l": "semantic",
    "t": "color",
-   "d": "Cards, separators.",
+   "d": "Default card, panel and control border; the standard 1px outline on surfaces.",
    "m": {
     "theme:light": [
      "",
@@ -3120,7 +2817,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-strong",
    "l": "semantic",
    "t": "color",
-   "d": "Emphasised borders and control hover.",
+   "d": "Emphasised borders, control hover outlines and table header rules.",
    "m": {
     "theme:light": [
      "",
@@ -3136,7 +2833,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-input",
    "l": "semantic",
    "t": "color",
-   "d": "Form control outline. 3:1 on surface, canvas, sunken and hover washes.",
+   "d": "Form control outline; meets 3:1 against surface, canvas, sunken and hover washes.",
    "m": {
     "theme:light": [
      "",
@@ -3152,7 +2849,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-focus",
    "l": "semantic",
    "t": "color",
-   "d": "Focus ring colour.",
+   "d": "Focus ring colour for controls on light and dark surfaces; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -3168,7 +2865,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-focus-on-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Focus ring on an inverse surface in both themes.",
+   "d": "Focus ring on inverse surfaces in both themes; use on inverse buttons and links.",
    "m": {
     "theme:light": [
      "",
@@ -3184,7 +2881,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-focus-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Focus ring on the dark navigation surface (bg.nav).",
+   "d": "Focus ring on the dark navigation surface bg.nav.",
    "m": {
     "theme:light": [
      "",
@@ -3193,38 +2890,6 @@ window.ATLAS_DATA = {
     "theme:dark": [
      "",
      "color.brand.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-border-muted",
-   "l": "semantic",
-   "t": "color",
-   "d": "Faintest hairline. Decorative only: never the only cue for a boundary.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.50"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.900"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-border-disabled",
-   "l": "semantic",
-   "t": "color",
-   "d": "Disabled control outline. Exempt from contrast rules.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.200"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.700"
     ]
    }
   },
@@ -3232,7 +2897,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-danger",
    "l": "semantic",
    "t": "color",
-   "d": "Invalid field outline. 3:1.",
+   "d": "Invalid field or validation outline; pair with an error message, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -3245,26 +2910,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-border-accent",
-   "l": "semantic",
-   "t": "color",
-   "d": "Accent outline. 3:1.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.600"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.300"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-border-brand",
    "l": "semantic",
    "t": "color",
-   "d": "Brand outline, tab indicator. 3:1.",
+   "d": "Brand accent rule such as the quote marker bar; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -3280,7 +2929,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-selected",
    "l": "semantic",
    "t": "color",
-   "d": "Selected card or option outline. 3:1.",
+   "d": "Selected card or option outline; pair with a check mark or selected surface.",
    "m": {
     "theme:light": [
      "",
@@ -3296,7 +2945,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-inverse",
    "l": "semantic",
    "t": "color",
-   "d": "Border on bg.inverse.",
+   "d": "Border on inverse surfaces, such as an outlined inverse button.",
    "m": {
     "theme:light": [
      "",
@@ -3312,7 +2961,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-border-inverse-muted",
    "l": "semantic",
    "t": "color",
-   "d": "Divider on bg.inverse.",
+   "d": "Divider on inverse surfaces such as inverse sections.",
    "m": {
     "theme:light": [
      "",
@@ -3325,42 +2974,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-border-static-dark",
-   "l": "semantic",
-   "t": "color",
-   "d": "Always dark. Only on always-light surfaces.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.1050"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-border-static-light",
-   "l": "semantic",
-   "t": "color",
-   "d": "Always white. Only on always-dark surfaces.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.white"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-action-primary-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Primary button.",
+   "d": "Primary action fill and active control emphasis, including primary buttons, progress, sliders and checked controls.",
    "m": {
     "theme:light": [
      "",
@@ -3376,7 +2993,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-primary-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover state of primary action fills and active controls.",
    "m": {
     "theme:light": [
      "",
@@ -3392,7 +3009,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-primary-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed state of primary action fills and active controls.",
    "m": {
     "theme:light": [
      "",
@@ -3408,7 +3025,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-primary-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on primary.",
+   "d": "Text and icons on primary action fills; meets 4.5:1 in both themes.",
    "m": {
     "theme:light": [
      "",
@@ -3424,7 +3041,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-secondary-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Secondary (tonal) button.",
+   "d": "Secondary tonal button fill for a quieter action beside a primary one.",
    "m": {
     "theme:light": [
      "",
@@ -3440,7 +3057,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-secondary-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover state of the secondary tonal button fill.",
    "m": {
     "theme:light": [
      "",
@@ -3456,7 +3073,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-secondary-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed state of the secondary tonal button fill.",
    "m": {
     "theme:light": [
      "",
@@ -3472,7 +3089,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-secondary-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Text and icons on the secondary tonal button.",
    "m": {
     "theme:light": [
      "",
@@ -3488,7 +3105,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-secondary-border",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Border of the secondary tonal button.",
    "m": {
     "theme:light": [
      "",
@@ -3504,7 +3121,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-ghost-text",
    "l": "semantic",
    "t": "color",
-   "d": "Ghost / text button.",
+   "d": "Text and icons of a ghost or text button on a neutral surface.",
    "m": {
     "theme:light": [
      "",
@@ -3520,7 +3137,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-ghost-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover background of a ghost or text button.",
    "m": {
     "theme:light": [
      "",
@@ -3536,7 +3153,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-ghost-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed background of a ghost or text button.",
    "m": {
     "theme:light": [
      "",
@@ -3552,7 +3169,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Destructive button.",
+   "d": "Destructive action fill for delete and irreversible buttons.",
    "m": {
     "theme:light": [
      "",
@@ -3568,7 +3185,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover state of a destructive action fill.",
    "m": {
     "theme:light": [
      "",
@@ -3584,7 +3201,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed state of a destructive action fill.",
    "m": {
     "theme:light": [
      "",
@@ -3600,7 +3217,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Text and icons on destructive action fills; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -3613,122 +3230,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-action-disabled-bg",
-   "l": "semantic",
-   "t": "color",
-   "d": "Disabled filled control.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.200"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-disabled-text",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on action.disabled.bg. Exempt from contrast rules.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.600"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.400"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-neutral-bg",
-   "l": "semantic",
-   "t": "color",
-   "d": "Neutral (outline) button.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1000"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-neutral-bg-hover",
-   "l": "semantic",
-   "t": "color",
-   "d": "Neutral button hover.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.50"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-neutral-bg-active",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.100"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-neutral-text",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.950"
-    ],
-    "theme:dark": [
-     "",
-     "color.white"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-action-neutral-border",
-   "l": "semantic",
-   "t": "color",
-   "d": "Neutral button outline. 3:1.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.600"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.300"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-action-inverse-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid button on an inverse surface.",
+   "d": "Solid button fill on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3744,7 +3249,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover state of a solid button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3760,7 +3265,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed state of a solid button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3776,7 +3281,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on the inverse button.",
+   "d": "Text and icons on a solid inverse button.",
    "m": {
     "theme:light": [
      "",
@@ -3792,7 +3297,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-ghost-text",
    "l": "semantic",
    "t": "color",
-   "d": "Ghost / text button on an inverse surface.",
+   "d": "Text and icons of a ghost button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3808,7 +3313,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-ghost-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover background of a ghost button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3824,7 +3329,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-ghost-bg-active",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Pressed background of a ghost button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3840,7 +3345,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-disabled-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Disabled button on an inverse surface.",
+   "d": "Disabled fill of a solid button on an inverse surface.",
    "m": {
     "theme:light": [
      "",
@@ -3856,7 +3361,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-inverse-disabled-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button.",
+   "d": "Disabled text and icons on inverse buttons and inverse ghost buttons.",
    "m": {
     "theme:light": [
      "",
@@ -3872,7 +3377,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-ghost-text",
    "l": "semantic",
    "t": "color",
-   "d": "Destructive ghost button.",
+   "d": "Destructive text action on a neutral surface, such as a danger menu item.",
    "m": {
     "theme:light": [
      "",
@@ -3888,7 +3393,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-action-danger-ghost-bg-hover",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Hover background of a destructive ghost action or danger menu item.",
    "m": {
     "theme:light": [
      "",
@@ -3901,26 +3406,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-action-danger-ghost-bg-active",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.error.200"
-    ],
-    "theme:dark": [
-     "",
-     "color.error.800"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-accent-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid accent fill.",
+   "d": "Solid accent fill for accent emphasis, currently the accent floating action button.",
    "m": {
     "theme:light": [
      "",
@@ -3936,7 +3425,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-accent-on",
    "l": "semantic",
    "t": "color",
-   "d": "Text on accent.bg.",
+   "d": "Text and icons on accent.bg; meets 4.5:1 in both themes.",
    "m": {
     "theme:light": [
      "",
@@ -3949,42 +3438,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-bg-hover",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.700"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-accent-bg-active",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.800"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.200"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-status-success-bg",
    "l": "semantic",
    "t": "color",
-   "d": "success message background.",
+   "d": "Success background wash for a success alert, badge, tag or toast.",
    "m": {
     "theme:light": [
      "",
@@ -4000,7 +3457,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-success-border",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Success outline for completed or verified states and items.",
    "m": {
     "theme:light": [
      "",
@@ -4016,7 +3473,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-success-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on status.success.bg.",
+   "d": "Text on status.success.bg and in success messages; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4032,7 +3489,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-success-icon",
    "l": "semantic",
    "t": "color",
-   "d": "Icon on surface or subtle bg. 3:1.",
+   "d": "Success icon, meter fill and progress tone on surfaces and subtle success backgrounds; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -4048,7 +3505,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-success-solid-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid fill (badge, banner).",
+   "d": "Solid success fill for solid badges, banner markers and alert icons; pair with status.success.solid-text.",
    "m": {
     "theme:light": [
      "",
@@ -4064,7 +3521,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-success-solid-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Text and icons on status.success.solid-bg; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4080,7 +3537,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-bg",
    "l": "semantic",
    "t": "color",
-   "d": "warning message background.",
+   "d": "Warning background wash for a warning alert, badge, tag or toast.",
    "m": {
     "theme:light": [
      "",
@@ -4096,7 +3553,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-border",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Warning outline for warning state borders. Beta: status border role kept for warning; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4106,13 +3563,14 @@ window.ATLAS_DATA = {
      "",
      "color.warning.700"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-status-warning-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on status.warning.bg.",
+   "d": "Text on status.warning.bg and in warning messages; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4128,7 +3586,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-icon",
    "l": "semantic",
    "t": "color",
-   "d": "Icon on surface or subtle bg. 3:1.",
+   "d": "Warning icon, meter fill and progress tone on surfaces and subtle warning backgrounds; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -4144,7 +3602,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-solid-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid fill (badge, banner).",
+   "d": "Solid warning fill for solid badges, banner markers and alert icons; pair with status.warning.solid-text.",
    "m": {
     "theme:light": [
      "",
@@ -4160,7 +3618,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-solid-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Text and icons on status.warning.solid-bg; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4176,7 +3634,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-bg",
    "l": "semantic",
    "t": "color",
-   "d": "danger message background.",
+   "d": "Danger background wash for a danger alert, badge, tag or toast.",
    "m": {
     "theme:light": [
      "",
@@ -4192,7 +3650,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-border",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Danger outline for an error or invalid-control state.",
    "m": {
     "theme:light": [
      "",
@@ -4208,7 +3666,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on status.danger.bg.",
+   "d": "Text on status.danger.bg and in danger messages; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4224,7 +3682,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-icon",
    "l": "semantic",
    "t": "color",
-   "d": "Icon on surface or subtle bg. 3:1.",
+   "d": "Danger icon, meter fill and progress tone on surfaces and subtle danger backgrounds; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -4240,7 +3698,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-solid-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid fill (badge, banner).",
+   "d": "Solid danger fill for solid badges, banner markers and alert icons; pair with status.danger.solid-text.",
    "m": {
     "theme:light": [
      "",
@@ -4256,7 +3714,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-danger-solid-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Text and icons on status.danger.solid-bg; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4272,7 +3730,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-bg",
    "l": "semantic",
    "t": "color",
-   "d": "info message background.",
+   "d": "Info background wash for a info alert, badge, tag or toast.",
    "m": {
     "theme:light": [
      "",
@@ -4288,7 +3746,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-border",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Info outline for informational state borders. Beta: status border role kept for info; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4298,13 +3756,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.700"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-status-info-text",
    "l": "semantic",
    "t": "color",
-   "d": "Text on status.info.bg.",
+   "d": "Text on status.info.bg and in info messages; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4320,7 +3779,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-icon",
    "l": "semantic",
    "t": "color",
-   "d": "Icon on surface or subtle bg. 3:1.",
+   "d": "Info icon, meter fill and progress tone on surfaces and subtle info backgrounds; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -4336,7 +3795,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-solid-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Solid fill (badge, banner).",
+   "d": "Solid info fill for solid badges, banner markers and alert icons; pair with status.info.solid-text.",
    "m": {
     "theme:light": [
      "",
@@ -4352,103 +3811,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-solid-text",
    "l": "semantic",
    "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-bg",
-   "l": "semantic",
-   "t": "color",
-   "d": "Neutral status background (draft, inactive, archived).",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.100"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.900"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-border",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.300"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.700"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-text",
-   "l": "semantic",
-   "t": "color",
-   "d": "Text on status.neutral.bg.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.800"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.200"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-icon",
-   "l": "semantic",
-   "t": "color",
-   "d": "Icon on surface or neutral bg. 3:1.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.700"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-solid-bg",
-   "l": "semantic",
-   "t": "color",
-   "d": "Solid neutral fill (badge).",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.700"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.400"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-status-neutral-solid-text",
-   "l": "semantic",
-   "t": "color",
-   "d": "",
+   "d": "Text and icons on status.info.solid-bg; meets 4.5:1.",
    "m": {
     "theme:light": [
      "",
@@ -4464,7 +3827,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-1",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 1 to 11. Always pair with labels or patterns.",
+   "d": "Categorical chart series 1 of 11 (start here); use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4480,7 +3843,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-2",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 2 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4496,7 +3859,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-3",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 3 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4512,7 +3875,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-4",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 4 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4528,7 +3891,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-5",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 5 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4544,7 +3907,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-6",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 6 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4560,7 +3923,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-7",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 7 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4576,7 +3939,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-8",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 8 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4592,7 +3955,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-9",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 9 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4608,7 +3971,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-10",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 10 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4624,7 +3987,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-11",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Categorical chart series 11 of 11; use series in order and pair each with a label or pattern, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4640,7 +4003,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-seq-1",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential scale, 7 steps, low to high magnitude. Steps 1 to 4 are low-magnitude fills and are not guaranteed 3:1: outline cells or print the value.",
+   "d": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4650,13 +4013,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.900"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-2",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4666,13 +4030,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-3",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4682,13 +4047,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.700"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-4",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4698,13 +4064,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.600"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-5",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 5 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4714,13 +4081,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.500"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-6",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 6 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4730,13 +4098,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.400"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-seq-7",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Sequential chart scale step 7 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4746,13 +4115,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.200"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-1",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging scale, 7 steps: 1 strong negative (red), 4 neutral, 7 strong positive (blue). Steps 2 to 3 and 5 to 6 are mid fills; outline cells or print the value.",
+   "d": "Diverging chart scale step 1 of 7, strong negative (red). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4762,13 +4132,14 @@ window.ATLAS_DATA = {
      "",
      "color.error.300"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-2",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4778,13 +4149,14 @@ window.ATLAS_DATA = {
      "",
      "color.error.500"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-3",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4794,13 +4166,14 @@ window.ATLAS_DATA = {
      "",
      "color.error.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-4",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 4 of 7, neutral midpoint. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4810,13 +4183,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-5",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4826,13 +4200,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-6",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4842,13 +4217,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.500"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-div-7",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Diverging chart scale step 7 of 7, strong positive (blue). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4858,13 +4234,14 @@ window.ATLAS_DATA = {
      "",
      "color.info.300"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-grid",
    "l": "semantic",
    "t": "color",
-   "d": "Chart gridlines. Decorative.",
+   "d": "Chart gridline colour, decorative only. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4874,13 +4251,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-axis",
    "l": "semantic",
    "t": "color",
-   "d": "Axis lines and ticks. 3:1.",
+   "d": "Chart axis lines and ticks, 3:1 on surfaces. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4890,13 +4268,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.400"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-neutral",
    "l": "semantic",
    "t": "color",
-   "d": "Other, no data, or a de-emphasised series. 3:1.",
+   "d": "De-emphasised, no-data or other chart series, 3:1. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4906,13 +4285,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.500"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-positive",
    "l": "semantic",
    "t": "color",
-   "d": "Gain. Never the only cue: add an arrow or sign.",
+   "d": "Chart gain colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4922,13 +4302,14 @@ window.ATLAS_DATA = {
      "",
      "color.success.400"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-dataviz-negative",
    "l": "semantic",
    "t": "color",
-   "d": "Loss. Never the only cue: add an arrow or sign.",
+   "d": "Chart loss colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -4938,13 +4319,14 @@ window.ATLAS_DATA = {
      "",
      "color.error.400"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-icon-primary",
    "l": "semantic",
    "t": "color",
-   "d": "Default icon. Same value as text.primary.",
+   "d": "Default foreground icon on surfaces; shares the value of text.primary for consistency.",
    "m": {
     "theme:light": [
      "",
@@ -4960,7 +4342,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-icon-secondary",
    "l": "semantic",
    "t": "color",
-   "d": "Supporting icon. 3:1 on surfaces.",
+   "d": "Supporting or muted icon on surfaces; meets 3:1.",
    "m": {
     "theme:light": [
      "",
@@ -4973,106 +4355,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-icon-disabled",
-   "l": "semantic",
-   "t": "color",
-   "d": "Disabled icon. Exempt from contrast rules.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.400"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.600"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-icon-inverse",
-   "l": "semantic",
-   "t": "color",
-   "d": "Icon on bg.inverse.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.neutral.1050"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-icon-on-nav",
-   "l": "semantic",
-   "t": "color",
-   "d": "Icon on bg.nav.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.white"
-    ],
-    "theme:dark": [
-     "",
-     "color.white"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-icon-brand",
-   "l": "semantic",
-   "t": "color",
-   "d": "Brand-coloured icon on surfaces.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.brand.700"
-    ],
-    "theme:dark": [
-     "",
-     "color.brand.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-icon-accent",
-   "l": "semantic",
-   "t": "color",
-   "d": "Accent-coloured icon on surfaces.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.accent.600"
-    ],
-    "theme:dark": [
-     "",
-     "color.accent.300"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-code-bg",
-   "l": "semantic",
-   "t": "color",
-   "d": "Code block background (same as bg.surface-sunken).",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.50"
-    ],
-    "theme:dark": [
-     "",
-     "color.black"
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-code-inline-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Inline code chip background.",
+   "d": "Inline code chip background. Beta: code palette kept for highlighted code; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5082,13 +4368,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.800"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-line-highlight",
    "l": "semantic",
    "t": "color",
-   "d": "Highlighted line in a code block.",
+   "d": "Highlighted line background inside a code block. Beta: code palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5098,29 +4385,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.900"
     ]
-   }
-  },
-  {
-   "v": "--atlas-color-code-text",
-   "l": "semantic",
-   "t": "color",
-   "d": "Default code text.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.950"
-    ],
-    "theme:dark": [
-     "",
-     "color.white"
-    ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-comment",
    "l": "semantic",
    "t": "color",
-   "d": "Comments.",
+   "d": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5130,13 +4402,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.400"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-punctuation",
    "l": "semantic",
    "t": "color",
-   "d": "Punctuation and operators.",
+   "d": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5146,13 +4419,14 @@ window.ATLAS_DATA = {
      "",
      "color.neutral.300"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-keyword",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax colours. Each is 4.5:1 on code.bg and bg.surface; never rely on colour alone to carry meaning.",
+   "d": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5162,13 +4436,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-string",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5178,13 +4453,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-number",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5194,13 +4470,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-function",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5210,13 +4487,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-type",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5226,13 +4504,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-variable",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5242,13 +4521,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-color-code-constant",
    "l": "semantic",
    "t": "color",
-   "d": "",
+   "d": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5258,61 +4538,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
-  },
-  {
-   "v": "--atlas-color-shadow-base",
-   "l": "semantic",
-   "t": "color",
-   "d": "Opaque hue the elevation shadows are built from. Use with color-mix for a custom shadow.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.neutral.950"
-    ],
-    "theme:dark": [
-     "",
-     "color.black"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-shadow-key",
-   "l": "semantic",
-   "t": "color",
-   "d": "Key (directional) shadow colour: Neutral 950 at 18%, black at 70%.",
-   "m": {
-    "theme:light": [
-     "",
-     ""
-    ],
-    "theme:dark": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-shadow-ambient",
-   "l": "semantic",
-   "t": "color",
-   "d": "Ambient (soft) shadow colour: Neutral 950 at 8%, black at 50%.",
-   "m": {
-    "theme:light": [
-     "",
-     ""
-    ],
-    "theme:dark": [
-     "",
-     ""
-    ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-elevation-0",
    "l": "semantic",
    "t": "shadow",
-   "d": "No shadow: flat surfaces.",
+   "d": "No shadow: use on flat surfaces and via the atlas-elevation-0 utility. Beta: utility-only; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5322,13 +4555,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-elevation-1",
    "l": "semantic",
    "t": "shadow",
-   "d": "Resting cards and panels.",
+   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -5338,13 +4572,14 @@ window.ATLAS_DATA = {
      "",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-elevation-2",
    "l": "semantic",
    "t": "shadow",
-   "d": "Sticky headers and toolbars over scrolling content. Used by card, fab and toolbar.",
+   "d": "Sticky headers and toolbars lifted over scrolling content. Used by card, fab and toolbar.",
    "m": {
     "theme:light": [
      "",
@@ -5360,7 +4595,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-3",
    "l": "semantic",
    "t": "shadow",
-   "d": "Dropdowns, select lists, menus, comboboxes and popovers. Used by coachmark, combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip.",
+   "d": "Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by coachmark, combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip.",
    "m": {
     "theme:light": [
      "",
@@ -5376,7 +4611,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-4",
    "l": "semantic",
    "t": "shadow",
-   "d": "Toasts, dialogs and drawers. Used by bottom-sheet, fab, hover-card, toast and tour.",
+   "d": "Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour.",
    "m": {
     "theme:light": [
      "",
@@ -5392,7 +4627,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-5",
    "l": "semantic",
    "t": "shadow",
-   "d": "The highest layer: command palette and full-screen overlays. Used by alert-dialog, bottom-sheet, command-palette, dialog and drawer.",
+   "d": "Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by alert-dialog, bottom-sheet, command-palette, dialog and drawer.",
    "m": {
     "theme:light": [
      "",
@@ -5408,7 +4643,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-scale",
    "l": "semantic",
    "t": "number",
-   "d": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious.",
+   "d": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it.",
    "m": {
     "density:comfortable": [
      "",
@@ -5421,26 +4656,6 @@ window.ATLAS_DATA = {
     "density:spacious": [
      "",
      ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-density-gap-inline",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Between an icon and its label inside a control, or between a label and its field / a title and its subtitle.",
-   "m": {
-    "density:comfortable": [
-     "",
-     "space.1-5"
-    ],
-    "density:compact": [
-     "",
-     "space.1"
-    ],
-    "density:spacious": [
-     "",
-     "space.2"
     ]
    }
   },
@@ -5448,7 +4663,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-control",
    "l": "semantic",
    "t": "dimension",
-   "d": "Between adjacent controls (button row). Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour.",
+   "d": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour.",
    "m": {
     "density:comfortable": [
      "",
@@ -5468,7 +4683,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-padding-x",
    "l": "semantic",
    "t": "dimension",
-   "d": "Inline padding inside a control. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button.",
+   "d": "Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button.",
    "m": {
     "density:comfortable": [
      "",
@@ -5488,7 +4703,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-stack",
    "l": "semantic",
    "t": "dimension",
-   "d": "Between stacked blocks; padding inside compact containers such as tags and menu items. Used by color-picker, description-list, field, file-upload and radio-group.",
+   "d": "Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group.",
    "m": {
     "density:comfortable": [
      "",
@@ -5508,7 +4723,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-field",
    "l": "semantic",
    "t": "dimension",
-   "d": "Between form fields; padding inside cards and panels. Used by color-picker, duration-input and field.",
+   "d": "Gap between form fields, and padding inside cards and panels. Used by color-picker, duration-input and field.",
    "m": {
     "density:comfortable": [
      "",
@@ -5525,30 +4740,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-density-gap-page",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Page gutter: inline padding of the page container; padding inside dialogs and large regions.",
-   "m": {
-    "density:comfortable": [
-     "",
-     "space.6"
-    ],
-    "density:compact": [
-     "",
-     "space.4"
-    ],
-    "density:spacious": [
-     "",
-     "space.8"
-    ]
-   }
-  },
-  {
    "v": "--atlas-density-control-height-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height of a small control. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
    "m": {
     "density:comfortable": [
      "",
@@ -5568,7 +4763,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-gap-section",
    "l": "semantic",
    "t": "dimension",
-   "d": "Between page sections. Used by layout primitives and page-header.",
+   "d": "Gap between page sections and major regions. Used by layout primitives and page-header.",
    "m": {
     "density:comfortable": [
      "",
@@ -5588,7 +4783,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height of a medium control. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view.",
+   "d": "Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view.",
    "m": {
     "density:comfortable": [
      "",
@@ -5608,7 +4803,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-row-height",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height of a table or list row. Used by data-grid, file-upload, list and table.",
+   "d": "Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table.",
    "m": {
     "density:comfortable": [
      "",
@@ -5628,7 +4823,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "Height of a large control. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
    "m": {
     "density:comfortable": [
      "",
@@ -5648,7 +4843,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-0",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0 spacing step scaled by density: Zero spacing step: no padding, margin or gap.",
    "m": {
     "base": [
      "",
@@ -5660,7 +4855,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-0-5",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.125rem spacing step scaled by density: Hairline gaps and field inner offsets.",
    "m": {
     "base": [
      "",
@@ -5672,7 +4867,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-1",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.25rem spacing step scaled by density: Tight inline gaps and small inner padding.",
    "m": {
     "base": [
      "",
@@ -5684,7 +4879,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-1-5",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding.",
    "m": {
     "base": [
      "",
@@ -5696,7 +4891,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-2",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.5rem spacing step scaled by density: Standard small gaps and control padding.",
    "m": {
     "base": [
      "",
@@ -5708,7 +4903,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-2-5",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.625rem spacing step scaled by density: Compact badges and menu item padding.",
    "m": {
     "base": [
      "",
@@ -5720,7 +4915,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-3",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "0.75rem spacing step scaled by density: Medium gaps inside panels and forms.",
    "m": {
     "base": [
      "",
@@ -5732,7 +4927,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-4",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "1rem spacing step scaled by density: Default padding and block gaps.",
    "m": {
     "base": [
      "",
@@ -5744,7 +4939,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-5",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "1.25rem spacing step scaled by density: Roomy panel padding and gaps.",
    "m": {
     "base": [
      "",
@@ -5756,7 +4951,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-6",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "1.5rem spacing step scaled by density: Large padding and section gaps.",
    "m": {
     "base": [
      "",
@@ -5768,19 +4963,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-7",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "1.75rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.7"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-density-space-8",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "2rem spacing step scaled by density: Large layout gaps and section spacing.",
    "m": {
     "base": [
      "",
@@ -5792,7 +4988,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-10",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "2.5rem spacing step scaled by density: Layout shell padding and large gaps.",
    "m": {
     "base": [
      "",
@@ -5804,19 +5000,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-11",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "2.75rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.11"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-density-space-12",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "3rem spacing step scaled by density: Section and banner spacing.",
    "m": {
     "base": [
      "",
@@ -5828,19 +5025,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-14",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "3.5rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.14"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-density-space-16",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "4rem spacing step scaled by density: Large layout spacing and empty-state padding.",
    "m": {
     "base": [
      "",
@@ -5852,19 +5050,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-20",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "5rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.20"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-density-space-24",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "6rem spacing step scaled by density: Floating action button clearance.",
    "m": {
     "base": [
      "",
@@ -5876,19 +5075,20 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-32",
    "l": "semantic",
    "t": "dimension",
-   "d": "Space step scaled by density. Used by every component padding, margin and gap.",
+   "d": "8rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.32"
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-motion-duration-0",
    "l": "semantic",
    "t": "duration",
-   "d": "No animation (0ms). Reduced motion drops to 0.01ms.",
+   "d": "0ms: no transition or animation, for an instant state change. Beta: scale step kept for motion; no component uses it yet.",
    "m": {
     "motion:full": [
      "",
@@ -5898,13 +5098,14 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-motion-duration-100",
    "l": "semantic",
    "t": "duration",
-   "d": "Quick transition (100ms). Reduced motion drops to 0.01ms. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "d": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "motion:full": [
      "",
@@ -5920,7 +5121,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-200",
    "l": "semantic",
    "t": "duration",
-   "d": "Normal transition (200ms). Reduced motion drops to 0.01ms. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour.",
+   "d": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour.",
    "m": {
     "motion:full": [
      "",
@@ -5936,7 +5137,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-300",
    "l": "semantic",
    "t": "duration",
-   "d": "Gentle transition (300ms). Reduced motion drops to 0.01ms.",
+   "d": "300ms: gentler transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
    "m": {
     "motion:full": [
      "",
@@ -5946,13 +5147,14 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-motion-duration-500",
    "l": "semantic",
    "t": "duration",
-   "d": "Expressive transition (500ms). Reduced motion drops to 0.01ms.",
+   "d": "500ms: expressive transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
    "m": {
     "motion:full": [
      "",
@@ -5962,13 +5164,14 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   }
+   },
+   "s": "beta"
   },
   {
    "v": "--atlas-motion-duration-1200",
    "l": "semantic",
    "t": "duration",
-   "d": "One cycle of an infinite animation (1200ms) such as a skeleton or spinner; components stop looping when reduced motion is asked for. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner.",
+   "d": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner.",
    "m": {
     "motion:full": [
      "",
@@ -6665,7 +5868,7 @@ window.ATLAS_DATA = {
    },
    {
     "fg": "color.text.placeholder",
-    "bg": "color.bg.input",
+    "bg": "color.bg.surface",
     "min": 4.5
    },
    {
@@ -6681,11 +5884,6 @@ window.ATLAS_DATA = {
    {
     "fg": "color.action.danger.text",
     "bg": "color.action.danger.bg",
-    "min": 4.5
-   },
-   {
-    "fg": "color.action.neutral.text",
-    "bg": "color.action.neutral.bg",
     "min": 4.5
    },
    {
@@ -6759,21 +5957,6 @@ window.ATLAS_DATA = {
     "min": 3
    },
    {
-    "fg": "color.status.neutral.text",
-    "bg": "color.status.neutral.bg",
-    "min": 4.5
-   },
-   {
-    "fg": "color.status.neutral.solid-text",
-    "bg": "color.status.neutral.solid-bg",
-    "min": 4.5
-   },
-   {
-    "fg": "color.status.neutral.icon",
-    "bg": "color.status.neutral.bg",
-    "min": 3
-   },
-   {
     "fg": "color.text.on-nav",
     "bg": "color.bg.nav",
     "min": 4.5
@@ -6786,11 +5969,6 @@ window.ATLAS_DATA = {
    {
     "fg": "color.text.inverse",
     "bg": "color.bg.inverse",
-    "min": 4.5
-   },
-   {
-    "fg": "color.text.on-brand",
-    "bg": "color.bg.brand",
     "min": 4.5
    },
    {
@@ -6821,11 +5999,6 @@ window.ATLAS_DATA = {
    {
     "fg": "color.text.disabled",
     "bg": "color.bg.disabled",
-    "min": 3
-   },
-   {
-    "fg": "color.action.disabled.text",
-    "bg": "color.action.disabled.bg",
     "min": 3
    },
    {
@@ -6926,6 +6099,21 @@ window.ATLAS_DATA = {
    {
     "fg": "color.text.secondary",
     "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.on-highlight",
+    "bg": "color.bg.highlight",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.required",
+    "bg": "color.bg.surface",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.required",
+    "bg": "color.bg.canvas",
     "min": 4.5
    }
   ],
@@ -7103,7 +6291,7 @@ window.ATLAS_DATA = {
      "examples": [
       {
        "title": "Container widths (wider ones are cut at this preview's edge)",
-       "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Prose · <code>--atlas-size-68ch</code></span><div style=\"inline-size: var(--atlas-size-68ch); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-bg-brand)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Narrow · <code>--atlas-size-768</code></span><div style=\"inline-size: var(--atlas-size-768); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-bg-brand)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Form · <code>--atlas-size-640</code></span><div style=\"inline-size: var(--atlas-size-640); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-bg-brand)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Content · <code>--atlas-size-1024</code></span><div style=\"inline-size: var(--atlas-size-1024); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-bg-brand)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Page · <code>--atlas-size-1280</code></span><div style=\"inline-size: var(--atlas-size-1280); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-bg-brand)\"></div></div>\n</div>"
+       "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Prose · <code>--atlas-size-68ch</code></span><div style=\"inline-size: var(--atlas-size-68ch); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Narrow · <code>--atlas-size-768</code></span><div style=\"inline-size: var(--atlas-size-768); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Form · <code>--atlas-size-640</code></span><div style=\"inline-size: var(--atlas-size-640); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Content · <code>--atlas-size-1024</code></span><div style=\"inline-size: var(--atlas-size-1024); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Page · <code>--atlas-size-1280</code></span><div style=\"inline-size: var(--atlas-size-1280); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n</div>"
       },
       {
        "title": "Breakpoints: resize the window",
@@ -8537,7 +7725,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-width-thin",
     "--atlas-color-bg-disabled",
-    "--atlas-color-bg-input",
+    "--atlas-color-bg-surface",
     "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-focus",
     "--atlas-color-border-input",
@@ -11623,7 +10811,8 @@ window.ATLAS_DATA = {
     "--atlas-leading-18",
     "--atlas-leading-14",
     "--atlas-font-size-10",
-    "--atlas-tracking-0-02"
+    "--atlas-tracking-0-02",
+    "--atlas-color-text-required"
    ],
    "a11y": {
     "pattern": "Form label and description",
@@ -11875,7 +11064,6 @@ window.ATLAS_DATA = {
     "--atlas-color-action-secondary-text",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-disabled",
-    "--atlas-color-bg-input",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
     "--atlas-color-border-input",
@@ -22656,15 +21844,15 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-width-thin",
-    "--atlas-color-bg-hover",
-    "--atlas-color-bg-surface-sunken",
     "--atlas-motion-duration-1200",
     "--atlas-radius-full",
     "--atlas-radius-md",
     "--atlas-radius-sm",
     "--atlas-size-40",
     "--atlas-space-2",
-    "--atlas-space-3"
+    "--atlas-space-3",
+    "--atlas-color-bg-skeleton",
+    "--atlas-color-bg-skeleton-shimmer"
    ],
    "a11y": {
     "pattern": "Busy region",
@@ -29587,7 +28775,9 @@ window.ATLAS_DATA = {
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-space-1",
-    "--atlas-font-size-10"
+    "--atlas-font-size-10",
+    "--atlas-color-bg-highlight",
+    "--atlas-color-text-on-highlight"
    ],
    "a11y": {
     "pattern": "Native text-level semantics",
@@ -38638,7 +37828,8 @@ window.ATLAS_DATA = {
    "jsEnhancers": 75,
    "primitiveTokens": 178,
    "betaPrimitiveTokens": 25,
-   "semanticTokens": 241
+   "semanticTokens": 189,
+   "betaSemanticTokens": 43
   }
  },
  "brands": [
@@ -38866,6 +38057,11 @@ window.ATLAS_DATA = {
    "version": "1.31.0",
    "date": "2026-12-16",
    "summary": "Primitive token audit: all 193 primitive tokens reviewed one by one (153 pass, 25 beta, 15 removed). Removed the duplicate color.neutral.0 and 14 unused tokens (easing.accelerate, font.size.40, leading.28, five opacity state-layer tokens, space.px, space.3-5, z.0, z.1200, z.1500, z.1600) plus the orphaned density.space.px and density.space.3-5 semantic tokens. Wired border.width.none into 59 border:0 declarations and easing.linear into 10 spinner, progress and skeleton animations. Every primitive now has a use-based definition; 25 unreached palette/brand/breakpoint/radius tokens carry $extensions.atlas.status = \"beta\" and are labelled Beta in the live and generated token tables. The build now counts beta primitives and rejects a primitive with no description. Audit record: _core/docs/primitive-audit.md, linked from tokens.md."
+  },
+  {
+   "version": "1.32.0",
+   "date": "2026-12-16",
+   "summary": "Semantic token audit: all 241 semantic tokens reviewed one by one (146 pass, 43 beta, 48 removed, 4 merged). Merged bg.input into bg.surface, code.bg into bg.surface-sunken, code.text into text.primary and text.on-accent into accent.on; removed 48 redundant, duplicate-purpose or unused roles, and wired the skeleton component to bg.skeleton and bg.skeleton-shimmer, mark to bg.highlight and text.on-highlight, and field required markers to text.required. Every semantic token now has a use-based definition and the build rejects a semantic token with no description. 43 unreached scale, chart and code-palette roles carry $extensions.atlas.status = \"beta\" and are labelled Beta in the live and generated token tables; the build counts beta semantic tokens separately from primitives. Audit record: _core/docs/semantic-audit.md, linked from tokens.md."
   }
  ],
  "colorPalettes": {

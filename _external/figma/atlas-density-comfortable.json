@@ -3,73 +3,55 @@
   "scale": {
    "$type": "number",
    "$value": 1,
-   "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious."
-  },
-  "gap-inline": {
-   "$type": "dimension",
-   "$value": "{space/1-5}",
-   "$description": "Between an icon and its label inside a control, or between a label and its field / a title and its subtitle."
+   "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it."
   },
   "gap-control": {
    "$type": "dimension",
    "$value": "{space/2}",
-   "$description": "Between adjacent controls (button row). Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour."
+   "$description": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour."
   },
   "control-padding-x": {
    "$type": "dimension",
    "$value": "{space/3}",
-   "$description": "Inline padding inside a control. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button."
+   "$description": "Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button."
   },
   "gap-stack": {
    "$type": "dimension",
    "$value": "{space/3}",
-   "$description": "Between stacked blocks; padding inside compact containers such as tags and menu items. Used by color-picker, description-list, field, file-upload and radio-group."
+   "$description": "Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group."
   },
   "gap-field": {
    "$type": "dimension",
    "$value": "{space/4}",
-   "$description": "Between form fields; padding inside cards and panels. Used by color-picker, duration-input and field."
-  },
-  "gap-page": {
-   "$type": "dimension",
-   "$value": "{space/6}",
-   "$description": "Page gutter: inline padding of the page container; padding inside dialogs and large regions."
+   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker, duration-input and field."
   },
   "control-height-sm": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Height of a small control. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "gap-section": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Between page sections. Used by layout primitives and page-header."
+   "$description": "Gap between page sections and major regions. Used by layout primitives and page-header."
   },
   "control-height-md": {
    "$type": "dimension",
    "$value": "{space/10}",
-   "$description": "Height of a medium control. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
+   "$description": "Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
   },
   "row-height": {
    "$type": "dimension",
    "$value": "{space/11}",
-   "$description": "Height of a table or list row. Used by data-grid, file-upload, list and table."
+   "$description": "Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table."
   },
   "control-height-lg": {
    "$type": "dimension",
    "$value": "{space/12}",
-   "$description": "Height of a large control. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   }
  },
  "space": {
-  "1": {
-   "$type": "dimension",
-   "$value": {
-    "value": 4,
-    "unit": "px"
-   },
-   "$description": "4px: tightest gap inside controls and between icon and text."
-  },
   "2": {
    "$type": "dimension",
    "$value": {

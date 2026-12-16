@@ -233,7 +233,7 @@
      "alpha": 1,
      "hex": "#f2f7ff"
     },
-    "$description": "Lightest accent wash. Beta: only the atlas-bg-accent-subtle utility consumes it; no component inherits it yet."
+    "$description": "Lightest accent wash. Beta: consumed only by the utility-only bg.accent-subtle role; no component inherits it yet."
    },
    "100": {
     "$type": "color",
@@ -261,7 +261,7 @@
      "alpha": 1,
      "hex": "#c9ddfa"
     },
-    "$description": "Accent active tint. Beta: referenced only by the unused color.accent.bg-active role."
+    "$description": "Accent active tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
    },
    "300": {
     "$type": "color",
@@ -303,7 +303,7 @@
      "alpha": 1,
      "hex": "#5d85bf"
     },
-    "$description": "Mid accent fill. Beta: referenced only by the unused color.bg.accent-medium role."
+    "$description": "Mid accent fill. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
    },
    "600": {
     "$type": "color",
@@ -378,20 +378,12 @@
    "bg": {
     "$type": "color",
     "$value": "{color/accent/600}",
-    "$description": "Solid accent fill."
+    "$description": "Solid accent fill for accent emphasis, currently the accent floating action button."
    },
    "on": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Text on accent.bg."
-   },
-   "bg-hover": {
-    "$type": "color",
-    "$value": "{color/accent/700}"
-   },
-   "bg-active": {
-    "$type": "color",
-    "$value": "{color/accent/800}"
+    "$description": "Text and icons on accent.bg; meets 4.5:1 in both themes."
    }
   },
   "jade": {
@@ -591,7 +583,7 @@
      "alpha": 1,
      "hex": "#edd9b0"
     },
-    "$description": "Islamic brand accent step 200. Beta: maps over Accent 200, referenced only by the unused accent active role."
+    "$description": "Islamic brand accent step 200. Beta: maps over Accent 200, which no semantic role consumes yet."
    },
    "300": {
     "$type": "color",
@@ -633,7 +625,7 @@
      "alpha": 1,
      "hex": "#a57d01"
     },
-    "$description": "Islamic brand accent step 500. Beta: maps over Accent 500, referenced only by the unused accent-medium role."
+    "$description": "Islamic brand accent step 500. Beta: maps over Accent 500, which no semantic role consumes yet."
    },
    "600": {
     "$type": "color",
@@ -803,7 +795,7 @@
      "alpha": 1,
      "hex": "#888d92"
     },
-    "$description": "Neutral ramp mid-grey. Beta: referenced only by the unused color.dataviz.neutral role."
+    "$description": "Neutral ramp mid-grey. Beta: referenced only by the beta color.dataviz.neutral role."
    },
    "600": {
     "$type": "color",
@@ -1015,7 +1007,7 @@
      "alpha": 1,
      "hex": "#5f0c0c"
     },
-    "$description": "Deep error shade. Beta: referenced only by unused danger-ghost active and dataviz diverging roles."
+    "$description": "Deep error shade. Beta: referenced only by the beta dataviz diverging role."
    },
    "900": {
     "$type": "color",
@@ -1201,7 +1193,7 @@
      "alpha": 1,
      "hex": "#fec07b"
     },
-    "$description": "Warning border shade. Beta: referenced only by the unused color.status.warning.border role."
+    "$description": "Warning border shade. Beta: referenced only by the beta color.status.warning.border role."
    },
    "400": {
     "$type": "color",
@@ -1329,7 +1321,7 @@
      "alpha": 1,
      "hex": "#67bbca"
     },
-    "$description": "Info border and dataviz mid-step. Beta: referenced only by unused info border and dataviz roles."
+    "$description": "Info border and dataviz mid-step. Beta: referenced only by beta status.info.border and dataviz roles."
    },
    "400": {
     "$type": "color",
@@ -1357,7 +1349,7 @@
      "alpha": 1,
      "hex": "#098899"
     },
-    "$description": "Info mid-step. Beta: referenced only by unused dataviz diverging and sequential roles."
+    "$description": "Info mid-step. Beta: referenced only by the beta dataviz diverging and sequential roles."
    },
    "600": {
     "$type": "color",
@@ -1399,7 +1391,7 @@
      "alpha": 1,
      "hex": "#003941"
     },
-    "$description": "Deep info shade. Beta: referenced only by unused dataviz diverging and sequential roles."
+    "$description": "Deep info shade. Beta: referenced only by the beta dataviz diverging and sequential roles."
    },
    "900": {
     "$type": "color",
@@ -1420,62 +1412,62 @@
    "canvas": {
     "$type": "color",
     "$value": "{color/neutral/25}",
-    "$description": "Page background."
+    "$description": "Page background behind all surfaces; use on the body and full-page wrappers, never on cards or fields."
    },
    "surface": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Default card, panel, input surface."
+    "$description": "Default card, panel and field surface; the base layer for content placed on the page."
    },
    "surface-raised": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Popovers, menus, dialogs."
+    "$description": "Raised layer above surface: popovers, menus, select lists, dialogs and toasts."
    },
    "surface-sunken": {
     "$type": "color",
     "$value": "{color/neutral/50}",
-    "$description": "Wells, table headers, code blocks."
+    "$description": "Recessed surface: wells, table headers, code blocks and skeleton placeholders."
    },
    "inverse": {
     "$type": "color",
     "$value": "{color/neutral/950}",
-    "$description": "Tooltips, snackbars."
+    "$description": "Inverse surface for tooltips, snackbars and inverse sections; text on it uses text.inverse."
    },
    "brand-subtle": {
     "$type": "color",
     "$value": "{color/brand/100}",
-    "$description": "Soft brand wash."
+    "$description": "Soft brand wash for badges, tags, avatars and selected brand surfaces."
    },
    "accent-subtle": {
     "$type": "color",
     "$value": "{color/accent/50}",
-    "$description": "Soft accent wash."
+    "$description": "Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet."
    },
    "nav": {
     "$type": "color",
     "$value": "{color/accent/900}",
-    "$description": "Navigation bar, tab bar, dark brand surfaces."
+    "$description": "Navigation bar, tab bar and other dark brand surfaces; text on it uses text.on-nav."
    },
    "hover": {
     "$type": "color",
     "$value": "{color/neutral/50}",
-    "$description": "Neutral hover wash."
+    "$description": "Neutral hover wash for rows, list items and interactive surfaces."
    },
    "active": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Neutral pressed wash."
+    "$description": "Neutral pressed wash for interactive surfaces while active."
    },
    "selected": {
     "$type": "color",
     "$value": "{color/brand/100}",
-    "$description": "Selected row, item."
+    "$description": "Selected row, item or option background; pair with border.selected or a check mark so selection is not colour alone."
    },
    "disabled": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Disabled control background."
+    "$description": "Disabled control background; pair with text.disabled and a non-colour cue."
    },
    "scrim": {
     "$type": "color",
@@ -1489,329 +1481,191 @@
      "alpha": 0.549,
      "hex": "#1b1e22"
     },
-    "$description": "Modal backdrop."
-   },
-   "brand": {
-    "$type": "color",
-    "$value": "{color/brand/700}",
-    "$description": "Solid brand fill that is not a button: indicators, avatars, progress."
+    "$description": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind."
    },
    "brand-muted": {
     "$type": "color",
     "$value": "{color/brand/50}",
-    "$description": "Quietest brand wash. In dark it equals bg.brand-subtle."
-   },
-   "surface-strong": {
-    "$type": "color",
-    "$value": "{color/neutral/100}",
-    "$description": "Third neutral surface level: segmented tracks, chips, inactive tabs."
+    "$description": "Quietest brand wash for emphasised table columns and notification rows."
    },
    "inverse-subtle": {
     "$type": "color",
     "$value": "{color/neutral/900}",
-    "$description": "Second inverse surface, for hover or a raised region inside bg.inverse."
+    "$description": "Second inverse surface inside bg.inverse for hover or a raised region."
    },
    "nav-hover": {
     "$type": "color",
     "$value": "{color/accent/800}",
-    "$description": "Hover on bg.nav."
+    "$description": "Hover background for an item on bg.nav."
    },
    "nav-selected": {
     "$type": "color",
     "$value": "{color/accent/700}",
-    "$description": "Selected item on bg.nav."
-   },
-   "accent-medium": {
-    "$type": "color",
-    "$value": "{color/accent/500}",
-    "$description": "Mid brand fill for charts, progress and illustration. No text on it."
-   },
-   "selected-hover": {
-    "$type": "color",
-    "$value": "{color/brand/200}",
-    "$description": "Hover on a selected row or item."
-   },
-   "input": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text field and select background. A brand can tint it without touching bg.surface."
+    "$description": "Selected item background on bg.nav."
    },
    "input-readonly": {
     "$type": "color",
     "$value": "{color/neutral/50}",
-    "$description": "Read-only field background."
+    "$description": "Read-only field background; use instead of bg.surface when a field cannot be edited."
    },
    "skeleton": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Skeleton placeholder base. Decorative."
+    "$description": "Skeleton placeholder base block while content loads; decorative and hidden from assistive technology."
    },
    "skeleton-shimmer": {
     "$type": "color",
     "$value": "{color/neutral/50}",
-    "$description": "Skeleton shimmer highlight. Decorative."
+    "$description": "Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion."
    },
    "highlight": {
     "$type": "color",
     "$value": "{color/warning/200}",
-    "$description": "Mark or search match."
-   },
-   "highlight-active": {
-    "$type": "color",
-    "$value": "{color/warning/400}",
-    "$description": "The current search match."
-   },
-   "scrim-subtle": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.105882,
-      0.117647,
-      0.133333
-     ],
-     "alpha": 0.322,
-     "hex": "#1b1e22"
-    },
-    "$description": "Lighter backdrop for non-modal layers (side panels). Neutral 950 at 32%, black at 50%."
+    "$description": "Mark and search-match highlight background; text on it uses text.on-highlight."
    }
   },
   "text": {
    "primary": {
     "$type": "color",
     "$value": "{color/neutral/950}",
-    "$description": "Body and headings."
+    "$description": "Body text, headings and primary labels on surfaces and canvas."
    },
    "secondary": {
     "$type": "color",
     "$value": "{color/neutral/800}",
-    "$description": "Supporting text."
+    "$description": "Supporting text, descriptions, captions and labels beside primary text."
    },
    "tertiary": {
     "$type": "color",
     "$value": "{color/neutral/700}",
-    "$description": "Hints, meta. Still AA."
+    "$description": "Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface."
    },
    "placeholder": {
     "$type": "color",
     "$value": "{color/neutral/700}",
-    "$description": "Input placeholder. Meets AA contrast."
+    "$description": "Placeholder text inside empty inputs; meets 4.5:1 on input surfaces."
    },
    "disabled": {
     "$type": "color",
     "$value": "{color/neutral/600}",
-    "$description": "Disabled text. Exempt from contrast rules."
+    "$description": "Disabled text and labels; exempt from contrast minimums but keep the disabled styling."
    },
    "inverse": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Text on bg.inverse."
+    "$description": "Primary text on bg.inverse, such as tooltips, snackbars and inverse sections."
    },
    "on-nav": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Text on bg.nav."
+    "$description": "Primary text and icons on bg.nav."
    },
    "on-nav-muted": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Secondary text on bg.nav."
+    "$description": "Secondary text and icons on bg.nav, such as inactive navigation items."
    },
    "link": {
     "$type": "color",
     "$value": "{color/brand/800}",
-    "$description": "Inline link. Brand 800 keeps 4.5:1 on tinted and sunken surfaces."
+    "$description": "Inline links and link-styled buttons on surfaces; keep the underline so colour is not the only cue."
    },
    "link-hover": {
     "$type": "color",
     "$value": "{color/brand/900}",
-    "$description": "Inline link hover."
+    "$description": "Hover state of inline links."
    },
    "brand": {
     "$type": "color",
     "$value": "{color/brand/800}",
-    "$description": "Brand-coloured text on surfaces."
+    "$description": "Brand-coloured text on surfaces when it is not a link, such as a checked option mark."
    },
    "accent": {
     "$type": "color",
     "$value": "{color/accent/600}",
-    "$description": "Accent-coloured text on surfaces."
-   },
-   "on-brand": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text on bg.brand."
-   },
-   "on-accent": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text on accent.bg (same value as accent.on)."
-   },
-   "on-danger": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text on status.danger.solid-bg and action.danger.bg."
-   },
-   "on-success": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text on status.success.solid-bg."
-   },
-   "on-warning": {
-    "$type": "color",
-    "$value": "{color/neutral/950}",
-    "$description": "Text on status.warning.solid-bg."
-   },
-   "on-info": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Text on status.info.solid-bg."
+    "$description": "Accent-coloured text on surfaces for accent emphasis."
    },
    "on-highlight": {
     "$type": "color",
     "$value": "{color/neutral/950}",
-    "$description": "Text on bg.highlight and bg.highlight-active."
+    "$description": "Text on bg.highlight and bg.highlight-active, keeping 4.5:1 contrast."
    },
    "inverse-secondary": {
     "$type": "color",
     "$value": "{color/neutral/200}",
-    "$description": "Supporting text on bg.inverse."
-   },
-   "inverse-tertiary": {
-    "$type": "color",
-    "$value": "{color/neutral/300}",
-    "$description": "Hints and meta on bg.inverse. Still AA."
-   },
-   "inverse-disabled": {
-    "$type": "color",
-    "$value": "{color/neutral/600}",
-    "$description": "Disabled text on bg.inverse. Exempt from contrast rules."
-   },
-   "on-nav-accent": {
-    "$type": "color",
-    "$value": "{color/accent/300}",
-    "$description": "Emphasised text on bg.nav (active section, counts)."
-   },
-   "link-visited": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.32549,
-      0.254902,
-      0.054902
-     ],
-     "alpha": 1,
-     "hex": "#53410e"
-    },
-    "$description": "Visited link."
+    "$description": "Supporting text on bg.inverse and inverse sections."
    },
    "link-inverse": {
     "$type": "color",
     "$value": "{color/brand/300}",
-    "$description": "Link on bg.inverse (snackbar action)."
+    "$description": "Links on bg.inverse and inverse sections."
    },
    "required": {
     "$type": "color",
     "$value": "{color/error/600}",
-    "$description": "Required-field marker. Do not rely on colour alone: pair with the word or an asterisk."
-   },
-   "static-dark": {
-    "$type": "color",
-    "$value": "{color/neutral/1050}",
-    "$description": "Always dark, in every theme. Only for text on a surface that is always light, such as a photo overlay."
-   },
-   "static-light": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Always white, in every theme. Only for text on a surface that is always dark."
+    "$description": "Required-field marker text; pair with the word required or an asterisk, never colour alone."
    }
   },
   "border": {
    "subtle": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Hairline dividers."
+    "$description": "Hairline dividers inside components, such as table row lines and section separators."
    },
    "default": {
     "$type": "color",
     "$value": "{color/neutral/200}",
-    "$description": "Cards, separators."
+    "$description": "Default card, panel and control border; the standard 1px outline on surfaces."
    },
    "strong": {
     "$type": "color",
     "$value": "{color/neutral/700}",
-    "$description": "Emphasised borders and control hover."
+    "$description": "Emphasised borders, control hover outlines and table header rules."
    },
    "input": {
     "$type": "color",
     "$value": "{color/neutral/600}",
-    "$description": "Form control outline. 3:1 on surface, canvas, sunken and hover washes."
+    "$description": "Form control outline; meets 3:1 against surface, canvas, sunken and hover washes."
    },
    "focus": {
     "$type": "color",
     "$value": "{color/brand/700}",
-    "$description": "Focus ring colour."
+    "$description": "Focus ring colour for controls on light and dark surfaces; meets 3:1."
    },
    "focus-on-inverse": {
     "$type": "color",
     "$value": "{color/brand/300}",
-    "$description": "Focus ring on an inverse surface in both themes."
+    "$description": "Focus ring on inverse surfaces in both themes; use on inverse buttons and links."
    },
    "focus-inverse": {
     "$type": "color",
     "$value": "{color/brand/300}",
-    "$description": "Focus ring on the dark navigation surface (bg.nav)."
-   },
-   "muted": {
-    "$type": "color",
-    "$value": "{color/neutral/50}",
-    "$description": "Faintest hairline. Decorative only: never the only cue for a boundary."
-   },
-   "disabled": {
-    "$type": "color",
-    "$value": "{color/neutral/200}",
-    "$description": "Disabled control outline. Exempt from contrast rules."
+    "$description": "Focus ring on the dark navigation surface bg.nav."
    },
    "danger": {
     "$type": "color",
     "$value": "{color/error/500}",
-    "$description": "Invalid field outline. 3:1."
-   },
-   "accent": {
-    "$type": "color",
-    "$value": "{color/accent/600}",
-    "$description": "Accent outline. 3:1."
+    "$description": "Invalid field or validation outline; pair with an error message, never colour alone."
    },
    "brand": {
     "$type": "color",
     "$value": "{color/brand/700}",
-    "$description": "Brand outline, tab indicator. 3:1."
+    "$description": "Brand accent rule such as the quote marker bar; meets 3:1."
    },
    "selected": {
     "$type": "color",
     "$value": "{color/brand/700}",
-    "$description": "Selected card or option outline. 3:1."
+    "$description": "Selected card or option outline; pair with a check mark or selected surface."
    },
    "inverse": {
     "$type": "color",
     "$value": "{color/white}",
-    "$description": "Border on bg.inverse."
+    "$description": "Border on inverse surfaces, such as an outlined inverse button."
    },
    "inverse-muted": {
     "$type": "color",
     "$value": "{color/neutral/400}",
-    "$description": "Divider on bg.inverse."
-   },
-   "static-dark": {
-    "$type": "color",
-    "$value": "{color/neutral/1050}",
-    "$description": "Always dark. Only on always-light surfaces."
-   },
-   "static-light": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Always white. Only on always-dark surfaces."
+    "$description": "Divider on inverse surfaces such as inverse sections."
    }
   },
   "action": {
@@ -1819,176 +1673,151 @@
     "bg": {
      "$type": "color",
      "$value": "{color/brand/700}",
-     "$description": "Primary button."
+     "$description": "Primary action fill and active control emphasis, including primary buttons, progress, sliders and checked controls."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/brand/800}"
+     "$value": "{color/brand/800}",
+     "$description": "Hover state of primary action fills and active controls."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/brand/900}"
+     "$value": "{color/brand/900}",
+     "$description": "Pressed state of primary action fills and active controls."
     },
     "text": {
      "$type": "color",
      "$value": "{color/white}",
-     "$description": "Text on primary."
+     "$description": "Text and icons on primary action fills; meets 4.5:1 in both themes."
     }
    },
    "secondary": {
     "bg": {
      "$type": "color",
      "$value": "{color/brand/100}",
-     "$description": "Secondary (tonal) button."
+     "$description": "Secondary tonal button fill for a quieter action beside a primary one."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/brand/200}"
+     "$value": "{color/brand/200}",
+     "$description": "Hover state of the secondary tonal button fill."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/brand/300}"
+     "$value": "{color/brand/300}",
+     "$description": "Pressed state of the secondary tonal button fill."
     },
     "text": {
      "$type": "color",
-     "$value": "{color/brand/800}"
+     "$value": "{color/brand/800}",
+     "$description": "Text and icons on the secondary tonal button."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/brand/300}"
+     "$value": "{color/brand/300}",
+     "$description": "Border of the secondary tonal button."
     }
    },
    "ghost": {
     "text": {
      "$type": "color",
      "$value": "{color/brand/800}",
-     "$description": "Ghost / text button."
+     "$description": "Text and icons of a ghost or text button on a neutral surface."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/brand/50}"
+     "$value": "{color/brand/50}",
+     "$description": "Hover background of a ghost or text button."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/brand/100}"
+     "$value": "{color/brand/100}",
+     "$description": "Pressed background of a ghost or text button."
     }
    },
    "danger": {
     "bg": {
      "$type": "color",
      "$value": "{color/error/500}",
-     "$description": "Destructive button."
+     "$description": "Destructive action fill for delete and irreversible buttons."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/error/600}"
+     "$value": "{color/error/600}",
+     "$description": "Hover state of a destructive action fill."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/error/700}"
+     "$value": "{color/error/700}",
+     "$description": "Pressed state of a destructive action fill."
     },
     "text": {
-     "$type": "color",
-     "$value": "{color/white}"
-    }
-   },
-   "disabled": {
-    "bg": {
-     "$type": "color",
-     "$value": "{color/neutral/200}",
-     "$description": "Disabled filled control."
-    },
-    "text": {
-     "$type": "color",
-     "$value": "{color/neutral/600}",
-     "$description": "Text on action.disabled.bg. Exempt from contrast rules."
-    }
-   },
-   "neutral": {
-    "bg": {
      "$type": "color",
      "$value": "{color/white}",
-     "$description": "Neutral (outline) button."
-    },
-    "bg-hover": {
-     "$type": "color",
-     "$value": "{color/neutral/50}",
-     "$description": "Neutral button hover."
-    },
-    "bg-active": {
-     "$type": "color",
-     "$value": "{color/neutral/100}"
-    },
-    "text": {
-     "$type": "color",
-     "$value": "{color/neutral/950}"
-    },
-    "border": {
-     "$type": "color",
-     "$value": "{color/neutral/600}",
-     "$description": "Neutral button outline. 3:1."
+     "$description": "Text and icons on destructive action fills; meets 4.5:1."
     }
    },
    "inverse": {
     "bg": {
      "$type": "color",
      "$value": "{color/white}",
-     "$description": "Solid button on an inverse surface."
+     "$description": "Solid button fill on an inverse surface."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/neutral/100}"
+     "$value": "{color/neutral/100}",
+     "$description": "Hover state of a solid button on an inverse surface."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/neutral/200}"
+     "$value": "{color/neutral/200}",
+     "$description": "Pressed state of a solid button on an inverse surface."
     },
     "text": {
      "$type": "color",
      "$value": "{color/neutral/950}",
-     "$description": "Text on the inverse button."
+     "$description": "Text and icons on a solid inverse button."
     }
    },
    "inverse-ghost": {
     "text": {
      "$type": "color",
      "$value": "{color/white}",
-     "$description": "Ghost / text button on an inverse surface."
+     "$description": "Text and icons of a ghost button on an inverse surface."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/neutral/900}"
+     "$value": "{color/neutral/900}",
+     "$description": "Hover background of a ghost button on an inverse surface."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/neutral/800}"
+     "$value": "{color/neutral/800}",
+     "$description": "Pressed background of a ghost button on an inverse surface."
     }
    },
    "inverse-disabled": {
     "bg": {
      "$type": "color",
      "$value": "{color/neutral/900}",
-     "$description": "Disabled button on an inverse surface."
+     "$description": "Disabled fill of a solid button on an inverse surface."
     },
     "text": {
      "$type": "color",
      "$value": "{color/neutral/400}",
-     "$description": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button."
+     "$description": "Disabled text and icons on inverse buttons and inverse ghost buttons."
     }
    },
    "danger-ghost": {
     "text": {
      "$type": "color",
      "$value": "{color/error/700}",
-     "$description": "Destructive ghost button."
+     "$description": "Destructive text action on a neutral surface, such as a danger menu item."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/error/100}"
-    },
-    "bg-active": {
-     "$type": "color",
-     "$value": "{color/error/200}"
+     "$value": "{color/error/100}",
+     "$description": "Hover background of a destructive ghost action or danger menu item."
     }
    }
   },
@@ -1997,150 +1826,128 @@
     "bg": {
      "$type": "color",
      "$value": "{color/success/100}",
-     "$description": "success message background."
+     "$description": "Success background wash for a success alert, badge, tag or toast."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/success/300}"
+     "$value": "{color/success/300}",
+     "$description": "Success outline for completed or verified states and items."
     },
     "text": {
      "$type": "color",
      "$value": "{color/success/700}",
-     "$description": "Text on status.success.bg."
+     "$description": "Text on status.success.bg and in success messages; meets 4.5:1."
     },
     "icon": {
      "$type": "color",
      "$value": "{color/success/600}",
-     "$description": "Icon on surface or subtle bg. 3:1."
+     "$description": "Success icon, meter fill and progress tone on surfaces and subtle success backgrounds; meets 3:1."
     },
     "solid-bg": {
      "$type": "color",
      "$value": "{color/success/600}",
-     "$description": "Solid fill (badge, banner)."
+     "$description": "Solid success fill for solid badges, banner markers and alert icons; pair with status.success.solid-text."
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/white}"
+     "$value": "{color/white}",
+     "$description": "Text and icons on status.success.solid-bg; meets 4.5:1."
     }
    },
    "warning": {
     "bg": {
      "$type": "color",
      "$value": "{color/warning/100}",
-     "$description": "warning message background."
+     "$description": "Warning background wash for a warning alert, badge, tag or toast."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/warning/300}"
+     "$value": "{color/warning/300}",
+     "$description": "Warning outline for warning state borders. Beta: status border role kept for warning; no component inherits it yet."
     },
     "text": {
      "$type": "color",
      "$value": "{color/warning/800}",
-     "$description": "Text on status.warning.bg."
+     "$description": "Text on status.warning.bg and in warning messages; meets 4.5:1."
     },
     "icon": {
      "$type": "color",
      "$value": "{color/warning/700}",
-     "$description": "Icon on surface or subtle bg. 3:1."
+     "$description": "Warning icon, meter fill and progress tone on surfaces and subtle warning backgrounds; meets 3:1."
     },
     "solid-bg": {
      "$type": "color",
      "$value": "{color/warning/600}",
-     "$description": "Solid fill (badge, banner)."
+     "$description": "Solid warning fill for solid badges, banner markers and alert icons; pair with status.warning.solid-text."
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/neutral/950}"
+     "$value": "{color/neutral/950}",
+     "$description": "Text and icons on status.warning.solid-bg; meets 4.5:1."
     }
    },
    "danger": {
     "bg": {
      "$type": "color",
      "$value": "{color/error/100}",
-     "$description": "danger message background."
+     "$description": "Danger background wash for a danger alert, badge, tag or toast."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/error/300}"
+     "$value": "{color/error/300}",
+     "$description": "Danger outline for an error or invalid-control state."
     },
     "text": {
      "$type": "color",
      "$value": "{color/error/700}",
-     "$description": "Text on status.danger.bg."
+     "$description": "Text on status.danger.bg and in danger messages; meets 4.5:1."
     },
     "icon": {
      "$type": "color",
      "$value": "{color/error/600}",
-     "$description": "Icon on surface or subtle bg. 3:1."
+     "$description": "Danger icon, meter fill and progress tone on surfaces and subtle danger backgrounds; meets 3:1."
     },
     "solid-bg": {
      "$type": "color",
      "$value": "{color/error/500}",
-     "$description": "Solid fill (badge, banner)."
+     "$description": "Solid danger fill for solid badges, banner markers and alert icons; pair with status.danger.solid-text."
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/white}"
+     "$value": "{color/white}",
+     "$description": "Text and icons on status.danger.solid-bg; meets 4.5:1."
     }
    },
    "info": {
     "bg": {
      "$type": "color",
      "$value": "{color/info/100}",
-     "$description": "info message background."
+     "$description": "Info background wash for a info alert, badge, tag or toast."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/info/300}"
+     "$value": "{color/info/300}",
+     "$description": "Info outline for informational state borders. Beta: status border role kept for info; no component inherits it yet."
     },
     "text": {
      "$type": "color",
      "$value": "{color/info/700}",
-     "$description": "Text on status.info.bg."
+     "$description": "Text on status.info.bg and in info messages; meets 4.5:1."
     },
     "icon": {
      "$type": "color",
      "$value": "{color/info/600}",
-     "$description": "Icon on surface or subtle bg. 3:1."
+     "$description": "Info icon, meter fill and progress tone on surfaces and subtle info backgrounds; meets 3:1."
     },
     "solid-bg": {
      "$type": "color",
      "$value": "{color/info/700}",
-     "$description": "Solid fill (badge, banner)."
+     "$description": "Solid info fill for solid badges, banner markers and alert icons; pair with status.info.solid-text."
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/white}"
-    }
-   },
-   "neutral": {
-    "bg": {
-     "$type": "color",
-     "$value": "{color/neutral/100}",
-     "$description": "Neutral status background (draft, inactive, archived)."
-    },
-    "border": {
-     "$type": "color",
-     "$value": "{color/neutral/300}"
-    },
-    "text": {
-     "$type": "color",
-     "$value": "{color/neutral/800}",
-     "$description": "Text on status.neutral.bg."
-    },
-    "icon": {
-     "$type": "color",
-     "$value": "{color/neutral/700}",
-     "$description": "Icon on surface or neutral bg. 3:1."
-    },
-    "solid-bg": {
-     "$type": "color",
-     "$value": "{color/neutral/700}",
-     "$description": "Solid neutral fill (badge)."
-    },
-    "solid-text": {
-     "$type": "color",
-     "$value": "{color/white}"
+     "$value": "{color/white}",
+     "$description": "Text and icons on status.info.solid-bg; meets 4.5:1."
     }
    }
   },
@@ -2157,7 +1964,7 @@
      "alpha": 1,
      "hex": "#037fc7"
     },
-    "$description": "Categorical chart series 1 to 11. Always pair with labels or patterns."
+    "$description": "Categorical chart series 1 of 11 (start here); use series in order and pair each with a label or pattern, never colour alone."
    },
    "2": {
     "$type": "color",
@@ -2170,7 +1977,8 @@
      ],
      "alpha": 1,
      "hex": "#0a8f9b"
-    }
+    },
+    "$description": "Categorical chart series 2 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "3": {
     "$type": "color",
@@ -2183,7 +1991,8 @@
      ],
      "alpha": 1,
      "hex": "#c94636"
-    }
+    },
+    "$description": "Categorical chart series 3 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "4": {
     "$type": "color",
@@ -2196,7 +2005,8 @@
      ],
      "alpha": 1,
      "hex": "#3f68b5"
-    }
+    },
+    "$description": "Categorical chart series 4 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "5": {
     "$type": "color",
@@ -2209,7 +2019,8 @@
      ],
      "alpha": 1,
      "hex": "#af6300"
-    }
+    },
+    "$description": "Categorical chart series 5 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "6": {
     "$type": "color",
@@ -2222,7 +2033,8 @@
      ],
      "alpha": 1,
      "hex": "#89702e"
-    }
+    },
+    "$description": "Categorical chart series 6 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "7": {
     "$type": "color",
@@ -2235,7 +2047,8 @@
      ],
      "alpha": 1,
      "hex": "#646a6f"
-    }
+    },
+    "$description": "Categorical chart series 7 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "8": {
     "$type": "color",
@@ -2248,7 +2061,8 @@
      ],
      "alpha": 1,
      "hex": "#715e01"
-    }
+    },
+    "$description": "Categorical chart series 8 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "9": {
     "$type": "color",
@@ -2261,7 +2075,8 @@
      ],
      "alpha": 1,
      "hex": "#8d6161"
-    }
+    },
+    "$description": "Categorical chart series 9 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "10": {
     "$type": "color",
@@ -2274,7 +2089,8 @@
      ],
      "alpha": 1,
      "hex": "#6e5839"
-    }
+    },
+    "$description": "Categorical chart series 10 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "11": {
     "$type": "color",
@@ -2287,163 +2103,141 @@
      ],
      "alpha": 1,
      "hex": "#7c695d"
-    }
+    },
+    "$description": "Categorical chart series 11 of 11; use series in order and pair each with a label or pattern, never colour alone."
    },
    "seq": {
     "1": {
      "$type": "color",
      "$value": "{color/info/100}",
-     "$description": "Sequential scale, 7 steps, low to high magnitude. Steps 1 to 4 are low-magnitude fills and are not guaranteed 3:1: outline cells or print the value."
+     "$description": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "2": {
      "$type": "color",
-     "$value": "{color/info/200}"
+     "$value": "{color/info/200}",
+     "$description": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "3": {
      "$type": "color",
-     "$value": "{color/info/300}"
+     "$value": "{color/info/300}",
+     "$description": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "4": {
      "$type": "color",
-     "$value": "{color/info/400}"
+     "$value": "{color/info/400}",
+     "$description": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "5": {
      "$type": "color",
-     "$value": "{color/info/500}"
+     "$value": "{color/info/500}",
+     "$description": "Sequential chart scale step 5 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "6": {
      "$type": "color",
-     "$value": "{color/info/700}"
+     "$value": "{color/info/700}",
+     "$description": "Sequential chart scale step 6 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "7": {
      "$type": "color",
-     "$value": "{color/info/900}"
+     "$value": "{color/info/900}",
+     "$description": "Sequential chart scale step 7 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     }
    },
    "div": {
     "1": {
      "$type": "color",
      "$value": "{color/error/700}",
-     "$description": "Diverging scale, 7 steps: 1 strong negative (red), 4 neutral, 7 strong positive (blue). Steps 2 to 3 and 5 to 6 are mid fills; outline cells or print the value."
+     "$description": "Diverging chart scale step 1 of 7, strong negative (red). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "2": {
      "$type": "color",
-     "$value": "{color/error/500}"
+     "$value": "{color/error/500}",
+     "$description": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "3": {
      "$type": "color",
-     "$value": "{color/error/200}"
+     "$value": "{color/error/200}",
+     "$description": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "4": {
      "$type": "color",
-     "$value": "{color/neutral/100}"
+     "$value": "{color/neutral/100}",
+     "$description": "Diverging chart scale step 4 of 7, neutral midpoint. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "5": {
      "$type": "color",
-     "$value": "{color/info/200}"
+     "$value": "{color/info/200}",
+     "$description": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "6": {
      "$type": "color",
-     "$value": "{color/info/500}"
+     "$value": "{color/info/500}",
+     "$description": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     },
     "7": {
      "$type": "color",
-     "$value": "{color/info/700}"
+     "$value": "{color/info/700}",
+     "$description": "Diverging chart scale step 7 of 7, strong positive (blue). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
     }
    },
    "grid": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Chart gridlines. Decorative."
+    "$description": "Chart gridline colour, decorative only. Beta: chart role kept for hand-authored charts; no component inherits it yet."
    },
    "axis": {
     "$type": "color",
     "$value": "{color/neutral/600}",
-    "$description": "Axis lines and ticks. 3:1."
+    "$description": "Chart axis lines and ticks, 3:1 on surfaces. Beta: chart role kept for hand-authored charts; no component inherits it yet."
    },
    "neutral": {
     "$type": "color",
     "$value": "{color/neutral/500}",
-    "$description": "Other, no data, or a de-emphasised series. 3:1."
+    "$description": "De-emphasised, no-data or other chart series, 3:1. Beta: chart role kept for hand-authored charts; no component inherits it yet."
    },
    "positive": {
     "$type": "color",
     "$value": "{color/success/600}",
-    "$description": "Gain. Never the only cue: add an arrow or sign."
+    "$description": "Chart gain colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet."
    },
    "negative": {
     "$type": "color",
     "$value": "{color/error/500}",
-    "$description": "Loss. Never the only cue: add an arrow or sign."
+    "$description": "Chart loss colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet."
    }
   },
   "icon": {
    "primary": {
     "$type": "color",
     "$value": "{color/neutral/950}",
-    "$description": "Default icon. Same value as text.primary."
+    "$description": "Default foreground icon on surfaces; shares the value of text.primary for consistency."
    },
    "secondary": {
     "$type": "color",
     "$value": "{color/neutral/600}",
-    "$description": "Supporting icon. 3:1 on surfaces."
-   },
-   "disabled": {
-    "$type": "color",
-    "$value": "{color/neutral/400}",
-    "$description": "Disabled icon. Exempt from contrast rules."
-   },
-   "inverse": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Icon on bg.inverse."
-   },
-   "on-nav": {
-    "$type": "color",
-    "$value": "{color/white}",
-    "$description": "Icon on bg.nav."
-   },
-   "brand": {
-    "$type": "color",
-    "$value": "{color/brand/700}",
-    "$description": "Brand-coloured icon on surfaces."
-   },
-   "accent": {
-    "$type": "color",
-    "$value": "{color/accent/600}",
-    "$description": "Accent-coloured icon on surfaces."
+    "$description": "Supporting or muted icon on surfaces; meets 3:1."
    }
   },
   "code": {
-   "bg": {
-    "$type": "color",
-    "$value": "{color/neutral/50}",
-    "$description": "Code block background (same as bg.surface-sunken)."
-   },
    "inline-bg": {
     "$type": "color",
     "$value": "{color/neutral/100}",
-    "$description": "Inline code chip background."
+    "$description": "Inline code chip background. Beta: code palette kept for highlighted code; no component inherits it yet."
    },
    "line-highlight": {
     "$type": "color",
     "$value": "{color/warning/100}",
-    "$description": "Highlighted line in a code block."
-   },
-   "text": {
-    "$type": "color",
-    "$value": "{color/neutral/950}",
-    "$description": "Default code text."
+    "$description": "Highlighted line background inside a code block. Beta: code palette kept for highlighted code; no component renders it yet."
    },
    "comment": {
     "$type": "color",
     "$value": "{color/neutral/700}",
-    "$description": "Comments."
+    "$description": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "punctuation": {
     "$type": "color",
     "$value": "{color/neutral/800}",
-    "$description": "Punctuation and operators."
+    "$description": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "keyword": {
     "$type": "color",
@@ -2457,7 +2251,7 @@
      "alpha": 1,
      "hex": "#0665a0"
     },
-    "$description": "Syntax colours. Each is 4.5:1 on code.bg and bg.surface; never rely on colour alone to carry meaning."
+    "$description": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "string": {
     "$type": "color",
@@ -2470,7 +2264,8 @@
      ],
      "alpha": 1,
      "hex": "#51412b"
-    }
+    },
+    "$description": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "number": {
     "$type": "color",
@@ -2483,7 +2278,8 @@
      ],
      "alpha": 1,
      "hex": "#6b3c03"
-    }
+    },
+    "$description": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "function": {
     "$type": "color",
@@ -2496,7 +2292,8 @@
      ],
      "alpha": 1,
      "hex": "#3f68b5"
-    }
+    },
+    "$description": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "type": {
     "$type": "color",
@@ -2509,7 +2306,8 @@
      ],
      "alpha": 1,
      "hex": "#373a3d"
-    }
+    },
+    "$description": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "variable": {
     "$type": "color",
@@ -2522,7 +2320,8 @@
      ],
      "alpha": 1,
      "hex": "#a92e21"
-    }
+    },
+    "$description": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    },
    "constant": {
     "$type": "color",
@@ -2535,42 +2334,8 @@
      ],
      "alpha": 1,
      "hex": "#625146"
-    }
-   }
-  },
-  "shadow": {
-   "base": {
-    "$type": "color",
-    "$value": "{color/neutral/950}",
-    "$description": "Opaque hue the elevation shadows are built from. Use with color-mix for a custom shadow."
-   },
-   "key": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.105882,
-      0.117647,
-      0.133333
-     ],
-     "alpha": 0.18,
-     "hex": "#1b1e22"
     },
-    "$description": "Key (directional) shadow colour: Neutral 950 at 18%, black at 70%."
-   },
-   "ambient": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.105882,
-      0.117647,
-      0.133333
-     ],
-     "alpha": 0.078,
-     "hex": "#1b1e22"
-    },
-    "$description": "Ambient (soft) shadow colour: Neutral 950 at 8%, black at 50%."
+    "$description": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
    }
   }
  },
@@ -3123,7 +2888,7 @@
   "ring-offset": {
    "$type": "dimension",
    "$value": "{space/0-5}",
-   "$description": "Gap between element and focus ring (2px). Used by affix, amount, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list."
+   "$description": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, amount, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list."
   }
  },
  "layout": {
@@ -3133,69 +2898,59 @@
     "value": 0,
     "unit": "px"
    },
-   "$description": "Height of fixed or sticky bars at the block start. JS may override it on the root; use it for scroll-padding-block-start and scroll-margin-block-start so focus is never obscured (WCAG 2.4.11). Used by navbar and skip-link."
+   "$description": "Block-start height of fixed or sticky bars; JS updates it on the root, and scrolling code uses it for scroll-padding and scroll-margin so anchored targets are never hidden. Used by navbar and skip-link."
   }
  },
  "density": {
   "scale": {
    "$type": "number",
    "$value": 1,
-   "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious."
-  },
-  "gap-inline": {
-   "$type": "dimension",
-   "$value": "{space/1-5}",
-   "$description": "Between an icon and its label inside a control, or between a label and its field / a title and its subtitle."
+   "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it."
   },
   "gap-control": {
    "$type": "dimension",
    "$value": "{space/2}",
-   "$description": "Between adjacent controls (button row). Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour."
+   "$description": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, button-group, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour."
   },
   "control-padding-x": {
    "$type": "dimension",
    "$value": "{space/3}",
-   "$description": "Inline padding inside a control. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button."
+   "$description": "Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button."
   },
   "gap-stack": {
    "$type": "dimension",
    "$value": "{space/3}",
-   "$description": "Between stacked blocks; padding inside compact containers such as tags and menu items. Used by color-picker, description-list, field, file-upload and radio-group."
+   "$description": "Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group."
   },
   "gap-field": {
    "$type": "dimension",
    "$value": "{space/4}",
-   "$description": "Between form fields; padding inside cards and panels. Used by color-picker, duration-input and field."
-  },
-  "gap-page": {
-   "$type": "dimension",
-   "$value": "{space/6}",
-   "$description": "Page gutter: inline padding of the page container; padding inside dialogs and large regions."
+   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker, duration-input and field."
   },
   "control-height-sm": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Height of a small control. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "gap-section": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Between page sections. Used by layout primitives and page-header."
+   "$description": "Gap between page sections and major regions. Used by layout primitives and page-header."
   },
   "control-height-md": {
    "$type": "dimension",
    "$value": "{space/10}",
-   "$description": "Height of a medium control. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
+   "$description": "Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
   },
   "row-height": {
    "$type": "dimension",
    "$value": "{space/11}",
-   "$description": "Height of a table or list row. Used by data-grid, file-upload, list and table."
+   "$description": "Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table."
   },
   "control-height-lg": {
    "$type": "dimension",
    "$value": "{space/12}",
-   "$description": "Height of a large control. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   }
  },
  "motion": {
@@ -3206,7 +2961,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "No animation (0ms). Reduced motion drops to 0.01ms."
+    "$description": "0ms: no transition or animation, for an instant state change. Beta: scale step kept for motion; no component uses it yet."
    },
    "100": {
     "$type": "duration",
@@ -3214,7 +2969,7 @@
      "value": 0.1,
      "unit": "s"
     },
-    "$description": "Quick transition (100ms). Reduced motion drops to 0.01ms. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
+    "$description": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
    "200": {
     "$type": "duration",
@@ -3222,7 +2977,7 @@
      "value": 0.2,
      "unit": "s"
     },
-    "$description": "Normal transition (200ms). Reduced motion drops to 0.01ms. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour."
+    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour."
    },
    "300": {
     "$type": "duration",
@@ -3230,7 +2985,7 @@
      "value": 0.3,
      "unit": "s"
     },
-    "$description": "Gentle transition (300ms). Reduced motion drops to 0.01ms."
+    "$description": "300ms: gentler transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet."
    },
    "500": {
     "$type": "duration",
@@ -3238,7 +2993,7 @@
      "value": 0.5,
      "unit": "s"
     },
-    "$description": "Expressive transition (500ms). Reduced motion drops to 0.01ms."
+    "$description": "500ms: expressive transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet."
    },
    "1200": {
     "$type": "duration",
@@ -3246,7 +3001,7 @@
      "value": 1.2,
      "unit": "s"
     },
-    "$description": "One cycle of an infinite animation (1200ms) such as a skeleton or spinner; components stop looping when reduced motion is asked for. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner."
+    "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner."
    }
   }
  }

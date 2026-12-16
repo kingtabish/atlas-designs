@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.32.0 — 16 Dec 2026
+
+Semantic token audit: all 241 semantic tokens reviewed one by one (146 pass, 43 beta, 48 removed, 4 merged). Merged bg.input into bg.surface, code.bg into bg.surface-sunken, code.text into text.primary and text.on-accent into accent.on; removed 48 redundant, duplicate-purpose or unused roles, and wired the skeleton component to bg.skeleton and bg.skeleton-shimmer, mark to bg.highlight and text.on-highlight, and field required markers to text.required. Every semantic token now has a use-based definition and the build rejects a semantic token with no description. 43 unreached scale, chart and code-palette roles carry $extensions.atlas.status = "beta" and are labelled Beta in the live and generated token tables; the build counts beta semantic tokens separately from primitives. Audit record: _core/docs/semantic-audit.md, linked from tokens.md.
+
 ## 1.31.0 — 16 Dec 2026
 
 Primitive token audit: all 193 primitive tokens reviewed one by one (153 pass, 25 beta, 15 removed). Removed the duplicate color.neutral.0 and 14 unused tokens (easing.accelerate, font.size.40, leading.28, five opacity state-layer tokens, space.px, space.3-5, z.0, z.1200, z.1500, z.1600) plus the orphaned density.space.px and density.space.3-5 semantic tokens. Wired border.width.none into 59 border:0 declarations and easing.linear into 10 spinner, progress and skeleton animations. Every primitive now has a use-based definition; 25 unreached palette/brand/breakpoint/radius tokens carry $extensions.atlas.status = "beta" and are labelled Beta in the live and generated token tables. The build now counts beta primitives and rejects a primitive with no description. Audit record: _core/docs/primitive-audit.md, linked from tokens.md.
