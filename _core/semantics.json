@@ -314,98 +314,6 @@
    }
   }
  },
- "radius": {
-  "control": {
-   "$type": "dimension",
-   "$value": "{radius.md}",
-   "$description": "Buttons, fields, selects, segmented controls.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-control"
-    }
-   }
-  },
-  "control-inner": {
-   "$type": "dimension",
-   "$value": "{radius.sm}",
-   "$description": "Inner corner where a control sits inside another (stepper inside number field).",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-control-inner"
-    }
-   }
-  },
-  "selector": {
-   "$type": "dimension",
-   "$value": "{radius.xs}",
-   "$description": "Checkbox and small indicators.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-selector"
-    }
-   }
-  },
-  "tag": {
-   "$type": "dimension",
-   "$value": "{radius.sm}",
-   "$description": "Tags and chips.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-tag"
-    }
-   }
-  },
-  "tooltip": {
-   "$type": "dimension",
-   "$value": "{radius.sm}",
-   "$description": "Tooltips.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-tooltip"
-    }
-   }
-  },
-  "popover": {
-   "$type": "dimension",
-   "$value": "{radius.md}",
-   "$description": "Menus and popovers.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-popover"
-    }
-   }
-  },
-  "card": {
-   "$type": "dimension",
-   "$value": "{radius.lg}",
-   "$description": "Cards and panels.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-card"
-    }
-   }
-  },
-  "dialog": {
-   "$type": "dimension",
-   "$value": "{radius.xl}",
-   "$description": "Dialogs, drawers and sheets.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-dialog"
-    }
-   }
-  },
-  "pill": {
-   "$type": "dimension",
-   "$value": "{radius.full}",
-   "$description": "Badges, switches, avatars, pills.",
-   "$extensions": {
-    "atlas": {
-     "cssVar": "--atlas-radius-pill"
-    }
-   }
-  }
- },
  "size": {
   "icon-inline": {
    "$type": "dimension",
@@ -1564,13 +1472,13 @@
   "bg": {
    "canvas": {
     "$type": "color",
-    "$value": "{color.moon.25}",
+    "$value": "{color.neutral.25}",
     "$description": "Page background.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-canvas",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -1583,7 +1491,7 @@
      "atlas": {
       "cssVar": "--atlas-color-bg-surface",
       "modes": {
-       "dark": "{color.moon.1000}"
+       "dark": "{color.neutral.1000}"
       }
      }
     }
@@ -1596,14 +1504,14 @@
      "atlas": {
       "cssVar": "--atlas-color-bg-surface-raised",
       "modes": {
-       "dark": "{color.moon.900}"
+       "dark": "{color.neutral.900}"
       }
      }
     }
    },
    "surface-sunken": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Wells, table headers, code blocks.",
     "$extensions": {
      "atlas": {
@@ -1616,13 +1524,13 @@
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Tooltips, snackbars.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-inverse",
       "modes": {
-       "dark": "{color.moon.50}"
+       "dark": "{color.neutral.50}"
       }
      }
     }
@@ -1668,26 +1576,26 @@
    },
    "hover": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Neutral hover wash.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-hover",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "active": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Neutral pressed wash.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-active",
       "modes": {
-       "dark": "{color.moon.700}"
+       "dark": "{color.neutral.700}"
       }
      }
     }
@@ -1707,13 +1615,13 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Disabled control background.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-disabled",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
@@ -1759,26 +1667,26 @@
    },
    "surface-strong": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Third neutral surface level: segmented tracks, chips, inactive tabs.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-surface-strong",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "inverse-subtle": {
     "$type": "color",
-    "$value": "{color.moon.900}",
+    "$value": "{color.neutral.900}",
     "$description": "Second inverse surface, for hover or a raised region inside bg.inverse.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-inverse-subtle",
       "modes": {
-       "dark": "{color.moon.100}"
+       "dark": "{color.neutral.100}"
       }
      }
     }
@@ -1843,46 +1751,46 @@
      "atlas": {
       "cssVar": "--atlas-color-bg-input",
       "modes": {
-       "dark": "{color.moon.1000}"
+       "dark": "{color.neutral.1000}"
       }
      }
     }
    },
    "input-readonly": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Read-only field background.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-input-readonly",
       "modes": {
-       "dark": "{color.moon.900}"
+       "dark": "{color.neutral.900}"
       }
      }
     }
    },
    "skeleton": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Skeleton placeholder base. Decorative.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-skeleton",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "skeleton-shimmer": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Skeleton shimmer highlight. Decorative.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-skeleton-shimmer",
       "modes": {
-       "dark": "{color.moon.700}"
+       "dark": "{color.neutral.700}"
       }
      }
     }
@@ -1916,7 +1824,7 @@
    "scrim-subtle": {
     "$type": "color",
     "$value": "#1b1e2252",
-    "$description": "Lighter backdrop for non-modal layers (side panels). Moon 950 at 32%, black at 50%.",
+    "$description": "Lighter backdrop for non-modal layers (side panels). Neutral 950 at 32%, black at 50%.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-scrim-subtle",
@@ -1930,7 +1838,7 @@
   "text": {
    "primary": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Body and headings.",
     "$extensions": {
      "atlas": {
@@ -1943,52 +1851,52 @@
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color.moon.800}",
+    "$value": "{color.neutral.800}",
     "$description": "Supporting text.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-secondary",
       "modes": {
-       "dark": "{color.moon.200}"
+       "dark": "{color.neutral.200}"
       }
      }
     }
    },
    "tertiary": {
     "$type": "color",
-    "$value": "{color.moon.700}",
+    "$value": "{color.neutral.700}",
     "$description": "Hints, meta. Still AA.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-tertiary",
       "modes": {
-       "dark": "{color.moon.300}"
+       "dark": "{color.neutral.300}"
       }
      }
     }
    },
    "placeholder": {
     "$type": "color",
-    "$value": "{color.moon.700}",
+    "$value": "{color.neutral.700}",
     "$description": "Input placeholder. Meets AA contrast.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-placeholder",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.moon.600}",
+    "$value": "{color.neutral.600}",
     "$description": "Disabled text. Exempt from contrast rules.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-disabled",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
@@ -2001,7 +1909,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-inverse",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2021,13 +1929,13 @@
    },
    "on-nav-muted": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Secondary text on bg.nav.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-on-nav-muted",
       "modes": {
-       "dark": "{color.moon.200}"
+       "dark": "{color.neutral.200}"
       }
      }
     }
@@ -2092,7 +2000,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-on-brand",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2105,7 +2013,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-on-accent",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2118,7 +2026,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-on-danger",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2131,20 +2039,20 @@
      "atlas": {
       "cssVar": "--atlas-color-text-on-success",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
    },
    "on-warning": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Text on status.warning.solid-bg.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-on-warning",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2157,14 +2065,14 @@
      "atlas": {
       "cssVar": "--atlas-color-text-on-info",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
    },
    "on-highlight": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Text on bg.highlight and bg.highlight-active.",
     "$extensions": {
      "atlas": {
@@ -2177,39 +2085,39 @@
    },
    "inverse-secondary": {
     "$type": "color",
-    "$value": "{color.moon.200}",
+    "$value": "{color.neutral.200}",
     "$description": "Supporting text on bg.inverse.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-inverse-secondary",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "inverse-tertiary": {
     "$type": "color",
-    "$value": "{color.moon.300}",
+    "$value": "{color.neutral.300}",
     "$description": "Hints and meta on bg.inverse. Still AA.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-inverse-tertiary",
       "modes": {
-       "dark": "{color.moon.700}"
+       "dark": "{color.neutral.700}"
       }
      }
     }
    },
    "inverse-disabled": {
     "$type": "color",
-    "$value": "{color.moon.600}",
+    "$value": "{color.neutral.600}",
     "$description": "Disabled text on bg.inverse. Exempt from contrast rules.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-inverse-disabled",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
@@ -2268,13 +2176,13 @@
    },
    "static-dark": {
     "$type": "color",
-    "$value": "{color.moon.1050}",
+    "$value": "{color.neutral.1050}",
     "$description": "Always dark, in every theme. Only for text on a surface that is always light, such as a photo overlay.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-text-static-dark",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2296,52 +2204,52 @@
   "border": {
    "subtle": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Hairline dividers.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-subtle",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "default": {
     "$type": "color",
-    "$value": "{color.moon.200}",
+    "$value": "{color.neutral.200}",
     "$description": "Cards, separators.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-default",
       "modes": {
-       "dark": "{color.moon.700}"
+       "dark": "{color.neutral.700}"
       }
      }
     }
    },
    "strong": {
     "$type": "color",
-    "$value": "{color.moon.700}",
+    "$value": "{color.neutral.700}",
     "$description": "Emphasised borders and control hover.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-strong",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
    },
    "input": {
     "$type": "color",
-    "$value": "{color.moon.600}",
+    "$value": "{color.neutral.600}",
     "$description": "Form control outline. 3:1 on surface, canvas, sunken and hover washes.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-input",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
@@ -2387,26 +2295,26 @@
    },
    "muted": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Faintest hairline. Decorative only: never the only cue for a boundary.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-muted",
       "modes": {
-       "dark": "{color.moon.900}"
+       "dark": "{color.neutral.900}"
       }
      }
     }
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.moon.200}",
+    "$value": "{color.neutral.200}",
     "$description": "Disabled control outline. Exempt from contrast rules.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-disabled",
       "modes": {
-       "dark": "{color.moon.700}"
+       "dark": "{color.neutral.700}"
       }
      }
     }
@@ -2471,33 +2379,33 @@
      "atlas": {
       "cssVar": "--atlas-color-border-inverse",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
    },
    "inverse-muted": {
     "$type": "color",
-    "$value": "{color.moon.400}",
+    "$value": "{color.neutral.400}",
     "$description": "Divider on bg.inverse.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-inverse-muted",
       "modes": {
-       "dark": "{color.moon.600}"
+       "dark": "{color.neutral.600}"
       }
      }
     }
    },
    "static-dark": {
     "$type": "color",
-    "$value": "{color.moon.1050}",
+    "$value": "{color.neutral.1050}",
     "$description": "Always dark. Only on always-light surfaces.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-border-static-dark",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -2563,7 +2471,7 @@
       "atlas": {
        "cssVar": "--atlas-color-action-primary-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -2716,7 +2624,7 @@
       "atlas": {
        "cssVar": "--atlas-color-action-danger-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -2725,26 +2633,26 @@
    "disabled": {
     "bg": {
      "$type": "color",
-     "$value": "{color.moon.200}",
+     "$value": "{color.neutral.200}",
      "$description": "Disabled filled control.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-disabled-bg",
        "modes": {
-        "dark": "{color.moon.800}"
+        "dark": "{color.neutral.800}"
        }
       }
      }
     },
     "text": {
      "$type": "color",
-     "$value": "{color.moon.600}",
+     "$value": "{color.neutral.600}",
      "$description": "Text on action.disabled.bg. Exempt from contrast rules.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-disabled-text",
        "modes": {
-        "dark": "{color.moon.400}"
+        "dark": "{color.neutral.400}"
        }
       }
      }
@@ -2759,39 +2667,39 @@
       "atlas": {
        "cssVar": "--atlas-color-action-neutral-bg",
        "modes": {
-        "dark": "{color.moon.1000}"
+        "dark": "{color.neutral.1000}"
        }
       }
      }
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color.moon.50}",
+     "$value": "{color.neutral.50}",
      "$description": "Neutral button hover.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-neutral-bg-hover",
        "modes": {
-        "dark": "{color.moon.800}"
+        "dark": "{color.neutral.800}"
        }
       }
      }
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color.moon.100}",
+     "$value": "{color.neutral.100}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-neutral-bg-active",
        "modes": {
-        "dark": "{color.moon.700}"
+        "dark": "{color.neutral.700}"
        }
       }
      }
     },
     "text": {
      "$type": "color",
-     "$value": "{color.moon.950}",
+     "$value": "{color.neutral.950}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-neutral-text",
@@ -2803,13 +2711,13 @@
     },
     "border": {
      "$type": "color",
-     "$value": "{color.moon.600}",
+     "$value": "{color.neutral.600}",
      "$description": "Neutral button outline. 3:1.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-neutral-border",
        "modes": {
-        "dark": "{color.moon.300}"
+        "dark": "{color.neutral.300}"
        }
       }
      }
@@ -2824,38 +2732,38 @@
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-bg",
        "modes": {
-        "dark": "{color.moon.1000}"
+        "dark": "{color.neutral.1000}"
        }
       }
      }
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color.moon.100}",
+     "$value": "{color.neutral.100}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-bg-hover",
        "modes": {
-        "dark": "{color.moon.800}"
+        "dark": "{color.neutral.800}"
        }
       }
      }
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color.moon.200}",
+     "$value": "{color.neutral.200}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-bg-active",
        "modes": {
-        "dark": "{color.moon.700}"
+        "dark": "{color.neutral.700}"
        }
       }
      }
     },
     "text": {
      "$type": "color",
-     "$value": "{color.moon.950}",
+     "$value": "{color.neutral.950}",
      "$description": "Text on the inverse button.",
      "$extensions": {
       "atlas": {
@@ -2876,31 +2784,31 @@
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-ghost-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color.moon.900}",
+     "$value": "{color.neutral.900}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-ghost-bg-hover",
        "modes": {
-        "dark": "{color.moon.100}"
+        "dark": "{color.neutral.100}"
        }
       }
      }
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color.moon.800}",
+     "$value": "{color.neutral.800}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-ghost-bg-active",
        "modes": {
-        "dark": "{color.moon.200}"
+        "dark": "{color.neutral.200}"
        }
       }
      }
@@ -2909,26 +2817,26 @@
    "inverse-disabled": {
     "bg": {
      "$type": "color",
-     "$value": "{color.moon.900}",
+     "$value": "{color.neutral.900}",
      "$description": "Disabled button on an inverse surface.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-disabled-bg",
        "modes": {
-        "dark": "{color.moon.200}"
+        "dark": "{color.neutral.200}"
        }
       }
      }
     },
     "text": {
      "$type": "color",
-     "$value": "{color.moon.400}",
+     "$value": "{color.neutral.400}",
      "$description": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-inverse-disabled-text",
        "modes": {
-        "dark": "{color.moon.600}"
+        "dark": "{color.neutral.600}"
        }
       }
      }
@@ -2996,7 +2904,7 @@
      "atlas": {
       "cssVar": "--atlas-color-accent-on",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -3099,7 +3007,7 @@
       "atlas": {
        "cssVar": "--atlas-color-status-success-solid-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -3172,12 +3080,12 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color.moon.950}",
+     "$value": "{color.neutral.950}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-warning-solid-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -3255,7 +3163,7 @@
       "atlas": {
        "cssVar": "--atlas-color-status-danger-solid-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -3333,7 +3241,7 @@
       "atlas": {
        "cssVar": "--atlas-color-status-info-solid-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -3342,64 +3250,64 @@
    "neutral": {
     "bg": {
      "$type": "color",
-     "$value": "{color.moon.100}",
+     "$value": "{color.neutral.100}",
      "$description": "Neutral status background (draft, inactive, archived).",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-bg",
        "modes": {
-        "dark": "{color.moon.900}"
+        "dark": "{color.neutral.900}"
        }
       }
      }
     },
     "border": {
      "$type": "color",
-     "$value": "{color.moon.300}",
+     "$value": "{color.neutral.300}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-border",
        "modes": {
-        "dark": "{color.moon.700}"
+        "dark": "{color.neutral.700}"
        }
       }
      }
     },
     "text": {
      "$type": "color",
-     "$value": "{color.moon.800}",
+     "$value": "{color.neutral.800}",
      "$description": "Text on status.neutral.bg.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-text",
        "modes": {
-        "dark": "{color.moon.200}"
+        "dark": "{color.neutral.200}"
        }
       }
      }
     },
     "icon": {
      "$type": "color",
-     "$value": "{color.moon.700}",
+     "$value": "{color.neutral.700}",
      "$description": "Icon on surface or neutral bg. 3:1.",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-icon",
        "modes": {
-        "dark": "{color.moon.300}"
+        "dark": "{color.neutral.300}"
        }
       }
      }
     },
     "solid-bg": {
      "$type": "color",
-     "$value": "{color.moon.700}",
+     "$value": "{color.neutral.700}",
      "$description": "Solid neutral fill (badge).",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-solid-bg",
        "modes": {
-        "dark": "{color.moon.400}"
+        "dark": "{color.neutral.400}"
        }
       }
      }
@@ -3411,7 +3319,7 @@
       "atlas": {
        "cssVar": "--atlas-color-status-neutral-solid-text",
        "modes": {
-        "dark": "{color.moon.1050}"
+        "dark": "{color.neutral.1050}"
        }
       }
      }
@@ -3679,12 +3587,12 @@
     },
     "4": {
      "$type": "color",
-     "$value": "{color.moon.100}",
+     "$value": "{color.neutral.100}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-dataviz-div-4",
        "modes": {
-        "dark": "{color.moon.800}"
+        "dark": "{color.neutral.800}"
        }
       }
      }
@@ -3728,39 +3636,39 @@
    },
    "grid": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Chart gridlines. Decorative.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-grid",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
    },
    "axis": {
     "$type": "color",
-    "$value": "{color.moon.600}",
+    "$value": "{color.neutral.600}",
     "$description": "Axis lines and ticks. 3:1.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-axis",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
    },
    "neutral": {
     "$type": "color",
-    "$value": "{color.moon.500}",
+    "$value": "{color.neutral.500}",
     "$description": "Other, no data, or a de-emphasised series. 3:1.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-neutral",
       "modes": {
-       "dark": "{color.moon.500}"
+       "dark": "{color.neutral.500}"
       }
      }
     }
@@ -3795,7 +3703,7 @@
   "icon": {
    "primary": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Default icon. Same value as text.primary.",
     "$extensions": {
      "atlas": {
@@ -3808,26 +3716,26 @@
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color.moon.600}",
+    "$value": "{color.neutral.600}",
     "$description": "Supporting icon. 3:1 on surfaces.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-icon-secondary",
       "modes": {
-       "dark": "{color.moon.300}"
+       "dark": "{color.neutral.300}"
       }
      }
     }
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.moon.400}",
+    "$value": "{color.neutral.400}",
     "$description": "Disabled icon. Exempt from contrast rules.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-icon-disabled",
       "modes": {
-       "dark": "{color.moon.600}"
+       "dark": "{color.neutral.600}"
       }
      }
     }
@@ -3840,7 +3748,7 @@
      "atlas": {
       "cssVar": "--atlas-color-icon-inverse",
       "modes": {
-       "dark": "{color.moon.1050}"
+       "dark": "{color.neutral.1050}"
       }
      }
     }
@@ -3888,7 +3796,7 @@
   "code": {
    "bg": {
     "$type": "color",
-    "$value": "{color.moon.50}",
+    "$value": "{color.neutral.50}",
     "$description": "Code block background (same as bg.surface-sunken).",
     "$extensions": {
      "atlas": {
@@ -3901,13 +3809,13 @@
    },
    "inline-bg": {
     "$type": "color",
-    "$value": "{color.moon.100}",
+    "$value": "{color.neutral.100}",
     "$description": "Inline code chip background.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-inline-bg",
       "modes": {
-       "dark": "{color.moon.800}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
@@ -3920,14 +3828,14 @@
      "atlas": {
       "cssVar": "--atlas-color-code-line-highlight",
       "modes": {
-       "dark": "{color.moon.900}"
+       "dark": "{color.neutral.900}"
       }
      }
     }
    },
    "text": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Default code text.",
     "$extensions": {
      "atlas": {
@@ -3940,26 +3848,26 @@
    },
    "comment": {
     "$type": "color",
-    "$value": "{color.moon.700}",
+    "$value": "{color.neutral.700}",
     "$description": "Comments.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-comment",
       "modes": {
-       "dark": "{color.moon.400}"
+       "dark": "{color.neutral.400}"
       }
      }
     }
    },
    "punctuation": {
     "$type": "color",
-    "$value": "{color.moon.800}",
+    "$value": "{color.neutral.800}",
     "$description": "Punctuation and operators.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-code-punctuation",
       "modes": {
-       "dark": "{color.moon.300}"
+       "dark": "{color.neutral.300}"
       }
      }
     }
@@ -4053,7 +3961,7 @@
   "shadow": {
    "base": {
     "$type": "color",
-    "$value": "{color.moon.950}",
+    "$value": "{color.neutral.950}",
     "$description": "Opaque hue the elevation shadows are built from. Use with color-mix for a custom shadow.",
     "$extensions": {
      "atlas": {
@@ -4067,7 +3975,7 @@
    "key": {
     "$type": "color",
     "$value": "#1b1e222e",
-    "$description": "Key (directional) shadow colour: Moon 950 at 18%, black at 70%.",
+    "$description": "Key (directional) shadow colour: Neutral 950 at 18%, black at 70%.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-shadow-key",
@@ -4080,7 +3988,7 @@
    "ambient": {
     "$type": "color",
     "$value": "#1b1e2214",
-    "$description": "Ambient (soft) shadow colour: Moon 950 at 8%, black at 50%.",
+    "$description": "Ambient (soft) shadow colour: Neutral 950 at 8%, black at 50%.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-shadow-ambient",

@@ -119,7 +119,605 @@
    },
    "$description": "Pure black."
   },
-  "moon": {
+  "brand": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.941176,
+      0.972549,
+      1
+     ],
+     "alpha": 1,
+     "hex": "#f0f8ff"
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.87451,
+      0.941176,
+      1
+     ],
+     "alpha": 1,
+     "hex": "#dff0ff"
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.745098,
+      0.878431,
+      0.996078
+     ],
+     "alpha": 1,
+     "hex": "#bee0fe"
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.517647,
+      0.780392,
+      1
+     ],
+     "alpha": 1,
+     "hex": "#84c7ff"
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.301961,
+      0.654902,
+      0.933333
+     ],
+     "alpha": 1,
+     "hex": "#4da7ee"
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.062745,
+      0.541176,
+      0.843137
+     ],
+     "alpha": 1,
+     "hex": "#108ad7"
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.023529,
+      0.435294,
+      0.690196
+     ],
+     "alpha": 1,
+     "hex": "#066fb0"
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.019608,
+      0.345098,
+      0.54902
+     ],
+     "alpha": 1,
+     "hex": "#05588c"
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.266667,
+      0.431373
+     ],
+     "alpha": 1,
+     "hex": "#00446e"
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.003922,
+      0.192157,
+      0.317647
+     ],
+     "alpha": 1,
+     "hex": "#013151"
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.011765,
+      0.121569,
+      0.207843
+     ],
+     "alpha": 1,
+     "hex": "#031f35"
+    }
+   }
+  },
+  "accent": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.94902,
+      0.968627,
+      1
+     ],
+     "alpha": 1,
+     "hex": "#f2f7ff"
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.890196,
+      0.933333,
+      1
+     ],
+     "alpha": 1,
+     "hex": "#e3eeff"
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.788235,
+      0.866667,
+      0.980392
+     ],
+     "alpha": 1,
+     "hex": "#c9ddfa"
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.643137,
+      0.756863,
+      0.929412
+     ],
+     "alpha": 1,
+     "hex": "#a4c1ed"
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.490196,
+      0.635294,
+      0.847059
+     ],
+     "alpha": 1,
+     "hex": "#7da2d8"
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.364706,
+      0.521569,
+      0.74902
+     ],
+     "alpha": 1,
+     "hex": "#5d85bf"
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.270588,
+      0.419608,
+      0.635294
+     ],
+     "alpha": 1,
+     "hex": "#456ba2"
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.207843,
+      0.329412,
+      0.513725
+     ],
+     "alpha": 1,
+     "hex": "#355483"
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.160784,
+      0.254902,
+      0.392157
+     ],
+     "alpha": 1,
+     "hex": "#294164"
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.117647,
+      0.184314,
+      0.278431
+     ],
+     "alpha": 1,
+     "hex": "#1e2f47"
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.07451,
+      0.117647,
+      0.180392
+     ],
+     "alpha": 1,
+     "hex": "#131e2e"
+    }
+   },
+   "bg": {
+    "$type": "color",
+    "$value": "{color/accent/400}",
+    "$description": "Solid accent fill."
+   },
+   "on": {
+    "$type": "color",
+    "$value": "{color/neutral/1050}",
+    "$description": "Text on accent.bg."
+   },
+   "bg-hover": {
+    "$type": "color",
+    "$value": "{color/accent/300}"
+   },
+   "bg-active": {
+    "$type": "color",
+    "$value": "{color/accent/200}"
+   }
+  },
+  "jade": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.941176,
+      0.976471,
+      0.956863
+     ],
+     "alpha": 1,
+     "hex": "#f0f9f4"
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.870588,
+      0.956863,
+      0.909804
+     ],
+     "alpha": 1,
+     "hex": "#def4e8"
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.737255,
+      0.905882,
+      0.815686
+     ],
+     "alpha": 1,
+     "hex": "#bce7d0"
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.490196,
+      0.835294,
+      0.670588
+     ],
+     "alpha": 1,
+     "hex": "#7dd5ab"
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.227451,
+      0.729412,
+      0.52549
+     ],
+     "alpha": 1,
+     "hex": "#3aba86"
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.611765,
+      0.415686
+     ],
+     "alpha": 1,
+     "hex": "#009c6a"
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.494118,
+      0.333333
+     ],
+     "alpha": 1,
+     "hex": "#007e55"
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.392157,
+      0.262745
+     ],
+     "alpha": 1,
+     "hex": "#006443"
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.301961,
+      0.2
+     ],
+     "alpha": 1,
+     "hex": "#004d33"
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.219608,
+      0.141176
+     ],
+     "alpha": 1,
+     "hex": "#003824"
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.003922,
+      0.141176,
+      0.086275
+     ],
+     "alpha": 1,
+     "hex": "#012416"
+    }
+   }
+  },
+  "gold": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.980392,
+      0.964706,
+      0.933333
+     ],
+     "alpha": 1,
+     "hex": "#faf6ee"
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.964706,
+      0.929412,
+      0.843137
+     ],
+     "alpha": 1,
+     "hex": "#f6edd7"
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.929412,
+      0.85098,
+      0.690196
+     ],
+     "alpha": 1,
+     "hex": "#edd9b0"
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.862745,
+      0.733333,
+      0.454902
+     ],
+     "alpha": 1,
+     "hex": "#dcbb74"
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.756863,
+      0.603922,
+      0.231373
+     ],
+     "alpha": 1,
+     "hex": "#c19a3b"
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.647059,
+      0.490196,
+      0.003922
+     ],
+     "alpha": 1,
+     "hex": "#a57d01"
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.521569,
+      0.392157,
+      0
+     ],
+     "alpha": 1,
+     "hex": "#856400"
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.415686,
+      0.309804,
+      0
+     ],
+     "alpha": 1,
+     "hex": "#6a4f00"
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.321569,
+      0.239216,
+      0.007843
+     ],
+     "alpha": 1,
+     "hex": "#523d02"
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.235294,
+      0.172549,
+      0.007843
+     ],
+     "alpha": 1,
+     "hex": "#3c2c02"
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.152941,
+      0.105882,
+      0
+     ],
+     "alpha": 1,
+     "hex": "#271b00"
+    }
+   }
+  },
+  "neutral": {
    "0": {
     "$type": "color",
     "$value": {
@@ -792,618 +1390,20 @@
     }
    }
   },
-  "brand": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.941176,
-      0.972549,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#f0f8ff"
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.87451,
-      0.941176,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#dff0ff"
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.745098,
-      0.878431,
-      0.996078
-     ],
-     "alpha": 1,
-     "hex": "#bee0fe"
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.517647,
-      0.780392,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#84c7ff"
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.301961,
-      0.654902,
-      0.933333
-     ],
-     "alpha": 1,
-     "hex": "#4da7ee"
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.062745,
-      0.541176,
-      0.843137
-     ],
-     "alpha": 1,
-     "hex": "#108ad7"
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.023529,
-      0.435294,
-      0.690196
-     ],
-     "alpha": 1,
-     "hex": "#066fb0"
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.019608,
-      0.345098,
-      0.54902
-     ],
-     "alpha": 1,
-     "hex": "#05588c"
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.266667,
-      0.431373
-     ],
-     "alpha": 1,
-     "hex": "#00446e"
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.003922,
-      0.192157,
-      0.317647
-     ],
-     "alpha": 1,
-     "hex": "#013151"
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.011765,
-      0.121569,
-      0.207843
-     ],
-     "alpha": 1,
-     "hex": "#031f35"
-    }
-   }
-  },
-  "accent": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.94902,
-      0.968627,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#f2f7ff"
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.890196,
-      0.933333,
-      1
-     ],
-     "alpha": 1,
-     "hex": "#e3eeff"
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.788235,
-      0.866667,
-      0.980392
-     ],
-     "alpha": 1,
-     "hex": "#c9ddfa"
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.643137,
-      0.756863,
-      0.929412
-     ],
-     "alpha": 1,
-     "hex": "#a4c1ed"
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.490196,
-      0.635294,
-      0.847059
-     ],
-     "alpha": 1,
-     "hex": "#7da2d8"
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.364706,
-      0.521569,
-      0.74902
-     ],
-     "alpha": 1,
-     "hex": "#5d85bf"
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.270588,
-      0.419608,
-      0.635294
-     ],
-     "alpha": 1,
-     "hex": "#456ba2"
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.207843,
-      0.329412,
-      0.513725
-     ],
-     "alpha": 1,
-     "hex": "#355483"
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.160784,
-      0.254902,
-      0.392157
-     ],
-     "alpha": 1,
-     "hex": "#294164"
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.117647,
-      0.184314,
-      0.278431
-     ],
-     "alpha": 1,
-     "hex": "#1e2f47"
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.07451,
-      0.117647,
-      0.180392
-     ],
-     "alpha": 1,
-     "hex": "#131e2e"
-    }
-   },
-   "bg": {
-    "$type": "color",
-    "$value": "{color/accent/400}",
-    "$description": "Solid accent fill."
-   },
-   "on": {
-    "$type": "color",
-    "$value": "{color/moon/1050}",
-    "$description": "Text on accent.bg."
-   },
-   "bg-hover": {
-    "$type": "color",
-    "$value": "{color/accent/300}"
-   },
-   "bg-active": {
-    "$type": "color",
-    "$value": "{color/accent/200}"
-   }
-  },
-  "jade": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.941176,
-      0.976471,
-      0.956863
-     ],
-     "alpha": 1,
-     "hex": "#f0f9f4"
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.870588,
-      0.956863,
-      0.909804
-     ],
-     "alpha": 1,
-     "hex": "#def4e8"
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.737255,
-      0.905882,
-      0.815686
-     ],
-     "alpha": 1,
-     "hex": "#bce7d0"
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.490196,
-      0.835294,
-      0.670588
-     ],
-     "alpha": 1,
-     "hex": "#7dd5ab"
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.227451,
-      0.729412,
-      0.52549
-     ],
-     "alpha": 1,
-     "hex": "#3aba86"
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.611765,
-      0.415686
-     ],
-     "alpha": 1,
-     "hex": "#009c6a"
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.494118,
-      0.333333
-     ],
-     "alpha": 1,
-     "hex": "#007e55"
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.392157,
-      0.262745
-     ],
-     "alpha": 1,
-     "hex": "#006443"
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.301961,
-      0.2
-     ],
-     "alpha": 1,
-     "hex": "#004d33"
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.219608,
-      0.141176
-     ],
-     "alpha": 1,
-     "hex": "#003824"
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.003922,
-      0.141176,
-      0.086275
-     ],
-     "alpha": 1,
-     "hex": "#012416"
-    }
-   }
-  },
-  "gold": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.980392,
-      0.964706,
-      0.933333
-     ],
-     "alpha": 1,
-     "hex": "#faf6ee"
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.964706,
-      0.929412,
-      0.843137
-     ],
-     "alpha": 1,
-     "hex": "#f6edd7"
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.929412,
-      0.85098,
-      0.690196
-     ],
-     "alpha": 1,
-     "hex": "#edd9b0"
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.862745,
-      0.733333,
-      0.454902
-     ],
-     "alpha": 1,
-     "hex": "#dcbb74"
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.756863,
-      0.603922,
-      0.231373
-     ],
-     "alpha": 1,
-     "hex": "#c19a3b"
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.647059,
-      0.490196,
-      0.003922
-     ],
-     "alpha": 1,
-     "hex": "#a57d01"
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.521569,
-      0.392157,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#856400"
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.415686,
-      0.309804,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#6a4f00"
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.321569,
-      0.239216,
-      0.007843
-     ],
-     "alpha": 1,
-     "hex": "#523d02"
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.235294,
-      0.172549,
-      0.007843
-     ],
-     "alpha": 1,
-     "hex": "#3c2c02"
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.152941,
-      0.105882,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#271b00"
-    }
-   }
-  },
   "bg": {
    "canvas": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Page background."
    },
    "surface": {
     "$type": "color",
-    "$value": "{color/moon/1000}",
+    "$value": "{color/neutral/1000}",
     "$description": "Default card, panel, input surface."
    },
    "surface-raised": {
     "$type": "color",
-    "$value": "{color/moon/900}",
+    "$value": "{color/neutral/900}",
     "$description": "Popovers, menus, dialogs."
    },
    "surface-sunken": {
@@ -1413,7 +1413,7 @@
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color/moon/50}",
+    "$value": "{color/neutral/50}",
     "$description": "Tooltips, snackbars."
    },
    "brand-subtle": {
@@ -1433,12 +1433,12 @@
    },
    "hover": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Neutral hover wash."
    },
    "active": {
     "$type": "color",
-    "$value": "{color/moon/700}",
+    "$value": "{color/neutral/700}",
     "$description": "Neutral pressed wash."
    },
    "selected": {
@@ -1448,7 +1448,7 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Disabled control background."
    },
    "scrim": {
@@ -1477,12 +1477,12 @@
    },
    "surface-strong": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Third neutral surface level: segmented tracks, chips, inactive tabs."
    },
    "inverse-subtle": {
     "$type": "color",
-    "$value": "{color/moon/100}",
+    "$value": "{color/neutral/100}",
     "$description": "Second inverse surface, for hover or a raised region inside bg.inverse."
    },
    "nav-hover": {
@@ -1507,22 +1507,22 @@
    },
    "input": {
     "$type": "color",
-    "$value": "{color/moon/1000}",
+    "$value": "{color/neutral/1000}",
     "$description": "Text field and select background. A brand can tint it without touching bg.surface."
    },
    "input-readonly": {
     "$type": "color",
-    "$value": "{color/moon/900}",
+    "$value": "{color/neutral/900}",
     "$description": "Read-only field background."
    },
    "skeleton": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Skeleton placeholder base. Decorative."
    },
    "skeleton-shimmer": {
     "$type": "color",
-    "$value": "{color/moon/700}",
+    "$value": "{color/neutral/700}",
     "$description": "Skeleton shimmer highlight. Decorative."
    },
    "highlight": {
@@ -1547,7 +1547,7 @@
      "alpha": 0.502,
      "hex": "#000000"
     },
-    "$description": "Lighter backdrop for non-modal layers (side panels). Moon 950 at 32%, black at 50%."
+    "$description": "Lighter backdrop for non-modal layers (side panels). Neutral 950 at 32%, black at 50%."
    }
   },
   "text": {
@@ -1558,27 +1558,27 @@
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color/moon/200}",
+    "$value": "{color/neutral/200}",
     "$description": "Supporting text."
    },
    "tertiary": {
     "$type": "color",
-    "$value": "{color/moon/300}",
+    "$value": "{color/neutral/300}",
     "$description": "Hints, meta. Still AA."
    },
    "placeholder": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Input placeholder. Meets AA contrast."
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Disabled text. Exempt from contrast rules."
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on bg.inverse."
    },
    "on-nav": {
@@ -1588,7 +1588,7 @@
    },
    "on-nav-muted": {
     "$type": "color",
-    "$value": "{color/moon/200}",
+    "$value": "{color/neutral/200}",
     "$description": "Secondary text on bg.nav."
    },
    "link": {
@@ -1613,32 +1613,32 @@
    },
    "on-brand": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on bg.brand."
    },
    "on-accent": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on accent.bg (same value as accent.on)."
    },
    "on-danger": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on status.danger.solid-bg and action.danger.bg."
    },
    "on-success": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on status.success.solid-bg."
    },
    "on-warning": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on status.warning.solid-bg."
    },
    "on-info": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Text on status.info.solid-bg."
    },
    "on-highlight": {
@@ -1648,17 +1648,17 @@
    },
    "inverse-secondary": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Supporting text on bg.inverse."
    },
    "inverse-tertiary": {
     "$type": "color",
-    "$value": "{color/moon/700}",
+    "$value": "{color/neutral/700}",
     "$description": "Hints and meta on bg.inverse. Still AA."
    },
    "inverse-disabled": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Disabled text on bg.inverse. Exempt from contrast rules."
    },
    "on-nav-accent": {
@@ -1692,7 +1692,7 @@
    },
    "static-dark": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Always dark, in every theme. Only for text on a surface that is always light, such as a photo overlay."
    },
    "static-light": {
@@ -1704,22 +1704,22 @@
   "border": {
    "subtle": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Hairline dividers."
    },
    "default": {
     "$type": "color",
-    "$value": "{color/moon/700}",
+    "$value": "{color/neutral/700}",
     "$description": "Cards, separators."
    },
    "strong": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Emphasised borders and control hover."
    },
    "input": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Form control outline. 3:1 on surface, canvas, sunken and hover washes."
    },
    "focus": {
@@ -1739,12 +1739,12 @@
    },
    "muted": {
     "$type": "color",
-    "$value": "{color/moon/900}",
+    "$value": "{color/neutral/900}",
     "$description": "Faintest hairline. Decorative only: never the only cue for a boundary."
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/700}",
+    "$value": "{color/neutral/700}",
     "$description": "Disabled control outline. Exempt from contrast rules."
    },
    "danger": {
@@ -1769,17 +1769,17 @@
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Border on bg.inverse."
    },
    "inverse-muted": {
     "$type": "color",
-    "$value": "{color/moon/600}",
+    "$value": "{color/neutral/600}",
     "$description": "Divider on bg.inverse."
    },
    "static-dark": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Always dark. Only on always-light surfaces."
    },
    "static-light": {
@@ -1805,7 +1805,7 @@
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/1050}",
+     "$value": "{color/neutral/1050}",
      "$description": "Text on primary."
     }
    },
@@ -1863,35 +1863,35 @@
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    },
    "disabled": {
     "bg": {
      "$type": "color",
-     "$value": "{color/moon/800}",
+     "$value": "{color/neutral/800}",
      "$description": "Disabled filled control."
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/400}",
+     "$value": "{color/neutral/400}",
      "$description": "Text on action.disabled.bg. Exempt from contrast rules."
     }
    },
    "neutral": {
     "bg": {
      "$type": "color",
-     "$value": "{color/moon/1000}",
+     "$value": "{color/neutral/1000}",
      "$description": "Neutral (outline) button."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/moon/800}",
+     "$value": "{color/neutral/800}",
      "$description": "Neutral button hover."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/moon/700}"
+     "$value": "{color/neutral/700}"
     },
     "text": {
      "$type": "color",
@@ -1899,23 +1899,23 @@
     },
     "border": {
      "$type": "color",
-     "$value": "{color/moon/300}",
+     "$value": "{color/neutral/300}",
      "$description": "Neutral button outline. 3:1."
     }
    },
    "inverse": {
     "bg": {
      "$type": "color",
-     "$value": "{color/moon/1000}",
+     "$value": "{color/neutral/1000}",
      "$description": "Solid button on an inverse surface."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/moon/800}"
+     "$value": "{color/neutral/800}"
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/moon/700}"
+     "$value": "{color/neutral/700}"
     },
     "text": {
      "$type": "color",
@@ -1926,27 +1926,27 @@
    "inverse-ghost": {
     "text": {
      "$type": "color",
-     "$value": "{color/moon/1050}",
+     "$value": "{color/neutral/1050}",
      "$description": "Ghost / text button on an inverse surface."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/moon/100}"
+     "$value": "{color/neutral/100}"
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/moon/200}"
+     "$value": "{color/neutral/200}"
     }
    },
    "inverse-disabled": {
     "bg": {
      "$type": "color",
-     "$value": "{color/moon/200}",
+     "$value": "{color/neutral/200}",
      "$description": "Disabled button on an inverse surface."
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/600}",
+     "$value": "{color/neutral/600}",
      "$description": "Text on action.inverse-disabled.bg and on a disabled inverse-ghost button."
     }
    },
@@ -1994,7 +1994,7 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    },
    "warning": {
@@ -2024,7 +2024,7 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    },
    "danger": {
@@ -2054,7 +2054,7 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    },
    "info": {
@@ -2084,37 +2084,37 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    },
    "neutral": {
     "bg": {
      "$type": "color",
-     "$value": "{color/moon/900}",
+     "$value": "{color/neutral/900}",
      "$description": "Neutral status background (draft, inactive, archived)."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/moon/700}"
+     "$value": "{color/neutral/700}"
     },
     "text": {
      "$type": "color",
-     "$value": "{color/moon/200}",
+     "$value": "{color/neutral/200}",
      "$description": "Text on status.neutral.bg."
     },
     "icon": {
      "$type": "color",
-     "$value": "{color/moon/300}",
+     "$value": "{color/neutral/300}",
      "$description": "Icon on surface or neutral bg. 3:1."
     },
     "solid-bg": {
      "$type": "color",
-     "$value": "{color/moon/400}",
+     "$value": "{color/neutral/400}",
      "$description": "Solid neutral fill (badge)."
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/moon/1050}"
+     "$value": "{color/neutral/1050}"
     }
    }
   },
@@ -2310,7 +2310,7 @@
     },
     "4": {
      "$type": "color",
-     "$value": "{color/moon/800}"
+     "$value": "{color/neutral/800}"
     },
     "5": {
      "$type": "color",
@@ -2327,17 +2327,17 @@
    },
    "grid": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Chart gridlines. Decorative."
    },
    "axis": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Axis lines and ticks. 3:1."
    },
    "neutral": {
     "$type": "color",
-    "$value": "{color/moon/500}",
+    "$value": "{color/neutral/500}",
     "$description": "Other, no data, or a de-emphasised series. 3:1."
    },
    "positive": {
@@ -2359,17 +2359,17 @@
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color/moon/300}",
+    "$value": "{color/neutral/300}",
     "$description": "Supporting icon. 3:1 on surfaces."
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/moon/600}",
+    "$value": "{color/neutral/600}",
     "$description": "Disabled icon. Exempt from contrast rules."
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color/moon/1050}",
+    "$value": "{color/neutral/1050}",
     "$description": "Icon on bg.inverse."
    },
    "on-nav": {
@@ -2396,12 +2396,12 @@
    },
    "inline-bg": {
     "$type": "color",
-    "$value": "{color/moon/800}",
+    "$value": "{color/neutral/800}",
     "$description": "Inline code chip background."
    },
    "line-highlight": {
     "$type": "color",
-    "$value": "{color/moon/900}",
+    "$value": "{color/neutral/900}",
     "$description": "Highlighted line in a code block."
    },
    "text": {
@@ -2411,12 +2411,12 @@
    },
    "comment": {
     "$type": "color",
-    "$value": "{color/moon/400}",
+    "$value": "{color/neutral/400}",
     "$description": "Comments."
    },
    "punctuation": {
     "$type": "color",
-    "$value": "{color/moon/300}",
+    "$value": "{color/neutral/300}",
     "$description": "Punctuation and operators."
    },
    "keyword": {
@@ -2530,7 +2530,7 @@
      "alpha": 0.702,
      "hex": "#000000"
     },
-    "$description": "Key (directional) shadow colour: Moon 950 at 18%, black at 70%."
+    "$description": "Key (directional) shadow colour: Neutral 950 at 18%, black at 70%."
    },
    "ambient": {
     "$type": "color",
@@ -2544,7 +2544,7 @@
      "alpha": 0.502,
      "hex": "#000000"
     },
-    "$description": "Ambient (soft) shadow colour: Moon 950 at 8%, black at 50%."
+    "$description": "Ambient (soft) shadow colour: Neutral 950 at 8%, black at 50%."
    }
   }
  },
@@ -2619,108 +2619,72 @@
    "$value": {
     "value": 0,
     "unit": "px"
-   }
+   },
+   "$description": "No rounding: edges that meet another part, drawer edges, copy-value blocks."
   },
   "2xs": {
    "$type": "dimension",
    "$value": {
     "value": 2,
     "unit": "px"
-   }
+   },
+   "$description": "2px corners: chart bars, captcha, footer badges, show-more toggle."
   },
   "xs": {
    "$type": "dimension",
    "$value": {
     "value": 4,
     "unit": "px"
-   }
+   },
+   "$description": "Checkbox and small indicators, links."
   },
   "sm": {
    "$type": "dimension",
    "$value": {
     "value": 6,
     "unit": "px"
-   }
+   },
+   "$description": "Inner corner inside a control (stepper in a number field), tags and chips, tooltips, compact fields."
   },
   "md": {
    "$type": "dimension",
    "$value": {
     "value": 8,
     "unit": "px"
-   }
+   },
+   "$description": "Buttons, fields, selects, segmented controls, menus and popovers."
   },
   "lg": {
    "$type": "dimension",
    "$value": {
     "value": 12,
     "unit": "px"
-   }
+   },
+   "$description": "Cards and panels: overlays, date pickers, calendars, accordions."
   },
   "xl": {
    "$type": "dimension",
    "$value": {
     "value": 16,
     "unit": "px"
-   }
+   },
+   "$description": "Dialogs, drawers and sheets, command palette, the square FAB."
   },
   "2xl": {
    "$type": "dimension",
    "$value": {
     "value": 24,
     "unit": "px"
-   }
+   },
+   "$description": "The largest corner: copy-value panels."
   },
   "full": {
    "$type": "dimension",
    "$value": {
     "value": 999,
     "unit": "px"
-   }
-  },
-  "control": {
-   "$type": "dimension",
-   "$value": "{radius/md}",
-   "$description": "Buttons, fields, selects, segmented controls."
-  },
-  "control-inner": {
-   "$type": "dimension",
-   "$value": "{radius/sm}",
-   "$description": "Inner corner where a control sits inside another (stepper inside number field)."
-  },
-  "selector": {
-   "$type": "dimension",
-   "$value": "{radius/xs}",
-   "$description": "Checkbox and small indicators."
-  },
-  "tag": {
-   "$type": "dimension",
-   "$value": "{radius/sm}",
-   "$description": "Tags and chips."
-  },
-  "tooltip": {
-   "$type": "dimension",
-   "$value": "{radius/sm}",
-   "$description": "Tooltips."
-  },
-  "popover": {
-   "$type": "dimension",
-   "$value": "{radius/md}",
-   "$description": "Menus and popovers."
-  },
-  "card": {
-   "$type": "dimension",
-   "$value": "{radius/lg}",
-   "$description": "Cards and panels."
-  },
-  "dialog": {
-   "$type": "dimension",
-   "$value": "{radius/xl}",
-   "$description": "Dialogs, drawers and sheets."
-  },
-  "pill": {
-   "$type": "dimension",
-   "$value": "{radius/full}",
-   "$description": "Badges, switches, avatars, pills."
+   },
+   "$description": "Badges, switches, avatars, pills and round buttons."
   }
  },
  "size": {

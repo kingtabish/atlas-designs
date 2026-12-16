@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Atlas brand helper. Add, remove or list brands in _custom/brands.json.
 //
-//   node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb]
+//   node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] [--name "Display name"]
 //   node _core/brand.mjs remove <name>
 //   node _core/brand.mjs list
 //
@@ -81,7 +81,7 @@ if (cmd === 'list') {
   if (name === 'default' || Object.prototype.hasOwnProperty.call(brands, name)) { console.error(`A brand named ${name} already exists.`); process.exit(1); }
   if (!hexOk(brand)) { console.error('Give the brand colour: --brand #rrggbb (the colour of your primary button).'); process.exit(1); }
   if (accent && !hexOk(accent)) { console.error('Give the accent colour as --accent #rrggbb, or leave it out to keep the default structure.'); process.exit(1); }
-  const entry = { $description: `${name}: added with node _core/brand.mjs on ${new Date().toISOString().slice(0, 10)}.`, color: { brand: ramp(brand, 7) } };
+  const entry = { name: (opt('name') || name.charAt(0).toUpperCase() + name.slice(1)), $description: `${name}: added with node _core/brand.mjs on ${new Date().toISOString().slice(0, 10)}.`, color: { brand: ramp(brand, 7) } };
   if (accent) entry.color.accent = ramp(accent, 9);
   const before = fs.readFileSync(file, 'utf8');
   const next = { ...brands, [name]: entry };

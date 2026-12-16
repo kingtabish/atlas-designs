@@ -814,6 +814,8 @@ D.tokens = tokens.map((t) => {
 D.scaleDesc = {};
 for (const k of Object.keys(PRIM['~color'] || {}).map(K).filter((x) => !x.startsWith('$'))) D.scaleDesc[k] = groupDesc.get(`color.${k}`) || (byPath.get(`color.${k}`) || {}).description || '';
 D.brands = ['default', ...brandNames.filter((n) => n !== 'default' && brandOverrides[n].size)];
+D.colorPalettes = {};
+for (const k of Object.keys(PRIM['~color'] || {}).map(K).filter((x) => !x.startsWith('$'))) { const g = PRIM['~color']['~' + k]; if (g && g['~$palette']) D.colorPalettes[k] = g['~$palette']; }
 
 // ---------------------------------------------------------------- 6. specs and guides
 const specs = D.specs || [];
@@ -1396,10 +1398,19 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
   const semColor = tokens.filter((t) => t.type === 'color' && t.layer === 'semantic');
   const primColor = tokens.filter((t) => t.type === 'color' && t.layer === 'primitive');
   S.scales = () => {
-    const scales = [...new Set(primColor.map((t) => t.cssVar.replace(/^--atlas-color-/, '').replace(/-\d+$/, '')))];
-    return `| Scale | Steps | About |
-|---|---|---|
-${scales.map((s) => { const steps = primColor.filter((t) => t.cssVar.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `| \`--atlas-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\``).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; }).join('\n')}`;
+    const fam = (t) => t.cssVar.replace(/^--atlas-color-/, '').replace(/-\d+$/, '');
+    const scales = [...new Set(primColor.map(fam))];
+    const row = (s) => { const steps = primColor.filter((t) => fam(t) === s); return `| \`--atlas-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\``).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; };
+    const table = (list) => `| Scale | Steps | About |\n|---|---|---|\n${list.map(row).join('\n')}`;
+    const pal = D.colorPalettes || {};
+    const first = scales.findIndex((x) => pal[x]);
+    const head = first < 0 ? [] : scales.slice(0, first).filter((x) => !pal[x]);
+    const tail = first < 0 ? [] : scales.slice(first).filter((x) => !pal[x]);
+    const out = [];
+    if (head.length) out.push(table(head));
+    for (const pn of [...new Set(Object.values(pal))]) out.push(`### ${pn}\n\n${table(scales.filter((x) => pal[x] === pn))}`);
+    if (tail.length) out.push(table(tail));
+    return out.join('\n\n');
   };
   S.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.cssVar.split('-')[4]))];
@@ -1411,15 +1422,18 @@ ${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((
     const names = [...new Set(tokens.map((t) => (t.cssVar.match(/^--atlas-text-(.+)-size$/) || [])[1]).filter(Boolean))];
     const tv = (n, k) => { const t = byVar.get(`--atlas-text-${n}-${k}`); return t ? resolve(t, null) : ''; };
     const fam = (n) => (aliasOf((byVar.get(`--atlas-text-${n}-family`) || {}).value || '').includes('mono') ? 'mono' : 'sans');
+    const groups = new Map();
+    for (const n of names) { const k = [tv(n, 'size'), tv(n, 'line-height'), tv(n, 'tracking'), fam(n)].join('|'); if (!groups.has(k)) groups.set(k, { size: tv(n, 'size'), lh: tv(n, 'line-height'), tr: tv(n, 'tracking'), fam: fam(n), list: [] }); groups.get(k).list.push(n); }
+    const rows = [...groups.values()].map((g) => `| ${g.list.join(', ')} | \`${g.size}\` | \`${g.lh}\` | \`${g.tr}\` | ${g.fam} |`).join('\n');
     return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1.
 
 ### Type styles
 
-Class \`atlas-type-<style>\` in markup, or the \`--atlas-text-<style>-*\` tokens in CSS. Weight is always 400. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card.
+Class \`atlas-type-<style>\` in markup, or the \`--atlas-text-<style>-*\` tokens in CSS. Weight is always 400. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share a size, line height and tracking share one row.
 
 | Style | Size | Line height | Tracking | Family |
 |---|---|---|---|---|
-${names.map((n) => `| ${n} | \`${tv(n, 'size')}\` | \`${tv(n, 'line-height')}\` | \`${tv(n, 'tracking')}\` | ${fam(n)} |`).join('\n')}
+${rows}
 
 \`display\` is fluid: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other style is a fixed size.
 

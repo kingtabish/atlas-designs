@@ -110,14 +110,426 @@
     }
    }
   },
-  "moon": {
-   "$description": "Moon. Neutral lunar gray for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
+  "brand": {
+   "$description": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
+   "50": {
+    "$type": "color",
+    "$value": "#f0f8ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#dff0ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#bee0fe",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#84c7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#4da7ee",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#108ad7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#066fb0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#05588c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#00446e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#013151",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#031f35",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-brand-950"
+     }
+    }
+   },
+   "$palette": "Conventional"
+  },
+  "accent": {
+   "$description": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
+   "50": {
+    "$type": "color",
+    "$value": "#f2f7ff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#e3eeff",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#c9ddfa",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#a4c1ed",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#7da2d8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#5d85bf",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#456ba2",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#355483",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#294164",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1e2f47",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#131e2e",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-accent-950"
+     }
+    }
+   },
+   "$palette": "Conventional"
+  },
+  "jade": {
+   "$description": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand.",
+   "50": {
+    "$type": "color",
+    "$value": "#f0f9f4",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#def4e8",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#bce7d0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#7dd5ab",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#3aba86",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#009c6a",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#007e55",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#006443",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#004d33",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#003824",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#012416",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-jade-950"
+     }
+    }
+   },
+   "$palette": "Islamic"
+  },
+  "gold": {
+   "$description": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Neutral text as a navigation surface.",
+   "50": {
+    "$type": "color",
+    "$value": "#faf6ee",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#f6edd7",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-100"
+     }
+    }
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#edd9b0",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-200"
+     }
+    }
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#dcbb74",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-300"
+     }
+    }
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#c19a3b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-400"
+     }
+    }
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#a57d01",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-500"
+     }
+    }
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#856400",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-600"
+     }
+    }
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#6a4f00",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-700"
+     }
+    }
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#523d02",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-800"
+     }
+    }
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#3c2c02",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-900"
+     }
+    }
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#271b00",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-color-gold-950"
+     }
+    }
+   },
+   "$palette": "Islamic"
+  },
+  "neutral": {
+   "$description": "Neutral. Grey for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
    "0": {
     "$type": "color",
     "$value": "#ffffff",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-0"
+      "cssVar": "--atlas-color-neutral-0"
      }
     }
    },
@@ -126,7 +538,7 @@
     "$value": "#f7f8f8",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-25"
+      "cssVar": "--atlas-color-neutral-25"
      }
     }
    },
@@ -135,7 +547,7 @@
     "$value": "#f0f1f2",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-50"
+      "cssVar": "--atlas-color-neutral-50"
      }
     }
    },
@@ -144,7 +556,7 @@
     "$value": "#e6e8ea",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-100"
+      "cssVar": "--atlas-color-neutral-100"
      }
     }
    },
@@ -153,7 +565,7 @@
     "$value": "#d7d9dc",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-200"
+      "cssVar": "--atlas-color-neutral-200"
      }
     }
    },
@@ -162,7 +574,7 @@
     "$value": "#bec1c5",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-300"
+      "cssVar": "--atlas-color-neutral-300"
      }
     }
    },
@@ -171,7 +583,7 @@
     "$value": "#a6aaae",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-400"
+      "cssVar": "--atlas-color-neutral-400"
      }
     }
    },
@@ -180,7 +592,7 @@
     "$value": "#888d92",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-500"
+      "cssVar": "--atlas-color-neutral-500"
      }
     }
    },
@@ -189,7 +601,7 @@
     "$value": "#72767c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-600"
+      "cssVar": "--atlas-color-neutral-600"
      }
     }
    },
@@ -198,7 +610,7 @@
     "$value": "#5a6065",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-700"
+      "cssVar": "--atlas-color-neutral-700"
      }
     }
    },
@@ -207,7 +619,7 @@
     "$value": "#43484e",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-800"
+      "cssVar": "--atlas-color-neutral-800"
      }
     }
    },
@@ -216,7 +628,7 @@
     "$value": "#2e3237",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-900"
+      "cssVar": "--atlas-color-neutral-900"
      }
     }
    },
@@ -225,7 +637,7 @@
     "$value": "#1b1e22",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-950"
+      "cssVar": "--atlas-color-neutral-950"
      }
     }
    },
@@ -234,7 +646,7 @@
     "$value": "#151719",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-1000"
+      "cssVar": "--atlas-color-neutral-1000"
      }
     }
    },
@@ -243,7 +655,7 @@
     "$value": "#0a0b0c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-moon-1050"
+      "cssVar": "--atlas-color-neutral-1050"
      }
     }
    }
@@ -583,414 +995,6 @@
      }
     }
    }
-  },
-  "brand": {
-   "$description": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
-   "50": {
-    "$type": "color",
-    "$value": "#f0f8ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#dff0ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#bee0fe",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#84c7ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#4da7ee",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#108ad7",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#066fb0",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#05588c",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#00446e",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#013151",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#031f35",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-brand-950"
-     }
-    }
-   }
-  },
-  "accent": {
-   "$description": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
-   "50": {
-    "$type": "color",
-    "$value": "#f2f7ff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#e3eeff",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#c9ddfa",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#a4c1ed",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#7da2d8",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#5d85bf",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#456ba2",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#355483",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#294164",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#1e2f47",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#131e2e",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-accent-950"
-     }
-    }
-   }
-  },
-  "jade": {
-   "$description": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand, so it composes with every semantic token Brand feeds.",
-   "50": {
-    "$type": "color",
-    "$value": "#f0f9f4",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#def4e8",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#bce7d0",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#7dd5ab",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#3aba86",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#009c6a",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#007e55",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#006443",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#004d33",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#003824",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#012416",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-jade-950"
-     }
-    }
-   }
-  },
-  "gold": {
-   "$description": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Moon text as a navigation surface.",
-   "50": {
-    "$type": "color",
-    "$value": "#faf6ee",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-50"
-     }
-    }
-   },
-   "100": {
-    "$type": "color",
-    "$value": "#f6edd7",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-100"
-     }
-    }
-   },
-   "200": {
-    "$type": "color",
-    "$value": "#edd9b0",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-200"
-     }
-    }
-   },
-   "300": {
-    "$type": "color",
-    "$value": "#dcbb74",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-300"
-     }
-    }
-   },
-   "400": {
-    "$type": "color",
-    "$value": "#c19a3b",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": "#a57d01",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-500"
-     }
-    }
-   },
-   "600": {
-    "$type": "color",
-    "$value": "#856400",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-600"
-     }
-    }
-   },
-   "700": {
-    "$type": "color",
-    "$value": "#6a4f00",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-700"
-     }
-    }
-   },
-   "800": {
-    "$type": "color",
-    "$value": "#523d02",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-800"
-     }
-    }
-   },
-   "900": {
-    "$type": "color",
-    "$value": "#3c2c02",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": "#271b00",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-gold-950"
-     }
-    }
-   }
   }
  },
  "duration": {
@@ -1144,7 +1148,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-none"
     }
-   }
+   },
+   "$description": "No rounding: edges that meet another part, drawer edges, copy-value blocks."
   },
   "2xs": {
    "$type": "dimension",
@@ -1153,7 +1158,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-2xs"
     }
-   }
+   },
+   "$description": "2px corners: chart bars, captcha, footer badges, show-more toggle."
   },
   "xs": {
    "$type": "dimension",
@@ -1162,7 +1168,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-xs"
     }
-   }
+   },
+   "$description": "Checkbox and small indicators, links."
   },
   "sm": {
    "$type": "dimension",
@@ -1171,7 +1178,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-sm"
     }
-   }
+   },
+   "$description": "Inner corner inside a control (stepper in a number field), tags and chips, tooltips, compact fields."
   },
   "md": {
    "$type": "dimension",
@@ -1180,7 +1188,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-md"
     }
-   }
+   },
+   "$description": "Buttons, fields, selects, segmented controls, menus and popovers."
   },
   "lg": {
    "$type": "dimension",
@@ -1189,7 +1198,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-lg"
     }
-   }
+   },
+   "$description": "Cards and panels: overlays, date pickers, calendars, accordions."
   },
   "xl": {
    "$type": "dimension",
@@ -1198,7 +1208,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-xl"
     }
-   }
+   },
+   "$description": "Dialogs, drawers and sheets, command palette, the square FAB."
   },
   "2xl": {
    "$type": "dimension",
@@ -1207,7 +1218,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-2xl"
     }
-   }
+   },
+   "$description": "The largest corner: copy-value panels."
   },
   "full": {
    "$type": "dimension",
@@ -1216,7 +1228,8 @@
     "atlas": {
      "cssVar": "--atlas-radius-full"
     }
-   }
+   },
+   "$description": "Badges, switches, avatars, pills and round buttons."
   }
  },
  "size": {

@@ -24,7 +24,7 @@
   .ds-side { border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-space-4); position: sticky; top: 3.75rem; align-self: start; max-height: calc(100vh - 3.75rem); overflow: auto; }
   .ds-side h2 { margin: var(--atlas-space-5) 0 var(--atlas-space-1); font-size: var(--atlas-text-overline-size); letter-spacing: var(--atlas-text-overline-tracking); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
   .ds-side ul { list-style: none; margin: 0; padding: 0; }
-  .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-control); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-text-body-size); }
+  .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-text-body-size); }
   .ds-side a:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
   .ds-side a[aria-current="page"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); }
   .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-text-caption-size); }
@@ -70,18 +70,18 @@
   .ds-pair > span { display: inline-flex; }
   code.ds-tok { cursor: copy; }
   .ds-scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--atlas-space-2); }
-  .ds-chip { border-radius: var(--atlas-radius-control); overflow: hidden; border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
+  .ds-chip { border-radius: var(--atlas-radius-md); overflow: hidden; border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
   .ds-chip div { block-size: 3rem; }
   .ds-chip p { margin: 0; padding: var(--atlas-space-1) var(--atlas-space-2); font-size: var(--atlas-text-caption-size); line-height: var(--atlas-text-caption-line-height); color: var(--atlas-color-text-secondary); }
   .ds-bar { block-size: var(--atlas-space-3); background: var(--atlas-color-bg-brand); border-radius: var(--atlas-radius-xs); }
   .ds-box { inline-size: 4rem; block-size: 4rem; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-medium) solid var(--atlas-color-border-brand); }
-  .ds-elev { block-size: 4rem; border-radius: var(--atlas-radius-card); background: var(--atlas-color-bg-surface); }
-  .ds-card { background: var(--atlas-color-bg-surface); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-card); padding: var(--atlas-space-5); }
-  .ds-preview { padding: var(--atlas-space-6); background: var(--atlas-color-bg-canvas); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-card) var(--atlas-radius-card) 0 0; overflow: auto; }
+  .ds-elev { block-size: 4rem; border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
+  .ds-card { background: var(--atlas-color-bg-surface); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-5); }
+  .ds-preview { padding: var(--atlas-space-6); background: var(--atlas-color-bg-canvas); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg) var(--atlas-radius-lg) 0 0; overflow: auto; }
   .ds-example { margin: 0 0 var(--atlas-space-6); }
   .ds-preview:has(> .atlas-skip-link) { position: relative; contain: layout; } /* keeps the fixed skip link inside its preview */
   .ds-example h3 { margin: 0 0 var(--atlas-space-2); }
-  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--atlas-space-2); padding: var(--atlas-space-2) var(--atlas-space-3); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-block-start: 0; border-radius: 0 0 var(--atlas-radius-card) var(--atlas-radius-card); background: var(--atlas-color-bg-surface); }
+  .ds-codebar { display: flex; justify-content: space-between; align-items: center; gap: var(--atlas-space-2); padding: var(--atlas-space-2) var(--atlas-space-3); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-block-start: 0; border-radius: 0 0 var(--atlas-radius-lg) var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
   .ds-codebar details { flex: 1; min-width: 0; }
   .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-text-body-sm-size); }
   .ds-codebar pre { margin: var(--atlas-space-2) 0 0; max-height: 24rem; overflow: auto; }
@@ -93,7 +93,7 @@
   .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-space-4); }
   .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-space-4); }
   .ds-main td, .ds-main th { vertical-align: top; }
-  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-control); font-size: var(--atlas-text-body-sm-size); opacity: 0; transition: opacity var(--atlas-motion-duration-normal); pointer-events: none; }
+  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-text-body-sm-size); opacity: 0; transition: opacity var(--atlas-motion-duration-normal); pointer-events: none; }
   .ds-toast[data-show] { opacity: 1; }
   .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); }
   .ds-flow > .ds-card { flex: 1 1 9rem; padding: var(--atlas-space-4); }
@@ -102,15 +102,15 @@
   .ds-big { font-size: var(--atlas-text-h3-size); line-height: var(--atlas-text-h3-line-height); color: var(--atlas-color-text-brand); margin: 0; }
   .ds-tree { list-style: none; margin: 0 0 var(--atlas-space-8); padding: 0; display: grid; gap: var(--atlas-space-2); }
   .ds-tree li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-space-3); }
-  .ds-tree .ds-q { background: var(--atlas-color-bg-surface); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-card); padding: var(--atlas-space-3) var(--atlas-space-4); }
+  .ds-tree .ds-q { background: var(--atlas-color-bg-surface); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-3) var(--atlas-space-4); }
   .ds-tree .ds-q small { display: block; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-text-caption-size); }
-  .ds-tree .ds-a { display: block; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-card); padding: var(--atlas-space-3) var(--atlas-space-4); color: var(--atlas-color-text-primary); text-decoration: none; }
+  .ds-tree .ds-a { display: block; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-3) var(--atlas-space-4); color: var(--atlas-color-text-primary); text-decoration: none; }
   .ds-tree .ds-a:hover { border-color: var(--atlas-color-border-strong); }
   .ds-tree .ds-a code { display: block; margin-block-start: var(--atlas-space-1); font-size: var(--atlas-text-caption-size); color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
   .ds-tree .ds-yes { min-inline-size: 2rem; color: var(--atlas-color-text-secondary); font-size: var(--atlas-text-caption-size); }
   .ds-tree .ds-else .ds-q { border-style: dashed; }
   .ds-dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--atlas-space-4); margin-block-end: var(--atlas-space-8); }
-  .ds-dd > div { border: var(--atlas-border-width-medium) solid var(--atlas-color-status-success-border); border-radius: var(--atlas-radius-card); overflow: hidden; background: var(--atlas-color-bg-surface); }
+  .ds-dd > div { border: var(--atlas-border-width-medium) solid var(--atlas-color-status-success-border); border-radius: var(--atlas-radius-lg); overflow: hidden; background: var(--atlas-color-bg-surface); }
   .ds-dd > div[data-kind="dont"] { border-color: var(--atlas-color-status-danger-border); }
   .ds-dd .ds-dd-head { margin: 0; padding: var(--atlas-space-2) var(--atlas-space-4); background: var(--atlas-color-status-success-bg); color: var(--atlas-color-status-success-text); }
   .ds-dd > div[data-kind="dont"] .ds-dd-head { background: var(--atlas-color-status-danger-bg); color: var(--atlas-color-status-danger-text); }

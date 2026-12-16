@@ -136,618 +136,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-moon-0",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-25",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-1000",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-moon-1050",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-success-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-warning-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-100",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-info-900",
-   "l": "primitive",
-   "t": "color",
-   "d": "",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-color-brand-50",
    "l": "primitive",
    "t": "color",
@@ -1276,6 +664,618 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-color-neutral-0",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-25",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-1000",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-neutral-1050",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-error-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-success-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-warning-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-100",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-info-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-duration-instant",
    "l": "primitive",
    "t": "duration",
@@ -1459,7 +1459,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-none",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "No rounding: edges that meet another part, drawer edges, copy-value blocks.",
    "m": {
     "base": [
      "",
@@ -1471,7 +1471,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-2xs",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "2px corners: chart bars, captcha, footer badges, show-more toggle.",
    "m": {
     "base": [
      "",
@@ -1483,7 +1483,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-xs",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Checkbox and small indicators, links.",
    "m": {
     "base": [
      "",
@@ -1495,7 +1495,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-sm",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Inner corner inside a control (stepper in a number field), tags and chips, tooltips, compact fields.",
    "m": {
     "base": [
      "",
@@ -1507,7 +1507,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-md",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Buttons, fields, selects, segmented controls, menus and popovers.",
    "m": {
     "base": [
      "",
@@ -1519,7 +1519,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-lg",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Cards and panels: overlays, date pickers, calendars, accordions.",
    "m": {
     "base": [
      "",
@@ -1531,7 +1531,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Dialogs, drawers and sheets, command palette, the square FAB.",
    "m": {
     "base": [
      "",
@@ -1543,7 +1543,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-2xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "The largest corner: copy-value panels.",
    "m": {
     "base": [
      "",
@@ -1555,7 +1555,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-full",
    "l": "primitive",
    "t": "dimension",
-   "d": "",
+   "d": "Badges, switches, avatars, pills and round buttons.",
    "m": {
     "base": [
      "",
@@ -2784,114 +2784,6 @@ window.ATLAS_DATA = {
     "base": [
      "",
      "breakpoint.xl"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-control",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Buttons, fields, selects, segmented controls.",
-   "m": {
-    "base": [
-     "",
-     "radius.md"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-control-inner",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Inner corner where a control sits inside another (stepper inside number field).",
-   "m": {
-    "base": [
-     "",
-     "radius.sm"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-selector",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Checkbox and small indicators.",
-   "m": {
-    "base": [
-     "",
-     "radius.xs"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-tag",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Tags and chips.",
-   "m": {
-    "base": [
-     "",
-     "radius.sm"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-tooltip",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Tooltips.",
-   "m": {
-    "base": [
-     "",
-     "radius.sm"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-popover",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Menus and popovers.",
-   "m": {
-    "base": [
-     "",
-     "radius.md"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-card",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Cards and panels.",
-   "m": {
-    "base": [
-     "",
-     "radius.lg"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-dialog",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Dialogs, drawers and sheets.",
-   "m": {
-    "base": [
-     "",
-     "radius.xl"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-radius-pill",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "Badges, switches, avatars, pills.",
-   "m": {
-    "base": [
-     "",
-     "radius.full"
     ]
    }
   },
@@ -4343,11 +4235,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.25"
+     "color.neutral.25"
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -4363,7 +4255,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1000"
+     "color.neutral.1000"
     ]
    }
   },
@@ -4379,7 +4271,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ]
    }
   },
@@ -4391,7 +4283,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
@@ -4407,11 +4299,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ]
    }
   },
@@ -4471,11 +4363,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -4487,11 +4379,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -4519,11 +4411,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -4583,11 +4475,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -4599,11 +4491,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ]
    }
   },
@@ -4683,7 +4575,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1000"
+     "color.neutral.1000"
     ]
    }
   },
@@ -4695,11 +4587,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ]
    }
   },
@@ -4711,11 +4603,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -4727,11 +4619,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -4771,7 +4663,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-scrim-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Lighter backdrop for non-modal layers (side panels). Moon 950 at 32%, black at 50%.",
+   "d": "Lighter backdrop for non-modal layers (side panels). Neutral 950 at 32%, black at 50%.",
    "m": {
     "theme:light": [
      "",
@@ -4791,7 +4683,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -4807,11 +4699,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ]
    }
   },
@@ -4823,11 +4715,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ]
    }
   },
@@ -4839,11 +4731,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -4855,11 +4747,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -4875,7 +4767,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -4903,11 +4795,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ]
    }
   },
@@ -4987,7 +4879,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5003,7 +4895,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5019,7 +4911,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5035,7 +4927,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5047,11 +4939,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5067,7 +4959,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5079,7 +4971,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -5095,11 +4987,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -5111,11 +5003,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -5127,11 +5019,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -5207,11 +5099,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5239,11 +5131,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -5255,11 +5147,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -5271,11 +5163,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -5287,11 +5179,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -5351,11 +5243,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ]
    }
   },
@@ -5367,11 +5259,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -5451,7 +5343,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5463,11 +5355,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ]
    }
   },
@@ -5479,11 +5371,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5563,7 +5455,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5755,7 +5647,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5767,11 +5659,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -5783,11 +5675,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -5803,7 +5695,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1000"
+     "color.neutral.1000"
     ]
    }
   },
@@ -5815,11 +5707,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -5831,11 +5723,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -5847,7 +5739,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -5863,11 +5755,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ]
    }
   },
@@ -5883,7 +5775,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1000"
+     "color.neutral.1000"
     ]
    }
   },
@@ -5895,11 +5787,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -5911,11 +5803,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -5927,7 +5819,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -5947,7 +5839,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -5959,11 +5851,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ]
    }
   },
@@ -5975,11 +5867,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ]
    }
   },
@@ -5991,11 +5883,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ]
    }
   },
@@ -6007,11 +5899,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ]
    }
   },
@@ -6091,7 +5983,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6219,7 +6111,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6311,11 +6203,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6411,7 +6303,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6507,7 +6399,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6519,11 +6411,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ]
    }
   },
@@ -6535,11 +6427,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ],
     "theme:dark": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ]
    }
   },
@@ -6551,11 +6443,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.moon.200"
+     "color.neutral.200"
     ]
    }
   },
@@ -6567,11 +6459,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ]
    }
   },
@@ -6583,11 +6475,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -6603,7 +6495,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -6951,11 +6843,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -7015,11 +6907,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -7031,11 +6923,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -7047,11 +6939,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.500"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.moon.500"
+     "color.neutral.500"
     ]
    }
   },
@@ -7095,7 +6987,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -7111,11 +7003,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ]
    }
   },
@@ -7127,11 +7019,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
-     "color.moon.600"
+     "color.neutral.600"
     ]
    }
   },
@@ -7147,7 +7039,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.1050"
+     "color.neutral.1050"
     ]
    }
   },
@@ -7207,7 +7099,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.50"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
@@ -7223,11 +7115,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.100"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ]
    }
   },
@@ -7243,7 +7135,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.moon.900"
+     "color.neutral.900"
     ]
    }
   },
@@ -7255,7 +7147,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -7271,11 +7163,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.700"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.moon.400"
+     "color.neutral.400"
     ]
    }
   },
@@ -7287,11 +7179,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.800"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.moon.300"
+     "color.neutral.300"
     ]
    }
   },
@@ -7415,7 +7307,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.moon.950"
+     "color.neutral.950"
     ],
     "theme:dark": [
      "",
@@ -7427,7 +7319,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-shadow-key",
    "l": "semantic",
    "t": "color",
-   "d": "Key (directional) shadow colour: Moon 950 at 18%, black at 70%.",
+   "d": "Key (directional) shadow colour: Neutral 950 at 18%, black at 70%.",
    "m": {
     "theme:light": [
      "",
@@ -7443,7 +7335,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-shadow-ambient",
    "l": "semantic",
    "t": "color",
-   "d": "Ambient (soft) shadow colour: Moon 950 at 8%, black at 50%.",
+   "d": "Ambient (soft) shadow colour: Neutral 950 at 8%, black at 50%.",
    "m": {
     "theme:light": [
      "",
@@ -8395,15 +8287,15 @@ window.ATLAS_DATA = {
  "scaleDesc": {
   "white": "Pure white.",
   "black": "Pure black.",
-  "moon": "Moon. Neutral lunar gray for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
+  "brand": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
+  "accent": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
+  "jade": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand.",
+  "gold": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Neutral text as a navigation surface.",
+  "neutral": "Neutral. Grey for text, surfaces and borders. Steps 0 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
   "error": "Error. Mars, rust red.",
   "success": "Success. Terra, the green of land.",
   "warning": "Warning. Jupiter, amber and tan bands.",
-  "info": "Info. Uranus, ice cyan.",
-  "brand": "Brand. The action colour: primary buttons, links, focus. Steps 50 to 950, base 700. A brand in _custom/brands.json overrides this whole scale.",
-  "accent": "Accent. Structure and navigation: headers, dark brand surfaces. Steps 50 to 950, base 900. A brand may override this scale.",
-  "jade": "Brand 2, Islamic banking: Jade. Deep green, the action colour of the Islamic brand. Same steps and lightness spacing as Brand, so it composes with every semantic token Brand feeds.",
-  "gold": "Brand 2, Islamic banking: Gold. Warm metal, the structure and navigation colour of the Islamic brand. Same steps and lightness spacing as Accent; 900 is deep enough to carry white and Moon text as a navigation surface."
+  "info": "Info. Uranus, ice cyan."
  },
  "groups": [
   [
@@ -8907,7 +8799,7 @@ window.ATLAS_DATA = {
     "title": "Project CSS uses semantic tokens and logical properties",
     "spec": "layout",
     "lang": "css",
-    "do": "@layer atlas.overrides {\n  .invoice-panel {\n    padding: var(--atlas-density-space-4);\n    margin-inline-start: var(--atlas-density-space-2);\n    color: var(--atlas-color-text-primary);\n    border-radius: var(--atlas-radius-card);\n  }\n}",
+    "do": "@layer atlas.overrides {\n  .invoice-panel {\n    padding: var(--atlas-density-space-4);\n    margin-inline-start: var(--atlas-density-space-2);\n    color: var(--atlas-color-text-primary);\n    border-radius: var(--atlas-radius-lg);\n  }\n}",
     "dont": ".invoice-panel {\n  padding: 16px;\n  margin-left: 8px;\n  color: #1b1e22 !important;\n  border-radius: 6px;\n}",
     "why": "Pixels skip density, hex skips theme and brand, margin-left does not mirror in Arabic, and !important is not needed because your layer already wins."
    }
@@ -8965,7 +8857,7 @@ window.ATLAS_DATA = {
   ],
   "brand": {
    "character": "Calm, precise product UI for finance and business software. Light surfaces, or near-black in dark mode; one confident blue for actions; a deep navy for navigation; quiet grey borders; generous whitespace.",
-   "palette": "Brand and accent are the two working scales: brand is the action colour (primary buttons, links, focus) and accent is structure (navigation, headers, dark brand surfaces). Moon is the neutral. Mars is error, Terra success, Jupiter warning, Uranus info. Chart colours are the eight planets plus the Sun, the Moon and Pluto (11). Brand 2 is Islamic banking: jade green actions and gold structure, held to the same contrast floors as Brand. Jade and gold are the two families not named after a body, and their green and gold are the brand, never a status colour.",
+   "palette": "Conventional is the default palette: brand is the action colour (primary buttons, links, focus) and accent is structure (navigation, headers, dark brand surfaces). Brand 2, Islamic banking, swaps them for jade green actions and gold structure, held to the same contrast floors. Neutral is the grey for text, surfaces and borders. Mars is error, Terra success, Jupiter warning, Uranus info. Chart colours are the eight planets plus the Sun, the Moon and Pluto (11). Jade and gold are the two families not named after a body, and their green and gold are the brand, never a status colour.",
    "writing": [
     "Sentence case everywhere: \"Save changes\", not \"Save Changes\".",
     "Speak to the user as \"you\": \"Your session ends in five minutes.\"",
@@ -8976,7 +8868,7 @@ window.ATLAS_DATA = {
    ],
    "iconography": "No icon font. Inline SVGs on a 20 or 24 unit box, `stroke=\"currentColor\"`, 1.5 to 2 unit strokes, round caps and joins, no fill. Sizes: `--atlas-size-icon-inline` (16px beside text), `--atlas-size-icon-control` (20px in controls), `--atlas-size-icon-nav` (24px), `--atlas-size-icon-feature` (32px in empty states).",
    "logo": "Not supplied yet. Set the name \"Atlas Designs\" in ABeeZee as plain text.",
-   "brands": "A brand is a brand scale (50 to 950) and optionally an accent scale, stored in _custom/brands.json as `{...}` references or #rrggbb values. One is shipped besides the default: Islamic banking, Brand 2 (brand from jade, accent from gold). Add another with `node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb]`, which builds both ramps and writes the entry; remove one with `node _core/brand.mjs remove <name>`. After either, `node _core/build.mjs` writes the `[data-brand]` block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand on the same element as data-theme."
+   "brands": "A palette is a brand scale (50 to 950) and optionally an accent scale, stored in _custom/brands.json as `{...}` references or #rrggbb values, with a name. Two ship: Conventional (the default) and Islamic, Brand 2 (brand from jade, accent from gold). Add another with `node _core/brand.mjs add <name> --name \"Acme\" --brand #rrggbb [--accent #rrggbb]`, which builds both ramps and writes the entry; change any single step by editing its hex in brands.json; remove one with `node _core/brand.mjs remove <name>`. After either, `node _core/build.mjs` writes the `[data-brand]` block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand on the same element as data-theme."
   },
   "browsers": {
    "floors": {
@@ -30650,7 +30542,7 @@ window.ATLAS_DATA = {
     "--atlas-color-border-default",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
-    "--atlas-radius-card",
+    "--atlas-radius-lg",
     "--atlas-space-3",
     "--atlas-space-4",
     "--atlas-space-5",
@@ -40326,7 +40218,7 @@ window.ATLAS_DATA = {
    "cssSections": 122,
    "jsEnhancers": 75,
    "primitiveTokens": 202,
-   "semanticTokens": 414
+   "semanticTokens": 405
   }
  },
  "brands": [
@@ -40513,6 +40405,17 @@ window.ATLAS_DATA = {
    "version": "1.24.0",
    "date": "2026-12-16",
    "summary": "The last two templates of the Phase 2.0.0 list, each with an English left-to-right example and an Arabic right-to-left one. template-onboarding: the account-opening wizard on the stepper wizard variant, five steps (details with nationality on the country picker, the identity document by type — Emirates ID and passport in the UAE, Aadhaar, PAN and passport in India — the address, work and the described consent checkbox, and the review), the error-summary and alert of a returned application, and the outcomes, submitted with a copyable reference or rejected with the reason in a slot. template-vat-invoice: the UAE tax invoice with its number and dates on both calendars, the seller and buyer blocks with their TRNs, the line items on a table with quantity, rate and amount, subtotal, VAT at 5% and total, the total in figures on amount and in words, the payment terms, the export menu and Print, and the paid or overdue badge. 143 specifications: 122 components, 2 foundations and 19 templates."
+  },
+  {
+   "version": "1.25.0",
+   "date": "2026-12-16",
+   "summary": "Radius aliases removed: the nine semantic tokens are gone (control, control-inner, selector, tag, tooltip, popover, card, dialog, pill) and every reference uses the primitive directly, with the Use column folded into each primitive row. Moon is renamed Neutral. Primitive colours run white, black, Conventional (brand, accent), Islamic Brand 2 (jade, gold), Neutral, error, success, warning, info; palettes are named and brand.mjs add takes --name. The Type styles table lists one row per size, line height and tracking, naming every style that shares it."
   }
- ]
+ ],
+ "colorPalettes": {
+  "brand": "Conventional",
+  "accent": "Conventional",
+  "jade": "Islamic",
+  "gold": "Islamic"
+ }
 };
