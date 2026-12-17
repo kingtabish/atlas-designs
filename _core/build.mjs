@@ -1628,6 +1628,84 @@ if (errors.length) { console.log(`${errors.length} error(s).${pending.length ? '
 // Documents: _core/atlas.md (everything, for AI tools) and _core/docs/*.md (the same, split for people).
 // Every sentence here comes from the token files or from atlas.data.js, so the documents cannot drift.
 // ==========================================================================
+function checkMachineContract(out) {
+
+  // Machine-readable contract: the site's own JSON-LD parses and names the system, every example that
+  // shows money or a date carries its machine twin, and the root files agree with the data the site
+  // renders.
+  {
+    const SITE_URL = 'https://atlas-designs-iota.vercel.app';
+    const html = read('index.html');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+    const found = {};
+    for (const m of blocks) {
+      let obj;
+      try { obj = JSON.parse(m[1]); } catch (e) { fail(`index.html JSON-LD does not parse: ${e.message}`); continue; }
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) { fail('index.html JSON-LD is not a single object.'); continue; }
+      if (obj['@type']) found[obj['@type']] = obj;
+    }
+    const need = (type, pairs) => {
+      const o = found[type];
+      if (!o) { fail(`index.html JSON-LD has no ${type}.`); return; }
+      for (const [k, v] of pairs) {
+        const val = k.split('.').reduce((x, key) => (x ? x[key] : undefined), o);
+        if (val === undefined) fail(`index.html JSON-LD ${type}: ${k} is missing.`);
+        else if (v !== true && val !== v) fail(`index.html JSON-LD ${type}: ${k} is ${JSON.stringify(val)}, expected ${JSON.stringify(v)}.`);
+      }
+    };
+    need('SoftwareApplication', [['name', 'Atlas Design'], ['applicationCategory', 'DesignApplication'], ['description', true], ['version', version], ['offers.price', '0'], ['license', true]]);
+    need('WebSite', [['name', 'Atlas Design'], ['url', SITE_URL + '/']]);
+    need('Organization', [['name', 'Atlas Design'], ['url', SITE_URL + '/']]);
+    const mv = html.match(/<meta name="atlas-version" content="([^"]+)">/);
+    if (!mv || mv[1] !== version) fail(`index.html: <meta name="atlas-version"> is ${mv ? mv[1] : 'missing'}, expected ${version}.`);
+    if (!/id="ds-route-ld"/.test(html)) fail('index.html: the dynamic BreadcrumbList script (id="ds-route-ld") is missing.');
+    if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
+    if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');
+    let amountsChecked = 0, timesChecked = 0;
+    const checkMachine = (where, text) => {
+      for (const m of String(text).matchAll(/<div class="atlas-amount"[^>]*>/g)) {
+        amountsChecked += 1;
+        const tag = m[0];
+        const v = (tag.match(/data-value="([^"]*)"/) || [])[1];
+        const cur = (tag.match(/data-currency="([^"]*)"/) || [])[1];
+        if (!v || !/^-?\d+(\.\d+)?$/.test(v)) fail(`${where}: .atlas-amount needs a numeric data-value (got ${v === undefined ? 'none' : v}).`);
+        if (!cur || !/^[A-Z]{3}$/.test(cur)) fail(`${where}: .atlas-amount needs an ISO 4217 data-currency (got ${cur === undefined ? 'none' : cur}).`);
+      }
+      for (const m of String(text).matchAll(/<time\b[^>]*>/g)) {
+        timesChecked += 1;
+        const d = (m[0].match(/datetime="([^"]*)"/) || [])[1];
+        if (!d || !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})?)?$/.test(d) || Number.isNaN(Date.parse(d))) fail(`${where}: <time> needs an ISO datetime (got ${d === undefined ? 'none' : d}).`);
+      }
+      for (const m of String(text).matchAll(/<span[^>]*class="atlas-badge"[^>]*>\s*<\/span>/g)) fail(`${where}: an empty badge carries status by colour only.`);
+    };
+    for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
+    for (const pg of [...G.pages.guides, ...G.pages.foundations]) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
+    const A = G.ai || {};
+    if (!A.intro || !(A.principles || []).length || !(A.structuredData || []).length || !(A.contract || []).length) fail('_core/atlas.data.js guides.ai: the AI agents page is incomplete.');
+    if (!A.priceCard || !A.priceCard.do || !A.priceCard.dont) fail('_core/atlas.data.js guides.ai: the do and don\u2019t price card is missing.');
+    else { classCheck('AI agents price card (do)', A.priceCard.do); classCheck('AI agents price card (dont)', A.priceCard.dont); }
+    if (A.jsonLd) { try { const o = JSON.parse(A.jsonLd); if (o['@type'] !== 'Product' || !o.offers || !o.offers.price) fail('_core/atlas.data.js guides.ai jsonLd: expected a Product with offers.price.'); } catch (e) { fail(`_core/atlas.data.js guides.ai jsonLd does not parse: ${e.message}`); } }
+    else fail('_core/atlas.data.js guides.ai: jsonLd example is missing.');
+    if (!(A.checklist || []).length) fail('_core/atlas.data.js guides.ai: checklist is missing.');
+    for (const f of ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
+    if (out['robots.txt'] && !out['robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: the Sitemap line is missing.');
+    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
+    if (out['sitemap.xml']) {
+      const locs = [...out['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length;
+      if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
+      for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
+      if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
+    }
+    if (out['llms.txt']) {
+      for (const ref of ['llms-full.txt', '_core/docs/start.md', '_core/atlas.md', '#ai']) if (!out['llms.txt'].includes(ref)) fail(`llms.txt: no reference to ${ref}.`);
+      if (!out['llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('llms.txt: expected an H1 and a blockquote summary.');
+    }
+    warnings.push(`machine contract checked: ${amountsChecked} amounts, ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
+  }
+
+}
+
 function buildDocs() {
   const c = D.registry.counts;
   const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
@@ -2035,6 +2113,64 @@ ${rows(H.visual)}
 ${H.proof}`;
   };
 
+  S.ai = () => {
+    const A = G.ai || {};
+    const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows].join('\n');
+    return `${A.intro}
+
+### Principles
+
+${(A.principles || []).map((p, i) => `${i + 1}. **${p.title}.** ${p.text}`).join('\n')}
+
+### Structured data
+
+${table(['Type', 'Use it on', 'What an agent reads'], (A.structuredData || []).map((r) => `| ${cell(r.type)} | ${cell(r.when)} | ${cell(r.fields)} |`))}
+
+### The data contract
+
+${table(['What', 'Markup', 'What a machine reads'], (A.contract || []).map((r) => `| ${cell(r.what)} | \`${cell(r.markup)}\` | ${cell(r.reads)} |`))}
+
+### ${A.priceCard ? A.priceCard.title : 'Do and don\u2019t'}
+
+${A.priceCard ? A.priceCard.why : ''}
+
+Do:
+
+\`\`\`html
+${A.priceCard ? A.priceCard.do : ''}
+\`\`\`
+
+Don\u2019t:
+
+\`\`\`html
+${A.priceCard ? A.priceCard.dont : ''}
+\`\`\`
+
+### Example JSON-LD for a price page
+
+\`\`\`json
+${A.jsonLd || ''}
+\`\`\`
+
+### llms.txt for your own product site
+
+${A.llms || ''}
+
+\`\`\`text
+${A.llmsExample || ''}
+\`\`\`
+
+### Checklist
+
+${(A.checklist || []).map((c) => `- ${c}`).join('\n')}
+
+### Rules
+
+${(A.rules || []).map((r, i) => `${i + 1}. ${r}`).join('\n')}
+`;
+  };
+
+
   S.components = (L) => {
     const list = (a) => (a && a.length ? a.map((x) => `\`${cell(x)}\``).join(', ') : '');
     const block = (s) => {
@@ -2187,12 +2323,15 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '7. Every page: doctype, lang and dir, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
       '8. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
       '9. Motion is opt-in, never required: use only the motion utilities (atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope) or a component\'s built-in transition; animate opacity, translate and scale only, with the motion duration and easing tokens; never add keyframes, raw ms values or cubic-bezier in custom CSS, and never hide content that a reveal would show.',
-      '10. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
+      '10. Machine-readable semantics. Every page exposes its content to an agent as well as to a person: real landmarks (header, nav, main, footer) with accessible names; a name on every control that says what it does; structured data (JSON-LD) where the page states a product, a price, a rate, an FAQ or its path; amounts with data-value and their ISO 4217 code in data-currency; dates as <time datetime> with an ISO 8601 value; status as text plus data-tone; and state in ARIA. Never leave content only in a pseudo-element, a colour or a hover.',
+      '11. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
     ];
     return [
       `${GEN}# Atlas Design ${version}: import pack`,
       '',
       `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
+      '',
+      'The site publishes its machine-readable surface at the root: \`llms.txt\` (a short index of everything below), \`llms-full.txt\` (the documents in full), \`robots.txt\` (AI crawlers allowed, sitemap named) and \`sitemap.xml\` (every route).',
       '',
       '## The page',
       '',
@@ -2258,6 +2397,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
+    ['ai', 'AI agents', 'The machine-readable contract: structured data, data attributes, accessible names, ARIA state, a parseable price card and a checklist.', [sec('ai')]],
     ['heuristic', 'Heuristic evaluation', 'A Nielsen heuristic evaluation of the documentation browser: every finding, its severity, what was fixed in 1.38.0 and what was left open with the reason.', [sec('heuristic')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];
@@ -2399,6 +2539,81 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     'These files are generated: rebuild them with `node _core/build.mjs`, never by hand.',
   ].join('\n');
 
+  // ---------------------------------------------------------------- machine-readable root files
+  // The site's own discovery surface, generated from the same data the pages render: llms.txt (a
+  // concise index with links), llms-full.txt (the documents concatenated), robots.txt (AI crawlers
+  // welcome, sitemap named) and sitemap.xml (every route). Written to the repo root, which the
+  // static site serves as its root.
+  {
+    const SITE = 'https://atlas-designs-iota.vercel.app';
+    const latest = (D.releases || [])[D.releases.length - 1] || { date: '' };
+    const day = new Date(latest.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; };
+    const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const doc = (f) => `${SITE}/_core/docs/${f}.md`;
+    const guideLines = G.pages.guides.map((p) => `- [${p.title}](${p.id === 'overview' ? SITE + '/' : SITE + '/#' + p.id}): ${cut(p.lead, 150)}`).join('\n');
+    const foundLines = G.pages.foundations.map((p) => `- [${p.title}](${SITE}/#${p.id}): ${cut(p.lead, 150)}`).join('\n');
+    const groupLines = D.groups.map(([g, label]) => {
+      const list = specs.filter((s) => s.group === g && s.type === 'component');
+      const first = list[0];
+      return first ? `- [${label}](${SITE}/#c/${first.name}): ${list.length} components` : '';
+    }).filter(Boolean).join('\n');
+    out['llms.txt'] = [
+      '# Atlas Design',
+      '',
+      `> A design system for finance and business software: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
+      '',
+      `Version ${version}, released ${day}. Live at ${SITE}/.`,
+      '',
+      'Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Start here page.',
+      '',
+      '## Docs',
+      `- [Start here](${doc('start')}): what Atlas is, how it is built, the rules, and a first page in 30 minutes.`,
+      `- [Components](${doc('components')}): every component and template with its markup, anatomy and notes.`,
+      `- [Tokens](${doc('tokens')}): every primitive and semantic token with its value in each mode.`,
+      `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
+      `- [AI agents](${doc('ai')}): the machine-readable contract: structured data, data attributes, accessible names, ARIA state and a checklist.`,
+      `- [Branding](${doc('branding')}): character, palette, writing and icons.`,
+      `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
+      '',
+      '## Files',
+      `- [Pack](${SITE}/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.`,
+      `- [Stylesheet](${SITE}/_core/atlas.css)`,
+      `- [Script](${SITE}/_core/atlas.js)`,
+      `- [Data](${SITE}/_core/atlas.data.js)`,
+      `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
+      `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,
+      '',
+      '## Guides',
+      '',
+      guideLines,
+      '',
+      '## Foundations',
+      '',
+      foundLines,
+      '',
+      '## Components by group',
+      '',
+      groupLines,
+      '',
+    ].join('\n');
+    const FULL = ['start', 'components', 'tokens', 'accessibility', 'ai', 'branding'];
+    out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (out[`_core/docs/${f}.md`] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
+    out['robots.txt'] = [
+      '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
+      'User-agent: *',
+      'Allow: /',
+      '',
+      '# AI crawlers, named so an allowlist-based crawler reads the intent.',
+      ...['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'cohere-ai', 'meta-externalagent'].flatMap((a) => [`User-agent: ${a}`, 'Allow: /', '']),
+      `Sitemap: ${SITE}/sitemap.xml`,
+      '',
+    ].join('\n');
+    const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
+    const urls = [SITE + '/', ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
+    out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
+  }
+
   {
     const tokMd = out['_core/docs/tokens.md'] || '';
     const names = [...tokMd.matchAll(/^\| `(--atlas-[\w-]+)` \|/gm)].map((m) => m[1]);
@@ -2421,6 +2636,8 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       if (bad.length) fail(`${f}: ${bad.length} table row(s) do not end with a pipe (first at line ${bad[0][1]}).`);
     }
   }
+
+  checkMachineContract(out);
 
   return out;
 }

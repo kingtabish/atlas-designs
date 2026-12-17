@@ -4,6 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
+<meta name="description" content="Atlas Design is a design system for finance and business software: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
+<meta name="atlas-version" content="1.39.0">
+<script type="application/ld+json" id="ds-ld-software">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Atlas Design",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Design system",
+  "operatingSystem": "Any modern web browser",
+  "description": "Atlas Design is a design system for finance and business software: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
+  "version": "1.39.0",
+  "url": "https://atlas-designs-iota.vercel.app/",
+  "codeRepository": "https://github.com/kingtabish/atlas-designs",
+  "license": "https://github.com/kingtabish/atlas-designs",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json" id="ds-ld-website">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Atlas Design",
+  "url": "https://atlas-designs-iota.vercel.app/",
+  "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
+  "inLanguage": "en",
+  "version": "1.39.0"
+}
+</script>
+<script type="application/ld+json" id="ds-ld-org">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Atlas Design",
+  "url": "https://atlas-designs-iota.vercel.app/",
+  "sameAs": [
+    "https://github.com/kingtabish/atlas-designs"
+  ]
+}
+</script>
+<script type="application/ld+json" id="ds-route-ld">{}</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="_core/atlas.css">
 <link rel="stylesheet" href="_custom/custom.css">
@@ -29,6 +74,15 @@
   .ds-side a[aria-current="page"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); }
   .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); }
   .ds-main { padding: var(--atlas-space-8) var(--atlas-space-8) var(--atlas-space-16); min-width: 0; max-width: 72rem; }
+  /* Long paths and tokens in prose wrap instead of pushing the page sideways at 320px. */
+  .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
+  .ds-crumb { margin: 0 0 var(--atlas-space-3); }
+  .ds-foot { border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
+  .ds-foot-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2) var(--atlas-space-6); padding: var(--atlas-space-4) var(--atlas-space-6); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
+  .ds-foot p { margin: 0; }
+  .ds-foot-links { display: flex; flex-wrap: wrap; gap: var(--atlas-space-1) var(--atlas-space-4); margin-inline-start: auto; }
+  .ds-foot-links a { color: var(--atlas-color-text-link); }
+  .ds-foot-links a:hover { color: var(--atlas-color-text-link-hover); }
   .ds-main h1 { margin: 0 0 var(--atlas-space-2); }
   /* Preview scaffolding. These classes exist only in this documentation browser, so an example that needs a
      positioned stage, a visible box or a narrower column shows it without an inline style. They are not Atlas
@@ -165,9 +219,10 @@
   .ds-cv-col { background: var(--atlas-color-border-focus); opacity: 0.10; pointer-events: none; }
   #cv-blocks { box-sizing: border-box; min-block-size: 100%; padding: var(--atlas-space-4); }
   #cv-blocks .ds-cv-sel { outline: 2px solid var(--atlas-color-border-focus); outline-offset: 2px; }
-  #cv-blocks [data-cv-container]:empty { min-block-size: 3.5rem; outline: 1px dashed var(--atlas-color-border-strong); outline-offset: -1px; border-radius: var(--atlas-radius-md); }
-  #cv-blocks [data-cv-container]:empty::after { content: "Drop a block here"; display: block; padding: var(--atlas-space-3); text-align: center; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-tertiary); }
-  #cv-blocks:empty::before { content: "Drag a block here from the palette, or click a palette block to add it"; display: block; padding: var(--atlas-space-8) var(--atlas-space-4); text-align: center; font-size: var(--atlas-font-size-14); color: var(--atlas-color-text-tertiary); }
+  #cv-blocks [data-cv-container]:not([data-cv-container="root"]):has(> .ds-cv-drop) { min-block-size: 3.5rem; outline: 1px dashed var(--atlas-color-border-strong); outline-offset: -1px; border-radius: var(--atlas-radius-md); }
+  /* Empty-stage hints are real text in the DOM, not pseudo-element content, so an agent reads them. */
+  .ds-cv-drop { display: block; padding: var(--atlas-space-3); text-align: center; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-tertiary); }
+  #cv-blocks > .ds-cv-drop { padding: var(--atlas-space-8) var(--atlas-space-4); font-size: var(--atlas-font-size-14); }
   #cv-indicator { position: absolute; background: var(--atlas-color-border-focus); border-radius: 2px; pointer-events: none; }
   #cv-indicator[hidden] { display: none; }
   .ds-cv-app.is-dragging, .ds-cv-app.is-dragging * { cursor: grabbing; }
@@ -305,12 +360,31 @@
   </nav>
   <main class="ds-main" id="ds-main" tabindex="-1"></main>
 </div>
+<footer class="ds-foot" id="ds-foot">
+  <div class="ds-foot-inner">
+    <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
+    <nav class="ds-foot-links" aria-label="Project links">
+      <a href="https://github.com/kingtabish/atlas-designs">GitHub repository</a>
+      <a href="_core/atlas.md">Pack reference (.md)</a>
+      <a href="dist/atlas-design.zip">Components kit (.zip)</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</footer>
 <div class="ds-toast" id="ds-toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
   const D = window.ATLAS_DATA;
   D.version = (window.Atlas && Atlas.version) || '';  // one version, kept in _core/atlas.js
   document.getElementById('ds-version').textContent = D.version ? 'v' + D.version : '';
+  const SITE = 'https://atlas-designs-iota.vercel.app';
+  {
+    const fv = document.getElementById('ds-foot-version'), fd = document.getElementById('ds-foot-date');
+    if (fv) { fv.textContent = D.version; fv.setAttribute('value', D.version); }
+    const rel = (D.releases || [])[D.releases.length - 1];
+    if (fd && rel) { fd.setAttribute('datetime', rel.date); fd.textContent = new Date(rel.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+  }
   const T = D.tokens, S = D.specs;
   // Token values come live from atlas.css: one hidden probe element per mode reads the computed custom property.
   const probes = {};
@@ -341,7 +415,7 @@
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
   const PAGES = [...G.pages.guides, ...G.pages.foundations];
-  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : 'Guide'; return `<p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p>`; };
+  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : id === 'ai' ? 'Foundation' : 'Guide'; return `<p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p>`; };
   const stoast = (msg, action) => {
     const el = document.getElementById('ds-toast');
     el.replaceChildren(document.createTextNode(msg));
@@ -572,7 +646,7 @@
         <a class="atlas-button" data-variant="primary" href="_core/atlas.md" download="atlas-design-${esc(D.version)}.md">Download the pack</a>
         <a class="atlas-button" data-variant="secondary" href="dist/atlas-design.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a>
       </div>
-      <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value">${v}</dd></dl>`).join('')}</div>
+      <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
       <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads as <code>atlas-design-${esc(D.version)}.md</code>; the same file is kept as <code>_core/atlas-${esc(D.version)}.md</code> when you want to pin a release. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</p>
       <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
     </header>
@@ -753,6 +827,38 @@
       <p>Layout, header, side navigation, content width, section rhythm, type scale, code panels, example previews and mobile behaviour, measured at 1280, 768, 390 and 320.</p>
       ${tableH}${rows(H.visual, false)}</tbody></table></div>
       <h2 class="atlas-type-h3">Proof</h2><p>${md(H.proof || '')}</p>`;
+  };
+
+  // ---------------------------------------------------------------- AI agents
+  P.ai = () => {
+    const A = G.ai || { intro: '', principles: [], structuredData: [], contract: [], checklist: [], rules: [] };
+    const PC = A.priceCard || { title: '', why: '', do: '', dont: '' };
+    return `${head('ai')}
+      <p>${md(A.intro)}</p>
+      <h2 class="atlas-type-h3">Principles</h2>
+      <div class="ds-cols">${(A.principles || []).map((p, i) => `<div class="ds-card"><p class="atlas-type-h6">${i + 1}. ${esc(p.title)}</p><p class="atlas-type-body-sm">${md(p.text)}</p></div>`).join('')}</div>
+      <h2 class="atlas-type-h3">Structured data</h2>
+      <p>Facts an agent should be able to say aloud belong in JSON-LD beside the visible text, not instead of it. The types most product and banking pages need:</p>
+      ${table(['Type', 'Use it on', 'What an agent reads'], (A.structuredData || []).map((r) => `<tr><td>${esc(r.type)}</td><td>${md(r.when)}</td><td>${md(r.fields)}</td></tr>`))}
+      <h2 class="atlas-type-h3">The data contract</h2>
+      <p>Put the machine value and the human formatting on the same element. These are the attributes Atlas components already carry:</p>
+      ${table(['What', 'Markup', 'What a machine reads'], (A.contract || []).map((r) => `<tr><td>${esc(r.what)}</td><td><code dir="ltr">${esc(r.markup)}</code></td><td>${md(r.reads)}</td></tr>`))}
+      <h2 class="atlas-type-h3">${esc(PC.title)}</h2>
+      <p>${md(PC.why)}</p>
+      <div class="ds-cols">
+        <div class="ds-card"><p class="atlas-type-h6 atlas-color-success">Do</p><div class="ds-preview ds-ai-do">${PC.do}</div><pre class="atlas-code" tabindex="0" role="region" aria-label="Do: parseable price card"><code dir="ltr">${esc(PC.do)}</code></pre></div>
+        <div class="ds-card"><p class="atlas-type-h6 atlas-color-danger">Don't</p><pre class="atlas-code" tabindex="0" role="region" aria-label="Don't: price card an agent cannot parse"><code dir="ltr">${esc(PC.dont)}</code></pre></div>
+      </div>
+      <h2 class="atlas-type-h3">Example JSON-LD for a price page</h2>
+      <p>The same price card as structured data. Price and currency are numbers and ISO 4217 codes, not display text; the price is repeated in a priceSpecification with the tax treatment.</p>
+      <pre class="atlas-code" tabindex="0" role="region" aria-label="Product JSON-LD example for a price page"><code dir="ltr">${esc(A.jsonLd)}</code></pre>
+      <h2 class="atlas-type-h3">llms.txt for your own product site</h2>
+      <p>${md(A.llms)}</p>
+      <pre class="atlas-code" tabindex="0" role="region" aria-label="llms.txt example"><code dir="ltr">${esc(A.llmsExample)}</code></pre>
+      <h2 class="atlas-type-h3">Checklist</h2>
+      <ul class="atlas-list">${(A.checklist || []).map((c) => `<li>${md(c)}</li>`).join('')}</ul>
+      <h2 class="atlas-type-h3">Rules</h2>
+      <ol class="atlas-list">${(A.rules || []).map((r) => `<li>${md(r)}</li>`).join('')}</ol>`;
   };
 
   // ---------------------------------------------------------------- canvas
@@ -939,6 +1045,7 @@
       el.setAttribute('data-cv-id', b.id);
       el.setAttribute('data-cv-container', b.id);
       for (const kid of b.kids) for (const n of cvRenderBlock(kid)) el.appendChild(n);
+      if (!b.kids.length) { const ph = document.createElement('span'); ph.className = 'ds-cv-drop'; ph.textContent = 'Drop a block here'; el.appendChild(ph); }
       return [el];
     }
     const tpl = document.createElement('template'); tpl.innerHTML = b.html;
@@ -952,6 +1059,7 @@
     if (cvSel && !cvFind(cvSel)) cvSel = null;
     const frag = document.createDocumentFragment();
     for (const b of CV.root) for (const n of cvRenderBlock(b)) frag.appendChild(n);
+    if (!CV.root.length) { const ph = document.createElement('p'); ph.className = 'ds-cv-drop'; ph.textContent = 'Drag a block here from the palette, or click a palette block to add it'; frag.appendChild(ph); }
     blocks.replaceChildren(frag);
     if (window.Atlas && Atlas.init) Atlas.init(blocks);
     cvApplySel();
@@ -1678,11 +1786,45 @@
     }
     else { $main.innerHTML = P[h](); shown = h; navHref = '#' + h; pageTitle = ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]; }
     if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === shown) ? shown : 'overview');
+    // The route's machine contract: data-route on <html> and <main>, a visible breadcrumb trail and
+    // the matching BreadcrumbList JSON-LD, all written from the same trail.
+    const trail = [{ name: 'Atlas Design', href: '#overview' }];
+    if (comp) {
+      const sp = S.find((x) => x.name === comp) || {};
+      const gName = (D.groups.find(([g]) => g === sp.group) || [])[1];
+      const gFirst = S.find((x) => x.group === sp.group);
+      if (gName && gFirst) trail.push({ name: gName, href: '#c/' + gFirst.name });
+      trail.push({ name: pageTitle, href: navHref });
+    } else if (h !== 'overview' && pageTitle !== 'Page not found') {
+      trail.push({ name: pageTitle, href: navHref });
+    }
+    const routeId = navHref.slice(1);
+    const routeKind = comp ? ((S.find((x) => x.name === comp) || {}).type || 'component') : shown === 'overview' ? 'overview' : routeId === 'canvas' ? 'canvas' : (FOUND.some(([id]) => id === routeId) ? 'foundation' : 'guide');
+    html.setAttribute('data-route', routeId);
+    html.setAttribute('data-route-kind', routeKind);
+    $main.setAttribute('data-route', routeId);
+    const ldRoute = document.getElementById('ds-route-ld');
+    if (ldRoute) ldRoute.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + '/' + (c.href === '#overview' ? '' : c.href) })),
+    }).replace(/</g, '\\u003c');
+    if (trail.length > 1) {
+      const navEl = document.createElement('nav');
+      navEl.className = 'atlas-breadcrumb ds-crumb';
+      navEl.setAttribute('aria-label', 'Breadcrumb');
+      navEl.innerHTML = `<ol class="atlas-breadcrumb__list" role="list">${trail.map((c, i) => {
+        const last = i === trail.length - 1;
+        return `<li class="atlas-breadcrumb__item"><a class="atlas-breadcrumb__link" href="${esc(c.href)}"${last ? ' aria-current="page"' : ''}>${esc(c.name)}</a></li>`;
+      }).join('')}</ol>`;
+      $main.insertBefore(navEl, $main.firstChild);
+    }
     buildToc();
     currentHref = navHref;
     markNav(navHref);
     document.title = pageTitle + ' · Atlas Design';
   }
+
   $main.addEventListener('click', (e) => {
     const c = e.target.closest('[data-copy]'); if (c) copy(c.dataset.copy);
     const cblk = e.target.closest('[data-copyblock]');

@@ -89,6 +89,7 @@ const index = `<!doctype html>
 <body>
 <h1>Atlas Design, v${version}</h1>
 <p>The portable kit: the stylesheet, the script, the specs and the tokens, with every component rendered in <a href="components.html">components.html</a> in numbered order. Open it directly, no server needed.</p>
+<p>For an AI agent: <code>llms.txt</code> is a short index of the system and <code>llms-full.txt</code> carries the documentation in full. <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></p>
 <h2>${flat.length} components</h2>
 <ol>${flat.map(({ n, p }) => `<li><a href="components.html#c${n}">${p.name}</a></li>`).join('')}</ol>
 </body>
@@ -114,6 +115,8 @@ const files = [
   ['_core/atlas.data.js', dataSrc],
   ['_core/primitives.json', fs.readFileSync(path.join(core, 'primitives.json'), 'utf8')],
   ['_core/semantics.json', fs.readFileSync(path.join(core, 'semantics.json'), 'utf8')],
+  ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
+  ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
   ...fontFiles,
 ];
 

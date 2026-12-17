@@ -1,0 +1,63 @@
+# Atlas Design
+
+> A design system for finance and business software: one stylesheet, one script and one data file. 178 primitive and 189 semantic tokens, 146 specifications (123 components, 2 foundations, 21 templates), rules, examples and a page builder.
+
+Version 1.39.0, released 17 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
+
+Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Start here page.
+
+## Docs
+- [Start here](https://atlas-designs-iota.vercel.app/_core/docs/start.md): what Atlas is, how it is built, the rules, and a first page in 30 minutes.
+- [Components](https://atlas-designs-iota.vercel.app/_core/docs/components.md): every component and template with its markup, anatomy and notes.
+- [Tokens](https://atlas-designs-iota.vercel.app/_core/docs/tokens.md): every primitive and semantic token with its value in each mode.
+- [Accessibility](https://atlas-designs-iota.vercel.app/_core/docs/accessibility.md): WCAG 2.2 AA patterns, measured contrast and keyboard.
+- [AI agents](https://atlas-designs-iota.vercel.app/_core/docs/ai.md): the machine-readable contract: structured data, data attributes, accessible names, ARIA state and a checklist.
+- [Branding](https://atlas-designs-iota.vercel.app/_core/docs/branding.md): character, palette, writing and icons.
+- [llms-full.txt](https://atlas-designs-iota.vercel.app/llms-full.txt): the docs above concatenated into one file.
+
+## Files
+- [Pack](https://atlas-designs-iota.vercel.app/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.
+- [Stylesheet](https://atlas-designs-iota.vercel.app/_core/atlas.css)
+- [Script](https://atlas-designs-iota.vercel.app/_core/atlas.js)
+- [Data](https://atlas-designs-iota.vercel.app/_core/atlas.data.js)
+- [Components kit](https://atlas-designs-iota.vercel.app/dist/atlas-design.zip): offline copy with every component rendered.
+- [Sitemap](https://atlas-designs-iota.vercel.app/sitemap.xml) and [robots.txt](https://atlas-designs-iota.vercel.app/robots.txt)
+
+## Guides
+
+- [Overview](https://atlas-designs-iota.vercel.app/): One stylesheet, one script, one data file. Start here: your first page, the files, the modes and the JavaScript API.
+- [Architecture](https://atlas-designs-iota.vercel.app/#architecture): Atlas has four layers. Each layer uses only the one before it, so a change flows one way: edit a primitive and every semantic role, component and…
+- [Rules](https://atlas-designs-iota.vercel.app/#rules): The rules every page, component and AI tool follows. The build enforces the ones it can check.
+- [Heuristic evaluation](https://atlas-designs-iota.vercel.app/#heuristic): A Nielsen heuristic evaluation of the whole documentation browser: guides, foundations, components, templates, Canvas and palette builder, with each…
+- [HTML coverage](https://atlas-designs-iota.vercel.app/#html): Every native HTML element in the living standard, what Atlas covers it with, and what is deliberately not a component.
+- [AI agents](https://atlas-designs-iota.vercel.app/#ai): The rules for machine-readable interfaces: how a page hands an agent the same facts it shows a person, with structured data, explicit data…
+- [Choosing components](https://atlas-designs-iota.vercel.app/#choosing): Answer the questions in order; the first yes wins. Each answer opens its component page.
+- [Templates](https://atlas-designs-iota.vercel.app/#templates): A screen, specified like a component: built from components and semantic tokens, checked by the build against the specs it names, and shipped in…
+- [Canvas](https://atlas-designs-iota.vercel.app/#canvas): Build a page from Atlas blocks on a device frame and take the markup out. Blocks come from the palette, nest in containers, show in the outline and…
+- [Banking blocks](https://atlas-designs-iota.vercel.app/#banking): The ten components a bank screen is assembled from, in the order a screen meets them, with what each one answers and where its data comes from. The…
+- [Do and don't](https://atlas-designs-iota.vercel.app/#dodont): The mistakes that break theme, brand, density, right to left or accessibility, side by side with the fix. Both versions render live.
+- [Accessibility](https://atlas-designs-iota.vercel.app/#accessibility): Built to WCAG 2.2 AA. These are the rules every component follows; each component page lists its pattern, roles, keyboard and criteria.
+- [Authentication](https://atlas-designs-iota.vercel.app/#authentication): Passkeys, one-time codes, biometric unlock, device binding and transaction signing: which component carries each step, what the server must do, and…
+- [Brand](https://atlas-designs-iota.vercel.app/#brand): Calm, precise product UI for finance and business software. Light surfaces, or near-black in dark mode; one confident blue for actions; a deep navy…
+
+## Foundations
+
+- [Primitive colours](https://atlas-designs-iota.vercel.app/#scales): The raw palette. Semantic colours point at these; product code uses the semantic tokens.
+- [Semantic colours](https://atlas-designs-iota.vercel.app/#colors): Built on the primitive colours: each role points at a primitive in light and in dark. Choose by role, never by hue.
+- [Typography](https://atlas-designs-iota.vercel.app/#type): ABeeZee, weight 400 only, regular and italic; Arabic falls back to Noto Sans Arabic. Use `atlas-type-<style>` classes in markup; the value tokens…
+- [Spacing](https://atlas-designs-iota.vercel.app/#space): A 4px grid: `--atlas-space-1` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number.
+- [Density](https://atlas-designs-iota.vercel.app/#density): Set `data-density` on `<html>` or any container. Every component follows it: control heights, paddings, margins and gaps scale together (0.75…
+- [Radius](https://atlas-designs-iota.vercel.app/#radius): Corner size steps only, one token per value; each Use cell names the components it serves.
+- [Borders and focus](https://atlas-designs-iota.vercel.app/#borders): Whole pixels only: border widths and the focus ring offset are named by usage (`none`, `thin`, `medium`, `thick`, `offset`). Focus ring: 2px with a…
+- [Elevation](https://atlas-designs-iota.vercel.app/#elevation): Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 highest); the Use column names the components each step serves.
+- [Layers](https://atlas-designs-iota.vercel.app/#layers): One stacking token per level (`--atlas-z-10` to `--atlas-z-1400`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.
+- [Motion](https://atlas-designs-iota.vercel.app/#motion): Motion follows the operating system: when it asks for reduced motion, durations drop to near zero and looping animations stop. Durations are named…
+- [Layout and breakpoints](https://atlas-designs-iota.vercel.app/#layout): Container widths and breakpoints share the value-named size tokens (`--atlas-size-640` to `--atlas-size-1536`; prose `68ch`). Breakpoints are…
+- [Sizes and opacity](https://atlas-designs-iota.vercel.app/#other): Sizes and opacity: value-named sizes for icons, targets, carets and containers, plus the disabled opacity.
+- [Layout primitives and utilities](https://atlas-designs-iota.vercel.app/#utilities): Classes for page structure and text, usable around any component.
+
+## Components by group
+
+- [Forms](https://atlas-designs-iota.vercel.app/#c/datetime): 47 components
+- [Overlays, feedback and navigation](https://atlas-designs-iota.vercel.app/#c/footer): 43 components
+- [Data display and layout](https://atlas-designs-iota.vercel.app/#c/show-more): 33 components
