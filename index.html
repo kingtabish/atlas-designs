@@ -467,6 +467,11 @@
     <ul class="atlas-list">${G.browsers.notes.map((x) => `<li>${md(x)}</li>`).join('')}</ul>`;
   P.choosing = () => `${head('choosing')}` +
     G.decisions.map((t) => `<h2 class="atlas-type-h4">${esc(t.title)}</h2><ol class="ds-tree">${t.steps.map((st) => `<li${st.q ? '' : ' class="ds-else"'}><div class="ds-q">${st.q ? esc(st.q) : 'Otherwise'}</div><span class="ds-yes">${st.q ? 'Yes' : ''}</span><a class="ds-a" href="#c/${esc(st.spec)}">${esc(st.a)}<code>${esc(st.code)}</code></a></li>`).join('')}</ol>`).join('');
+  P.html = () => {
+    const H = G.html || { intro: '', groups: [] };
+    const specLink = (n) => (S.find((x) => x.name === n) ? `<a href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
+    return `${head('html')}<p>${md(H.intro)}</p>` + H.groups.map((g) => `<h2 class="atlas-type-h4">${esc(g.title)}</h2>` + table(['Element', 'Atlas coverage', 'Spec', 'Notes'], g.rows.map((r) => `<tr><td>${String(r.elements).split(', ').map((e) => `<code>${esc(e)}</code>`).join(' ')}</td><td>${esc(r.coverage)}</td><td>${(r.specs || []).length ? r.specs.map(specLink).join(', ') : '—'}</td><td>${md(r.note || '')}</td></tr>`))).join('');
+  };
   P.banking = () => {
     const B = G.banking;
     const link = (n) => (S.find((x) => x.name === n) ? `<a class="atlas-link" href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));

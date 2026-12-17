@@ -2,6 +2,10 @@
 
 Every release of Atlas Design, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.37.0 — 17 Dec 2026
+
+HTML element audit and CSS3 motion layer: the one missing element-component, output, is added as its own spec and stylesheet section; data joins the text examples, map and area join media, optgroup is named on select, and month and week inputs join text-field; a new HTML coverage page lists every living-standard element against the specs. A motion and interaction layer adds entrance, stagger, enter and scroll-reveal utilities, lift and press micro-interactions with registered custom properties, named view transitions, focus ring transitions and 300ms decelerate dialog and drawer openings, a container-query motion scope, and reduced-motion guards on every rule, all built only from the motion duration and easing tokens; the Motion page, browser support tiers and pack rules are updated.
+
 ## 1.36.0 — 17 Dec 2026
 
 Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged.

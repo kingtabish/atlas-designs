@@ -7,7 +7,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "0ms: no transition or animation, for an instant state change. Beta: scale step kept for motion; no component uses it yet."
+    "$description": "0ms: no transition or animation, for an instant state change; the reduced-motion override for view transitions uses it."
    },
    "100": {
     "$type": "duration",
@@ -15,7 +15,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
+    "$description": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
    "200": {
     "$type": "duration",
@@ -23,7 +23,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour."
+    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, output, progress, progress-circle, toast and tour."
    },
    "300": {
     "$type": "duration",
@@ -31,7 +31,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "300ms: gentler transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet."
+    "$description": "300ms: entrance animations and dialog and drawer transitions; reduced motion drops it to 0.01ms. Used by dialog and drawer."
    },
    "500": {
     "$type": "duration",
@@ -39,7 +39,7 @@
      "value": 0,
      "unit": "s"
     },
-    "$description": "500ms: expressive transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet."
+    "$description": "500ms: scroll-driven reveal and expressive transitions; reduced motion drops it to 0.01ms."
    },
    "1200": {
     "$type": "duration",

@@ -2426,14 +2426,13 @@
    "0": {
     "$type": "duration",
     "$value": "0ms",
-    "$description": "0ms: no transition or animation, for an instant state change. Beta: scale step kept for motion; no component uses it yet.",
+    "$description": "0ms: no transition or animation, for an instant state change; the reduced-motion override for view transitions uses it.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-motion-duration-0",
       "modes": {
        "reduced": "0.01ms"
-      },
-      "status": "beta"
+      }
      }
     }
    },
@@ -2466,28 +2465,26 @@
    "300": {
     "$type": "duration",
     "$value": "300ms",
-    "$description": "300ms: gentler transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
+    "$description": "300ms: entrance animations and dialog and drawer transitions; reduced motion drops it to 0.01ms.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-motion-duration-300",
       "modes": {
        "reduced": "0.01ms"
-      },
-      "status": "beta"
+      }
      }
     }
    },
    "500": {
     "$type": "duration",
     "$value": "500ms",
-    "$description": "500ms: expressive transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
+    "$description": "500ms: scroll-driven reveal and expressive transitions; reduced motion drops it to 0.01ms.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-motion-duration-500",
       "modes": {
        "reduced": "0.01ms"
-      },
-      "status": "beta"
+      }
      }
     }
    },

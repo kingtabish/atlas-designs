@@ -1267,6 +1267,7 @@ for (const u of G.utilities || []) for (const k of u.classes.match(/atlas-[\w-]+
 const linkCheck = (where, name) => { if (name && !specNames.has(name)) fail(`_core/atlas.data.js guides ${where}: "${name}" is not a spec.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) linkCheck(`decision "${tree.id}"`, step.spec);
 for (const pair of G.codeDoDont || []) linkCheck(`do and don't "${pair.title}"`, pair.spec);
+for (const g of (G.html && G.html.groups) || []) for (const r of g.rows || []) for (const n of r.specs || []) linkCheck(`html coverage "${g.title}"`, n);
 const classCheck = (where, html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const k of m[1].split(/\s+/)) if (/^atlas-/.test(k) && !classes.has(k) && !jsClasses.has(k)) fail(`_core/atlas.data.js guides ${where}: class ${k} is not defined in _core/atlas.css.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) classCheck(`decision "${tree.id}"`, step.code);
 for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) classCheck(`page "${pg.id}" example "${e.title}"`, e.html);
@@ -1324,6 +1325,24 @@ const cmpVersion = (a, b) => {
   for (const v of used) if (!declared.has(v) && !byVar.has(v)) fail(`var(${v}) is used without a fallback but never defined.`);
   const physical = cssNoComments.match(/(?:^|[\s;{])(margin-left|margin-right|padding-left|padding-right|border-left|border-right|text-align:\s*(?:left|right))\b/gm) || [];
   if (physical.length) warn(`_core/atlas.css: ${physical.length} physical properties (use logical ones so RTL mirrors).`);
+}
+{
+  // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
+  const bs = cssBanners(css);
+  const mi = bs.findIndex((b) => b.title === 'Motion and interaction');
+  if (mi < 0) fail('_core/atlas.css: the "Motion and interaction" section is missing.');
+  else {
+    const body = css.slice(bs[mi].end, mi + 1 < bs.length ? bs[mi + 1].at : css.length).replace(/\/\*[\s\S]*?\*\//g, '');
+    let motionChecked = 0;
+    for (const m of body.matchAll(/(?:^|[;{\s])((?:transition|animation)(?:-duration|-timing-function)?)\s*:\s*([^;{}]+)/g)) {
+      const prop = m[1], val = m[2].trim();
+      if (val === 'none') continue;
+      motionChecked += 1;
+      if (/^(transition|animation)(-duration)?$/.test(prop) && !/--atlas-motion-duration-/.test(val)) fail(`_core/atlas.css motion layer: ${prop}: ${val.slice(0, 60)} does not use a motion duration token.`);
+      if (/^(transition|animation)(-timing-function)?$/.test(prop) && !/--atlas-easing-/.test(val)) fail(`_core/atlas.css motion layer: ${prop}: ${val.slice(0, 60)} does not use an easing token.`);
+    }
+    warnings.push(`motion layer transitions and animations checked for motion tokens: ${motionChecked}`);
+  }
 }
 
 // ------------------------------------------- 7b. specs against the stylesheet and the script
@@ -1960,6 +1979,17 @@ ${G.utilitiesNote}`;
     "- Load template seeds any of the ${nType('template')} templates' examples, English or Arabic, as editable blocks; Clear resets to one empty Stack.",
     "- Code exports the full page with the pack's skeleton (doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
   ].join("\n");
+  S.html = () => {
+    const H = G.html || { intro: '', groups: [] };
+    return `${H.intro}
+
+${H.groups.map((g) => `### ${g.title}
+
+| Element | Atlas coverage | Spec | Notes |
+|---|---|---|---|
+${g.rows.map((r) => `| ${String(r.elements).split(', ').map((e) => `\`${e}\``).join(' ')} | ${cell(r.coverage)} | ${(r.specs || []).map((s) => `\`${s}\``).join(', ') || 'None'} | ${cell(r.note || '')} |`).join('\n')}`).join('\n\n')}`;
+  };
+
   S.components = (L) => {
     const list = (a) => (a && a.length ? a.map((x) => `\`${cell(x)}\``).join(', ') : '');
     const block = (s) => {
@@ -2111,7 +2141,8 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '6. Custom CSS goes in _custom/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
       '7. Every page: doctype, lang and dir, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
       '8. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
-      '9. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
+      '9. Motion is opt-in, never required: use only the motion utilities (atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope) or a component\'s built-in transition; animate opacity, translate and scale only, with the motion duration and easing tokens; never add keyframes, raw ms values or cubic-bezier in custom CSS, and never hide content that a reveal would show.',
+      '10. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
     ];
     return [
       `${GEN}# Atlas Design ${version}: import pack`,
@@ -2178,7 +2209,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const L2 = { index: '../../index.html' };
   const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
   const DOCS = [
-    ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules'].map(sec)],
+    ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules', 'html'].map(sec)],
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],

@@ -1230,7 +1230,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-easing-decelerate",
    "l": "primitive",
    "t": "cubicBezier",
-   "d": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals. Used by alert-dialog, bottom-sheet, checkbox, command-palette, dialog, drawer, field, radio-group, select and toast.",
+   "d": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals. Used by alert-dialog, bottom-sheet, card, checkbox, command-palette, dialog, drawer, field, radio-group, select and toast.",
    "m": {
     "base": [
      "",
@@ -1254,7 +1254,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-easing-standard",
    "l": "primitive",
    "t": "cubicBezier",
-   "d": "Standard curve for things moving or resizing on screen, and the default for state transitions. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, limit-bar, link, menu, meter, navbar, navigation-rail, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "d": "Standard curve for things moving or resizing on screen, and the default for state transitions. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, card, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, limit-bar, link, menu, meter, navbar, navigation-rail, output, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "base": [
      "",
@@ -5088,7 +5088,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-0",
    "l": "semantic",
    "t": "duration",
-   "d": "0ms: no transition or animation, for an instant state change. Beta: scale step kept for motion; no component uses it yet.",
+   "d": "0ms: no transition or animation, for an instant state change; the reduced-motion override for view transitions uses it.",
    "m": {
     "motion:full": [
      "",
@@ -5098,14 +5098,13 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-motion-duration-100",
    "l": "semantic",
    "t": "duration",
-   "d": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "d": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view.",
    "m": {
     "motion:full": [
      "",
@@ -5121,7 +5120,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-200",
    "l": "semantic",
    "t": "duration",
-   "d": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, progress, progress-circle, toast and tour.",
+   "d": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, output, progress, progress-circle, toast and tour.",
    "m": {
     "motion:full": [
      "",
@@ -5137,7 +5136,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-motion-duration-300",
    "l": "semantic",
    "t": "duration",
-   "d": "300ms: gentler transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
+   "d": "300ms: entrance animations and dialog and drawer transitions; reduced motion drops it to 0.01ms. Used by dialog and drawer.",
    "m": {
     "motion:full": [
      "",
@@ -5147,14 +5146,13 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-motion-duration-500",
    "l": "semantic",
    "t": "duration",
-   "d": "500ms: expressive transitions; reduced motion drops it to 0.01ms. Beta: scale step kept for motion; no component uses it yet.",
+   "d": "500ms: scroll-driven reveal and expressive transitions; reduced motion drops it to 0.01ms.",
    "m": {
     "motion:full": [
      "",
@@ -5164,8 +5162,7 @@ window.ATLAS_DATA = {
      "0.01ms",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-motion-duration-1200",
@@ -5719,7 +5716,9 @@ window.ATLAS_DATA = {
    "In tools that write React or JSX, write the Atlas markup itself: `class` becomes `className`, `for` becomes `htmlFor`, `tabindex` becomes `tabIndex`; every `data-*` and `aria-*` attribute stays as written. Call `window.Atlas.init(element)` after rendering. Do not wrap Atlas markup in framework components and do not restyle it with another UI library.",
    "An empty list in a specification means not applicable, never undocumented: `sizes`, `variants`, `states` and `events` are empty only when the component genuinely has none, and a documented state whose selector is missing from the stylesheet fails the build.",
    "Examples carry a component's own custom properties inline (a progress value, a grid's minimum column, a container's padding), because that is the component's public API and the value belongs with the instance. Presentation never goes inline: an example that needs a positioned stage, a visible box or a narrower column uses the documentation browser's preview classes (`ds-stage`, `ds-box`, `ds-narrow`), which exist only in this browser. Drop that wrapper when you copy the markup; keep any custom property.",
-   "Every date in a banking screen shows as DD/MMM/YYYY (15/Dec/2026), entry and read-only alike, through `Atlas.format.date.dmy(value)`; a market whose calendar needs both shows `dmy.both(value)`, 06/Rajab/1448 · 15/Dec/2026. The long form (15 Dec 2026) is for prose only. Amounts follow the same rule: the money carries the region's symbol in the region's position, from the profile and never invented, before the figure for India (`₹12,34,567.89`) and after it for the Gulf (`1,250.50 AED`), through `Atlas.format.moneySymbol(value, options)`; `Atlas.format.symbol(code)` gives the mark alone and `Atlas.format.money(value, { showCode: true })` gives the ISO code where a screen wants a code rather than a mark."
+   "Every date in a banking screen shows as DD/MMM/YYYY (15/Dec/2026), entry and read-only alike, through `Atlas.format.date.dmy(value)`; a market whose calendar needs both shows `dmy.both(value)`, 06/Rajab/1448 · 15/Dec/2026. The long form (15 Dec 2026) is for prose only. Amounts follow the same rule: the money carries the region's symbol in the region's position, from the profile and never invented, before the figure for India (`₹12,34,567.89`) and after it for the Gulf (`1,250.50 AED`), through `Atlas.format.moneySymbol(value, options)`; `Atlas.format.symbol(code)` gives the mark alone and `Atlas.format.money(value, { showCode: true })` gives the ISO code where a screen wants a code rather than a mark.",
+   "Motion is opt-in and token-built: use the `atlas-animate-*` classes, `atlas-reveal`, `atlas-lift`, `atlas-press` or a component's own transition; animate `opacity`, `translate` and `scale` only (never width, height or position), take durations and easings only from `--atlas-motion-duration-*` and `--atlas-easing-*`, and never remove a `prefers-reduced-motion` guard.",
+   "Content is visible without motion: never hide content waiting for a script or an animation. Scroll reveals use `atlas-reveal` (visible where `animation-timeline` is unsupported) and view transitions are a polish, never the only way a page changes."
   ],
   "accessibility": [
    {
@@ -5782,17 +5781,17 @@ window.ATLAS_DATA = {
     {
      "tier": "Widely available",
      "rule": "Use freely. This is the base of every component.",
-     "examples": "flex, grid, gap, logical properties, `aspect-ratio`, `clip-path`, `columns`, `text-wrap`, container queries"
+     "examples": "flex, grid, gap, logical properties, `aspect-ratio`, `clip-path`, `columns`, `text-wrap`, container queries, `:has()`, `color-mix()`, `scale` and `translate`"
     },
     {
      "tier": "Newly available",
      "rule": "Use only with a fallback, so the floor browsers still work.",
-     "examples": "anchor positioning, `field-sizing`, `text-box`, scroll-driven animations, view transitions, `scrollbar-color`, `backdrop-filter`"
+     "examples": "anchor positioning, `field-sizing`, `text-box`, scroll-driven animations (`animation-timeline`), view transitions (`@view-transition`, `view-transition-name`), `@starting-style`, `scrollbar-color`, `backdrop-filter`"
     },
     {
      "tier": "Supported with caveats",
      "rule": "Use with the `-webkit-` prefix or as polish only.",
-     "examples": "`box-decoration-break`, `overscroll-behavior`, `line-clamp`, `mask-mode`, `transition-behavior`"
+     "examples": "`box-decoration-break`, `overscroll-behavior`, `line-clamp`, `mask-mode`, `transition-behavior`, `@property` (a registered property animates where supported and jumps where it is not)"
     },
     {
      "tier": "Limited (missing in one engine or more)",
@@ -5812,7 +5811,9 @@ window.ATLAS_DATA = {
    ],
    "notes": [
     "AI design tools (Figma Make, Lovable, Stitch, Antigravity, Claude) preview in Chromium. A Chrome-only property looks right there and breaks in Safari, iOS web views and Firefox. Check the tier, not the preview.",
-    "Physical properties (`left`, `margin-left`, `width`, `border-top`) are widely supported but not allowed here: use the logical equivalent so layouts mirror in Arabic."
+    "Physical properties (`left`, `margin-left`, `width`, `border-top`) are widely supported but not allowed here: use the logical equivalent so layouts mirror in Arabic.",
+    "Motion layer: every animation and transition in the motion section is built from the motion duration and easing tokens and sits inside `prefers-reduced-motion: no-preference`. The scroll reveal applies only behind `@supports (animation-timeline: view())`, view transitions and `@starting-style` degrade to no transition, and nothing is hidden waiting for an animation, so an unsupported API never blocks input or hides content.",
+    "In Chromium previews (Figma Make, Lovable, Stitch) the scroll reveal and view transitions look live. Check the same screen in Firefox and Safari before shipping: where the API is missing the content must simply be visible and still."
    ]
   },
   "contrast": [
@@ -6135,6 +6136,11 @@ window.ATLAS_DATA = {
      "lead": "The rules every page, component and AI tool follows. The build enforces the ones it can check."
     },
     {
+     "id": "html",
+     "title": "HTML coverage",
+     "lead": "Every native HTML element in the living standard, what Atlas covers it with, and what is deliberately not a component."
+    },
+    {
      "id": "choosing",
      "title": "Choosing components",
      "lead": "Answer the questions in order; the first yes wins. Each answer opens its component page."
@@ -6268,7 +6274,7 @@ window.ATLAS_DATA = {
     {
      "id": "motion",
      "title": "Motion",
-     "lead": "Motion follows the operating system: when it asks for reduced motion, durations drop to near zero and looping animations stop. Durations are named by value in milliseconds; easing curves are primitives. Animate opacity and transform only.",
+     "lead": "Motion follows the operating system: when it asks for reduced motion, durations drop to near zero and looping animations stop. Durations are named by value in milliseconds; easing curves are primitives. Animate opacity, translate and scale only.\n\nThe motion layer adds opt-in classes built only from these tokens: `atlas-animate-fade`, `atlas-animate-rise`, `atlas-animate-scale`, `atlas-animate-stagger`, `atlas-animate-enter`, `atlas-reveal` (scroll-driven, visible where the browser has no `animation-timeline`), `atlas-lift` and `atlas-press` micro-interactions, and `atlas-vt` with `--atlas-vt-name` for named view transitions. Each degrades to stillness under reduced motion; content is never hidden waiting for motion. `atlas-motion-scope` adds container-query polish: in a narrow scope a stagger fades and a lift stays still.",
      "examples": [
       {
        "title": "Durations: press Play",
@@ -6281,6 +6287,26 @@ window.ATLAS_DATA = {
       {
        "title": "Reduced motion",
        "html": "<p>Turn on reduced motion in your operating system (macOS: Accessibility, Display, Reduce motion; Windows: Accessibility, Visual effects, Animation effects off) and press Play again: every dot jumps straight to the end, because the duration tokens drop to near zero.</p>"
+      },
+      {
+       "title": "Entrance: fade, rise, scale and stagger",
+       "html": "<div class=\"atlas-stack\" data-gap=\"4\" data-motion-demo>\n  <div><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-motion-replay>Replay</button></div>\n  <div class=\"atlas-cluster\" data-gap=\"3\" data-align=\"start\">\n    <div class=\"atlas-box atlas-border atlas-radius-md atlas-bg-surface atlas-animate-fade\" data-pad=\"3\" data-anim=\"atlas-animate-fade\"><span class=\"atlas-type-label\">atlas-animate-fade</span></div>\n    <div class=\"atlas-box atlas-border atlas-radius-md atlas-bg-surface atlas-animate-rise\" data-pad=\"3\" data-anim=\"atlas-animate-rise\"><span class=\"atlas-type-label\">atlas-animate-rise</span></div>\n    <div class=\"atlas-box atlas-border atlas-radius-md atlas-bg-surface atlas-animate-scale\" data-pad=\"3\" data-anim=\"atlas-animate-scale\"><span class=\"atlas-type-label\">atlas-animate-scale</span></div>\n  </div>\n  <div class=\"atlas-motion-scope\">\n    <div class=\"atlas-cluster atlas-animate-stagger\" data-gap=\"2\" data-anim=\"atlas-animate-stagger\">\n      <span class=\"atlas-badge\">One</span><span class=\"atlas-badge\">Two</span><span class=\"atlas-badge\">Three</span><span class=\"atlas-badge\">Four</span>\n    </div>\n  </div>\n</div>\n<script>\n(() => {\n  document.querySelectorAll(\"[data-motion-replay]:not([data-motion-bound])\").forEach((b) => {\n    b.setAttribute(\"data-motion-bound\", \"\");\n    b.addEventListener(\"click\", () => {\n      const stage = b.closest(\"[data-motion-demo]\");\n      if (!stage) return;\n      stage.querySelectorAll(\"[data-anim]\").forEach((el) => {\n        const cls = el.dataset.anim;\n        el.classList.remove(cls);\n        void el.offsetWidth;\n        el.classList.add(cls);\n      });\n    });\n  });\n})();\n</script>"
+      },
+      {
+       "title": "Scroll reveal (atlas-reveal)",
+       "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\">Scroll inside the panel. Each card uses <code>atlas-reveal</code>: it rises and fades as it enters this scrollport, and sits still and fully visible where the browser has no scroll-driven animations.</p>\n<div class=\"atlas-box atlas-border atlas-radius-md\" data-pad=\"2\" tabindex=\"0\" role=\"region\" aria-label=\"Scroll reveal demo\" style=\"max-block-size: 12rem; overflow: auto\">\n  <div class=\"atlas-stack\" data-gap=\"3\">\n    <div class=\"atlas-card atlas-reveal\"><div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">Card one</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Scrolls into view and settles.</p></div></div>\n    <div class=\"atlas-card atlas-reveal\"><div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">Card two</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Scrolls into view and settles.</p></div></div>\n    <div class=\"atlas-card atlas-reveal\"><div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">Card three</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Scrolls into view and settles.</p></div></div>\n    <div class=\"atlas-card atlas-reveal\"><div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">Card four</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Scrolls into view and settles.</p></div></div>\n    <div class=\"atlas-card atlas-reveal\"><div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">Card five</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Scrolls into view and settles.</p></div></div>\n  </div>\n</div>"
+      },
+      {
+       "title": "Lift, press and focus parity",
+       "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <article class=\"atlas-card atlas-lift\">\n    <div class=\"atlas-card__body\"><p class=\"atlas-type-h6\">atlas-lift</p><p class=\"atlas-type-body-sm atlas-color-secondary\">Hover lifts the surface 4px and raises its shadow; the distance is a registered custom property so it paints smoothly.</p></div>\n  </article>\n  <div class=\"atlas-card atlas-lift\">\n    <div class=\"atlas-card__body\">\n      <p class=\"atlas-type-h6\">Focus parity</p>\n      <p class=\"atlas-type-body-sm atlas-color-secondary\">Tab to the button: :has(:focus-visible) lifts the card too.</p>\n      <button type=\"button\" class=\"atlas-button atlas-press\" data-variant=\"primary\">atlas-press</button>\n    </div>\n  </div>\n</div>"
+      },
+      {
+       "title": "Popover entrance with @starting-style",
+       "html": "<button type=\"button\" class=\"atlas-button\" popovertarget=\"motion-pop\" aria-expanded=\"false\">Open popover</button>\n<div id=\"motion-pop\" class=\"atlas-popover\" popover=\"auto\" data-atlas-placement=\"block-end\" data-atlas-align=\"start\">\n  <h2 class=\"atlas-popover__title\">Entered with @starting-style</h2>\n  <div class=\"atlas-popover__body\"><p>Popovers, dialogs, drawers and toasts start from a @starting-style rule and settle in 200 to 300ms with the decelerate easing token; reduced motion removes the transition.</p></div>\n</div>"
+      },
+      {
+       "title": "Reduced motion on this device",
+       "html": "<p class=\"atlas-type-body\">Reduced motion on this device: <span class=\"atlas-badge\" data-fx-rm>checking</span>. The animation classes stay still when it is on; the content stays visible either way.</p>\n<script>\n(() => {\n  const el = document.querySelector(\"[data-fx-rm]\"); if (!el) return;\n  const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  const show = () => {\n    if (!el.isConnected) { mq.removeEventListener(\"change\", show); return; }\n    el.textContent = mq.matches ? \"on\" : \"off\";\n  };\n  show();\n  mq.addEventListener(\"change\", show);\n})();\n</script>"
       }
      ]
     },
@@ -6459,6 +6485,11 @@ window.ATLAS_DATA = {
     "classes": "atlas-ltr",
     "attributes": "",
     "what": "Keeps code, numbers and inline Latin values left to right inside right-to-left text."
+   },
+   {
+    "classes": "atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope",
+    "attributes": "inline --atlas-animate-delay, --atlas-vt-name",
+    "what": "Motion helpers built from the motion tokens: entrance animations, scroll-driven reveal, hover lift and press feedback, named view transitions and a container-query scope; all stop under reduced motion."
    }
   ],
   "utilitiesNote": "Spacing attributes (`data-gap`, `data-pad`) take 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16 (4px steps). The Layout page shows them live.",
@@ -6820,6 +6851,665 @@ window.ATLAS_DATA = {
     "The payment template keeps the fee and the cut-off as bracketed slots: the fee schedule, the cut-off sentence and any mandated disclosure are the bank's to supply, and the template shows where they sit."
    ],
    "atoms": "The words atomic design uses for its layers do not all have a home here, so Atlas keeps three. Sub-atomic is the token layer: the primitive and semantic tokens in section 3 of `_core/atlas.css`, the only place a value is written. Atoms, molecules and organisms are all components, because Atlas does not split them: where a molecule ends and an organism begins is a judgement no build can enforce, and in practice the split drifts within a release while the code stays the same. A component is one element with its own class and, where it needs one, its own script. Templates compose components, and pages compose templates, which is the whole chain."
+  },
+  "html": {
+   "intro": "Every element in the HTML living standard, what Atlas covers it with, and what is deliberately not a component. The audit ran for 1.37.0: the one missing element-component was `<output>`, added as its own spec in 1.37.0; `data` joined the text examples, `map` and `area` joined the media examples, `optgroup` is named in the select spec, and month and week inputs joined the text-field examples. Document, scripting and web-component elements are not components: they are the page skeleton, the script that loads Atlas, or browser mechanics. Deprecated elements are never styled.",
+   "groups": [
+    {
+     "title": "Document and metadata",
+     "rows": [
+      {
+       "elements": "html, head, meta, title, base, link, style, script, noscript, body",
+       "coverage": "Page skeleton, not a component",
+       "specs": [],
+       "note": "Every page opens with the Load Atlas skeleton: doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js. Native elements and components work without script, so noscript is not required."
+      }
+     ]
+    },
+    {
+     "title": "Sectioning",
+     "rows": [
+      {
+       "elements": "main",
+       "coverage": "Page landmark",
+       "specs": [
+        "skip-link"
+       ],
+       "note": "One main per page, the target of the skip link; every template wraps its content in it."
+      },
+      {
+       "elements": "article",
+       "coverage": "Prose foundation; card root",
+       "specs": [
+        "prose",
+        "card"
+       ],
+       "note": "Prose styles headings, flow and long-form text inside an article; a card renders as an article."
+      },
+      {
+       "elements": "section",
+       "coverage": "Prose foundation; layout",
+       "specs": [
+        "prose",
+        "layout"
+       ],
+       "note": "A section needs a labelled heading; the canvas offers a section block built from the layout primitives."
+      },
+      {
+       "elements": "nav",
+       "coverage": "Navigation components",
+       "specs": [
+        "navbar",
+        "sidenav",
+        "breadcrumb",
+        "pagination",
+        "toc"
+       ],
+       "note": "Every navigation surface carries an accessible name."
+      },
+      {
+       "elements": "aside",
+       "coverage": "Prose foundation",
+       "specs": [
+        "prose"
+       ],
+       "note": "Side notes keep the prose rhythm."
+      },
+      {
+       "elements": "h1, h2, h3, h4, h5, h6",
+       "coverage": "Type scale, prose and page headers",
+       "specs": [
+        "text",
+        "prose",
+        "page-header",
+        "hero"
+       ],
+       "note": "One h1 per page; headings never skip a level."
+      },
+      {
+       "elements": "hgroup",
+       "coverage": "Prose foundation",
+       "specs": [
+        "prose"
+       ],
+       "note": "A heading with its subtitle or tagline; the paragraph under the heading takes secondary ink."
+      },
+      {
+       "elements": "header",
+       "coverage": "Page header, prose and navbar",
+       "specs": [
+        "page-header",
+        "prose",
+        "navbar"
+       ],
+       "note": "Article and section headers are prose; the page masthead is page-header or navbar."
+      },
+      {
+       "elements": "footer",
+       "coverage": "Footer component and prose",
+       "specs": [
+        "footer",
+        "prose"
+       ],
+       "note": "The page footer is the footer component; a footer inside an article is prose."
+      },
+      {
+       "elements": "address",
+       "coverage": "Prose foundation",
+       "specs": [
+        "prose"
+       ],
+       "note": "Keeps contact details in normal style, never italic."
+      },
+      {
+       "elements": "search",
+       "coverage": "Search landmark",
+       "specs": [
+        "search-field"
+       ],
+       "note": "The search element wraps the search-field form in its landmark example."
+      }
+     ]
+    },
+    {
+     "title": "Grouping content",
+     "rows": [
+      {
+       "elements": "p",
+       "coverage": "Prose foundation",
+       "specs": [
+        "prose"
+       ],
+       "note": "Paragraph rhythm and hyphenation come from prose."
+      },
+      {
+       "elements": "hr",
+       "coverage": "Divider component and prose",
+       "specs": [
+        "divider",
+        "prose"
+       ],
+       "note": "A thematic break, styled by the divider component or the prose rule."
+      },
+      {
+       "elements": "pre",
+       "coverage": "Code block and prose",
+       "specs": [
+        "code-block",
+        "prose"
+       ],
+       "note": "Wrap a scrollable pre with tabindex 0 and a name; code-block adds the copy button."
+      },
+      {
+       "elements": "blockquote",
+       "coverage": "Quote component and prose",
+       "specs": [
+        "quote",
+        "prose"
+       ],
+       "note": "Inline mark and caption rules live in quote."
+      },
+      {
+       "elements": "ol, ul, li",
+       "coverage": "List, navigation and prose",
+       "specs": [
+        "list",
+        "breadcrumb",
+        "stepper",
+        "toc",
+        "prose"
+       ],
+       "note": "List items stay 24px or taller; nested markers change in prose."
+      },
+      {
+       "elements": "menu",
+       "coverage": "Toolbar",
+       "specs": [
+        "toolbar"
+       ],
+       "note": "The native menu element is the toolbar's list of commands in the toolbar example."
+      },
+      {
+       "elements": "dl, dt, dd",
+       "coverage": "Description list, stat and prose",
+       "specs": [
+        "description-list",
+        "stat",
+        "prose"
+       ],
+       "note": "Source order is always dt before dd; the build rejects a dd that comes first."
+      },
+      {
+       "elements": "figure, figcaption",
+       "coverage": "Figure, media, quote, code block",
+       "specs": [
+        "figure",
+        "media",
+        "quote",
+        "code-block",
+        "lightbox"
+       ],
+       "note": "Every figure keeps its caption; media and quote build their frames on it."
+      },
+      {
+       "elements": "div",
+       "coverage": "Layout primitives",
+       "specs": [
+        "layout"
+       ],
+       "note": "Div carries no meaning; compose with the layout primitives and box."
+      }
+     ]
+    },
+    {
+     "title": "Text-level semantics",
+     "rows": [
+      {
+       "elements": "a",
+       "coverage": "Link and skip link",
+       "specs": [
+        "link",
+        "skip-link"
+       ],
+       "note": "Inline links keep link colour and hover underline; never remove the focus ring."
+      },
+      {
+       "elements": "em, strong, b, i, small, s, cite, q, dfn, var, samp, u, mark, sub, sup, ruby, rt, rp, br, wbr, abbr, time, ins, del, bdi, bdo",
+       "coverage": "Text foundation",
+       "specs": [
+        "text",
+        "quote",
+        "kbd"
+       ],
+       "note": "One weight: strong and b use the brand colour; abbr needs a title and time a datetime; bdi isolates names and numbers."
+      },
+      {
+       "elements": "data",
+       "coverage": "Text foundation",
+       "specs": [
+        "text"
+       ],
+       "note": "Added to the text examples in 1.37.0: data pairs a machine-readable value with readable text."
+      },
+      {
+       "elements": "code, kbd",
+       "coverage": "Text foundation, kbd and code block",
+       "specs": [
+        "text",
+        "kbd",
+        "code-block",
+        "copy-value"
+       ],
+       "note": "kbd styles key caps with platform names; code is inline monospace."
+      },
+      {
+       "elements": "span",
+       "coverage": "Text foundation and layout",
+       "specs": [
+        "text",
+        "layout"
+       ],
+       "note": "The neutral inline hook used across components."
+      },
+      {
+       "elements": "svg",
+       "coverage": "Text foundation, charts and icons",
+       "specs": [
+        "text",
+        "progress-circle",
+        "chart-frame",
+        "sparkline"
+       ],
+       "note": "Inline icons inherit currentColor and take aria-hidden when decorative."
+      },
+      {
+       "elements": "math",
+       "coverage": "Text foundation (MathML)",
+       "specs": [
+        "text"
+       ],
+       "note": "MathML scales and reads aloud; the text example shows inline and block formulas."
+      }
+     ]
+    },
+    {
+     "title": "Embedded content",
+     "rows": [
+      {
+       "elements": "img",
+       "coverage": "Media, avatar and card",
+       "specs": [
+        "media",
+        "avatar",
+        "card",
+        "lightbox"
+       ],
+       "note": "Always give a real alt text; lightbox enlarges it in a dialog."
+      },
+      {
+       "elements": "picture, source",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "The browser picks the first matching source; media frames it with a ratio and caption."
+      },
+      {
+       "elements": "video, audio, track",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "Track supplies captions; the media component pairs it with a transcript."
+      },
+      {
+       "elements": "iframe",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "An iframe always needs a title; media frames it with a ratio."
+      },
+      {
+       "elements": "object, embed",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "object keeps its fallback content; embed has none, so prefer object or iframe."
+      },
+      {
+       "elements": "canvas",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "Give canvas role img, an accessible name and a fallback link to the data."
+      },
+      {
+       "elements": "map, area",
+       "coverage": "Media",
+       "specs": [
+        "media"
+       ],
+       "note": "Added in 1.37.0: an image map example where each area is a focusable link with its own alt text."
+      }
+     ]
+    },
+    {
+     "title": "Tabular data",
+     "rows": [
+      {
+       "elements": "table, caption, colgroup, col, thead, tbody, tfoot, tr, td, th",
+       "coverage": "Table, data grid and statement row",
+       "specs": [
+        "table",
+        "data-grid",
+        "statement-row"
+       ],
+       "note": "The table component uses every part; the caption names the table and scoped th cells carry the column names."
+      }
+     ]
+    },
+    {
+     "title": "Forms",
+     "rows": [
+      {
+       "elements": "form",
+       "coverage": "Field, search field and error summary",
+       "specs": [
+        "field",
+        "search-field",
+        "error-summary"
+       ],
+       "note": "Forms are composed of field, button and error-summary; never submit on change."
+      },
+      {
+       "elements": "label",
+       "coverage": "Field and form controls",
+       "specs": [
+        "field",
+        "checkbox",
+        "radio-group",
+        "switch"
+       ],
+       "note": "The label sits above or beside its control; helper text sits under the control."
+      },
+      {
+       "elements": "input[type=text], input[type=email], input[type=tel], input[type=url]",
+       "coverage": "Text field",
+       "specs": [
+        "text-field"
+       ],
+       "note": "Email, tel and url stay left to right in Arabic pages."
+      },
+      {
+       "elements": "input[type=month], input[type=week]",
+       "coverage": "Text field",
+       "specs": [
+        "text-field"
+       ],
+       "note": "Added in 1.37.0: month and week use their native input types with the text-field look; Firefox desktop falls back to a text box."
+      },
+      {
+       "elements": "input[type=search]",
+       "coverage": "Search field",
+       "specs": [
+        "search-field"
+       ],
+       "note": "Includes the clear button and loading state."
+      },
+      {
+       "elements": "input[type=password]",
+       "coverage": "Password field",
+       "specs": [
+        "password-field"
+       ],
+       "note": "Includes the reveal toggle and caps-lock hint."
+      },
+      {
+       "elements": "input[type=number]",
+       "coverage": "Number field and duration input",
+       "specs": [
+        "number-field",
+        "duration-input"
+       ],
+       "note": "Steppers keep a 24px target; duration input composes years, months and days."
+      },
+      {
+       "elements": "input[type=date]",
+       "coverage": "Date picker and date range",
+       "specs": [
+        "date-picker",
+        "date-range",
+        "datetime"
+       ],
+       "note": "Dates always show as DD/MMM/YYYY through the format layer."
+      },
+      {
+       "elements": "input[type=time], input[type=datetime-local]",
+       "coverage": "Time picker and datetime",
+       "specs": [
+        "time-picker",
+        "datetime"
+       ],
+       "note": "datetime pairs one date field and one time field with the zone in words."
+      },
+      {
+       "elements": "input[type=color]",
+       "coverage": "Colour picker",
+       "specs": [
+        "color-picker"
+       ],
+       "note": "The native colour input is the no-script fallback."
+      },
+      {
+       "elements": "input[type=range]",
+       "coverage": "Slider and range slider",
+       "specs": [
+        "slider",
+        "range-slider"
+       ],
+       "note": "The native input stays underneath for keyboard and form submission."
+      },
+      {
+       "elements": "input[type=file]",
+       "coverage": "File upload",
+       "specs": [
+        "file-upload"
+       ],
+       "note": "A native file input with a drop zone, progress and retry."
+      },
+      {
+       "elements": "input[type=checkbox], input[type=radio]",
+       "coverage": "Checkbox and radio group",
+       "specs": [
+        "checkbox",
+        "radio-group",
+        "choice-card"
+       ],
+       "note": "The native input keeps focus and state; the label is the target."
+      },
+      {
+       "elements": "input[type=hidden]",
+       "coverage": "No styling needed",
+       "specs": [],
+       "note": "Hidden inputs take no space and have no role."
+      },
+      {
+       "elements": "input[type=submit], input[type=reset], input[type=button]",
+       "coverage": "Button",
+       "specs": [
+        "button"
+       ],
+       "note": "Prefer a real button element; the button component styles button, not input buttons."
+      },
+      {
+       "elements": "textarea",
+       "coverage": "Textarea",
+       "specs": [
+        "textarea"
+       ],
+       "note": "Resizable, with an optional max-length counter."
+      },
+      {
+       "elements": "select, option, optgroup",
+       "coverage": "Select",
+       "specs": [
+        "select"
+       ],
+       "note": "optgroup groups options under a label; the select example shows it."
+      },
+      {
+       "elements": "datalist",
+       "coverage": "Combobox and country select",
+       "specs": [
+        "combobox",
+        "country-select"
+       ],
+       "note": "Suggestions stay optional; the combobox owns the accessible pattern."
+      },
+      {
+       "elements": "button",
+       "coverage": "Button, icon button, toggle, split button, FAB",
+       "specs": [
+        "button",
+        "icon-button",
+        "toggle-button",
+        "split-button",
+        "fab",
+        "load-more"
+       ],
+       "note": "Native button; variant and size are data attributes."
+      },
+      {
+       "elements": "output",
+       "coverage": "Output component",
+       "specs": [
+        "output"
+       ],
+       "note": "New in 1.37.0: the one element-component the audit found missing. Native output carries the status role."
+      },
+      {
+       "elements": "progress",
+       "coverage": "Progress and file upload",
+       "specs": [
+        "progress",
+        "file-upload"
+       ],
+       "note": "The native progress element is styled on both engines, with an indeterminate state."
+      },
+      {
+       "elements": "meter",
+       "coverage": "Meter",
+       "specs": [
+        "meter"
+       ],
+       "note": "Meter shows one value in a range with optimum, suboptimum and poor regions."
+      },
+      {
+       "elements": "fieldset, legend",
+       "coverage": "Field, radio group and choice cards",
+       "specs": [
+        "field",
+        "radio-group",
+        "choice-card"
+       ],
+       "note": "Group related controls under a real legend."
+      }
+     ]
+    },
+    {
+     "title": "Interactive elements and modern attributes",
+     "rows": [
+      {
+       "elements": "details, summary",
+       "coverage": "Disclosure, accordion, show more and toc",
+       "specs": [
+        "disclosure",
+        "accordion",
+        "show-more",
+        "toc"
+       ],
+       "note": "details name makes an exclusive accordion; show-more swaps the summary label."
+      },
+      {
+       "elements": "dialog",
+       "coverage": "Dialog, alert dialog, drawer, bottom sheet, lightbox",
+       "specs": [
+        "dialog",
+        "alert-dialog",
+        "drawer",
+        "bottom-sheet",
+        "command-palette",
+        "lightbox",
+        "tour"
+       ],
+       "note": "Native dialog with showModal gives the focus trap and top layer; closedby and command with commandfor are documented on dialog."
+      },
+      {
+       "elements": "[popover] attribute",
+       "coverage": "Popover, menu, tooltip, toggletip, hover card",
+       "specs": [
+        "popover",
+        "menu",
+        "tooltip",
+        "toggletip",
+        "hover-card",
+        "context-menu",
+        "toast",
+        "export-menu"
+       ],
+       "note": "Every overlay surface uses the native popover attribute and popovertarget, with an @supports fallback for the rest."
+      },
+      {
+       "elements": "[commandfor] attribute",
+       "coverage": "Dialog and menu commands",
+       "specs": [
+        "dialog",
+        "menu"
+       ],
+       "note": "command show-modal and close bind a button to a dialog without script where supported."
+      },
+      {
+       "elements": "[closedby] attribute",
+       "coverage": "Dialog light dismiss",
+       "specs": [
+        "dialog"
+       ],
+       "note": "Opt-in light dismiss for dialogs that hold no entered data."
+      },
+      {
+       "elements": "[contenteditable] attribute",
+       "coverage": "Not a component",
+       "specs": [],
+       "note": "inline-edit uses a real input so form semantics, validation and the on-screen keyboard work."
+      }
+     ]
+    },
+    {
+     "title": "Web components and templating",
+     "rows": [
+      {
+       "elements": "template, slot",
+       "coverage": "Not components",
+       "specs": [],
+       "note": "Atlas styles light-DOM native HTML; its only custom elements are atlas-combobox, atlas-date-picker and atlas-data-grid."
+      }
+     ]
+    },
+    {
+     "title": "Deprecated and obsolete",
+     "rows": [
+      {
+       "elements": "acronym, applet, basefont, bgsound, big, blink, center, dir, font, frame, frameset, isindex, keygen, marquee, menuitem, nobr, noembed, noframes, param, plaintext, rb, rtc, spacer, strike, tt, xmp",
+       "coverage": "Never styled",
+       "specs": [],
+       "note": "Use the living-standard replacement: abbr, object, CSS layout, strong, ruby and so on. The text spec names the deprecated inline elements it does not style."
+      }
+     ]
+    }
+   ]
   }
  },
  "specs": [
@@ -14286,7 +14976,7 @@ window.ATLAS_DATA = {
    "cssSection": "select",
    "jsEnhancer": null,
    "description": "Native select with a CSS chevron. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
-   "native": "select",
+   "native": "select + option + optgroup",
    "js": "none",
    "anatomy": [
     {
@@ -14498,7 +15188,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "Short fixed lists use select",
      "Long or searchable lists use combobox",
-     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+     "Group related options with optgroup; the grouped example shows it"
     ],
     "whenToUse": "Pick one of 5 to 15 options.",
     "whenNotToUse": "Searchable lists (combobox)."
@@ -15369,8 +16060,8 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "text-field",
    "jsEnhancer": null,
-   "description": "Single-line text input for text, email, tel and url.",
-   "native": "input[type=text|email|tel|url]",
+   "description": "Single-line text input for text, email, tel, url, and month or week entry.",
+   "native": "input[type=text|email|tel|url|month|week]",
    "js": "none",
    "anatomy": [
     {
@@ -15519,6 +16210,10 @@ window.ATLAS_DATA = {
     {
      "title": "Hover, active and focus",
      "html": "<p class=\"atlas-field__hint\">Hover darkens the border; focus draws the ring. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-h\">Name</label><input class=\"atlas-text-field\" id=\"tf-h\" name=\"tf-h\" placeholder=\" \"></div>\n</div>"
+    },
+    {
+     "title": "Month and week",
+     "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-month\">Statement month</label><input class=\"atlas-text-field\" id=\"tf-month\" name=\"month\" type=\"month\" value=\"2026-12\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-week\">Statement week</label><input class=\"atlas-text-field\" id=\"tf-week\" name=\"week\" type=\"week\" value=\"2026-W50\"></div>\n</div>"
     }
    ],
    "doDont": {
@@ -15540,7 +16235,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "Wrap in .atlas-field for label and error",
      "Invalid: aria-invalid=\"true\"",
-     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+     "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+     "month and week use their native input types with the same look; Firefox desktop falls back to a text box"
     ],
     "whenToUse": "Short free text.",
     "whenNotToUse": "Long text (textarea) or passwords (password-field)."
@@ -18510,6 +19206,7 @@ window.ATLAS_DATA = {
     "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
+    "--atlas-motion-duration-300",
     "--atlas-radius-lg",
     "--atlas-radius-md",
     "--atlas-size-20",
@@ -18867,6 +19564,7 @@ window.ATLAS_DATA = {
     "--atlas-leading-22",
     "--atlas-leading-24",
     "--atlas-motion-duration-200",
+    "--atlas-motion-duration-300",
     "--atlas-radius-md",
     "--atlas-radius-none",
     "--atlas-radius-xl",
@@ -24719,6 +25417,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
+    "--atlas-easing-decelerate",
+    "--atlas-easing-standard",
     "--atlas-elevation-2",
     "--atlas-focus-ring-offset",
     "--atlas-font-size-10",
@@ -24727,7 +25427,10 @@ window.ATLAS_DATA = {
     "--atlas-leading-14",
     "--atlas-leading-18",
     "--atlas-leading-24",
+    "--atlas-motion-duration-100",
+    "--atlas-motion-duration-200",
     "--atlas-radius-lg",
+    "--atlas-space-0-5",
     "--atlas-space-24",
     "--atlas-tracking-0"
    ],
@@ -26995,7 +27698,7 @@ window.ATLAS_DATA = {
    "cssSection": "media",
    "jsEnhancer": null,
    "description": "Video, audio and embedded content in a consistent frame, with captions, transcripts and a fallback for every format.",
-   "native": "video, audio, source, track, iframe, object, embed, picture, img, canvas",
+   "native": "video, audio, source, track, iframe, object, embed, picture, img, canvas, map, area",
    "js": "none",
    "anatomy": [
     {
@@ -27069,7 +27772,8 @@ window.ATLAS_DATA = {
     "usageHints": [
      "Ratio applies to the frame (video, iframe, object, embed)",
      "Audio sits outside the frame",
-     "List several source elements: the browser plays the first it supports"
+     "List several source elements: the browser plays the first it supports",
+     "Image maps: every area needs its own alt text, and coordinates match the rendered image size"
     ],
     "whenToUse": "Product videos, recorded briefings, podcasts, embedded maps, documents and widgets.",
     "whenNotToUse": "Still images: use figure.",
@@ -27156,6 +27860,10 @@ window.ATLAS_DATA = {
     {
      "title": "Canvas drawn by script, with an accessible fallback",
      "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\" data-ratio=\"4-3\">\n    <canvas width=\"640\" height=\"480\" role=\"img\" aria-label=\"Transactions per hour today, peaking at 1,240 at 11:00\">\n      <p class=\"atlas-media__fallback\">Transactions per hour today peaked at 1,240 at 11:00. <a href=\"reports/transactions-by-hour.csv\">Download the data</a>.</p>\n    </canvas>\n  </div>\n  <figcaption class=\"atlas-media__caption\">The canvas only paints pixels: give it role=\"img\", a label that states the takeaway, and a link to the data.</figcaption>\n</figure>"
+    },
+    {
+     "title": "Image map with focusable areas",
+     "html": "<figure class=\"atlas-media\">\n  <div class=\"atlas-media__frame\">\n    <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22160%22%20height%3D%22180%22%20fill%3D%22%23f7f8f8%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%220%22%20width%3D%22160%22%20height%3D%22180%22%20fill%3D%22%231e2f47%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%231e2f47%22%3EPayments%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%2295%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3ECards%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Payments and cards shortcuts\" usemap=\"#media-map\" width=\"320\" height=\"180\">\n    <map name=\"media-map\">\n      <area shape=\"rect\" coords=\"0,0,160,180\" href=\"#payments\" alt=\"Payments\">\n      <area shape=\"rect\" coords=\"160,0,320,180\" href=\"#cards\" alt=\"Cards\">\n    </map>\n  </div>\n  <figcaption class=\"atlas-media__caption\">Image map: each area is a real link with its own alt text and focus ring.</figcaption>\n</figure>"
     }
    ]
   },
@@ -28731,6 +29439,12 @@ window.ATLAS_DATA = {
      "el": "code"
     },
     {
+     "part": "data",
+     "selector": "data",
+     "required": false,
+     "el": "data"
+    },
+    {
      "part": "del",
      "selector": "del",
      "required": false,
@@ -28968,7 +29682,7 @@ window.ATLAS_DATA = {
     },
     {
      "title": "Quotes, dates and mixed direction",
-     "html": "<p class=\"atlas-prose\">The auditor wrote <q>controls are operating as designed</q> on <time datetime=\"2026-12-10\">10/Dec/2026</time>. Last login by <bdi>إيان</bdi> from Dubai. Order ID <bdo dir=\"ltr\">AE-2026-0045</bdo>.</p>"
+     "html": "<p class=\"atlas-prose\">The auditor wrote <q>controls are operating as designed</q> on <time datetime=\"2026-12-10\">10/Dec/2026</time>. Last login by <bdi>إيان</bdi> from Dubai. Order ID <bdo dir=\"ltr\">AE-2026-0045</bdo>. The plan is <data value=\"P2\">Premium current</data>.</p>"
     },
     {
      "title": "Edits: deleted, inserted and no longer accurate",
@@ -33359,6 +34073,157 @@ window.ATLAS_DATA = {
      "html": "<fieldset class=\"atlas-choice-group\" dir=\"rtl\" lang=\"ar\">\n  <legend class=\"atlas-choice-group__legend\">اختر نوع الحساب</legend>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"current\" checked>\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">الأكثر اختياراً</span>\n      <span class=\"atlas-choice-card__title\">الحساب الجاري</span>\n      <span class=\"atlas-choice-card__description\">تحويلات محلية وبطاقة خصم وكشف حساب شهري.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"savings\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">ادخار</span>\n      <span class=\"atlas-choice-card__title\">حساب التوفير</span>\n      <span class=\"atlas-choice-card__description\">عائد شهري على الرصيد مع سحب عند الطلب.</span>\n    </span>\n  </label>\n  <label class=\"atlas-choice-card\">\n    <input class=\"atlas-choice-card__input\" type=\"radio\" name=\"account-type-ar\" value=\"business\">\n    <span class=\"atlas-choice-card__content\">\n      <span class=\"atlas-choice-card__badge\">أعمال</span>\n      <span class=\"atlas-choice-card__title\">حساب الأعمال</span>\n      <span class=\"atlas-choice-card__description\">حدود أعلى وصلاحيات متعددة للمستخدمين.</span>\n    </span>\n  </label>\n</fieldset>"
     }
    ]
+  },
+  {
+   "name": "output",
+   "status": "stable",
+   "since": "1.37.0",
+   "type": "component",
+   "group": "forms",
+   "cssSection": "output",
+   "jsEnhancer": null,
+   "js": "none",
+   "description": "A calculated or result value in the native <output> element, with an optional label and unit. Changes announce themselves, because <output> carries the status role.",
+   "native": "output",
+   "anatomy": [
+    {
+     "part": "root",
+     "selector": ".atlas-output",
+     "required": true,
+     "el": "div"
+    },
+    {
+     "part": "label",
+     "selector": ".atlas-output__label",
+     "required": true,
+     "el": "label"
+    },
+    {
+     "part": "value",
+     "selector": ".atlas-output__value",
+     "required": true,
+     "el": "output"
+    },
+    {
+     "part": "unit",
+     "selector": ".atlas-output__unit",
+     "required": false,
+     "el": "span"
+    }
+   ],
+   "variants": {
+    "data-size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "sizes": [
+    "sm",
+    "md",
+    "lg"
+   ],
+   "states": [
+    {
+     "name": "empty",
+     "how": ".atlas-output__value:empty keeps its line height until a value is written"
+    },
+    {
+     "name": "updated",
+     "how": "the native output announces each new value through its status role"
+    }
+   ],
+   "tokens": [
+    "--atlas-color-text-primary",
+    "--atlas-color-text-secondary",
+    "--atlas-density-space-1",
+    "--atlas-easing-standard",
+    "--atlas-font-family-sans",
+    "--atlas-font-size-10",
+    "--atlas-font-size-12",
+    "--atlas-font-size-14",
+    "--atlas-font-size-18",
+    "--atlas-font-size-28",
+    "--atlas-leading-14",
+    "--atlas-leading-18",
+    "--atlas-leading-22",
+    "--atlas-leading-24",
+    "--atlas-leading-36",
+    "--atlas-motion-duration-200",
+    "--atlas-tracking-0",
+    "--atlas-tracking-0-02",
+    "--atlas-tracking-neg-0-01"
+   ],
+   "a11y": {
+    "pattern": "Native output (status)",
+    "roles": [
+     "status"
+    ],
+    "aria": [
+     "for",
+     "aria-labelledby"
+    ],
+    "wcag": [
+     "1.3.1",
+     "1.4.3",
+     "4.1.3"
+    ],
+    "minTarget": "n/a, not interactive",
+    "notes": [
+     "Wire the label with for to the output's id; output is a labelable element",
+     "List the inputs the value is calculated from in the output's own for attribute",
+     "output carries an implicit status role, so a changed value is announced politely without aria-live",
+     "Show the currency as a three-letter code in the unit slot for Gulf markets: AED and SAR have no approved character yet"
+    ]
+   },
+   "keyboard": [
+    {
+     "keys": "None",
+     "action": "Not interactive, focus passes through; the value is read when it changes"
+    }
+   ],
+   "examples": [
+    {
+     "title": "Result with label and unit",
+     "html": "<div class=\"atlas-output\">\n  <label class=\"atlas-output__label\" for=\"out-fee\">Monthly fee</label>\n  <output class=\"atlas-output__value\" id=\"out-fee\"><bdi>25.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n</div>"
+    },
+    {
+     "title": "Live total calculated from inputs",
+     "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-field\">\n    <label class=\"atlas-field__label\" for=\"out-base\">Amount</label>\n    <input class=\"atlas-text-field\" id=\"out-base\" name=\"amount\" type=\"number\" inputmode=\"decimal\" value=\"1200\" min=\"0\" step=\"10\">\n  </div>\n  <div class=\"atlas-field\">\n    <label class=\"atlas-field__label\" for=\"out-rate\">VAT rate</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"out-rate\" name=\"vat\">\n        <option value=\"0.05\">5%</option>\n        <option value=\"0.15\" selected>15%</option>\n      </select>\n    </div>\n  </div>\n  <div class=\"atlas-output\">\n    <label class=\"atlas-output__label\" for=\"out-total\">Total including VAT</label>\n    <output class=\"atlas-output__value\" id=\"out-total\" for=\"out-base out-rate\"><bdi>1,380.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n  </div>\n</div>\n<script>\n(() => {\n  const base = document.getElementById(\"out-base\"), rate = document.getElementById(\"out-rate\"), total = document.getElementById(\"out-total\");\n  if (!base || !rate || !total) return;\n  const fmt = new Intl.NumberFormat(\"en-AE\", { minimumFractionDigits: 2, maximumFractionDigits: 2 });\n  const update = () => {\n    const value = (Number(base.value) || 0) * (1 + Number(rate.value));\n    const num = total.querySelector(\"bdi\");\n    if (num) num.textContent = fmt.format(value);\n  };\n  base.addEventListener(\"input\", update);\n  rate.addEventListener(\"change\", update);\n  update();\n})();\n</script>"
+    },
+    {
+     "title": "Sizes",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"6\" data-align=\"end\">\n  <div class=\"atlas-output\" data-size=\"sm\">\n    <label class=\"atlas-output__label\" for=\"out-sm\">Statement fee</label>\n    <output class=\"atlas-output__value\" id=\"out-sm\"><bdi>5.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n  </div>\n  <div class=\"atlas-output\" data-size=\"md\">\n    <label class=\"atlas-output__label\" for=\"out-md\">Statement fee</label>\n    <output class=\"atlas-output__value\" id=\"out-md\"><bdi>5.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n  </div>\n  <div class=\"atlas-output\" data-size=\"lg\">\n    <label class=\"atlas-output__label\" for=\"out-lg\">Statement fee</label>\n    <output class=\"atlas-output__value\" id=\"out-lg\"><bdi>5.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n  </div>\n</div>"
+    },
+    {
+     "title": "Arabic (right to left)",
+     "html": "<div class=\"atlas-output\" dir=\"rtl\" lang=\"ar\">\n  <label class=\"atlas-output__label\" for=\"out-ar\">إجمالي الرسوم</label>\n  <output class=\"atlas-output__value\" id=\"out-ar\"><bdi>1,380.00</bdi> <span class=\"atlas-output__unit\">AED</span></output>\n</div>"
+    }
+   ],
+   "doDont": {
+    "do": [
+     "Label the value and list the inputs it reads in for",
+     "Put the unit in its own span so the number stays tabular and wraps as one value"
+    ],
+    "dont": [
+     "Use output for a static figure that never changes: use text or a stat",
+     "Put a currency symbol that is not an approved character in the unit slot"
+    ]
+   },
+   "related": [
+    "field",
+    "text-field",
+    "stat"
+   ],
+   "ai": {
+    "usageHints": [
+     "Wrap in .atlas-output; the label's for points at the output id",
+     "Keep numbers in a bdi so they stay left to right inside Arabic text",
+     "data-size sm, md or lg; the unit is a span, never text appended to the number"
+    ],
+    "whenToUse": "A value computed from form inputs, such as a total, tax or converted amount.",
+    "whenNotToUse": "A static metric on a dashboard: use stat."
+   }
   },
   {
    "name": "copy-value",
@@ -37976,16 +38841,16 @@ window.ATLAS_DATA = {
    "foundation": "Styles for native HTML or layout primitives; lives in the Base or Layout section of atlas.css, not in a component section."
   },
   "counts": {
-   "component": 122,
+   "component": 123,
    "foundation": 2,
    "template": 21,
-   "total": 145,
-   "cssSections": 122,
+   "total": 146,
+   "cssSections": 123,
    "jsEnhancers": 75,
    "primitiveTokens": 178,
    "betaPrimitiveTokens": 25,
    "semanticTokens": 189,
-   "betaSemanticTokens": 43
+   "betaSemanticTokens": 40
   }
  },
  "brands": [
@@ -38238,6 +39103,11 @@ window.ATLAS_DATA = {
    "version": "1.36.0",
    "date": "2026-12-17",
    "summary": "Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged."
+  },
+  {
+   "version": "1.37.0",
+   "date": "2026-12-17",
+   "summary": "HTML element audit and CSS3 motion layer: the one missing element-component, output, is added as its own spec and stylesheet section; data joins the text examples, map and area join media, optgroup is named on select, and month and week inputs join text-field; a new HTML coverage page lists every living-standard element against the specs. A motion and interaction layer adds entrance, stagger, enter and scroll-reveal utilities, lift and press micro-interactions with registered custom properties, named view transitions, focus ring transitions and 300ms decelerate dialog and drawer openings, a container-query motion scope, and reduced-motion guards on every rule, all built only from the motion duration and easing tokens; the Motion page, browser support tiers and pack rules are updated."
   }
  ],
  "colorPalettes": {
