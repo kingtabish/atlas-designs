@@ -32892,6 +32892,11 @@ window.ATLAS_DATA = {
    "version": "1.44.1",
    "date": "2026-12-17",
    "summary": "Evaluation fixes after the 1.44.0 three-dimension review: the tooltip clears its show and hide timers when removed and ignores a detached trigger, so replacing markup mid-delay no longer throws InvalidStateError in WebKit; lightbox thumbnails get an explicit accessible name; the three data-grid examples give every column header scope=\"col\"; light-theme disabled text moves to neutral.700 so it reads 5.99:1 on bg.disabled instead of 4.29:1; the stray atlas-inline-edit__ class and the empty route JSON-LD placeholder are gone; and smoke now checks the documented window.Atlas exports and the tooltip teardown. Evaluation record: _core/docs/evaluation-1.44.md."
+  },
+  {
+   "version": "1.45.0",
+   "date": "2026-12-17",
+   "summary": "Atlas Design 1.45.0: the Kigumi-model design language of the 1.43.0 Overview applied across the whole docs application. Every route type (overview, components, templates, foundations, guides, tools and canvas) now shares one page header rhythm (eyebrow, title, lead), one section spacing and type scale, one card and surface treatment (radius, border, elevation), consistent table and code-block presentation, aligned sidebar and top bar typography and focus states, and the same subtle motion (page enter, card rise, hover lift) with a prefers-reduced-motion fallback. The canvas chrome is harmonised with the docs chrome. Proof re-run in all three engines, seven widths, canvas proof and kit; no new component, token or dependency."
   }
  ],
  "colorPalettes": {

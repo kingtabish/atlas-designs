@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.44.1">
+<meta name="atlas-version" content="1.45.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.44.1",
+  "version": "1.45.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.44.1"
+  "version": "1.45.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -578,6 +578,101 @@
     .ds-ov-preview { padding: var(--atlas-space-4); }
     .ds-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  /* 1.45.0: one Kigumi-model design language across every page of the docs app.
+     The Overview set the rhythm; every route type now shares it: the same page header, section spacing and
+     type scale, surface and card treatment, table and code-block presentation, links and buttons, sidebar and
+     top bar states, and the same subtle motion with a reduced-motion fallback. Tokens and ds-* classes only. */
+  :root { --ds-content-max: 72rem; }
+  .ds-main { max-inline-size: var(--ds-content-max); }
+
+  /* Page header: eyebrow, title, lead on every route, at the same sizes and spacing. */
+  .ds-page-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--atlas-space-2); margin-block-end: var(--atlas-space-8); min-inline-size: 0; }
+  .ds-page-head > * { max-inline-size: 100%; }
+  .ds-page-head .atlas-type-overline { margin: 0; }
+  .ds-page-head h1 { margin: 0; font-family: var(--atlas-font-family-sans); font-size: var(--atlas-font-size-fluid-32-40); line-height: var(--atlas-leading-48); letter-spacing: var(--atlas-tracking-neg-0-01); font-weight: var(--atlas-font-weight-400); }
+  .ds-page-head .ds-lead { margin: var(--atlas-space-1) 0 0; }
+  .ds-page-head .ds-meta { margin: var(--atlas-space-2) 0 0; }
+  .ds-page-head .ds-builtfrom { margin: var(--atlas-space-1) 0 0; }
+
+  /* Section rhythm: one measure, one divider and one spacing step before every top-level section. */
+  .ds-main > h2 { margin-block: var(--atlas-space-10) var(--atlas-space-2); padding-block-start: var(--atlas-space-6); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); letter-spacing: var(--atlas-tracking-0); font-weight: var(--atlas-font-weight-400); }
+  .ds-main > h3 { margin-block: var(--atlas-space-6) var(--atlas-space-2); font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); font-weight: var(--atlas-font-weight-400); }
+  .ds-main > p { margin-block: 0 var(--atlas-space-4); }
+  .ds-main > p, .ds-main > ul, .ds-main > ol { max-inline-size: var(--atlas-size-68ch); }
+  .ds-sec-sub, .ds-ov-sub { margin: 0 0 var(--atlas-space-4); max-inline-size: var(--atlas-size-68ch); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); }
+
+  /* Surfaces: one radius, border and elevation step for cards, link grids and columns. */
+  .ds-card { border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); padding: var(--atlas-space-5); }
+  .ds-card > :first-child { margin-block-start: 0; }
+  .ds-card > :last-child { margin-block-end: 0; }
+  .ds-cols { gap: var(--atlas-space-3); }
+  .ds-links { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--atlas-space-3); }
+  .ds-links a { block-size: 100%; border-radius: var(--atlas-radius-lg); }
+  .ds-links .ds-card { display: flex; flex-direction: column; gap: var(--atlas-space-1); block-size: 100%; }
+  .ds-links .ds-card p { margin: 0; }
+  .ds-links a:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-space-0-5); }
+
+  /* Tables: the same wrap, radius, border and row rhythm on every page. */
+  .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-space-6); border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); }
+  .ds-main .atlas-table tbody tr:hover { background: var(--atlas-color-bg-hover); }
+
+  /* Code: raw pre blocks and copyable blocks share one radius, border and spacing. */
+  .ds-main > pre.atlas-code { margin-block: var(--atlas-space-4); border-radius: var(--atlas-radius-lg); }
+  .ds-codeblock .atlas-code { border-radius: var(--atlas-radius-lg); }
+  .ds-codebar pre { margin-block: var(--atlas-space-2) 0; border-radius: var(--atlas-radius-md); }
+  .ds-preview, .ds-codebar, .ds-toc { border-color: var(--atlas-color-border-subtle); }
+  .ds-example { margin-block-end: var(--atlas-space-8); }
+
+  /* Sidebar: overline group labels, calmer links and a visible focus ring. */
+  .ds-side { padding-block: var(--atlas-space-5); }
+  .ds-side h2 { margin-block: var(--atlas-space-6) var(--atlas-space-1); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: var(--atlas-font-weight-400); }
+  .ds-side h2:first-of-type { margin-block-start: var(--atlas-space-2); }
+  .ds-side a { padding-block: var(--atlas-space-1-5); line-height: var(--atlas-leading-18); border-radius: var(--atlas-radius-md); }
+  .ds-side .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
+  .ds-filter-hint { margin-block: var(--atlas-space-2) var(--atlas-space-1); }
+  .ds-side a:focus-visible, .ds-side summary:focus-visible, .ds-linkbtn:focus-visible, .ds-toc-link:focus-visible, .ds-foot-links a:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
+
+  /* Top bar and footer: same overline scale, quiet hover fill and an inverse focus ring. */
+  .ds-top { border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-inverse-muted); }
+  .ds-brand b { font-size: var(--atlas-font-size-16); letter-spacing: var(--atlas-tracking-neg-0-01); }
+  .ds-brand small { font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; }
+  .ds-top-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); padding-inline: var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-on-nav-muted); margin-inline-end: 0; }
+  .ds-top-link:hover { color: var(--atlas-color-text-on-nav); background: var(--atlas-color-bg-nav-hover); text-decoration: none; }
+  .ds-top a:focus-visible, .ds-prefs :focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus-on-inverse); outline-offset: var(--atlas-space-0-5); border-radius: var(--atlas-radius-sm); }
+  .ds-foot { border-color: var(--atlas-color-border-subtle); }
+  .ds-foot-inner { padding-block: var(--atlas-space-5); color: var(--atlas-color-text-secondary); }
+  .ds-brand { align-items: center; min-block-size: var(--atlas-size-24); }
+  .ds-linkbtn { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
+  .ds-side summary { padding-block: var(--atlas-space-1); line-height: var(--atlas-leading-18); }
+  .ds-foot-links a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); text-decoration: none; border-radius: var(--atlas-radius-sm); }
+  .ds-foot-links a:hover { text-decoration: underline; }
+
+  /* Canvas chrome in harmony with the docs chrome: same surface, radius, overline labels and card hover. */
+  .ds-canvas-on .ds-main { max-inline-size: none; }
+  .ds-canvas-on .ds-page-head { margin-block-end: var(--atlas-space-4); }
+  .ds-cv-app { border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); }
+  .ds-cv-top { background: var(--atlas-color-bg-surface); }
+  .ds-cv-frame { border-color: var(--atlas-color-border-default); }
+  .ds-cv-starter { border-color: var(--atlas-color-border-subtle); }
+  .ds-cv-starter:hover { border-color: var(--atlas-color-border-strong); }
+
+  /* Motion: the Overview's rise and hover lift, shared by cards on every page; page enter is a short settle. */
+  @keyframes ds-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes ds-page-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-main[data-enter] { animation: ds-page-in var(--atlas-motion-duration-200) var(--atlas-easing-decelerate); }
+    .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: ds-rise var(--atlas-motion-duration-500) var(--atlas-easing-decelerate) backwards; }
+    .ds-links > :nth-child(3n+2), .ds-cols > :nth-child(3n+2), .ds-ov-grid > :nth-child(3n+2) { animation-delay: var(--atlas-motion-duration-100); }
+    .ds-links > :nth-child(3n+3), .ds-cols > :nth-child(3n+3), .ds-ov-grid > :nth-child(3n+3) { animation-delay: calc(var(--atlas-motion-duration-100) * 2); }
+    .ds-side a, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), box-shadow var(--atlas-motion-duration-200) var(--atlas-easing-standard), transform var(--atlas-motion-duration-200) var(--atlas-easing-standard); }
+    .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: translateY(-2px); border-color: var(--atlas-color-border-strong); box-shadow: var(--atlas-elevation-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-main[data-enter], .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: none; }
+    .ds-side a, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
+    .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -672,7 +767,7 @@
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
   const PAGES = [...G.pages.guides, ...G.pages.foundations];
-  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : id === 'ai' ? 'Foundation' : 'Guide'; return `<p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p>`; };
+  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : id === 'ai' ? 'Foundation' : 'Guide'; return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p></header>`; };
   const stoast = (msg, action) => {
     const el = document.getElementById('ds-toast');
     el.replaceChildren(document.createTextNode(msg));
@@ -3162,15 +3257,19 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
     const s = S.find((x) => x.name === name);
     if (!s) {
       const near = S.map((x) => x.name).filter((n) => n.includes(name) || name.includes(n)).slice(0, 4);
-      return `<h1>No page called “${esc(name)}”</h1><p class="ds-lead">That link may be out of date.</p>`
+      return `<header class="ds-page-head"><p class="atlas-type-overline atlas-color-tertiary">Component</p><h1>No page called “${esc(name)}”</h1><p class="ds-lead">That link may be out of date.</p></header>`
         + (near.length ? `<p>Did you mean ${near.map((n) => `<a href="#c/${n}">${esc(title(n))}</a>`).join(', ')}?</p>` : '')
         + '<p><a href="#overview">Back to Overview</a></p>';
     }
     const gLabel = (D.groups.find(([g]) => g === s.group) || [])[1];
     const a = s.a11y || {}, api = s.api || {}, dd = s.doDont || {}, ai = s.ai || {};
-    let h = `<p class="atlas-type-overline atlas-color-tertiary">${esc(gLabel)}</p><h1>${esc(title(s.name))}</h1><p class="ds-lead">${esc(s.description)}</p>
-      <div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">${s.cssSection ? `CSS: ${esc(s.cssSection)}` : `Uses ${s.uses.length} specs`}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>`;
-    if (s.uses && s.uses.length) h += `<p class="atlas-type-body-sm"><span class="atlas-type-label">Built from</span> ${s.uses.map((u) => (S.find((x) => x.name === u) ? `<a href="#c/${esc(u)}">${esc(title(u))}</a>` : esc(u))).join(', ')}</p>`;
+    let h = `<header class="ds-page-head">
+      <p class="atlas-type-overline atlas-color-tertiary">${esc(gLabel)}</p>
+      <h1>${esc(title(s.name))}</h1>
+      <p class="ds-lead">${esc(s.description)}</p>
+      <div class="ds-meta"><span class="atlas-badge" data-tone="info">${esc(s.status)}</span><span class="atlas-badge">${esc(cap(s.type))}</span><span class="atlas-badge">${s.cssSection ? `CSS: ${esc(s.cssSection)}` : `Uses ${s.uses.length} specs`}</span><span class="atlas-badge">JS: ${esc(s.jsEnhancer ? s.jsEnhancer : 'none')}</span><span class="atlas-badge">Native: ${esc(s.native)}</span><span class="atlas-badge">Since ${esc(s.since)}</span></div>
+      ${s.uses && s.uses.length ? `<p class="atlas-type-body-sm ds-builtfrom"><span class="atlas-type-label">Built from</span> ${s.uses.map((u) => (S.find((x) => x.name === u) ? `<a href="#c/${esc(u)}">${esc(title(u))}</a>` : esc(u))).join(', ')}</p>` : ''}
+    </header>`;
     if (ai.whenToUse || ai.whenNotToUse) h += `<div class="ds-cols">${ai.whenToUse ? `<div class="ds-card"><p class="atlas-type-h6">Use for</p><p>${esc(ai.whenToUse)}</p></div>` : ''}${ai.whenNotToUse ? `<div class="ds-card"><p class="atlas-type-h6">Not for</p><p>${esc(ai.whenNotToUse)}</p></div>` : ''}</div>`;
     h += `<h2 class="atlas-type-h3">Examples</h2>` + exHtml(s.examples);
     h += `<h2 class="atlas-type-h3">Anatomy</h2>` + table(['Part', 'Selector', 'Element', 'Required'], (s.anatomy || []).map((p) => `<tr><td>${esc(p.part)}</td><td><code>${esc(p.selector)}</code></td><td><code>${esc(p.el || '')}</code></td><td>${p.required ? 'Yes' : 'No'}</td></tr>`));
@@ -3218,7 +3317,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
     if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); return; }
     // Only a foundation page follows its examples with its own token (or class) table.
     const tokens = FOUND.some(([fid]) => fid === id) ? `<h2 class="atlas-type-h3">${id === 'utilities' ? 'Classes' : 'Tokens'}</h2>` : '';
-    $main.querySelector('.ds-lead').insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);
+    ($main.querySelector('.ds-page-head') || $main.querySelector('.ds-lead')).insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);
     fillEx(pg.examples);
   };
   const afterComponent = (name) => {
@@ -3317,6 +3416,9 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
       $main.insertBefore(navEl, $main.firstChild);
     }
     buildToc();
+    // Subtle page-enter motion on a route change; the canvas keeps its stage still, and reduced motion turns it off.
+    $main.removeAttribute('data-enter');
+    if (shown !== 'canvas') { void $main.offsetWidth; $main.setAttribute('data-enter', ''); }
     currentHref = navHref;
     markNav(navHref);
     document.title = pageTitle + ' · Atlas Design';
