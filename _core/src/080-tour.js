@@ -3,7 +3,7 @@
 // ==========================================================================
 // tour: step-by-step coachmarks. Authored steps: <ol class="atlas-tour"> of <li class="atlas-tour__step" data-atlas-target="#selector">.
 // Start from [data-atlas-tour-start="<id>"] or startTour(root). One step at a time is shown in a manual popover (role="dialog") anchored to its target
-// with js/core/position.js, above a spotlight scrim. Focus moves into the card; Tab is kept inside it; Escape, Skip and Done end the tour and focus
+// with the position helper in atlas.js, above a spotlight scrim. Focus moves into the card; Tab is kept inside it; Escape, Skip and Done end the tour and focus
 // returns to the starter. Elements are placed inside the open modal dialog when there is one, so the tour is never inert and always on top.
 
 const DEFAULT_LABELS = { next: 'Next', back: 'Back', skip: 'Skip tour', done: 'Done', step: 'Step {n} of {total}', region: 'Product tour' };

@@ -1,7 +1,7 @@
 // ==========================================================================
 // Component: bottom-sheet (Atlas.extended)
 // ==========================================================================
-// bottom-sheet: native <dialog>. Modal (showModal) gets the browser focus trap, inert page, Esc and top layer from dialog.js;
+// bottom-sheet: native <dialog>. Modal (showModal) gets the browser focus trap, inert page, Esc and top layer from the dialog component in atlas.js;
 // data-atlas-modal="false" opens it non-modal (show()) with Escape handled here. Adds: triggers (data-atlas-sheet="id"),
 // drag to resize or dismiss on the handle, snap points (data-atlas-snaps="40,70,100", percent of the viewport height) with a
 // keyboard operable handle button (ArrowUp/Down, Home/End), and atlas:snap.
@@ -45,7 +45,7 @@ const init$7 = enhancer('dialog.atlas-bottom-sheet', (el) => {
   if (body && typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(fixScroll); ro.observe(body); ro.observe(el); d.add(() => ro.disconnect()); }
   d.listen(el, 'atlas:snap', fixScroll);
 
-  // Triggers: data-atlas-sheet="id" (modal or non-modal). A modal sheet also opens from commandfor/command="show-modal" (dialog.js).
+  // Triggers: data-atlas-sheet="id" (modal or non-modal). A modal sheet also opens from commandfor/command="show-modal" (the dialog component in atlas.js).
   const triggers = [...document.querySelectorAll(`[data-atlas-sheet="${cssEscape(el.id)}"]`)];
   for (const t of triggers) {
     d.listen(t, 'click', () => { if (el.open && !modal()) requestClose(el, 'action'); else openBottomSheet(el, t); });

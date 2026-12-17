@@ -2,7 +2,7 @@
 // Component: menubar (Atlas.extended)
 // ==========================================================================
 // Menubar (APG): one tab stop (roving tabindex), arrows move between triggers, each trigger opens an .atlas-menu popover.
-// The dropdown menus themselves are enhanced by menu.js (Up/Down, Home/End, typeahead, submenus, Escape).
+// The dropdown menus themselves are enhanced by the menu component in atlas.js (Up/Down, Home/End, typeahead, submenus, Escape).
 // This adds: bar navigation, switching menus with Left/Right while one is open (RTL aware), hover switching, atlas:select for plain items.
 
 const ITEM$2 = '.atlas-menubar__item';
@@ -45,7 +45,7 @@ const init$j = enhancer('.atlas-menubar[role="menubar"]', (bar) => {
     const list = items();
     const menu = e.target.closest?.('[role="menu"]');
     if (menu && bar.contains(menu)) {
-      // Focus is inside an open menu. menu.js already used the keys it owns (submenu open and close call preventDefault).
+      // Focus is inside an open menu. the menu component already used the keys it owns (submenu open and close call preventDefault).
       if (e.key !== next && e.key !== prev) return;
       let top = menu; while (top.parentElement?.closest('[role="menu"]')) top = top.parentElement.closest('[role="menu"]');
       const trigger = list.find((i) => menuOf(i) === top);

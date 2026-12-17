@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Designs 1.34.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Designs 1.35.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
@@ -1155,7 +1155,7 @@
 
   :where(a:hover) {
     color: var(--atlas-color-text-link-hover);
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: var(--atlas-border-width-medium);
   }
 
   :where(:focus-visible) {
@@ -1439,7 +1439,7 @@
   .atlas-grid[data-cols="12"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  @media (min-width: 768px) {
+  @media (min-width: 48rem) {
     .atlas-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .atlas-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .atlas-grid[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1447,7 +1447,7 @@
     .atlas-grid[data-cols="8"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .atlas-grid[data-cols="12"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     .atlas-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .atlas-grid[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .atlas-grid[data-cols="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -1466,9 +1466,8 @@
     flex-grow: 1;
   }
   .atlas-sidebar-layout > :last-child {
-    flex-basis: 0;
-    flex-grow: 999;
-    min-inline-size: var(--atlas-content-min, 50%);
+    flex: 999 1 var(--atlas-content-min, 50%);
+    min-inline-size: min(100%, var(--atlas-content-min, 50%));
   }
   .atlas-sidebar-layout[data-side="end"] > :first-child { order: 2; }
 
@@ -1554,7 +1553,7 @@
   .atlas-grid > [data-span="12"] { grid-column: span 12; }
   .atlas-grid > [data-span="full"] { grid-column: 1 / -1; }
   .atlas-grid > [data-row-span="2"] { grid-row: span 2; }
-  @media (max-width: 767px) {
+  @media (max-width: 47.9375rem) {
     .atlas-grid > [data-span="2"] { grid-column: auto; }
     .atlas-grid > [data-span="3"],
     .atlas-grid > [data-span="4"],
@@ -1569,7 +1568,7 @@
   }
   /* At tablet widths a 12-column grid is 6 columns, an 8-column grid 4, a 6-column grid 3 and a 4-column grid 2:
      a span wider than the row takes the full row instead of opening implicit tracks. */
-  @media (min-width: 768px) and (max-width: 1023px) {
+  @media (min-width: 48rem) and (max-width: 63.9375rem) {
     .atlas-grid[data-cols="1"] > [data-span="2"],
     .atlas-grid[data-cols="1"] > [data-span="3"],
     .atlas-grid[data-cols="1"] > [data-span="4"],
@@ -1634,7 +1633,7 @@
     .atlas-grid[data-cols="12"] > [data-span="11"],
     .atlas-grid[data-cols="12"] > [data-span="12"] { grid-column: 1 / -1; }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     .atlas-grid[data-cols="1"] > [data-span="2"],
     .atlas-grid[data-cols="1"] > [data-span="3"],
     .atlas-grid[data-cols="1"] > [data-span="4"],
@@ -3895,7 +3894,9 @@
   .atlas-file-upload__zone {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    min-inline-size: 0;
     gap: var(--atlas-density-space-2);
     box-sizing: border-box;
     padding: var(--atlas-density-space-6) var(--atlas-density-space-4);
@@ -3935,7 +3936,7 @@
   .atlas-file-upload__zone[data-state="dragover"] .atlas-file-upload__instructions { color: var(--atlas-color-text-primary); }
 
   /* The native input is the real control: styled as a button via ::file-selector-button, never display:none. */
-  .atlas-file-upload__input { max-inline-size: 100%; color: var(--atlas-color-text-primary); font: inherit; font-size: var(--atlas-font-size-12); }
+  .atlas-file-upload__input { max-inline-size: 100%; min-inline-size: 0; color: var(--atlas-color-text-primary); font: inherit; font-size: var(--atlas-font-size-12); }
   .atlas-file-upload__input::file-selector-button {
     box-sizing: border-box;
     min-block-size: var(--atlas-density-control-height-md);
@@ -3956,6 +3957,7 @@
   .atlas-file-upload__list { display: grid; gap: var(--atlas-density-space-2); margin: 0; padding: 0; list-style: none; }
   .atlas-file-upload__item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--atlas-density-space-3);
     box-sizing: border-box;
@@ -4147,7 +4149,7 @@
   .atlas-pin-input[data-atlas-complete] .atlas-pin-input__cell { border-color: var(--atlas-color-status-success-border); }
 
   @media (pointer: coarse) { .atlas-pin-input { --_h: max(var(--atlas-density-control-height-lg), var(--atlas-size-44)); } }
-  @media (max-width: 480px) { .atlas-pin-input { --_cell: var(--atlas-space-10); --_gap: var(--atlas-density-space-1); } }
+  @media (max-width: 30rem) { .atlas-pin-input { --_cell: var(--atlas-space-10); --_gap: var(--atlas-density-space-1); } }
 }
 
 /* ==========================================================================
@@ -6832,7 +6834,7 @@
   .atlas-card[data-orientation="horizontal"] > .atlas-card__media { inline-size: 33%; max-inline-size: calc(var(--atlas-space-24) * 3); aspect-ratio: auto; }
   .atlas-card[data-orientation="horizontal"] > .atlas-card__media > :is(img, svg, video) { block-size: 100%; }
   .atlas-card[data-orientation="horizontal"] > .atlas-card__content { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; }
-  @media (max-width: 480px) {
+  @media (max-width: 30rem) {
     .atlas-card[data-orientation="horizontal"] { flex-direction: column; }
     .atlas-card[data-orientation="horizontal"] > .atlas-card__media { inline-size: auto; max-inline-size: none; aspect-ratio: var(--atlas-card-media-ratio, 16 / 9); }
   }
@@ -7190,7 +7192,7 @@
 
   .atlas-list__main { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; }
   .atlas-list__title { color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  .atlas-list__meta { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); color: var(--atlas-color-text-secondary); }
+  .atlas-list__meta { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
   .atlas-list__end { flex: none; display: flex; align-items: center; gap: var(--atlas-density-space-2); color: var(--atlas-color-text-secondary); font-variant-numeric: tabular-nums; }
 
   /* Interactive row: the link/button fills the row so the full row is the target (>= row height, >= 24px). */
@@ -7998,7 +8000,7 @@
    ========================================================================== */
 
 /* Atlas date-range. Inline range calendar: optional presets, one or two months, summary line.
-   Markup: <div class="atlas-date-range" data-atlas-date-range data-atlas-months="2"> ... JS builds the rest (month grid parts live in calendar.css). */
+   Markup: <div class="atlas-date-range" data-atlas-date-range data-atlas-months="2"> ... JS builds the rest (the month grid lives in the calendar section of atlas.css). */
 @layer atlas.components {
   .atlas-date-range {
     box-sizing: border-box;
@@ -8683,7 +8685,7 @@
 
 /* Atlas hover-card. A rich, non-modal preview that opens on hover and on keyboard focus of its trigger link.
    Supplementary only: the trigger must link to the same content, because touch users never see the card.
-   Manual popover in the top layer, placed by js/core/position.js (--_x, --_y). It never traps focus. */
+   Manual popover in the top layer, placed by the position helper in atlas.js (--_x, --_y). It never traps focus. */
 @layer atlas.components {
   .atlas-hover-card {
     --_w: var(--atlas-hover-card-max-inline-size, 20rem);
@@ -9412,7 +9414,7 @@
    89. Component: avatar-group (Data display and layout)
    ========================================================================== */
 
-/* Atlas avatar-group extensions. The stack (.atlas-avatar-group) and its overflow count (__more) live in css/components/data/avatar.css and are not redefined here.
+/* Atlas avatar-group extensions. The stack (.atlas-avatar-group) and its overflow count (__more) live in the avatar section of atlas.css and are not redefined here.
    This file adds: group sizes (data-size, applied to every avatar and to __more), overlap (data-overlap) and overflow handling (data-max, hidden extras).
    Markup: <ul class="atlas-avatar-group" aria-label="Project members" data-size="md" data-max="4" data-atlas-avatar-group><li><span class="atlas-avatar" role="img" aria-label="Ada Lovelace">..</span></li> ...</ul>
    Later avatars sit on top of earlier ones. The overflow count is real text with a visually hidden noun, never a bare "+3". */
@@ -9430,7 +9432,7 @@
   .atlas-avatar-group[data-size="lg"] .atlas-avatar-group__more { font-size: var(--atlas-font-size-14); }
   .atlas-avatar-group[data-size="xl"] .atlas-avatar-group__more { font-size: var(--atlas-font-size-16); }
 
-  /* Overlap: a share of the avatar size, so the stack scales with data-size. Default keeps the small overlap from avatar.css. */
+  /* Overlap: a share of the avatar size, so the stack scales with data-size. Default keeps the small overlap from the avatar section. */
   .atlas-avatar-group[data-overlap="none"] > li + li { margin-inline-start: var(--atlas-density-space-1); }
   .atlas-avatar-group[data-overlap="lg"] > li + li { margin-inline-start: calc(var(--_more-size) * -0.2); }
 
@@ -10978,7 +10980,7 @@
    ========================================================================== */
 
 /* Atlas tour (coachmarks). The authored steps live in an <ol class="atlas-tour"> that stays hidden; on start the enhancer shows one step at a time
-   in a manual popover (role="dialog", anchored with js/core/position.js) above a spotlight scrim that dims everything except the target.
+   in a manual popover (role="dialog", anchored with the position helper in atlas.js) above a spotlight scrim that dims everything except the target.
    Everything is in the top layer, inside the open modal dialog when there is one, so the tour sits above dialogs and drawers. */
 @layer atlas.components {
   .atlas-tour { display: none; }
@@ -11608,7 +11610,7 @@
   }
   .atlas-duration-input__total:empty { display: none; }
   /* Two fields abreast on a phone, with the day count across the full width under them. */
-  @media (max-width: 480px) {
+  @media (max-width: 30rem) {
     .atlas-duration-input__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .atlas-duration-input__field:last-child { grid-column: 1 / -1; }
   }
@@ -11722,7 +11724,7 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  @media (max-width: 480px) {
+  @media (max-width: 30rem) {
     .atlas-notification-row { grid-template-columns: auto minmax(0, 1fr); }
     .atlas-notification-row__time { grid-column: 2; }
   }
@@ -12025,7 +12027,7 @@
     margin-inline: auto;
     padding-inline: var(--atlas-density-space-4);
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     .atlas-hero__inner:has(.atlas-hero__metrics) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; }
   }
   .atlas-hero__content {

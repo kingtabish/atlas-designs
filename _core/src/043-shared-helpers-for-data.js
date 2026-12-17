@@ -21,7 +21,7 @@ function makeComparer(lang) {
 }
 
 // Message lookup: labels come from data-atlas-label-<key> on the root (or an ancestor), English default here.
-// Core has no messages.js yet; swap this for Atlas.messages when it lands.
+// Core has no shared message helper yet; swap this for Atlas.messages when it lands.
 function label(el, key, fallback) {
   const attr = `data-atlas-label-${key}`;
   const host = el.closest(`[${attr}]`);

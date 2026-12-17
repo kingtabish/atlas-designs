@@ -41,7 +41,7 @@ function init$t(root = document) {
     if (!input.placeholder) input.placeholder = example();
 
     const hidden = document.createElement('input');
-    // type=text + hidden (not type=hidden) so field.css floating labels, which match any input that is not :placeholder-shown, are not fooled.
+    // type=text + hidden (not type=hidden) so the field styles in atlas.css floating labels, which match any input that is not :placeholder-shown, are not fooled.
     hidden.type = 'text';
     hidden.hidden = true;
     hidden.tabIndex = -1;

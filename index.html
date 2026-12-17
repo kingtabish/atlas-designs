@@ -105,8 +105,8 @@
   .ds-main td, .ds-main th { vertical-align: top; }
   .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-font-size-12); opacity: 0; transition: opacity var(--atlas-motion-duration-200); pointer-events: none; }
   .ds-toast[data-show] { opacity: 1; }
-  .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); }
-  .ds-flow > .ds-card { flex: 1 1 9rem; padding: var(--atlas-space-4); }
+  .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); overflow-wrap: anywhere; }
+  .ds-flow > .ds-card { flex: 1 1 9rem; min-inline-size: 0; padding: var(--atlas-space-4); }
   .ds-flow > .ds-arrow { align-self: center; color: var(--atlas-color-text-tertiary); }
   .ds-flow > .ds-arrow:dir(rtl) { transform: scaleX(-1); }
   .ds-big { font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); color: var(--atlas-color-text-brand); margin: 0; }

@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.34.0: all component scripting in one file. Edit this file directly.
+// Atlas Designs 1.35.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (75 of 122 components); the rest are CSS-only or native HTML.
@@ -3703,7 +3703,7 @@ function makeComparer(lang) {
 }
 
 // Message lookup: labels come from data-atlas-label-<key> on the root (or an ancestor), English default here.
-// Core has no messages.js yet; swap this for Atlas.messages when it lands.
+// Core has no shared message helper yet; swap this for Atlas.messages when it lands.
 function label(el, key, fallback) {
   const attr = `data-atlas-label-${key}`;
   const host = el.closest(`[${attr}]`);
@@ -3914,7 +3914,7 @@ function fallbackCopy(text) {
 //   - Enter / Space on a [data-atlas-sortable] header sorts (aria-sort); sort="manual" only emits the event
 //   - column resize: pointer drag, plus the WCAG 2.5.7 alternatives Ctrl+Shift+Arrow (keyboard) and click on the handle (single pointer)
 //   - RTL aware: Left/Right follow visual direction; "widen" always means towards the inline end
-// No side effects on import: call define() (or Atlas init via _index.js) to register the element.
+// No side effects on import: call define() (or Atlas.init in atlas.js) to register the element.
 
 const INTERACTIVE = 'a[href], button, input:not(.atlas-data-grid__editor), select, textarea, [tabindex]:not(td):not(th)';
 const REM = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -5097,7 +5097,7 @@ function init$t(root = document) {
     if (!input.placeholder) input.placeholder = example();
 
     const hidden = document.createElement('input');
-    // type=text + hidden (not type=hidden) so field.css floating labels, which match any input that is not :placeholder-shown, are not fooled.
+    // type=text + hidden (not type=hidden) so the field styles in atlas.css floating labels, which match any input that is not :placeholder-shown, are not fooled.
     hidden.type = 'text';
     hidden.hidden = true;
     hidden.tabIndex = -1;
@@ -6121,7 +6121,7 @@ const init$k = enhancer('.atlas-bottom-nav', (nav) => {
 // Component: menubar (Atlas.extended)
 // ==========================================================================
 // Menubar (APG): one tab stop (roving tabindex), arrows move between triggers, each trigger opens an .atlas-menu popover.
-// The dropdown menus themselves are enhanced by menu.js (Up/Down, Home/End, typeahead, submenus, Escape).
+// The dropdown menus themselves are enhanced by the menu component in atlas.js (Up/Down, Home/End, typeahead, submenus, Escape).
 // This adds: bar navigation, switching menus with Left/Right while one is open (RTL aware), hover switching, atlas:select for plain items.
 
 const ITEM$2 = '.atlas-menubar__item';
@@ -6164,7 +6164,7 @@ const init$j = enhancer('.atlas-menubar[role="menubar"]', (bar) => {
     const list = items();
     const menu = e.target.closest?.('[role="menu"]');
     if (menu && bar.contains(menu)) {
-      // Focus is inside an open menu. menu.js already used the keys it owns (submenu open and close call preventDefault).
+      // Focus is inside an open menu. the menu component already used the keys it owns (submenu open and close call preventDefault).
       if (e.key !== next && e.key !== prev) return;
       let top = menu; while (top.parentElement?.closest('[role="menu"]')) top = top.parentElement.closest('[role="menu"]');
       const trigger = list.find((i) => menuOf(i) === top);
@@ -6689,7 +6689,7 @@ const init$f = enhancer('.atlas-nav-rail', (nav) => {
 // ==========================================================================
 // context-menu: the .atlas-menu surface opened at the pointer (right-click), at the focused element (Shift+F10 / Menu key) or after a touch long press.
 // A region opts in with data-atlas-context-menu="<menu id>". Items, separators, checkbox and radio items and submenus use the menu markup;
-// submenus are enhanced by menu.js (they have a real trigger), the root is handled here. Placement uses js/core/position.js with a virtual anchor.
+// submenus are enhanced by the menu component in atlas.js (they have a real trigger), the root is handled here. Placement uses the position helper in atlas.js with a virtual anchor.
 
 const ITEM = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]';
 const itemsOf = (menu) => [...menu.querySelectorAll(ITEM)].filter((i) => i.closest('[role="menu"]') === menu && i.getAttribute('aria-disabled') !== 'true');
@@ -7849,7 +7849,7 @@ function init$8(root = document) {
 // ==========================================================================
 // Component: bottom-sheet (Atlas.extended)
 // ==========================================================================
-// bottom-sheet: native <dialog>. Modal (showModal) gets the browser focus trap, inert page, Esc and top layer from dialog.js;
+// bottom-sheet: native <dialog>. Modal (showModal) gets the browser focus trap, inert page, Esc and top layer from the dialog component in atlas.js;
 // data-atlas-modal="false" opens it non-modal (show()) with Escape handled here. Adds: triggers (data-atlas-sheet="id"),
 // drag to resize or dismiss on the handle, snap points (data-atlas-snaps="40,70,100", percent of the viewport height) with a
 // keyboard operable handle button (ArrowUp/Down, Home/End), and atlas:snap.
@@ -7893,7 +7893,7 @@ const init$7 = enhancer('dialog.atlas-bottom-sheet', (el) => {
   if (body && typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(fixScroll); ro.observe(body); ro.observe(el); d.add(() => ro.disconnect()); }
   d.listen(el, 'atlas:snap', fixScroll);
 
-  // Triggers: data-atlas-sheet="id" (modal or non-modal). A modal sheet also opens from commandfor/command="show-modal" (dialog.js).
+  // Triggers: data-atlas-sheet="id" (modal or non-modal). A modal sheet also opens from commandfor/command="show-modal" (the dialog component in atlas.js).
   const triggers = [...document.querySelectorAll(`[data-atlas-sheet="${cssEscape(el.id)}"]`)];
   for (const t of triggers) {
     d.listen(t, 'click', () => { if (el.open && !modal()) requestClose(el, 'action'); else openBottomSheet(el, t); });
@@ -8889,7 +8889,7 @@ const init$3 = enhancer('dialog.atlas-lightbox', (dlg) => {
 // ==========================================================================
 // tour: step-by-step coachmarks. Authored steps: <ol class="atlas-tour"> of <li class="atlas-tour__step" data-atlas-target="#selector">.
 // Start from [data-atlas-tour-start="<id>"] or startTour(root). One step at a time is shown in a manual popover (role="dialog") anchored to its target
-// with js/core/position.js, above a spotlight scrim. Focus moves into the card; Tab is kept inside it; Escape, Skip and Done end the tour and focus
+// with the position helper in atlas.js, above a spotlight scrim. Focus moves into the card; Tab is kept inside it; Escape, Skip and Done end the tour and focus
 // returns to the starter. Elements are placed inside the open modal dialog when there is one, so the tour is never inert and always on top.
 
 const DEFAULT_LABELS = { next: 'Next', back: 'Back', skip: 'Skip tour', done: 'Done', step: 'Step {n} of {total}', region: 'Product tour' };
@@ -10776,7 +10776,7 @@ function initFilterPills(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.34.0';
+const version = '1.35.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

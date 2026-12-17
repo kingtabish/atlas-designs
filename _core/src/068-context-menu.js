@@ -3,7 +3,7 @@
 // ==========================================================================
 // context-menu: the .atlas-menu surface opened at the pointer (right-click), at the focused element (Shift+F10 / Menu key) or after a touch long press.
 // A region opts in with data-atlas-context-menu="<menu id>". Items, separators, checkbox and radio items and submenus use the menu markup;
-// submenus are enhanced by menu.js (they have a real trigger), the root is handled here. Placement uses js/core/position.js with a virtual anchor.
+// submenus are enhanced by the menu component in atlas.js (they have a real trigger), the root is handled here. Placement uses the position helper in atlas.js with a virtual anchor.
 
 const ITEM = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]';
 const itemsOf = (menu) => [...menu.querySelectorAll(ITEM)].filter((i) => i.closest('[role="menu"]') === menu && i.getAttribute('aria-disabled') !== 'true');

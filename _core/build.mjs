@@ -318,7 +318,6 @@ const regions = {};
   }
 
   // The same little helpers the region layer uses, so a mask or a pattern means the same thing here.
-  const digitsOf = (v) => String(v === null || v === undefined ? '' : v).replace(/\D/g, '');
   const idOf = (v) => String(v === null || v === undefined ? '' : v).replace(/[\s\u00a0\u202f-]/g, '').toUpperCase();
   const fillMask = (mask, value) => {
     const raw = idOf(value);
@@ -1442,6 +1441,18 @@ const cmpVersion = (a, b) => {
   for (const pair of G.codeDoDont || []) { checkDl(`_core/atlas.data.js do and don't "${pair.title}" (do)`, pair.do); checkDl(`_core/atlas.data.js do and don't "${pair.title}" (don't)`, pair.dont); }
   for (const tree of G.decisions || []) for (const step of tree.steps || []) checkDl(`_core/atlas.data.js decision "${tree.id}" step`, step.code);
   warnings.push(`definition lists checked: ${dlChecked}`);
+  // No example may carry a bracketed placeholder such as [fee wording]: examples are finished copy.
+  {
+    const hits = [];
+    const checkPlaceholders = (where, html) => {
+      const visible = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+      const m = visible.match(/\[[^\]\n<]{1,120}\]/);
+      if (m) hits.push(`${where}: ${m[0]}`);
+    };
+    for (const sp of specs) for (const ex of sp.examples || []) checkPlaceholders(`${sp.name} example "${ex.title}"`, ex.html);
+    for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) checkPlaceholders(`page "${pg.id}" example "${e.title}"`, e.html);
+    if (hits.length) fail(`bracketed placeholder left in an example: ${hits.join('; ')}.`);
+  }
   {
     const cssAllNoComments = cssNoComments;
     const allowedNames = new Set([...[...cssAllNoComments.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]), ...[...customCss.matchAll(/(--atlas-[\w-]+)\s*:/g)].map((m) => m[1]), ...byVar.keys(), ...[...cssAllNoComments.matchAll(/var\((--atlas-[\w-]+)/g)].map((m) => m[1])]);
@@ -2032,27 +2043,9 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const pageEx = (id) => ((page(id).examples || []).length ? `### Examples\n\nEach one is live on the ${page(id).title} page of \`index.html\`.\n\n${page(id).examples.map((e) => `${e.title}:\n\n\`\`\`html\n${e.html.trim()}\n\`\`\``).join('\n\n')}${pageTokens(id)}` : '');
   const sec = (id) => [page(id).title, (L) => `${page(id).lead}\n\n${pageEx(id)}${S[id](L)}`];
   const comps = [`Components and foundations (${c.total})`, S.components];
-  const GEN2 = GEN;
-
   // one file for AI tools
   const L1 = { index: '../index.html' };
   const full = [...G.pages.guides.map((x) => sec(x.id)), ...G.pages.foundations.map((x) => sec(x.id)), comps];
-
-  // machine-readable token list for design tools that cannot run CSS
-  const tokenAppendix = () => {
-    const rows = tokens.map((t) => {
-      const base = resolve(t, null);
-      const o = { token: t.cssVar, type: t.type, value: base };
-      if (t.status) o.status = t.status;
-      const modes = {};
-      for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = resolve(t, m); if (v !== base) modes[m] = v; }
-      if (Object.keys(modes).length) o.modes = modes;
-      const al = aliasOf(rawIn(t, null));
-      if (al) o.ref = varOf(al);
-      return o;
-    });
-    return '```json\n' + JSON.stringify({ version, tokens: rows }) + '\n```';
-  };
 
   // one compact file any design tool or AI model can take whole: rules, tokens, every component's markup
   const pack = () => {
@@ -2110,17 +2103,18 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '</html>',
     ].join('\n');
     const rules = [
-      '1. Load the system, never restate it. The page links `_core/atlas.css`, then `_custom/custom.css`, then `_core/atlas.js`, exactly as under The page above. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
-      '2. Only names in this file. Every atlas-* class, data-* attribute, attribute value and --atlas-* token you write must appear in this file. The Class index at the end lists every class that exists. If the thing you need has no entry, say so in one line and compose from the layout primitives; never invent a name. Names that do not exist include atlas-input, atlas-hero, atlas-section and atlas-page-head: the real ones are atlas-text-field, atlas-page-header and the layout primitives.',
-      '3. Copy the markup exactly. Change text, values, ids and href only. Keep every wrapper, role, aria-* attribute and class. Drop a style that sizes a preview in an example; never add your own inline style.',
-      '4. Variants are data-* attributes with the exact values listed. State is ARIA or native: aria-expanded, aria-current, aria-busy, aria-disabled, disabled. No other variant values.',
-      '5. Custom CSS goes in _custom/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
-      '6. Every page: doctype, lang and dir, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
-      '7. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
-      '8. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; every atlas- class matches the Class index; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
+      '1. Load the system, never restate it. Every page links the three assets in this order in <head>: `_core/atlas.css`, `_custom/custom.css`, then `_core/atlas.js` without defer. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
+      '2. Atlas only: no Tailwind, Bootstrap, React, Material, or any other CSS framework or UI library. Do not load one from a CDN or use its classes. Atlas is the only styling layer.',
+      '3. Only names in this file. Every atlas-* class, data-* attribute, attribute value and --atlas-* token you write must appear in this file. The Class index at the end lists every class that exists. Never invent a class or token name; if the thing you need has no entry, say so in one line and compose from the layout primitives. Names that do not exist include atlas-input, atlas-hero, atlas-section and atlas-page-head: the real ones are atlas-text-field, atlas-page-header and the layout primitives.',
+      '4. Copy the canonical Atlas markup from this file exactly. Change text, values, ids and href only. Keep every wrapper, role, aria-* attribute and class. Drop a style that sizes a preview in an example; never add your own inline style.',
+      '5. Variants are data-* attributes with the exact values listed. State is ARIA or native: aria-expanded, aria-current, aria-busy, aria-disabled, disabled. No other variant values.',
+      '6. Custom CSS goes in _custom/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
+      '7. Every page: doctype, lang and dir, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
+      '8. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
+      '9. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
     ];
     return [
-      `${GEN2}# Atlas Designs ${version}: import pack`,
+      `${GEN}# Atlas Designs ${version}: import pack`,
       '',
       `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Designs ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
       '',
@@ -2192,7 +2186,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
-    out[`_core/docs/${file}.md`] = tidy(`${GEN2}
+    out[`_core/docs/${file}.md`] = tidy(`${GEN}
 # Atlas Designs ${version}: ${title}
 
 ${lead}
@@ -2339,6 +2333,16 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     const expected = tokens.filter((t) => !(t.layer === 'primitive' && t.type === 'color')).map((t) => t.cssVar);
     const missing = expected.filter((v) => !seen.has(v));
     if (missing.length) fail(`_core/docs/tokens.md: tokens missing from the tables: ${missing.join(', ')}.`);
+  }
+
+  // Every markdown table row closes its pipe: the generated docs and the two source audits alike.
+  {
+    const mdFiles = Object.fromEntries(Object.entries(out).filter(([p]) => p.startsWith('_core/docs/')));
+    for (const f of ['_core/docs/semantic-audit.md', '_core/docs/primitive-audit.md']) if (exists(f)) mdFiles[f] = read(f);
+    for (const [f, txt] of Object.entries(mdFiles)) {
+      const bad = txt.split('\n').map((l, i) => [l, i + 1]).filter(([l]) => /^\s*\|/.test(l) && !/\|\s*$/.test(l));
+      if (bad.length) fail(`${f}: ${bad.length} table row(s) do not end with a pipe (first at line ${bad[0][1]}).`);
+    }
   }
 
   return out;

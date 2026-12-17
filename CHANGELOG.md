@@ -2,6 +2,10 @@
 
 Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.35.0 — 17 Dec 2026
+
+Third deep audit: layout fixes for the sidebar column, file upload, list meta and layers example; bracketed placeholders replaced with real bank wording plus a build check against them; comments, breakpoint units and border tokens cleaned; malformed audit table rows fixed; pack rules tightened against other frameworks and invented names.
+
 ## 1.34.0 — 17 Dec 2026
 
 Second accuracy audit: the architecture trace now reads the brand primitive instead of removed Earth, the default brand description drops Earth and Neptune, tokens.md lists each breakpoint size once, every component tokens list is regenerated from the tokens its stylesheet section actually reads, the brand guide states the data-visualisation roles accurately (11 categorical, sequential 7, diverging 7, grid/axis/neutral/positive/negative), the select canonical example has a label and its rich-options example uses valid option text instead of a button inside select, the banking guide prints the rupee mark before Indian figures, the layout breakpoints example cleans up its resize listener, the Canvas fits 320px, the utilities table lists every utility class explicitly, dead component stylesheet rules are removed, the scroll-fade mask uses the black token, and the kit now loads atlas.js before example inline scripts, includes the font assets, has a favicon link, demotes preview headings to one h1, and self-checks fonts and headings. Build now rejects duplicate token rows, spec token lists that drift from the stylesheet, and stale token names in prose.

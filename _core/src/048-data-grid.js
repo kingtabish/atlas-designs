@@ -9,7 +9,7 @@
 //   - Enter / Space on a [data-atlas-sortable] header sorts (aria-sort); sort="manual" only emits the event
 //   - column resize: pointer drag, plus the WCAG 2.5.7 alternatives Ctrl+Shift+Arrow (keyboard) and click on the handle (single pointer)
 //   - RTL aware: Left/Right follow visual direction; "widen" always means towards the inline end
-// No side effects on import: call define() (or Atlas init via _index.js) to register the element.
+// No side effects on import: call define() (or Atlas.init in atlas.js) to register the element.
 
 const INTERACTIVE = 'a[href], button, input:not(.atlas-data-grid__editor), select, textarea, [tabindex]:not(td):not(th)';
 const REM = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
