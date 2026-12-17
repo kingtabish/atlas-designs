@@ -6136,6 +6136,11 @@ window.ATLAS_DATA = {
      "lead": "The rules every page, component and AI tool follows. The build enforces the ones it can check."
     },
     {
+     "id": "heuristic",
+     "title": "Heuristic evaluation",
+     "lead": "A Nielsen heuristic evaluation of the whole documentation browser: guides, foundations, components, templates, Canvas and palette builder, with each finding's severity, what was fixed in 1.38.0 and what was left open and why."
+    },
+    {
      "id": "html",
      "title": "HTML coverage",
      "lead": "Every native HTML element in the living standard, what Atlas covers it with, and what is deliberately not a component."
@@ -7510,6 +7515,446 @@ window.ATLAS_DATA = {
      ]
     }
    ]
+  },
+  "heuristics": {
+   "intro": "A Nielsen heuristic evaluation of the whole documentation browser, run on 17 December 2026 against 1.37.0 and shipped in 1.38.0. It covered every page type: the Overview, the guide pages, the foundation pages, all 146 specification pages, the Canvas and the brand palette builder, at 1280, 768, 390 and 320px, in light and dark themes, in Arabic right-to-left and with reduced motion. Each finding records the evidence, a severity from 0 (not a problem) to 4 (catastrophic), and what changed. Two findings are left open with the reason; everything else is fixed in 1.38.0. The source is this data in `_core/atlas.data.js`; the build mirrors the report into `_core/docs/heuristic.md`.",
+   "heuristics": [
+    {
+     "n": 1,
+     "id": "visibility",
+     "name": "Visibility of system status",
+     "verdict": "Route changes, copies, palette edits and canvas saves are now all confirmed without noise. The route title, active nav item, progress bar and focus all agree on where the reader is.",
+     "findings": [
+      {
+       "id": "H1-1",
+       "where": "All routes",
+       "finding": "Route changes swapped the whole page with no progress cue; on the longest pages (Accessibility 17,824px tall at 1280, Semantic colours 8,364px) there was nothing to say a render was underway.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "A 2px top progress bar runs on every route change and hides under reduced motion; main still receives focus and the document title updates."
+      },
+      {
+       "id": "H1-2",
+       "where": "Examples, Canvas, token tables",
+       "finding": "Copy actions only showed a global toast; button labels stayed the same. The Canvas stored every edit in localStorage with no saved indication.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "Copy and Copy JSON buttons switch to Copied for 1.5 s; the Canvas toolbar shows Saved in this browser and flashes it on each save."
+      },
+      {
+       "id": "H1-3",
+       "where": "Side navigation",
+       "finding": "aria-current matched only the exact href: a bare component URL (#button) and the unknown-route fallback marked nothing, and a deep-linked component's active link could sit outside the sidebar scroll view.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "The route is canonicalised before marking, active links gain an accent bar and their group heading highlights, and the sidebar scrolls the active link into view."
+      },
+      {
+       "id": "H1-4",
+       "where": "Primitive colours: palette builder",
+       "finding": "Adding, replacing or removing a brand palette gave no feedback; the list changed silently.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "Toasts confirm add, update and preview, and removal offers Undo; the name field clears after adding."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "id": "match",
+     "name": "Match between system and real world",
+     "verdict": "The banking copy and examples read plainly: amounts use market currency codes (AED, SAR) where the symbol asset is unavailable, dates are DD/MMM/YYYY, and terms such as density and token are defined in place. The sidebar wording was the one place that shrank the product.",
+     "findings": [
+      {
+       "id": "H2-1",
+       "where": "Sidebar filter",
+       "finding": "The placeholder said Filter components although the site also holds guides and foundations, and its empty state read No component matches.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "Renamed Filter pages and components; the search covers guides, foundations and components, and the empty state names the query and offers clear."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "id": "control",
+     "name": "User control and freedom",
+     "verdict": "Keyboard users can leave, undo and clear without losing their place, and destructive edits in the Canvas and palette builder are reversible.",
+     "findings": [
+      {
+       "id": "H3-1",
+       "where": "Skip link, every page",
+       "finding": "The skip link pointed at #ds-main, which the hash router read as a route: activating it replaced the current page with Overview and an error notice reading No page called ds-main.",
+       "severity": 4,
+       "status": "Fixed",
+       "fix": "The skip link now focuses and scrolls to main without touching the hash, and #ds-main resolves to Overview if opened directly."
+      },
+      {
+       "id": "H3-2",
+       "where": "Canvas",
+       "finding": "Clear reset the page and Delete removed the selected block with no undo; a mis-key lost work with only localStorage left to recover from.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "A 40-step undo stack covers add, move, duplicate, delete, attribute edits, template load and clear, exposed as an Undo button and Ctrl or Cmd Z; Clear also offers Undo in a toast."
+      },
+      {
+       "id": "H3-3",
+       "where": "Primitive colours: palette builder",
+       "finding": "Remove deleted a saved palette instantly, and reset the active brand if it was in use, with no confirmation or undo.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "Removal shows a toast with Undo that restores the palette and, when it was active, the brand selection."
+      },
+      {
+       "id": "H3-4",
+       "where": "Sidebar filter",
+       "finding": "There was no way to clear the filter except selecting and deleting the text; Escape did nothing.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "A Clear filter control appears while a query is present, the empty state repeats it, and Escape clears the field."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "id": "consistency",
+     "name": "Consistency and standards",
+     "verdict": "Every page type now opens with the same overline, h1 and lead, section headings share one scale, and sticky offsets follow the real header height.",
+     "findings": [
+      {
+       "id": "H4-1",
+       "where": "Guide and foundation pages",
+       "finding": "Guides and foundations opened with a bare h1 and lead while component pages carried a group overline and meta row, so the same site looked like two templates.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "Every non-overview page starts with an overline (Guide, Foundation or Report), h1 and lead; Overview gets one shared hero."
+      },
+      {
+       "id": "H4-2",
+       "where": "Section headings, all pages",
+       "finding": "Same-level section h2 headings rendered at 16px, 18px and 22px depending on the page, and the rule .ds-main h2 also hit nested headings, giving the 10px canvas side label a 40px top margin.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "One 22/30 section style applies to page-level h2s only; nested headings keep their own scale; margins and hairline dividers are consistent."
+      },
+      {
+       "id": "H4-3",
+       "where": "Layout shell",
+       "finding": "Sticky offsets were hard-coded to a 3.75rem header while the header wraps with the viewport (56px at 1280, 141px at 390, 229px at 320).",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "A ResizeObserver writes the real header height to --ds-top-h, feeding the sticky sidebar and scroll margins; the header is static under 900px."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "id": "error-prevention",
+     "name": "Error prevention",
+     "verdict": "The one form on the site now validates its input before acting and reports duplicates instead of silently overwriting.",
+     "findings": [
+      {
+       "id": "H5-1",
+       "where": "Primitive colours: palette builder",
+       "finding": "Add palette with an empty name only moved focus to the field: no message, no error state, no aria-invalid, and pressing Enter did not submit.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "The fields sit in a real form so Enter submits; an empty name shows the field error, sets aria-invalid and aria-describedby, and clears as soon as the reader types."
+      },
+      {
+       "id": "H5-2",
+       "where": "Primitive colours: palette builder",
+       "finding": "Saving a name whose slug already existed overwrote the saved palette silently.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "The existing slug is detected and the toast says Updated palette, so a replacement is never presented as a new palette."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "id": "recognition",
+     "name": "Recognition rather than recall",
+     "verdict": "Search matches plain words across guides, foundations and components, long pages list their sections, and the sidebar keeps the current location visible.",
+     "findings": [
+      {
+       "id": "H6-1",
+       "where": "Sidebar filter",
+       "finding": "Searching text field matched only Masked input (from its description) and missed Text field itself because names are hyphenated; searching rules missed the Rules page; guides and foundations were never searched.",
+       "severity": 3,
+       "status": "Fixed",
+       "fix": "Queries are normalised (hyphens become spaces) and search guide and foundation titles and leads as well as component names and descriptions, with grouped results and counts."
+      },
+      {
+       "id": "H6-2",
+       "where": "Sidebar filter",
+       "finding": "The empty state said No component matches with no echo of the query, no suggestion and no clear action, and result counts were not announced.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "A role=status line announces N matches (or no matches) for the query; the empty state repeats the query and offers a Clear filter button."
+      },
+      {
+       "id": "H6-3",
+       "where": "Long pages",
+       "finding": "Accessibility (17,824px), Semantic colours (8,364px) and component pages with eight or more sections had no on-page contents, so readers had to scroll and remember section order.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "Pages with at least four sections and 2,200px of content get an automatic On this page list; choosing a section scrolls to it and moves focus there."
+      },
+      {
+       "id": "H6-4",
+       "where": "Side navigation",
+       "finding": "The sidebar did not bring the active link into view on deep links, and the group containing the current page was not identified.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "The active link is scrolled into the visible sidebar and its group heading is highlighted."
+      },
+      {
+       "id": "H6-5",
+       "where": "Sidebar and Canvas",
+       "finding": "Keyboard shortcuts (filter, clear, canvas delete, escape) were documented nowhere in the interface.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "A kbd hint line sits under the filter, the Canvas guide names Delete, Escape and Undo, and Undo carries a title and aria-keyshortcuts."
+      },
+      {
+       "id": "H6-6",
+       "where": "Sidebar filter",
+       "finding": "The filter searches titles, leads and descriptions, not the full body text of every page.",
+       "severity": 1,
+       "status": "Left",
+       "fix": "Left open: full-text search would need an index built from every page and example in the single-file browser; titles, leads and descriptions cover the common lookup, and the browser search can serve body text until a future release."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "id": "flexibility",
+     "name": "Flexibility and efficiency of use",
+     "verdict": "Theme, density, brand and language preferences persist, and the common copy and search actions now have keyboard and one-click paths.",
+     "findings": [
+      {
+       "id": "H7-1",
+       "where": "Global keyboard",
+       "finding": "There was no shortcut to reach the sidebar filter; pressing / did nothing.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "The / key (outside text fields) opens the mobile navigation if needed, focuses the filter and selects its text; Escape clears it."
+      },
+      {
+       "id": "H7-2",
+       "where": "Overview and palette builder",
+       "finding": "The Quick start snippet and the palette JSON block had no Copy button, so copying them depended on manual text selection.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "Both code blocks are wrapped in a copy frame with a Copy or Copy JSON button that confirms with a Copied state."
+      },
+      {
+       "id": "H7-3",
+       "where": "Routing",
+       "finding": "Individual sections of a page cannot be deep-linked because the hash is the route (#c/button); a hash anchor would navigate away to Overview.",
+       "severity": 1,
+       "status": "Left",
+       "fix": "Left open: the On this page list scrolls and focuses sections without touching the hash. Addressable section URLs need a path-based routing scheme rather than hash routing, which is a larger architecture change than this release."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "id": "aesthetic",
+     "name": "Aesthetic and minimalist design",
+     "verdict": "The shell is calmer and easier to read: a bounded reading measure, one section scale, a proper Overview hero and quieter chrome around examples and the Canvas.",
+     "findings": [
+      {
+       "id": "H8-1",
+       "where": "Prose on all pages",
+       "finding": "Body text ran the full 944px content column (about 130 characters at 14px) while the lead was capped at 48rem, and the lead was the same 14px size as body text.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "Prose is capped at the 68ch size token and set at 16/24; the lead is 18/30 and shares the same measure."
+      },
+      {
+       "id": "H8-2",
+       "where": "Overview",
+       "finding": "The six stat cards wrapped 5 plus 1 at 1280, leaving an orphan, and the download buttons sat inline with a dense version paragraph instead of forming a clear hero.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "A proper hero holds the overline and version, lead, action row, six-up stats (6, 3 or 2 columns by width) and a note block below; no orphan card remains."
+      },
+      {
+       "id": "H8-3",
+       "where": "Primitive colours",
+       "finding": "At 1280 the Beta tag on steps 600 and 700 overlapped the hex value line in its swatch chip.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "The chip label grows to fit the tag and the hex value owns its own full-width line, so the tag can never overlap it."
+      },
+      {
+       "id": "H8-4",
+       "where": "Canvas toolbar and stage",
+       "finding": "The grid overlay tinted the entire stage at 0.16 opacity, visually heavy on an empty page, and Clear and Code floated away from the controls they belong with.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "Overlay tint drops to 0.10; the action group aligns to the end of the toolbar with the saved indicator beside it."
+      },
+      {
+       "id": "H8-5",
+       "where": "Example cards",
+       "finding": "The code bar had a plain summary and no language label, and examples were packed tightly with no copied feedback.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "The bar labels the panel HTML, gives the summary a proper hover and focus state, and the Copy markup button confirms with a Copied state; examples gain more spacing."
+      },
+      {
+       "id": "H8-6",
+       "where": "Primitive colours scale grid",
+       "finding": "The 11-step scales wrapped 10 plus 1 at 1280 because each chip demanded 5.5rem, leaving a lone step on a second row.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "The grid minimum drops to 4.5rem, so an 11-step ramp sits on one row at 1280 and still wraps cleanly at 320."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "id": "error-recovery",
+     "name": "Help users recognize, diagnose and recover from errors",
+     "verdict": "Wrong URLs name the mistake, suggest likely pages and say where to go next; copy failures tell the reader what to do instead.",
+     "findings": [
+      {
+       "id": "H9-1",
+       "where": "Unknown route",
+       "finding": "The fallback notice was present, but the document title still read Overview · Atlas Design and the notice offered no likely intended pages.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "The title becomes Page not found · Atlas Design, the notice computes up to four near matches from guide and component names and links them, and Overview and the filter remain one step away."
+      },
+      {
+       "id": "H9-2",
+       "where": "Copy actions",
+       "finding": "When both clipboard paths failed the toast only said Copy failed, with no next step.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "The failure toast now reads Copy failed. Select the text and copy it manually."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "id": "help",
+     "name": "Help and documentation",
+     "verdict": "The browser explains itself on every page, the Canvas guide matches its controls, and this evaluation is published beside the system it reviews.",
+     "findings": [
+      {
+       "id": "H10-1",
+       "where": "Sidebar help",
+       "finding": "Nothing on the site explained the browser's own affordances: that examples are live, what Code and Copy markup do, what the preference selects change, or the Canvas shortcuts.",
+       "severity": 2,
+       "status": "Fixed",
+       "fix": "A How to use this browser disclosure in the sidebar lists those four points and the filter shortcuts on every page."
+      },
+      {
+       "id": "H10-2",
+       "where": "Canvas guide",
+       "finding": "The Canvas guide named Delete and Escape but did not mention undo, the saved indicator or persistence details.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "The guide now covers Undo (button or Ctrl/Cmd Z), reversibility of Clear, the Saved in this browser indicator and the page-tree persistence."
+      },
+      {
+       "id": "H10-3",
+       "where": "Documentation",
+       "finding": "There was no published usability evaluation of the documentation browser itself.",
+       "severity": 1,
+       "status": "Fixed",
+       "fix": "This Heuristic evaluation page records the evaluation and its fixes; the build mirrors it into _core/docs/heuristic.md."
+      }
+     ]
+    }
+   ],
+   "visual": [
+    {
+     "id": "V-1",
+     "where": "Page layout grid and content width",
+     "finding": "Content column 1,008px at 1280 with prose at 944px and no reading measure; sidebars and content shared one grid with no responsive breakpoint for reading width.",
+     "severity": 2,
+     "status": "Fixed",
+     "fix": "Content stays capped at 72rem, prose at the 68ch token, and gutters resolve to 32px desktop and 16px mobile; tables still scroll inside their frames."
+    },
+    {
+     "id": "V-2",
+     "where": "Header",
+     "finding": "The 56px header grew to 141px at 390 and 229px at 320 as the four preference selects wrapped, and stayed sticky at 229px (25% of a 320×900 viewport).",
+     "severity": 2,
+     "status": "Fixed",
+     "fix": "Mobile spacing is tighter, the header becomes static under 900px, and its measured height feeds the sticky sidebar offset on desktop."
+    },
+    {
+     "id": "V-3",
+     "where": "Side navigation (desktop)",
+     "finding": "171 links in one scroll column with a faint active state, no group highlight and no scroll-to-current on deep links.",
+     "severity": 2,
+     "status": "Fixed",
+     "fix": "Active links carry an accent bar and strong text, the active group heading highlights, and the sidebar scrolls the current link into view."
+    },
+    {
+     "id": "V-4",
+     "where": "Section rhythm",
+     "finding": "Section headings changed size by page and had no divider or consistent scroll offset, so sections ran together on long pages.",
+     "severity": 2,
+     "status": "Fixed",
+     "fix": "Page-level h2s use one 22/30 scale with a hairline top border, 32px top margin and a scroll margin that clears the sticky header."
+    },
+    {
+     "id": "V-5",
+     "where": "Typography scale",
+     "finding": "Long-form documentation used 14px body and a 14px lead, compressing hierarchy between lead, body, caption and code.",
+     "severity": 1,
+     "status": "Fixed",
+     "fix": "Prose is 16/24, leads are 18/30, captions and table cells stay 10-14px, and headings use the 22/30 section scale; the scale stays on Atlas tokens."
+    },
+    {
+     "id": "V-6",
+     "where": "Code block styling",
+     "finding": "The code bar was plain text summary plus a ghost button, with no panel language label, hover state or copied feedback; quick-start and palette JSON had no copy control.",
+     "severity": 2,
+     "status": "Fixed",
+     "fix": "Code bars show an HTML label, a hover and focus summary, and a Copied button state; Quick start and palette JSON gain copy buttons."
+    },
+    {
+     "id": "V-7",
+     "where": "Example preview framing",
+     "finding": "Examples were tight together with identical framing for preview and code bar and no punctuation between the title and frame.",
+     "severity": 1,
+     "status": "Fixed",
+     "fix": "Examples gain 32px separation, the preview keeps 24px padding (16px on phones), and the code bar reads as a distinct footer to the frame."
+    },
+    {
+     "id": "V-8",
+     "where": "Mobile behaviour",
+     "finding": "Under 900px the sidebar became a static 5,554px block of 171 links above the page: main content began at y 5,695px at 390 and y 5,783px at 320.",
+     "severity": 3,
+     "status": "Fixed",
+     "fix": "A Browse pages button collapses the panel by default under 900px, opens on tap or with /, and closes after choosing a page; content now starts at the top of the page at 320 and 390."
+    },
+    {
+     "id": "V-9",
+     "where": "Desktop side navigation density",
+     "finding": "With 13 guides, 8 foundations and 123 component pages the sidebar is long; groups had counts but no quick way to jump back to Guides from deep in the components.",
+     "severity": 1,
+     "status": "Fixed",
+     "fix": "The filter now also finds guides and foundations by name, the active group highlights, and / returns to the filter in one keystroke."
+    },
+    {
+     "id": "V-10",
+     "where": "Dark theme, Arabic RTL and reduced motion",
+     "finding": "Regression check across all pages in data-theme=dark, dir=rtl (lang=ar) and prefers-reduced-motion: reduce, plus 320px widths.",
+     "severity": 0,
+     "status": "Verified",
+     "fix": "No regression found: new shell styles use semantic tokens and logical properties; the progress bar is display:none under reduced motion; no sideways scroll at 320, 390, 768 or 1280."
+    }
+   ],
+   "proof": "Proven on 17 December 2026: node _core/build.mjs and node _core/build.mjs --check clean; node --check on _core/build.mjs, _core/kit.mjs, _core/smoke.mjs and _core/canvas-proof.mjs; node _core/smoke.mjs --harness green; 146 specification routes clean in chromium, firefox and webkit; node _core/smoke.mjs --widths clean across 146 routes × 7 widths (320 to 2560) with no sideways scroll and no control under 24px; node _core/canvas-proof.mjs green in all three engines; kit built as dist/atlas-design-1.38.0.zip; an additional pass loaded all 21 page routes (13 guides including Canvas and this report, and 8 foundations) in chromium, firefox and webkit, plus chromium at 320, 390, 768 and 1280 in dark theme, Arabic right-to-left and reduced motion, with no console error, no page error and no sideways scroll."
   }
  },
  "specs": [
@@ -39108,6 +39553,11 @@ window.ATLAS_DATA = {
    "version": "1.37.0",
    "date": "2026-12-17",
    "summary": "HTML element audit and CSS3 motion layer: the one missing element-component, output, is added as its own spec and stylesheet section; data joins the text examples, map and area join media, optgroup is named on select, and month and week inputs join text-field; a new HTML coverage page lists every living-standard element against the specs. A motion and interaction layer adds entrance, stagger, enter and scroll-reveal utilities, lift and press micro-interactions with registered custom properties, named view transitions, focus ring transitions and 300ms decelerate dialog and drawer openings, a container-query motion scope, and reduced-motion guards on every rule, all built only from the motion duration and easing tokens; the Motion page, browser support tiers and pack rules are updated."
+  },
+  {
+   "version": "1.38.0",
+   "date": "2026-12-17",
+   "summary": "Heuristic evaluation of the documentation browser: a new Heuristic evaluation guide page and docs mirror record a Nielsen evaluation across the 10 heuristics and visual design, with every finding, severity, fix and the two left open. Fixes across the site: the skip link no longer breaks the route; the sidebar filter searches guides, foundations and hyphenated component names with a live count, clear action and empty-state help; '/' focuses the filter and Esc clears; active nav carries an accent bar, group highlight and scrolls into view; long pages get an On this page list; route changes show a reduced-motion-safe progress bar; copy buttons confirm with Copied and palette edits validate with field errors and Undo; the Canvas gains a 40-step undo stack (Ctrl or Cmd Z), a saved indicator and keyboard hints; all pages share a consistent overline, section scale and 68ch reading measure with 16px prose; the Overview gains a proper hero with six-up stats; code bars and example framing are polished; the Primitive colours Beta tag overlap and scale grid wrap are fixed; and screens under 900px get a collapsible Browse pages sidebar with a static header. No new dependency and no token change."
   }
  ],
  "colorPalettes": {

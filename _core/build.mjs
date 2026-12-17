@@ -1268,6 +1268,25 @@ const linkCheck = (where, name) => { if (name && !specNames.has(name)) fail(`_co
 for (const tree of G.decisions || []) for (const step of tree.steps || []) linkCheck(`decision "${tree.id}"`, step.spec);
 for (const pair of G.codeDoDont || []) linkCheck(`do and don't "${pair.title}"`, pair.spec);
 for (const g of (G.html && G.html.groups) || []) for (const r of g.rows || []) for (const n of r.specs || []) linkCheck(`html coverage "${g.title}"`, n);
+{
+  const H = G.heuristics || {};
+  if (!H.intro) fail('_core/atlas.data.js guides.heuristics: intro is missing.');
+  const seenIds = new Set();
+  const checkFinding = (where, f) => {
+    if (!f.id || !f.where || !f.finding || !f.fix) fail(`_core/atlas.data.js guides.heuristics ${where}: every finding needs id, where, finding, severity, status and fix.`);
+    if (seenIds.has(f.id)) fail(`_core/atlas.data.js guides.heuristics: duplicate finding id ${f.id}.`);
+    seenIds.add(f.id);
+    if (!Number.isInteger(f.severity) || f.severity < 0 || f.severity > 4) fail(`_core/atlas.data.js guides.heuristics ${f.id}: severity must be an integer 0 to 4.`);
+    if (!['Fixed', 'Left', 'Verified'].includes(f.status)) fail(`_core/atlas.data.js guides.heuristics ${f.id}: status must be Fixed, Left or Verified.`);
+  };
+  for (const h of H.heuristics || []) {
+    if (!h.name || !h.verdict) fail(`_core/atlas.data.js guides.heuristics: every heuristic needs a name and a verdict (${h.n ?? '?'}).`);
+    for (const f of h.findings || []) checkFinding(h.name, f);
+  }
+  for (const f of H.visual || []) checkFinding('visual design', f);
+  if (!H.proof) fail('_core/atlas.data.js guides.heuristics: proof is missing.');
+  warnings.push(`heuristic evaluation findings checked: ${seenIds.size}`);
+}
 const classCheck = (where, html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const k of m[1].split(/\s+/)) if (/^atlas-/.test(k) && !classes.has(k) && !jsClasses.has(k)) fail(`_core/atlas.data.js guides ${where}: class ${k} is not defined in _core/atlas.css.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) classCheck(`decision "${tree.id}"`, step.code);
 for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) for (const e of pg.examples || []) classCheck(`page "${pg.id}" example "${e.title}"`, e.html);
@@ -1990,6 +2009,32 @@ ${H.groups.map((g) => `### ${g.title}
 ${g.rows.map((r) => `| ${String(r.elements).split(', ').map((e) => `\`${e}\``).join(' ')} | ${cell(r.coverage)} | ${(r.specs || []).map((s) => `\`${s}\``).join(', ') || 'None'} | ${cell(r.note || '')} |`).join('\n')}`).join('\n\n')}`;
   };
 
+  S.heuristic = () => {
+    const H = G.heuristics || { intro: '', heuristics: [], visual: [], proof: '' };
+    const all = [...H.heuristics.flatMap((h) => h.findings || []), ...(H.visual || [])];
+    const count = (st) => all.filter((f) => f.status === st).length;
+    const head = '| Id | Where | Finding | Severity | Status | Fix or reason |\n|---|---|---|---|---|---|';
+    const rows = (list) => (list || []).map((f) => `| \`${f.id}\` | ${cell(f.where)} | ${cell(f.finding)} | ${f.severity} | ${f.status} | ${cell(f.fix)} |`).join('\n');
+    return `${H.intro}
+
+**${all.length} findings: ${count('Fixed')} fixed, ${count('Left')} left open, ${count('Verified')} verified with no change.** Severity runs 0 (none) to 4 (catastrophic).
+
+${H.heuristics.map((h) => `### ${h.n}. ${h.name}
+
+${h.verdict}
+
+${(h.findings || []).length ? `${head}\n${rows(h.findings)}` : 'No findings.'}`).join('\n\n')}
+
+### Visual design review
+
+${head}
+${rows(H.visual)}
+
+### Proof
+
+${H.proof}`;
+  };
+
   S.components = (L) => {
     const list = (a) => (a && a.length ? a.map((x) => `\`${cell(x)}\``).join(', ') : '');
     const block = (s) => {
@@ -2213,6 +2258,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
+    ['heuristic', 'Heuristic evaluation', 'A Nielsen heuristic evaluation of the documentation browser: every finding, its severity, what was fixed in 1.38.0 and what was left open with the reason.', [sec('heuristic')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');

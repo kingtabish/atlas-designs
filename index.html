@@ -20,8 +20,8 @@
   .ds-brand small { color: var(--atlas-color-text-on-nav-muted); font-size: var(--atlas-font-size-10); }
   .ds-prefs { display: flex; flex-wrap: wrap; gap: var(--atlas-space-3); }
   .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-space-2); font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-on-nav-muted); }
-  .ds-shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: calc(100vh - 4rem); }
-  .ds-side { border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-space-4); position: sticky; top: 3.75rem; align-self: start; max-height: calc(100vh - 3.75rem); overflow: auto; }
+  .ds-shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: calc(100vh - var(--ds-top-h)); }
+  .ds-side { border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-space-4); position: sticky; top: var(--ds-top-h); align-self: start; max-height: calc(100vh - var(--ds-top-h)); overflow: auto; }
   .ds-side h2 { margin: var(--atlas-space-5) 0 var(--atlas-space-1); font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
   .ds-side ul { list-style: none; margin: 0; padding: 0; }
   .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-font-size-14); }
@@ -62,7 +62,7 @@
      carries .atlas-button is a button and is left alone, which is why an anchor button and a real button
      measure the same height in a preview. */
   :where(.ds-main) :where(.atlas-cluster a:not(.atlas-button)) { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
-  .ds-lead { color: var(--atlas-color-text-secondary); max-width: 48rem; margin: 0 0 var(--atlas-space-6); }
+  .ds-lead { color: var(--atlas-color-text-secondary); max-inline-size: var(--atlas-size-68ch); font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-30); margin: 0 0 var(--atlas-space-6); }
   /* Restore the original heading size when a preview copy is demoted to keep one h1 per page.
      Inside atlas.base so component classes in atlas.components still win. */
   @layer atlas.base {
@@ -73,16 +73,17 @@
     :where(.ds-preview) :where([data-ds-h="5"]) { font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
     :where(.ds-preview) :where([data-ds-h="6"]) { font-size: var(--atlas-font-size-14); line-height: var(--atlas-leading-22); letter-spacing: var(--atlas-tracking-0-02); }
   }
-  .ds-main h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
-  .ds-main h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }
+  .ds-main > h2 { margin: var(--atlas-space-10) 0 var(--atlas-space-3); }
+  .ds-main > h3 { margin: var(--atlas-space-6) 0 var(--atlas-space-2); }
   .ds-sw { display: inline-block; inline-size: 2.25rem; block-size: 1.5rem; border-radius: var(--atlas-radius-xs); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); vertical-align: middle; }
   .ds-pair { display: inline-flex; gap: var(--atlas-space-1); }
   .ds-pair > span { display: inline-flex; }
   code.ds-tok { cursor: copy; }
-  .ds-scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--atlas-space-2); }
+  .ds-scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: var(--atlas-space-2); }
   .ds-chip { border-radius: var(--atlas-radius-md); overflow: hidden; border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); }
   .ds-chip div { block-size: 3rem; }
-  .ds-chip p { margin: 0; padding: var(--atlas-space-1) var(--atlas-space-2); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-secondary); }
+  .ds-chip p { margin: 0; padding: var(--atlas-space-1) var(--atlas-space-2); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-secondary); display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--atlas-space-1); }
+  .ds-chip-value { flex-basis: 100%; color: var(--atlas-color-text-tertiary); }
   .ds-bar { block-size: var(--atlas-space-3); background: var(--atlas-color-action-primary-bg); border-radius: var(--atlas-radius-xs); }
   .ds-box { inline-size: 4rem; block-size: 4rem; background: var(--atlas-color-bg-brand-subtle); border: var(--atlas-border-width-medium) solid var(--atlas-color-border-brand); }
   .ds-elev { block-size: 4rem; border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
@@ -95,7 +96,7 @@
   .ds-codebar details { flex: 1; min-width: 0; }
   .ds-codebar summary { cursor: pointer; color: var(--atlas-color-text-link); font-size: var(--atlas-font-size-12); }
   .ds-codebar pre { margin: var(--atlas-space-2) 0 0; max-height: 24rem; overflow: auto; }
-  .ds-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--atlas-space-4); margin-block: var(--atlas-space-6); }
+  .ds-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--atlas-space-3); margin-block: var(--atlas-space-6); }
   .ds-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--atlas-space-3); }
   .ds-links a { display: block; text-decoration: none; color: inherit; }
   .ds-links a:hover .ds-card { border-color: var(--atlas-color-border-strong); }
@@ -103,7 +104,7 @@
   .ds-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--atlas-space-4); }
   .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-space-4); }
   .ds-main td, .ds-main th { vertical-align: top; }
-  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-font-size-12); opacity: 0; transition: opacity var(--atlas-motion-duration-200); pointer-events: none; }
+  .ds-toast { position: fixed; inset-block-end: var(--atlas-space-6); inset-inline-start: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--atlas-space-3); max-inline-size: min(30rem, calc(100vw - 2rem)); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); padding: var(--atlas-space-2) var(--atlas-space-4); border-radius: var(--atlas-radius-md); font-size: var(--atlas-font-size-12); text-align: start; opacity: 0; transition: opacity var(--atlas-motion-duration-200); pointer-events: none; }
   .ds-toast[data-show] { opacity: 1; }
   .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); overflow-wrap: anywhere; }
   .ds-flow > .ds-card { flex: 1 1 9rem; min-inline-size: 0; padding: var(--atlas-space-4); }
@@ -161,7 +162,7 @@
   .ds-cv-screen-wrap { position: relative; }
   .ds-cv-grid { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--cv-cols, 12), minmax(0, 1fr)); column-gap: 16px; padding-inline: var(--cv-margin, 24px); pointer-events: none; }
   .ds-cv-grid[hidden] { display: none; }
-  .ds-cv-col { background: var(--atlas-color-border-focus); opacity: 0.16; pointer-events: none; }
+  .ds-cv-col { background: var(--atlas-color-border-focus); opacity: 0.10; pointer-events: none; }
   #cv-blocks { box-sizing: border-box; min-block-size: 100%; padding: var(--atlas-space-4); }
   #cv-blocks .ds-cv-sel { outline: 2px solid var(--atlas-color-border-focus); outline-offset: 2px; }
   #cv-blocks [data-cv-container]:empty { min-block-size: 3.5rem; outline: 1px dashed var(--atlas-color-border-strong); outline-offset: -1px; border-radius: var(--atlas-radius-md); }
@@ -191,9 +192,83 @@
   @media (min-width: 1001px) { .ds-canvas-on .ds-cv-body { grid-template-columns: minmax(8rem, 10.5rem) minmax(0, 1fr) minmax(10rem, 12rem); } }
   .ds-cv-center, .ds-cv-side, .ds-cv-palette { min-inline-size: 0; }
   .ds-cv-vp { max-inline-size: 100%; }
+
+  /* ---- 1.38.0 usability and layout pass (heuristic evaluation) ---- */
+  :root { --ds-top-h: 3.5rem; }
+  .ds-progress { position: fixed; inset-block-start: 0; inset-inline: 0; block-size: 2px; z-index: var(--atlas-z-1300); background: var(--atlas-color-action-primary-bg); transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none; }
+  html[dir="rtl"] .ds-progress { transform-origin: right center; }
+  .ds-progress[data-run] { animation: ds-progress-run 480ms var(--atlas-easing-standard); }
+  @keyframes ds-progress-run { 0% { transform: scaleX(0.08); opacity: 0; } 35% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ds-progress { display: none; } }
+  .ds-main:focus, .ds-main [tabindex="-1"]:focus { outline: none; }
+  .ds-main > h2 { margin: var(--atlas-space-8) 0 var(--atlas-space-3); padding-block-start: var(--atlas-space-6); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); letter-spacing: var(--atlas-tracking-0); scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-space-4)); }
+  .ds-main > h3 { scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-space-4)); }
+  .ds-main > p, .ds-main > ol, .ds-main > ul { max-inline-size: var(--atlas-size-68ch); }
+  :where(.ds-main > p, .ds-main > ol > li, .ds-main > ul > li) { font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); }
+  .ds-hero { margin-block-end: var(--atlas-space-6); }
+  .ds-hero .ds-lead { margin-block-end: var(--atlas-space-5); }
+  .ds-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-3); margin-block-end: var(--atlas-space-4); }
+  .ds-hero-note { margin: 0; color: var(--atlas-color-text-secondary); max-inline-size: var(--atlas-size-68ch); }
+  .ds-hero .ds-stats { margin-block: var(--atlas-space-6) var(--atlas-space-4); }
+  .ds-stats .atlas-stat { min-inline-size: 0; }
+  @media (max-width: 1100px) { .ds-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .ds-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ds-side a { border-inline-start: 3px solid transparent; }
+  .ds-side a[aria-current="page"] { border-inline-start-color: var(--atlas-color-action-primary-bg); color: var(--atlas-color-text-primary); }
+  .ds-side h2[data-current="true"] { color: var(--atlas-color-text-primary); }
+  .ds-nav-toggle { display: none; }
+  .ds-filter-status { margin: var(--atlas-space-1) 0 0; min-block-size: 1.1em; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-tertiary); }
+  .ds-filter-status:empty { display: none; }
+  .ds-filter-hint { margin: var(--atlas-space-1) 0 var(--atlas-space-2); font-size: var(--atlas-font-size-10); color: var(--atlas-color-text-tertiary); }
+  .ds-linkbtn { border: 0; background: none; padding: 0; color: var(--atlas-color-text-link); font: inherit; text-decoration: underline; cursor: pointer; }
+  .ds-linkbtn:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-empty { padding: var(--atlas-space-2) 0; }
+  .ds-empty p { margin: 0; }
+  .ds-help { margin-block-start: var(--atlas-space-4); padding-block-start: var(--atlas-space-3); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-secondary); }
+  .ds-help summary { cursor: pointer; color: var(--atlas-color-text-link); }
+  .ds-help summary:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-help ul { margin: var(--atlas-space-2) 0 0; padding-inline-start: var(--atlas-space-4); display: grid; gap: var(--atlas-space-1); list-style: disc; }
+  .ds-help li { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
+  .ds-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--atlas-space-2) var(--atlas-space-4); margin: 0 0 var(--atlas-space-6); padding: var(--atlas-space-3) var(--atlas-space-4); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
+  .ds-toc-label { font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
+  .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--atlas-space-1) var(--atlas-space-4); margin: 0; padding: 0; list-style: none; }
+  .ds-toc-link { min-inline-size: var(--atlas-size-24); display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); border: 0; background: none; padding: 0; font: inherit; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-link); cursor: pointer; text-align: start; }
+  .ds-toc-link:hover { color: var(--atlas-color-text-link-hover); text-decoration: underline; }
+  .ds-toast-action { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; pointer-events: auto; }
+  .ds-example { margin: 0 0 var(--atlas-space-8); }
+  .ds-codebar summary { padding: var(--atlas-space-1) 0; }
+  .ds-codebar details summary:hover { color: var(--atlas-color-text-link-hover); }
+  .ds-code-lang { font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
+  .ds-codeblock { position: relative; margin-block: var(--atlas-space-4); }
+  .ds-codeblock pre { margin-block: 0; }
+  .ds-codeblock-copy { position: absolute; inset-block-start: var(--atlas-space-2); inset-inline-end: var(--atlas-space-2); }
+  .ds-main .ds-codeblock .atlas-code { padding-inline-end: var(--atlas-space-16); }
+  .atlas-button[data-copied] { border-color: var(--atlas-color-status-success-border); }
+  .ds-cv-group[data-end] { margin-inline-start: auto; align-items: center; }
+  .ds-cv-saved { font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-tertiary); }
+  .ds-cv-saved[data-saved] { color: var(--atlas-color-status-success-text); }
+  .ds-cv-guide h2 { margin: var(--atlas-space-8) 0 var(--atlas-space-2); padding: 0; border: 0; font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); }
+  .ds-cv-guide p, .ds-cv-guide ul { max-inline-size: var(--atlas-size-68ch); }
+  .ds-summary-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2); margin: 0 0 var(--atlas-space-4); }
+  @media (max-width: 900px) {
+    .ds-top { position: static; }
+    .ds-side { padding: var(--atlas-space-3) var(--atlas-space-4); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
+    .ds-nav-toggle { display: inline-flex; inline-size: 100%; justify-content: center; }
+    .ds-nav-panel { display: none; margin-block-start: var(--atlas-space-3); }
+    .ds-side[data-open] .ds-nav-panel { display: block; }
+    .ds-main { padding: var(--atlas-space-5) var(--atlas-space-4) var(--atlas-space-12); }
+    .ds-main > h2, .ds-main > h3 { scroll-margin-block-start: var(--atlas-space-4); }
+  }
+  @media (max-width: 640px) {
+    .ds-top-inner { padding: var(--atlas-space-2) var(--atlas-space-4); gap: var(--atlas-space-2) var(--atlas-space-3); }
+    .ds-prefs { gap: var(--atlas-space-2) var(--atlas-space-3); }
+    .ds-prefs label { gap: var(--atlas-space-1); font-size: var(--atlas-font-size-10); }
+    .ds-preview { padding: var(--atlas-space-4); }
+  }
 </style>
 </head>
 <body>
+<div class="ds-progress" id="ds-progress" aria-hidden="true"></div>
 <a class="atlas-skip-link" href="#ds-main">Skip to main content</a>
 <header class="ds-top">
   <div class="ds-top-inner">
@@ -209,9 +284,24 @@
 </header>
 <div class="ds-shell">
   <nav class="ds-side" aria-label="Design system">
-    <label class="atlas-sr-only" for="ds-filter">Filter</label>
-    <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Filter components" autocomplete="off">
-    <div id="ds-nav"></div>
+    <button type="button" class="atlas-button ds-nav-toggle" data-variant="secondary" id="ds-nav-toggle" aria-expanded="false" aria-controls="ds-nav-panel">Browse pages</button>
+    <div class="ds-nav-panel" id="ds-nav-panel">
+      <label class="atlas-sr-only" for="ds-filter">Filter pages and components</label>
+      <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Filter pages and components" autocomplete="off" aria-controls="ds-nav">
+      <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
+      <button type="button" class="ds-linkbtn" id="ds-filter-clear" data-clear-filter hidden>Clear filter</button>
+      <p class="ds-filter-hint" aria-hidden="true"><kbd class="atlas-kbd">/</kbd> to filter, <kbd class="atlas-kbd">Esc</kbd> to clear</p>
+      <div id="ds-nav"></div>
+      <details class="ds-help">
+        <summary>How to use this browser</summary>
+        <ul>
+          <li>Every component page shows live examples; open <strong>Code</strong> under an example to read or copy its markup, or use <strong>Copy markup</strong>.</li>
+          <li>The top bar switches theme, density, brand and language; Arabic previews right to left and density rescales controls.</li>
+          <li>Press <kbd class="atlas-kbd">/</kbd> to filter pages and components, and <kbd class="atlas-kbd">Esc</kbd> to clear the filter.</li>
+          <li>The <a href="#canvas">Canvas</a> builds a page from Atlas blocks and exports clean markup; Delete removes a block, Esc clears the selection and Ctrl or &#8984; Z undoes.</li>
+        </ul>
+      </details>
+    </div>
   </nav>
   <main class="ds-main" id="ds-main" tabindex="-1"></main>
 </div>
@@ -251,12 +341,42 @@
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
   const PAGES = [...G.pages.guides, ...G.pages.foundations];
-  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; return `<h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p>`; };
-  const stoast = (msg) => { const el = document.getElementById('ds-toast'); el.textContent = msg; el.setAttribute('data-show', ''); clearTimeout(stoast.t); stoast.t = setTimeout(() => el.removeAttribute('data-show'), 1600); };
-  const copy = async (text) => { try { await navigator.clipboard.writeText(text); stoast('Copied'); } catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); stoast('Copied'); } catch (_) { stoast('Copy failed'); } ta.remove(); } };
+  const head = (id, extra) => { const pg = PAGES.find((x) => x.id === id) || { title: id, lead: '' }; const isFound = (G.pages.foundations || []).some((x) => x.id === id); const kind = isFound ? 'Foundation' : id === 'heuristic' ? 'Report' : 'Guide'; return `<p class="atlas-type-overline atlas-color-tertiary">${kind}</p><h1>${esc(pg.title)}</h1><p class="ds-lead">${extra ? esc(extra) + ' ' : ''}${md(pg.lead)}</p>`; };
+  const stoast = (msg, action) => {
+    const el = document.getElementById('ds-toast');
+    el.replaceChildren(document.createTextNode(msg));
+    if (action && action.label && typeof action.fn === 'function') {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ds-toast-action'; b.textContent = action.label;
+      b.addEventListener('click', () => { el.removeAttribute('data-show'); clearTimeout(stoast.t); action.fn(); });
+      el.appendChild(b);
+    }
+    el.setAttribute('data-show', '');
+    clearTimeout(stoast.t);
+    stoast.t = setTimeout(() => el.removeAttribute('data-show'), action ? 5000 : 1800);
+  };
+  const flash = (btn, label) => {
+    if (!btn || !btn.tagName || !/^(BUTTON|A)$/.test(btn.tagName)) return;
+    if (btn.dataset.flashLabel === undefined) btn.dataset.flashLabel = btn.textContent;
+    btn.textContent = label; btn.setAttribute('data-copied', '');
+    clearTimeout(btn._flash);
+    btn._flash = setTimeout(() => { btn.textContent = btn.dataset.flashLabel; btn.removeAttribute('data-copied'); }, 1500);
+  };
+  const copy = async (text, btn) => {
+    const done = () => { stoast('Copied to clipboard'); flash(btn, 'Copied'); };
+    try { await navigator.clipboard.writeText(text); done(); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (_) { stoast('Copy failed. Select the text and copy it manually.'); }
+      ta.remove();
+    }
+  };
 
   // ---------------------------------------------------------------- preferences
   const html = document.documentElement;
+  const topBar = document.querySelector('.ds-top');
+  const setTopH = () => { if (topBar) html.style.setProperty('--ds-top-h', topBar.offsetHeight + 'px'); };
+  if (topBar && window.ResizeObserver) new ResizeObserver(setTopH).observe(topBar);
+  setTopH();
   const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', lang: 'lang' };
   const brands = D.brands || ['default'];
   document.querySelector('[data-pref="brand"]').innerHTML = brands.map((b) => `<option>${esc(b)}</option>`).join('');
@@ -328,22 +448,42 @@
     const json = document.getElementById('ds-pal-json');
     if (json) json.textContent = JSON.stringify(Object.fromEntries(Object.entries(st).map(([id, p]) => [id, { name: p.name, color: { brand: Object.fromEntries(Object.entries(p.brand).map(([k, v]) => [k, { $value: v }])), ...(p.accent ? { accent: Object.fromEntries(Object.entries(p.accent).map(([k, v]) => [k, { $value: v }])) } : {}) } }])), null, 1);
   };
-  const palBuilderHtml = () => `<section class="atlas-stack" data-gap="4" aria-labelledby="ds-pal-title"><h2 class="atlas-type-h4" id="ds-pal-title">Add a brand palette</h2><p class="atlas-type-body-sm atlas-color-secondary">Name a brand, choose a primary colour for actions and a secondary colour for structure. Both ramps are generated on Brand's lightness ladder and kept in this browser as JSON; copy the JSON into <code>_custom/brands.json</code>, or run <code>node _core/brand.mjs add name --name "Name" --brand #rrggbb</code>, to keep it in the repo.</p><div class="atlas-grid" data-cols="4" data-gap="4"><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-name">Name</label><input class="atlas-text-field" id="ds-pal-name" placeholder="Acme"></div><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-brand">Primary colour</label><input class="atlas-text-field" id="ds-pal-brand" type="color" value="#0d7a5f"></div><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-accent">Secondary colour</label><input class="atlas-text-field" id="ds-pal-accent" type="color" value="#1e2f47"></div><div class="atlas-field"><span class="atlas-field__label"> </span><button type="button" class="atlas-button" data-variant="primary" id="ds-pal-add">Add palette</button></div></div><div id="ds-pal-list" class="atlas-stack" data-gap="2"></div><pre class="atlas-code" id="ds-pal-json" tabindex="0" role="region" aria-label="Your palettes as JSON"></pre></section>`;
+  const palBuilderHtml = () => `<section class="atlas-stack" data-gap="4" aria-labelledby="ds-pal-title"><h2 class="atlas-type-h4" id="ds-pal-title">Add a brand palette</h2><p class="atlas-type-body-sm atlas-color-secondary">Name a brand, choose a primary colour for actions and a secondary colour for structure. Both ramps are generated on Brand's lightness ladder and kept in this browser as JSON; copy the JSON into <code>_custom/brands.json</code>, or run <code>node _core/brand.mjs add name --name "Name" --brand #rrggbb</code>, to keep it in the repo.</p><form class="atlas-grid" id="ds-pal-form" data-cols="4" data-gap="4" novalidate><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-name">Name</label><input class="atlas-text-field" id="ds-pal-name" placeholder="Acme" autocomplete="off" aria-describedby="ds-pal-name-err"><p class="atlas-field__error" id="ds-pal-name-err" hidden>Enter a name for the palette.</p></div><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-brand">Primary colour</label><input class="atlas-text-field" id="ds-pal-brand" type="color" value="#0d7a5f"></div><div class="atlas-field"><label class="atlas-field__label" for="ds-pal-accent">Secondary colour</label><input class="atlas-text-field" id="ds-pal-accent" type="color" value="#1e2f47"></div><div class="atlas-field"><span class="atlas-field__label"> </span><button type="submit" class="atlas-button" data-variant="primary" id="ds-pal-add">Add palette</button></div></form><div id="ds-pal-list" class="atlas-stack" data-gap="2"></div><div class="ds-codeblock"><pre class="atlas-code" id="ds-pal-json" tabindex="0" role="region" aria-label="Your palettes as JSON"></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy JSON</button></div></section>`;
+  const palError = (on) => {
+    const el = document.getElementById('ds-pal-name-err'), inp = document.getElementById('ds-pal-name');
+    if (el) el.hidden = !on;
+    if (inp) { if (on) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  };
+  const palAdd = () => {
+    const nameEl = document.getElementById('ds-pal-name'); if (!nameEl) return;
+    const name = (nameEl.value || '').trim();
+    if (!name) { palError(true); nameEl.focus(); return; }
+    palError(false);
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32) || 'brand';
+    const st = palStore(), existed = !!st[id];
+    st[id] = { name, brand: ramp(document.getElementById('ds-pal-brand').value, 7), accent: ramp(document.getElementById('ds-pal-accent').value, 9) };
+    palSave(st); palRefresh(); nameEl.value = '';
+    stoast(existed ? `Updated palette “${name}”` : `Added palette “${name}”. Pick it under Brand.`);
+  };
+  document.addEventListener('submit', (e) => { if (e.target && e.target.id === 'ds-pal-form') { e.preventDefault(); palAdd(); } });
   document.addEventListener('click', (e) => {
     const t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
-    if (t.id === 'ds-pal-add') {
-      const nameEl = document.getElementById('ds-pal-name');
-      const name = (nameEl.value || '').trim();
-      if (!name) { nameEl.focus(); return; }
-      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32) || 'brand';
-      const st = palStore();
-      st[id] = { name, brand: ramp(document.getElementById('ds-pal-brand').value, 7), accent: ramp(document.getElementById('ds-pal-accent').value, 9) };
-      palSave(st); palRefresh();
-    } else if (t.dataset.palRemove) { const st = palStore(); delete st[t.dataset.palRemove]; palSave(st); if (document.documentElement.getAttribute('data-brand') === t.dataset.palRemove) { if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: 'default' }); else document.documentElement.setAttribute('data-brand', 'default'); } palRefresh(); }
-    else if (t.dataset.palUse) {
+    if (t.dataset.palRemove) {
+      const id = t.dataset.palRemove, st = palStore(), prev = st[id];
+      if (!prev) return;
+      const prevBrand = document.documentElement.getAttribute('data-brand') || 'default';
+      delete st[id]; palSave(st);
+      if (prevBrand === id) { if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: 'default' }); else document.documentElement.setAttribute('data-brand', 'default'); }
+      palRefresh();
+      stoast(`Removed palette “${prev.name || id}”`, { label: 'Undo', fn: () => {
+        const s = palStore(); s[id] = prev; palSave(s); palRefresh();
+        if (prevBrand === id) { if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: id }); else document.documentElement.setAttribute('data-brand', id); const sel = document.querySelector('[data-pref="brand"]'); if (sel) sel.value = id; }
+      } });
+    } else if (t.dataset.palUse) {
       if (window.Atlas && Atlas.prefs) Atlas.prefs.set({ brand: t.dataset.palUse }); else document.documentElement.setAttribute('data-brand', t.dataset.palUse);
       const sel = document.querySelector('[data-pref="brand"]'); if (sel) sel.value = t.dataset.palUse;
+      const st = palStore(); stoast(`Previewing “${(st[t.dataset.palUse] && st[t.dataset.palUse].name) || t.dataset.palUse}”`);
     }
   });
 
@@ -353,20 +493,65 @@
   const GUIDE = G.pages.guides.map((x) => [x.id, x.title]);
   const FOUND = G.pages.foundations.map((x) => [x.id, x.title]);
   const nav = document.getElementById('ds-nav');
+  const filterInput = document.getElementById('ds-filter');
+  const filterClear = document.getElementById('ds-filter-clear');
+  const filterStatus = document.getElementById('ds-filter-status');
+  const sideEl = document.querySelector('.ds-side');
+  const navToggle = document.getElementById('ds-nav-toggle');
+  let currentHref = '#overview';
+  const openNavPanel = () => { if (navToggle && sideEl && window.matchMedia('(max-width: 900px)').matches && sideEl.getAttribute('data-open') === null) { sideEl.setAttribute('data-open', ''); navToggle.setAttribute('aria-expanded', 'true'); } };
+  if (navToggle && sideEl) {
+    navToggle.addEventListener('click', () => {
+      const open = sideEl.getAttribute('data-open') === null;
+      if (open) sideEl.setAttribute('data-open', ''); else sideEl.removeAttribute('data-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   const navHtml = (q) => {
-    q = (q || '').toLowerCase();
-    const grp = (h, list) => `<h2>${h}</h2><ul>${list.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul>`;
-    let out = q ? '' : grp('Guides', GUIDE) + `<h2>Foundations</h2><ul>${FOUND.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul>`;
+    const raw = (q || '').trim();
+    const qq = raw.toLowerCase().replace(/-/g, ' ');
+    const has = (s) => !qq || String(s == null ? '' : s).toLowerCase().replace(/-/g, ' ').includes(qq);
+    const guideHits = GUIDE.filter(([id, l]) => has(id) || has(l));
+    const foundHits = FOUND.filter(([id, l]) => has(id) || has(l));
+    const grp = (h, list, count) => `<h2>${h}${count ? ` <span class="ds-count">${list.length}</span>` : ''}</h2><ul>${list.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul>`;
+    let out = '';
+    if (guideHits.length) out += grp('Guides', guideHits, raw);
+    if (foundHits.length) out += grp('Foundations', foundHits, raw);
     for (const [g, label] of D.groups) {
-      const list = S.filter((s) => s.group === g && (!q || s.name.includes(q) || (s.description || '').toLowerCase().includes(q)));
+      const list = S.filter((s) => s.group === g && (has(s.name) || (raw && has(s.description))));
       if (!list.length) continue;
       out += `<h2>${esc(label)} <span class="ds-count">${list.length}</span></h2><ul>${list.map((s) => `<li><a href="#c/${s.name}">${esc(title(s.name))}</a></li>`).join('')}</ul>`;
     }
-    nav.innerHTML = out || '<p class="atlas-type-body-sm atlas-color-secondary">No component matches.</p>';
-    markNav();
+    if (!out) out = `<div class="ds-empty"><p class="atlas-type-body-sm atlas-color-secondary">Nothing matches “${esc(raw)}”. Check the spelling, or <button type="button" class="ds-linkbtn" data-clear-filter>clear the filter</button> to see everything.</p></div>`;
+    nav.innerHTML = out;
+    const count = nav.querySelectorAll('a').length;
+    if (filterStatus) filterStatus.textContent = raw ? (count ? `${count} ${count === 1 ? 'match' : 'matches'} for “${raw}”` : `No matches for “${raw}”`) : '';
+    if (filterClear) filterClear.hidden = !raw;
+    markNav(currentHref);
   };
-  const markNav = () => { const cur = location.hash || '#overview'; nav.querySelectorAll('a').forEach((x) => (x.getAttribute('href') === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); };
-  document.getElementById('ds-filter').addEventListener('input', (e) => navHtml(e.target.value));
+  const markNav = (href) => {
+    const cur = href || currentHref;
+    let act = null;
+    nav.querySelectorAll('a').forEach((x) => { const on = x.getAttribute('href') === cur; if (on) { x.setAttribute('aria-current', 'page'); act = x; } else x.removeAttribute('aria-current'); });
+    nav.querySelectorAll('h2').forEach((h) => h.removeAttribute('data-current'));
+    if (act) {
+      const ul = act.closest('ul'), h2 = ul && ul.previousElementSibling;
+      if (h2 && h2.tagName === 'H2') h2.setAttribute('data-current', 'true');
+      if (sideEl && sideEl.scrollHeight > sideEl.clientHeight && window.matchMedia('(min-width: 901px)').matches) {
+        const sr = sideEl.getBoundingClientRect(), ar = act.getBoundingClientRect();
+        if (ar.top < sr.top + 8 || ar.bottom > sr.bottom - 8) sideEl.scrollTop += ar.top - sr.top - sr.height / 2;
+      }
+    }
+  };
+  filterInput.addEventListener('input', (e) => navHtml(e.target.value));
+  document.addEventListener('click', (e) => {
+    const cl = e.target.closest ? e.target.closest('[data-clear-filter]') : null;
+    if (!cl) return;
+    filterInput.value = ''; navHtml(''); filterInput.focus();
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a') && window.matchMedia('(max-width: 900px)').matches && sideEl && navToggle) { sideEl.removeAttribute('data-open'); navToggle.setAttribute('aria-expanded', 'false'); }
+  });
 
   // ---------------------------------------------------------------- pages
   const semColor = T.filter((t) => t.t === 'color' && t.l === 'semantic');
@@ -379,18 +564,24 @@
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
-    return `<h1>Atlas Design</h1><p class="ds-lead">Version ${esc(D.version)}. ${md(PAGES[0].lead)}</p>
-      <p><a class="atlas-button" data-variant="primary" href="_core/atlas.md" download="atlas-design-${esc(D.version)}.md">Download the pack</a>
-      <a class="atlas-button" data-variant="secondary" href="dist/atlas-design.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a>
-      <span class="atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads as <code>atlas-design-${esc(D.version)}.md</code>; the same file is kept as <code>_core/atlas-${esc(D.version)}.md</code> when you want to pin a release. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</span></p>
+    return `<header class="ds-hero">
+      <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
+      <h1>Atlas Design</h1>
+      <p class="ds-lead">${md(PAGES[0].lead)}</p>
+      <div class="ds-hero-actions">
+        <a class="atlas-button" data-variant="primary" href="_core/atlas.md" download="atlas-design-${esc(D.version)}.md">Download the pack</a>
+        <a class="atlas-button" data-variant="secondary" href="dist/atlas-design.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a>
+      </div>
       <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value">${v}</dd></dl>`).join('')}</div>
-      <p class="atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
+      <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads as <code>atlas-design-${esc(D.version)}.md</code>; the same file is kept as <code>_core/atlas-${esc(D.version)}.md</code> when you want to pin a release. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</p>
+      <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
+    </header>
       <h2 class="atlas-type-h3">Your first page in 30 minutes</h2>
       <ol>${G.start.map((x) => `<li><span class="atlas-type-h6">${esc(x.title)}.</span> ${md(x.text)}</li>`).join('')}</ol>
       <h2 class="atlas-type-h3">Quick start</h2>
-      <pre class="atlas-code" tabindex="0" role="region" aria-label="Quick start"><code dir="ltr">${esc(`<link rel="stylesheet" href="_core/atlas.css">
+      <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Quick start"><code dir="ltr">${esc(`<link rel="stylesheet" href="_core/atlas.css">
 <link rel="stylesheet" href="_custom/custom.css">
-<script src="_core/atlas.js"><\/script>`)}</code></pre>
+<script src="_core/atlas.js"><\/script>`)}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
       <h2 class="atlas-type-h3">Groups</h2>
       ${table(['Group', 'Components', 'Foundations', 'Templates'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; return `<tr><td><a href="#c/${S.find((s) => s.group === g).name}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td><td>${c('template')}</td></tr>`; }))}
       <h2 class="atlas-type-h3">JavaScript API</h2><p><code>window.Atlas</code>, set by <code>_core/atlas.js</code>.</p>
@@ -410,7 +601,7 @@
     const scales = [...new Set(prim.map((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '')))];
     const about = (s) => { if (s.startsWith('swatch-')) return `Chart swatch: ${cap(s.slice(7))}. Charts use the data visualisation tokens.`; return D.scaleDesc[s.split('-')[0]] || ''; };
     return `${head('scales')}` +
-      scales.map((s) => { const steps = prim.filter((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `<h2 class="atlas-type-h5">${esc(title(s))}</h2><p class="atlas-type-body-sm atlas-color-secondary">${esc(about(s))}</p><div class="ds-scale">${steps.map((t) => `<div class="ds-chip"><div style="background:var(${t.v})"></div><p><span data-copy="${esc(t.v)}" class="ds-tok">${esc(t.v.split('-').pop())}</span>${betaTag(t)}<br>${esc(mv(t, 'base')[0])}</p></div>`).join('')}</div>`; }).join('') + palBuilderHtml();
+      scales.map((s) => { const steps = prim.filter((t) => t.v.replace(/^--atlas-color-/, '').replace(/-\d+$/, '') === s); return `<h2 class="atlas-type-h5">${esc(title(s))}</h2><p class="atlas-type-body-sm atlas-color-secondary">${esc(about(s))}</p><div class="ds-scale">${steps.map((t) => `<div class="ds-chip"><div style="background:var(${t.v})"></div><p><span data-copy="${esc(t.v)}" class="ds-tok">${esc(t.v.split('-').pop())}</span>${betaTag(t)}<span class="ds-chip-value">${esc(mv(t, 'base')[0])}</span></p></div>`).join('')}</div>`; }).join('') + palBuilderHtml();
   };
   P.type = () => {
     const val = (v) => (mv(byVar[v] || { m: {} }, 'base')[0] || '');
@@ -544,6 +735,26 @@
       <h2 class="atlas-type-h4">Brands</h2><p>${md(B.brands)}</p><p>Brands now: ${brands.map((b) => `<code>${esc(b)}</code>`).join(' ')}</p>`;
   };
 
+  // ---------------------------------------------------------------- heuristic evaluation report
+  P.heuristic = () => {
+    const H = G.heuristics || { intro: '', heuristics: [], visual: [], proof: '' };
+    const all = [...H.heuristics.flatMap((h) => h.findings || []), ...(H.visual || [])];
+    const count = (st) => all.filter((f) => f.status === st).length;
+    const sevName = ['none', 'cosmetic', 'minor', 'major', 'catastrophic'];
+    const sev = (s) => `<span class="atlas-badge"${s >= 3 ? ' data-tone="danger"' : s === 2 ? ' data-tone="warning"' : s === 1 ? ' data-tone="info"' : ''}>${s} ${esc(sevName[s] || '')}</span>`;
+    const status = (st) => `<span class="atlas-badge"${st === 'Fixed' ? ' data-tone="success"' : st === 'Left' ? ' data-tone="warning"' : ' data-tone="info"'}>${esc(st)}</span>`;
+    const rows = (list, withId) => (list || []).map((f) => `<tr><td>${withId ? `<code>${esc(f.id)}</code><br>` : ''}<span class="atlas-type-caption atlas-color-tertiary">${esc(f.where)}</span></td><td>${md(f.finding)}</td><td>${sev(f.severity)}</td><td>${status(f.status)}</td><td>${md(f.fix)}</td></tr>`).join('');
+    const tableH = `<div class="atlas-table-wrap ds-scroll" role="region" aria-label="Findings" tabindex="0"><table class="atlas-table" data-size="sm"><thead><tr><th scope="col">Where</th><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Fix or reason</th></tr></thead><tbody>`;
+    return `${head('heuristic')}
+      <p class="ds-summary-line"><span class="atlas-badge" data-tone="info">${all.length} findings</span><span class="atlas-badge" data-tone="success">${count('Fixed')} fixed</span>${count('Left') ? `<span class="atlas-badge" data-tone="warning">${count('Left')} left open</span>` : ''}${count('Verified') ? `<span class="atlas-badge">${count('Verified')} verified</span>` : ''}</p>
+      <p>${md(H.intro)}</p>
+      ${H.heuristics.map((h) => `<h2 class="atlas-type-h3">${h.n}. ${esc(h.name)}</h2><p>${md(h.verdict || '')}</p>${(h.findings || []).length ? tableH + rows(h.findings, true) + '</tbody></table></div>' : '<p class="atlas-type-body-sm atlas-color-secondary">No findings.</p>'}`).join('')}
+      <h2 class="atlas-type-h3">Visual design review</h2>
+      <p>Layout, header, side navigation, content width, section rhythm, type scale, code panels, example previews and mobile behaviour, measured at 1280, 768, 390 and 320.</p>
+      ${tableH}${rows(H.visual, false)}</tbody></table></div>
+      <h2 class="atlas-type-h3">Proof</h2><p>${md(H.proof || '')}</p>`;
+  };
+
   // ---------------------------------------------------------------- canvas
   // The Canvas builds a page from Atlas markup. Blocks live in one tree kept in localStorage; the
   // stage renders real Atlas markup from that tree, and the code panel is written from the same tree,
@@ -574,6 +785,7 @@
   const CV_JS_ONLY = ['atlas-no-anchor', 'atlas-field-control', 'atlas-field-part', 'atlas-option', 'atlas-control', 'atlas-combobox', 'atlas-combobox-list', 'atlas-date-picker', 'atlas-date-title', 'atlas-country-select', 'atlas-passkey-button', 'atlas-dialog-title', 'atlas-alert-desc', 'atlas-menu-trigger', 'atlas-tab', 'atlas-tabpanel', 'atlas-data-grid-caption', 'atlas-data-grid', 'atlas-cal', 'atlas-calendar__blank', 'atlas-time-list', 'atlas-tag-suggest', 'atlas-tag-error', 'atlas-fab-tip', 'atlas-hover-card-title', 'atlas-command-palette-list', 'atlas-command-palette__status', 'atlas-command', 'atlas-command-group', 'atlas-toc-h', 'atlas-toc-title', 'atlas-nav-rail-tip', 'atlas-pane', 'atlas-tl-opt', 'atlas-tl-hint', 'atlas-ie', 'atlas-ie-hint', 'atlas-ie-error', 'atlas-range-thumb', 'atlas-color-hex', 'atlas-color-err', 'atlas-mask-hint', 'atlas-mask-error', 'atlas-lightbox__status', 'atlas-lightbox-caption', 'atlas-tour__content', 'atlas-tour-title', 'atlas-tour-body', 'atlas-region', 'atlas-country-select-input', 'atlas-country-select-list', 'atlas-amount__digits', 'atlas-amount__note', 'atlas-amount__toggle-label', 'atlas-duration-error'];
 
   let CV = null;        // { device, seq, root: [block] }
+  let cvUndo = [];      // undo stack of { root, sel } snapshots
   let cvSel = null;     // selected block id
   let cvDrag = null;    // the drag in progress, if any
   let cvClassSet = null; // Set of atlas classes that exist in the stylesheet and script
@@ -602,7 +814,14 @@
     } catch (e) { /* unreadable storage: start fresh */ }
     cvFresh();
   }
-  function cvSave() { try { localStorage.setItem(CV_KEY, JSON.stringify(CV)); } catch (e) { /* storage blocked: the canvas still works for this visit */ } }
+  function cvSave() {
+    try { localStorage.setItem(CV_KEY, JSON.stringify(CV)); } catch (e) { /* storage blocked: the canvas still works for this visit */ }
+    const el = document.getElementById('cv-saved');
+    if (el) { el.setAttribute('data-saved', ''); clearTimeout(cvSave.t); cvSave.t = setTimeout(() => el.removeAttribute('data-saved'), 900); }
+  }
+  function cvPushUndo() { if (!CV) return; cvUndo.push({ root: JSON.stringify(CV.root), sel: cvSel }); if (cvUndo.length > 40) cvUndo.shift(); cvUpdateUndo(); }
+  function cvUpdateUndo() { const b = document.getElementById('cv-undo'); if (b) b.disabled = !cvUndo.length; }
+  function cvUndoLast() { if (!CV || !cvUndo.length) return; const s = cvUndo.pop(); try { CV.root = JSON.parse(s.root); } catch (e) { return; } cvSel = s.sel; cvRender(); cvUpdateUndo(); }
 
   // ---- clean markup at ingest: examples carry preview-only styles and docs scaffolding, never exported
   function cvClean(root) {
@@ -741,6 +960,7 @@
     cvRenderDevice();
     cvUpdateCode();
     cvSave();
+    cvUpdateUndo();
   }
   function cvApplySel() {
     const blocks = document.getElementById('cv-blocks'); if (!blocks) return;
@@ -819,11 +1039,13 @@
     if (!CV) return;
     const hit = cvSel ? cvFind(cvSel) : null; if (!hit) return;
     const b = hit.block;
-    if (act === 'up' && hit.index > 0) { hit.list.splice(hit.index, 1); hit.list.splice(hit.index - 1, 0, b); }
-    else if (act === 'down' && hit.index < hit.list.length - 1) { hit.list.splice(hit.index, 1); hit.list.splice(hit.index + 1, 0, b); }
+    const can = (act === 'up' && hit.index > 0) || (act === 'down' && hit.index < hit.list.length - 1) || act === 'dup' || act === 'del';
+    if (!can) return;
+    cvPushUndo();
+    if (act === 'up') { hit.list.splice(hit.index, 1); hit.list.splice(hit.index - 1, 0, b); }
+    else if (act === 'down') { hit.list.splice(hit.index, 1); hit.list.splice(hit.index + 1, 0, b); }
     else if (act === 'dup') { const c = cvClone(b); hit.list.splice(hit.index + 1, 0, c); cvSel = c.id; }
     else if (act === 'del') { hit.list.splice(hit.index, 1); cvSel = null; }
-    else return;
     cvRender();
   }
 
@@ -1076,6 +1298,7 @@
       else dest = CV.root;
     }
     const idx = target ? Math.max(0, Math.min(target.index, dest.length)) : dest.length;
+    cvPushUndo();
     dest.splice(idx, 0, blk);
     cvSel = blk.id;
     cvRender();
@@ -1087,6 +1310,7 @@
     if (contHit && (t.contId === d.id || cvContains(hit.block, t.contId))) return;
     const dest = contHit ? contHit.block.kids : CV.root;
     const same = hit.list === dest;
+    cvPushUndo();
     let idx = t.index;
     hit.list.splice(hit.index, 1);
     if (same && hit.index < idx) idx -= 1;
@@ -1110,6 +1334,7 @@
     const ex = (sp.examples || [])[Number(exSel ? exSel.value : 0) || 0]; if (!ex) return;
     const blocks = cvParseHtml(ex.html);
     if (!blocks.length) return;
+    cvPushUndo();
     CV.root = blocks; cvSel = null;
     cvRender();
   }
@@ -1133,6 +1358,7 @@
 
   function mountCanvas() {
     const app = document.getElementById('cv-app'); if (!app) return;
+    cvUndo = [];
     if (!CV) cvLoad();
     const tplSel = document.getElementById('cv-tpl');
     if (tplSel && !tplSel.options.length) {
@@ -1199,9 +1425,10 @@
     if (t.closest('#cv-grid-btn')) { CV.grid = !CV.grid; cvRenderGrid(); cvSave(); return; }
     const act = t.closest('[data-cv-act]');
     if (act) { cvAct(act.getAttribute('data-cv-act')); return; }
-    if (t.closest('#cv-clear')) { CV.root = [cvFreshStack()]; cvSel = null; cvRender(); return; }
+    if (t.closest('#cv-undo')) { cvUndoLast(); return; }
+    if (t.closest('#cv-clear')) { cvPushUndo(); CV.root = [cvFreshStack()]; cvSel = null; cvRender(); stoast('Page cleared', { label: 'Undo', fn: cvUndoLast }); return; }
     if (t.closest('#cv-code-btn')) { cvToggleCode(); return; }
-    if (t.closest('#cv-copy')) { copy(cvFullPage()); return; }
+    if (t.closest('#cv-copy')) { copy(cvFullPage(), t.closest('#cv-copy')); return; }
     if (t.closest('#cv-download')) { cvDownload(); return; }
     if (t.closest('#cv-tpl-load')) { cvLoadTemplate(); return; }
   });
@@ -1214,6 +1441,7 @@
       const hit = cvSel ? cvFind(cvSel) : null;
       if (hit && hit.block.k === 'layout') {
         const v = t.value;
+        cvPushUndo();
         hit.block.attrs = hit.block.attrs || {};
         if (v === '') delete hit.block.attrs[attr]; else hit.block.attrs[attr] = v;
         cvRender();
@@ -1222,6 +1450,7 @@
   });
   document.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'cv-search' && document.getElementById('cv-app')) cvRenderPalette(e.target.value);
+    if (e.target && e.target.id === 'ds-pal-name') palError(false);
   });
   document.addEventListener('submit', (e) => {
     if (e.target && e.target.closest && e.target.closest('#cv-blocks')) e.preventDefault();
@@ -1230,6 +1459,7 @@
     if (!document.getElementById('cv-app') || !CV) return;
     const t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')) return;
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); cvUndoLast(); return; }
     if (e.key === 'Escape') { if (cvSel) { e.preventDefault(); cvSelect(null); } return; }
     if (e.key === 'Delete' || e.key === 'Backspace') { if (cvSel) { e.preventDefault(); cvAct('del'); } }
   });
@@ -1250,9 +1480,11 @@
           <select class="atlas-select" data-size="sm" id="cv-tpl-example"></select>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-tpl-load">Load template</button>
         </div>
-        <div class="ds-cv-group">
-          <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-clear">Clear</button>
+        <div class="ds-cv-group" data-end>
+          <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-undo" aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last change (Ctrl or &#8984; Z)" disabled>Undo</button>
+          <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-clear" title="Reset to one empty Stack; Undo brings the page back">Clear</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-code-btn" aria-expanded="false" aria-controls="cv-code-panel">Code</button>
+          <span class="ds-cv-saved" id="cv-saved" aria-hidden="true">Saved in this browser</span>
         </div>
       </div>
       <div class="ds-cv-code" id="cv-code-panel" hidden>
@@ -1305,7 +1537,7 @@
           <li>Add from the palette: click a block to add it (inside the selected container, or at the end of the page), or drag it onto the stage. The search box filters by name.</li>
           <li>Stack, Cluster, Grid, Box, Card and Section take children. Drag a block over one and a drop line shows where it lands; drag between two blocks to reorder, or onto the empty stage to move the block to the top level.</li>
           <li>The outline lists the page tree; click a row to select that block, or drag the row to move it. A selected layout block shows its Gap, Columns, Padding, Surface, Justify, Align and Variant controls, plus Move up, Move down, Duplicate and Delete.</li>
-          <li>Delete removes the selected block; Escape clears the selection.</li>
+          <li>Delete removes the selected block, Escape clears the selection, and Undo (the toolbar button or Ctrl or &#8984; Z) restores the last change; Clear can be undone too, and the toolbar reads “Saved in this browser” as you edit.</li>
           <li>Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples, English or Arabic. Clear resets the page to one empty Stack.</li>
           <li>The device buttons switch between Desktop 1280px, Tablet 768px and Mobile 390px. The page tree and the device stay in this browser, so a reload brings the canvas back.</li>
           <li>Grid lines overlays the device frame with the layout grid: 12 columns on Desktop, 8 on Tablet and 4 on Mobile, with 16px gutters and 16px page margins on mobile or 24px otherwise. It is a visual guide only, pointer events pass through it, and it never enters the exported markup.</li>
@@ -1351,7 +1583,7 @@
     if (s.related && s.related.length) h += `<h2 class="atlas-type-h3">Related</h2><p class="atlas-cluster" data-gap="2">${s.related.map((r) => S.find((x) => x.name === r) ? `<a href="#c/${r}">${esc(title(r))}</a>` : esc(r)).join('')}</p>`;
     return h;
   };
-  const exHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><h3 class="atlas-type-h6">${esc(e.title)}</h3><div class="ds-preview" data-ex="${i}"></div><div class="ds-codebar"><details><summary>Code</summary><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre></details><button type="button" class="atlas-button" data-variant="ghost" data-size="sm" data-copyex="${i}">Copy markup</button></div></section>`).join('');
+  const exHtml = (list) => (list || []).map((e, i) => `<section class="ds-example"><h3 class="atlas-type-h6">${esc(e.title)}</h3><div class="ds-preview" data-ex="${i}"></div><div class="ds-codebar"><span class="ds-code-lang" aria-hidden="true">HTML</span><details><summary>Code</summary><pre class="atlas-code" tabindex="0" role="region" aria-label="Markup: ${esc(e.title)}"><code dir="ltr">${esc(e.html.trim())}</code></pre></details><button type="button" class="atlas-button" data-variant="ghost" data-size="sm" data-copyex="${i}">Copy markup</button></div></section>`).join('');
   // Preview copies demote their own headings so the docs page keeps one h1 and no skipped
   // levels; the code panel and Copy markup still use the untouched example source.
   const demotePreviewHeadings = (root) => {
@@ -1374,7 +1606,7 @@
   const fillEx = (list) => {
     $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; demotePreviewHeadings(el); runScripts(el, src); });
     if (window.Atlas && Atlas.init) Atlas.init($main);
-    $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim())));
+    $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };
   const afterPage = (id) => {
     if (id === 'canvas') { if (window.Atlas && Atlas.init) Atlas.init($main); mountCanvas(); return; }
@@ -1391,25 +1623,70 @@
   };
 
   // ---------------------------------------------------------------- router
+  const runProgress = () => { const el = document.getElementById('ds-progress'); if (!el) return; el.removeAttribute('data-run'); void el.offsetWidth; el.setAttribute('data-run', ''); clearTimeout(runProgress.t); runProgress.t = setTimeout(() => el.removeAttribute('data-run'), 520); };
+  const nearPages = (h) => {
+    const q = String(h || '').toLowerCase().replace(/-/g, ' ').trim();
+    if (!q) return [];
+    const lev = (a, b) => {
+      if (Math.abs(a.length - b.length) > 3) return 9;
+      const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i += 1) {
+        let prev = d[0]; d[0] = i;
+        for (let j = 1; j <= b.length; j += 1) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp; }
+      }
+      return d[b.length];
+    };
+    const near = (qy, name) => { const n = String(name || '').toLowerCase().replace(/-/g, ' '); return n !== qy && (n.includes(qy) || qy.includes(n) || lev(qy, n) <= Math.min(2, Math.max(1, Math.floor(n.length / 4)))); };
+    const out = [];
+    for (const s of S) if (near(q, s.name)) out.push([`#c/${s.name}`, title(s.name)]);
+    for (const [id, t] of [...GUIDE, ...FOUND]) if (near(q, id) || near(q, t)) out.push([`#${id}`, t]);
+    return out.slice(0, 4);
+  };
+  function buildToc() {
+    if (document.documentElement.classList.contains('ds-canvas-on')) return;
+    const secs = [...$main.querySelectorAll(':scope > h2')].filter((h) => (h.textContent || '').trim());
+    if (secs.length < 4 || $main.scrollHeight < 2200) return;
+    const toc = document.createElement('nav');
+    toc.className = 'ds-toc';
+    toc.setAttribute('aria-label', 'On this page');
+    toc.innerHTML = `<span class="ds-toc-label">On this page</span><ul class="ds-toc-list">${secs.map((h, i) => `<li><button type="button" class="ds-toc-link" data-toc="${i}">${esc(h.textContent)}</button></li>`).join('')}</ul>`;
+    secs[0].parentNode.insertBefore(toc, secs[0]);
+    toc.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-toc]'); if (!b) return;
+      const target = [...$main.querySelectorAll(':scope > h2')][+b.dataset.toc]; if (!target) return;
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1)) || 'overview';
+    runProgress();
+    let h = decodeURIComponent(location.hash.slice(1)) || 'overview';
+    if (h === 'ds-main') h = 'overview';
     document.documentElement.classList.toggle('ds-canvas-on', h === 'canvas');
-    let comp = null;
-    let notice = '';
-    if (h.startsWith('c/')) { comp = h.slice(2); $main.innerHTML = P.component(comp); }
-    else if (!P[h] && S.some((x) => x.name === h)) { comp = h; $main.innerHTML = P.component(comp); } // a bare component name still works
+    let comp = null, shown = 'overview', navHref = '#overview', pageTitle = 'Overview';
+    if (h.startsWith('c/')) { comp = h.slice(2); $main.innerHTML = P.component(comp); shown = comp; navHref = '#c/' + comp; pageTitle = title(comp); }
+    else if (!P[h] && S.some((x) => x.name === h)) { comp = h; $main.innerHTML = P.component(comp); shown = comp; navHref = '#c/' + comp; pageTitle = title(comp); } // a bare component name still works
     else if (!P[h]) {
       // A guessed or stale link used to land on Overview with no word about it, which reads as success.
-      notice = `<div class="ds-notice" role="status"><p><strong>No page called “${esc(h)}”.</strong> Showing Overview instead. <a href="#overview">Overview</a> lists every page, or use the search in the sidebar.</p></div>`;
+      const near = nearPages(h);
+      const sug = near.length ? ` Did you mean ${near.map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(', ')}?` : '';
+      const notice = `<div class="ds-notice" role="status"><p><strong>No page called “${esc(h)}”.</strong> Showing Overview instead.${sug} <a href="#overview">Overview</a> lists every page, or use the search in the sidebar.</p></div>`;
       $main.innerHTML = notice + P.overview();
+      pageTitle = 'Page not found';
+      navHref = '#overview';
     }
-    else $main.innerHTML = P[h]();
-    if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === h) ? h : 'overview');
-    markNav();
-    document.title = (comp ? title(comp) : ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]) + ' · Atlas Design';
+    else { $main.innerHTML = P[h](); shown = h; navHref = '#' + h; pageTitle = ([...GUIDE, ...FOUND].find(([id]) => id === h) || [, 'Overview'])[1]; }
+    if (comp) afterComponent(comp); else afterPage(PAGES.some((x) => x.id === shown) ? shown : 'overview');
+    buildToc();
+    currentHref = navHref;
+    markNav(navHref);
+    document.title = pageTitle + ' · Atlas Design';
   }
   $main.addEventListener('click', (e) => {
     const c = e.target.closest('[data-copy]'); if (c) copy(c.dataset.copy);
+    const cblk = e.target.closest('[data-copyblock]');
+    if (cblk) { const box = cblk.closest('.ds-codeblock'), pre = box && box.querySelector('pre'); if (pre) copy(pre.textContent || '', cblk); }
     // Links inside examples must not change the page route: same-page links move focus inside the preview instead.
     const a = e.target.closest('.ds-preview a[href^="#"], .ds-dd-prev a[href^="#"]');
     if (a && !e.defaultPrevented) {
@@ -1420,6 +1697,18 @@
     }
   });
   window.addEventListener('hashchange', () => { route(); $main.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  const skipLink = document.querySelector('.atlas-skip-link');
+  if (skipLink) skipLink.addEventListener('click', (e) => { e.preventDefault(); $main.focus(); $main.scrollIntoView({ block: 'start' }); });
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    const typing = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]');
+    if (e.key === '/' && !typing) {
+      e.preventDefault(); openNavPanel(); filterInput.focus(); if (filterInput.select) filterInput.select();
+    } else if (e.key === 'Escape' && t && t.id === 'ds-filter' && t.value) {
+      t.value = ''; navHtml('');
+    }
+  });
   navHtml('');
   route();
 })();
