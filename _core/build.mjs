@@ -381,7 +381,7 @@ const declared = new Set([...css.matchAll(/(--atlas-[\w-]+)\s*:/g), ...customCss
 const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const classes = new Set([...cssNoComments.matchAll(/\.(atlas-[\w-]+)/g)].map((m) => m[1]));
 const jsClasses = new Set([...js.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)].map((m) => m[1]));
-D.classes = [...new Set([...classes, ...jsClasses])].sort();
+D.classes = [...new Set([...classes, ...jsClasses])].filter((c) => !c.endsWith('__')).sort();
 const seen = new Set();
 const scaffolded = new Set();
 for (const s of specs) {
@@ -826,7 +826,7 @@ function checkMachineContract(out) {
     need('Organization', [['name', 'Atlas Design'], ['url', SITE_URL + '/']]);
     const mv = html.match(/<meta name="atlas-version" content="([^"]+)">/);
     if (!mv || mv[1] !== version) fail(`index.html: <meta name="atlas-version"> is ${mv ? mv[1] : 'missing'}, expected ${version}.`);
-    if (!/id="ds-route-ld"/.test(html)) fail('index.html: the dynamic BreadcrumbList script (id="ds-route-ld") is missing.');
+    if (!/getElementById\('ds-route-ld'\)/.test(html)) fail('index.html: the dynamic BreadcrumbList script (ds-route-ld) is missing.');
     if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
     if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');
     let timesChecked = 0;

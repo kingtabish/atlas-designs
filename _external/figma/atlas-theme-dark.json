@@ -1236,7 +1236,7 @@
    "disabled": {
     "$type": "color",
     "$value": "{color/neutral/400}",
-    "$description": "Disabled text and labels; exempt from contrast minimums but keep the disabled styling."
+    "$description": "Disabled text and labels; meets 4.5:1 on bg.disabled in the light theme (5.99:1)."
    },
    "inverse": {
     "$type": "color",

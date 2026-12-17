@@ -128,6 +128,40 @@ for (const route of routes) {
 }
 
 }
+// Interaction check: removing a tooltip and its trigger while the show delay is pending must not throw
+// (WebKit raises InvalidStateError from showPopover on a disconnected element).
+await page.setViewportSize({ width: 1280, height: 900 });
+notes.length = 0;
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(120);
+await page.evaluate(() => {
+  const host = document.createElement('div');
+  host.id = 'smoke-tooltip';
+  host.innerHTML = '<button type="button" id="smoke-tip-btn">Info</button><div class="atlas-tooltip" id="smoke-tip">Helpful text</div>';
+  document.body.append(host);
+  window.Atlas.init(host);
+});
+await page.hover('#smoke-tip-btn');
+await page.waitForTimeout(80);
+await page.evaluate(() => document.getElementById('smoke-tooltip')?.remove());
+await page.waitForTimeout(450);
+if (notes.length) {
+  failures += 1;
+  console.log('FAIL interaction: tooltip removed mid-delay');
+  for (const n of notes) console.log(`  ${n.kind}: ${n.text.split('\n')[0].slice(0, 200)}`);
+}
+
+// API surface: window.Atlas exports exactly the documented JavaScript API.
+notes.length = 0;
+const api = await page.evaluate(() => ({
+  exported: Object.keys(window.Atlas || {}).sort(),
+  documented: ((window.ATLAS_DATA && window.ATLAS_DATA.guides && window.ATLAS_DATA.guides.api) || []).map((a) => a.name).sort(),
+}));
+if (JSON.stringify(api.exported) !== JSON.stringify(api.documented)) {
+  failures += 1;
+  console.log(`FAIL api-keys: exported ${api.exported.join(',')} | documented ${api.documented.join(',')}`);
+}
+
 await browser.close();
 server.close();
 

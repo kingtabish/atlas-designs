@@ -20,6 +20,7 @@ const init$T = enhancer('.atlas-tooltip', (el) => {
 
   const show = (trigger) => {
     clearTimeout(hideTimer); clearTimeout(showTimer);
+    if (!el.isConnected || !trigger.isConnected) return;
     if (current$1 && current$1 !== api) current$1.hide();
     if (isOpen(el) && active === trigger) return;
     active = trigger;
@@ -32,7 +33,7 @@ const init$T = enhancer('.atlas-tooltip', (el) => {
     clearTimeout(hideTimer); clearTimeout(showTimer);
     if (!isOpen(el)) return;
     stop?.(); stop = null;
-    hidePop(el);
+    if (el.isConnected) hidePop(el);
     if (current$1 === api) current$1 = null;
     emit(el, 'close', { reason, source: active?.id || null });
   };
@@ -55,6 +56,6 @@ const init$T = enhancer('.atlas-tooltip', (el) => {
   d.listen(document, 'keydown', (e) => {
     if (e.key === 'Escape' && isOpen(el)) { e.preventDefault(); e.stopPropagation(); hide('escape'); }
   }, true);
-  d.add(() => { hide(); });
+  d.add(() => { clearTimeout(showTimer); clearTimeout(hideTimer); hide(); });
 });
 

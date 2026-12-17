@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.44.0">
+<meta name="atlas-version" content="1.44.1">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.44.0",
+  "version": "1.44.1",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.44.0"
+  "version": "1.44.1"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -48,7 +48,6 @@
   ]
 }
 </script>
-<script type="application/ld+json" id="ds-route-ld">{}</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="_core/atlas.css">
 <link rel="stylesheet" href="_custom/custom.css">
@@ -3300,8 +3299,9 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
     html.setAttribute('data-route', routeId);
     html.setAttribute('data-route-kind', routeKind);
     $main.setAttribute('data-route', routeId);
-    const ldRoute = document.getElementById('ds-route-ld');
-    if (ldRoute) ldRoute.textContent = JSON.stringify({
+    let ldRoute = document.getElementById('ds-route-ld');
+    if (!ldRoute) { ldRoute = document.createElement('script'); ldRoute.type = 'application/ld+json'; ldRoute.id = 'ds-route-ld'; document.head.append(ldRoute); }
+    ldRoute.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + '/' + (c.href === '#overview' ? '' : c.href) })),

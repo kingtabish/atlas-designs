@@ -32,6 +32,7 @@ const init$3 = enhancer('dialog.atlas-lightbox', (dlg) => {
   const srcOf = (t) => t.getAttribute('href');
   const textOf = (t) => hook(t, 'caption') ?? '';
   const altOf = (t) => hook(t, 'alt') ?? t.querySelector('img')?.getAttribute('alt') ?? textOf(t);
+  for (const t of triggers()) if (!t.getAttribute('aria-label') && !(t.textContent || '').trim()) { const name = altOf(t) || textOf(t); if (name) t.setAttribute('aria-label', name); }
 
   const setZoom = (z, reason = 'action') => {
     zoom = Math.min(Math.max(z, STEPS[0]), STEPS[STEPS.length - 1]);

@@ -2,6 +2,10 @@
 
 Every release of Atlas Design, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.44.1 — 17 Dec 2026
+
+Evaluation fixes after the 1.44.0 three-dimension review: the tooltip clears its show and hide timers when removed and ignores a detached trigger, so replacing markup mid-delay no longer throws InvalidStateError in WebKit; lightbox thumbnails get an explicit accessible name; the three data-grid examples give every column header scope="col"; light-theme disabled text moves to neutral.700 so it reads 5.99:1 on bg.disabled instead of 4.29:1; the stray atlas-inline-edit__ class and the empty route JSON-LD placeholder are gone; and smoke now checks the documented window.Atlas exports and the tooltip teardown. Evaluation record: _core/docs/evaluation-1.44.md.
+
 ## 1.44.0 — 17 Dec 2026
 
 Atlas Design 1.44.0: general and industry-agnostic. Removed the banking material completely: the regional market profiles (India, the UAE, Saudi Arabia and the wider Gulf), the country and beneficiary directories, IBAN and identity formatting, the country-select, amount, limit-bar, duration-input, entity-option, biller-row and statement-row components, the banking templates and the Banking guide page. Removed the brand families beyond a single neutral default, the Arabic and right-to-left foundations, the Arabic font and examples, the language and direction preferences, and every market-specific mention in copy, docs, llms files, build checks, smoke and canvas proof. The Canvas starter page is now a neutral contact form; the templates left are the general ones: authentication, one-time code, error and notifications.
