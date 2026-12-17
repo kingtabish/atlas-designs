@@ -1,0 +1,128 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "textarea",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Multi-line text input with optional auto-grow and a threshold-announced counter.",
+  "root": {
+    "selector": ".atlas-textarea",
+    "el": [
+      "textarea"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-resize": {
+      "attr": "data-resize",
+      "type": "enum",
+      "values": [
+        "none",
+        "auto"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-textarea",
+      "required": true,
+      "el": [
+        "textarea"
+      ]
+    },
+    "counter": {
+      "selector": ".atlas-field__counter",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"], :user-invalid"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "readonly": {
+      "selector": "[readonly]"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "textbox",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move focus into and out of the textarea"
+      },
+      {
+        "keys": "Enter",
+        "action": "Insert a newline; it never submits the form"
+      },
+      {
+        "keys": "ArrowUp / ArrowDown, Home / End",
+        "action": "Move the caret through the text"
+      }
+    ],
+    "wcag": [
+      "1.3.5",
+      "1.4.12",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Counter text is aria-hidden; screen readers hear thresholds at 80, 90 and 100 percent."
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "data-resize=\"auto\" uses field-sizing: content",
+      "Counter lives in .atlas-field__counter",
+      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+    ],
+    "whenToUse": "Comments, descriptions.",
+    "whenNotToUse": "Single-line input."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<textarea class=\"atlas-textarea\" id=\"msg\" name=\"message\" rows=\"4\" maxlength=\"200\" aria-label=\"Message\"></textarea>"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "banner",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark.",
+  "root": {
+    "selector": ".atlas-banner",
+    "el": [
+      "section"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-banner",
+      "required": true,
+      "el": [
+        "section"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-banner__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    },
+    "text": {
+      "selector": ".atlas-banner__text",
+      "required": true,
+      "el": [
+        "p"
+      ]
+    },
+    "actions": {
+      "selector": ".atlas-banner__actions",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "dismiss": {
+      "selector": ".atlas-banner__dismiss",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "hidden": {
+      "selector": "[hidden]"
+    }
+  },
+  "a11y": {
+    "role": "region",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Activate dismiss"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.3",
+      "2.1.1",
+      "2.4.11",
+      "2.5.8"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Do not use role=banner: reserved for the page header landmark",
+      "Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding",
+      "Persisting the dismissal is the app job: listen for atlas:dismiss",
+      "Exposed to machines: aria-label names the region and data-tone carries the tone."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:beforeclose",
+      "detail": "{reason: action} (no source in the detail)",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:dismiss",
+      "detail": "{id, source, reason: action}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "section with aria-label, not role=banner",
+      "Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about.",
+      "Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class=\"atlas-banner\">)."
+    ],
+    "whenToUse": "Page-wide announcements.",
+    "whenNotToUse": "Messages tied to a form field or card (alert).",
+    "commonMistakes": [
+      "role=banner"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<section class=\"atlas-banner\" data-tone=\"info\" aria-label=\"Scheduled maintenance\">\n  <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <p class=\"atlas-banner__text\">The service is unavailable on Sunday 02:00 to 04:00 for maintenance.</p>\n  <div class=\"atlas-banner__actions\"><a class=\"atlas-link\" href=\"#status\">Status page</a></div>\n  <button type=\"button\" class=\"atlas-banner__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n</section>"
+    }
+  ]
+}

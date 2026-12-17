@@ -1,0 +1,90 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "load-more",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "The control that appends the next page of a list, with a status line saying how much is shown and how much is left.",
+  "root": {
+    "selector": ".atlas-load-more",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-align": {
+      "attr": "data-align",
+      "type": "enum",
+      "values": [
+        "start"
+      ]
+    },
+    "data-state": {
+      "attr": "data-state",
+      "type": "enum",
+      "values": [
+        "loading"
+      ]
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-load-more",
+      "required": true
+    },
+    "status": {
+      "selector": ".atlas-load-more__status",
+      "required": true
+    }
+  },
+  "states": {
+    "loading": {
+      "selector": "data-state=loading: .atlas-load-more__status states the wait in words"
+    }
+  },
+  "a11y": {
+    "role": "status",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the button"
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Appends the next page"
+      }
+    ],
+    "wcag": [
+      "1.4.3",
+      "2.4.7",
+      "2.5.8",
+      "4.1.3"
+    ],
+    "minTarget": "24px from the button inside (44px on coarse pointers)",
+    "notes": [
+      "The status line says where the list is, so the button's effect is announced without moving focus",
+      "While loading, set aria-busy on the button and say so in the status line",
+      "Never remove the button while it has focus: disable it after focus moves"
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "Keep the button in the flow after the list"
+    ],
+    "whenToUse": "Long lists where the count is unknown up front.",
+    "whenNotToUse": "When the reader needs to jump to a page (pagination) or the list is short."
+  },
+  "examples": [
+    {
+      "title": "More to load",
+      "html": "<div class=\"atlas-load-more\">\n  <p class=\"atlas-load-more__status\" role=\"status\">Showing 20 of 84 accounts</p>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Load 20 more</button>\n</div>"
+    }
+  ]
+}

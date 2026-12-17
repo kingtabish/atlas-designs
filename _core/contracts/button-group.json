@@ -1,0 +1,102 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "button-group",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Group of related buttons with one label. Not a toolbar: each button stays a tab stop.",
+  "root": {
+    "selector": ".atlas-button-group",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-attached": {
+      "attr": "data-attached",
+      "type": "boolean"
+    },
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "data-align": {
+      "attr": "data-align",
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ]
+    },
+    "data-block": {
+      "attr": "data-block",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-button-group",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "attached hover": {
+      "selector": "data-attached: :hover on a child lifts it above its neighbours"
+    },
+    "attached focus": {
+      "selector": "data-attached: :focus-visible on a child"
+    },
+    "attached pressed": {
+      "selector": "data-attached: [aria-pressed=\"true\"] on a child"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between buttons"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "4.1.2"
+    ],
+    "minTarget": "24px from the buttons inside (44px coarse pointer); the group adds no target of its own",
+    "notes": [
+      "Use toolbar (arrow-key roving) only for 3 or more controls that need it."
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "data-attached joins borders"
+    ],
+    "whenToUse": "Related actions side by side.",
+    "whenNotToUse": "Single choice among options (segmented-control)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-button-group\" role=\"group\" aria-label=\"Document actions\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Edit</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Share</button>\n</div>"
+    }
+  ]
+}

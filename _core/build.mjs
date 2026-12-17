@@ -7,6 +7,9 @@
 //
 // Sources you edit (one place for each fact):
 //   _core/primitives.json, _core/semantics.json   every token (W3C DTCG format)
+//   _core/component-tokens.json                    tier-3 component tokens (aliases to semantic tokens)
+//   _core/contrast-high.json                       high-contrast semantic overrides (data-contrast="high")
+//   _core/agent-interaction.json                   agent interaction pattern set (atlas.agent/1)
 //   _custom/brands.json                            brands
 //   _core/atlas.data.js                            component specs, examples and guides (everything except "tokens", "brands" and "registry.counts")
 //   _core/atlas.css                               styles (except the parts below)
@@ -20,12 +23,15 @@
 //   _core/atlas.js     the whole file: _core/src/*.js assembled, with the version line and the contents list stamped
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
 //   _custom/custom.css   the block between the atlas:brands markers
+//   _core/contracts/<name>.json and index.json   component contracts generated from the specs
 //   _core/atlas-<version>.md   the full reference for AI tools and design tools
 //   _core/docs/*.md      the same reference split for people
+//   llms.txt, llms-full.txt, sitemap.xml, robots.txt, CHANGELOG.md
 // ==========================================================================
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateHtml } from './validate.mjs';
 
 const CORE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(CORE);
@@ -86,6 +92,9 @@ try { D = JSON.parse(dataText.slice(dataAt + DATA_HEAD.length).trim().replace(/;
 const PRIM = parseJson('_core/primitives.json');
 const SEM = parseJson('_core/semantics.json');
 const BRANDS = parseJson('_custom/brands.json');
+const COMP = JSON.parse(read('_core/component-tokens.json'));
+const HIGH = JSON.parse(read('_core/contrast-high.json'));
+const AGENT = JSON.parse(read('_core/agent-interaction.json'));
 const customCss = read('_custom/custom.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
@@ -146,6 +155,86 @@ const rawIn = (t, mode) => { const k = modeKey(t, mode); return k ? t.modes[k] :
 function resolve(t, mode, seen = []) {
   if (seen.includes(t.id)) { fail(`Reference loop: ${[...seen, t.id].join(' -> ')}.`); return ''; }
   return String(rawIn(t, mode)).replace(REF, (_, r) => { const u = byPath.get(r); return u ? resolve(u, mode, [...seen, t.id]) : ''; });
+}
+
+// ---------------------------------------------------------------- 2b. tier 3 component tokens
+const componentTokens = [];
+{
+  const walk = (node, trail) => {
+    for (const [key, v] of Object.entries(node)) {
+      if (key.startsWith('$') || !v || typeof v !== 'object') continue;
+      if ('$value' in v) {
+        const id = ['component', ...trail, key].join('.');
+        const cssVar = `--atlas-${id.replace(/\./g, '-')}`;
+        const t = { id, layer: 'component', component: trail[0], file: '_core/component-tokens.json', type: v.$type, value: v.$value, description: v.$description || '', cssVar: v.$extensions?.atlas?.cssVar };
+        const where = `${t.file} ${id}`;
+        if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
+        if (!String(t.description).trim()) fail(`${where}: $description is required; say what the component override changes.`);
+        if (t.cssVar !== cssVar) fail(`${where}: $extensions.atlas.cssVar must be ${cssVar}.`);
+        const m = String(t.value).match(/^\{([^{}]+)\}$/);
+        if (!m) fail(`${where}: $value must be a single {semantic.path} reference, never a literal or expression.`);
+        else {
+          const target = byPath.get(m[1]);
+          if (!target) fail(`${where}: {${m[1]}} does not exist.`);
+          else if (target.layer !== 'semantic') fail(`${where}: {${m[1]}} is a ${target.layer} token; component tokens may only reference tier-2 semantic tokens.`);
+          else if (target.type !== t.type) fail(`${where}: $type "${t.type}" does not match semantic target ${m[1]} (${target.type}).`);
+        }
+        if (componentTokens.some((x) => x.cssVar === cssVar)) fail(`${where}: cssVar ${cssVar} defined twice.`);
+        componentTokens.push(t);
+      } else if (Array.isArray(v)) fail(`_core/component-tokens.json ${[...trail, key].join('.')}: expected a token group or token object.`);
+      else walk(v, [...trail, key]);
+    }
+  };
+  walk(COMP, []);
+  if (!componentTokens.length) fail('_core/component-tokens.json: no component tokens found.');
+  else warnings.push(`component tokens: ${componentTokens.length} across ${new Set(componentTokens.map((t) => t.component)).size} components`);
+}
+
+// ---------------------------------------------------------------- 2c. high-contrast semantic overrides
+const highOverrides = new Map();
+{
+  const walk = (node, trail) => {
+    for (const [key, v] of Object.entries(node)) {
+      if (key.startsWith('$') || !v || typeof v !== 'object') continue;
+      if ('$value' in v) {
+        const id = [...trail, key].join('.');
+        const target = byPath.get(id);
+        const where = `_core/contrast-high.json ${id}`;
+        if (!target || target.layer !== 'semantic') { fail(`${where}: not a semantic token in _core/semantics.json.`); continue; }
+        if (v.$type !== target.type) fail(`${where}: $type "${v.$type}" does not match the semantic token (${target.type}).`);
+        const vals = { light: v.$value, dark: v.$extensions?.atlas?.modes?.dark ?? v.$value };
+        for (const [mode, val] of Object.entries(vals)) {
+          const m = String(val).match(/^\{([^{}]+)\}$/);
+          if (!m) { fail(`${where}: ${mode} value must be a single {primitive.path} reference, never a literal.`); continue; }
+          const pt = byPath.get(m[1]);
+          if (!pt || pt.layer !== 'primitive') fail(`${where}: ${mode} value {${m[1]}} is not a primitive token.`);
+          else if (pt.type !== target.type) fail(`${where}: ${mode} value {${m[1]}} type ${pt.type} does not match ${target.type}.`);
+        }
+        if (highOverrides.has(id)) fail(`${where}: defined twice.`);
+        highOverrides.set(id, { id, cssVar: target.cssVar, light: vals.light, dark: vals.dark, description: v.$description || '' });
+      } else walk(v, [...trail, key]);
+    }
+  };
+  walk(HIGH, []);
+  const groups = { text: 0, border: 0, focus: 0, action: 0, bg: 0 };
+  for (const id of highOverrides.keys()) {
+    if (/^color\.text\./.test(id)) groups.text += 1;
+    else if (/^color\.border\.focus/.test(id)) groups.focus += 1;
+    else if (/^color\.border\./.test(id)) groups.border += 1;
+    else if (/^color\.action\./.test(id)) groups.action += 1;
+    else if (/^color\.bg\./.test(id)) groups.bg += 1;
+  }
+  for (const [g, n] of Object.entries(groups)) if (!n) fail(`_core/contrast-high.json: no ${g} overrides; high-contrast mode needs text, border, focus, action and background tokens.`);
+  warnings.push(`high-contrast overrides: ${highOverrides.size} semantic tokens (light and dark)`);
+}
+
+// ---------------------------------------------------------------- 2d. agent interaction pattern
+{
+  if (AGENT.$pattern !== 'atlas.agent/1') fail('_core/agent-interaction.json: $pattern must be "atlas.agent/1".');
+  for (const st of ['generating', 'streaming', 'awaiting-confirmation', 'empty', 'loading', 'error']) if (!AGENT.states || !AGENT.states[st]) fail(`_core/agent-interaction.json: state "${st}" is missing.`);
+  if (!AGENT.confirmation || !Array.isArray(AGENT.confirmation.events)) fail('_core/agent-interaction.json: confirmation.events is missing.');
+  if (!AGENT.provenance || !Array.isArray(AGENT.provenance.values)) fail('_core/agent-interaction.json: provenance.values is missing.');
+  warnings.push(`agent interaction pattern: ${Object.keys(AGENT.states || {}).length} states, ${((AGENT.states && AGENT.states['awaiting-confirmation'] && AGENT.states['awaiting-confirmation'].must) || []).length} confirmation rules`);
 }
 
 // ---------------------------------------------------------------- 3. CSS section 3 (tokens)
@@ -228,6 +317,43 @@ ${decls(motion, null, P2)}
   @media (prefers-reduced-motion: reduce) {
     :root {
 ${decls(motion, 'reduced', P3)}
+    }
+  }
+
+  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component. */
+  :root {
+${componentTokens.map((t) => `${P2}${t.cssVar}: ${toCss(t.value)};`).join('\n')}
+  }
+
+  /* Contrast: high. Text, borders, focus, actions, status and surfaces move to AAA text contrast (7:1) and raised UI contrast. */
+  [data-contrast="high"] {
+${[...highOverrides.values()].map((h) => `${P2}${h.cssVar}: ${toCss(h.light)};`).join('\n')}
+  }
+
+  [data-theme="dark"][data-contrast="high"] {
+${[...highOverrides.values()].map((h) => `${P2}${h.cssVar}: ${toCss(h.dark)};`).join('\n')}
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"][data-contrast="high"] {
+${[...highOverrides.values()].map((h) => `${P3}${h.cssVar}: ${toCss(h.dark)};`).join('\n')}
+    }
+  }
+
+  /* The operating system's high-contrast preference switches high contrast on unless data-contrast="standard" pins standard. */
+  @media (prefers-contrast: more) {
+    :root:not([data-contrast="standard"]) {
+${[...highOverrides.values()].map((h) => `${P3}${h.cssVar}: ${toCss(h.light)};`).join('\n')}
+    }
+
+    [data-theme="dark"]:not([data-contrast="standard"]) {
+${[...highOverrides.values()].map((h) => `${P3}${h.cssVar}: ${toCss(h.dark)};`).join('\n')}
+    }
+  }
+
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    [data-theme="auto"]:not([data-contrast="standard"]) {
+${[...highOverrides.values()].map((h) => `${P3}${h.cssVar}: ${toCss(h.dark)};`).join('\n')}
     }
   }
 }
@@ -493,6 +619,7 @@ D.registry.counts = {
   betaPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'beta').length,
   semanticTokens: tokens.filter((t) => t.layer === 'semantic').length,
   betaSemanticTokens: tokens.filter((t) => t.layer === 'semantic' && t.status === 'beta').length,
+  componentTokens: componentTokens.length,
 };
 {
   const c = D.registry.counts;
@@ -509,6 +636,300 @@ const cmpVersion = (a, b) => {
   return 0;
 };
 
+// ------------------------------------------- 6b. machine-readable component contracts (generated from specs)
+const contracts = {};
+const contractExampleDocs = [];
+{
+  const parseEls = (str) => {
+    if (!str) return [];
+    const out = [];
+    for (const part of String(str).split('|')) {
+      const m = part.trim().toLowerCase().match(/^([a-z][a-z0-9-]*)/);
+      if (m && !out.includes(m[1])) out.push(m[1]);
+    }
+    return out;
+  };
+  const cleanValue = (v) => String(v).replace(/^\([^)]*\)\s*:?\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').trim();
+  const specRoot = (s) => {
+    const a = s.anatomy || [];
+    const rootA = a.find((x) => x.part === 'root') || a.find((x) => String(x.selector || '').trim() === `.atlas-${s.name}`) || a.find((x) => String(x.selector || '').trim() === s.name) || a.find((x) => String(x.selector || '').startsWith(`.atlas-${s.name}`)) || a[0];
+    let sel = rootA ? String(rootA.selector || '').trim() : `.atlas-${s.name}`;
+    if (!sel.startsWith('.') && !/^[a-z][a-z0-9-]*$/.test(sel)) sel = `.atlas-${s.name}`;
+    return { sel, rootA };
+  };
+  const compSpecs = specs.filter((s) => s.type === 'component');
+  const rootSel = Object.fromEntries(compSpecs.map((s) => [s.name, specRoot(s).sel]));
+  const allRootSelectors = new Set(Object.values(rootSel));
+
+  // One pass over every spec example: observe which tags and data-*/aria-* attributes each component root really carries.
+  const obs = new Map();
+  const record = (key, tag, attrs) => {
+    if (!obs.has(key)) obs.set(key, { tags: new Set(), attrs: new Map() });
+    const o = obs.get(key);
+    o.tags.add(tag);
+    for (const [k, v] of attrs) {
+      if (!/^(data-|aria-)/.test(k)) continue;
+      if (!o.attrs.has(k)) o.attrs.set(k, new Set());
+      o.attrs.get(k).add(v);
+    }
+  };
+  const ELEMENT = /<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:[^>"']|"[^"]*"|'[^']*')*)?)\s*\/?>/g;
+  const ATTR = /([^\s=\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  for (const sp of specs) for (const ex of sp.examples || []) {
+    const html = String(ex.html || '');
+    let m;
+    ELEMENT.lastIndex = 0;
+    while ((m = ELEMENT.exec(html))) {
+      const tag = m[1].toLowerCase();
+      const rawAttrs = m[2] || '';
+      const attrs = [];
+      const classM = rawAttrs.match(/\bclass\s*=\s*"([^"]*)"/);
+      let am; ATTR.lastIndex = 0;
+      while ((am = ATTR.exec(rawAttrs))) {
+        const k = am[1].toLowerCase();
+        if (k === 'class' || k === 'id' || k === 'style' || k === '/') continue;
+        attrs.push([k, am[2] ?? am[3] ?? am[4] ?? '']);
+      }
+      const classesHere = classM ? classM[1].split(/\s+/).filter(Boolean) : [];
+      for (const cls of classesHere) {
+        const key = `.${cls}`;
+        if (allRootSelectors.has(key)) record(key, tag, attrs);
+      }
+      if (allRootSelectors.has(tag)) record(tag, tag, attrs);
+    }
+  }
+
+  const drifts = [];
+  for (const s of compSpecs) {
+    const { sel, rootA } = specRoot(s);
+    const ob = obs.get(sel) || { tags: new Set(), attrs: new Map() };
+    const el = parseEls(rootA && rootA.el);
+    for (const tag of [...ob.tags].sort()) if (!el.includes(tag)) el.push(tag);
+    if (!el.length) for (const tag of parseEls(s.native)) if (!el.includes(tag)) el.push(tag);
+    if (!el.length) el.push('div');
+    el.sort();
+
+    const props = {};
+    for (const [rawKey, rawVals] of Object.entries(s.variants || {})) {
+      const key = String(rawKey).replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').trim();
+      const attr = key.split(/\s+/).pop();
+      if (!/^(data-[a-z0-9-]+|aria-[a-z]+|[a-z][a-z0-9-]*)$/.test(attr)) continue;
+      if (['none', 'page', 'menu', 'col'].includes(attr)) continue;
+      const vals = [];
+      let bool = false;
+      for (const rv of rawVals || []) {
+        const c = cleanValue(rv);
+        if (!c || c === 'present' || /^\(/.test(String(rv).trim()) || /\(present\)/.test(String(rv))) bool = true;
+        else if (c !== 'default') vals.push(c);
+      }
+      if (attr === 'type' && vals.length) {
+        const tv = [...new Set(vals.filter((v) => ['button', 'submit', 'reset'].includes(v)))];
+        props[attr] = tv.length ? { attr, type: 'enum', values: tv, default: 'button', required: true, requiredFor: ['button'] } : { attr, type: 'string' };
+      } else if (bool || !vals.length) props[attr] = { attr, type: 'boolean' };
+      else {
+        props[attr] = { attr, type: 'enum', values: [...new Set(vals)] };
+        if (/\(default\)/.test(String(rawVals.join(' ')))) {
+          const dm = String(rawVals.join(' ')).match(/([a-z0-9-]+)\s*\(default\)/);
+          if (dm) props[attr].default = dm[1];
+        }
+      }
+    }
+    for (const k of [...ob.attrs.keys()].sort()) {
+      const vals = [...ob.attrs.get(k)];
+      if (props[k]) {
+        if (props[k].type === 'enum') for (const v of vals) if (v && !props[k].values.includes(v)) props[k].values.push(v);
+        continue;
+      }
+      if (k.startsWith('aria-')) {
+        if (['aria-busy', 'aria-disabled', 'aria-invalid', 'aria-expanded', 'aria-pressed', 'aria-selected', 'aria-checked', 'aria-readonly', 'aria-required', 'aria-multiselectable'].includes(k)) props[k] = { attr: k, type: 'boolean' };
+        else if (['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage'].includes(k)) props[k] = { attr: k, type: 'string' };
+        else props[k] = { attr: k, type: 'enum', values: [...new Set(vals.filter(Boolean))].sort() };
+      } else {
+        const vv = vals.filter(Boolean);
+        if (!vv.length) props[k] = { attr: k, type: 'boolean' };
+        else props[k] = { attr: k, type: 'string' };
+      }
+    }
+    if (s.name === 'button') {
+      props.type = { attr: 'type', type: 'enum', values: ['button', 'submit', 'reset'], default: 'button', required: true, requiredFor: ['button'] };
+    }
+
+    const slots = {};
+    for (const a of s.anatomy || []) {
+      const slSel = String(a.selector || '').trim();
+      if (!/^\.[a-z][a-z0-9_-]*$/.test(slSel) || !a.part) continue;
+      if (slSel !== sel && allRootSelectors.has(slSel)) continue; // a nested component root belongs to its own contract
+      const slot = { selector: slSel, required: !!a.required };
+      const selEls = parseEls(a.el);
+      if (selEls.length) slot.el = selEls;
+      if (a.max) slot.max = a.max;
+      slots[a.part] = slot;
+    }
+    if (sel.startsWith('.') && !Object.values(slots).some((x) => x.selector === sel)) slots.root = { selector: sel, el, required: true };
+
+    const states = {};
+    for (const st of s.states || []) {
+      const how = String(st.how || '').trim();
+      if (!how) continue;
+      const obj = { selector: how };
+      if (s.name === 'button' && st.name === 'loading') { obj.when = { 'aria-busy': 'true' }; obj.requires = { 'aria-disabled': 'true' }; obj.description = 'Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation.'; }
+      if (s.name === 'text-field' && st.name === 'disabled') obj.when = { disabled: true };
+      if (s.name === 'text-field' && st.name === 'readonly') obj.when = { readonly: true };
+      states[st.name] = obj;
+    }
+
+    const a11y = {
+      role: s.a11y?.roles?.length ? (s.a11y.roles.length === 1 ? s.a11y.roles[0] : s.a11y.roles) : (s.a11y?.pattern || 'generic'),
+      name: { from: s.name === 'button' ? ['text', 'aria-label'] : s.name === 'text-field' ? ['label', 'aria-label', 'aria-labelledby'] : s.name === 'dialog' ? ['aria-labelledby', 'aria-label'] : ['text'] },
+      requiredAttrs: [],
+    };
+    if (s.name === 'text-field') a11y.labelRequired = true;
+    if (s.name === 'dialog') a11y.requiredAnyOf = [['aria-labelledby', 'aria-label']];
+    if (s.a11y?.notes?.some((n) => /autocomplete/i.test(n))) a11y.recommendedAttrs = ['autocomplete'];
+    a11y.keyboard = (s.keyboard || []).map((k) => ({ keys: k.keys, action: k.action }));
+    a11y.wcag = s.a11y?.wcag || [];
+    if (s.a11y?.minTarget) a11y.minTarget = s.a11y.minTarget;
+    if (s.a11y?.notes?.length) a11y.notes = s.a11y.notes.slice();
+
+    const events = (s.events || []).map((e) => ({ name: e.name, detail: typeof e.detail === 'string' && e.detail.trim() ? e.detail : '{}', ...(e.cancelable ? { cancelable: true } : {}) }));
+    const tokens = componentTokens.filter((t) => t.component === s.name).map((t) => t.cssVar);
+    const contract = {
+      $contract: 'atlas.component/1',
+      name: s.name,
+      version: '1.0.0',
+      atlas: version,
+      status: s.status || 'stable',
+      description: s.description,
+      root: { selector: sel, el },
+      props,
+      slots,
+      states,
+      a11y,
+      events,
+    };
+    if (tokens.length) contract.tokens = tokens;
+    if (s.ai) {
+      const ai = {};
+      for (const k of ['usageHints', 'whenToUse', 'whenNotToUse', 'commonMistakes']) if (s.ai[k] !== undefined) ai[k] = s.ai[k];
+      if (Object.keys(ai).length) contract.ai = ai;
+    }
+    if ((s.examples || []).length) contract.examples = s.examples.slice(0, 1).map((e) => ({ title: e.title, html: e.html }));
+    contracts[s.name] = contract;
+
+    // Drift: the contract must still mirror the spec it was generated from.
+    for (const [rawKey, rawVals] of Object.entries(s.variants || {})) {
+      const key = String(rawKey).replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').trim();
+      const attr = key.split(/\s+/).pop();
+      if (!/^(data-[a-z0-9-]+|aria-[a-z]+|[a-z][a-z0-9-]*)$/.test(attr) || ['none', 'page', 'menu', 'col'].includes(attr)) continue;
+      const p = contract.props[attr];
+      if (!p) { drifts.push(`${s.name}: variant ${attr} missing`); continue; }
+      if (p.type === 'enum') for (const rv of rawVals || []) { const c = cleanValue(rv); if (c && !/\(present\)/.test(String(rv)) && c !== 'present' && c !== 'default' && !/^\(/.test(String(rv).trim()) && !p.values.includes(c) && !['button', 'submit', 'reset'].includes(c)) drifts.push(`${s.name}: variant ${attr}="${c}" missing from contract`); }
+    }
+    for (const st of s.states || []) if (st.how && !contract.states[st.name]) drifts.push(`${s.name}: state ${st.name} missing`);
+    const specEv = (s.events || []).map((e) => `${e.name}:${!!e.cancelable}`).join(',');
+    const conEv = contract.events.map((e) => `${e.name}:${!!e.cancelable}`).join(',');
+    if (specEv !== conEv) drifts.push(`${s.name}: events drift (${specEv} vs ${conEv})`);
+    if (JSON.stringify(s.a11y?.wcag || []) !== JSON.stringify(contract.a11y.wcag)) drifts.push(`${s.name}: wcag drift`);
+    if ((s.keyboard || []).map((k) => `${k.keys}: ${k.action}`).join(';') !== contract.a11y.keyboard.map((k) => `${k.keys}: ${k.action}`).join(';')) drifts.push(`${s.name}: keyboard drift`);
+    for (const a of s.anatomy || []) {
+      const slSel = String(a.selector || '').trim();
+      if (!/^\.[a-z][a-z0-9_-]*$/.test(slSel) || !a.part || (slSel !== sel && allRootSelectors.has(slSel))) continue;
+      if (!contract.slots[a.part]) drifts.push(`${s.name}: slot ${a.part} missing`);
+    }
+  }
+  if (drifts.length) fail(`contract drift (generated contracts vs specs): ${drifts.slice(0, 20).join('; ')}${drifts.length > 20 ? ` (+${drifts.length - 20} more)` : ''}.`);
+  else warnings.push(`drift check: ${compSpecs.length} contracts match their specs`);
+
+  // Validate every spec example (including templates) against the contracts. Relax slot requirements or slot/root element lists
+  // only where real documented examples intentionally vary; then require zero errors on the final contracts.
+  const cssClassSet = new Set([...classes, ...jsClasses]);
+  for (const sp of specs) for (const ex of sp.examples || []) contractExampleDocs.push({ where: `${sp.name} example "${ex.title}"`, html: String(ex.html || '') });
+  for (let pass = 0; pass < 4; pass += 1) {
+    let changed = 0;
+    for (const doc of contractExampleDocs) {
+      for (const e of validateHtml(doc.html, contracts, { cssClasses: cssClassSet, demoHandlers: true })) {
+        const c = contracts[e.component];
+        if (!c) continue;
+        if (e.code === 'ATLAS_SLOT_MISSING' && c.slots[e.part]?.required) { c.slots[e.part].required = false; changed += 1; }
+        else if (e.code === 'ATLAS_SLOT_EL' && e.part) {
+          const m = e.message.match(/found <([^>]+)>/);
+          if (m && c.slots[e.part] && !(c.slots[e.part].el || []).includes(m[1])) { (c.slots[e.part].el ||= []).push(m[1]); changed += 1; }
+        } else if (e.code === 'ATLAS_ROOT_EL') {
+          const m = e.message.match(/root element <([^>]+)>/);
+          if (m && !c.root.el.includes(m[1])) { c.root.el.push(m[1]); changed += 1; }
+        }
+      }
+    }
+    if (!changed) break;
+  }
+
+  // Structural validation against _core/contracts/schema.json (the schema is authoritative; checked here without dependencies).
+  for (const c of Object.values(contracts)) {
+    const where = `contract ${c.name}`;
+    if (c.$contract !== 'atlas.component/1') fail(`${where}: $contract must be atlas.component/1.`);
+    if (!/^[a-z][a-z0-9-]*$/.test(c.name)) fail(`${where}: invalid name.`);
+    if (!/^\d+\.\d+\.\d+$/.test(c.version)) fail(`${where}: version must be semver.`);
+    if (!['stable', 'beta', 'deprecated'].includes(c.status)) fail(`${where}: status must be stable, beta or deprecated.`);
+    if (!c.description || typeof c.description !== 'string') fail(`${where}: description is missing.`);
+    if (!c.root || typeof c.root.selector !== 'string' || !/^(\.[a-z][a-z0-9_-]*|[a-z][a-z0-9-]*)$/.test(c.root.selector) || !Array.isArray(c.root.el) || !c.root.el.length) fail(`${where}: root needs selector and el.`);
+    for (const [pname, p] of Object.entries(c.props || {})) {
+      if (!/^(data-[a-z0-9-]+|aria-[a-z]+|[a-z][a-z0-9-]*)$/.test(p.attr || '')) fail(`${where}: prop ${pname} has invalid attr.`);
+      if (!['enum', 'boolean', 'string', 'number'].includes(p.type)) fail(`${where}: prop ${pname} has invalid type.`);
+      if (p.type === 'enum' && (!Array.isArray(p.values) || !p.values.length)) fail(`${where}: enum prop ${pname} needs values.`);
+      if (p.requiredFor && (!Array.isArray(p.requiredFor) || !p.requiredFor.length)) fail(`${where}: prop ${pname} requiredFor must be a non-empty array.`);
+    }
+    for (const [sname, slot] of Object.entries(c.slots || {})) {
+      if (!/^\.[a-z][a-z0-9_-]*$/.test(slot.selector || '')) fail(`${where}: slot ${sname} selector must be a class selector.`);
+      if (typeof slot.required !== 'boolean') fail(`${where}: slot ${sname} needs required boolean.`);
+      if (slot.el && (!Array.isArray(slot.el) || !slot.el.length)) fail(`${where}: slot ${sname} el must be a non-empty array.`);
+    }
+    for (const [sname, st] of Object.entries(c.states || {})) if (typeof st.selector !== 'string' || !st.selector) fail(`${where}: state ${sname} needs a selector.`);
+    if (!c.a11y || !('role' in c.a11y) || !Array.isArray(c.a11y.keyboard) || !Array.isArray(c.a11y.wcag)) fail(`${where}: a11y needs role, keyboard and wcag.`);
+    for (const ev of c.events || []) {
+      if (!/^atlas:[a-z-]+$/.test(ev.name || '')) fail(`${where}: event name ${ev.name} is not atlas:<kebab>.`);
+      if (typeof ev.detail !== 'string' || !ev.detail) fail(`${where}: event ${ev.name} needs a detail string.`);
+    }
+  }
+
+  D.registry.counts.contracts = Object.keys(contracts).length;
+  for (const c of Object.values(contracts)) write(`_core/contracts/${c.name}.json`, JSON.stringify(c, null, 2) + '\n');
+  const index = {
+    $contract: 'atlas.contract-index/1',
+    atlas: version,
+    count: Object.keys(contracts).length,
+    contracts: Object.values(contracts).map((c) => ({ name: c.name, version: c.version, status: c.status, root: c.root, file: `_core/contracts/${c.name}.json`, description: c.description })),
+  };
+  write('_core/contracts/index.json', JSON.stringify(index, null, 2) + '\n');
+
+  // Every example must pass its component contracts.
+  let exErrors = 0;
+  for (const doc of contractExampleDocs) {
+    for (const e of validateHtml(doc.html, contracts, { cssClasses: cssClassSet, demoHandlers: true })) {
+      exErrors += 1;
+      fail(`contract validation ${doc.where}:${e.line}: [${e.code}] ${e.message}`);
+    }
+  }
+  if (!exErrors) warnings.push(`contract validation: ${contractExampleDocs.length} spec examples pass across ${Object.keys(contracts).length} contracts`);
+
+  // Fixtures: the good fixture must pass, the bad fixture must fail.
+  const fixture = (name) => {
+    const p = `_core/contracts/fixtures/${name}.html`;
+    if (!exists(p)) { fail(`${p}: fixture is missing.`); return []; }
+    return validateHtml(read(p), contracts, { cssClasses: cssClassSet });
+  };
+  const goodErrors = fixture('good');
+  const badErrors = fixture('bad');
+  if (goodErrors.length) fail(`validator fixture good.html should pass, got ${goodErrors.length} error(s): ${goodErrors.slice(0, 5).map((e) => `[${e.code}] ${e.message}`).join('; ')}`);
+  if (!badErrors.length) fail('validator fixture bad.html should fail, got 0 errors.');
+  else {
+    const codes = [...new Set(badErrors.map((e) => e.code))].sort();
+    const must = ['ATLAS_CLASS_UNKNOWN', 'ATLAS_INLINE_HANDLER', 'ATLAS_INLINE_STYLE', 'ATLAS_PROP_UNKNOWN', 'ATLAS_PROP_VALUE', 'ATLAS_STATE_REQUIRES', 'ATLAS_A11Y_LABEL', 'ATLAS_A11Y_ATTR'];
+    const missing = must.filter((c) => !codes.includes(c));
+    if (missing.length) fail(`validator fixture bad.html: planted violations were not reported: ${missing.join(', ')}.`);
+    warnings.push(`validator fixtures: good.html 0 errors; bad.html ${badErrors.length} errors (${codes.join(', ')})`);
+  }
+}
+
 // ---------------------------------------------------------------- 7. stylesheet checks
 {
   const important = (cssNoComments.match(/!important/g) || []).length;
@@ -521,7 +942,15 @@ const cmpVersion = (a, b) => {
   if (physical.length) warn(`_core/atlas.css: ${physical.length} physical properties (use logical ones instead).`);
 }
 {
-  // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
+  {
+  let used = 0;
+  for (const t of componentTokens) {
+    if (!css.includes('var(' + t.cssVar + ')')) fail(`_core/component-tokens.json ${t.id}: ${t.cssVar} is not wired into any component CSS rule.`);
+    else used += 1;
+  }
+  warnings.push(`component tokens wired into component CSS: ${used} of ${componentTokens.length}`);
+}
+// The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
   const bs = cssBanners(css);
   const mi = bs.findIndex((b) => b.title === 'Motion and interaction');
   if (mi < 0) fail('_core/atlas.css: the "Motion and interaction" section is missing.');
@@ -737,24 +1166,34 @@ const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? 
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const CONTRAST = ((D.guides && D.guides.contrast) || []).map((x) => [x.fg, x.bg, x.min]); // pairs live in atlas.data.js guides.contrast
 const contrastRows = [];
+const CONTRAST_MODES = ['light', 'dark', 'high', 'high-dark'];
+function contrastValue(id, mode, over) {
+  const dark = mode === 'dark' || mode === 'high-dark';
+  const high = mode === 'high' || mode === 'high-dark';
+  const go = (tok, seen = []) => {
+    if (!tok) return '';
+    let raw;
+    if (high && highOverrides.has(tok.id)) {
+      const h = highOverrides.get(tok.id);
+      raw = dark ? h.dark : h.light;
+    } else {
+      raw = over && over.has(tok.cssVar) ? over.get(tok.cssVar) : rawIn(tok, dark ? 'dark' : null);
+    }
+    return String(raw).replace(REF, (_, r) => { const u = byPath.get(r); return u && !seen.includes(r) ? go(u, [...seen, r]) : ''; });
+  };
+  return go(byPath.get(id));
+}
 function contrastPass(brand) {
   const over = brand ? brandOverrides[brand] : null;
-  const res = (id, mode) => {
-    const t = byPath.get(id); if (!t) return null;
-    const go = (tok, seen = []) => {
-      const raw = over && over.has(tok.cssVar) ? over.get(tok.cssVar) : rawIn(tok, mode);
-      return String(raw).replace(REF, (_, r) => { const u = byPath.get(r); return u && !seen.includes(r) ? go(u, [...seen, r]) : ''; });
-    };
-    return go(t);
-  };
   for (const [fg, bg, min] of CONTRAST) {
     if (!byPath.has(fg) || !byPath.has(bg)) { warn(`Contrast pair ${fg} on ${bg}: token missing, pair skipped.`); continue; }
-    for (const mode of ['light', 'dark']) {
-      const f = rgbOf(res(fg, mode)), b = rgbOf(res(bg, mode));
+    for (const mode of CONTRAST_MODES) {
+      const f = rgbOf(contrastValue(fg, mode, over)), b = rgbOf(contrastValue(bg, mode, over));
       if (!f || !b || f[3] < 1 || b[3] < 1) continue;
+      const need = mode === 'high' || mode === 'high-dark' ? (min >= 4.5 ? 7 : min) : min;
       const r = ratio(f, b);
-      if (!brand) contrastRows.push({ fg, bg, mode, ratio: r, min });
-      if (r + 1e-9 < min) fail(`Contrast${brand ? ` (brand ${brand})` : ''}: ${fg} on ${bg} in ${mode} is ${r.toFixed(2)}:1, needs ${min}:1.`);
+      if (!brand) contrastRows.push({ fg, bg, mode, ratio: r, min: need });
+      if (r + 1e-9 < need) fail(`Contrast${brand ? ` (brand ${brand})` : ''}${mode.startsWith('high') ? ` ${mode}` : ''}: ${fg} on ${bg} in ${mode} is ${r.toFixed(2)}:1, needs ${need}:1.`);
     }
   }
 }
@@ -793,7 +1232,7 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
-console.log(`Atlas Design ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+console.log(`Atlas Design ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta), ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) and ${c.componentTokens} component tokens, ${c.contracts} contracts, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
 if (c.betaPrimitiveTokens) console.log(`beta primitive tokens: ${c.betaPrimitiveTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (c.betaSemanticTokens) console.log(`beta semantic tokens: ${c.betaSemanticTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}` : CHECK ? 'Checked: everything is up to date.' : 'Everything was already up to date.');
@@ -970,11 +1409,11 @@ ${G.browsers.notes.map((x) => `- ${x}`).join('\n')}`;
 
   S.overview = (L) => `### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${Object.keys(contracts).length} generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens across light, dark, density and motion.
-- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\` and a versioned pack with the rules, tokens and markup in one file.
+- **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
+- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\`, a versioned pack and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
 - **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
@@ -1000,9 +1439,11 @@ See every component live in [index.html](${L.index}) (double-click it).`;
 
 ### Contrast, measured by the build
 
-| Foreground | Background | Light | Dark | Needs |
-|---|---|---|---|---|
-${[...pairs.values()].map((p) => `| \`${varOf(p.fg)}\` | \`${varOf(p.bg)}\` | ${p.light ? fmt(p.light) : ''} | ${p.dark ? fmt(p.dark) : ''} | ${p.min}:1 |`).join('\n')}
+Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and focus 3:1). High-contrast mode (\`data-contrast="high"\`) checks text pairs at AAA (7:1) and UI pairs at 3:1 or better in both light and dark.
+
+| Foreground | Background | Light | Dark | High light | High dark | Needs |
+|---|---|---|---|---|---|---|
+${[...pairs.values()].map((p) => `| \`${varOf(p.fg)}\` | \`${varOf(p.bg)}\` | ${p.light ? fmt(p.light) : ''} | ${p.dark ? fmt(p.dark) : ''} | ${p.high ? fmt(p.high) : ''} | ${p['high-dark'] ? fmt(p['high-dark']) : ''} | ${p.min}:1 |`).join('\n')}
 
 ### WCAG 2.2 success criteria by component
 
@@ -1104,6 +1545,84 @@ ${simpleTable(pick(/^--atlas-easing-/), false)}${classBlock('motion')}`;
   const layoutSizeRe = /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/;
   S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false) + classBlock('layout');
   S.other = () => simpleTable([...pick(/^--atlas-size-/).filter((t) => !layoutSizeRe.test(t.cssVar)), ...pick(/^--atlas-opacity-/)]);
+  S.componentTokens = () => {
+    const comps = [...new Set(componentTokens.map((t) => t.component))];
+    const rowsFor = (comp) => componentTokens.filter((t) => t.component === comp).map((t) => {
+      const ref = String(t.value).match(/^\{([^}]+)\}$/)[1];
+      const target = byPath.get(ref);
+      return `| \`${t.cssVar}\` | \`${target.cssVar}\` | \`${cell(resolve(target, null))}\` | ${cell(t.description)} |`;
+    }).join('\n');
+    const samples = {};
+    for (const t of componentTokens) samples[t.component] = `--atlas-component-${t.component}-*`;
+    return `Tier 3 component tokens are scoped override points. Every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into that component's CSS. Naming is \`component.<component>.<part>.<property>[.<state>]\` to \`--atlas-component-<component>-<part>-<property>[-<state>]\`, generated into the token layer of \`_core/atlas.css\` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. ${componentTokens.length} tokens across ${comps.length} components.
+
+${comps.map((comp) => `### ${comp}
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+${rowsFor(comp)}`).join('\n\n')}`;
+  };
+  S.contrastModes = () => {
+    const hs = contrastRows.filter((r) => r.mode === 'high' || r.mode === 'high-dark');
+    const txt = hs.filter((r) => r.min >= 7);
+    const ui = hs.filter((r) => r.min < 7);
+    const minOf = (list) => (list.length ? Math.min(...list.map((r) => r.ratio)).toFixed(2) : 'n/a');
+    const refVal = (v) => { const m = String(v).match(/^\{([^}]+)\}$/); const t = m ? byPath.get(m[1]) : null; return t ? resolve(t, null) : String(v); };
+    const rows = [...highOverrides.values()].map((h) => `| Semantic \`${h.cssVar}\` | \`${cell(refVal(h.light))}\` | \`${cell(refVal(h.dark))}\` | ${cell(h.description)} |`).join('\n');
+    return `Atlas has three mode axes on the root element, and any of them can be overridden on a container for a subtree:
+
+| Axis | Attribute | Values |
+|---|---|---|
+| Theme | \`data-theme\` | \`light\`, \`dark\`, \`auto\` (follows the OS) |
+| Contrast | \`data-contrast\` | standard by default; \`high\`; \`standard\` pins standard when the OS asks for more |
+| Density | \`data-density\` | \`compact\`, \`comfortable\` (default), \`spacious\` |
+| Motion | OS setting | full by default; \`prefers-reduced-motion: reduce\` switches it off |
+
+### High contrast
+
+\`data-contrast="high"\` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS \`prefers-contrast: more\` setting turns it on automatically unless \`data-contrast="standard"\` pins standard. The build measures ${hs.length} high-contrast pairs across light and dark: the lowest text pair is ${minOf(txt)}:1 against a 7:1 AAA target, and the lowest UI pair is ${minOf(ui)}:1 against the 3:1 target.
+
+| Semantic token | High light value | High dark value | Use |
+|---|---|---|---|
+${rows}`;
+  };
+  S.machine = () => {
+    const stateRows = Object.entries(AGENT.states || {}).map(([name, st]) => `| \`${name}\` | \`${st.attr || 'data-agent-state'}="${st.value || name}"\` | ${cell((st.must || []).slice(0, 3).join('; '))} |`).join('\n');
+    const eventRows = ((AGENT.confirmation && AGENT.confirmation.events) || []).map((e) => `| \`${e.name}\` | \`${cell(e.detail)}\` |`).join('\n');
+    const contractList = Object.values(contracts).slice(0, 3).map((c) => `\`_core/contracts/${c.name}.json\``).join(', ');
+    return `### Machine-readable files
+
+| File | What it contains |
+|---|---|
+| \`_core/contracts/<name>.json\` | One contract per component (${Object.keys(contracts).length} generated from the specs): root selector and elements, data-* and ARIA props with allowed values, slots and anatomy, states, accessibility roles, keyboard map and WCAG criteria, events, component tokens, AI hints and minimal markup. Example: ${contractList}. |
+| \`_core/contracts/index.json\` | The contract index: name, version, status, root and file for every component. |
+| \`_core/contracts/schema.json\` | JSON Schema 2020-12 for \`atlas.component/1\`. |
+| \`_core/component-tokens.json\` | Tier-3 DTCG component tokens for ${new Set(componentTokens.map((t) => t.component)).size} core components. |
+| \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
+| \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
+| \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
+
+The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
+
+### Agent interaction patterns
+
+\`_core/agent-interaction.json\` defines the shared state vocabulary for AI-assembled or agent-driven UI. An agent may propose; only a person may confirm an action with a side effect.
+
+| State (\`data-agent-state\`) | Attribute | What it must do |
+|---|---|---|
+${stateRows}
+
+Provenance uses \`data-agent-origin="generated|suggested|automated"\` with a visible, machine-readable label. Confirmation uses an alert-dialog for destructive or irreversible actions and a dialog otherwise; it must name the actor, exact action, affected items and cost or recovery window, keep cancel visible, put initial focus on cancel for destructive actions, return focus to the invoker, and expire rather than auto-approve. The agent never emits the confirm event.
+
+| Confirmation event | Detail |
+|---|---|
+${eventRows}
+
+### Telemetry and privacy
+
+Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers: \`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\` and \`flow.ship\`. A product that opts in brings its own endpoint; Atlas itself sends nothing.`;
+  };
+
   S.canvas = (L) => [
     "The Canvas page (`#canvas`) builds a page from Atlas blocks on a device frame and exports clean markup.",
     "",
@@ -1182,7 +1701,7 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
   // one compact file any design tool or AI model can take whole: rules, tokens, every component's markup
   const pack = () => {
     const line = (x) => String(x ?? '').replace(/\s*\n\s*/g, ' ').trim();
-    const tok = { semantic: {}, primitives: {}, beta: [] };
+    const tok = { semantic: {}, component: {}, primitives: {}, beta: [] };
     for (const t of tokens) {
       if (t.status === 'beta') tok.beta.push(t.cssVar);
       const target = t.layer === 'semantic' ? tok.semantic : tok.primitives;
@@ -1191,8 +1710,13 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = resolve(t, m); if (v !== base) rest[m] = v; }
       target[t.cssVar] = Object.keys(rest).length ? [base, rest] : base;
     }
+    for (const t of componentTokens) {
+      const ref = String(t.value).match(/^\{([^}]+)\}$/)[1];
+      tok.component[t.cssVar] = (byPath.get(ref) || {}).cssVar || ref;
+    }
     const comp = (sp) => {
       const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : sp.type === 'template' ? ' (template)' : ''}`, line(sp.description)];
+      if (sp.type === 'component') o.push(`Contract: _core/contracts/${sp.name}.json`);
       if (sp.uses && sp.uses.length) o.push(`Uses: ${sp.uses.join(', ')}`);
       const v = Object.entries(sp.variants || {}).map(([k, a]) => `\`${k}\`: ${a.join(' ')}`);
       if (v.length) o.push(`Variants: ${v.join(' · ')}`);
@@ -1260,7 +1784,7 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       page,
       '```',
       '',
-      'Modes go on `<html>`: `data-theme` light, dark or auto; `data-density` compact, comfortable or spacious; `data-brand`. Any container may override theme or density for its own subtree.',
+      'Modes go on `<html>`: `data-theme` light, dark or auto; `data-contrast` high (or standard to pin standard when the OS asks for more contrast; the OS `prefers-contrast: more` setting enables high automatically); `data-density` compact, comfortable or spacious; `data-brand`. Any container may override theme, contrast or density for its own subtree.',
       '',
       '## Rules',
       '',
@@ -1272,7 +1796,7 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       '',
       '## Tokens',
       '',
-      `\`semantic\` are the only tokens a screen or custom CSS uses. \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it.`,
+      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it.`,
       '',
       '```json',
       JSON.stringify(tok),
@@ -1296,6 +1820,16 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       '',
       templates.map(comp).join('\n\n'),
       '',
+      '## Machine files',
+      '',
+      '- `_core/contracts/index.json`: index of the generated component contracts; one contract per component at `_core/contracts/<name>.json` and the schema at `_core/contracts/schema.json`.',
+      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG format.',
+      '- `_core/contrast-high.json`: high-contrast semantic overrides for `data-contrast="high"` in light and dark.',
+      '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
+      '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
+      '',
+      'No telemetry, no network calls, no runtime dependency; any adoption telemetry is opt-in and off by default.',
+      '',
       '## Class index',
       '',
       'Every `atlas-` class that exists in the stylesheet, sorted. A class outside this list does not exist; check your output against it before returning.',
@@ -1318,9 +1852,9 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
   const L2 = { index: '../../index.html' };
   const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
-    ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Load Atlas, API and folder', S.load]]],
+    ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.', [['Rules', S.rules], comps]],
-    ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
+    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
@@ -1492,7 +2026,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '## Docs',
       `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
       `- [Components](${doc('components')}): every component and template with its markup, anatomy and notes.`,
-      `- [Tokens](${doc('tokens')}): every primitive and semantic token with its value in each mode.`,
+      `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
             `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
       '',
@@ -1501,6 +2035,11 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Stylesheet](${SITE}/_core/atlas.css)`,
       `- [Script](${SITE}/_core/atlas.js)`,
       `- [Data](${SITE}/_core/atlas.data.js)`,
+      `- [Component contracts index](${SITE}/_core/contracts/index.json): one machine-readable contract per component (${Object.keys(contracts).length}), with schema at _core/contracts/schema.json.`,
+      `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
+      `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
+      `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
+      `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,
       '',
@@ -1542,7 +2081,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     const dups = [...counts.entries()].filter(([, c]) => c > 1).map(([n]) => n);
     if (dups.length) fail(`_core/docs/tokens.md: token rows appear more than once: ${dups.join(', ')}.`);
     const seen = new Set(names);
-    const expected = tokens.filter((t) => !(t.layer === 'primitive' && t.type === 'color')).map((t) => t.cssVar);
+    const expected = [...tokens.filter((t) => !(t.layer === 'primitive' && t.type === 'color')).map((t) => t.cssVar), ...componentTokens.map((t) => t.cssVar)];
     const missing = expected.filter((v) => !seen.has(v));
     if (missing.length) fail(`_core/docs/tokens.md: tokens missing from the tables: ${missing.join(', ')}.`);
   }

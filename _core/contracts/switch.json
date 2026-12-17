@@ -1,0 +1,129 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "switch",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "On/off setting that applies immediately. Native checkbox with role=switch.",
+  "root": {
+    "selector": ".atlas-switch",
+    "el": [
+      "label"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-label-position": {
+      "attr": "data-label-position",
+      "type": "enum",
+      "values": [
+        "end",
+        "start"
+      ],
+      "default": "end"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-switch",
+      "required": true,
+      "el": [
+        "label"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-switch__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-switch__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    },
+    "state": {
+      "selector": ".atlas-switch__state",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "checked": {
+      "selector": ":checked"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "loading": {
+      "selector": "[aria-busy=\"true\"]"
+    },
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"]"
+    }
+  },
+  "a11y": {
+    "role": "switch",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Space",
+        "action": "Toggle"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.3",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Label names the setting, not the state.",
+      "Optional .atlas-switch__state shows On/Off text."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-switch-control-bg",
+    "--atlas-component-switch-control-border",
+    "--atlas-component-switch-control-checked-bg",
+    "--atlas-component-switch-control-checked-bg-hover",
+    "--atlas-component-switch-control-thumb"
+  ],
+  "ai": {
+    "usageHints": [
+      "The input is the track; no extra markup",
+      "Label the setting, not \"On/Off\"",
+      "Choosing (How should they choose?): Does a setting apply the moment it changes? → Switch (<label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\">)."
+    ],
+    "whenToUse": "Instant settings.",
+    "whenNotToUse": "Form values submitted later."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<label class=\"atlas-switch\">\n  <input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"notify\">\n  <span class=\"atlas-switch__label\">Notifications</span>\n</label>"
+    }
+  ]
+}

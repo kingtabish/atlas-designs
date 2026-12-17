@@ -1,0 +1,144 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "select",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Native select with a CSS chevron. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
+  "root": {
+    "selector": ".atlas-select",
+    "el": [
+      "select"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "wrap": {
+      "selector": ".atlas-select-wrap",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "root": {
+      "selector": ".atlas-select",
+      "required": true,
+      "el": [
+        "select"
+      ]
+    }
+  },
+  "states": {
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"], :user-invalid"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "loading": {
+      "selector": "[aria-busy=\"true\"]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "combobox",
+      "listbox"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move focus to and from the select"
+      },
+      {
+        "keys": "Space, or Alt+ArrowDown",
+        "action": "Open the option list"
+      },
+      {
+        "keys": "ArrowUp / ArrowDown",
+        "action": "Move to the previous or next option"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last option in the open list"
+      },
+      {
+        "keys": "A letter or digit",
+        "action": "Jump to the next option that starts with it (type-ahead)"
+      },
+      {
+        "keys": "Enter",
+        "action": "Choose the highlighted option and close the list"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "3.2.2",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Never navigate or submit on change (3.2.2).",
+      "Native select has no readonly: use disabled with a stated reason, or show the value as text.",
+      "The component ships no script: the open list, its type-ahead and its keys are the browser’s."
+    ]
+  },
+  "events": [],
+  "tokens": [
+    "--atlas-component-select-control-bg",
+    "--atlas-component-select-control-border",
+    "--atlas-component-select-control-invalid",
+    "--atlas-component-select-control-bg-disabled",
+    "--atlas-component-select-option-bg-hover",
+    "--atlas-component-select-option-bg-selected"
+  ],
+  "ai": {
+    "usageHints": [
+      "Short fixed lists use select",
+      "Long or searchable lists use combobox",
+      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form",
+      "Group related options with optgroup; the grouped example shows it",
+      "Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class=\"atlas-select-wrap\"><select class=\"atlas-select\">)."
+    ],
+    "whenToUse": "Pick one of 5 to 15 options.",
+    "whenNotToUse": "Searchable lists (combobox)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"country\">Country</label>\n  <div class=\"atlas-select-wrap\">\n    <select class=\"atlas-select\" id=\"country\" name=\"country\">\n      <option value=\"\">Choose</option>\n      <option>Spain</option>\n    </select>\n  </div>\n</div>"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "listbox",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant.",
+  "root": {
+    "selector": ".atlas-listbox",
+    "el": [
+      "div",
+      "ul"
+    ]
+  },
+  "props": {
+    "aria-multiselectable": {
+      "attr": "aria-multiselectable",
+      "type": "boolean"
+    },
+    "aria-orientation": {
+      "attr": "aria-orientation",
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-invalid": {
+      "attr": "aria-invalid",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "aria-readonly": {
+      "attr": "aria-readonly",
+      "type": "boolean"
+    },
+    "data-atlas-name": {
+      "attr": "data-atlas-name",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-listbox",
+      "required": true,
+      "el": [
+        "ul",
+        "div"
+      ]
+    },
+    "option": {
+      "selector": ".atlas-listbox__option",
+      "required": true,
+      "el": [
+        "li",
+        "div"
+      ]
+    },
+    "group-label": {
+      "selector": ".atlas-listbox__group-label",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "selected": {
+      "selector": "[aria-selected=\"true\"]"
+    },
+    "active": {
+      "selector": "[data-active]"
+    },
+    "disabled": {
+      "selector": "[aria-disabled=\"true\"]"
+    },
+    "readonly": {
+      "selector": "[aria-readonly=\"true\"]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "listbox",
+      "option"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "ArrowUp, ArrowDown",
+        "action": "Move"
+      },
+      {
+        "keys": "Home, End",
+        "action": "First, last"
+      },
+      {
+        "keys": "Space",
+        "action": "Toggle (multiple) or select"
+      },
+      {
+        "keys": "Enter",
+        "action": "Select (single)"
+      },
+      {
+        "keys": "Shift+Arrows",
+        "action": "Extend range (multiple)"
+      },
+      {
+        "keys": "Ctrl+A",
+        "action": "Select all (multiple)"
+      },
+      {
+        "keys": "Type letters",
+        "action": "Type-ahead"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.1.1",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Selected has a check mark, not tint alone."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:select",
+      "detail": "{value, item, selected}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "One tab stop; options are not focusable",
+      "data-atlas-name posts values via hidden inputs"
+    ],
+    "whenToUse": "Visible multi-select lists.",
+    "whenNotToUse": "Compact dropdowns (select)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<ul class=\"atlas-listbox\" role=\"listbox\" aria-label=\"Fruit\">\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Apple</li>\n  <li class=\"atlas-listbox__option\" role=\"option\" aria-selected=\"false\">Pear</li>\n</ul>"
+    }
+  ]
+}

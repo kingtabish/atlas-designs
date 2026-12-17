@@ -1,0 +1,116 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "code-block",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Preformatted code with a language label and a copy button.",
+  "root": {
+    "selector": ".atlas-code-block",
+    "el": [
+      "figure"
+    ]
+  },
+  "props": {
+    "data-wrap": {
+      "attr": "data-wrap",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-code-block",
+      "required": true
+    },
+    "header": {
+      "selector": ".atlas-code-block__header",
+      "required": false
+    },
+    "lang": {
+      "selector": ".atlas-code-block__lang",
+      "required": false
+    },
+    "copy": {
+      "selector": ".atlas-code-block__copy",
+      "required": false
+    },
+    "status": {
+      "selector": ".atlas-code-block__status",
+      "required": false
+    },
+    "pre": {
+      "selector": ".atlas-code-block__pre",
+      "required": true
+    },
+    "tools": {
+      "selector": ".atlas-code-block__tools",
+      "required": false
+    }
+  },
+  "states": {
+    "ready": {
+      "selector": "[data-atlas-ready] once the copy button is wired"
+    },
+    "copied": {
+      "selector": "the status slot reads Copied, cleared after 2 s"
+    },
+    "copy failed": {
+      "selector": "the status slot reads Copy failed"
+    },
+    "focus": {
+      "selector": ":focus-visible on the pre, which scrolls"
+    }
+  },
+  "a11y": {
+    "role": "Pre with copy button",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Copy (on button)"
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Scroll pre when focused"
+      }
+    ],
+    "wcag": [
+      "1.4.10",
+      "2.1.1",
+      "4.1.3"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "pre is tabindex=0 because it scrolls",
+      "Result announced via live region (\"Copied\")",
+      "aria-label on focusable pre"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:copy",
+      "detail": "{length, source}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Labels come from data-atlas-label-* with English defaults"
+    ],
+    "whenToUse": "Show code or commands.",
+    "whenNotToUse": "Inline code: use <code>.",
+    "commonMistakes": [
+      "Missing pre label"
+    ]
+  },
+  "examples": [
+    {
+      "title": "HTML with a copy button",
+      "html": "<figure class=\"atlas-code-block\">\n    <figcaption class=\"atlas-code-block__header\">\n      <span class=\"atlas-code-block__lang\">HTML</span>\n      <span class=\"atlas-code-block__tools\"><span class=\"atlas-code-block__status\" aria-hidden=\"true\"></span>\n      <button type=\"button\" class=\"atlas-code-block__copy\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M3 11V4a1 1 0 011-1h7\"/></svg><span>Copy code</span></button></span>\n    </figcaption>\n    <pre class=\"atlas-code-block__pre\" tabindex=\"0\" aria-label=\"HTML code sample\" dir=\"ltr\"><code>&lt;span class=&quot;atlas-badge&quot; data-tone=&quot;success&quot;&gt;Active&lt;/span&gt;</code></pre>\n  </figure>"
+    }
+  ]
+}

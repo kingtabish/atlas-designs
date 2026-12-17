@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build is up to date and every build check passes
+        run: node _core/build.mjs --check
+      - name: Syntax check
+        run: |
+          for f in _core/*.mjs; do node --check "$f"; done
+          node --check _core/atlas.js
+      - name: Validator positive fixture
+        run: node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/contracts/fixtures/good.html
+      - name: Validator negative fixture fails with exit 1
+        run: |
+          set +e
+          node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css --json _core/contracts/fixtures/bad.html > /tmp/validator-bad.json 2>&1
+          code=$?
+          cat /tmp/validator-bad.json
+          test "$code" -eq 1
+      - name: Smoke harness (no browser)
+        run: node _core/smoke.mjs --harness
+      - name: Install Playwright and three browsers
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Smoke in Chromium
+        run: node _core/smoke.mjs --browser chromium
+      - name: Smoke in Firefox
+        run: node _core/smoke.mjs --browser firefox
+      - name: Smoke in WebKit
+        run: node _core/smoke.mjs --browser webkit
+      - name: Every specification at seven widths
+        run: node _core/smoke.mjs --widths --browser chromium
+      - name: Canvas proof in Chromium, Firefox and WebKit
+        run: node _core/canvas-proof.mjs

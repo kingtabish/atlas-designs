@@ -1,0 +1,140 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "icon-button",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch.",
+  "root": {
+    "selector": ".atlas-icon-button",
+    "el": [
+      "button"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "ghost",
+        "primary",
+        "secondary",
+        "danger"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-controls": {
+      "attr": "aria-controls",
+      "type": "string"
+    },
+    "aria-disabled": {
+      "attr": "aria-disabled",
+      "type": "boolean"
+    },
+    "aria-expanded": {
+      "attr": "aria-expanded",
+      "type": "boolean"
+    },
+    "aria-haspopup": {
+      "attr": "aria-haspopup",
+      "type": "enum",
+      "values": [
+        "menu"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-copy-button": {
+      "attr": "data-atlas-copy-button",
+      "type": "boolean"
+    },
+    "data-atlas-copy-target": {
+      "attr": "data-atlas-copy-target",
+      "type": "string"
+    },
+    "data-atlas-tooltip": {
+      "attr": "data-atlas-tooltip",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-icon-button",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "loading": {
+      "selector": "[aria-busy=\"true\"]"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "button",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Activate"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.3",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "A tooltip is extra help, never the name."
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "aria-label is required",
+      "Icon svg gets aria-hidden=\"true\"",
+      "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" aria-label=\"...\">)."
+    ],
+    "whenToUse": "Compact toolbars and row actions.",
+    "whenNotToUse": "Actions that need a visible text label.",
+    "commonMistakes": [
+      "Missing aria-label"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Add item\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\"/></svg>\n</button>"
+    }
+  ]
+}

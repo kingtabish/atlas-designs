@@ -1,0 +1,102 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "toggle-button",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Button that holds an on/off state through aria-pressed. Label stays the same in both states.",
+  "root": {
+    "selector": ".atlas-toggle-button",
+    "el": [
+      "button"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "aria-pressed": {
+      "attr": "aria-pressed",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-toggle-button",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-toggle-button__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    }
+  },
+  "states": {
+    "pressed": {
+      "selector": "[aria-pressed=\"true\"]"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "button",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Toggle"
+      }
+    ],
+    "wcag": [
+      "1.4.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.3",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Pressed adds a check glyph, not colour alone."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value: boolean}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "State lives in aria-pressed",
+      "JS only flips the attribute"
+    ],
+    "whenToUse": "Formatting toggles, filters on/off.",
+    "whenNotToUse": "Settings that save instantly (switch)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<button type=\"button\" class=\"atlas-toggle-button\" aria-pressed=\"false\">Bold</button>"
+    }
+  ]
+}

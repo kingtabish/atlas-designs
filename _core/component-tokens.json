@@ -1,0 +1,847 @@
+{
+  "$description": "Atlas Design component tokens (tier 3). Scoped aliases only: every $value references a tier-2 semantic token by DTCG path, never a literal and never a tier-1 reference. A component token exists only where a component needs a named override point. Naming: component.<component>.<part>.<property>[.<state>] maps to --atlas-component-<component>-<part>-<property>[-<state>].",
+  "button": {
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Primary button fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-button-primary-bg"
+          }
+        }
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg-hover}",
+        "$description": "Primary button fill on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-button-primary-bg-hover"
+          }
+        }
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg-active}",
+        "$description": "Primary button fill on active (pressed).",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-button-primary-bg-active"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.action.primary.text}",
+        "$description": "Primary button label and icon.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-button-primary-text"
+          }
+        }
+      }
+    }
+  },
+  "text-field": {
+    "control": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Field fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-text-field-control-bg"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}",
+        "$description": "Field fill when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-text-field-control-bg-disabled"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.input}",
+        "$description": "Field outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-text-field-control-border"
+          }
+        }
+      },
+      "border-invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Field outline when aria-invalid=\"true\" or :user-invalid.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-text-field-control-border-invalid"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.placeholder}",
+        "$description": "Placeholder ink inside an empty field.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-text-field-placeholder-text"
+          }
+        }
+      }
+    }
+  },
+  "dialog": {
+    "surface": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface-raised}",
+        "$description": "Dialog panel fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-dialog-surface-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "Dialog divider outline (header and footer rules).",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-dialog-surface-border"
+          }
+        }
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{elevation.5}",
+        "$description": "Dialog panel shadow.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-dialog-surface-elevation"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.scrim}",
+        "$description": "Backdrop behind the modal dialog.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-dialog-overlay-bg"
+          }
+        }
+      }
+    },
+    "body": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{density.space.4}",
+        "$description": "Dialog body spacing; follows density.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-dialog-body-padding"
+          }
+        }
+      }
+    }
+  },
+  "card": {
+    "surface": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Card fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-surface-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.subtle}",
+        "$description": "Card subtle outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-surface-border"
+          }
+        }
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{elevation.2}",
+        "$description": "Raised card shadow.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-surface-elevation"
+          }
+        }
+      }
+    },
+    "hover": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.hover}",
+        "$description": "Interactive card fill on hover and focus.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-hover-bg"
+          }
+        }
+      }
+    },
+    "inverse": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.inverse}",
+        "$description": "Inverse card fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-inverse-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.inverse}",
+        "$description": "Inverse card ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-card-inverse-text"
+          }
+        }
+      }
+    }
+  },
+  "alert": {
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.info.solid-bg}",
+        "$description": "Info alert signal colour: icon disc and edge bar.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-info-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.info.solid-text}",
+        "$description": "Glyph colour on the info alert icon disc.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-info-on"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.info.text}",
+        "$description": "Info alert title ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-info-text"
+          }
+        }
+      }
+    },
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.success.solid-bg}",
+        "$description": "Success alert signal colour: icon disc and edge bar.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-success-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.success.solid-text}",
+        "$description": "Glyph colour on the success alert icon disc.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-success-on"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.success.text}",
+        "$description": "Success alert title ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-success-text"
+          }
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.warning.solid-bg}",
+        "$description": "Warning alert signal colour: icon disc and edge bar.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-warning-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.warning.solid-text}",
+        "$description": "Glyph colour on the warning alert icon disc.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-warning-on"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.warning.text}",
+        "$description": "Warning alert title ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-warning-text"
+          }
+        }
+      }
+    },
+    "danger": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.danger.solid-bg}",
+        "$description": "Danger alert signal colour: icon disc and edge bar.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-danger-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.danger.solid-text}",
+        "$description": "Glyph colour on the danger alert icon disc.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-danger-on"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Danger alert title ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-danger-text"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Neutral alert signal colour: icon disc and edge bar.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-neutral-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Glyph colour on the neutral alert icon disc.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-neutral-on"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Neutral alert title ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-alert-neutral-text"
+          }
+        }
+      }
+    }
+  },
+  "tabs": {
+    "list": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Tab list baseline and edge divider.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-list-border"
+          }
+        }
+      }
+    },
+    "tab": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Resting tab label ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-tab-text"
+          }
+        }
+      },
+      "hover-bg": {
+        "$type": "color",
+        "$value": "{color.bg.hover}",
+        "$description": "Tab fill on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-tab-hover-bg"
+          }
+        }
+      },
+      "text-strong": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Hovered and selected tab label ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-tab-text-strong"
+          }
+        }
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Disabled tab label ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-tab-text-disabled"
+          }
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Selected tab underline or inline-end indicator.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tabs-tab-indicator"
+          }
+        }
+      }
+    }
+  },
+  "badge": {
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface-sunken}",
+        "$description": "Neutral badge fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-neutral-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Neutral badge label ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-neutral-text"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.strong}",
+        "$description": "Neutral badge outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-neutral-border"
+          }
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.info.bg}",
+        "$description": "Info badge fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-info-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.info.text}",
+        "$description": "Info badge label and outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-info-text"
+          }
+        }
+      }
+    },
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.success.bg}",
+        "$description": "Success badge fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-success-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.success.text}",
+        "$description": "Success badge label and outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-success-text"
+          }
+        }
+      }
+    },
+    "warning": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.warning.bg}",
+        "$description": "Warning badge fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-warning-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.warning.text}",
+        "$description": "Warning badge label and outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-warning-text"
+          }
+        }
+      }
+    },
+    "danger": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.danger.bg}",
+        "$description": "Danger badge fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-danger-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Danger badge label and outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-badge-danger-text"
+          }
+        }
+      }
+    }
+  },
+  "tooltip": {
+    "surface": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.inverse}",
+        "$description": "Tooltip bubble fill and outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tooltip-surface-bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.inverse}",
+        "$description": "Tooltip text ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-tooltip-surface-text"
+          }
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "control": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Checkbox box fill when unchecked.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-checkbox-control-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.input}",
+        "$description": "Checkbox box outline when unchecked.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-checkbox-control-border"
+          }
+        }
+      },
+      "invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Checkbox outline when invalid.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-checkbox-control-invalid"
+          }
+        }
+      },
+      "checked-bg": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Checkbox box fill when checked.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-checkbox-control-checked-bg"
+          }
+        }
+      },
+      "check": {
+        "$type": "color",
+        "$value": "{color.action.primary.text}",
+        "$description": "Checkmark ink inside the checked box.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-checkbox-control-check"
+          }
+        }
+      }
+    }
+  },
+  "select": {
+    "control": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Select field fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-control-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.input}",
+        "$description": "Select field outline.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-control-border"
+          }
+        }
+      },
+      "invalid": {
+        "$type": "color",
+        "$value": "{color.border.danger}",
+        "$description": "Select field outline when invalid.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-control-invalid"
+          }
+        }
+      },
+      "bg-disabled": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}",
+        "$description": "Select field fill when disabled.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-control-bg-disabled"
+          }
+        }
+      }
+    },
+    "option": {
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.hover}",
+        "$description": "Option fill on hover.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-option-bg-hover"
+          }
+        }
+      },
+      "bg-selected": {
+        "$type": "color",
+        "$value": "{color.bg.selected}",
+        "$description": "Selected option fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-select-option-bg-selected"
+          }
+        }
+      }
+    }
+  },
+  "switch": {
+    "control": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}",
+        "$description": "Switch track fill when off.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-switch-control-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.input}",
+        "$description": "Switch track outline when off.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-switch-control-border"
+          }
+        }
+      },
+      "checked-bg": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Switch track fill when on.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-switch-control-checked-bg"
+          }
+        }
+      },
+      "checked-bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg-hover}",
+        "$description": "Switch track fill on hover when on.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-switch-control-checked-bg-hover"
+          }
+        }
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.action.primary.text}",
+        "$description": "Switch thumb ink in the on state.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-switch-control-thumb"
+          }
+        }
+      }
+    }
+  },
+  "field": {
+    "label": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Field label ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-label-text"
+          }
+        }
+      }
+    },
+    "hint": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}",
+        "$description": "Hint and supporting text ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-hint-text"
+          }
+        }
+      }
+    },
+    "required": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.required}",
+        "$description": "Required marker ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-required-text"
+          }
+        }
+      }
+    },
+    "error": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Error message ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-error-text"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.status.danger.solid-bg}",
+        "$description": "Error icon disc fill.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-error-bg"
+          }
+        }
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.status.danger.solid-text}",
+        "$description": "Error icon glyph ink.",
+        "$extensions": {
+          "atlas": {
+            "cssVar": "--atlas-component-field-error-on"
+          }
+        }
+      }
+    }
+  }
+}

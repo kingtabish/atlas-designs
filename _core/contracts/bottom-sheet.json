@@ -1,0 +1,194 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "bottom-sheet",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Sheet that rises from the bottom in a native dialog: modal or non-modal, drag handle, optional snap heights, safe-area aware. Centred dialog from 48rem.",
+  "root": {
+    "selector": ".atlas-bottom-sheet",
+    "el": [
+      "dialog"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "lg"
+      ]
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    },
+    "data-atlas-modal": {
+      "attr": "data-atlas-modal",
+      "type": "string"
+    },
+    "data-atlas-snaps": {
+      "attr": "data-atlas-snaps",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-bottom-sheet",
+      "required": true,
+      "el": [
+        "dialog"
+      ]
+    },
+    "handle": {
+      "selector": ".atlas-bottom-sheet__handle",
+      "required": false,
+      "el": [
+        "button",
+        "span"
+      ]
+    },
+    "header": {
+      "selector": ".atlas-bottom-sheet__header",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-bottom-sheet__title",
+      "required": true,
+      "el": [
+        "h2"
+      ]
+    },
+    "close": {
+      "selector": ".atlas-bottom-sheet__close",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "body": {
+      "selector": ".atlas-bottom-sheet__body",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "footer": {
+      "selector": ".atlas-bottom-sheet__footer",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "[open]"
+    },
+    "modal": {
+      "selector": ":modal"
+    },
+    "dragging": {
+      "selector": "[data-dragging]"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "dialog",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Cycle through the controls inside (modal: trapped by the browser)"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the sheet, focus returns to the opener"
+      },
+      {
+        "keys": "ArrowUp / ArrowDown (on the handle button)",
+        "action": "Next taller / shorter snap height"
+      },
+      {
+        "keys": "Home / End (on the handle button)",
+        "action": "Shortest / tallest snap height"
+      },
+      {
+        "keys": "Enter / Space (on the handle button)",
+        "action": "Cycle to the next snap height"
+      }
+    ],
+    "wcag": [
+      "1.3.4",
+      "1.4.10",
+      "2.1.1",
+      "2.1.2",
+      "2.4.3",
+      "2.4.7",
+      "2.4.11",
+      "2.5.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "handle and close at least 24px (44px on coarse pointers)",
+    "notes": [
+      "Modal: showModal() traps focus, makes the page inert, closes on Escape and restores focus to the opener",
+      "Non-modal (data-atlas-modal=\"false\"): no trap, the page stays usable; Escape closes it from inside. Keep it from covering the control that opened it",
+      "Name it with aria-labelledby pointing at the title. Move initial focus with data-atlas-initial-focus when the first control is not the right start",
+      "The drag handle is decorative (aria-hidden) unless it is a button with snap points; swipe is an enhancement only",
+      "From 48rem the sheet is a centred dialog and the handle disappears"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason: \"escape\" | \"outside\" | \"action\" | \"drag\" | \"programmatic\", returnValue, source}"
+    },
+    {
+      "name": "atlas:beforeclose",
+      "detail": "{reason}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:snap",
+      "detail": "{index, percent} (a snap height was chosen)"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "<dialog class=\"atlas-bottom-sheet\" aria-labelledby> with __handle, __header (__title, __close), __body, __footer",
+      "Open modal with command=\"show-modal\" commandfor=\"id\"",
+      "Non-modal: data-atlas-modal=\"false\" and a data-atlas-sheet=\"id\" trigger",
+      "Snap points: data-atlas-snaps=\"40,70,100\" and a button handle",
+      "Desktop shows a centred dialog automatically"
+    ],
+    "whenToUse": "Mobile-first secondary tasks and choices that should keep the page context visible.",
+    "whenNotToUse": "Primary navigation, long forms, or desktop-only layouts (use dialog or drawer).",
+    "commonMistakes": [
+      "Drag as the only dismissal",
+      "Missing title so the dialog has no name",
+      "Ignoring safe-area padding with custom footers"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Modal",
+      "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"bs-modal\">Share options</button>\n<dialog id=\"bs-modal\" class=\"atlas-bottom-sheet\" aria-labelledby=\"bs-modal-t\" closedby=\"any\">\n  <span class=\"atlas-bottom-sheet__handle\" aria-hidden=\"true\"></span>\n  <div class=\"atlas-bottom-sheet__header\">\n    <h2 class=\"atlas-bottom-sheet__title\" id=\"bs-modal-t\">Share this file</h2>\n    <button type=\"button\" class=\"atlas-bottom-sheet__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-bottom-sheet__body\">\n    <p>Anyone with the link can view the file.</p>\n  </div>\n  <div class=\"atlas-bottom-sheet__footer\">\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-atlas-close>Cancel</button>\n    <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\" data-atlas-close>Copy link</button>\n  </div>\n</dialog>"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "split-button",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "A primary action joined to a menu button. The menu is the Atlas menu with its popover, roving focus and positioner. Optionally remembers the last choice.",
+  "root": {
+    "selector": ".atlas-split-button",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "danger"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-remember": {
+      "attr": "data-atlas-remember",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-split-button": {
+      "attr": "data-atlas-split-button",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-split-button",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "action": {
+      "selector": ".atlas-split-button__action",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "toggle": {
+      "selector": ".atlas-split-button__toggle",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": ".atlas-split-button__toggle[aria-expanded=\"true\"]"
+    },
+    "disabled": {
+      "selector": "button:disabled"
+    },
+    "busy": {
+      "selector": "[aria-busy=\"true\"]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "group",
+      "menu",
+      "menuitem"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "On the action: run it. On the toggle: open the menu"
+      },
+      {
+        "keys": "Alt+ArrowDown",
+        "action": "Open the menu from the action"
+      },
+      {
+        "keys": "ArrowDown, ArrowUp",
+        "action": "On the toggle: open at first or last item. In the menu: move"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the menu and return focus to the toggle"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "The menu button has its own name (More save options) so it is not announced as a second Save.",
+      "Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore.",
+      "The root is a group with a label that names the whole control."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:action",
+      "detail": "{value}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{value, label} (remember mode)"
+    },
+    {
+      "name": "atlas:select",
+      "detail": "{value, item} (from the menu)"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Needs the overlays group (menu) initialised",
+      "Put data-variant and data-size on the root; JS copies them to both buttons",
+      "data-atlas-remember makes the chosen item the new primary action",
+      "The menu opens aligned to the toggle's end (data-atlas-align=\"end\")"
+    ],
+    "whenToUse": "One default action plus a few close alternatives, such as Save and Save as draft.",
+    "whenNotToUse": "Unrelated actions (menu button) or one action (button)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-split-button\" data-atlas-split-button role=\"group\" aria-label=\"Save options\" data-variant=\"primary\">\n  <button type=\"button\" class=\"atlas-button atlas-split-button__action\">Save</button>\n  <button type=\"button\" class=\"atlas-button atlas-split-button__toggle\" aria-label=\"More save options\"\n          aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sb-menu\" popovertarget=\"sb-menu\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" stroke-width=\"2\"/></svg>\n  </button>\n  <div id=\"sb-menu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-label=\"Save options\">\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Save and close</button>\n    <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Save as draft</button>\n  </div>\n</div>"
+    }
+  ]
+}

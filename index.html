@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.46.0">
+<meta name="atlas-version" content="1.47.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.46.0",
+  "version": "1.47.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.46.0"
+  "version": "1.47.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -886,8 +886,8 @@
     const templates = S.filter((s) => s.type === 'template');
     const features = [
       ['General and neutral', 'Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.'],
-      ['Tokens, one value each', prim + ' primitive and ' + sem + ' semantic tokens across light, dark, density and motion, contrast-checked by the build.'],
-      ['Readable by AI agents', 'llms.txt, llms-full.txt and a versioned pack with the rules, tokens and markup in one file.'],
+      ['Tokens, one value each', prim + ' primitive, ' + sem + ' semantic and component tokens across light, dark, high contrast, density and motion, contrast-checked by the build.'],
+      ['Readable by AI agents', 'llms.txt, llms-full.txt, a versioned pack, a machine-readable contract per component and a zero-dependency validator.'],
       ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame and export clean markup.'],
       ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy two folders, or hand over the versioned pack.']

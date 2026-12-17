@@ -1,0 +1,128 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "search-field",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Search form with glass icon, input and a clear button. Escape clears.",
+  "root": {
+    "selector": ".atlas-search-field",
+    "el": [
+      "form"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "aria-busy": {
+      "attr": "aria-busy",
+      "type": "boolean"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-search-field",
+      "required": true,
+      "el": [
+        "form"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-search-field__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-search-field__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "clear": {
+      "selector": ".atlas-search-field__clear",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    }
+  },
+  "states": {
+    "loading": {
+      "selector": "[aria-busy=\"true\"]"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "empty": {
+      "selector": "clear button hidden"
+    }
+  },
+  "a11y": {
+    "role": [
+      "search",
+      "searchbox"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Submit"
+      },
+      {
+        "keys": "Escape",
+        "action": "Clear the text"
+      }
+    ],
+    "wcag": [
+      "1.3.5",
+      "2.1.1",
+      "2.5.8",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px clear button (44px on coarse pointers)",
+    "notes": [
+      "The input still needs an accessible name (label or aria-label)."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, source}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "role=\"search\" goes on the form",
+      "Clear button is added by JS if missing",
+      "Put it in .atlas-field; data-label-position top, start or floating works on the field or the form"
+    ],
+    "whenToUse": "Site or list search.",
+    "whenNotToUse": "Picking from a fixed list (combobox)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<form class=\"atlas-search-field\" role=\"search\">\n  <svg class=\"atlas-search-field__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n  <input class=\"atlas-search-field__input\" type=\"search\" name=\"q\" aria-label=\"Search\" placeholder=\"Search\">\n</form>"
+    }
+  ]
+}

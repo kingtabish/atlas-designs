@@ -1,0 +1,240 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "lightbox",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Full-screen image viewer in a native dialog: previous and next, zoom, caption, arrow keys, preloading, focus returns to the thumbnail.",
+  "root": {
+    "selector": ".atlas-lightbox",
+    "el": [
+      "dialog"
+    ]
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-loop": {
+      "attr": "data-atlas-loop",
+      "type": "boolean"
+    }
+  },
+  "slots": {
+    "gallery": {
+      "selector": ".atlas-lightbox-gallery",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "thumb": {
+      "selector": ".atlas-lightbox__thumb",
+      "required": false,
+      "el": [
+        "a"
+      ]
+    },
+    "root": {
+      "selector": ".atlas-lightbox",
+      "required": true,
+      "el": [
+        "dialog"
+      ]
+    },
+    "bar": {
+      "selector": ".atlas-lightbox__bar",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "counter": {
+      "selector": ".atlas-lightbox__counter",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "tools": {
+      "selector": ".atlas-lightbox__tools",
+      "required": false,
+      "el": [
+        "div"
+      ]
+    },
+    "button": {
+      "selector": ".atlas-lightbox__button",
+      "required": true,
+      "el": [
+        "button"
+      ]
+    },
+    "zoom-level": {
+      "selector": ".atlas-lightbox__zoom-level",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "figure": {
+      "selector": ".atlas-lightbox__figure",
+      "required": true,
+      "el": [
+        "figure"
+      ]
+    },
+    "stage": {
+      "selector": ".atlas-lightbox__stage",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "image": {
+      "selector": ".atlas-lightbox__image",
+      "required": true,
+      "el": [
+        "img"
+      ]
+    },
+    "nav": {
+      "selector": ".atlas-lightbox__nav",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "caption": {
+      "selector": ".atlas-lightbox__caption",
+      "required": false,
+      "el": [
+        "figcaption"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "[open]"
+    },
+    "zoomed": {
+      "selector": "[data-zoomed]"
+    },
+    "loading": {
+      "selector": ".atlas-lightbox__image[data-state=loading]"
+    },
+    "error": {
+      "selector": ".atlas-lightbox__image[data-state=error]"
+    },
+    "disabled": {
+      "selector": "[aria-disabled=true] (previous at the first image, zoom limits)"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": [
+      "dialog",
+      "group",
+      "status",
+      "img"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow toward inline-end / inline-start",
+        "action": "Next / previous image (not while zoomed with focus on the image: then they scroll)"
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last image"
+      },
+      {
+        "keys": "+ / - / 0",
+        "action": "Zoom in / zoom out / reset"
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move between the controls (trapped in the dialog)"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the viewer, focus returns to the current thumbnail"
+      }
+    ],
+    "wcag": [
+      "1.1.1",
+      "1.4.4",
+      "1.4.10",
+      "2.1.1",
+      "2.1.2",
+      "2.4.3",
+      "2.4.7",
+      "2.5.1",
+      "2.5.8",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "controls 44px",
+    "notes": [
+      "Thumbnails are links to the full image, so the gallery works without JavaScript and the image opens in the browser",
+      "The viewer is a modal <dialog>: focus is trapped, the page is inert, Escape closes it and focus goes back to the thumbnail of the image last shown",
+      "Every image needs alt text: it comes from the thumbnail alt (or data-atlas-alt). The caption is data-atlas-caption",
+      "\"Image n of total\" and the caption are announced through a polite status region when the image changes",
+      "Swipe is optional (touch, not zoomed); every swipe has a button and an arrow key. Zoom has buttons, + - 0 keys and double click, and the zoomed image scrolls with the keyboard when the stage is focused",
+      "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-inverse) in both themes"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{index, total, src, trigger} (an image is shown)"
+    },
+    {
+      "name": "atlas:zoom",
+      "detail": "{level, reason}"
+    },
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason, returnValue, source}"
+    },
+    {
+      "name": "atlas:beforeclose",
+      "detail": "{reason}",
+      "cancelable": true
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Thumbnails: <a class=\"atlas-lightbox__thumb\" href=\"full.jpg\" data-atlas-lightbox=\"id\" data-atlas-caption><img alt></a>",
+      "Viewer: <dialog id class=\"atlas-lightbox\" aria-label> with __bar, __figure (__stage > __image, __nav, __caption)",
+      "Buttons use data-atlas-lightbox-action; close uses data-atlas-close",
+      "Wrap around: data-atlas-loop on the dialog",
+      "Listen for atlas:change"
+    ],
+    "whenToUse": "Enlarging photos and screenshots from a gallery or article.",
+    "whenNotToUse": "Slideshows of content (carousel), video, or documents (open the file).",
+    "commonMistakes": [
+      "Thumbnails without alt text",
+      "Missing nav buttons for keyboard and touch users",
+      "Large images not preloaded"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Gallery",
+      "html": "<ul class=\"atlas-lightbox-gallery\">\n  <li><a class=\"atlas-lightbox__thumb\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%201%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%231f5f4a%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22290%22%20r%3D%22120%22%20fill%3D%22%23d9b04c%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%201%3C%2Ftext%3E%3C%2Fsvg%3E\" data-atlas-lightbox=\"lb-main\" data-atlas-caption=\"Green hills at dawn\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%201%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%231f5f4a%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22290%22%20r%3D%22120%22%20fill%3D%22%23d9b04c%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%201%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Green hills at dawn\" loading=\"lazy\"></a></li>\n  <li><a class=\"atlas-lightbox__thumb\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%202%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%232b4a7a%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%22320%22%20r%3D%22120%22%20fill%3D%22%23f0c38e%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%202%3C%2Ftext%3E%3C%2Fsvg%3E\" data-atlas-lightbox=\"lb-main\" data-atlas-caption=\"Blue valley\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%202%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%232b4a7a%22%2F%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%22320%22%20r%3D%22120%22%20fill%3D%22%23f0c38e%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%202%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Blue valley\" loading=\"lazy\"></a></li>\n  <li><a class=\"atlas-lightbox__thumb\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%203%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%236a3b5e%22%2F%3E%3Ccircle%20cx%3D%22660%22%20cy%3D%22350%22%20r%3D%22120%22%20fill%3D%22%23e8d27a%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%203%3C%2Ftext%3E%3C%2Fsvg%3E\" data-atlas-lightbox=\"lb-main\" data-atlas-caption=\"Plum dusk\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%203%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%236a3b5e%22%2F%3E%3Ccircle%20cx%3D%22660%22%20cy%3D%22350%22%20r%3D%22120%22%20fill%3D%22%23e8d27a%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%203%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Plum dusk\" loading=\"lazy\"></a></li>\n  <li><a class=\"atlas-lightbox__thumb\" href=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%204%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%233b5b3e%22%2F%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%22380%22%20r%3D%22120%22%20fill%3D%22%23b7d6e8%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%204%3C%2Ftext%3E%3C%2Fsvg%3E\" data-atlas-lightbox=\"lb-main\" data-atlas-caption=\"Pine shade\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Ctitle%3ESample%204%3C%2Ftitle%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22%233b5b3e%22%2F%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%22380%22%20r%3D%22120%22%20fill%3D%22%23b7d6e8%22%2F%3E%3Cpath%20d%3D%22M0%20800V560c200-120%20360-40%20560-120s440-140%20640-40v400z%22%20fill%3D%22%2300000055%22%2F%3E%3Cpath%20d%3D%22M0%20800V660c240-80%20420%2020%20620-40s380-80%20580-10v190z%22%20fill%3D%22%2300000066%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22110%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20fill%3D%22%23fff%22%3ESample%20image%204%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Pine shade\" loading=\"lazy\"></a></li>\n</ul>\n<dialog id=\"lb-main\" class=\"atlas-lightbox\" aria-label=\"Image viewer\">\n  <div class=\"atlas-lightbox__bar\">\n    <span class=\"atlas-lightbox__counter\"></span>\n    <div class=\"atlas-lightbox__tools\">\n      <button type=\"button\" class=\"atlas-lightbox__button\" data-atlas-lightbox-action=\"zoom-out\" aria-label=\"Zoom out\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 10h12\"/></svg></button>\n      <span class=\"atlas-lightbox__zoom-level\" aria-hidden=\"true\">100%</span>\n      <button type=\"button\" class=\"atlas-lightbox__button\" data-atlas-lightbox-action=\"zoom-in\" aria-label=\"Zoom in\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 10h12M10 4v12\"/></svg></button>\n      <button type=\"button\" class=\"atlas-lightbox__button\" data-atlas-lightbox-action=\"zoom-reset\" aria-label=\"Reset zoom\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 5h10v10H5z\"/></svg></button>\n      <button type=\"button\" class=\"atlas-lightbox__button\" data-atlas-close aria-label=\"Close\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 5 10 10M15 5 5 15\"/></svg></button>\n    </div>\n  </div>\n  <figure class=\"atlas-lightbox__figure\">\n    <div class=\"atlas-lightbox__stage\"><img class=\"atlas-lightbox__image\" alt=\"\"></div>\n    <button type=\"button\" class=\"atlas-lightbox__button atlas-lightbox__nav\" data-dir=\"prev\" data-atlas-lightbox-action=\"prev\" aria-label=\"Previous image\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 4-6 6 6 6\"/></svg></button>\n    <button type=\"button\" class=\"atlas-lightbox__button atlas-lightbox__nav\" data-dir=\"next\" data-atlas-lightbox-action=\"next\" aria-label=\"Next image\"><svg viewBox=\"0 0 20 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m8 4 6 6-6 6\"/></svg></button>\n    <figcaption class=\"atlas-lightbox__caption\"></figcaption>\n  </figure>\n</dialog>"
+    }
+  ]
+}

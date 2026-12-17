@@ -1,0 +1,126 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "radio-group",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Native fieldset of radios with custom paint. Native arrow-key roving.",
+  "root": {
+    "selector": ".atlas-radio-group",
+    "el": [
+      "fieldset"
+    ]
+  },
+  "props": {
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-radio-group",
+      "required": true,
+      "el": [
+        "fieldset"
+      ]
+    },
+    "legend": {
+      "selector": ".atlas-radio-group__legend",
+      "required": true,
+      "el": [
+        "legend"
+      ]
+    },
+    "item": {
+      "selector": ".atlas-radio-group__item",
+      "required": true,
+      "el": [
+        "label"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-radio-group__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-radio-group__label",
+      "required": true,
+      "el": [
+        "span"
+      ]
+    }
+  },
+  "states": {
+    "checked": {
+      "selector": ":checked"
+    },
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"]"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    }
+  },
+  "a11y": {
+    "role": [
+      "radio",
+      "group"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Move and select (native)"
+      },
+      {
+        "keys": "Space",
+        "action": "Select focused"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.5.8",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "Do not add role=radiogroup on the fieldset."
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "All radios share one name",
+      "Legend is the group label",
+      "Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? → Radio group (<fieldset class=\"atlas-radio-group\">)."
+    ],
+    "whenToUse": "Choose one of 2 to 7.",
+    "whenNotToUse": "Multiple choice (checkbox)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<fieldset class=\"atlas-radio-group\">\n  <legend class=\"atlas-radio-group__legend\">Plan</legend>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan\" value=\"a\" checked><span class=\"atlas-radio-group__label\">Basic</span></label>\n  <label class=\"atlas-radio-group__item\"><input class=\"atlas-radio-group__input\" type=\"radio\" name=\"plan\" value=\"b\"><span class=\"atlas-radio-group__label\">Pro</span></label>\n</fieldset>"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.46.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.47.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -918,6 +918,490 @@
       --atlas-motion-duration-300: 0.01ms;
       --atlas-motion-duration-500: 0.01ms;
       --atlas-motion-duration-1200: 1200ms;
+    }
+  }
+
+  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component. */
+  :root {
+    --atlas-component-button-primary-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-button-primary-bg-hover: var(--atlas-color-action-primary-bg-hover);
+    --atlas-component-button-primary-bg-active: var(--atlas-color-action-primary-bg-active);
+    --atlas-component-button-primary-text: var(--atlas-color-action-primary-text);
+    --atlas-component-text-field-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-text-field-control-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-text-field-control-border: var(--atlas-color-border-input);
+    --atlas-component-text-field-control-border-invalid: var(--atlas-color-border-danger);
+    --atlas-component-text-field-placeholder-text: var(--atlas-color-text-placeholder);
+    --atlas-component-dialog-surface-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-dialog-surface-border: var(--atlas-color-border-subtle);
+    --atlas-component-dialog-surface-elevation: var(--atlas-elevation-5);
+    --atlas-component-dialog-overlay-bg: var(--atlas-color-bg-scrim);
+    --atlas-component-dialog-body-padding: var(--atlas-density-space-4);
+    --atlas-component-card-surface-bg: var(--atlas-color-bg-surface);
+    --atlas-component-card-surface-border: var(--atlas-color-border-subtle);
+    --atlas-component-card-surface-elevation: var(--atlas-elevation-2);
+    --atlas-component-card-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-card-inverse-bg: var(--atlas-color-bg-inverse);
+    --atlas-component-card-inverse-text: var(--atlas-color-text-inverse);
+    --atlas-component-alert-info-bg: var(--atlas-color-status-info-solid-bg);
+    --atlas-component-alert-info-on: var(--atlas-color-status-info-solid-text);
+    --atlas-component-alert-info-text: var(--atlas-color-status-info-text);
+    --atlas-component-alert-success-bg: var(--atlas-color-status-success-solid-bg);
+    --atlas-component-alert-success-on: var(--atlas-color-status-success-solid-text);
+    --atlas-component-alert-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-alert-warning-bg: var(--atlas-color-status-warning-solid-bg);
+    --atlas-component-alert-warning-on: var(--atlas-color-status-warning-solid-text);
+    --atlas-component-alert-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-alert-danger-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-alert-danger-on: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-alert-danger-text: var(--atlas-color-status-danger-text);
+    --atlas-component-alert-neutral-bg: var(--atlas-color-text-secondary);
+    --atlas-component-alert-neutral-on: var(--atlas-color-bg-surface);
+    --atlas-component-alert-neutral-text: var(--atlas-color-text-primary);
+    --atlas-component-tabs-list-border: var(--atlas-color-border-default);
+    --atlas-component-tabs-tab-text: var(--atlas-color-text-secondary);
+    --atlas-component-tabs-tab-hover-bg: var(--atlas-color-bg-hover);
+    --atlas-component-tabs-tab-text-strong: var(--atlas-color-text-primary);
+    --atlas-component-tabs-tab-text-disabled: var(--atlas-color-text-disabled);
+    --atlas-component-tabs-tab-indicator: var(--atlas-color-action-primary-bg);
+    --atlas-component-badge-neutral-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-badge-neutral-text: var(--atlas-color-text-primary);
+    --atlas-component-badge-neutral-border: var(--atlas-color-border-strong);
+    --atlas-component-badge-info-bg: var(--atlas-color-status-info-bg);
+    --atlas-component-badge-info-text: var(--atlas-color-status-info-text);
+    --atlas-component-badge-success-bg: var(--atlas-color-status-success-bg);
+    --atlas-component-badge-success-text: var(--atlas-color-status-success-text);
+    --atlas-component-badge-warning-bg: var(--atlas-color-status-warning-bg);
+    --atlas-component-badge-warning-text: var(--atlas-color-status-warning-text);
+    --atlas-component-badge-danger-bg: var(--atlas-color-status-danger-bg);
+    --atlas-component-badge-danger-text: var(--atlas-color-status-danger-text);
+    --atlas-component-tooltip-surface-bg: var(--atlas-color-bg-inverse);
+    --atlas-component-tooltip-surface-text: var(--atlas-color-text-inverse);
+    --atlas-component-checkbox-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-checkbox-control-border: var(--atlas-color-border-input);
+    --atlas-component-checkbox-control-invalid: var(--atlas-color-border-danger);
+    --atlas-component-checkbox-control-checked-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-checkbox-control-check: var(--atlas-color-action-primary-text);
+    --atlas-component-select-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-select-control-border: var(--atlas-color-border-input);
+    --atlas-component-select-control-invalid: var(--atlas-color-border-danger);
+    --atlas-component-select-control-bg-disabled: var(--atlas-color-bg-disabled);
+    --atlas-component-select-option-bg-hover: var(--atlas-color-bg-hover);
+    --atlas-component-select-option-bg-selected: var(--atlas-color-bg-selected);
+    --atlas-component-switch-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-switch-control-border: var(--atlas-color-border-input);
+    --atlas-component-switch-control-checked-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-switch-control-checked-bg-hover: var(--atlas-color-action-primary-bg-hover);
+    --atlas-component-switch-control-thumb: var(--atlas-color-action-primary-text);
+    --atlas-component-field-label-text: var(--atlas-color-text-primary);
+    --atlas-component-field-hint-text: var(--atlas-color-text-secondary);
+    --atlas-component-field-required-text: var(--atlas-color-text-required);
+    --atlas-component-field-error-text: var(--atlas-color-status-danger-text);
+    --atlas-component-field-error-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-field-error-on: var(--atlas-color-status-danger-solid-text);
+  }
+
+  /* Contrast: high. Text, borders, focus, actions, status and surfaces move to AAA text contrast (7:1) and raised UI contrast. */
+  [data-contrast="high"] {
+    --atlas-color-bg-canvas: var(--atlas-color-white);
+    --atlas-color-bg-surface: var(--atlas-color-white);
+    --atlas-color-bg-surface-raised: var(--atlas-color-white);
+    --atlas-color-bg-surface-sunken: var(--atlas-color-neutral-50);
+    --atlas-color-bg-disabled: var(--atlas-color-neutral-100);
+    --atlas-color-text-primary: var(--atlas-color-neutral-1050);
+    --atlas-color-text-secondary: var(--atlas-color-neutral-1050);
+    --atlas-color-text-tertiary: var(--atlas-color-neutral-950);
+    --atlas-color-text-placeholder: var(--atlas-color-neutral-950);
+    --atlas-color-text-disabled: var(--atlas-color-neutral-800);
+    --atlas-color-text-link: var(--atlas-color-brand-900);
+    --atlas-color-text-link-hover: var(--atlas-color-brand-950);
+    --atlas-color-text-brand: var(--atlas-color-brand-900);
+    --atlas-color-text-required: var(--atlas-color-error-800);
+    --atlas-color-border-subtle: var(--atlas-color-neutral-700);
+    --atlas-color-border-default: var(--atlas-color-neutral-800);
+    --atlas-color-border-strong: var(--atlas-color-neutral-950);
+    --atlas-color-border-input: var(--atlas-color-neutral-950);
+    --atlas-color-border-focus: var(--atlas-color-neutral-1050);
+    --atlas-color-border-danger: var(--atlas-color-error-800);
+    --atlas-color-action-primary-bg: var(--atlas-color-brand-900);
+    --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-950);
+    --atlas-color-action-primary-bg-active: var(--atlas-color-black);
+    --atlas-color-action-primary-text: var(--atlas-color-white);
+    --atlas-color-action-secondary-bg: var(--atlas-color-white);
+    --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-100);
+    --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-200);
+    --atlas-color-action-secondary-text: var(--atlas-color-neutral-1050);
+    --atlas-color-action-secondary-border: var(--atlas-color-neutral-1050);
+    --atlas-color-action-ghost-text: var(--atlas-color-neutral-1050);
+    --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-100);
+    --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-200);
+    --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+    --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+    --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+    --atlas-color-action-danger-text: var(--atlas-color-white);
+    --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-200);
+    --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-950);
+    --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-200);
+    --atlas-color-status-info-bg: var(--atlas-color-info-100);
+    --atlas-color-status-info-border: var(--atlas-color-info-800);
+    --atlas-color-status-info-text: var(--atlas-color-info-900);
+    --atlas-color-status-info-icon: var(--atlas-color-info-800);
+    --atlas-color-status-info-solid-bg: var(--atlas-color-info-900);
+    --atlas-color-status-info-solid-text: var(--atlas-color-white);
+    --atlas-color-status-success-bg: var(--atlas-color-success-100);
+    --atlas-color-status-success-border: var(--atlas-color-success-800);
+    --atlas-color-status-success-text: var(--atlas-color-success-900);
+    --atlas-color-status-success-icon: var(--atlas-color-success-800);
+    --atlas-color-status-success-solid-bg: var(--atlas-color-success-900);
+    --atlas-color-status-success-solid-text: var(--atlas-color-white);
+    --atlas-color-status-warning-bg: var(--atlas-color-warning-100);
+    --atlas-color-status-warning-border: var(--atlas-color-warning-800);
+    --atlas-color-status-warning-text: var(--atlas-color-warning-900);
+    --atlas-color-status-warning-icon: var(--atlas-color-warning-800);
+    --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-900);
+    --atlas-color-status-warning-solid-text: var(--atlas-color-white);
+    --atlas-color-status-danger-bg: var(--atlas-color-error-100);
+    --atlas-color-status-danger-border: var(--atlas-color-error-800);
+    --atlas-color-status-danger-text: var(--atlas-color-error-900);
+    --atlas-color-status-danger-icon: var(--atlas-color-error-800);
+    --atlas-color-status-danger-solid-bg: var(--atlas-color-error-900);
+    --atlas-color-status-danger-solid-text: var(--atlas-color-white);
+  }
+
+  [data-theme="dark"][data-contrast="high"] {
+    --atlas-color-bg-canvas: var(--atlas-color-black);
+    --atlas-color-bg-surface: var(--atlas-color-black);
+    --atlas-color-bg-surface-raised: var(--atlas-color-black);
+    --atlas-color-bg-surface-sunken: var(--atlas-color-black);
+    --atlas-color-bg-disabled: var(--atlas-color-neutral-900);
+    --atlas-color-text-primary: var(--atlas-color-white);
+    --atlas-color-text-secondary: var(--atlas-color-white);
+    --atlas-color-text-tertiary: var(--atlas-color-white);
+    --atlas-color-text-placeholder: var(--atlas-color-neutral-100);
+    --atlas-color-text-disabled: var(--atlas-color-neutral-200);
+    --atlas-color-text-link: var(--atlas-color-brand-200);
+    --atlas-color-text-link-hover: var(--atlas-color-brand-100);
+    --atlas-color-text-brand: var(--atlas-color-brand-200);
+    --atlas-color-text-required: var(--atlas-color-error-200);
+    --atlas-color-border-subtle: var(--atlas-color-neutral-600);
+    --atlas-color-border-default: var(--atlas-color-neutral-500);
+    --atlas-color-border-strong: var(--atlas-color-white);
+    --atlas-color-border-input: var(--atlas-color-neutral-100);
+    --atlas-color-border-focus: var(--atlas-color-white);
+    --atlas-color-border-danger: var(--atlas-color-error-200);
+    --atlas-color-action-primary-bg: var(--atlas-color-brand-300);
+    --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-200);
+    --atlas-color-action-primary-bg-active: var(--atlas-color-brand-100);
+    --atlas-color-action-primary-text: var(--atlas-color-neutral-1050);
+    --atlas-color-action-secondary-bg: var(--atlas-color-neutral-900);
+    --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-800);
+    --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-700);
+    --atlas-color-action-secondary-text: var(--atlas-color-white);
+    --atlas-color-action-secondary-border: var(--atlas-color-white);
+    --atlas-color-action-ghost-text: var(--atlas-color-white);
+    --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-900);
+    --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-800);
+    --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+    --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+    --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+    --atlas-color-action-danger-text: var(--atlas-color-white);
+    --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-800);
+    --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-100);
+    --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-800);
+    --atlas-color-status-info-bg: var(--atlas-color-info-900);
+    --atlas-color-status-info-border: var(--atlas-color-info-300);
+    --atlas-color-status-info-text: var(--atlas-color-info-100);
+    --atlas-color-status-info-icon: var(--atlas-color-info-200);
+    --atlas-color-status-info-solid-bg: var(--atlas-color-info-200);
+    --atlas-color-status-info-solid-text: var(--atlas-color-neutral-1050);
+    --atlas-color-status-success-bg: var(--atlas-color-success-900);
+    --atlas-color-status-success-border: var(--atlas-color-success-300);
+    --atlas-color-status-success-text: var(--atlas-color-success-100);
+    --atlas-color-status-success-icon: var(--atlas-color-success-200);
+    --atlas-color-status-success-solid-bg: var(--atlas-color-success-200);
+    --atlas-color-status-success-solid-text: var(--atlas-color-neutral-1050);
+    --atlas-color-status-warning-bg: var(--atlas-color-warning-900);
+    --atlas-color-status-warning-border: var(--atlas-color-warning-300);
+    --atlas-color-status-warning-text: var(--atlas-color-warning-100);
+    --atlas-color-status-warning-icon: var(--atlas-color-warning-200);
+    --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-200);
+    --atlas-color-status-warning-solid-text: var(--atlas-color-neutral-1050);
+    --atlas-color-status-danger-bg: var(--atlas-color-error-900);
+    --atlas-color-status-danger-border: var(--atlas-color-error-300);
+    --atlas-color-status-danger-text: var(--atlas-color-error-100);
+    --atlas-color-status-danger-icon: var(--atlas-color-error-200);
+    --atlas-color-status-danger-solid-bg: var(--atlas-color-error-200);
+    --atlas-color-status-danger-solid-text: var(--atlas-color-neutral-1050);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"][data-contrast="high"] {
+      --atlas-color-bg-canvas: var(--atlas-color-black);
+      --atlas-color-bg-surface: var(--atlas-color-black);
+      --atlas-color-bg-surface-raised: var(--atlas-color-black);
+      --atlas-color-bg-surface-sunken: var(--atlas-color-black);
+      --atlas-color-bg-disabled: var(--atlas-color-neutral-900);
+      --atlas-color-text-primary: var(--atlas-color-white);
+      --atlas-color-text-secondary: var(--atlas-color-white);
+      --atlas-color-text-tertiary: var(--atlas-color-white);
+      --atlas-color-text-placeholder: var(--atlas-color-neutral-100);
+      --atlas-color-text-disabled: var(--atlas-color-neutral-200);
+      --atlas-color-text-link: var(--atlas-color-brand-200);
+      --atlas-color-text-link-hover: var(--atlas-color-brand-100);
+      --atlas-color-text-brand: var(--atlas-color-brand-200);
+      --atlas-color-text-required: var(--atlas-color-error-200);
+      --atlas-color-border-subtle: var(--atlas-color-neutral-600);
+      --atlas-color-border-default: var(--atlas-color-neutral-500);
+      --atlas-color-border-strong: var(--atlas-color-white);
+      --atlas-color-border-input: var(--atlas-color-neutral-100);
+      --atlas-color-border-focus: var(--atlas-color-white);
+      --atlas-color-border-danger: var(--atlas-color-error-200);
+      --atlas-color-action-primary-bg: var(--atlas-color-brand-300);
+      --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-200);
+      --atlas-color-action-primary-bg-active: var(--atlas-color-brand-100);
+      --atlas-color-action-primary-text: var(--atlas-color-neutral-1050);
+      --atlas-color-action-secondary-bg: var(--atlas-color-neutral-900);
+      --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-800);
+      --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-700);
+      --atlas-color-action-secondary-text: var(--atlas-color-white);
+      --atlas-color-action-secondary-border: var(--atlas-color-white);
+      --atlas-color-action-ghost-text: var(--atlas-color-white);
+      --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-900);
+      --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+      --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+      --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+      --atlas-color-action-danger-text: var(--atlas-color-white);
+      --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-100);
+      --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-800);
+      --atlas-color-status-info-bg: var(--atlas-color-info-900);
+      --atlas-color-status-info-border: var(--atlas-color-info-300);
+      --atlas-color-status-info-text: var(--atlas-color-info-100);
+      --atlas-color-status-info-icon: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-bg: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-success-bg: var(--atlas-color-success-900);
+      --atlas-color-status-success-border: var(--atlas-color-success-300);
+      --atlas-color-status-success-text: var(--atlas-color-success-100);
+      --atlas-color-status-success-icon: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-bg: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-warning-bg: var(--atlas-color-warning-900);
+      --atlas-color-status-warning-border: var(--atlas-color-warning-300);
+      --atlas-color-status-warning-text: var(--atlas-color-warning-100);
+      --atlas-color-status-warning-icon: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-danger-bg: var(--atlas-color-error-900);
+      --atlas-color-status-danger-border: var(--atlas-color-error-300);
+      --atlas-color-status-danger-text: var(--atlas-color-error-100);
+      --atlas-color-status-danger-icon: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-bg: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-text: var(--atlas-color-neutral-1050);
+    }
+  }
+
+  /* The operating system's high-contrast preference switches high contrast on unless data-contrast="standard" pins standard. */
+  @media (prefers-contrast: more) {
+    :root:not([data-contrast="standard"]) {
+      --atlas-color-bg-canvas: var(--atlas-color-white);
+      --atlas-color-bg-surface: var(--atlas-color-white);
+      --atlas-color-bg-surface-raised: var(--atlas-color-white);
+      --atlas-color-bg-surface-sunken: var(--atlas-color-neutral-50);
+      --atlas-color-bg-disabled: var(--atlas-color-neutral-100);
+      --atlas-color-text-primary: var(--atlas-color-neutral-1050);
+      --atlas-color-text-secondary: var(--atlas-color-neutral-1050);
+      --atlas-color-text-tertiary: var(--atlas-color-neutral-950);
+      --atlas-color-text-placeholder: var(--atlas-color-neutral-950);
+      --atlas-color-text-disabled: var(--atlas-color-neutral-800);
+      --atlas-color-text-link: var(--atlas-color-brand-900);
+      --atlas-color-text-link-hover: var(--atlas-color-brand-950);
+      --atlas-color-text-brand: var(--atlas-color-brand-900);
+      --atlas-color-text-required: var(--atlas-color-error-800);
+      --atlas-color-border-subtle: var(--atlas-color-neutral-700);
+      --atlas-color-border-default: var(--atlas-color-neutral-800);
+      --atlas-color-border-strong: var(--atlas-color-neutral-950);
+      --atlas-color-border-input: var(--atlas-color-neutral-950);
+      --atlas-color-border-focus: var(--atlas-color-neutral-1050);
+      --atlas-color-border-danger: var(--atlas-color-error-800);
+      --atlas-color-action-primary-bg: var(--atlas-color-brand-900);
+      --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-950);
+      --atlas-color-action-primary-bg-active: var(--atlas-color-black);
+      --atlas-color-action-primary-text: var(--atlas-color-white);
+      --atlas-color-action-secondary-bg: var(--atlas-color-white);
+      --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-100);
+      --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-200);
+      --atlas-color-action-secondary-text: var(--atlas-color-neutral-1050);
+      --atlas-color-action-secondary-border: var(--atlas-color-neutral-1050);
+      --atlas-color-action-ghost-text: var(--atlas-color-neutral-1050);
+      --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-100);
+      --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-200);
+      --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+      --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+      --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+      --atlas-color-action-danger-text: var(--atlas-color-white);
+      --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-200);
+      --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-950);
+      --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-200);
+      --atlas-color-status-info-bg: var(--atlas-color-info-100);
+      --atlas-color-status-info-border: var(--atlas-color-info-800);
+      --atlas-color-status-info-text: var(--atlas-color-info-900);
+      --atlas-color-status-info-icon: var(--atlas-color-info-800);
+      --atlas-color-status-info-solid-bg: var(--atlas-color-info-900);
+      --atlas-color-status-info-solid-text: var(--atlas-color-white);
+      --atlas-color-status-success-bg: var(--atlas-color-success-100);
+      --atlas-color-status-success-border: var(--atlas-color-success-800);
+      --atlas-color-status-success-text: var(--atlas-color-success-900);
+      --atlas-color-status-success-icon: var(--atlas-color-success-800);
+      --atlas-color-status-success-solid-bg: var(--atlas-color-success-900);
+      --atlas-color-status-success-solid-text: var(--atlas-color-white);
+      --atlas-color-status-warning-bg: var(--atlas-color-warning-100);
+      --atlas-color-status-warning-border: var(--atlas-color-warning-800);
+      --atlas-color-status-warning-text: var(--atlas-color-warning-900);
+      --atlas-color-status-warning-icon: var(--atlas-color-warning-800);
+      --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-900);
+      --atlas-color-status-warning-solid-text: var(--atlas-color-white);
+      --atlas-color-status-danger-bg: var(--atlas-color-error-100);
+      --atlas-color-status-danger-border: var(--atlas-color-error-800);
+      --atlas-color-status-danger-text: var(--atlas-color-error-900);
+      --atlas-color-status-danger-icon: var(--atlas-color-error-800);
+      --atlas-color-status-danger-solid-bg: var(--atlas-color-error-900);
+      --atlas-color-status-danger-solid-text: var(--atlas-color-white);
+    }
+
+    [data-theme="dark"]:not([data-contrast="standard"]) {
+      --atlas-color-bg-canvas: var(--atlas-color-black);
+      --atlas-color-bg-surface: var(--atlas-color-black);
+      --atlas-color-bg-surface-raised: var(--atlas-color-black);
+      --atlas-color-bg-surface-sunken: var(--atlas-color-black);
+      --atlas-color-bg-disabled: var(--atlas-color-neutral-900);
+      --atlas-color-text-primary: var(--atlas-color-white);
+      --atlas-color-text-secondary: var(--atlas-color-white);
+      --atlas-color-text-tertiary: var(--atlas-color-white);
+      --atlas-color-text-placeholder: var(--atlas-color-neutral-100);
+      --atlas-color-text-disabled: var(--atlas-color-neutral-200);
+      --atlas-color-text-link: var(--atlas-color-brand-200);
+      --atlas-color-text-link-hover: var(--atlas-color-brand-100);
+      --atlas-color-text-brand: var(--atlas-color-brand-200);
+      --atlas-color-text-required: var(--atlas-color-error-200);
+      --atlas-color-border-subtle: var(--atlas-color-neutral-600);
+      --atlas-color-border-default: var(--atlas-color-neutral-500);
+      --atlas-color-border-strong: var(--atlas-color-white);
+      --atlas-color-border-input: var(--atlas-color-neutral-100);
+      --atlas-color-border-focus: var(--atlas-color-white);
+      --atlas-color-border-danger: var(--atlas-color-error-200);
+      --atlas-color-action-primary-bg: var(--atlas-color-brand-300);
+      --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-200);
+      --atlas-color-action-primary-bg-active: var(--atlas-color-brand-100);
+      --atlas-color-action-primary-text: var(--atlas-color-neutral-1050);
+      --atlas-color-action-secondary-bg: var(--atlas-color-neutral-900);
+      --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-800);
+      --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-700);
+      --atlas-color-action-secondary-text: var(--atlas-color-white);
+      --atlas-color-action-secondary-border: var(--atlas-color-white);
+      --atlas-color-action-ghost-text: var(--atlas-color-white);
+      --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-900);
+      --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+      --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+      --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+      --atlas-color-action-danger-text: var(--atlas-color-white);
+      --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-100);
+      --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-800);
+      --atlas-color-status-info-bg: var(--atlas-color-info-900);
+      --atlas-color-status-info-border: var(--atlas-color-info-300);
+      --atlas-color-status-info-text: var(--atlas-color-info-100);
+      --atlas-color-status-info-icon: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-bg: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-success-bg: var(--atlas-color-success-900);
+      --atlas-color-status-success-border: var(--atlas-color-success-300);
+      --atlas-color-status-success-text: var(--atlas-color-success-100);
+      --atlas-color-status-success-icon: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-bg: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-warning-bg: var(--atlas-color-warning-900);
+      --atlas-color-status-warning-border: var(--atlas-color-warning-300);
+      --atlas-color-status-warning-text: var(--atlas-color-warning-100);
+      --atlas-color-status-warning-icon: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-danger-bg: var(--atlas-color-error-900);
+      --atlas-color-status-danger-border: var(--atlas-color-error-300);
+      --atlas-color-status-danger-text: var(--atlas-color-error-100);
+      --atlas-color-status-danger-icon: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-bg: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-text: var(--atlas-color-neutral-1050);
+    }
+  }
+
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    [data-theme="auto"]:not([data-contrast="standard"]) {
+      --atlas-color-bg-canvas: var(--atlas-color-black);
+      --atlas-color-bg-surface: var(--atlas-color-black);
+      --atlas-color-bg-surface-raised: var(--atlas-color-black);
+      --atlas-color-bg-surface-sunken: var(--atlas-color-black);
+      --atlas-color-bg-disabled: var(--atlas-color-neutral-900);
+      --atlas-color-text-primary: var(--atlas-color-white);
+      --atlas-color-text-secondary: var(--atlas-color-white);
+      --atlas-color-text-tertiary: var(--atlas-color-white);
+      --atlas-color-text-placeholder: var(--atlas-color-neutral-100);
+      --atlas-color-text-disabled: var(--atlas-color-neutral-200);
+      --atlas-color-text-link: var(--atlas-color-brand-200);
+      --atlas-color-text-link-hover: var(--atlas-color-brand-100);
+      --atlas-color-text-brand: var(--atlas-color-brand-200);
+      --atlas-color-text-required: var(--atlas-color-error-200);
+      --atlas-color-border-subtle: var(--atlas-color-neutral-600);
+      --atlas-color-border-default: var(--atlas-color-neutral-500);
+      --atlas-color-border-strong: var(--atlas-color-white);
+      --atlas-color-border-input: var(--atlas-color-neutral-100);
+      --atlas-color-border-focus: var(--atlas-color-white);
+      --atlas-color-border-danger: var(--atlas-color-error-200);
+      --atlas-color-action-primary-bg: var(--atlas-color-brand-300);
+      --atlas-color-action-primary-bg-hover: var(--atlas-color-brand-200);
+      --atlas-color-action-primary-bg-active: var(--atlas-color-brand-100);
+      --atlas-color-action-primary-text: var(--atlas-color-neutral-1050);
+      --atlas-color-action-secondary-bg: var(--atlas-color-neutral-900);
+      --atlas-color-action-secondary-bg-hover: var(--atlas-color-neutral-800);
+      --atlas-color-action-secondary-bg-active: var(--atlas-color-neutral-700);
+      --atlas-color-action-secondary-text: var(--atlas-color-white);
+      --atlas-color-action-secondary-border: var(--atlas-color-white);
+      --atlas-color-action-ghost-text: var(--atlas-color-white);
+      --atlas-color-action-ghost-bg-hover: var(--atlas-color-neutral-900);
+      --atlas-color-action-ghost-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-danger-bg: var(--atlas-color-error-800);
+      --atlas-color-action-danger-bg-hover: var(--atlas-color-error-900);
+      --atlas-color-action-danger-bg-active: var(--atlas-color-black);
+      --atlas-color-action-danger-text: var(--atlas-color-white);
+      --atlas-color-action-inverse-bg-active: var(--atlas-color-neutral-800);
+      --atlas-color-action-inverse-disabled-bg: var(--atlas-color-neutral-100);
+      --atlas-color-action-inverse-disabled-text: var(--atlas-color-neutral-800);
+      --atlas-color-status-info-bg: var(--atlas-color-info-900);
+      --atlas-color-status-info-border: var(--atlas-color-info-300);
+      --atlas-color-status-info-text: var(--atlas-color-info-100);
+      --atlas-color-status-info-icon: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-bg: var(--atlas-color-info-200);
+      --atlas-color-status-info-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-success-bg: var(--atlas-color-success-900);
+      --atlas-color-status-success-border: var(--atlas-color-success-300);
+      --atlas-color-status-success-text: var(--atlas-color-success-100);
+      --atlas-color-status-success-icon: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-bg: var(--atlas-color-success-200);
+      --atlas-color-status-success-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-warning-bg: var(--atlas-color-warning-900);
+      --atlas-color-status-warning-border: var(--atlas-color-warning-300);
+      --atlas-color-status-warning-text: var(--atlas-color-warning-100);
+      --atlas-color-status-warning-icon: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-bg: var(--atlas-color-warning-200);
+      --atlas-color-status-warning-solid-text: var(--atlas-color-neutral-1050);
+      --atlas-color-status-danger-bg: var(--atlas-color-error-900);
+      --atlas-color-status-danger-border: var(--atlas-color-error-300);
+      --atlas-color-status-danger-text: var(--atlas-color-error-100);
+      --atlas-color-status-danger-icon: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-bg: var(--atlas-color-error-200);
+      --atlas-color-status-danger-solid-text: var(--atlas-color-neutral-1050);
     }
   }
 }
@@ -1858,11 +2342,11 @@
 @layer atlas.components {
   .atlas-button {
     --_h: var(--atlas-density-control-height-md);
-    --_bg: var(--atlas-color-action-primary-bg);
-    --_bg-hover: var(--atlas-color-action-primary-bg-hover);
-    --_bg-active: var(--atlas-color-action-primary-bg-active);
-    --_fg: var(--atlas-color-action-primary-text);
-    --_bd: var(--atlas-color-action-primary-bg);
+    --_bg: var(--atlas-component-button-primary-bg);
+    --_bg-hover: var(--atlas-component-button-primary-bg-hover);
+    --_bg-active: var(--atlas-component-button-primary-bg-active);
+    --_fg: var(--atlas-component-button-primary-text);
+    --_bd: var(--atlas-component-button-primary-bg);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -2272,7 +2756,7 @@
     margin: 0;
     padding: 0;
     border: var(--atlas-border-width-none);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-field-label-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -2290,13 +2774,13 @@
   .atlas-field__label {
     display: block;
     padding: 0;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-field-label-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0-02);
   }
   /* "(required)" text stays visible; the asterisk alone is aria-hidden in markup. */
-  .atlas-field__required { color: var(--atlas-color-text-required); margin-inline-start: var(--atlas-density-space-1); }
+  .atlas-field__required { color: var(--atlas-component-field-required-text); margin-inline-start: var(--atlas-density-space-1); }
 
   /* Helper text belongs under the control, not between the label and it: in a two or more column
      form the eye would otherwise jump label, helper, field, and the columns stop lining up. Order
@@ -2304,7 +2788,7 @@
   .atlas-field__hint {
     order: 3;
     margin: 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-field-hint-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -2330,7 +2814,7 @@
     gap: var(--atlas-density-space-2);
     margin: var(--atlas-density-space-1) 0 0;
     padding: 0;
-    color: var(--atlas-color-status-danger-text);
+    color: var(--atlas-component-field-error-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     animation: atlas-field-error-in var(--atlas-motion-duration-200) var(--atlas-easing-decelerate) both;
@@ -2347,8 +2831,8 @@
     /* Optically centre the disc on the first line of text. */
     margin-block-start: calc((var(--atlas-leading-18) - var(--atlas-size-16)) / 2);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-status-danger-solid-bg);
-    color: var(--atlas-color-status-danger-solid-text);
+    background: var(--atlas-component-field-error-bg);
+    color: var(--atlas-component-field-error-on);
     font-size: var(--atlas-font-size-12);
     line-height: 1;
   }
@@ -2359,12 +2843,12 @@
     order: 5;
     align-self: flex-end;
     margin: 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-field-hint-text);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
     font-variant-numeric: tabular-nums;
   }
-  .atlas-field__counter[data-state="over"] { color: var(--atlas-color-status-danger-text); }
+  .atlas-field__counter[data-state="over"] { color: var(--atlas-component-field-error-text); }
 
   /* Fieldset form: legend plays the label. */
   fieldset.atlas-field > legend.atlas-field__label { float: none; inline-size: auto; margin-block-end: var(--atlas-density-space-1); }
@@ -2381,7 +2865,7 @@
     inline-size: var(--atlas-size-12);
     block-size: var(--atlas-size-12);
     margin-block-start: calc(var(--atlas-size-12) / -2);
-    border: var(--atlas-border-width-thick) solid var(--atlas-color-text-secondary);
+    border: var(--atlas-border-width-thick) solid var(--atlas-component-field-hint-text);
     border-inline-end-color: transparent;
     border-radius: var(--atlas-radius-full);
     pointer-events: none;
@@ -2395,7 +2879,7 @@
   .atlas-field:has(:is(input:not([type="hidden"]):not([type="button"]):not([type="submit"]), select, textarea, [role="combobox"], [role="listbox"], [role="slider"]):disabled) > .atlas-field__label { color: var(--atlas-color-text-disabled); }
 
   @media (prefers-reduced-motion: reduce) {
-    .atlas-field__control[aria-busy="true"]::after { animation: none; border-inline-end-color: var(--atlas-color-text-secondary); border-block-end-color: transparent; }
+    .atlas-field__control[aria-busy="true"]::after { animation: none; border-inline-end-color: var(--atlas-component-field-hint-text); border-block-end-color: transparent; }
   }
 
   /* ---------- Label position ----------
@@ -2449,7 +2933,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-field-hint-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--_lh);
     pointer-events: none;
@@ -2477,7 +2961,7 @@
     background: linear-gradient(to bottom, transparent 35%, var(--atlas-color-bg-surface) 35%);
   }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has(:focus-visible) > .atlas-field__label { color: var(--atlas-color-text-link); }
-  :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has([aria-invalid="true"]) > .atlas-field__label { color: var(--atlas-color-status-danger-text); }
+  :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has([aria-invalid="true"]) > .atlas-field__label { color: var(--atlas-component-field-error-text); }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):is([data-disabled], :has(:is(input:not([type="hidden"]):not([type="button"]):not([type="submit"]), select, textarea, [role="combobox"], [role="listbox"], [role="slider"]):disabled)) > .atlas-field__label { color: var(--atlas-color-text-disabled); }
 
 }
@@ -2497,9 +2981,9 @@
     margin: 0;
     padding-block: var(--atlas-density-space-1);
     padding-inline: var(--atlas-density-control-padding-x);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-text-field-control-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-text-field-control-bg);
     color: var(--atlas-color-text-primary);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
@@ -2512,15 +2996,15 @@
   }
   .atlas-text-field[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); padding-block: var(--atlas-density-space-0-5); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
   .atlas-text-field[data-size="lg"] { --_h: var(--atlas-density-control-height-lg); font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); }
-  .atlas-text-field::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
+  .atlas-text-field::placeholder { color: var(--atlas-component-text-field-placeholder-text); opacity: 1; }
   .atlas-text-field:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
   .atlas-text-field:is([aria-invalid="true"], :user-invalid) {
-    border-color: var(--atlas-color-action-danger-bg);
-    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-action-danger-bg);
+    border-color: var(--atlas-component-text-field-control-border-invalid);
+    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-component-text-field-control-border-invalid);
   }
   .atlas-text-field[readonly] { background: var(--atlas-color-bg-input-readonly); border-color: var(--atlas-color-border-default); }
   .atlas-text-field:disabled {
-    background: var(--atlas-color-bg-disabled);
+    background: var(--atlas-component-text-field-control-bg-disabled);
     border-color: var(--atlas-color-border-subtle);
     color: var(--atlas-color-text-disabled);
     cursor: not-allowed;
@@ -2925,9 +3409,9 @@
     padding-block: var(--atlas-density-space-1);
     padding-inline-start: var(--atlas-density-control-padding-x);
     padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-16) + var(--atlas-density-space-1));
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-select-control-border);
     border-radius: var(--atlas-radius-md);
-    background-color: var(--atlas-color-bg-surface);
+    background-color: var(--atlas-component-select-control-bg);
     color: var(--atlas-color-text-primary);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
@@ -2941,11 +3425,11 @@
   .atlas-select[data-size="lg"] { --_h: var(--atlas-density-control-height-lg); font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); }
   .atlas-select:hover:not(:disabled) { border-color: var(--atlas-color-border-strong); }
   .atlas-select:is([aria-invalid="true"], :user-invalid) {
-    border-color: var(--atlas-color-action-danger-bg);
-    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-action-danger-bg);
+    border-color: var(--atlas-component-select-control-invalid);
+    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-component-select-control-invalid);
   }
   .atlas-select:disabled {
-    background-color: var(--atlas-color-bg-disabled);
+    background-color: var(--atlas-component-select-control-bg-disabled);
     border-color: var(--atlas-color-border-subtle);
     color: var(--atlas-color-text-disabled);
     cursor: not-allowed;
@@ -2953,7 +3437,7 @@
   .atlas-select[aria-busy="true"] { cursor: progress; }
   /* Native selects have no readonly. Use disabled (with a stated reason) or render the value as text. */
   .atlas-select[multiple], .atlas-select[size]:not([size="1"]) { padding-inline-end: var(--atlas-density-control-padding-x); background-image: none; cursor: default; }
-  .atlas-select option { background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); }
+  .atlas-select option { background: var(--atlas-component-select-control-bg); color: var(--atlas-color-text-primary); }
 
   /* Chevron on a wrapper keeps it clear of the select's own box and follows the inline end. */
   .atlas-select-wrap { position: relative; display: block; inline-size: 100%; min-inline-size: 0; }
@@ -3022,8 +3506,8 @@
       cursor: pointer;
     }
     .atlas-select option::checkmark { order: 1; margin-inline-start: auto; color: var(--atlas-color-text-brand); }
-    .atlas-select option:hover { background: var(--atlas-color-bg-hover); }
-    .atlas-select option:checked { background: var(--atlas-color-bg-selected); }
+    .atlas-select option:hover { background: var(--atlas-component-select-option-bg-hover); }
+    .atlas-select option:checked { background: var(--atlas-component-select-option-bg-selected); }
     .atlas-select option:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; background: transparent; }
     .atlas-select option:focus-visible { outline-offset: calc(var(--atlas-border-width-medium) * -1); }
     .atlas-select optgroup {
@@ -3374,10 +3858,10 @@
     block-size: var(--atlas-size-16);
     /* Centre the 20px box on the first text line. */
     margin: calc((var(--atlas-leading-22) - var(--atlas-size-16)) / 2) 0 0;
-    border: var(--atlas-border-width-thick) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thick) solid var(--atlas-component-checkbox-control-border);
     border-radius: var(--atlas-radius-xs);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-action-primary-text);
+    background: var(--atlas-component-checkbox-control-bg);
+    color: var(--atlas-component-checkbox-control-check);
     cursor: inherit;
     transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
@@ -3394,8 +3878,8 @@
   }
   .atlas-checkbox__input:checked,
   .atlas-checkbox__input:indeterminate {
-    background: var(--atlas-color-action-primary-bg);
-    border-color: var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-checkbox-control-checked-bg);
+    border-color: var(--atlas-component-checkbox-control-checked-bg);
   }
   .atlas-checkbox__input:checked::before { transform: scale(1); }
   /* Dash for mixed state: different shape, so the state is not colour alone. */
@@ -3403,8 +3887,8 @@
     clip-path: polygon(20% 42%, 80% 42%, 80% 58%, 20% 58%);
     transform: scale(1);
   }
-  .atlas-checkbox__input:is([aria-invalid="true"], :user-invalid):not(:checked, :indeterminate) { border-color: var(--atlas-color-action-danger-bg); }
-  .atlas-checkbox__input:is([aria-invalid="true"], :user-invalid):checked { box-shadow: 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-action-danger-bg); }
+  .atlas-checkbox__input:is([aria-invalid="true"], :user-invalid):not(:checked, :indeterminate) { border-color: var(--atlas-component-checkbox-control-invalid); }
+  .atlas-checkbox__input:is([aria-invalid="true"], :user-invalid):checked { box-shadow: 0 0 0 var(--atlas-border-width-thin) var(--atlas-component-checkbox-control-invalid); }
   .atlas-checkbox__input:disabled {
     background: var(--atlas-color-bg-disabled);
     border-color: var(--atlas-color-border-subtle);
@@ -3529,10 +4013,10 @@
     inline-size: var(--_w);
     block-size: var(--_h);
     margin: 0;
-    border: var(--atlas-border-width-medium) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-medium) solid var(--atlas-component-switch-control-border);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-border-input);
+    background: var(--atlas-component-switch-control-bg);
+    color: var(--atlas-component-switch-control-border);
     cursor: inherit;
     transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
@@ -3554,11 +4038,11 @@
     transition: translate var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
   .atlas-switch:hover .atlas-switch__input:not(:checked, :disabled, [aria-invalid="true"]) { border-color: var(--atlas-color-border-strong); color: var(--atlas-color-border-strong); }
-  .atlas-switch:hover .atlas-switch__input:checked:not(:disabled) { background: var(--atlas-color-action-primary-bg-hover); border-color: var(--atlas-color-action-primary-bg-hover); }
+  .atlas-switch:hover .atlas-switch__input:checked:not(:disabled) { background: var(--atlas-component-switch-control-checked-bg-hover); border-color: var(--atlas-component-switch-control-checked-bg-hover); }
   .atlas-switch__input:checked {
-    background: var(--atlas-color-action-primary-bg);
-    border-color: var(--atlas-color-action-primary-bg);
-    color: var(--atlas-color-action-primary-text);
+    background: var(--atlas-component-switch-control-checked-bg);
+    border-color: var(--atlas-component-switch-control-checked-bg);
+    color: var(--atlas-component-switch-control-thumb);
   }
   .atlas-switch__input:checked::before {
     translate: calc(var(--_w) - var(--_h)) 0;
@@ -4351,9 +4835,9 @@
     overflow: hidden;
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
+    background: var(--atlas-component-dialog-surface-bg);
     color: var(--atlas-color-text-primary);
-    box-shadow: var(--atlas-elevation-5);
+    box-shadow: var(--atlas-component-dialog-surface-elevation);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     overscroll-behavior: contain;
@@ -4368,7 +4852,7 @@
   }
 
   .atlas-dialog::backdrop {
-    background: var(--atlas-color-bg-scrim);
+    background: var(--atlas-component-dialog-overlay-bg);
   }
 
   /* Scroll lock while any modal dialog is open. No scrollbar-gutter: with classic scrollbars it left a strip beside the scrim and kept a docked drawer off the edge. */
@@ -4380,7 +4864,7 @@
     display: flex;
     align-items: flex-start;
     gap: var(--atlas-density-space-3);
-    padding-block: var(--atlas-density-space-4) var(--atlas-density-space-2);
+    padding-block: var(--atlas-component-dialog-body-padding) var(--atlas-density-space-2);
     padding-inline: var(--atlas-density-space-5);
   }
 
@@ -4399,7 +4883,7 @@
   .atlas-dialog__body {
     flex: 1 1 auto;
     min-block-size: 0;
-    padding-block: var(--atlas-density-space-2) var(--atlas-density-space-4);
+    padding-block: var(--atlas-density-space-2) var(--atlas-component-dialog-body-padding);
     padding-inline: var(--atlas-density-space-5);
     overflow: auto;
     overscroll-behavior: contain;
@@ -4411,9 +4895,9 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--atlas-density-gap-control);
-    padding-block: var(--atlas-density-space-3) var(--atlas-density-space-4);
+    padding-block: var(--atlas-density-space-3) var(--atlas-component-dialog-body-padding);
     padding-inline: var(--atlas-density-space-5);
-    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle);
+    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-component-dialog-surface-border);
   }
 
   .atlas-dialog__close {
@@ -4866,10 +5350,10 @@
     inline-size: max-content;
     max-inline-size: min(var(--atlas-tooltip-max-inline-size, 20rem), calc(100vw - var(--atlas-space-4)));
     max-block-size: var(--_max-block, 100dvh);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-bg-inverse);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-tooltip-surface-bg);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-inverse);
-    color: var(--atlas-color-text-inverse);
+    background: var(--atlas-component-tooltip-surface-bg);
+    color: var(--atlas-component-tooltip-surface-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0);
@@ -5267,9 +5751,9 @@
   .atlas-alert {
     /* Same pattern as field errors and the error summary: a neutral surface, a tone coloured edge bar, a solid icon disc and
        tone coloured title text. The tone never rests on a tinted fill alone, and the icon plus text carry it (1.4.1). */
-    --_tone: var(--atlas-color-status-info-solid-bg);
-    --_on: var(--atlas-color-status-info-solid-text);
-    --_text: var(--atlas-color-status-info-text);
+    --_tone: var(--atlas-component-alert-info-bg);
+    --_on: var(--atlas-component-alert-info-on);
+    --_text: var(--atlas-component-alert-info-text);
     --_disc: var(--atlas-size-24);
     box-sizing: border-box;
     display: flex;
@@ -5280,18 +5764,18 @@
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-inline-start: var(--atlas-border-width-thick) solid var(--_tone);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-alert-neutral-on);
+    color: var(--atlas-component-alert-neutral-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     overflow-wrap: anywhere;
   }
   .atlas-alert[hidden] { display: none; }
 
-  .atlas-alert[data-tone="success"] { --_tone: var(--atlas-color-status-success-solid-bg); --_on: var(--atlas-color-status-success-solid-text); --_text: var(--atlas-color-status-success-text); }
-  .atlas-alert[data-tone="warning"] { --_tone: var(--atlas-color-status-warning-solid-bg); --_on: var(--atlas-color-status-warning-solid-text); --_text: var(--atlas-color-status-warning-text); }
-  .atlas-alert[data-tone="danger"] { --_tone: var(--atlas-color-status-danger-solid-bg); --_on: var(--atlas-color-status-danger-solid-text); --_text: var(--atlas-color-status-danger-text); }
-  .atlas-alert[data-tone="neutral"] { --_tone: var(--atlas-color-text-secondary); --_on: var(--atlas-color-bg-surface); --_text: var(--atlas-color-text-primary); }
+  .atlas-alert[data-tone="success"] { --_tone: var(--atlas-component-alert-success-bg); --_on: var(--atlas-component-alert-success-on); --_text: var(--atlas-component-alert-success-text); }
+  .atlas-alert[data-tone="warning"] { --_tone: var(--atlas-component-alert-warning-bg); --_on: var(--atlas-component-alert-warning-on); --_text: var(--atlas-component-alert-warning-text); }
+  .atlas-alert[data-tone="danger"] { --_tone: var(--atlas-component-alert-danger-bg); --_on: var(--atlas-component-alert-danger-on); --_text: var(--atlas-component-alert-danger-text); }
+  .atlas-alert[data-tone="neutral"] { --_tone: var(--atlas-component-alert-neutral-bg); --_on: var(--atlas-component-alert-neutral-on); --_text: var(--atlas-component-alert-neutral-text); }
 
   /* Solid disc with the glyph inside. It is centred on the first line of text. */
   .atlas-alert__icon {
@@ -5601,7 +6085,7 @@
     gap: var(--atlas-density-space-1);
     min-inline-size: 0;
     overflow-x: auto;
-    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-component-tabs-list-border);
     scrollbar-width: thin;
   }
 
@@ -5609,7 +6093,7 @@
     flex-direction: column;
     overflow-x: visible;
     border-block-end: 0;
-    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-component-tabs-list-border);
   }
 
   .atlas-tabs__tab {
@@ -5632,7 +6116,7 @@
     border-end-start-radius: 0;
     border-end-end-radius: 0;
     background: transparent;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-tabs-tab-text);
     font: inherit;
     white-space: nowrap;
     cursor: pointer;
@@ -5653,14 +6137,14 @@
 
   /* Tabs sit in an overflow container, so the focus ring is drawn inside the tab. */
   .atlas-tabs__tab:focus-visible { outline-offset: calc(var(--atlas-border-width-medium) * -1); }
-  .atlas-tabs__tab:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
+  .atlas-tabs__tab:hover { background: var(--atlas-component-tabs-tab-hover-bg); color: var(--atlas-component-tabs-tab-text-strong); }
 
   .atlas-tabs__tab[aria-selected="true"] {
-    border-color: var(--atlas-color-action-primary-bg);
-    color: var(--atlas-color-text-primary);
+    border-color: var(--atlas-component-tabs-tab-indicator);
+    color: var(--atlas-component-tabs-tab-text-strong);
   }
 
-  .atlas-tabs__tab[aria-disabled="true"] { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
+  .atlas-tabs__tab[aria-disabled="true"] { color: var(--atlas-component-tabs-tab-text-disabled); cursor: not-allowed; }
   .atlas-tabs__tab[aria-disabled="true"]:hover { background: transparent; }
 
   .atlas-tabs__panel { min-inline-size: 0; }
@@ -6652,9 +7136,9 @@
 /* Atlas badge. Static label or count. Information is in the text, tone is reinforced by icon + border (never colour alone). */
 @layer atlas.components {
   .atlas-badge {
-    --_bg: var(--atlas-color-bg-surface-sunken);
-    --_fg: var(--atlas-color-text-primary);
-    --_bd: var(--atlas-color-border-strong);
+    --_bg: var(--atlas-component-badge-neutral-bg);
+    --_fg: var(--atlas-component-badge-neutral-text);
+    --_bd: var(--atlas-component-badge-neutral-border);
     display: inline-flex;
     align-items: center;
     gap: var(--atlas-density-space-1);
@@ -6674,11 +7158,11 @@
     overflow-wrap: anywhere;
     vertical-align: middle;
   }
-  .atlas-badge[data-tone="brand"] { --_bg: var(--atlas-color-bg-brand-subtle); --_fg: var(--atlas-color-text-primary); --_bd: var(--atlas-color-border-strong); }
-  .atlas-badge[data-tone="info"] { --_bg: var(--atlas-color-status-info-bg); --_fg: var(--atlas-color-status-info-text); --_bd: var(--atlas-color-status-info-text); }
-  .atlas-badge[data-tone="success"] { --_bg: var(--atlas-color-status-success-bg); --_fg: var(--atlas-color-status-success-text); --_bd: var(--atlas-color-status-success-text); }
-  .atlas-badge[data-tone="warning"] { --_bg: var(--atlas-color-status-warning-bg); --_fg: var(--atlas-color-status-warning-text); --_bd: var(--atlas-color-status-warning-text); }
-  .atlas-badge[data-tone="danger"] { --_bg: var(--atlas-color-status-danger-bg); --_fg: var(--atlas-color-status-danger-text); --_bd: var(--atlas-color-status-danger-text); }
+  .atlas-badge[data-tone="brand"] { --_bg: var(--atlas-color-bg-brand-subtle); --_fg: var(--atlas-component-badge-neutral-text); --_bd: var(--atlas-component-badge-neutral-border); }
+  .atlas-badge[data-tone="info"] { --_bg: var(--atlas-component-badge-info-bg); --_fg: var(--atlas-component-badge-info-text); --_bd: var(--atlas-component-badge-info-text); }
+  .atlas-badge[data-tone="success"] { --_bg: var(--atlas-component-badge-success-bg); --_fg: var(--atlas-component-badge-success-text); --_bd: var(--atlas-component-badge-success-text); }
+  .atlas-badge[data-tone="warning"] { --_bg: var(--atlas-component-badge-warning-bg); --_fg: var(--atlas-component-badge-warning-text); --_bd: var(--atlas-component-badge-warning-text); }
+  .atlas-badge[data-tone="danger"] { --_bg: var(--atlas-component-badge-danger-bg); --_fg: var(--atlas-component-badge-danger-text); --_bd: var(--atlas-component-badge-danger-text); }
 
   /* Solid: only the tones that have a tested solid pair. */
   .atlas-badge[data-variant="solid"][data-tone="info"] { --_bg: var(--atlas-color-status-info-solid-bg); --_fg: var(--atlas-color-status-info-solid-text); --_bd: var(--atlas-color-status-info-solid-bg); }
@@ -6688,7 +7172,7 @@
   .atlas-badge[data-variant="solid"]:is([data-tone="neutral"], [data-tone="brand"], :not([data-tone])) { --_bg: var(--atlas-color-action-primary-bg); --_fg: var(--atlas-color-action-primary-text); --_bd: var(--atlas-color-action-primary-bg); }
 
   /* Outline keeps the tested text.primary on bg.surface pair; only the border carries the tone. */
-  .atlas-badge[data-variant="outline"] { --_bg: var(--atlas-color-bg-surface); --_fg: var(--atlas-color-text-primary); }
+  .atlas-badge[data-variant="outline"] { --_bg: var(--atlas-color-bg-surface); --_fg: var(--atlas-component-badge-neutral-text); }
   .atlas-badge[data-size="sm"] { font-size: var(--atlas-font-size-10); padding-inline: var(--atlas-density-space-1-5); }
   .atlas-badge[data-size="lg"] { font-size: var(--atlas-font-size-12); padding-inline: var(--atlas-density-space-2-5); min-block-size: var(--atlas-size-24); }
 
@@ -6833,7 +7317,7 @@
 /* Atlas card. Single primary action via stretched link on the title link only. */
 @layer atlas.components {
   .atlas-card {
-    --_bg: var(--atlas-color-bg-surface);
+    --_bg: var(--atlas-component-card-surface-bg);
     --_bd: var(--atlas-color-border-default);
     --_pad: var(--atlas-density-space-4);
     position: relative;
@@ -6850,7 +7334,7 @@
       outline-color var(--atlas-motion-duration-100) var(--atlas-easing-standard),
       translate var(--atlas-motion-duration-200) var(--atlas-easing-decelerate);
   }
-  .atlas-card[data-variant="raised"] { --_bg: var(--atlas-color-bg-surface-raised); --_bd: var(--atlas-color-border-subtle); box-shadow: var(--atlas-elevation-2); }
+  .atlas-card[data-variant="raised"] { --_bg: var(--atlas-color-bg-surface-raised); --_bd: var(--atlas-component-card-surface-border); box-shadow: var(--atlas-component-card-surface-elevation); }
   .atlas-card[data-variant="filled"] { --_bg: var(--atlas-color-bg-surface-sunken); --_bd: transparent; }
   .atlas-card[data-pad="0"] { --_pad: var(--atlas-density-space-0); }
   .atlas-card[data-pad="6"] { --_pad: var(--atlas-density-space-6); }
@@ -6892,7 +7376,7 @@
   .atlas-card[data-interactive] .atlas-card__title :is(a, button),
   .atlas-card[data-interactive]:not(:has(.atlas-card__title :is(a, button))) .atlas-card__actions:has(> :is(a, button):only-child),
   .atlas-card[data-interactive]:not(:has(.atlas-card__title :is(a, button))) .atlas-card__actions > :is(a, button):only-child { position: static; }
-  .atlas-card[data-interactive]:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-card[data-interactive]:hover { background: var(--atlas-component-card-hover-bg); }
   @media (prefers-reduced-motion: no-preference) {
     .atlas-card[data-interactive]:hover { translate: 0 calc(var(--atlas-space-0-5) * -1); }
     .atlas-card[data-interactive]:active { translate: 0 0; }
@@ -6905,12 +7389,12 @@
 
   /* Inverse card: emphasis on a dark surface in a light page (and the reverse in dark theme). */
   .atlas-card[data-variant="inverse"] {
-    --_bg: var(--atlas-color-bg-inverse);
+    --_bg: var(--atlas-component-card-inverse-bg);
     --_bd: var(--atlas-color-border-inverse);
-    color: var(--atlas-color-text-inverse);
+    color: var(--atlas-component-card-inverse-text);
   }
   .atlas-card[data-variant="inverse"] .atlas-card__title,
-  .atlas-card[data-variant="inverse"] .atlas-card__title :is(a, button) { color: var(--atlas-color-text-inverse); }
+  .atlas-card[data-variant="inverse"] .atlas-card__title :is(a, button) { color: var(--atlas-component-card-inverse-text); }
   .atlas-card[data-variant="inverse"] .atlas-card__subtitle,
   .atlas-card[data-variant="inverse"] .atlas-card__meta,
   .atlas-card[data-variant="inverse"] .atlas-card__body { color: var(--atlas-color-text-inverse-secondary); }

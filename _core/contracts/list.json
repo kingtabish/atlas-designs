@@ -1,0 +1,114 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "list",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Plain, divided or bordered list. Interactive rows are links or buttons that fill the row.",
+  "root": {
+    "selector": ".atlas-list",
+    "el": [
+      "ul"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "plain",
+        "divided",
+        "bordered"
+      ]
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-list",
+      "required": true
+    },
+    "item": {
+      "selector": ".atlas-list__item",
+      "required": true
+    },
+    "main": {
+      "selector": ".atlas-list__main",
+      "required": false
+    },
+    "title": {
+      "selector": ".atlas-list__title",
+      "required": false
+    },
+    "meta": {
+      "selector": ".atlas-list__meta",
+      "required": false
+    },
+    "end": {
+      "selector": ".atlas-list__end",
+      "required": false
+    },
+    "link": {
+      "selector": ".atlas-list__link",
+      "required": false
+    }
+  },
+  "states": {
+    "current": {
+      "selector": "[aria-current=page|true] on .atlas-list__link"
+    },
+    "hover": {
+      "selector": ":hover on .atlas-list__link (title underlines)"
+    },
+    "focus": {
+      "selector": ":focus-visible on .atlas-list__link"
+    }
+  },
+  "a11y": {
+    "role": "list",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between row links"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "2.5.8"
+    ],
+    "minTarget": "24px (44px on coarse pointers)",
+    "notes": [
+      "role=list restores semantics in Safari",
+      "aria-current on selected row"
+    ]
+  },
+  "events": [],
+  "ai": {
+    "usageHints": [
+      "ul needs role=\"list\"",
+      "Row link class: atlas-list__link",
+      "Choosing (How do I show records?): Otherwise → List (<ul class=\"atlas-list\" role=\"list\">)."
+    ],
+    "whenToUse": "Simple collections.",
+    "whenNotToUse": "Multi-column data: table.",
+    "commonMistakes": [
+      "Missing role=list"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Plain list",
+      "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Design tokens</span><span class=\"atlas-list__meta\">Updated today</span></span><span class=\"atlas-list__end\"><bdi>12</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Components</span><span class=\"atlas-list__meta\">Updated yesterday</span></span><span class=\"atlas-list__end\"><bdi>72</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Page templates</span><span class=\"atlas-list__meta\">Updated <time datetime=\"2026-12-03\">03/Dec/2026</time></span></span><span class=\"atlas-list__end\"><bdi>7</bdi></span></li>\n  </ul>"
+    }
+  ]
+}

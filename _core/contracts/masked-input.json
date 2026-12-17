@@ -1,0 +1,148 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "masked-input",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Text field that formats input against a pattern (phone, date, card, ID) with caret-safe editing, paste handling and a screen reader hint.",
+  "root": {
+    "selector": ".atlas-masked-input",
+    "el": [
+      "input"
+    ]
+  },
+  "props": {
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "mono"
+      ]
+    },
+    "data-atlas-transform": {
+      "attr": "data-atlas-transform",
+      "type": "enum",
+      "values": [
+        "upper",
+        "lower"
+      ]
+    },
+    "data-atlas-submit": {
+      "attr": "data-atlas-submit",
+      "type": "enum",
+      "values": [
+        "raw"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-label": {
+      "attr": "aria-label",
+      "type": "string"
+    },
+    "data-atlas-mask": {
+      "attr": "data-atlas-mask",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-masked-input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    }
+  },
+  "states": {
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"]"
+    },
+    "read only": {
+      "selector": "[readonly]"
+    },
+    "disabled": {
+      "selector": ":disabled"
+    }
+  },
+  "a11y": {
+    "role": "textbox",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Printable characters",
+        "action": "Insert if they fit the next slot; matching literals are swallowed"
+      },
+      {
+        "keys": "Backspace, Delete",
+        "action": "Delete the neighbouring slot character and re-flow, caret stays beside its neighbours"
+      },
+      {
+        "keys": "Ctrl+Backspace, Ctrl+Delete",
+        "action": "Delete to the start or end of the value"
+      },
+      {
+        "keys": "Ctrl+A then type",
+        "action": "Replace the whole value"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.3.5",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2"
+    ],
+    "minTarget": "24px (control height follows density; 44px on coarse pointers)",
+    "notes": [
+      "The format is always available as text: author a hint and reference it with aria-describedby, or the component adds a visually hidden one.",
+      "Rejected keystrokes are announced politely (Only digits are accepted here).",
+      "An incomplete value sets a custom validity message, shows an error on blur and blocks submission.",
+      "Value keeps left to right order on  pages."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value, raw, complete, source}"
+    },
+    {
+      "name": "atlas:complete",
+      "detail": "{value, raw}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Add the class pair atlas-text-field atlas-masked-input to a type=text input",
+      "Pattern: # digit, A letter, * letter or digit, \\ escapes, anything else is a literal",
+      "Literals appear lazily so Backspace never needs to skip them",
+      "Pasted text is re-parsed against the pattern; punctuation in it is ignored",
+      "The value includes literals; data-atlas-submit=\"raw\" sends only the typed characters",
+      "Pair with a visible hint; without one a hidden hint is generated"
+    ],
+    "whenToUse": "Fixed-format identifiers: phone, date, card, tax ID, postal code.",
+    "whenNotToUse": "Free text or numbers that need locale formatting (number-field)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"phone\">Phone</label>\n  <input class=\"atlas-text-field atlas-masked-input\" id=\"phone\" type=\"text\"\n         data-atlas-mask=\"(###) ###-####\" name=\"phone\" aria-describedby=\"phone-h\">\n  <p class=\"atlas-field__hint\" id=\"phone-h\">Format: (555) 123-4567. Digits only.</p>\n</div>"
+    }
+  ]
+}

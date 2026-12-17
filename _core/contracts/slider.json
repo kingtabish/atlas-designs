@@ -1,0 +1,131 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "slider",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Native range input with fill, output and a dual-thumb variant with numeric alternatives.",
+  "root": {
+    "selector": ".atlas-slider",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-range": {
+      "attr": "data-range",
+      "type": "boolean"
+    },
+    "data-atlas-unit": {
+      "attr": "data-atlas-unit",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-slider",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "label": {
+      "selector": ".atlas-slider__label",
+      "required": true,
+      "el": [
+        "label",
+        "span"
+      ]
+    },
+    "output": {
+      "selector": ".atlas-slider__output",
+      "required": false,
+      "el": [
+        "output"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-slider__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "rail": {
+      "selector": ".atlas-slider__rail",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "number": {
+      "selector": ".atlas-slider__number",
+      "required": false,
+      "el": [
+        "input"
+      ]
+    }
+  },
+  "states": {
+    "disabled": {
+      "selector": ":disabled"
+    },
+    "invalid": {
+      "selector": "[aria-invalid=\"true\"]"
+    },
+    "focus": {
+      "selector": ":focus-visible"
+    }
+  },
+  "a11y": {
+    "role": "slider",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Step"
+      },
+      {
+        "keys": "PageUp, PageDown",
+        "action": "Big step"
+      },
+      {
+        "keys": "Home, End",
+        "action": "Min, max"
+      }
+    ],
+    "wcag": [
+      "1.4.11",
+      "2.1.1",
+      "2.5.7",
+      "2.5.8",
+      "4.1.2"
+    ],
+    "minTarget": "24px (thumb 24px, 32px on coarse pointers)"
+  },
+  "events": [
+    {
+      "name": "atlas:change",
+      "detail": "{value}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "data-range uses two inputs and a rail",
+      "aria-valuetext carries units"
+    ],
+    "whenToUse": "Approximate values in a range.",
+    "whenNotToUse": "Exact numbers (number-field)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-slider\" data-atlas-unit=\"%\">\n  <div class=\"atlas-slider__header\"><label class=\"atlas-slider__label\" for=\"vol\">Volume</label><output class=\"atlas-slider__output\" for=\"vol\">40%</output></div>\n  <div class=\"atlas-slider__control\"><input class=\"atlas-slider__input\" id=\"vol\" type=\"range\" min=\"0\" max=\"100\" value=\"40\"></div>\n</div>"
+    }
+  ]
+}

@@ -113,6 +113,11 @@ The offline copy of Atlas Design: the stylesheet, the script, the data and the t
 - \`_core/atlas.js\`: the only script; enhances components that need behaviour and sets \`window.Atlas\` (\`Atlas.version\`, \`Atlas.prefs\`, \`Atlas.init()\`, \`Atlas.toast\`, \`Atlas.openDialog\` and the rest of the JavaScript API in \`llms-full.txt\`).
 - \`_core/atlas.data.js\`: the component specs, examples and guides as JSON in \`window.ATLAS_DATA\`; \`index.html\` and \`components.html\` read it. A page you build with Atlas does not load it.
 - \`_core/primitives.json\` and \`_core/semantics.json\`: the tokens in W3C Design Tokens (DTCG) format, for Figma variables or other tools. Semantics hold the roles a page uses; primitives hold the raw palette and scales they point at. Other modes (dark, compact, spacious, reduced motion) sit in \`$extensions.atlas.modes\`.
+- \`_core/component-tokens.json\`: tier-3 component tokens: scoped aliases to semantic tokens for core components (the CSS carries them as \`--atlas-component-*\`). Override one on a selector to restyle one component.
+- \`_core/contrast-high.json\`: high-contrast semantic overrides used by \`data-contrast="high"\` in light and dark.
+- \`_core/contracts/index.json\` and \`_core/contracts/<name>.json\`: one machine-readable contract per component (root, props, slots, states, accessibility, keyboard, events, tokens, AI hints and minimal markup), plus \`schema.json\`. The contracts are generated from the specs and validated by the build.
+- \`_core/agent-interaction.json\`: agent interaction pattern set (\`atlas.agent/1\`) for generating, streaming, human-in-the-loop confirmation, provenance, and empty, loading and error states.
+- \`_core/validate.mjs\`: zero-dependency validator for markup against the contracts. \`node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css <file.html>\` (add \`--json\` for structured errors). Exits 1 on any error.
 - \`llms.txt\`: a short index of the documentation for an AI assistant.
 - \`llms-full.txt\`: the full documentation in one file: rules, tokens, every component and template, accessibility, the AI contract, the local LLM panel and branding.
 - \`_core/assets/fonts/\`: ABeeZee weight 400 with its SIL Open Font License.
@@ -129,7 +134,7 @@ Copy \`_core\` beside your page (or link these files where they are), then load 
 
 \`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_custom/custom.css\` is your project's override file, loaded after Atlas so it wins; this kit does not include it. Create it for project CSS, or leave that line out when you have none.
 
-Set the modes on \`<html>\`: \`data-theme\` (\`light\`, \`dark\` or \`auto\`), \`data-density\` (\`compact\`, \`comfortable\` or \`spacious\`), and \`data-brand\` when you add a brand. Any container can override theme or density for its own subtree.
+Set the modes on \`<html>\`: \`data-theme\` (\`light\`, \`dark\` or \`auto\`), \`data-contrast\` (\`high\` for AAA text contrast and raised UI contrast; the OS \`prefers-contrast: more\` setting enables it unless \`data-contrast="standard"\` pins standard), \`data-density\` (\`compact\`, \`comfortable\` or \`spacious\`), and \`data-brand\` when you add a brand. Any container can override theme, contrast or density for its own subtree.
 
 A minimal page:
 
@@ -170,11 +175,11 @@ The full rules, and the checks to run before returning markup, are in \`llms-ful
 
 ## Tokens
 
-\`_core/atlas.css\` carries every token as a CSS variable (\`--atlas-...\`). For a page or custom CSS, use the semantic tokens in \`_core/semantics.json\` (colour, space, radius, type, motion and the rest); \`_core/primitives.json\` holds the raw palette and scales they point to and is reference only. Both files are W3C Design Tokens (DTCG) JSON: \`$value\`, \`$type\`, \`$description\`, and \`$extensions.atlas.cssVar\` naming the CSS variable.
+\`_core/atlas.css\` carries every token as a CSS variable (\`--atlas-...\`), in three tiers: primitives, semantics and component tokens. For a page or custom CSS, use semantic tokens (\`_core/semantics.json\`) or component tokens (\`_core/component-tokens.json\`); primitives (\`_core/primitives.json\`) hold the raw palette and scales they point to and are reference only. The files are W3C Design Tokens (DTCG) JSON: \`$value\`, \`$type\`, \`$description\`, and \`$extensions.atlas.cssVar\` naming the CSS variable. High-contrast values live in \`_core/contrast-high.json\`. Atlas sends no telemetry and makes no network calls; any adoption telemetry is opt-in and off by default.
 
 ## Going further
 
-\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents and to the live site.`;
+\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents, the contracts and the live site.`;
 
 function walk(dir) {
   const out = [];
@@ -186,6 +191,10 @@ function walk(dir) {
   return out;
 }
 const fontFiles = walk(path.join(core, 'assets', 'fonts')).sort().map((f) => [f, fs.readFileSync(path.join(root, f))]);
+const contractFiles = walk(path.join(core, 'contracts'))
+  .filter((f) => f.endsWith('.json') && !f.includes('/fixtures/'))
+  .sort()
+  .map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]);
 
 const files = [
   ['README.md', readme],
@@ -196,6 +205,11 @@ const files = [
   ['_core/atlas.data.js', dataSrc],
   ['_core/primitives.json', fs.readFileSync(path.join(core, 'primitives.json'), 'utf8')],
   ['_core/semantics.json', fs.readFileSync(path.join(core, 'semantics.json'), 'utf8')],
+  ['_core/component-tokens.json', fs.readFileSync(path.join(core, 'component-tokens.json'), 'utf8')],
+  ['_core/contrast-high.json', fs.readFileSync(path.join(core, 'contrast-high.json'), 'utf8')],
+  ['_core/agent-interaction.json', fs.readFileSync(path.join(core, 'agent-interaction.json'), 'utf8')],
+  ['_core/validate.mjs', fs.readFileSync(path.join(core, 'validate.mjs'), 'utf8')],
+  ...contractFiles,
   ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
   ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
   ...fontFiles,
@@ -209,10 +223,13 @@ const files = [
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
   else {
     const rd = String(map.get('README.md'));
-    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/contracts/index.json', '_core/validate.mjs']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
   }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');
+  if (!contractFiles.some(([n]) => n === '_core/contracts/index.json')) problems.push('_core/contracts/index.json is missing from the kit');
+  if (!contractFiles.some(([n]) => n === '_core/contracts/schema.json')) problems.push('_core/contracts/schema.json is missing from the kit');
+  if (contractFiles.some(([n]) => n.includes('/fixtures/'))) problems.push('validator fixtures must not ship in the kit');
   for (const [name, content] of files) {
     if (!name.endsWith('.html')) continue;
     const text = String(content);

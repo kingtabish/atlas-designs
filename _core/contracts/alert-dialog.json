@@ -1,0 +1,152 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "alert-dialog",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required.",
+  "root": {
+    "selector": ".atlas-alert-dialog",
+    "el": [
+      "dialog"
+    ]
+  },
+  "props": {
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-atlas-escape": {
+      "attr": "data-atlas-escape",
+      "type": "enum",
+      "values": [
+        "block"
+      ]
+    },
+    "aria-describedby": {
+      "attr": "aria-describedby",
+      "type": "string"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-alert-dialog",
+      "required": true,
+      "el": [
+        "dialog"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-alert-dialog__icon",
+      "required": false,
+      "el": [
+        "svg"
+      ]
+    },
+    "title": {
+      "selector": ".atlas-alert-dialog__title",
+      "required": true,
+      "el": [
+        "h2"
+      ]
+    },
+    "description": {
+      "selector": ".atlas-alert-dialog__description",
+      "required": true,
+      "el": [
+        "p"
+      ]
+    },
+    "footer": {
+      "selector": ".atlas-alert-dialog__footer",
+      "required": true,
+      "el": [
+        "form"
+      ]
+    }
+  },
+  "states": {
+    "open": {
+      "selector": "[open]"
+    }
+  },
+  "a11y": {
+    "role": "alertdialog",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Cycle inside dialog"
+      },
+      {
+        "keys": "Escape",
+        "action": "Cancel (unless data-atlas-escape=\"block\")"
+      }
+    ],
+    "wcag": [
+      "2.1.1",
+      "2.1.2",
+      "2.4.3",
+      "2.5.8",
+      "3.3.4",
+      "4.1.2"
+    ],
+    "minTarget": "24px",
+    "notes": [
+      "aria-describedby is required (JS wires it from __description if missing)",
+      "Initial focus: [data-atlas-initial-focus], [autofocus], else first non-danger footer button",
+      "Never light-dismisses; closedby is forced to closerequest",
+      "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)"
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:beforeclose",
+      "detail": "{reason, source}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason, returnValue, source}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Always include aria-describedby text",
+      "Put the safe action first and mark data-atlas-initial-focus",
+      "Choosing (Which button?): Does it delete something or can it not be undone? → Danger button, confirmed with an alert dialog (data-variant=\"danger\").",
+      "Choosing (How do I tell the user something?): Must they decide before anything else happens? → Alert dialog (<dialog class=\"atlas-alert-dialog\">)."
+    ],
+    "whenToUse": "Confirm destructive or irreversible actions (3.3.4).",
+    "whenNotToUse": "Forms or rich content (dialog).",
+    "commonMistakes": [
+      "Missing description",
+      "Generic OK/Cancel labels"
+    ]
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "html": "<button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" command=\"show-modal\" commandfor=\"dlg-delete\">Delete project</button>\n<dialog id=\"dlg-delete\" class=\"atlas-alert-dialog\" role=\"alertdialog\" data-tone=\"danger\" aria-labelledby=\"dlg-delete-title\" aria-describedby=\"dlg-delete-desc\">\n  <svg class=\"atlas-alert-dialog__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <h2 id=\"dlg-delete-title\" class=\"atlas-alert-dialog__title\">Delete this project?</h2>\n  <p id=\"dlg-delete-desc\" class=\"atlas-alert-dialog__description\">All files and comments are removed. This cannot be undone.</p>\n  <form method=\"dialog\" class=\"atlas-alert-dialog__footer\">\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\" data-atlas-initial-focus>Keep project</button>\n    <button type=\"submit\" class=\"atlas-button\" data-variant=\"danger\" value=\"delete\">Delete project</button>\n  </form>\n</dialog>"
+    }
+  ]
+}

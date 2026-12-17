@@ -1,0 +1,137 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "passkey-button",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "A real button for signing in with a passkey, with the states the ceremony goes through and a plain fallback where the browser has no WebAuthn.",
+  "root": {
+    "selector": "atlas-passkey-button",
+    "el": [
+      "atlas-passkey-button"
+    ]
+  },
+  "props": {
+    "data-atlas-state": {
+      "attr": "data-atlas-state",
+      "type": "enum",
+      "values": [
+        "checking",
+        "supported",
+        "unsupported",
+        "pending",
+        "verified",
+        "failed"
+      ]
+    }
+  },
+  "slots": {
+    "action": {
+      "selector": ".atlas-passkey-button__action",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "icon": {
+      "selector": ".atlas-passkey-button__icon",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "status": {
+      "selector": ".atlas-passkey-button__status",
+      "required": false,
+      "el": [
+        "span"
+      ]
+    },
+    "fallback": {
+      "selector": ".atlas-passkey-button__fallback",
+      "required": false,
+      "el": [
+        "p"
+      ]
+    }
+  },
+  "states": {
+    "supported": {
+      "selector": "[data-atlas-state=\"supported\"]"
+    },
+    "unsupported": {
+      "selector": "[data-atlas-state=\"unsupported\"]"
+    },
+    "pending": {
+      "selector": "[data-atlas-state=\"pending\"]"
+    },
+    "verified": {
+      "selector": "[data-atlas-state=\"verified\"]"
+    },
+    "failed": {
+      "selector": "[data-atlas-state=\"failed\"]"
+    },
+    "disabled": {
+      "selector": ".atlas-passkey-button__action[disabled]"
+    }
+  },
+  "a11y": {
+    "role": "status",
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Start the passkey ceremony"
+      },
+      {
+        "keys": "Tab",
+        "action": "Reach the button; it is one stop"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "2.1.1",
+      "2.4.7",
+      "3.3.1",
+      "4.1.3"
+    ],
+    "minTarget": "44px",
+    "notes": [
+      "The button is a real button: Enter and Space activate it, it takes the ordinary focus ring, and it carries the button's own 44px target on a coarse pointer.",
+      "Where the browser has no WebAuthn the button is not offered: the fallback sentence takes its place and names the way in that works, so nobody presses a control that cannot work.",
+      "The status line is a polite live region and is empty until there is something to say, so the page does not announce anything on load.",
+      "Pending sets aria-busy and aria-disabled on the button rather than removing it, so focus stays where the person put it.",
+      "The browser draws its own passkey sheet: do not put a password or a code field behind this button as a substitute."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:passkey",
+      "detail": "{supported, conditional}"
+    },
+    {
+      "name": "atlas:support",
+      "detail": "{supported, conditional}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "The component asks the browser two questions on load and nothing else: WebAuthn present, and conditional mediation available.",
+      "It dispatches atlas:passkey and stops; navigator.credentials.get() is the page's call with the server's challenge.",
+      "data-atlas-state in the markup skips the check: a server that already knows can render the answer."
+    ],
+    "whenToUse": "Signing in, unlocking an app, or approving a transaction with a passkey or the device's own biometric.",
+    "whenNotToUse": "A password form, a code, or a distinct identity the server cannot hold a public key for. Those are the field, the pin-input and the password-field."
+  },
+  "examples": [
+    {
+      "title": "Canonical: passkey first, above the password",
+      "html": "<div class=\"atlas-stack\" data-gap=\"2\">\n  <atlas-passkey-button>\n    <button type=\"button\" class=\"atlas-button atlas-passkey-button__action\" data-variant=\"primary\">Sign in with a passkey</button>\n  </atlas-passkey-button>\n  <p class=\"atlas-type-body-sm atlas-color-secondary\">or sign in with your user ID and password</p>\n</div>"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$contract": "atlas.component/1",
+  "name": "tag-input",
+  "version": "1.0.0",
+  "atlas": "1.47.0",
+  "status": "stable",
+  "description": "Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules.",
+  "root": {
+    "selector": ".atlas-tag-input",
+    "el": [
+      "div"
+    ]
+  },
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-atlas-allow-custom": {
+      "attr": "data-atlas-allow-custom",
+      "type": "string"
+    },
+    "data-atlas-max": {
+      "attr": "data-atlas-max",
+      "type": "string"
+    },
+    "data-atlas-name": {
+      "attr": "data-atlas-name",
+      "type": "string"
+    },
+    "data-atlas-suggestions": {
+      "attr": "data-atlas-suggestions",
+      "type": "string"
+    },
+    "data-atlas-tag-input": {
+      "attr": "data-atlas-tag-input",
+      "type": "boolean"
+    },
+    "data-atlas-type": {
+      "attr": "data-atlas-type",
+      "type": "string"
+    },
+    "data-atlas-value": {
+      "attr": "data-atlas-value",
+      "type": "string"
+    }
+  },
+  "slots": {
+    "root": {
+      "selector": ".atlas-tag-input",
+      "required": true,
+      "el": [
+        "div"
+      ]
+    },
+    "chips": {
+      "selector": ".atlas-tag-input__chips",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "chip": {
+      "selector": ".atlas-tag-input__chip",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    },
+    "remove": {
+      "selector": ".atlas-tag-input__remove",
+      "required": false,
+      "el": [
+        "button"
+      ]
+    },
+    "input": {
+      "selector": ".atlas-tag-input__input",
+      "required": true,
+      "el": [
+        "input"
+      ]
+    },
+    "suggestions": {
+      "selector": ".atlas-tag-input__suggestions",
+      "required": false,
+      "el": [
+        "ul"
+      ]
+    },
+    "option": {
+      "selector": ".atlas-tag-input__option",
+      "required": false,
+      "el": [
+        "li"
+      ]
+    }
+  },
+  "states": {
+    "invalid": {
+      "selector": "input[aria-invalid=\"true\"]"
+    },
+    "disabled": {
+      "selector": "input:disabled"
+    },
+    "read only": {
+      "selector": "input[readonly]"
+    },
+    "empty": {
+      "selector": "[data-empty]"
+    },
+    "highlighted suggestion": {
+      "selector": "[aria-selected=\"true\"]"
+    }
+  },
+  "a11y": {
+    "role": [
+      "combobox",
+      "listbox",
+      "option",
+      "list",
+      "listitem"
+    ],
+    "name": {
+      "from": [
+        "text"
+      ]
+    },
+    "requiredAttrs": [],
+    "keyboard": [
+      {
+        "keys": "Enter, comma",
+        "action": "Add the typed value as a chip"
+      },
+      {
+        "keys": "Backspace (empty input)",
+        "action": "Remove the last chip"
+      },
+      {
+        "keys": "ArrowLeft at caret start",
+        "action": "Move focus to the last chip"
+      },
+      {
+        "keys": "ArrowLeft, ArrowRight on a chip",
+        "action": "Move between chips; past the last returns to the input"
+      },
+      {
+        "keys": "Delete, Backspace on a chip",
+        "action": "Remove it and focus the next chip or the input"
+      },
+      {
+        "keys": "ArrowDown, ArrowUp",
+        "action": "Open suggestions, move the highlight"
+      },
+      {
+        "keys": "Escape",
+        "action": "Close suggestions"
+      }
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.4.11",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.3.1",
+      "3.3.3",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "minTarget": "24px remove button (44px coarse pointer)",
+    "notes": [
+      "Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control.",
+      "Remove buttons are named per chip (Remove ana@example.com) and reachable with ArrowLeft from the input; they are not tab stops.",
+      "Values are submitted as one hidden field per chip under data-atlas-name.",
+      "Without JavaScript the input holds a comma separated list."
+    ]
+  },
+  "events": [
+    {
+      "name": "atlas:add",
+      "detail": "{value}"
+    },
+    {
+      "name": "atlas:beforeadd",
+      "detail": "{value}",
+      "cancelable": true
+    },
+    {
+      "name": "atlas:remove",
+      "detail": "{value}"
+    },
+    {
+      "name": "atlas:change",
+      "detail": "{values, value, source}"
+    },
+    {
+      "name": "atlas:invalid",
+      "detail": "{value, reason}"
+    },
+    {
+      "name": "atlas:open",
+      "detail": "{source}"
+    },
+    {
+      "name": "atlas:close",
+      "detail": "{reason}"
+    }
+  ],
+  "ai": {
+    "usageHints": [
+      "Initial chips: data-atlas-value=\"a, b\" or a comma list in the input value",
+      "Validate with data-atlas-type=\"email\" or data-atlas-pattern",
+      "data-atlas-duplicates: reject (default), ignore, allow",
+      "One hidden input per chip is submitted under data-atlas-name",
+      "Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class=\"atlas-tag-input\" data-atlas-tag-input>)."
+    ],
+    "whenToUse": "Free-form lists such as recipients, keywords or labels.",
+    "whenNotToUse": "A small fixed set (checkboxes) or one choice (select, combobox)."
+  },
+  "examples": [
+    {
+      "title": "Canonical",
+      "html": "<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"ti1\">Recipients</label>\n  <div class=\"atlas-tag-input\" data-atlas-tag-input data-atlas-name=\"to\" data-atlas-type=\"email\"\n       data-atlas-value=\"ana@example.com, bo@example.com\">\n    <input class=\"atlas-tag-input__input\" id=\"ti1\" type=\"text\">\n  </div>\n  <p class=\"atlas-field__hint\">Press Enter or comma after each address.</p>\n</div>"
+    }
+  ]
+}

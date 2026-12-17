@@ -1,6 +1,6 @@
-# Atlas Design 1.46.0, full documentation
+# Atlas Design 1.47.0, full documentation
 
-# Atlas Design 1.46.0: Overview
+# Atlas Design 1.47.0: Overview
 
 What Atlas is and how it is built.
 
@@ -8,7 +8,8 @@ Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility
 
 ## Contents
 1. Overview
-2. Load Atlas, API and folder
+2. Machine interface, agent patterns and telemetry
+3. Load Atlas, API and folder
 
 ## Overview
 
@@ -16,11 +17,11 @@ A general, industry-agnostic design system: tokens, components, templates and ru
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 122 specifications (116 components, 2 foundations, 4 templates), 156 primitive and 189 semantic tokens, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 122 specifications (116 components, 2 foundations, 4 templates), 156 primitive, 189 semantic and 76 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 156 primitive and 189 semantic tokens across light, dark, density and motion.
-- **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a versioned pack with the rules, tokens and markup in one file.
+- **Tokens, one value each.** 156 primitive, 189 semantic and 76 component tokens across light, dark, high contrast, density and motion.
+- **Readable by AI agents.** `llms.txt`, `llms-full.txt`, a versioned pack and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
@@ -31,6 +32,53 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 2. **Compose with Atlas.** Open the Canvas or a template, then copy only Atlas classes and `data-*` variants.
 
 See every component live in [index.html](../../index.html) (double-click it).
+
+## Machine interface, agent patterns and telemetry
+
+### Machine-readable files
+
+| File | What it contains |
+|---|---|
+| `_core/contracts/<name>.json` | One contract per component (116 generated from the specs): root selector and elements, data-* and ARIA props with allowed values, slots and anatomy, states, accessibility roles, keyboard map and WCAG criteria, events, component tokens, AI hints and minimal markup. Example: `_core/contracts/show-more.json`, `_core/contracts/load-more.json`, `_core/contracts/datetime.json`. |
+| `_core/contracts/index.json` | The contract index: name, version, status, root and file for every component. |
+| `_core/contracts/schema.json` | JSON Schema 2020-12 for `atlas.component/1`. |
+| `_core/component-tokens.json` | Tier-3 DTCG component tokens for 12 core components. |
+| `_core/contrast-high.json` | High-contrast semantic overrides in light and dark. |
+| `_core/agent-interaction.json` | The agent interaction pattern set (`atlas.agent/1`). |
+| `_core/validate.mjs` | Zero-dependency validator: `node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
+
+The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
+
+### Agent interaction patterns
+
+`_core/agent-interaction.json` defines the shared state vocabulary for AI-assembled or agent-driven UI. An agent may propose; only a person may confirm an action with a side effect.
+
+| State (`data-agent-state`) | Attribute | What it must do |
+|---|---|---|
+| `generating` | `data-agent-state="generating"` | show a visible generating label; offer a stop control; keep the region size stable or reserve space |
+| `streaming` | `data-agent-state="streaming"` | render partial output inside a region with aria-live="polite"; label it as in progress; keep the stop control reachable |
+| `awaiting-confirmation` | `data-agent-state="awaiting-confirmation"` | state the actor and the exact action in plain words; name every affected item, amount, recipient or record; state cost, irreversibility or recovery window where one applies |
+| `approved` | `data-agent-state="approved"` | record who confirmed and when; show a running or done state with a reference; keep the action idempotent on retry |
+| `edited` | `data-agent-state="edited"` | recompute what changed; return to awaiting-confirmation when any side-effect field changed |
+| `rejected` | `data-agent-state="rejected"` | confirm nothing was executed; offer edit or cancel; keep the proposal readable |
+| `expired` | `data-agent-state="expired"` | say the proposal expired; offer a fresh proposal; execute nothing |
+| `empty` | `data-agent-state="empty"` | say plainly what is missing and why the region is empty; offer one clear next action or a starting suggestion; keep the surrounding layout stable (reserve the same region height) |
+| `loading` | `data-agent-state="loading"` | show a visible loading label or a labelled progress indicator; keep the region size stable or reserve space; use one polite live region to announce the finished load, not every update |
+| `error` | `data-agent-state="error"` | state what failed in plain words and what was not changed; offer retry, edit or dismiss where each applies; use alert-dialog or a status message only when the error blocks the task |
+
+Provenance uses `data-agent-origin="generated|suggested|automated"` with a visible, machine-readable label. Confirmation uses an alert-dialog for destructive or irreversible actions and a dialog otherwise; it must name the actor, exact action, affected items and cost or recovery window, keep cancel visible, put initial focus on cancel for destructive actions, return focus to the invoker, and expire rather than auto-approve. The agent never emits the confirm event.
+
+| Confirmation event | Detail |
+|---|---|
+| `atlas:agent:propose` | `{proposalId, actor, action, scope, cost?, reversible?}` |
+| `atlas:agent:confirm` | `{proposalId, confirmedBy, at, edits?}` |
+| `atlas:agent:edit` | `{proposalId, field, from, to}` |
+| `atlas:agent:reject` | `{proposalId, reason?}` |
+| `atlas:agent:expire` | `{proposalId, at}` |
+
+### Telemetry and privacy
+
+Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers: `component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use` and `flow.ship`. A product that opts in brings its own endpoint; Atlas itself sends nothing.
 
 ## Load Atlas, API and folder
 
@@ -59,7 +107,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.46.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.47.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
@@ -108,10 +156,15 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_custom/custom.css` | Your project's changes, loaded after Atlas so they win. Its brand block is generated. | Yes |
 | `_custom/brands.json` | Your brands. | No |
 | `_external/figma/` | Figma variable export: seven JSON files plus README, one JSON per mode (theme light and dark, density comfortable, compact and spacious, motion full and reduced), imported by dragging a collection's files into Figma's Variables view. | No |
+| `_core/contracts/` | Machine-readable component contracts: one JSON per component, plus index.json, schema.json and the validator fixtures. | No |
+| `_core/component-tokens.json` | Tier-3 component tokens in W3C Design Tokens format: scoped aliases to semantic tokens for core components. | No |
+| `_core/contrast-high.json` | High-contrast semantic overrides for data-contrast="high", in light and dark, checked for AAA text contrast. | No |
+| `_core/agent-interaction.json` | Agent interaction pattern set: generating, streaming, human-in-the-loop confirmation, provenance and empty, loading and error states. | No |
+| `_core/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
 
 ---
 
-# Atlas Design 1.46.0: Components
+# Atlas Design 1.47.0: Components
 
 The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.
 
@@ -4651,9 +4704,9 @@ The empty views: everything read, a type with nothing this month, and an account
 
 ---
 
-# Atlas Design 1.46.0: Tokens
+# Atlas Design 1.47.0: Tokens
 
-Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
+Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
 [Overview](overview.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [Live browser](../../index.html)
 
@@ -4670,6 +4723,8 @@ Every primitive and semantic token with its value in each mode. Primitive verdic
 10. Motion
 11. Layout and breakpoints
 12. Sizes and opacity
+13. Component tokens (tier 3)
+14. High-contrast and density modes
 
 ## Primitive colours
 
@@ -5161,10 +5216,10 @@ Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 high
 |---|---|---|---|---|
 | `--atlas-elevation-0` | `none` | `none` | No shadow: use on flat surfaces and via the atlas-elevation-0 utility. Beta: utility-only; no component inherits it yet. | Beta |
 | `--atlas-elevation-1` | `0 1px 2px rgb(27 30 34 / 0.08)` | `0 1px 2px rgb(0 0 0 / 0.5)` | Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet. | Beta |
-| `--atlas-elevation-2` | `0 1px 3px rgb(27 30 34 / 0.10), 0 2px 6px -1px rgb(27 30 34 / 0.08)` | `0 1px 3px rgb(0 0 0 / 0.55), 0 2px 6px -1px rgb(0 0 0 / 0.45)` | Sticky headers and toolbars lifted over scrolling content. Used by card, fab and toolbar. |  |
+| `--atlas-elevation-2` | `0 1px 3px rgb(27 30 34 / 0.10), 0 2px 6px -1px rgb(27 30 34 / 0.08)` | `0 1px 3px rgb(0 0 0 / 0.55), 0 2px 6px -1px rgb(0 0 0 / 0.45)` | Sticky headers and toolbars lifted over scrolling content. Used by fab and toolbar. |  |
 | `--atlas-elevation-3` | `0 4px 8px -2px rgb(27 30 34 / 0.12), 0 2px 4px -2px rgb(27 30 34 / 0.08)` | `0 4px 8px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5)` | Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by coachmark, combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip. |  |
 | `--atlas-elevation-4` | `0 12px 24px -6px rgb(27 30 34 / 0.18), 0 4px 8px -4px rgb(27 30 34 / 0.10)` | `0 12px 24px -6px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5)` | Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour. |  |
-| `--atlas-elevation-5` | `0 24px 48px -12px rgb(27 30 34 / 0.30)` | `0 24px 48px -12px rgb(0 0 0 / 0.8)` | Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by alert-dialog, bottom-sheet, command-palette, dialog and drawer. |  |
+| `--atlas-elevation-5` | `0 24px 48px -12px rgb(27 30 34 / 0.30)` | `0 24px 48px -12px rgb(0 0 0 / 0.8)` | Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by alert-dialog, bottom-sheet, command-palette and drawer. |  |
 
 ### Classes
 
@@ -5558,9 +5613,230 @@ Opacity:
 | `--atlas-size-neg-3` | `-0.1875rem` |  | Caret optical offset: -3px (-0.1875rem). Used by accordion, navbar, select and toc. |  |
 | `--atlas-opacity-disabled` | `0.5` |  | Whole-element opacity when a control is disabled; used by the switch. Used by switch. |  |
 
+## Component tokens (tier 3)
+
+Tier 3 component tokens are scoped override points. Every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into that component's CSS. Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 76 tokens across 12 components.
+
+### button
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-button-primary-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Primary button fill. |
+| `--atlas-component-button-primary-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Primary button fill on hover. |
+| `--atlas-component-button-primary-bg-active` | `--atlas-color-action-primary-bg-active` | `#013151` | Primary button fill on active (pressed). |
+| `--atlas-component-button-primary-text` | `--atlas-color-action-primary-text` | `#ffffff` | Primary button label and icon. |
+
+### text-field
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-text-field-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Field fill. |
+| `--atlas-component-text-field-control-bg-disabled` | `--atlas-color-bg-disabled` | `#e6e8ea` | Field fill when disabled. |
+| `--atlas-component-text-field-control-border` | `--atlas-color-border-input` | `#72767c` | Field outline. |
+| `--atlas-component-text-field-control-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Field outline when aria-invalid="true" or :user-invalid. |
+| `--atlas-component-text-field-placeholder-text` | `--atlas-color-text-placeholder` | `#5a6065` | Placeholder ink inside an empty field. |
+
+### dialog
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-dialog-surface-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Dialog panel fill. |
+| `--atlas-component-dialog-surface-border` | `--atlas-color-border-subtle` | `#e6e8ea` | Dialog divider outline (header and footer rules). |
+| `--atlas-component-dialog-surface-elevation` | `--atlas-elevation-5` | `0 24px 48px -12px rgb(27 30 34 / 0.30)` | Dialog panel shadow. |
+| `--atlas-component-dialog-overlay-bg` | `--atlas-color-bg-scrim` | `#1b1e228c` | Backdrop behind the modal dialog. |
+| `--atlas-component-dialog-body-padding` | `--atlas-density-space-4` | `1rem * 1` | Dialog body spacing; follows density. |
+
+### card
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-card-surface-bg` | `--atlas-color-bg-surface` | `#ffffff` | Card fill. |
+| `--atlas-component-card-surface-border` | `--atlas-color-border-subtle` | `#e6e8ea` | Card subtle outline. |
+| `--atlas-component-card-surface-elevation` | `--atlas-elevation-2` | `0 1px 3px rgb(27 30 34 / 0.10), 0 2px 6px -1px rgb(27 30 34 / 0.08)` | Raised card shadow. |
+| `--atlas-component-card-hover-bg` | `--atlas-color-bg-hover` | `#f0f1f2` | Interactive card fill on hover and focus. |
+| `--atlas-component-card-inverse-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Inverse card fill. |
+| `--atlas-component-card-inverse-text` | `--atlas-color-text-inverse` | `#ffffff` | Inverse card ink. |
+
+### alert
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-alert-info-bg` | `--atlas-color-status-info-solid-bg` | `#00535e` | Info alert signal colour: icon disc and edge bar. |
+| `--atlas-component-alert-info-on` | `--atlas-color-status-info-solid-text` | `#ffffff` | Glyph colour on the info alert icon disc. |
+| `--atlas-component-alert-info-text` | `--atlas-color-status-info-text` | `#00535e` | Info alert title ink. |
+| `--atlas-component-alert-success-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Success alert signal colour: icon disc and edge bar. |
+| `--atlas-component-alert-success-on` | `--atlas-color-status-success-solid-text` | `#ffffff` | Glyph colour on the success alert icon disc. |
+| `--atlas-component-alert-success-text` | `--atlas-color-status-success-text` | `#06582b` | Success alert title ink. |
+| `--atlas-component-alert-warning-bg` | `--atlas-color-status-warning-solid-bg` | `#c97f13` | Warning alert signal colour: icon disc and edge bar. |
+| `--atlas-component-alert-warning-on` | `--atlas-color-status-warning-solid-text` | `#1b1e22` | Glyph colour on the warning alert icon disc. |
+| `--atlas-component-alert-warning-text` | `--atlas-color-status-warning-text` | `#693f02` | Warning alert title ink. |
+| `--atlas-component-alert-danger-bg` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Danger alert signal colour: icon disc and edge bar. |
+| `--atlas-component-alert-danger-on` | `--atlas-color-status-danger-solid-text` | `#ffffff` | Glyph colour on the danger alert icon disc. |
+| `--atlas-component-alert-danger-text` | `--atlas-color-status-danger-text` | `#8a0e11` | Danger alert title ink. |
+| `--atlas-component-alert-neutral-bg` | `--atlas-color-text-secondary` | `#43484e` | Neutral alert signal colour: icon disc and edge bar. |
+| `--atlas-component-alert-neutral-on` | `--atlas-color-bg-surface` | `#ffffff` | Glyph colour on the neutral alert icon disc. |
+| `--atlas-component-alert-neutral-text` | `--atlas-color-text-primary` | `#1b1e22` | Neutral alert title ink. |
+
+### tabs
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-tabs-list-border` | `--atlas-color-border-default` | `#d7d9dc` | Tab list baseline and edge divider. |
+| `--atlas-component-tabs-tab-text` | `--atlas-color-text-secondary` | `#43484e` | Resting tab label ink. |
+| `--atlas-component-tabs-tab-hover-bg` | `--atlas-color-bg-hover` | `#f0f1f2` | Tab fill on hover. |
+| `--atlas-component-tabs-tab-text-strong` | `--atlas-color-text-primary` | `#1b1e22` | Hovered and selected tab label ink. |
+| `--atlas-component-tabs-tab-text-disabled` | `--atlas-color-text-disabled` | `#5a6065` | Disabled tab label ink. |
+| `--atlas-component-tabs-tab-indicator` | `--atlas-color-action-primary-bg` | `#05588c` | Selected tab underline or inline-end indicator. |
+
+### badge
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-badge-neutral-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Neutral badge fill. |
+| `--atlas-component-badge-neutral-text` | `--atlas-color-text-primary` | `#1b1e22` | Neutral badge label ink. |
+| `--atlas-component-badge-neutral-border` | `--atlas-color-border-strong` | `#5a6065` | Neutral badge outline. |
+| `--atlas-component-badge-info-bg` | `--atlas-color-status-info-bg` | `#d0ecf1` | Info badge fill. |
+| `--atlas-component-badge-info-text` | `--atlas-color-status-info-text` | `#00535e` | Info badge label and outline. |
+| `--atlas-component-badge-success-bg` | `--atlas-color-status-success-bg` | `#d5eeda` | Success badge fill. |
+| `--atlas-component-badge-success-text` | `--atlas-color-status-success-text` | `#06582b` | Success badge label and outline. |
+| `--atlas-component-badge-warning-bg` | `--atlas-color-status-warning-bg` | `#ffebd6` | Warning badge fill. |
+| `--atlas-component-badge-warning-text` | `--atlas-color-status-warning-text` | `#693f02` | Warning badge label and outline. |
+| `--atlas-component-badge-danger-bg` | `--atlas-color-status-danger-bg` | `#ffddd9` | Danger badge fill. |
+| `--atlas-component-badge-danger-text` | `--atlas-color-status-danger-text` | `#8a0e11` | Danger badge label and outline. |
+
+### tooltip
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-tooltip-surface-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Tooltip bubble fill and outline. |
+| `--atlas-component-tooltip-surface-text` | `--atlas-color-text-inverse` | `#ffffff` | Tooltip text ink. |
+
+### checkbox
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-checkbox-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Checkbox box fill when unchecked. |
+| `--atlas-component-checkbox-control-border` | `--atlas-color-border-input` | `#72767c` | Checkbox box outline when unchecked. |
+| `--atlas-component-checkbox-control-invalid` | `--atlas-color-border-danger` | `#d5322f` | Checkbox outline when invalid. |
+| `--atlas-component-checkbox-control-checked-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Checkbox box fill when checked. |
+| `--atlas-component-checkbox-control-check` | `--atlas-color-action-primary-text` | `#ffffff` | Checkmark ink inside the checked box. |
+
+### select
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-select-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Select field fill. |
+| `--atlas-component-select-control-border` | `--atlas-color-border-input` | `#72767c` | Select field outline. |
+| `--atlas-component-select-control-invalid` | `--atlas-color-border-danger` | `#d5322f` | Select field outline when invalid. |
+| `--atlas-component-select-control-bg-disabled` | `--atlas-color-bg-disabled` | `#e6e8ea` | Select field fill when disabled. |
+| `--atlas-component-select-option-bg-hover` | `--atlas-color-bg-hover` | `#f0f1f2` | Option fill on hover. |
+| `--atlas-component-select-option-bg-selected` | `--atlas-color-bg-selected` | `#dff0ff` | Selected option fill. |
+
+### switch
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-switch-control-bg` | `--atlas-color-bg-surface` | `#ffffff` | Switch track fill when off. |
+| `--atlas-component-switch-control-border` | `--atlas-color-border-input` | `#72767c` | Switch track outline when off. |
+| `--atlas-component-switch-control-checked-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Switch track fill when on. |
+| `--atlas-component-switch-control-checked-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Switch track fill on hover when on. |
+| `--atlas-component-switch-control-thumb` | `--atlas-color-action-primary-text` | `#ffffff` | Switch thumb ink in the on state. |
+
+### field
+
+| Component token | Refers to | Resolved value (default mode) | Use |
+|---|---|---|---|
+| `--atlas-component-field-label-text` | `--atlas-color-text-primary` | `#1b1e22` | Field label ink. |
+| `--atlas-component-field-hint-text` | `--atlas-color-text-secondary` | `#43484e` | Hint and supporting text ink. |
+| `--atlas-component-field-required-text` | `--atlas-color-text-required` | `#b31319` | Required marker ink. |
+| `--atlas-component-field-error-text` | `--atlas-color-status-danger-text` | `#8a0e11` | Error message ink. |
+| `--atlas-component-field-error-bg` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Error icon disc fill. |
+| `--atlas-component-field-error-on` | `--atlas-color-status-danger-solid-text` | `#ffffff` | Error icon glyph ink. |
+
+## High-contrast and density modes
+
+Atlas has three mode axes on the root element, and any of them can be overridden on a container for a subtree:
+
+| Axis | Attribute | Values |
+|---|---|---|
+| Theme | `data-theme` | `light`, `dark`, `auto` (follows the OS) |
+| Contrast | `data-contrast` | standard by default; `high`; `standard` pins standard when the OS asks for more |
+| Density | `data-density` | `compact`, `comfortable` (default), `spacious` |
+| Motion | OS setting | full by default; `prefers-reduced-motion: reduce` switches it off |
+
+### High contrast
+
+`data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 120 high-contrast pairs across light and dark: the lowest text pair is 7.51:1 against a 7:1 AAA target, and the lowest UI pair is 7.51:1 against the 3:1 target.
+
+| Semantic token | High light value | High dark value | Use |
+|---|---|---|---|
+| Semantic `--atlas-color-bg-canvas` | `#ffffff` | `#000000` | High-contrast page background (light). |
+| Semantic `--atlas-color-bg-surface` | `#ffffff` | `#000000` | High-contrast surface (light). |
+| Semantic `--atlas-color-bg-surface-raised` | `#ffffff` | `#000000` | High-contrast raised surface (light). |
+| Semantic `--atlas-color-bg-surface-sunken` | `#f0f1f2` | `#000000` | High-contrast sunken surface (light). |
+| Semantic `--atlas-color-bg-disabled` | `#e6e8ea` | `#2e3237` | High-contrast disabled surface (light). |
+| Semantic `--atlas-color-text-primary` | `#0a0b0c` | `#ffffff` | High-contrast primary text (light): 20:1 on white. |
+| Semantic `--atlas-color-text-secondary` | `#0a0b0c` | `#ffffff` | High-contrast secondary text (light). |
+| Semantic `--atlas-color-text-tertiary` | `#1b1e22` | `#ffffff` | High-contrast tertiary text (light). |
+| Semantic `--atlas-color-text-placeholder` | `#1b1e22` | `#e6e8ea` | High-contrast placeholder (light). |
+| Semantic `--atlas-color-text-disabled` | `#43484e` | `#d7d9dc` | High-contrast disabled text (light). |
+| Semantic `--atlas-color-text-link` | `#013151` | `#bee0fe` | High-contrast link ink (light). |
+| Semantic `--atlas-color-text-link-hover` | `#031f35` | `#dff0ff` | High-contrast hovered link ink (light). |
+| Semantic `--atlas-color-text-brand` | `#013151` | `#bee0fe` | High-contrast brand text (light). |
+| Semantic `--atlas-color-text-required` | `#5f0c0c` | `#feb5ac` | High-contrast required marker (light). |
+| Semantic `--atlas-color-border-subtle` | `#5a6065` | `#72767c` | High-contrast subtle border (light). |
+| Semantic `--atlas-color-border-default` | `#43484e` | `#888d92` | High-contrast default border (light). |
+| Semantic `--atlas-color-border-strong` | `#1b1e22` | `#ffffff` | High-contrast strong border (light). |
+| Semantic `--atlas-color-border-input` | `#1b1e22` | `#e6e8ea` | High-contrast input outline (light). |
+| Semantic `--atlas-color-border-focus` | `#0a0b0c` | `#ffffff` | High-contrast focus ring (light). |
+| Semantic `--atlas-color-border-danger` | `#5f0c0c` | `#feb5ac` | High-contrast invalid outline (light). |
+| Semantic `--atlas-color-action-primary-bg` | `#013151` | `#84c7ff` | High-contrast primary action fill (light). |
+| Semantic `--atlas-color-action-primary-bg-hover` | `#031f35` | `#bee0fe` | High-contrast primary action hover fill (light). |
+| Semantic `--atlas-color-action-primary-bg-active` | `#000000` | `#dff0ff` | High-contrast primary action pressed fill (light). |
+| Semantic `--atlas-color-action-primary-text` | `#ffffff` | `#0a0b0c` | High-contrast primary action label (light). |
+| Semantic `--atlas-color-action-secondary-bg` | `#ffffff` | `#2e3237` | High-contrast secondary action fill (light). |
+| Semantic `--atlas-color-action-secondary-bg-hover` | `#e6e8ea` | `#43484e` | High-contrast secondary action hover fill (light). |
+| Semantic `--atlas-color-action-secondary-bg-active` | `#d7d9dc` | `#5a6065` | High-contrast secondary action pressed fill (light). |
+| Semantic `--atlas-color-action-secondary-text` | `#0a0b0c` | `#ffffff` | High-contrast secondary action label (light). |
+| Semantic `--atlas-color-action-secondary-border` | `#0a0b0c` | `#ffffff` | High-contrast secondary action outline (light). |
+| Semantic `--atlas-color-action-ghost-text` | `#0a0b0c` | `#ffffff` | High-contrast ghost action label (light). |
+| Semantic `--atlas-color-action-ghost-bg-hover` | `#e6e8ea` | `#2e3237` | High-contrast ghost action hover fill (light). |
+| Semantic `--atlas-color-action-ghost-bg-active` | `#d7d9dc` | `#43484e` | High-contrast ghost action pressed fill (light). |
+| Semantic `--atlas-color-action-danger-bg` | `#5f0c0c` | `#5f0c0c` | High-contrast danger action fill (light). |
+| Semantic `--atlas-color-action-danger-bg-hover` | `#380706` | `#380706` | High-contrast danger action hover fill (light). |
+| Semantic `--atlas-color-action-danger-bg-active` | `#000000` | `#000000` | High-contrast danger action pressed fill (light). |
+| Semantic `--atlas-color-action-danger-text` | `#ffffff` | `#ffffff` | High-contrast danger action label (light). |
+| Semantic `--atlas-color-action-inverse-bg-active` | `#d7d9dc` | `#43484e` | High-contrast inverse action pressed fill (light). |
+| Semantic `--atlas-color-action-inverse-disabled-bg` | `#1b1e22` | `#e6e8ea` | High-contrast inverse disabled fill (light and dark). |
+| Semantic `--atlas-color-action-inverse-disabled-text` | `#d7d9dc` | `#43484e` | High-contrast inverse disabled label (light and dark). |
+| Semantic `--atlas-color-status-info-bg` | `#d0ecf1` | `#002126` | High-contrast info status surface (light). |
+| Semantic `--atlas-color-status-info-border` | `#003941` | `#67bbca` | High-contrast info status border (light). |
+| Semantic `--atlas-color-status-info-text` | `#002126` | `#d0ecf1` | High-contrast info status text (light): AAA on its surface. |
+| Semantic `--atlas-color-status-info-icon` | `#003941` | `#a2d5de` | High-contrast info status icon (light). |
+| Semantic `--atlas-color-status-info-solid-bg` | `#002126` | `#a2d5de` | High-contrast info solid surface (light). |
+| Semantic `--atlas-color-status-info-solid-text` | `#ffffff` | `#0a0b0c` | High-contrast info solid-surface text (light). |
+| Semantic `--atlas-color-status-success-bg` | `#d5eeda` | `#01230e` | High-contrast success status surface (light). |
+| Semantic `--atlas-color-status-success-border` | `#003d1b` | `#77c08b` | High-contrast success status border (light). |
+| Semantic `--atlas-color-status-success-text` | `#01230e` | `#d5eeda` | High-contrast success status text (light): AAA on its surface. |
+| Semantic `--atlas-color-status-success-icon` | `#003d1b` | `#aad8b5` | High-contrast success status icon (light). |
+| Semantic `--atlas-color-status-success-solid-bg` | `#01230e` | `#aad8b5` | High-contrast success solid surface (light). |
+| Semantic `--atlas-color-status-success-solid-text` | `#ffffff` | `#0a0b0c` | High-contrast success solid-surface text (light). |
+| Semantic `--atlas-color-status-warning-bg` | `#ffebd6` | `#3c2201` | High-contrast warning status surface (light). |
+| Semantic `--atlas-color-status-warning-border` | `#693f02` | `#fec07b` | High-contrast warning status border (light). |
+| Semantic `--atlas-color-status-warning-text` | `#3c2201` | `#ffebd6` | High-contrast warning status text (light): AAA on its surface. |
+| Semantic `--atlas-color-status-warning-icon` | `#693f02` | `#ffd6ab` | High-contrast warning status icon (light). |
+| Semantic `--atlas-color-status-warning-solid-bg` | `#3c2201` | `#ffd6ab` | High-contrast warning solid surface (light). |
+| Semantic `--atlas-color-status-warning-solid-text` | `#ffffff` | `#0a0b0c` | High-contrast warning solid-surface text (light). |
+| Semantic `--atlas-color-status-danger-bg` | `#ffddd9` | `#380706` | High-contrast danger status surface (light). |
+| Semantic `--atlas-color-status-danger-border` | `#5f0c0c` | `#f8877b` | High-contrast danger status border (light). |
+| Semantic `--atlas-color-status-danger-text` | `#380706` | `#ffddd9` | High-contrast danger status text (light): AAA on its surface. |
+| Semantic `--atlas-color-status-danger-icon` | `#5f0c0c` | `#feb5ac` | High-contrast danger status icon (light). |
+| Semantic `--atlas-color-status-danger-solid-bg` | `#380706` | `#feb5ac` | High-contrast danger solid surface (light). |
+| Semantic `--atlas-color-status-danger-solid-text` | `#ffffff` | `#0a0b0c` | High-contrast danger solid-surface text (light). |
+
 ---
 
-# Atlas Design 1.46.0: Accessibility
+# Atlas Design 1.47.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -5581,68 +5857,70 @@ Built to WCAG 2.2 AA. These are the rules every component follows; each componen
 
 ### Contrast, measured by the build
 
-| Foreground | Background | Light | Dark | Needs |
-|---|---|---|---|---|
-| `--atlas-color-text-primary` | `--atlas-color-bg-canvas` | 15.72:1 | 19.70:1 | 4.5:1 |
-| `--atlas-color-text-primary` | `--atlas-color-bg-surface` | 16.73:1 | 17.97:1 | 4.5:1 |
-| `--atlas-color-text-secondary` | `--atlas-color-bg-canvas` | 8.67:1 | 13.93:1 | 4.5:1 |
-| `--atlas-color-text-secondary` | `--atlas-color-bg-surface` | 9.23:1 | 12.71:1 | 4.5:1 |
-| `--atlas-color-text-tertiary` | `--atlas-color-bg-canvas` | 5.99:1 | 10.90:1 | 4.5:1 |
-| `--atlas-color-text-tertiary` | `--atlas-color-bg-surface` | 6.37:1 | 9.95:1 | 4.5:1 |
-| `--atlas-color-text-link` | `--atlas-color-bg-canvas` | 9.62:1 | 10.88:1 | 4.5:1 |
-| `--atlas-color-text-link` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 4.5:1 |
-| `--atlas-color-text-brand` | `--atlas-color-bg-canvas` | 9.62:1 | 10.88:1 | 4.5:1 |
-| `--atlas-color-text-brand` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 4.5:1 |
-| `--atlas-color-text-placeholder` | `--atlas-color-bg-surface` | 6.37:1 | 7.69:1 | 4.5:1 |
-| `--atlas-color-action-primary-text` | `--atlas-color-action-primary-bg` | 7.55:1 | 10.88:1 | 4.5:1 |
-| `--atlas-color-action-secondary-text` | `--atlas-color-action-secondary-bg` | 8.79:1 | 12.55:1 | 4.5:1 |
-| `--atlas-color-action-danger-text` | `--atlas-color-action-danger-bg` | 4.85:1 | 8.20:1 | 4.5:1 |
-| `--atlas-color-action-primary-text` | `--atlas-color-action-primary-bg-hover` | 10.23:1 | 7.58:1 | 4.5:1 |
-| `--atlas-color-action-ghost-text` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 4.5:1 |
-| `--atlas-color-status-info-text` | `--atlas-color-status-info-bg` | 7.07:1 | 10.52:1 | 4.5:1 |
-| `--atlas-color-status-info-solid-text` | `--atlas-color-status-info-solid-bg` | 8.75:1 | 6.62:1 | 4.5:1 |
-| `--atlas-color-status-info-icon` | `--atlas-color-status-info-bg` | 4.87:1 | 5.66:1 | 3:1 |
-| `--atlas-color-status-success-text` | `--atlas-color-status-success-bg` | 7.00:1 | 10.58:1 | 4.5:1 |
-| `--atlas-color-status-success-solid-text` | `--atlas-color-status-success-solid-bg` | 5.88:1 | 6.69:1 | 4.5:1 |
-| `--atlas-color-status-success-icon` | `--atlas-color-status-success-bg` | 4.78:1 | 5.72:1 | 3:1 |
-| `--atlas-color-status-warning-text` | `--atlas-color-status-warning-bg` | 7.83:1 | 10.88:1 | 4.5:1 |
-| `--atlas-color-status-warning-solid-text` | `--atlas-color-status-warning-solid-bg` | 5.20:1 | 10.24:1 | 4.5:1 |
-| `--atlas-color-status-warning-icon` | `--atlas-color-status-warning-bg` | 4.66:1 | 7.68:1 | 3:1 |
-| `--atlas-color-status-danger-text` | `--atlas-color-status-danger-bg` | 7.71:1 | 10.34:1 | 4.5:1 |
-| `--atlas-color-status-danger-solid-text` | `--atlas-color-status-danger-solid-bg` | 4.85:1 | 5.83:1 | 4.5:1 |
-| `--atlas-color-status-danger-icon` | `--atlas-color-status-danger-bg` | 5.49:1 | 5.18:1 | 3:1 |
-| `--atlas-color-text-on-nav` | `--atlas-color-bg-nav` | 13.52:1 | 13.52:1 | 4.5:1 |
-| `--atlas-color-text-on-nav-muted` | `--atlas-color-bg-nav` | 11.01:1 | 9.56:1 | 4.5:1 |
-| `--atlas-color-text-inverse` | `--atlas-color-bg-inverse` | 16.73:1 | 17.42:1 | 4.5:1 |
-| `--atlas-color-border-focus` | `--atlas-color-bg-canvas` | 7.10:1 | 10.88:1 | 3:1 |
-| `--atlas-color-border-focus` | `--atlas-color-bg-surface` | 7.55:1 | 9.92:1 | 3:1 |
-| `--atlas-color-border-input` | `--atlas-color-bg-surface` | 4.57:1 | 7.69:1 | 3:1 |
-| `--atlas-color-text-disabled` | `--atlas-color-bg-canvas` | 5.99:1 | 8.43:1 | 3:1 |
-| `--atlas-color-text-disabled` | `--atlas-color-bg-surface` | 6.37:1 | 7.69:1 | 3:1 |
-| `--atlas-color-text-disabled` | `--atlas-color-bg-disabled` | 5.19:1 | 3.95:1 | 3:1 |
-| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg` | 16.73:1 | 17.97:1 | 4.5:1 |
-| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg-hover` | 13.62:1 | 9.23:1 | 4.5:1 |
-| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg-active` | 11.83:1 | 6.37:1 | 4.5:1 |
-| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-bg-inverse` | 16.73:1 | 17.42:1 | 4.5:1 |
-| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-action-inverse-ghost-bg-hover` | 12.90:1 | 16.04:1 | 4.5:1 |
-| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-action-inverse-ghost-bg-active` | 9.23:1 | 13.93:1 | 4.5:1 |
-| `--atlas-color-action-inverse-disabled-text` | `--atlas-color-action-inverse-disabled-bg` | 5.52:1 | 3.23:1 | 3:1 |
-| `--atlas-color-action-inverse-disabled-text` | `--atlas-color-bg-inverse` | 7.16:1 | 4.04:1 | 3:1 |
-| `--atlas-color-border-focus-on-inverse` | `--atlas-color-bg-inverse` | 9.24:1 | 9.05:1 | 3:1 |
-| `--atlas-color-text-inverse-secondary` | `--atlas-color-bg-inverse` | 11.83:1 | 8.16:1 | 4.5:1 |
-| `--atlas-color-text-link-inverse` | `--atlas-color-bg-inverse` | 9.24:1 | 9.05:1 | 4.5:1 |
-| `--atlas-color-text-inverse` | `--atlas-color-bg-inverse-subtle` | 12.90:1 | 16.04:1 | 4.5:1 |
-| `--atlas-color-text-inverse-secondary` | `--atlas-color-bg-inverse-subtle` | 9.12:1 | 7.51:1 | 4.5:1 |
-| `--atlas-color-text-primary` | `--atlas-color-bg-selected` | 14.37:1 | 13.47:1 | 4.5:1 |
-| `--atlas-color-text-secondary` | `--atlas-color-bg-selected` | 7.93:1 | 9.52:1 | 4.5:1 |
-| `--atlas-color-border-selected` | `--atlas-color-bg-surface` | 7.55:1 | 9.92:1 | 3:1 |
-| `--atlas-color-text-brand` | `--atlas-color-bg-brand-subtle` | 8.79:1 | 9.27:1 | 4.5:1 |
-| `--atlas-color-text-primary` | `--atlas-color-bg-surface-sunken` | 14.79:1 | 21.00:1 | 4.5:1 |
-| `--atlas-color-text-primary` | `--atlas-color-bg-hover` | 14.79:1 | 9.23:1 | 4.5:1 |
-| `--atlas-color-text-secondary` | `--atlas-color-bg-hover` | 8.16:1 | 6.52:1 | 4.5:1 |
-| `--atlas-color-text-on-highlight` | `--atlas-color-bg-highlight` | 12.31:1 | 9.08:1 | 4.5:1 |
-| `--atlas-color-text-required` | `--atlas-color-bg-surface` | 6.94:1 | 7.48:1 | 4.5:1 |
-| `--atlas-color-text-required` | `--atlas-color-bg-canvas` | 6.53:1 | 8.20:1 | 4.5:1 |
+Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and focus 3:1). High-contrast mode (`data-contrast="high"`) checks text pairs at AAA (7:1) and UI pairs at 3:1 or better in both light and dark.
+
+| Foreground | Background | Light | Dark | High light | High dark | Needs |
+|---|---|---|---|---|---|---|
+| `--atlas-color-text-primary` | `--atlas-color-bg-canvas` | 15.72:1 | 19.70:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-surface` | 16.73:1 | 17.97:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-secondary` | `--atlas-color-bg-canvas` | 8.67:1 | 13.93:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-secondary` | `--atlas-color-bg-surface` | 9.23:1 | 12.71:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-tertiary` | `--atlas-color-bg-canvas` | 5.99:1 | 10.90:1 | 16.73:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-tertiary` | `--atlas-color-bg-surface` | 6.37:1 | 9.95:1 | 16.73:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-link` | `--atlas-color-bg-canvas` | 9.62:1 | 10.88:1 | 13.47:1 | 15.28:1 | 4.5:1 |
+| `--atlas-color-text-link` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 13.47:1 | 15.28:1 | 4.5:1 |
+| `--atlas-color-text-brand` | `--atlas-color-bg-canvas` | 9.62:1 | 10.88:1 | 13.47:1 | 15.28:1 | 4.5:1 |
+| `--atlas-color-text-brand` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 13.47:1 | 15.28:1 | 4.5:1 |
+| `--atlas-color-text-placeholder` | `--atlas-color-bg-surface` | 6.37:1 | 7.69:1 | 16.73:1 | 17.10:1 | 4.5:1 |
+| `--atlas-color-action-primary-text` | `--atlas-color-action-primary-bg` | 7.55:1 | 10.88:1 | 13.47:1 | 10.88:1 | 4.5:1 |
+| `--atlas-color-action-secondary-text` | `--atlas-color-action-secondary-bg` | 8.79:1 | 12.55:1 | 19.70:1 | 12.90:1 | 4.5:1 |
+| `--atlas-color-action-danger-text` | `--atlas-color-action-danger-bg` | 4.85:1 | 8.20:1 | 13.60:1 | 13.60:1 | 4.5:1 |
+| `--atlas-color-action-primary-text` | `--atlas-color-action-primary-bg-hover` | 10.23:1 | 7.58:1 | 16.78:1 | 14.34:1 | 4.5:1 |
+| `--atlas-color-action-ghost-text` | `--atlas-color-bg-surface` | 10.23:1 | 9.92:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-status-info-text` | `--atlas-color-status-info-bg` | 7.07:1 | 10.52:1 | 13.61:1 | 13.61:1 | 4.5:1 |
+| `--atlas-color-status-info-solid-text` | `--atlas-color-status-info-solid-bg` | 8.75:1 | 6.62:1 | 16.86:1 | 12.30:1 | 4.5:1 |
+| `--atlas-color-status-info-icon` | `--atlas-color-status-info-bg` | 4.87:1 | 5.66:1 | 10.20:1 | 10.52:1 | 3:1 |
+| `--atlas-color-status-success-text` | `--atlas-color-status-success-bg` | 7.00:1 | 10.58:1 | 13.68:1 | 13.68:1 | 4.5:1 |
+| `--atlas-color-status-success-solid-text` | `--atlas-color-status-success-solid-bg` | 5.88:1 | 6.69:1 | 16.83:1 | 12.38:1 | 4.5:1 |
+| `--atlas-color-status-success-icon` | `--atlas-color-status-success-bg` | 4.78:1 | 5.72:1 | 10.14:1 | 10.58:1 | 3:1 |
+| `--atlas-color-status-warning-text` | `--atlas-color-status-warning-bg` | 7.83:1 | 10.88:1 | 12.74:1 | 12.74:1 | 4.5:1 |
+| `--atlas-color-status-warning-solid-text` | `--atlas-color-status-warning-solid-bg` | 5.20:1 | 10.24:1 | 14.77:1 | 14.50:1 | 4.5:1 |
+| `--atlas-color-status-warning-icon` | `--atlas-color-status-warning-bg` | 4.66:1 | 7.68:1 | 7.83:1 | 10.88:1 | 3:1 |
+| `--atlas-color-status-danger-text` | `--atlas-color-status-danger-bg` | 7.71:1 | 10.34:1 | 13.82:1 | 13.82:1 | 4.5:1 |
+| `--atlas-color-status-danger-solid-text` | `--atlas-color-status-danger-solid-bg` | 4.85:1 | 5.83:1 | 17.48:1 | 11.65:1 | 4.5:1 |
+| `--atlas-color-status-danger-icon` | `--atlas-color-status-danger-bg` | 5.49:1 | 5.18:1 | 10.75:1 | 10.34:1 | 3:1 |
+| `--atlas-color-text-on-nav` | `--atlas-color-bg-nav` | 13.52:1 | 13.52:1 | 13.52:1 | 13.52:1 | 4.5:1 |
+| `--atlas-color-text-on-nav-muted` | `--atlas-color-bg-nav` | 11.01:1 | 9.56:1 | 11.01:1 | 9.56:1 | 4.5:1 |
+| `--atlas-color-text-inverse` | `--atlas-color-bg-inverse` | 16.73:1 | 17.42:1 | 16.73:1 | 17.42:1 | 4.5:1 |
+| `--atlas-color-border-focus` | `--atlas-color-bg-canvas` | 7.10:1 | 10.88:1 | 19.70:1 | 21.00:1 | 3:1 |
+| `--atlas-color-border-focus` | `--atlas-color-bg-surface` | 7.55:1 | 9.92:1 | 19.70:1 | 21.00:1 | 3:1 |
+| `--atlas-color-border-input` | `--atlas-color-bg-surface` | 4.57:1 | 7.69:1 | 16.73:1 | 17.10:1 | 3:1 |
+| `--atlas-color-text-disabled` | `--atlas-color-bg-canvas` | 5.99:1 | 8.43:1 | 9.23:1 | 14.85:1 | 3:1 |
+| `--atlas-color-text-disabled` | `--atlas-color-bg-surface` | 6.37:1 | 7.69:1 | 9.23:1 | 14.85:1 | 3:1 |
+| `--atlas-color-text-disabled` | `--atlas-color-bg-disabled` | 5.19:1 | 3.95:1 | 7.51:1 | 9.12:1 | 3:1 |
+| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg` | 16.73:1 | 17.97:1 | 16.73:1 | 17.97:1 | 4.5:1 |
+| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg-hover` | 13.62:1 | 9.23:1 | 13.62:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-action-inverse-text` | `--atlas-color-action-inverse-bg-active` | 11.83:1 | 6.37:1 | 11.83:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-bg-inverse` | 16.73:1 | 17.42:1 | 16.73:1 | 17.42:1 | 4.5:1 |
+| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-action-inverse-ghost-bg-hover` | 12.90:1 | 16.04:1 | 12.90:1 | 16.04:1 | 4.5:1 |
+| `--atlas-color-action-inverse-ghost-text` | `--atlas-color-action-inverse-ghost-bg-active` | 9.23:1 | 13.93:1 | 9.23:1 | 13.93:1 | 4.5:1 |
+| `--atlas-color-action-inverse-disabled-text` | `--atlas-color-action-inverse-disabled-bg` | 5.52:1 | 3.23:1 | 11.83:1 | 7.51:1 | 3:1 |
+| `--atlas-color-action-inverse-disabled-text` | `--atlas-color-bg-inverse` | 7.16:1 | 4.04:1 | 11.83:1 | 8.16:1 | 3:1 |
+| `--atlas-color-border-focus-on-inverse` | `--atlas-color-bg-inverse` | 9.24:1 | 9.05:1 | 9.24:1 | 9.05:1 | 3:1 |
+| `--atlas-color-text-inverse-secondary` | `--atlas-color-bg-inverse` | 11.83:1 | 8.16:1 | 11.83:1 | 8.16:1 | 4.5:1 |
+| `--atlas-color-text-link-inverse` | `--atlas-color-bg-inverse` | 9.24:1 | 9.05:1 | 9.24:1 | 9.05:1 | 4.5:1 |
+| `--atlas-color-text-inverse` | `--atlas-color-bg-inverse-subtle` | 12.90:1 | 16.04:1 | 12.90:1 | 16.04:1 | 4.5:1 |
+| `--atlas-color-text-inverse-secondary` | `--atlas-color-bg-inverse-subtle` | 9.12:1 | 7.51:1 | 9.12:1 | 7.51:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-selected` | 14.37:1 | 13.47:1 | 16.93:1 | 13.47:1 | 4.5:1 |
+| `--atlas-color-text-secondary` | `--atlas-color-bg-selected` | 7.93:1 | 9.52:1 | 16.93:1 | 13.47:1 | 4.5:1 |
+| `--atlas-color-border-selected` | `--atlas-color-bg-surface` | 7.55:1 | 9.92:1 | 7.55:1 | 11.59:1 | 3:1 |
+| `--atlas-color-text-brand` | `--atlas-color-bg-brand-subtle` | 8.79:1 | 9.27:1 | 11.57:1 | 12.21:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-surface-sunken` | 14.79:1 | 21.00:1 | 17.42:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-hover` | 14.79:1 | 9.23:1 | 17.42:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-text-secondary` | `--atlas-color-bg-hover` | 8.16:1 | 6.52:1 | 17.42:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-text-on-highlight` | `--atlas-color-bg-highlight` | 12.31:1 | 9.08:1 | 12.31:1 | 9.08:1 | 4.5:1 |
+| `--atlas-color-text-required` | `--atlas-color-bg-surface` | 6.94:1 | 7.48:1 | 13.60:1 | 12.42:1 | 4.5:1 |
+| `--atlas-color-text-required` | `--atlas-color-bg-canvas` | 6.53:1 | 8.20:1 | 13.60:1 | 12.42:1 | 4.5:1 |
 
 ### WCAG 2.2 success criteria by component
 
