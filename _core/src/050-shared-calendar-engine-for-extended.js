@@ -32,7 +32,7 @@ function firstDayOf(locale, override) {
   return /-(US|CA|SA|IL|JP|BR|IN)\b/.test(locale) || /^ar\b/.test(locale) ? 0 : 1;
 }
 
-const CHEVRON = (d) => `<svg class="atlas-flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHEVRON = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const PREV = CHEVRON('M15 6l-6 6 6 6');
 const NEXT = CHEVRON('M9 6l6 6-6 6');
 

@@ -23,7 +23,7 @@
      "value": 0.2,
      "unit": "s"
     },
-    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, output, progress, progress-circle, toast and tour."
+    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour."
    },
    "300": {
     "$type": "duration",

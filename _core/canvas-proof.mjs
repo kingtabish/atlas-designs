@@ -306,22 +306,22 @@ for (const engine of engines) {
   await sleep(80);
 
   // 7. Seed a template: example 0 then example 1 from the select
-  await page.selectOption('#cv-tpl', 'template-transfer');
+  await page.selectOption('#cv-tpl', 'template-otp');
   await sleep(60);
   const exTitles = await page.evaluate(() => [...document.querySelectorAll('#cv-tpl-example option')].map((o) => o.textContent));
-  check(exTitles.length === 3, `template-transfer shows ${exTitles.length} examples, expected 3`, fails);
+  check(exTitles.length === 2, `template-otp shows ${exTitles.length} examples, expected 2`, fails);
   await page.click('#cv-tpl-load');
   await sleep(200);
   m = await markup();
-  check(m.includes('Transfer money') && m.includes('atlas-page-header') && m.includes('atlas-stepper'), 'template example 0 was not seeded', fails);
+  check(m.includes('Enter your verification code') && m.includes('atlas-page-header') && m.includes('atlas-form'), 'template example 0 was not seeded', fails);
   const tplRows = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
-  check(tplRows > 3, `template was not parsed into selectable blocks (${tplRows} rows)`, fails);
-  check(await page.evaluate(() => document.querySelectorAll('#cv-blocks [data-cv-id]').length > 3), 'template blocks are not selectable on the stage', fails);
+  check(tplRows >= 3, `template was not parsed into selectable blocks (${tplRows} rows)`, fails);
+  check(await page.evaluate(() => document.querySelectorAll('#cv-blocks [data-cv-id]').length >= 3), 'template blocks are not selectable on the stage', fails);
   await page.selectOption('#cv-tpl-example', '1');
   await page.click('#cv-tpl-load');
   await sleep(200);
   m = await markup();
-  check(m.includes('Check the transfer'), 'template example 1 was not seeded', fails);
+  check(m.includes('When a code does not work'), 'template example 1 was not seeded', fails);
 
   // delete one block of the seeded template via the outline context menu
   const tplRows2 = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
@@ -346,7 +346,7 @@ for (const engine of engines) {
   const headOrder = ['_core/atlas.css', '_custom/custom.css', '_core/atlas.js'].map((x) => m.indexOf(x));
   check(headOrder.every((i) => i > -1) && headOrder[0] < headOrder[1] && headOrder[1] < headOrder[2], 'the three asset links are not in pack order', fails);
   check(m.includes('<head>') && m.includes('</head>') && m.includes('<body>') && m.includes('</body>'), 'page skeleton incomplete', fails);
-  check(m.includes('Transfer money') && m.includes('<div class="atlas-stack" data-gap="6">'), 'seeded template markup missing from export', fails);
+  check(m.includes('Enter your verification code') && m.includes('<div class="atlas-stack" data-gap="6">'), 'seeded template markup missing from export', fails);
   check(!/\sstyle\s*=/i.test(m), 'export contains an inline style', fails);
   check(!/class="[^"]*\bds-/.test(m), 'export contains a ds- scaffolding class', fails);
   check(!/<script/i.test(m.replace(/<script src="_core\/atlas\.js"><\/script>/, '')), 'export contains an example script', fails);
@@ -355,7 +355,7 @@ for (const engine of engines) {
   for (const x of m.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c.startsWith('atlas-')) exportedClasses.add(c);
   const unknown = [...exportedClasses].filter((c) => !atlasClasses.has(c));
   check(unknown.length === 0, `export has classes not in the stylesheet: ${unknown.slice(0, 5).join(', ')}`, fails);
-  check(['atlas-stack', 'atlas-page-header', 'atlas-stepper', 'atlas-button'].every((c) => exportedClasses.has(c)), 'expected atlas classes missing from export', fails);
+  check(['atlas-stack', 'atlas-page-header', 'atlas-form', 'atlas-button'].every((c) => exportedClasses.has(c)), 'expected atlas classes missing from export', fails);
   const status = await page.evaluate(() => ({ ok: document.getElementById('cv-code-status').getAttribute('data-ok'), text: document.getElementById('cv-code-status').textContent }));
   check(status.ok === 'true' && /^Clean markup/.test(status.text), `code status not clean: ${status.text}`, fails);
   // Download canvas.html
@@ -380,7 +380,7 @@ for (const engine of engines) {
   const rowsAfter = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
   check(rowsAfter === rowsBefore, `blocks did not survive a reload (${rowsBefore} then ${rowsAfter})`, fails);
   check(after === before, 'exported markup changed after a reload', fails);
-  check(after.includes('Transfer money') && after.includes('data-gap="6"'), 'persisted markup lost the seeded template or inspector change', fails);
+  check(after.includes('Enter your verification code') && after.includes('data-gap="6"'), 'persisted markup lost the seeded template or inspector change', fails);
   const gAfter = await page.evaluate(() => { const g = document.getElementById('cv-grid'); return { hidden: g.hidden, cols: g.getAttribute('data-cols'), n: g.children.length }; });
   check(!gAfter.hidden && gAfter.cols === '8' && gAfter.n === 8, `grid overlay after reload is ${gAfter.n} columns, expected 8 on tablet`, fails);
 
@@ -419,10 +419,10 @@ for (const engine of engines) {
   check((await gapVal()) === gapBefore, `Ctrl+Z did not undo the inspector edit (spacing ${await gapVal()}, expected ${gapBefore})`, fails);
   await page.click('#cv-clear');
   await sleep(80);
-  check(!(await markup()).includes('Transfer money'), 'Clear did not empty the page', fails);
+  check(!(await markup()).includes('Enter your verification code'), 'Clear did not empty the page', fails);
   await page.click('#cv-undo');
   await sleep(100);
-  check((await markup()).includes('Transfer money'), 'Undo did not bring the cleared page back', fails);
+  check((await markup()).includes('Enter your verification code'), 'Undo did not bring the cleared page back', fails);
 
   // 11. Zoom controls and keyboard: 100%, out, in, Ctrl + and -, Ctrl 0 fit
   await page.click('#cv-zoom-label');
@@ -602,7 +602,7 @@ for (const engine of engines) {
   check(!!pal141.stack && pal141.stack.name === 'Column' && pal141.stack.tech === 'Stack', 'the Column layout block is not named plainly over Stack', fails);
   const starters141 = await page.evaluate(() => [...document.querySelectorAll('#cv-palette [data-starter]')].map((b) => ({ id: b.getAttribute('data-starter'), h: b.getBoundingClientRect().height })));
   check(starters141.length === 4 && starters141.every((s) => s.h >= 64), `starter cards are ${starters141.length}, expected 4 large cards`, fails);
-  check(starters141.map((s) => s.id).join(',') === 'login,dashboard,payment,empty', 'starter cards are not Login, Dashboard, Payment form and Empty page', fails);
+  check(starters141.map((s) => s.id).join(',') === 'login,dashboard,contact,empty', 'starter cards are not Login, Dashboard, Contact form and Empty page', fails);
   await page.click('#cv-palette [data-starter="login"]');
   await sleep(160);
   m = await markup();
@@ -613,10 +613,10 @@ for (const engine of engines) {
   check((m.match(/class="atlas-stat"/g) || []).length >= 3 && m.includes('Dashboard'), 'Dashboard starter did not build three stats', fails);
   const st141 = await page.evaluate(() => ({ ok: document.getElementById('cv-code-status').getAttribute('data-ok'), text: document.getElementById('cv-code-status').textContent }));
   check(st141.ok === 'true' && /^Clean markup/.test(st141.text), `starter markup is not clean: ${st141.text}`, fails);
-  await page.click('#cv-palette [data-starter="payment"]');
+  await page.click('#cv-palette [data-starter="contact"]');
   await sleep(160);
   m = await markup();
-  check(m.includes('Make a payment') && m.includes('atlas-select') && m.includes('atlas-textarea'), 'Payment form starter is incomplete', fails);
+  check(m.includes('Contact us') && m.includes('atlas-select') && m.includes('atlas-textarea'), 'Contact form starter is incomplete', fails);
   await page.click('#cv-palette [data-starter="empty"]');
   await sleep(120);
   check(await page.evaluate(() => document.querySelectorAll('#cv-blocks > [data-cv-container]').length === 1 && document.querySelectorAll('#cv-blocks [data-cv-id]').length === 1), 'Empty page starter did not reset to one empty stack', fails);
@@ -700,7 +700,7 @@ for (const engine of engines) {
     return { gap: b.top - a.bottom };
   });
   check(!!gap141 && gap141.gap > 2, `two dropped blocks have a gap of ${gap141 ? Math.round(gap141.gap) : 'none'}px, expected real whitespace between them`, fails);
-  await page.selectOption('#cv-tpl', 'template-accounts');
+  await page.selectOption('#cv-tpl', 'template-otp');
   await sleep(100);
   await page.selectOption('#cv-tpl-example', '0');
   await page.click('#cv-tpl-load');

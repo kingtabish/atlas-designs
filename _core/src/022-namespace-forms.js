@@ -18,11 +18,10 @@ const inits$1 = {
   'error-summary': init$Z,
 };
 
-/** Register every Custom Element in the Forms group: atlas-combobox, atlas-date-picker, atlas-country-select and atlas-passkey-button (safe to call twice). */
+/** Register every Custom Element in the Forms group: atlas-combobox, atlas-date-picker and atlas-passkey-button (safe to call twice). */
 function define$2() {
   define$4();
   define$3();
-  define$5();
   define$6();
 }
 

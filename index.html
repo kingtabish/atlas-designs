@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
-<meta name="description" content="Atlas Design is a banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.43.0">
+<meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
+<meta name="atlas-version" content="1.44.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -14,8 +14,8 @@
   "applicationCategory": "DesignApplication",
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
-  "description": "Atlas Design is a banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.43.0",
+  "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
+  "version": "1.44.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.43.0"
+  "version": "1.44.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -163,7 +163,6 @@
   .ds-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--atlas-space-2); margin-block: var(--atlas-space-4) var(--atlas-space-6); overflow-wrap: anywhere; }
   .ds-flow > .ds-card { flex: 1 1 9rem; min-inline-size: 0; padding: var(--atlas-space-4); }
   .ds-flow > .ds-arrow { align-self: center; color: var(--atlas-color-text-tertiary); }
-  .ds-flow > .ds-arrow:dir(rtl) { transform: scaleX(-1); }
   .ds-big { font-size: var(--atlas-font-size-22); line-height: var(--atlas-leading-30); color: var(--atlas-color-text-brand); margin: 0; }
   .ds-tree { list-style: none; margin: 0 0 var(--atlas-space-8); padding: 0; display: grid; gap: var(--atlas-space-2); }
   .ds-tree li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--atlas-space-3); }
@@ -266,7 +265,6 @@
   .ds-cv-vp { position: relative; flex: 1 1 auto; min-block-size: 0; overflow: auto; padding: var(--atlas-space-4); background: var(--atlas-color-bg-surface-sunken); }
   .ds-cv-canvas { position: relative; margin-inline: auto; }
   .ds-cv-frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; transform-origin: top left; display: flex; flex-direction: column; border: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); box-shadow: var(--atlas-elevation-2); overflow: hidden; }
-  html[dir="rtl"] .ds-cv-frame { transform-origin: top right; }
   .ds-cv-frame[data-device="desktop"] { inline-size: 1280px; }
   .ds-cv-frame[data-device="tablet"] { inline-size: 768px; }
   .ds-cv-frame[data-device="mobile"] { inline-size: 390px; }
@@ -426,7 +424,6 @@
   .ds-cv-preview-stage { flex: 1 1 auto; min-block-size: 0; min-inline-size: 0; overflow: auto; padding: var(--atlas-space-4); }
   .ds-cv-preview-canvas { margin-inline: auto; }
   .ds-cv-preview-frame { transform-origin: top left; background: var(--atlas-color-bg-canvas); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-lg); box-shadow: var(--atlas-elevation-2); overflow: hidden; }
-  html[dir="rtl"] .ds-cv-preview-frame { transform-origin: top right; }
   .ds-cv-preview-page { padding: var(--atlas-space-4); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); }
   #cv-app[data-preview="true"] > .ds-cv-top, #cv-app[data-preview="true"] > .ds-cv-bar2, #cv-app[data-preview="true"] > .ds-cv-body { display: none; }
 
@@ -466,7 +463,6 @@
   /* ---- 1.38.0 usability and layout pass (heuristic evaluation) ---- */
   :root { --ds-top-h: 3.5rem; }
   .ds-progress { position: fixed; inset-block-start: 0; inset-inline: 0; block-size: 2px; z-index: var(--atlas-z-1300); background: var(--atlas-color-action-primary-bg); transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none; }
-  html[dir="rtl"] .ds-progress { transform-origin: right center; }
   .ds-progress[data-run] { animation: ds-progress-run 480ms var(--atlas-easing-standard); }
   @keyframes ds-progress-run { 0% { transform: scaleX(0.08); opacity: 0; } 35% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ds-progress { display: none; } }
@@ -596,7 +592,6 @@
       <label>Theme <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="theme"><option>light</option><option>dark</option><option>auto</option></select></span></label>
       <label>Density <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="density"><option>compact</option><option selected>comfortable</option><option>spacious</option></select></span></label>
       <label id="ds-brand-pick" hidden>Brand <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="brand"></select></span></label>
-      <label>Language <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="lang"><option value="en">English</option><option value="ar" lang="ar">العربية</option></select></span></label>
     </form>
   </div>
 </header>
@@ -614,7 +609,7 @@
         <summary>How to use this browser</summary>
         <ul>
           <li>Every component page shows live examples; open <strong>Code</strong> under an example to read or copy its markup, or use <strong>Copy markup</strong>.</li>
-          <li>The top bar switches theme, density, brand and language; Arabic previews right to left and density rescales controls.</li>
+          <li>The top bar switches theme, density and brand; density rescales controls.</li>
           <li>Press <kbd class="atlas-kbd">/</kbd> to filter pages and components, and <kbd class="atlas-kbd">Esc</kbd> to clear the filter.</li>
           <li>The <a href="#canvas">Canvas</a> builds a page from Atlas blocks and exports clean markup; Delete removes a block, Esc clears the selection and Ctrl or &#8984; Z undoes.</li>
         </ul>
@@ -714,14 +709,14 @@
   const setTopH = () => { if (topBar) html.style.setProperty('--ds-top-h', topBar.offsetHeight + 'px'); };
   if (topBar && window.ResizeObserver) new ResizeObserver(setTopH).observe(topBar);
   setTopH();
-  const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', lang: 'lang' };
+  const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
   const brands = D.brands || ['default'];
   document.querySelector('[data-pref="brand"]').innerHTML = brands.map((b) => `<option>${esc(b)}</option>`).join('');
   document.getElementById('ds-brand-pick').hidden = brands.length < 2;
   document.querySelectorAll('[data-pref]').forEach((sel) => {
     const k = sel.dataset.pref; sel.value = html.getAttribute(attr[k]) || sel.value;
     sel.addEventListener('change', () => {
-      const p = { [k]: sel.value }; if (k === 'lang') p.dir = sel.value === 'ar' ? 'rtl' : 'ltr';
+      const p = { [k]: sel.value };
       if (window.Atlas && Atlas.prefs) Atlas.prefs.set(p); else html.setAttribute(attr[k], sel.value);
       route();
     });
@@ -799,44 +794,21 @@
   const modeTable = (list, modes, labels) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`));
 
   const P = {};
-  const ovTplLabel = { accounts: 'Accounts', transfer: 'Transfer', footer: 'Footer', statement: 'Statement', result: 'Result', error: 'Error page', form: 'Form', 'auth-password': 'Password screens', otp: 'One-time code', cif: 'Customer picker', search: 'Search', payments: 'Payments', clearing: 'Service requests', documents: 'Document requests', deposits: 'Deposits', notifications: 'Notifications', estatements: 'eStatements', onboarding: 'Onboarding', 'vat-invoice': 'VAT invoice', approvals: 'Approvals', 'workflow-history': 'Workflow history' };
+  const ovTplLabel = { 'auth-password': 'Password screens', otp: 'One-time code', error: 'Error page', notifications: 'Notifications' };
   const ovMini = {
-    accounts: '<dl class="atlas-stat"><dt class="atlas-stat__label">Total balance</dt><dd class="atlas-stat__value"><bdi>24,850.00</bdi> <span class="atlas-stat__unit">AED</span></dd><dd class="atlas-stat__delta" data-trend="up" data-tone="success"><span>Up 4.2% vs last month</span></dd></dl>',
-    transfer: '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-amt">Amount</label><div class="atlas-affix"><span class="atlas-affix__item">AED</span><input class="atlas-text-field atlas-affix__control" id="ov-mini-amt" name="ov-mini-amt" inputmode="decimal" value="3,000.00"></div></div>',
-    footer: '<footer class="atlas-footer"><div class="atlas-footer__inner"><nav class="atlas-footer__links" aria-label="Footer"><a href="#c/template-footer">Privacy</a><a href="#c/template-footer">Terms</a><a href="#c/template-footer">Accessibility</a></nav><p class="atlas-footer__legal">© 2026 Atlas Bank</p></div></footer>',
-    statement: '<div class="atlas-table-wrap" role="region" tabindex="-1"><table class="atlas-table" data-size="sm"><thead><tr><th scope="col">Date</th><th scope="col" data-align="end">Amount</th></tr></thead><tbody><tr class="atlas-statement-row" data-direction="credit"><td><time datetime="2026-12-15">15/Dec/2026</time></td><td data-align="end">+1,250.00 AED</td></tr><tr class="atlas-statement-row" data-direction="debit"><td><time datetime="2026-12-14">14/Dec/2026</time></td><td data-align="end">-86.50 AED</td></tr></tbody></table></div>',
-    result: '<div class="atlas-alert" data-tone="success"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.5 10.5 2.5 2.5 4.5-5"/></svg><div class="atlas-alert__body"><p class="atlas-alert__title">Payment sent</p><p class="atlas-alert__text">3,026.25 AED to Fatima Al Mansoori.</p></div></div>',
-    error: '<div class="atlas-alert" data-tone="danger"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.5 7.5l5 5M12.5 7.5l-5 5"/></svg><div class="atlas-alert__body"><p class="atlas-alert__title">Page not available</p><p class="atlas-alert__text">Reference ATL-2026-004182.</p></div></div>',
-    form: '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-name">Full name</label><input class="atlas-text-field" id="ov-mini-name" name="ov-mini-name" value="Layla Haddad"><p class="atlas-field__hint">As printed on your Emirates ID.</p></div>',
     'auth-password': '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-pw">New password</label><input class="atlas-text-field" id="ov-mini-pw" name="ov-mini-pw" type="password" value="correct-horse" aria-describedby="ov-mini-pw-hint"><p class="atlas-field__hint" id="ov-mini-pw-hint">At least 12 characters.</p></div>',
-    otp: '<div class="atlas-pin-input" data-atlas-length="6"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" name="ov-mini-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482913" aria-label="Code, 6 digits"></div>',
-    cif: '<ul class="atlas-listbox" role="listbox" aria-label="Choose a customer"><li class="atlas-listbox__option atlas-entity-option" role="option" aria-selected="true"><span class="atlas-entity-option__media" aria-hidden="true">NT</span><span class="atlas-entity-option__text"><span class="atlas-entity-option__primary">Northwind Trading LLC</span><span class="atlas-entity-option__secondary">CIF 104829 · Corporate · Active</span></span></li></ul>',
-    search: '<form class="atlas-search-field" role="search"><svg class="atlas-search-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M20 20l-4-4" stroke-width="2" stroke-linecap="round"/></svg><input class="atlas-search-field__input" type="search" name="ov-mini-q" aria-label="Search transactions" placeholder="Search transactions"></form>',
-    payments: '<dl class="atlas-stat"><dt class="atlas-stat__label">Electricity bill</dt><dd class="atlas-stat__value"><bdi>₹2,450.00</bdi></dd><dd class="atlas-stat__delta"><span>BESCOM · due 28/Dec/2026</span></dd></dl>',
-    clearing: '<div class="atlas-stack" data-gap="2"><div class="atlas-cluster" data-gap="2"><span class="atlas-badge" data-tone="info">In progress</span><span class="atlas-badge">SR-2026-0412</span></div><span class="atlas-type-body-sm atlas-color-secondary">Cheque book request</span></div>',
-    documents: '<fieldset class="atlas-choice-group"><legend class="atlas-choice-group__legend">Document</legend><label class="atlas-choice-card"><input class="atlas-choice-card__input" type="radio" name="ov-mini-doc" checked><span class="atlas-choice-card__content"><span class="atlas-choice-card__badge">PDF</span><span class="atlas-choice-card__title">Balance certificate</span></span></label></fieldset>',
-    deposits: '<dl class="atlas-stat"><dt class="atlas-stat__label">Fixed deposit</dt><dd class="atlas-stat__value"><bdi>50,000.00</bdi> <span class="atlas-stat__unit">AED</span></dd><dd class="atlas-stat__delta"><span>5.25% p.a. · 12 months</span></dd></dl>',
-    notifications: '<div class="atlas-notification-row" data-unread="true"><span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="atlas-notification-row__text"><span class="atlas-notification-row__title">Salary credited</span><p class="atlas-notification-row__body">₹1,84,500.00 from Meridian Systems.</p></div><time class="atlas-notification-row__time" datetime="2026-12-15T09:12">09:12</time></div>',
-    estatements: '<div class="atlas-table-wrap" role="region" tabindex="-1"><table class="atlas-table" data-size="sm"><tbody><tr><td>November 2026</td><td><span class="atlas-badge" data-tone="brand">PDF</span></td></tr><tr><td>October 2026</td><td><span class="atlas-badge">PDF</span></td></tr></tbody></table></div>',
-    onboarding: '<div class="atlas-progress"><div class="atlas-progress__header"><span class="atlas-progress__label">Step 2 of 5 · Identity</span><span class="atlas-progress__value">40%</span></div><progress class="atlas-progress__bar" max="100" value="40" aria-label="Application progress"></progress></div>',
-    'vat-invoice': '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Total before VAT</dt><dd class="atlas-description-list__desc"><bdi>10,000.00</bdi> AED</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Total</dt><dd class="atlas-description-list__desc"><bdi>10,500.00</bdi> AED</dd></div></dl>',
-    approvals: '<div class="atlas-stack" data-gap="2"><div class="atlas-cluster" data-gap="2"><span class="atlas-badge" data-tone="warning">Pending</span><span class="atlas-badge" data-tone="info">Maker approved</span></div><dl class="atlas-stat"><dt class="atlas-stat__label">Transfer approval</dt><dd class="atlas-stat__value"><bdi>48,500.00</bdi> <span class="atlas-stat__unit">AED</span></dd></dl></div>',
-    'workflow-history': '<ol class="atlas-timeline" role="list" aria-label="Approval history"><li class="atlas-timeline__item" data-tone="success"><span class="atlas-timeline__marker" aria-hidden="true"></span><div class="atlas-timeline__content"><time class="atlas-timeline__time" datetime="2026-12-15T09:14">15/Dec/2026, 09:14</time><span class="atlas-timeline__title">Submitted</span></div></li><li class="atlas-timeline__item" data-tone="success"><span class="atlas-timeline__marker" aria-hidden="true"></span><div class="atlas-timeline__content"><time class="atlas-timeline__time" datetime="2026-12-15T09:40">15/Dec/2026, 09:40</time><span class="atlas-timeline__title">Approved</span></div></li></ol>'
+    otp: '<div class="atlas-pin-input" data-atlas-length="6"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" name="ov-mini-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="One-time code"></div>',
+    error: '<div class="atlas-alert" data-tone="danger"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.5 7.5l5 5M12.5 7.5l-5 5"/></svg><div class="atlas-alert__body"><p class="atlas-alert__title">Page not available</p><p class="atlas-alert__text">Reference REF-2026-004182.</p></div></div>',
+    notifications: '<div class="atlas-notification-row" data-unread="true"><span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="atlas-notification-row__text"><span class="atlas-notification-row__title">Order shipped</span><span class="atlas-notification-row__meta">Today, 09:12</span></div></div>',
   };
-  const ovSample = (key, lang) => {
-    const ar = lang === 'ar';
-    const t = ar
-      ? { title: 'تحويل الأموال', sub: 'داخل الإمارات، بالدرهم.', amt: 'المبلغ', hint: 'الدرهم بخانتين عشريتين. المتاح في الحساب الجاري اليومي: 3,200.00 AED.', to: 'إلى من', to1: 'فاطمة المنصوري · بنك الإمارات دبي الوطني', to2: 'راهول مينون · بنك أبوظبي الأول', fee: 'الرسوم', total: 'إجمالي الخصم', go: 'تأكيد وإرسال', back: 'رجوع' }
-      : { title: 'Transfer money', sub: 'Within the UAE, in dirhams.', amt: 'Amount', hint: 'The dirham takes two decimals. Available in Everyday current account: 3,200.00 AED.', to: 'To', to1: 'Fatima Al Mansoori · Emirates NBD', to2: 'Rahul Menon · First Abu Dhabi Bank', fee: 'Fee', total: 'Total debit', go: 'Continue to confirmation', back: 'Cancel' };
+  const ovSample = (key) => {
     return '<div class="atlas-card ds-ov-sample" data-variant="outlined">' +
-      '<div class="atlas-card__header"><h3 class="atlas-card__title">' + t.title + '</h3><p class="atlas-card__subtitle">' + t.sub + '</p></div>' +
+      '<div class="atlas-card__header"><h3 class="atlas-card__title">Create an account</h3><p class="atlas-card__subtitle">A short form to get started.</p></div>' +
       '<div class="atlas-card__body"><div class="atlas-stack" data-gap="3">' +
-      '<div class="atlas-field"><label class="atlas-field__label" for="ov-amt-' + key + '">' + t.amt + '</label>' +
-      '<div class="atlas-affix"><span class="atlas-affix__item">AED</span><input class="atlas-text-field atlas-affix__control" id="ov-amt-' + key + '" name="ov-amt-' + key + '" inputmode="decimal" value="3,000.00" aria-describedby="ov-hint-' + key + '"></div>' +
-      '<p class="atlas-field__hint" id="ov-hint-' + key + '">' + t.hint + '</p></div>' +
-      '<div class="atlas-field"><label class="atlas-field__label" for="ov-to-' + key + '">' + t.to + '</label><div class="atlas-select-wrap"><select class="atlas-select" id="ov-to-' + key + '" name="ov-to-' + key + '"><option>' + t.to1 + '</option><option>' + t.to2 + '</option></select></div></div>' +
-      '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">' + t.fee + '</dt><dd class="atlas-description-list__desc"><bdi>26.25</bdi> AED</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">' + t.total + '</dt><dd class="atlas-description-list__desc"><bdi>3,026.25</bdi> AED</dd></div></dl>' +
-      '<div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">' + t.go + '</button><button type="button" class="atlas-button" data-variant="ghost">' + t.back + '</button></div>' +
+      '<div class="atlas-field"><label class="atlas-field__label" for="ov-name-' + key + '">Name</label><input class="atlas-text-field" id="ov-name-' + key + '" name="ov-name-' + key + '" value="Northwind Studio" aria-describedby="ov-hint-' + key + '"><p class="atlas-field__hint" id="ov-hint-' + key + '">Use the name your team sees.</p></div>' +
+      '<div class="atlas-field"><label class="atlas-field__label" for="ov-plan-' + key + '">Plan</label><div class="atlas-select-wrap"><select class="atlas-select" id="ov-plan-' + key + '" name="ov-plan-' + key + '"><option>Starter workspace</option><option>Team workspace</option></select></div></div>' +
+      '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Seats</dt><dd class="atlas-description-list__desc"><bdi>5</bdi></dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Estimated total</dt><dd class="atlas-description-list__desc"><bdi>60.00</bdi> USD</dd></div></dl>' +
+      '<div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Continue</button><button type="button" class="atlas-button" data-variant="ghost">Cancel</button></div>' +
       '</div></div></div>';
   };
   P.overview = () => {
@@ -844,7 +816,7 @@
     const n = (k) => S.filter((s) => s.type === k).length;
     const templates = S.filter((s) => s.type === 'template');
     const features = [
-      ['Three markets', 'India, the UAE and Saudi Arabia, with currency rules, identity formats and right-to-left Arabic.'],
+      ['General and neutral', 'Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.'],
       ['Tokens, one value each', prim + ' primitive and ' + sem + ' semantic tokens across light, dark, density and motion, contrast-checked by the build.'],
       ['Readable by AI agents', 'llms.txt, llms-full.txt and a versioned pack with the rules, tokens and markup in one file.'],
       ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame, generate with a local LLM, and export clean markup.'],
@@ -866,22 +838,20 @@
       <div class="ds-stats ds-ov-stats">${[[n('component'), 'Components'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
     </header>
     <h2 class="atlas-type-h3">Why Atlas</h2>
-    <p class="ds-ov-sub atlas-type-body">Everything a banking screen needs, in one folder.</p>
+    <p class="ds-ov-sub atlas-type-body">Everything a product page needs, in one folder.</p>
     <div class="ds-ov-grid">${features.map(([h, t]) => `<div class="ds-card ds-ov-card"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
     <h2 class="atlas-type-h3">See it live</h2>
-    <p class="ds-ov-sub atlas-type-body">Real Atlas markup in light, dark and Arabic right to left.</p>
+    <p class="ds-ov-sub atlas-type-body">Real Atlas markup in light and dark.</p>
     <div class="atlas-tabs ds-ov-tabs">
       <div class="atlas-tabs__list" role="tablist" aria-label="Preview mode">
         <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-light" aria-selected="true" aria-controls="ov-panel-light">Light</button>
         <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-dark" aria-selected="false" aria-controls="ov-panel-dark" tabindex="-1">Dark</button>
-        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-rtl" aria-selected="false" aria-controls="ov-panel-rtl" tabindex="-1">RTL Arabic</button>
       </div>
-      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-light" aria-labelledby="ov-tab-light" tabindex="0"><div class="ds-ov-preview" data-theme="light">${ovSample('l', 'en')}</div></div>
-      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-dark" aria-labelledby="ov-tab-dark" tabindex="0" hidden><div class="ds-ov-preview" data-theme="dark">${ovSample('d', 'en')}</div></div>
-      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-rtl" aria-labelledby="ov-tab-rtl" tabindex="0" hidden><div class="ds-ov-preview" data-theme="light" lang="ar" dir="rtl">${ovSample('a', 'ar')}</div></div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-light" aria-labelledby="ov-tab-light" tabindex="0"><div class="ds-ov-preview" data-theme="light">${ovSample('l')}</div></div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-dark" aria-labelledby="ov-tab-dark" tabindex="0" hidden><div class="ds-ov-preview" data-theme="dark">${ovSample('d')}</div></div>
     </div>
     <h2 class="atlas-type-h3">Start from a template</h2>
-    <p class="ds-ov-sub atlas-type-body">${templates.length} bank screens built from Atlas components, each with an English and an Arabic example.</p>
+    <p class="ds-ov-sub atlas-type-body">${templates.length} general templates built from Atlas components.</p>
     <div class="ds-ov-tpl-grid">${templates.map((s) => { const key = s.name.replace(/^template-/, ''); return `<article class="atlas-card ds-ov-tpl-card" data-variant="outlined" data-interactive><div class="atlas-card__header"><h3 class="atlas-card__title"><a href="#c/${esc(s.name)}">${esc(ovTplLabel[key] || title(key))}</a></h3><p class="atlas-card__subtitle">${s.uses.length} components</p></div><div class="atlas-card__body"><div class="ds-ov-mini" inert aria-hidden="true">${ovMini[key] || ovMini.form}</div></div></article>`; }).join('')}</div>
     <h2 class="atlas-type-h3">Get started in two steps</h2>
     <p class="ds-ov-sub atlas-type-body">From folder to page in two steps.</p>
@@ -997,18 +967,6 @@
     const specLink = (n) => (S.find((x) => x.name === n) ? `<a href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
     return `${head('html')}<p>${md(H.intro)}</p>` + H.groups.map((g) => `<h2 class="atlas-type-h4">${esc(g.title)}</h2>` + table(['Element', 'Atlas coverage', 'Spec', 'Notes'], g.rows.map((r) => `<tr><td>${String(r.elements).split(', ').map((e) => `<code>${esc(e)}</code>`).join(' ')}</td><td>${esc(r.coverage)}</td><td>${(r.specs || []).length ? r.specs.map(specLink).join(', ') : '—'}</td><td>${md(r.note || '')}</td></tr>`))).join('');
   };
-  P.banking = () => {
-    const B = G.banking;
-    const link = (n) => (S.find((x) => x.name === n) ? `<a class="atlas-link" href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
-    return `${head('banking')}
-      <p>${md(B.intro)}</p>
-      <div class="atlas-stack" data-gap="4">${B.blocks.map((b) => `<div class="ds-card"><div class="atlas-stack" data-gap="1">
-        <p class="atlas-type-h6">${esc(b.name)}</p>
-        <p>${md(b.when)}</p>
-        <p class="atlas-type-body-sm"><span class="atlas-type-label">Built from</span> ${link(b.spec)}</p>
-      </div></div>`).join('')}</div>
-      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${B.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ol>`;
-  };
   P.templates = () => {
     const TE = G.templates;
     const list = S.filter((s) => s.type === 'template');
@@ -1100,7 +1058,7 @@
       <h2 class="atlas-type-h3">Principles</h2>
       <div class="ds-cols">${(A.principles || []).map((p, i) => `<div class="ds-card"><p class="atlas-type-h6">${i + 1}. ${esc(p.title)}</p><p class="atlas-type-body-sm">${md(p.text)}</p></div>`).join('')}</div>
       <h2 class="atlas-type-h3">Structured data</h2>
-      <p>Facts an agent should be able to say aloud belong in JSON-LD beside the visible text, not instead of it. The types most product and banking pages need:</p>
+      <p>Facts an agent should be able to say aloud belong in JSON-LD beside the visible text, not instead of it. The types most product pages need:</p>
       ${table(['Type', 'Use it on', 'What an agent reads'], (A.structuredData || []).map((r) => `<tr><td>${esc(r.type)}</td><td>${md(r.when)}</td><td>${md(r.fields)}</td></tr>`))}
       <h2 class="atlas-type-h3">The data contract</h2>
       <p>Put the machine value and the human formatting on the same element. These are the attributes Atlas components already carry:</p>
@@ -1160,7 +1118,6 @@
     "checkbox": ["Checkbox", "A box to tick on or off"],
     "color-picker": ["Colour picker", "Choose a colour from a palette"],
     "combobox": ["Searchable dropdown", "A text box with a filtered list of choices"],
-    "country-select": ["Country picker", "Pick a country and its dialling code"],
     "copy-button": ["Copy button", "Copies text to the clipboard"],
     "date-picker": ["Date field", "Type or pick a date from a calendar"],
     "date-range": ["Date range", "Pick a start and an end date"],
@@ -1255,15 +1212,9 @@
     "tag": ["Tag", "A small keyword chip"],
     "text": ["Text", "Ordinary text with emphasis and meaning"],
     "timeline": ["Timeline", "A list of events in order"],
-    "amount": ["Money amount", "A money figure with a hide switch"],
-    "limit-bar": ["Limit bar", "Shows usage against a limit"],
-    "duration-input": ["Duration field", "Years, months and days in one field"],
     "notification-row": ["Notification row", "One notification in a list"],
     "export-menu": ["Export menu", "Download in one of several formats"],
     "row-actions": ["Row actions", "A menu of actions for a table row"],
-    "entity-option": ["Entity option", "A row for choosing a customer or account"],
-    "biller-row": ["Biller row", "A biller choice with its reference"],
-    "statement-row": ["Statement row", "One transaction in a statement"],
     "utility-bar": ["Utility bar", "A slim strip above the top bar"],
     "cta-band": ["Call-to-action band", "A full-width band with a headline and actions"],
     "hero": ["Hero", "A large opening section with a headline and actions"],
@@ -1283,7 +1234,7 @@
   const CV_STARTERS = [
     { id: 'login', name: 'Login page', hint: 'Sign-in form with email and password', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="a" x="18" y="3" width="28" height="26" rx="3"/><rect class="b" x="22" y="8" width="20" height="3" rx="1.5"/><rect class="b" x="22" y="14" width="20" height="4" rx="1.5"/><rect class="b" x="22" y="20" width="20" height="4" rx="1.5"/><rect class="c" x="22" y="25" width="12" height="2.5" rx="1.25"/></svg>' },
     { id: 'dashboard', name: 'Dashboard', hint: 'Heading, three key numbers and a recent list', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="b" x="4" y="4" width="24" height="3" rx="1.5"/><rect class="a" x="4" y="11" width="16" height="8" rx="2"/><rect class="a" x="24" y="11" width="16" height="8" rx="2"/><rect class="a" x="44" y="11" width="16" height="8" rx="2"/><rect class="b" x="4" y="23" width="56" height="2" rx="1"/><rect class="b" x="4" y="27" width="40" height="2" rx="1"/></svg>' },
-    { id: 'payment', name: 'Payment form', hint: 'Pay-from, pay-to and amount fields', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="b" x="4" y="4" width="22" height="3" rx="1.5"/><rect class="a" x="4" y="10" width="56" height="6" rx="2"/><rect class="a" x="4" y="18" width="56" height="6" rx="2"/><rect class="c" x="44" y="26" width="16" height="3" rx="1.5"/></svg>' },
+    { id: 'contact', name: 'Contact form', hint: 'Name, email and message fields', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="b" x="4" y="4" width="22" height="3" rx="1.5"/><rect class="a" x="4" y="10" width="56" height="6" rx="2"/><rect class="a" x="4" y="18" width="56" height="6" rx="2"/><rect class="c" x="44" y="26" width="16" height="3" rx="1.5"/></svg>' },
     { id: 'empty', name: 'Empty page', hint: 'Start from a blank page', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="d" x="8" y="5" width="48" height="22" rx="3"/></svg>' },
   ];
   const CV_DEVICE = { desktop: { label: 'Desktop', width: 1280 }, tablet: { label: 'Tablet', width: 768 }, mobile: { label: 'Mobile', width: 390 } };
@@ -1293,7 +1244,7 @@
   const CV_INTERACTIVE = 'a[href], button, input, select, textarea, label, summary, [contenteditable], [role="button"], [role="link"], [role="tab"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="combobox"], [role="listbox"], [role="menuitem"], [tabindex]';
   // Classes the script creates at run time, which the stylesheet therefore never names. Used only
   // when the class list cannot be read from atlas.css itself (a file:// page).
-  const CV_JS_ONLY = ['atlas-no-anchor', 'atlas-field-control', 'atlas-field-part', 'atlas-option', 'atlas-control', 'atlas-combobox', 'atlas-combobox-list', 'atlas-date-picker', 'atlas-date-title', 'atlas-country-select', 'atlas-passkey-button', 'atlas-dialog-title', 'atlas-alert-desc', 'atlas-menu-trigger', 'atlas-tab', 'atlas-tabpanel', 'atlas-data-grid-caption', 'atlas-data-grid', 'atlas-cal', 'atlas-calendar__blank', 'atlas-time-list', 'atlas-tag-suggest', 'atlas-tag-error', 'atlas-fab-tip', 'atlas-hover-card-title', 'atlas-command-palette-list', 'atlas-command-palette__status', 'atlas-command', 'atlas-command-group', 'atlas-toc-h', 'atlas-toc-title', 'atlas-nav-rail-tip', 'atlas-pane', 'atlas-tl-opt', 'atlas-tl-hint', 'atlas-ie', 'atlas-ie-hint', 'atlas-ie-error', 'atlas-range-thumb', 'atlas-color-hex', 'atlas-color-err', 'atlas-mask-hint', 'atlas-mask-error', 'atlas-lightbox__status', 'atlas-lightbox-caption', 'atlas-tour__content', 'atlas-tour-title', 'atlas-tour-body', 'atlas-region', 'atlas-country-select-input', 'atlas-country-select-list', 'atlas-amount__digits', 'atlas-amount__note', 'atlas-amount__toggle-label', 'atlas-duration-error'];
+  const CV_JS_ONLY = ['atlas-no-anchor', 'atlas-field-control', 'atlas-field-part', 'atlas-option', 'atlas-control', 'atlas-combobox', 'atlas-combobox-list', 'atlas-date-picker', 'atlas-date-title', 'atlas-passkey-button', 'atlas-dialog-title', 'atlas-alert-desc', 'atlas-menu-trigger', 'atlas-tab', 'atlas-tabpanel', 'atlas-data-grid-caption', 'atlas-data-grid', 'atlas-cal', 'atlas-calendar__blank', 'atlas-time-list', 'atlas-tag-suggest', 'atlas-tag-error', 'atlas-fab-tip', 'atlas-hover-card-title', 'atlas-command-palette-list', 'atlas-command-palette__status', 'atlas-command', 'atlas-command-group', 'atlas-toc-h', 'atlas-toc-title', 'atlas-nav-rail-tip', 'atlas-pane', 'atlas-tl-opt', 'atlas-tl-hint', 'atlas-ie', 'atlas-ie-hint', 'atlas-ie-error', 'atlas-range-thumb', 'atlas-color-hex', 'atlas-color-err', 'atlas-mask-hint', 'atlas-mask-error', 'atlas-lightbox__status', 'atlas-lightbox-caption', 'atlas-tour__content', 'atlas-tour-title', 'atlas-tour-body'];
 
   // Calendar blocks render on the stage as the atlas-calendar custom element holding the library's
   // data-atlas-calendar markup; Atlas.init builds the month grid inside it. The stored block markup
@@ -2574,26 +2525,26 @@
     if (id === 'dashboard') {
       return [lay('stack', [
         blk('<h1 class="atlas-type-h2">Dashboard</h1>', null, 'Heading'),
-        blk('<p class="atlas-type-body">Here is what is happening with your account today.</p>', null, 'Text'),
+        blk('<p class="atlas-type-body">Here is what is happening with your work today.</p>', null, 'Text'),
         lay('grid', [
           blk(stat('Total balance', '48,200', '48200', 'USD', ''), 'stat'),
           blk(stat('Monthly spend', '12,400', '12400', 'USD', 'Up 4.2% vs last month'), 'stat'),
           blk(stat('Pending tasks', '7', '', '', ''), 'stat'),
         ], { 'data-cols': '3', 'data-gap': '4' }),
         blk('<h2 class="atlas-type-h3">Recent activity</h2>', null, 'Heading'),
-        blk('<ul class="atlas-list" role="list" data-variant="plain"><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Payment to Acme Trading</span><span class="atlas-list__meta">Today, 09:12</span></span><span class="atlas-list__end"><bdi>USD 420.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Salary received</span><span class="atlas-list__meta">Yesterday, 18:04</span></span><span class="atlas-list__end"><bdi>USD 3,200.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Card payment to Blue Cafe</span><span class="atlas-list__meta">16/Dec/2026</span></span><span class="atlas-list__end"><bdi>USD 18.50</bdi></span></li></ul>', 'list'),
+        blk('<ul class="atlas-list" role="list" data-variant="plain"><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Order from Acme Studio</span><span class="atlas-list__meta">Today, 09:12</span></span><span class="atlas-list__end"><bdi>USD 420.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Salary received</span><span class="atlas-list__meta">Yesterday, 18:04</span></span><span class="atlas-list__end"><bdi>USD 3,200.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Card payment to Blue Cafe</span><span class="atlas-list__meta">16/Dec/2026</span></span><span class="atlas-list__end"><bdi>USD 18.50</bdi></span></li></ul>', 'list'),
       ], { 'data-gap': '6' })];
     }
-    if (id === 'payment') {
+    if (id === 'contact') {
       return [lay('stack', [
-        blk('<h1 class="atlas-type-h2">Make a payment</h1>', null, 'Heading'),
-        blk('<p class="atlas-type-body">Choose the account, the payee and the amount.</p>', null, 'Text'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="pay-from">Pay from</label><div class="atlas-select-wrap"><select class="atlas-select" id="pay-from" name="pay-from"><option>Current account · 4821</option><option>Savings account · 1907</option></select></div></div>', 'select'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="pay-to">Pay to</label><input class="atlas-text-field" id="pay-to" name="pay-to" type="text" autocomplete="off"></div>', 'text-field'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="pay-amount">Amount</label><input class="atlas-text-field" id="pay-amount" name="amount" type="text" inputmode="decimal" autocomplete="off"></div>', 'text-field'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="pay-note">Note (optional)</label><textarea class="atlas-textarea" id="pay-note" name="note" rows="3"></textarea></div>', 'textarea'),
+        blk('<h1 class="atlas-type-h2">Contact us</h1>', null, 'Heading'),
+        blk('<p class="atlas-type-body">Send a message and we will get back to you.</p>', null, 'Text'),
+        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-name">Name</label><input class="atlas-text-field" id="contact-name" name="name" type="text" autocomplete="name"></div>', 'text-field'),
+        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-email">Email</label><input class="atlas-text-field" id="contact-email" name="email" type="email" autocomplete="email"></div>', 'text-field'),
+        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-topic">Topic</label><div class="atlas-select-wrap"><select class="atlas-select" id="contact-topic" name="topic"><option>General question</option><option>Support</option><option>Feedback</option></select></div></div>', 'select'),
+        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-message">Message</label><textarea class="atlas-textarea" id="contact-message" name="message" rows="4"></textarea></div>', 'textarea'),
         lay('cluster', [
-          blk('<button type="button" class="atlas-button" data-variant="primary">Pay now</button>', 'button'),
+          blk('<button type="button" class="atlas-button" data-variant="primary">Send message</button>', 'button'),
           blk('<button type="button" class="atlas-button" data-variant="secondary">Cancel</button>', 'button'),
         ], { 'data-gap': '3' }),
       ], { 'data-gap': '4' })];
@@ -3174,7 +3125,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
       <p>It builds a page out of Atlas blocks on a device frame and writes the markup back out. Every block on the stage is live Atlas markup rendered by the same stylesheet and script as the rest of this browser; the canvas only wraps it for selection and dragging.</p>
       <h2 class="atlas-type-h4">Start in three steps</h2>
       <ul class="atlas-list">
-        <li>Pick a starter page: Login page, Dashboard, Payment form and Empty page open as large cards at the top of the Blocks panel, so a page takes shape in one click.</li>
+        <li>Pick a starter page: Login page, Dashboard, Contact form and Empty page open as large cards at the top of the Blocks panel, so a page takes shape in one click.</li>
         <li>Add a block: the Basics group carries Heading, Text, Form field, Button, Card, Picture, Table, Divider and Link, followed by Column, Row, Grid, Space box, Card panel and Section band, then every component grouped as before. Click a block to add it, or drag it onto the page; a line shows where it will land.</li>
         <li>Edit and preview: double-click any text on the stage, or change the Text, Variant and Size fields in the inspector. Preview opens the page on the chosen device with the editor hidden, and Back to editor or Escape returns.</li>
       </ul>
@@ -3192,7 +3143,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
         <li>Generate with AI (in the toolbar) opens a prompt panel for a model running on your own computer (Ollama or any OpenAI-compatible server). Connect, pick a model and describe a section; the reply is checked against the stylesheet class set and added as editable blocks, and nothing leaves the machine. See <a href="#byollm">Bring your own LLM</a>.</li>
         <li>On the first visit a short How to build a page strip shows the three steps; Got it dismisses it for this browser.</li>
         <li>At wide widths the palette, stage and inspector sit in three columns, each scrolling on its own. Below 1200px the palette and inspector open from the Blocks and Inspector buttons, and on phones they open as sheets over the stage.</li>
-        <li>Undo (the toolbar button or Ctrl or &#8984; Z) restores the last change; Clear can be undone too, and the toolbar reads &ldquo;Saved in this browser&rdquo; as you edit. Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples, English or Arabic. Clear resets the page to one empty Stack.</li>
+        <li>Undo (the toolbar button or Ctrl or &#8984; Z) restores the last change; Clear can be undone too, and the toolbar reads &ldquo;Saved in this browser&rdquo; as you edit. Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples. Clear resets the page to one empty Stack.</li>
         <li>The device buttons switch between Desktop 1280px, Tablet 768px and Mobile 390px. The page tree, device and zoom stay in this browser, so a reload brings the canvas back.</li>
         <li>Grid lines overlays the device frame with the layout grid: 12 columns on Desktop, 8 on Tablet and 4 on Mobile, with 16px gutters and 16px page margins on mobile or 24px otherwise. It is a visual guide only, pointer events pass through it, and it never enters the exported markup.</li>
       </ul>

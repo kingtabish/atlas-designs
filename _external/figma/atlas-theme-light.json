@@ -7,7 +7,7 @@
      "value": 0,
      "unit": "px"
     },
-    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, duration-input, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour."
+    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour."
    },
    "thin": {
     "$type": "dimension",
@@ -15,7 +15,7 @@
      "value": 1,
      "unit": "px"
     },
-    "$description": "1px borders: fields, buttons, cards, dividers and rules. Used by accordion, affix, alert, alert-dialog, amount, avatar, badge, banner, base elements, biller-row, bottom-navigation, bottom-sheet, breadcrumb, button, button-group, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, context-menu, copy-value, count, country-select, data-grid, date-picker, date-range, description-list, dialog, divider, drawer, empty-state, entity-option, error-summary, fab, field, figure, file-upload, filter-bar, filter-pills, footer, hero, hover-card, icon-button, inline-edit, kbd, layout primitives, lightbox, limit-bar, link, list, listbox, media, menu, menubar, meter, navbar, navigation-rail, notification-row, number-field, page-header, pagination, password-field, pin-input, popover, progress, prose, quote, range-slider, search-field, segmented-control, select, sidenav, slider, sparkline, split-pane, stat, table, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toc, toggle-button, toggletip, toolbar, tooltip, tour and transfer-list."
+    "$description": "1px borders: fields, buttons, cards, dividers and rules. Used by accordion, affix, alert, alert-dialog, avatar, badge, banner, base elements, bottom-navigation, bottom-sheet, breadcrumb, button, button-group, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, context-menu, copy-value, count, data-grid, date-picker, date-range, description-list, dialog, divider, drawer, empty-state, error-summary, fab, field, figure, file-upload, filter-bar, filter-pills, footer, hero, hover-card, icon-button, inline-edit, kbd, layout primitives, lightbox, link, list, listbox, media, menu, menubar, meter, navbar, navigation-rail, notification-row, number-field, page-header, pagination, password-field, pin-input, popover, progress, prose, quote, range-slider, search-field, segmented-control, select, sidenav, slider, sparkline, split-pane, stat, table, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toc, toggle-button, toggletip, toolbar, tooltip, tour and transfer-list."
    },
    "medium": {
     "$type": "dimension",
@@ -23,7 +23,7 @@
      "value": 2,
      "unit": "px"
     },
-    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, amount, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view."
+    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view."
    },
    "thick": {
     "$type": "dimension",
@@ -384,318 +384,6 @@
     "$type": "color",
     "$value": "{color/white}",
     "$description": "Text and icons on accent.bg; meets 4.5:1 in both themes."
-   }
-  },
-  "jade": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.941176,
-      0.976471,
-      0.956863
-     ],
-     "alpha": 1,
-     "hex": "#f0f9f4"
-    },
-    "$description": "Islamic brand action step 50: replaces Brand 50 under data-brand=\"islamic\" (brand-muted and ghost hover)."
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.870588,
-      0.956863,
-      0.909804
-     ],
-     "alpha": 1,
-     "hex": "#def4e8"
-    },
-    "$description": "Islamic brand action step 100: replaces Brand 100 under data-brand=\"islamic\" (selected and secondary fill)."
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.737255,
-      0.905882,
-      0.815686
-     ],
-     "alpha": 1,
-     "hex": "#bce7d0"
-    },
-    "$description": "Islamic brand action step 200: replaces Brand 200 under data-brand=\"islamic\" (hover and dark active)."
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.490196,
-      0.835294,
-      0.670588
-     ],
-     "alpha": 1,
-     "hex": "#7dd5ab"
-    },
-    "$description": "Islamic brand action step 300: replaces Brand 300 under data-brand=\"islamic\" (links, borders, dark primary fill)."
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.227451,
-      0.729412,
-      0.52549
-     ],
-     "alpha": 1,
-     "hex": "#3aba86"
-    },
-    "$description": "Islamic brand action step 400: replaces Brand 400 under data-brand=\"islamic\" (dark primary hover)."
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.611765,
-      0.415686
-     ],
-     "alpha": 1,
-     "hex": "#009c6a"
-    },
-    "$description": "Islamic brand ramp step 500. Beta: maps over Brand 500, which no semantic role consumes yet."
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.494118,
-      0.333333
-     ],
-     "alpha": 1,
-     "hex": "#007e55"
-    },
-    "$description": "Islamic brand ramp step 600. Beta: maps over Brand 600, which no semantic role consumes yet."
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.392157,
-      0.262745
-     ],
-     "alpha": 1,
-     "hex": "#006443"
-    },
-    "$description": "Islamic brand action step 700: replaces Brand 700 under data-brand=\"islamic\" (primary fill, focus, brand border)."
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.301961,
-      0.2
-     ],
-     "alpha": 1,
-     "hex": "#004d33"
-    },
-    "$description": "Islamic brand action step 800: replaces Brand 800 under data-brand=\"islamic\" (hover, links, brand text)."
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.219608,
-      0.141176
-     ],
-     "alpha": 1,
-     "hex": "#003824"
-    },
-    "$description": "Islamic brand action step 900: replaces Brand 900 under data-brand=\"islamic\" (active, secondary fill, link hover)."
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.003922,
-      0.141176,
-      0.086275
-     ],
-     "alpha": 1,
-     "hex": "#012416"
-    },
-    "$description": "Islamic brand action step 950: replaces Brand 950 under data-brand=\"islamic\" (brand washes, dark ghost hover)."
-   }
-  },
-  "gold": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.980392,
-      0.964706,
-      0.933333
-     ],
-     "alpha": 1,
-     "hex": "#faf6ee"
-    },
-    "$description": "Islamic brand accent step 50. Beta: maps over Accent 50, whose only role is the utility-only accent-subtle wash."
-   },
-   "100": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.964706,
-      0.929412,
-      0.843137
-     ],
-     "alpha": 1,
-     "hex": "#f6edd7"
-    },
-    "$description": "Islamic brand accent step 100. Beta: maps over Accent 100, which no semantic role consumes yet."
-   },
-   "200": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.929412,
-      0.85098,
-      0.690196
-     ],
-     "alpha": 1,
-     "hex": "#edd9b0"
-    },
-    "$description": "Islamic brand accent step 200. Beta: maps over Accent 200, which no semantic role consumes yet."
-   },
-   "300": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.862745,
-      0.733333,
-      0.454902
-     ],
-     "alpha": 1,
-     "hex": "#dcbb74"
-    },
-    "$description": "Islamic brand accent step 300: replaces Accent 300 under data-brand=\"islamic\" (accent text on dark)."
-   },
-   "400": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.756863,
-      0.603922,
-      0.231373
-     ],
-     "alpha": 1,
-     "hex": "#c19a3b"
-    },
-    "$description": "Islamic brand accent step 400: replaces Accent 400 under data-brand=\"islamic\" (dark accent fill)."
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.647059,
-      0.490196,
-      0.003922
-     ],
-     "alpha": 1,
-     "hex": "#a57d01"
-    },
-    "$description": "Islamic brand accent step 500. Beta: maps over Accent 500, which no semantic role consumes yet."
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.521569,
-      0.392157,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#856400"
-    },
-    "$description": "Islamic brand accent step 600: replaces Accent 600 under data-brand=\"islamic\" (accent fill, text and icons)."
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.415686,
-      0.309804,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#6a4f00"
-    },
-    "$description": "Islamic brand accent step 700: replaces Accent 700 under data-brand=\"islamic\" (nav selected, accent hover)."
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.321569,
-      0.239216,
-      0.007843
-     ],
-     "alpha": 1,
-     "hex": "#523d02"
-    },
-    "$description": "Islamic brand accent step 800: replaces Accent 800 under data-brand=\"islamic\" (nav hover, accent active)."
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.235294,
-      0.172549,
-      0.007843
-     ],
-     "alpha": 1,
-     "hex": "#3c2c02"
-    },
-    "$description": "Islamic brand accent step 900: replaces Accent 900 under data-brand=\"islamic\" (nav bar, accent-subtle wash)."
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.152941,
-      0.105882,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#271b00"
-    },
-    "$description": "Islamic brand accent step 950. Beta: maps over Accent 950, which no semantic role consumes yet."
    }
   },
   "neutral": {
@@ -2344,7 +2032,7 @@
    "sans": {
     "$type": "fontFamily",
     "$value": "ABeeZee",
-    "$description": "Default UI and prose family: ABeeZee with self-hosted Noto Sans Arabic for Arabic glyphs, then system sans fallbacks."
+    "$description": "Default UI and prose family: ABeeZee, then system sans fallbacks."
    },
    "mono": {
     "$type": "fontFamily",
@@ -2573,7 +2261,7 @@
     "value": 12,
     "unit": "px"
    },
-   "$description": "12px (0.75rem): smallest icon. Used by amount, badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input."
+   "$description": "12px (0.75rem): smallest icon. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input."
   },
   "16": {
    "$type": "dimension",
@@ -2581,7 +2269,7 @@
     "value": 16,
     "unit": "px"
    },
-   "$description": "16px (1rem): icon beside text. Used by alert, amount, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
+   "$description": "16px (1rem): icon beside text. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
   },
   "20": {
    "$type": "dimension",
@@ -2597,7 +2285,7 @@
     "value": 24,
     "unit": "px"
    },
-   "$description": "24px (1.5rem): navigation icon and minimum pointer target. Used by alert, amount, avatar, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
+   "$description": "24px (1.5rem): navigation icon and minimum pointer target. Used by alert, avatar, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
   },
   "32": {
    "$type": "dimension",
@@ -2613,7 +2301,7 @@
     "value": 40,
     "unit": "px"
    },
-   "$description": "40px (2.5rem): largest icon. Used by avatar, avatar-group, biller-row, empty-state, entity-option, notification-row and skeleton."
+   "$description": "40px (2.5rem): largest icon. Used by avatar, avatar-group, empty-state, notification-row and skeleton."
   },
   "44": {
    "$type": "dimension",
@@ -2621,7 +2309,7 @@
     "value": 44,
     "unit": "px"
    },
-   "$description": "44px (2.75rem): touch target. Used by alert, amount, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
+   "$description": "44px (2.75rem): touch target. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
   },
   "480": {
    "$type": "dimension",
@@ -2888,7 +2576,7 @@
   "ring-offset": {
    "$type": "dimension",
    "$value": "{space/0-5}",
-   "$description": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, amount, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list."
+   "$description": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list."
   }
  },
  "layout": {
@@ -2925,7 +2613,7 @@
   "gap-field": {
    "$type": "dimension",
    "$value": "{space/4}",
-   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker, duration-input and field."
+   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker and field."
   },
   "control-height-sm": {
    "$type": "dimension",
@@ -2977,7 +2665,7 @@
      "value": 0.2,
      "unit": "s"
     },
-    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, limit-bar, meter, output, progress, progress-circle, toast and tour."
+    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour."
    },
    "300": {
     "$type": "duration",

@@ -23,7 +23,7 @@
   "gap-field": {
    "$type": "dimension",
    "$value": "{space/4}",
-   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker, duration-input and field."
+   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker and field."
   },
   "control-height-sm": {
    "$type": "dimension",

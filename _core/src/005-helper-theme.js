@@ -1,7 +1,7 @@
 // ==========================================================================
 // Helper: theme
 // ==========================================================================
-// Preferences: theme, brand, density and language (direction). Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
+// Preferences: theme, brand and density. Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
 
 const KEY = 'atlas:prefs';
 const root = () => document.documentElement;
@@ -9,12 +9,10 @@ const root = () => document.documentElement;
 const options = {
   theme: ['light', 'dark', 'auto'],
   density: ['compact', 'comfortable', 'spacious'],
-  dir: ['ltr', 'rtl'],
 };
 
-const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', dir: 'dir', lang: 'lang' };
-const fallback = { theme: 'light', brand: 'default', density: 'comfortable', dir: 'ltr' };
-const langFor = (dir) => (dir === 'rtl' ? 'ar' : 'en');
+const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
+const fallback = { theme: 'light', brand: 'default', density: 'comfortable' };
 
 // Storage: one key, localStorage inside try/catch, with an in-memory copy when storage is blocked.
 let memory = {};
@@ -24,7 +22,6 @@ const readStore = () => {
 const writeStore = (v) => { memory = { ...v }; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage blocked: memory copy only */ } };
 
 function valid(key, value) {
-  if (key === 'lang') return typeof value === 'string' && /^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(value);
   if (key === 'brand') return typeof value === 'string' && /^[a-z0-9-]+$/i.test(value);
   return !!options[key]?.includes(value);
 }
@@ -43,8 +40,6 @@ function get() {
   const el = root();
   const out = {};
   for (const k of Object.keys(fallback)) { const v = el.getAttribute(attr[k]); out[k] = valid(k, v) ? v : fallback[k]; }
-  const lang = el.getAttribute('lang');
-  out.lang = valid('lang', lang) ? lang : langFor(out.dir);
   return out;
 }
 
@@ -67,9 +62,6 @@ function apply(partial) {
 
 function set(partial, { persist = true } = {}) {
   const input = clean(partial);
-  // Direction owns the language unless the caller names one: rtl -> ar, ltr -> en.
-  if (input.dir && !input.lang) input.lang = langFor(input.dir);
-  if (input.lang && !input.dir) input.dir = input.lang === 'ar' ? 'rtl' : 'ltr';
   const changed = apply(input);
   if (persist && Object.keys(input).length) writeStore({ ...clean(readStore()), ...input });
   if (Object.keys(changed).length) emit(document, 'prefschange', { changed, prefs: get() });
@@ -82,8 +74,6 @@ function reset() {
   memory = {};
   const el = root();
   for (const k of ['theme', 'brand', 'density']) el.removeAttribute(attr[k]);
-  el.setAttribute('dir', fallback.dir);
-  el.setAttribute('lang', langFor(fallback.dir));
   emit(document, 'prefschange', { changed: {}, prefs: get(), reset: true });
   syncControls();
 }
@@ -91,7 +81,6 @@ function reset() {
 /** Make every attribute explicit: stored value, else the page's own valid value, else the default. */
 function applyStored() {
   const saved = clean(readStore());
-  if (saved.dir && !saved.lang) saved.lang = langFor(saved.dir);
   const cur = get();
   const toApply = { ...cur, ...saved };
   const changed = apply(toApply);
@@ -99,7 +88,7 @@ function applyStored() {
   syncControls();
 }
 
-// Local switchers: any <select data-pref="data-theme|data-brand|data-density|dir|lang"> reads and writes the shared store.
+// Local switchers: any <select data-pref="data-theme|data-brand|data-density"> reads and writes the shared store.
 const prefKey = (name) => Object.keys(attr).find((k) => attr[k] === name);
 function syncControls() {
   if (typeof document === 'undefined') return;
@@ -125,7 +114,6 @@ function init$19() {
     const p = e.data && e.data.atlasPrefs;
     if (!p || e.source !== window.parent || window.parent === window) return;
     const input = clean(p);
-    if (input.dir && !input.lang) input.lang = langFor(input.dir);
     const changed = apply(input);
     if (Object.keys(changed).length) emit(document, 'prefschange', { changed, prefs: get(), fromParent: true });
     syncControls();
@@ -144,23 +132,16 @@ const theme$1 = { get: () => get().theme, set: (v) => set({ theme: v }), resolve
   toggle: () => set({ theme: resolvedTheme() === 'dark' ? 'light' : 'dark' }) };
 const brand$1 = { get: () => get().brand, set: (v) => set({ brand: v }) };
 const density$1 = { get: () => get().density, set: (v) => set({ density: v }) };
-/** Language: en (left to right) or ar (right to left). Sets lang and dir together. */
-const language$1 = { get: () => get().lang, set: (l) => set({ lang: l, dir: l === 'ar' ? 'rtl' : 'ltr' }) };
-const direction$1 = { get: () => get().dir, set: (v, lang) => set(lang ? { dir: v, lang } : { dir: v }),
-  toggle: () => set({ dir: get().dir === 'rtl' ? 'ltr' : 'rtl' }) };
 
 var theme$2 = /*#__PURE__*/Object.freeze({
 __proto__: null,
 brand: brand$1,
 density: density$1,
-direction: direction$1,
 get: get,
 init: init$19,
-language: language$1,
 options: options,
 reset: reset,
 resolvedTheme: resolvedTheme,
 set: set,
 theme: theme$1
 });
-

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Atlas Design 1.43.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.44.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
-   Language: lang + dir (en ltr, ar rtl).  Motion follows the operating system's reduced-motion setting.
+   Motion follows the operating system's reduced-motion setting.
    Project changes go in _custom/custom.css (loaded after this file), never here.
    Section 3 (Tokens) is generated from _core/primitives.json and _core/semantics.json: edit those, then run node _core/build.mjs.
 
-   123 component sections cover 123 components: every component has its own section, and the two
+   116 component sections cover 116 components: every component has its own section, and the two
    foundations (text, layout) live in Base and Layout primitives. A template owns no section of its own:
    it is a screen composed from both, so it adds none. The one !important (section 4, Reset) keeps the
    native hidden attribute winning; nothing else may use !important.
@@ -31,119 +31,111 @@
     17. Component: number-field (Forms)
     18. Component: select (Forms)
     19. Component: combobox (Forms)
-    20. Component: country-select (Forms)
-    21. Component: listbox (Forms)
-    22. Component: checkbox (Forms)
-    23. Component: radio-group (Forms)
-    24. Component: switch (Forms)
-    25. Component: slider (Forms)
-    26. Component: segmented-control (Forms)
-    27. Component: date-picker (Forms)
-    28. Component: file-upload (Forms)
-    29. Component: pin-input (Forms)
-    30. Component: passkey-button (Forms)
-    31. Component: error-summary (Forms)
-    32. Component: dialog (Overlays, feedback and navigation)
-    33. Component: alert-dialog (Overlays, feedback and navigation)
-    34. Component: drawer (Overlays, feedback and navigation)
-    35. Component: popover (Overlays, feedback and navigation)
-    36. Component: tooltip (Overlays, feedback and navigation)
-    37. Component: toggletip (Overlays, feedback and navigation)
-    38. Component: menu (Overlays, feedback and navigation)
-    39. Component: toast (Overlays, feedback and navigation)
-    40. Component: alert (Overlays, feedback and navigation)
-    41. Component: banner (Overlays, feedback and navigation)
-    42. Component: progress (Overlays, feedback and navigation)
-    43. Component: spinner (Overlays, feedback and navigation)
-    44. Component: skeleton (Overlays, feedback and navigation)
-    45. Component: tabs (Overlays, feedback and navigation)
-    46. Component: accordion (Overlays, feedback and navigation)
-    47. Component: disclosure (Overlays, feedback and navigation)
-    48. Component: breadcrumb (Overlays, feedback and navigation)
-    49. Component: pagination (Overlays, feedback and navigation)
-    50. Component: navbar (Overlays, feedback and navigation)
-    51. Component: sidenav (Overlays, feedback and navigation)
-    52. Component: link (Overlays, feedback and navigation)
-    53. Component: skip-link (Overlays, feedback and navigation)
-    54. Component: stepper (Overlays, feedback and navigation)
-    55. Component: toolbar (Overlays, feedback and navigation)
-    56. Component: tree-view (Overlays, feedback and navigation)
-    57. Component: badge (Data display and layout)
-    58. Component: tag (Data display and layout)
-    59. Component: avatar (Data display and layout)
-    60. Component: card (Data display and layout)
-    61. Component: table (Data display and layout)
-    62. Component: data-grid (Data display and layout)
-    63. Component: list (Data display and layout)
-    64. Component: description-list (Data display and layout)
-    65. Component: stat (Data display and layout)
-    66. Component: empty-state (Data display and layout)
-    67. Component: divider (Data display and layout)
-    68. Component: figure (Data display and layout)
-    69. Component: carousel (Data display and layout)
-    70. Component: timeline (Data display and layout)
-    71. Component: code-block (Data display and layout)
-    72. Component: chart-frame (Data display and layout)
-    73. Component: page-header (Data display and layout)
-    74. Component: prose (Data display and layout)
-    75. Component: quote (Data display and layout)
-    76. Component: media (Data display and layout)
-    77. Component: calendar (Forms)
-    78. Component: date-range (Forms)
-    79. Component: time-picker (Forms)
-    80. Component: kbd (Data display and layout)
-    81. Component: fab (Forms)
-    82. Component: bottom-navigation (Overlays, feedback and navigation)
-    83. Component: menubar (Overlays, feedback and navigation)
-    84. Component: hover-card (Overlays, feedback and navigation)
-    85. Component: command-palette (Overlays, feedback and navigation)
-    86. Component: tag-input (Forms)
-    87. Component: rating (Forms)
-    88. Component: split-button (Forms)
-    89. Component: toc (Overlays, feedback and navigation)
-    90. Component: avatar-group (Data display and layout)
-    91. Component: meter (Overlays, feedback and navigation)
-    92. Component: progress-circle (Overlays, feedback and navigation)
-    93. Component: navigation-rail (Overlays, feedback and navigation)
-    94. Component: context-menu (Overlays, feedback and navigation)
-    95. Component: sparkline (Data display and layout)
-    96. Component: filter-bar (Forms)
-    97. Component: split-pane (Data display and layout)
-    98. Component: transfer-list (Forms)
-    99. Component: inline-edit (Forms)
-   100. Component: copy-button (Forms)
-   101. Component: bottom-sheet (Overlays, feedback and navigation)
-   102. Component: range-slider (Forms)
-   103. Component: color-picker (Forms)
-   104. Component: masked-input (Forms)
-   105. Component: lightbox (Overlays, feedback and navigation)
-   106. Component: tour (Overlays, feedback and navigation)
-   107. Component: footer (Overlays, feedback and navigation)
-   108. Component: coachmark (Overlays, feedback and navigation)
-   109. Component: captcha (Forms)
-   110. Component: affix (Forms)
-   111. Component: show-more (Data display and layout)
-   112. Component: load-more (Data display and layout)
-   113. Component: datetime (Forms)
-   114. Component: count (Data display and layout)
-   115. Component: amount (Data display and layout)
-   116. Component: limit-bar (Overlays, feedback and navigation)
-   117. Component: duration-input (Forms)
-   118. Component: notification-row (Data display and layout)
-   119. Component: export-menu (Overlays, feedback and navigation)
-   120. Component: row-actions (Overlays, feedback and navigation)
-   121. Component: entity-option (Forms)
-   122. Component: biller-row (Forms)
-   123. Component: statement-row (Data display and layout)
-   124. Component: utility-bar (Overlays, feedback and navigation)
-   125. Component: cta-band (Data display and layout)
-   126. Component: hero (Data display and layout)
-   127. Component: filter-pills (Forms)
-   128. Component: choice-card (Forms)
-   129. Component: copy-value (Data display and layout)
-   130. Component: output (Forms)
-   131. Utilities
-   132. Right-to-left (Arabic)
+    20. Component: listbox (Forms)
+    21. Component: checkbox (Forms)
+    22. Component: radio-group (Forms)
+    23. Component: switch (Forms)
+    24. Component: slider (Forms)
+    25. Component: segmented-control (Forms)
+    26. Component: date-picker (Forms)
+    27. Component: file-upload (Forms)
+    28. Component: pin-input (Forms)
+    29. Component: passkey-button (Forms)
+    30. Component: error-summary (Forms)
+    31. Component: dialog (Overlays, feedback and navigation)
+    32. Component: alert-dialog (Overlays, feedback and navigation)
+    33. Component: drawer (Overlays, feedback and navigation)
+    34. Component: popover (Overlays, feedback and navigation)
+    35. Component: tooltip (Overlays, feedback and navigation)
+    36. Component: toggletip (Overlays, feedback and navigation)
+    37. Component: menu (Overlays, feedback and navigation)
+    38. Component: toast (Overlays, feedback and navigation)
+    39. Component: alert (Overlays, feedback and navigation)
+    40. Component: banner (Overlays, feedback and navigation)
+    41. Component: progress (Overlays, feedback and navigation)
+    42. Component: spinner (Overlays, feedback and navigation)
+    43. Component: skeleton (Overlays, feedback and navigation)
+    44. Component: tabs (Overlays, feedback and navigation)
+    45. Component: accordion (Overlays, feedback and navigation)
+    46. Component: disclosure (Overlays, feedback and navigation)
+    47. Component: breadcrumb (Overlays, feedback and navigation)
+    48. Component: pagination (Overlays, feedback and navigation)
+    49. Component: navbar (Overlays, feedback and navigation)
+    50. Component: sidenav (Overlays, feedback and navigation)
+    51. Component: link (Overlays, feedback and navigation)
+    52. Component: skip-link (Overlays, feedback and navigation)
+    53. Component: stepper (Overlays, feedback and navigation)
+    54. Component: toolbar (Overlays, feedback and navigation)
+    55. Component: tree-view (Overlays, feedback and navigation)
+    56. Component: badge (Data display and layout)
+    57. Component: tag (Data display and layout)
+    58. Component: avatar (Data display and layout)
+    59. Component: card (Data display and layout)
+    60. Component: table (Data display and layout)
+    61. Component: data-grid (Data display and layout)
+    62. Component: list (Data display and layout)
+    63. Component: description-list (Data display and layout)
+    64. Component: stat (Data display and layout)
+    65. Component: empty-state (Data display and layout)
+    66. Component: divider (Data display and layout)
+    67. Component: figure (Data display and layout)
+    68. Component: carousel (Data display and layout)
+    69. Component: timeline (Data display and layout)
+    70. Component: code-block (Data display and layout)
+    71. Component: chart-frame (Data display and layout)
+    72. Component: page-header (Data display and layout)
+    73. Component: prose (Data display and layout)
+    74. Component: quote (Data display and layout)
+    75. Component: media (Data display and layout)
+    76. Component: calendar (Forms)
+    77. Component: date-range (Forms)
+    78. Component: time-picker (Forms)
+    79. Component: kbd (Data display and layout)
+    80. Component: fab (Forms)
+    81. Component: bottom-navigation (Overlays, feedback and navigation)
+    82. Component: menubar (Overlays, feedback and navigation)
+    83. Component: hover-card (Overlays, feedback and navigation)
+    84. Component: command-palette (Overlays, feedback and navigation)
+    85. Component: tag-input (Forms)
+    86. Component: rating (Forms)
+    87. Component: split-button (Forms)
+    88. Component: toc (Overlays, feedback and navigation)
+    89. Component: avatar-group (Data display and layout)
+    90. Component: meter (Overlays, feedback and navigation)
+    91. Component: progress-circle (Overlays, feedback and navigation)
+    92. Component: navigation-rail (Overlays, feedback and navigation)
+    93. Component: context-menu (Overlays, feedback and navigation)
+    94. Component: sparkline (Data display and layout)
+    95. Component: filter-bar (Forms)
+    96. Component: split-pane (Data display and layout)
+    97. Component: transfer-list (Forms)
+    98. Component: inline-edit (Forms)
+    99. Component: copy-button (Forms)
+   100. Component: bottom-sheet (Overlays, feedback and navigation)
+   101. Component: range-slider (Forms)
+   102. Component: color-picker (Forms)
+   103. Component: masked-input (Forms)
+   104. Component: lightbox (Overlays, feedback and navigation)
+   105. Component: tour (Overlays, feedback and navigation)
+   106. Component: footer (Overlays, feedback and navigation)
+   107. Component: coachmark (Overlays, feedback and navigation)
+   108. Component: captcha (Forms)
+   109. Component: affix (Forms)
+   110. Component: show-more (Data display and layout)
+   111. Component: load-more (Data display and layout)
+   112. Component: datetime (Forms)
+   113. Component: count (Data display and layout)
+   114. Component: notification-row (Data display and layout)
+   115. Component: export-menu (Overlays, feedback and navigation)
+   116. Component: row-actions (Overlays, feedback and navigation)
+   117. Component: utility-bar (Overlays, feedback and navigation)
+   118. Component: cta-band (Data display and layout)
+   119. Component: hero (Data display and layout)
+   120. Component: filter-pills (Forms)
+   121. Component: choice-card (Forms)
+   122. Component: copy-value (Data display and layout)
+   123. Component: output (Forms)
+   124. Utilities
    ========================================================================== */
 
 /* ==========================================================================
@@ -197,17 +189,6 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Arabic companion: Noto Sans Arabic (SIL OFL 1.1, see assets/fonts/noto-sans-arabic/OFL.txt), weight 400 only, matching the single-weight rule.
-   ABeeZee has no Arabic glyphs, so the font stack falls through to this face for Arabic text. */
-@font-face {
-  font-family: 'Noto Sans Arabic';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('assets/fonts/noto-sans-arabic/noto-sans-arabic-arabic-400-normal.woff2') format('woff2');
-  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
-}
-
 /* ==========================================================================
    3. Tokens
    ========================================================================== */
@@ -245,28 +226,6 @@
     --atlas-color-accent-800: #294164;
     --atlas-color-accent-900: #1e2f47;
     --atlas-color-accent-950: #131e2e;
-    --atlas-color-jade-50: #f0f9f4;
-    --atlas-color-jade-100: #def4e8;
-    --atlas-color-jade-200: #bce7d0;
-    --atlas-color-jade-300: #7dd5ab;
-    --atlas-color-jade-400: #3aba86;
-    --atlas-color-jade-500: #009c6a;
-    --atlas-color-jade-600: #007e55;
-    --atlas-color-jade-700: #006443;
-    --atlas-color-jade-800: #004d33;
-    --atlas-color-jade-900: #003824;
-    --atlas-color-jade-950: #012416;
-    --atlas-color-gold-50: #faf6ee;
-    --atlas-color-gold-100: #f6edd7;
-    --atlas-color-gold-200: #edd9b0;
-    --atlas-color-gold-300: #dcbb74;
-    --atlas-color-gold-400: #c19a3b;
-    --atlas-color-gold-500: #a57d01;
-    --atlas-color-gold-600: #856400;
-    --atlas-color-gold-700: #6a4f00;
-    --atlas-color-gold-800: #523d02;
-    --atlas-color-gold-900: #3c2c02;
-    --atlas-color-gold-950: #271b00;
     --atlas-color-neutral-25: #f7f8f8;
     --atlas-color-neutral-50: #f0f1f2;
     --atlas-color-neutral-100: #e6e8ea;
@@ -320,7 +279,7 @@
     --atlas-easing-decelerate: cubic-bezier(0, 0, 0, 1);
     --atlas-easing-linear: linear;
     --atlas-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-    --atlas-font-family-sans: 'ABeeZee', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
+    --atlas-font-family-sans: 'ABeeZee', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
     --atlas-font-family-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
     --atlas-font-size-10: 0.625rem;
     --atlas-font-size-12: 0.75rem;
@@ -349,7 +308,6 @@
     --atlas-radius-xl: 16px;
     --atlas-radius-2xl: 24px;
     --atlas-radius-full: 999px;
-    --atlas-size-neg-3: -0.1875rem;
     --atlas-size-8: 0.5rem;
     --atlas-size-12: 0.75rem;
     --atlas-size-16: 1rem;
@@ -364,13 +322,11 @@
     --atlas-size-1024: 64rem;
     --atlas-size-1280: 80rem;
     --atlas-size-1536: 96rem;
+    --atlas-size-neg-3: -0.1875rem;
     --atlas-size-68ch: 68ch;
     --atlas-space-0: 0;
-    --atlas-space-0-5: 0.125rem;
     --atlas-space-1: 0.25rem;
-    --atlas-space-1-5: 0.375rem;
     --atlas-space-2: 0.5rem;
-    --atlas-space-2-5: 0.625rem;
     --atlas-space-3: 0.75rem;
     --atlas-space-4: 1rem;
     --atlas-space-5: 1.25rem;
@@ -385,8 +341,11 @@
     --atlas-space-20: 5rem;
     --atlas-space-24: 6rem;
     --atlas-space-32: 8rem;
-    --atlas-tracking-neg-0-01: -0.01em;
+    --atlas-space-0-5: 0.125rem;
+    --atlas-space-1-5: 0.375rem;
+    --atlas-space-2-5: 0.625rem;
     --atlas-tracking-0: 0;
+    --atlas-tracking-neg-0-01: -0.01em;
     --atlas-tracking-0-02: 0.02em;
     --atlas-tracking-0-08: 0.08em;
     --atlas-z-10: 10;
@@ -2154,7 +2113,7 @@
   }
   .atlas-icon-button[aria-busy="true"] { cursor: progress; pointer-events: none; }
   .atlas-icon-button[aria-busy="true"] > svg { opacity: 0; }
-  /* Loading: a spinner takes the icon's place, centred with logical offsets so it mirrors in RTL. */
+  /* Loading: a spinner takes the icon's place, centred with logical offsets so it stays logical. */
   .atlas-icon-button[aria-busy="true"]::after {
     content: "";
     position: absolute;
@@ -2191,7 +2150,7 @@
   .atlas-button-group[data-align="end"] { justify-content: flex-end; }
   .atlas-button-group[data-orientation="vertical"] { flex-direction: column; align-items: stretch; }
 
-  /* Attached: borders collapse, only outer corners round. Logical corners keep RTL correct. */
+  /* Attached: borders collapse, only outer corners round. Logical corners keep the layout safe. */
   .atlas-button-group[data-attached] { gap: 0; flex-wrap: nowrap; }
   .atlas-button-group[data-attached] > :where(.atlas-button, .atlas-toggle-button, .atlas-icon-button) { border-radius: 0; }
   .atlas-button-group[data-attached] > :where(.atlas-button, .atlas-toggle-button, .atlas-icon-button):not(:first-child) {
@@ -2499,7 +2458,7 @@
     transform: translateX(calc(var(--_lx, calc(var(--atlas-space-1) * 0)) * var(--_dir, 1)));
     transition: transform var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
-  [dir="rtl"] :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field) > .atlas-field__label { transform-origin: 100% 50%; --_dir: -1; }
+
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has(.atlas-search-field__icon) > .atlas-field__label { --_lx: calc(var(--atlas-size-16) + var(--atlas-space-2)); }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has(.atlas-number-field__step) > .atlas-field__label { --_lx: calc(max(var(--_fh), var(--atlas-size-24)) + var(--atlas-border-width-thin)); }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field) > :is(.atlas-field__hint, .atlas-field__error, .atlas-field__counter) { order: 3; }
@@ -2569,9 +2528,9 @@
   .atlas-text-field:disabled::placeholder { color: var(--atlas-color-text-disabled); }
   .atlas-text-field[aria-busy="true"] { cursor: progress; }
   @media (pointer: coarse) { .atlas-text-field { min-block-size: max(var(--_h), var(--atlas-size-44)); } }
-  /* Email, URL, tel, IBAN style values stay left to right in RTL pages but sit at the inline end. */
+  /* Email, URL and tel values stay left to right but sit at the inline end. */
   .atlas-text-field:is([type="email"], [type="url"], [type="tel"], [dir="ltr"]) { direction: ltr; }
-  [dir="rtl"] .atlas-text-field:is([type="email"], [type="url"], [type="tel"], [dir="ltr"]) { text-align: end; }
+
 }
 
 /* ==========================================================================
@@ -2614,7 +2573,7 @@
     direction: ltr;
     text-align: start;
   }
-  [dir="rtl"] .atlas-password-field__input { text-align: end; }
+
   .atlas-password-field__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
   .atlas-password-field__input:hover:not(:disabled, [readonly]) { border-color: var(--atlas-color-border-strong); }
   .atlas-password-field__input:is([aria-invalid="true"], :user-invalid) {
@@ -2996,7 +2955,7 @@
   .atlas-select[multiple], .atlas-select[size]:not([size="1"]) { padding-inline-end: var(--atlas-density-control-padding-x); background-image: none; cursor: default; }
   .atlas-select option { background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); }
 
-  /* Chevron on a wrapper keeps it clear of the select's own box and mirrors in RTL with inset-inline-end. */
+  /* Chevron on a wrapper keeps it clear of the select's own box and follows the inline end. */
   .atlas-select-wrap { position: relative; display: block; inline-size: 100%; min-inline-size: 0; }
   .atlas-select-wrap::after {
     content: "";
@@ -3023,7 +2982,7 @@
 
   /* Customisable select: where the browser supports appearance: base-select (Chrome and Edge 135+), the option list
      is an Atlas surface: it matches the field width, sits 4px below it, scrolls past 20rem, marks the chosen option
-     with a check and follows theme, density and RTL. Elsewhere the classic native list above is used. Single selects only. */
+     with a check and follows theme and density. Elsewhere the classic native list above is used. Single selects only. */
   @supports (appearance: base-select) {
     .atlas-select:not([multiple], [size]:not([size="1"])) { appearance: base-select; display: flex; align-items: center; }
     .atlas-select:not([multiple], [size]:not([size="1"]))::picker-icon { display: none; } /* the wrapper draws the chevron */
@@ -3296,47 +3255,7 @@
 }
 
 /* ==========================================================================
-   20. Component: country-select (Forms)
-   ========================================================================== */
-
-/* Atlas country-select (<atlas-country-select>). The combobox with 249 countries behind it: the rows
-   are the combobox's, so the popup, the keyboard and the announcement are its too. One row adds a flag
-   (the regional-indicator emoji pair, so no image file and no licence) and the dialling code. */
-@layer atlas.components {
-  atlas-country-select { display: block; position: relative; min-inline-size: 0; }
-  /* The combobox draws its own invalid border, but on its own tag: repeat it for this element. */
-  atlas-country-select[aria-invalid="true"] .atlas-combobox__control {
-    border-color: var(--atlas-color-action-danger-bg);
-    box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-action-danger-bg);
-  }
-
-  .atlas-country-select__flag {
-    flex: none;
-    min-inline-size: 1.25em;
-    margin-inline-end: var(--atlas-density-space-2);
-    font-size: var(--atlas-font-size-14);
-    line-height: 1;
-  }
-  .atlas-country-select__flag[hidden] { display: none; }
-  .atlas-country-select__name {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .atlas-country-select__dial {
-    flex: none;
-    margin-inline-start: auto;
-    padding-inline-start: var(--atlas-density-space-3);
-    color: var(--atlas-color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  .atlas-combobox__option[aria-selected="true"] .atlas-country-select__dial { color: var(--atlas-color-text-primary); }
-}
-
-/* ==========================================================================
-   21. Component: listbox (Forms)
+   20. Component: listbox (Forms)
    ========================================================================== */
 
 /* Atlas listbox. APG Listbox: role=listbox container, role=option children. Single or multi (aria-multiselectable). */
@@ -3429,7 +3348,7 @@
 }
 
 /* ==========================================================================
-   22. Component: checkbox (Forms)
+   21. Component: checkbox (Forms)
    ========================================================================== */
 
 /* Atlas checkbox. Native <input type=checkbox> repainted with appearance:none. Indeterminate via the .indeterminate property. */
@@ -3504,7 +3423,7 @@
 }
 
 /* ==========================================================================
-   23. Component: radio-group (Forms)
+   22. Component: radio-group (Forms)
    ========================================================================== */
 
 /* Atlas radio-group. Native <fieldset> + <legend> + <input type=radio>. Native arrow-key roving; no role=radiogroup. */
@@ -3581,7 +3500,7 @@
 }
 
 /* ==========================================================================
-   24. Component: switch (Forms)
+   23. Component: switch (Forms)
    ========================================================================== */
 
 /* Atlas switch. <input type=checkbox role="switch"> repainted as a track; the thumb is its ::before. */
@@ -3620,7 +3539,7 @@
   .atlas-switch[data-size="sm"] .atlas-switch__input { --_w: var(--atlas-space-8); --_h: var(--atlas-space-5); }
   .atlas-switch[data-size="lg"] .atlas-switch__input { --_w: var(--atlas-space-12); --_h: var(--atlas-space-8); }
 
-  /* Thumb slides along the inline axis; the RTL rule below flips the travel direction. */
+  /* Thumb slides along the inline axis. */
   .atlas-switch__input::before {
     content: "";
     position: absolute;
@@ -3644,7 +3563,7 @@
   .atlas-switch__input:checked::before {
     translate: calc(var(--_w) - var(--_h)) 0;
   }
-  [dir="rtl"] .atlas-switch__input:checked::before { translate: calc(-1 * (var(--_w) - var(--_h))) 0; }
+
   .atlas-switch__input:is([aria-invalid="true"], :user-invalid) { border-color: var(--atlas-color-action-danger-bg); }
   .atlas-switch__input:disabled {
     background: var(--atlas-color-bg-disabled);
@@ -3668,10 +3587,10 @@
 }
 
 /* ==========================================================================
-   25. Component: slider (Forms)
+   24. Component: slider (Forms)
    ========================================================================== */
 
-/* Atlas slider. Native <input type=range>. Dual thumb = two overlaid ranges, enhanced by JS. Native range reverses itself in RTL. */
+/* Atlas slider. Native <input type=range>. Dual thumb = two overlaid ranges, enhanced by JS. */
 @layer atlas.components {
   .atlas-slider {
     display: grid;
@@ -3713,9 +3632,6 @@
     block-size: var(--_track);
     border-radius: var(--atlas-radius-full);
     background: var(--atlas-color-action-primary-bg);
-  }
-  [dir="rtl"] .atlas-slider__input::-webkit-slider-runnable-track {
-    background: linear-gradient(to left, var(--atlas-color-action-primary-bg) var(--_fill), var(--atlas-color-border-input) var(--_fill));
   }
 
   .atlas-slider__input::-webkit-slider-thumb {
@@ -3764,9 +3680,7 @@
     background: linear-gradient(to right, var(--atlas-color-border-input) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_end, 100%), var(--atlas-color-border-input) var(--_end, 100%));
     pointer-events: none;
   }
-  [dir="rtl"] .atlas-slider[data-range] .atlas-slider__rail {
-    background: linear-gradient(to left, var(--atlas-color-border-input) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_start, 0%), var(--atlas-color-action-primary-bg) var(--_end, 100%), var(--atlas-color-border-input) var(--_end, 100%));
-  }
+
   .atlas-slider[data-range] .atlas-slider__input { position: absolute; inset: 0; pointer-events: none; }
   .atlas-slider[data-range] .atlas-slider__input:first-of-type { position: relative; }
   .atlas-slider[data-range] .atlas-slider__input::-webkit-slider-runnable-track { background: transparent; }
@@ -3783,7 +3697,7 @@
 }
 
 /* ==========================================================================
-   26. Component: segmented-control (Forms)
+   25. Component: segmented-control (Forms)
    ========================================================================== */
 
 /* Atlas segmented-control. Radios styled as one joined control (single choice). Inputs are visually hidden but focusable. */
@@ -3868,7 +3782,7 @@
 }
 
 /* ==========================================================================
-   27. Component: date-picker (Forms)
+   26. Component: date-picker (Forms)
    ========================================================================== */
 
 /* Atlas date-picker (<atlas-date-picker>, light DOM). Text input (typed entry always works) + calendar button + dialog with an APG grid. */
@@ -3923,8 +3837,8 @@
     font-variant-numeric: tabular-nums;
     text-align: start;
   }
-  /* Dates are typed left to right; align to the inline end in RTL pages. */
-  [dir="rtl"] .atlas-date-picker__input { text-align: end; }
+  /* Dates are typed left to right and align to the inline end. */
+
   .atlas-date-picker__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
   .atlas-date-picker__input:disabled { color: var(--atlas-color-text-disabled); cursor: not-allowed; }
   .atlas-date-picker__sep { color: var(--atlas-color-text-secondary); }
@@ -4059,7 +3973,7 @@
 }
 
 /* ==========================================================================
-   28. Component: file-upload (Forms)
+   27. Component: file-upload (Forms)
    ========================================================================== */
 
 /* Atlas file-upload. Real <input type=file> (visible button path) plus an additive drop zone, and a file list. */
@@ -4218,12 +4132,12 @@
 }
 
 /* ==========================================================================
-   29. Component: pin-input (Forms)
+   28. Component: pin-input (Forms)
    ========================================================================== */
 
 /* Atlas pin-input (OTP). Default: one real <input> with a decorative frame of N cells (paste, autofill, managers work natively).
-   Split mode: N separate inputs (data-split), the RTL-safe variant. Single mode spaces characters with letter-spacing, which the
-   global RTL reset (atlas.utilities) zeroes, so under [dir=rtl] single mode falls back to one plain boxed input. */
+   Split mode: N separate inputs (data-split). Single mode spaces characters with letter-spacing, which the
+   frame mirrors behind it. */
 @layer atlas.components {
   .atlas-pin-input {
     --_h: var(--atlas-density-control-height-lg);
@@ -4237,7 +4151,7 @@
     max-inline-size: 100%;
   }
   .atlas-pin-input:is([data-length="4"], [data-atlas-length="4"]) { --_n: 4; }
-  /* 4 and 6 are the two a bank screen uses: 4 for a card PIN, 6 for a one-time code. */
+  /* 4 and 6 are common lengths: 4 for a PIN, 6 for a one-time code. */
   .atlas-pin-input:is([data-length="6"], [data-atlas-length="6"]) { --_n: 6; }
   .atlas-pin-input:is([data-length="5"], [data-atlas-length="5"]) { --_n: 5; }
   .atlas-pin-input:is([data-length="8"], [data-atlas-length="8"]) { --_n: 8; }
@@ -4279,22 +4193,8 @@
   .atlas-pin-input:has(.atlas-pin-input__input[aria-invalid="true"]) .atlas-pin-input__cell { border-color: var(--atlas-color-action-danger-bg); border-width: var(--atlas-border-width-thick); }
   .atlas-pin-input:has(.atlas-pin-input__input:disabled) .atlas-pin-input__cell { border-color: var(--atlas-color-border-subtle); background: var(--atlas-color-bg-disabled); }
 
-  /* RTL single-mode fallback: no letter-spacing available, so draw one plain box. */
-  [dir="rtl"] .atlas-pin-input:not([data-split], [data-atlas-split]) .atlas-pin-input__frame { display: none; }
-  [dir="rtl"] .atlas-pin-input:not([data-split], [data-atlas-split]) .atlas-pin-input__input {
-    box-sizing: border-box;
-    inline-size: 100%;
-    padding-inline: var(--atlas-density-space-3);
-    text-indent: 0;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
-    border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-  }
-  [dir="rtl"] .atlas-pin-input__input[aria-invalid="true"] { border-color: var(--atlas-color-action-danger-bg); }
-  [dir="rtl"] .atlas-pin-input__input:disabled { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-subtle); }
-
   /* Split mode: N separate inputs. */
-  /* Digits are always laid out left to right, also in RTL, so Arrow keys stay predictable. */
+  /* Digits are always laid out left to right, so Arrow keys stay predictable. */
   .atlas-pin-input:is([data-split], [data-atlas-split]) { display: inline-flex; gap: var(--_gap); direction: ltr; }
   .atlas-pin-input__digit {
     box-sizing: border-box;
@@ -4328,7 +4228,7 @@
 }
 
 /* ==========================================================================
-   30. Component: passkey-button (Forms)
+   29. Component: passkey-button (Forms)
    ========================================================================== */
 
 /* Atlas passkey-button (<atlas-passkey-button>). A real button that hands the passkey ceremony to the
@@ -4374,7 +4274,7 @@
 }
 
 /* ==========================================================================
-   31. Component: error-summary (Forms)
+   30. Component: error-summary (Forms)
    ========================================================================== */
 
 /* Atlas error-summary. Region at the top of a form listing every error as an in-page link. */
@@ -4433,7 +4333,7 @@
 }
 
 /* ==========================================================================
-   32. Component: dialog (Overlays, feedback and navigation)
+   31. Component: dialog (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas dialog. Native <dialog> + showModal(): focus trap, inert page, Esc and top layer come from the browser.
@@ -4591,7 +4491,7 @@
 }
 
 /* ==========================================================================
-   33. Component: alert-dialog (Overlays, feedback and navigation)
+   32. Component: alert-dialog (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas alert dialog. Same native <dialog> mechanics as dialog, narrower, with a status icon slot.
@@ -4699,11 +4599,11 @@
 }
 
 /* ==========================================================================
-   34. Component: drawer (Overlays, feedback and navigation)
+   33. Component: drawer (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas drawer / sheet. Modal: <dialog class="atlas-drawer">. Non-modal: <aside popover class="atlas-drawer"> (not a dialog).
-   data-side is logical: start | end | block-end. Slide direction flips in RTL through --_dir.
+   data-side is logical: start | end | block-end. Slide direction uses --_dir.
    Non-modal drawers do not inert the page: keep them from covering the trigger or the next tab stop (2.4.11). */
 @layer atlas.components {
   .atlas-drawer {
@@ -4731,7 +4631,6 @@
     overscroll-behavior: contain;
   }
 
-  .atlas-drawer:dir(rtl) { --_dir: -1; }
   .atlas-drawer[data-size="lg"] { --_size: var(--atlas-drawer-inline-size, var(--atlas-size-640)); }
   .atlas-drawer[data-size="sm"] { --_size: var(--atlas-drawer-inline-size, 18rem); }
 
@@ -4874,7 +4773,7 @@
 }
 
 /* ==========================================================================
-   35. Component: popover (Overlays, feedback and navigation)
+   34. Component: popover (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas popover. Native popover="auto" (Esc, light dismiss, top layer). Positioned by a tiny JS positioner that writes
@@ -4952,7 +4851,7 @@
 }
 
 /* ==========================================================================
-   36. Component: tooltip (Overlays, feedback and navigation)
+   35. Component: tooltip (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas tooltip. Short text only, never interactive content. Inverse surface for contrast on any page background. */
@@ -5013,7 +4912,7 @@
 }
 
 /* ==========================================================================
-   37. Component: toggletip (Overlays, feedback and navigation)
+   36. Component: toggletip (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas toggletip: an info button that opens a short status message. Works for touch and keyboard. */
@@ -5091,7 +4990,7 @@
 }
 
 /* ==========================================================================
-   38. Component: menu (Overlays, feedback and navigation)
+   37. Component: menu (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas menu (action menu / dropdown). The menu itself is the popover surface: <div class="atlas-menu" role="menu" popover>.
@@ -5120,7 +5019,6 @@
     line-height: var(--atlas-leading-22);
   }
 
-  .atlas-menu:dir(rtl) { --_dir: -1; }
   .atlas-menu[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
 
   @supports (position-area: block-end) {
@@ -5167,7 +5065,7 @@
   .atlas-menu__label { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
   .atlas-menu__shortcut { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
 
-  /* Check mark slot for menuitemcheckbox and menuitemradio: put an inline SVG check inside (it must not mirror in RTL). */
+  /* Check mark slot for menuitemcheckbox and menuitemradio: put an inline SVG check inside. */
   .atlas-menu__check {
     flex: none;
     inline-size: var(--atlas-size-16);
@@ -5177,7 +5075,7 @@
   .atlas-menu__item[aria-checked="true"] .atlas-menu__check { visibility: visible; }
   .atlas-menu__check svg { inline-size: 100%; block-size: 100%; }
 
-  /* Submenu caret points toward the submenu: inline-end, so it mirrors in RTL. */
+  /* Submenu caret points toward the submenu at inline-end. */
   .atlas-menu__item[aria-haspopup="menu"]::after {
     content: "";
     flex: none;
@@ -5231,7 +5129,7 @@
 }
 
 /* ==========================================================================
-   39. Component: toast (Overlays, feedback and navigation)
+   38. Component: toast (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas toast. The region is a manual popover (top layer, so no z-index needed). Toasts are created by Atlas.toast().
@@ -5263,7 +5161,7 @@
 
   .atlas-toast-region:popover-open,
   .atlas-toast-region[data-state="open"] { display: flex; }
-  .atlas-toast-region:dir(rtl) { --_dir: -1; }
+
   .atlas-toast-region[data-position="start"] { inset-inline: var(--atlas-space-4) auto; }
   .atlas-toast-region[data-position="center"] { inset-inline: 0; margin-inline: auto; }
   .atlas-toast-region[data-position="block-start"] { inset-block: var(--atlas-space-4) auto; flex-direction: column-reverse; }
@@ -5361,7 +5259,7 @@
 }
 
 /* ==========================================================================
-   40. Component: alert (Overlays, feedback and navigation)
+   39. Component: alert (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas alert (inline). Tone via data-tone. Always an icon plus text, never colour alone (1.4.1). */
@@ -5442,7 +5340,7 @@
 }
 
 /* ==========================================================================
-   41. Component: banner (Overlays, feedback and navigation)
+   40. Component: banner (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas banner (page notice): full-width, persistent. Not role="banner": that landmark is the page header.
@@ -5521,7 +5419,7 @@
 }
 
 /* ==========================================================================
-   42. Component: progress (Overlays, feedback and navigation)
+   41. Component: progress (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas progress. Determinate: native <progress class="atlas-progress__bar">. Indeterminate: <div role="progressbar"> with a fill.
@@ -5598,7 +5496,6 @@
     from { translate: calc(var(--_dir, 1) * -100%) 0; }
     to { translate: calc(var(--_dir, 1) * 250%) 0; }
   }
-  .atlas-progress:dir(rtl) { --_dir: -1; }
 
   /* Determinate div form (when a native element is not possible): --atlas-progress-value: 40% */
   .atlas-progress__bar[role="progressbar"][aria-valuenow] .atlas-progress__fill { inline-size: var(--atlas-progress-value, 0%); }
@@ -5608,7 +5505,7 @@
 }
 
 /* ==========================================================================
-   43. Component: spinner (Overlays, feedback and navigation)
+   42. Component: spinner (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas spinner. <span class="atlas-spinner" role="status"><span class="atlas-sr-only">Loading</span></span>.
@@ -5640,7 +5537,7 @@
 }
 
 /* ==========================================================================
-   44. Component: skeleton (Overlays, feedback and navigation)
+   43. Component: skeleton (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas skeleton: placeholder blocks while content loads. Container gets aria-busy="true"; blocks are aria-hidden.
@@ -5674,7 +5571,7 @@
       background-size: 300% 100%;
       animation: atlas-skeleton-shimmer var(--atlas-motion-duration-1200) var(--atlas-easing-linear) infinite;
     }
-    .atlas-skeleton__block:dir(rtl) { animation-direction: reverse; }
+
   }
   @keyframes atlas-skeleton-shimmer {
     from { background-position: 100% 0; }
@@ -5683,7 +5580,7 @@
 }
 
 /* ==========================================================================
-   45. Component: tabs (Overlays, feedback and navigation)
+   44. Component: tabs (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas tabs (APG). Selected state is styled from aria-selected so it cannot drift from the accessibility tree. */
@@ -5774,7 +5671,7 @@
 }
 
 /* ==========================================================================
-   46. Component: accordion (Overlays, feedback and navigation)
+   45. Component: accordion (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas accordion over native <details> (exclusive groups: same name attribute). Summary is the header.
@@ -5847,7 +5744,7 @@
 }
 
 /* ==========================================================================
-   47. Component: disclosure (Overlays, feedback and navigation)
+   46. Component: disclosure (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas disclosure: <details class="atlas-disclosure"> or a button with aria-expanded controlling a region. */
@@ -5888,7 +5785,6 @@
     rotate: calc(-45deg + (1 - var(--_dir, 1)) * 90deg);
     transition: rotate var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
-  .atlas-disclosure:dir(rtl) { --_dir: -1; }
 
   .atlas-disclosure[open] > .atlas-disclosure__summary::before,
   .atlas-disclosure__trigger[aria-expanded="true"]::before { rotate: 45deg; }
@@ -5905,10 +5801,10 @@
 }
 
 /* ==========================================================================
-   48. Component: breadcrumb (Overlays, feedback and navigation)
+   47. Component: breadcrumb (Overlays, feedback and navigation)
    ========================================================================== */
 
-/* Atlas breadcrumb. <nav aria-label="Breadcrumb"><ol role="list">. The separator is decorative CSS and flips in RTL. */
+/* Atlas breadcrumb. <nav aria-label="Breadcrumb"><ol role="list">. The separator is decorative CSS. */
 @layer atlas.components {
   .atlas-breadcrumb { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
 
@@ -5922,7 +5818,6 @@
     padding: 0;
     list-style: none;
   }
-  .atlas-breadcrumb__list:dir(rtl) { --_dir: -1; }
 
   .atlas-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--atlas-density-space-1); min-inline-size: 0; }
 
@@ -5959,7 +5854,7 @@
 }
 
 /* ==========================================================================
-   49. Component: pagination (Overlays, feedback and navigation)
+   48. Component: pagination (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas pagination. <nav aria-label="Pagination"><ul role="list">. Links or buttons; current page via aria-current="page". */
@@ -6020,7 +5915,7 @@
 }
 
 /* ==========================================================================
-   50. Component: navbar (Overlays, feedback and navigation)
+   49. Component: navbar (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas navbar (site header). Disclosure navigation, not an ARIA menu. Nav surface: bg-nav / text-on-nav.
@@ -6036,7 +5931,6 @@
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
-  .atlas-navbar:dir(rtl) { --_dir: -1; }
 
   /* Sticky stays above positioned page content through the shared z-index scale. */
   .atlas-navbar[data-sticky] { position: sticky; inset-block-start: 0; z-index: var(--atlas-z-1100); }
@@ -6321,7 +6215,7 @@
 }
 
 /* ==========================================================================
-   51. Component: sidenav (Overlays, feedback and navigation)
+   50. Component: sidenav (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas sidenav: native links in nested lists, disclosure buttons for groups, optional collapse to an icon rail. */
@@ -6338,7 +6232,7 @@
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
-  .atlas-sidenav:dir(rtl) { --_dir: -1; }
+
   .atlas-sidenav[data-sticky] { position: sticky; inset-block-start: 0; max-block-size: 100dvh; overflow: auto; }
   .atlas-sidenav[data-state="collapsed"] { inline-size: calc(var(--atlas-density-control-height-md) + var(--atlas-space-4)); }
 
@@ -6417,7 +6311,7 @@
 }
 
 /* ==========================================================================
-   52. Component: link (Overlays, feedback and navigation)
+   51. Component: link (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas link. Underline is always kept (1.4.1). Use for navigation; an action that is not navigation is a button. */
@@ -6455,7 +6349,7 @@
 }
 
 /* ==========================================================================
-   53. Component: skip-link (Overlays, feedback and navigation)
+   52. Component: skip-link (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas skip link: first element in <body>, off screen until focused. When focused it floats above a sticky header (2.4.11).
@@ -6489,7 +6383,7 @@
 }
 
 /* ==========================================================================
-   54. Component: stepper (Overlays, feedback and navigation)
+   53. Component: stepper (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas stepper (wizard steps). <ol> with aria-current="step". State is always text (visually hidden or visible) plus marker shape, not colour alone. */
@@ -6503,7 +6397,6 @@
     list-style: none;
     counter-reset: atlas-step;
   }
-  .atlas-stepper:dir(rtl) { --_dir: -1; }
 
   .atlas-stepper__step {
     position: relative;
@@ -6606,7 +6499,7 @@
 }
 
 /* ==========================================================================
-   55. Component: toolbar (Overlays, feedback and navigation)
+   54. Component: toolbar (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas toolbar (APG). One tab stop, arrows move inside. Only for >= 3 related controls. */
@@ -6684,7 +6577,7 @@
 }
 
 /* ==========================================================================
-   56. Component: tree-view (Overlays, feedback and navigation)
+   55. Component: tree-view (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas tree view (APG). li[role=treeitem] > .atlas-tree__row + ul[role=group]. JS sets --_level on each item for indentation.
@@ -6699,7 +6592,6 @@
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
-  .atlas-tree:dir(rtl) { --_dir: -1; }
 
   .atlas-tree__row {
     display: flex;
@@ -6754,7 +6646,7 @@
 }
 
 /* ==========================================================================
-   57. Component: badge (Data display and layout)
+   56. Component: badge (Data display and layout)
    ========================================================================== */
 
 /* Atlas badge. Static label or count. Information is in the text, tone is reinforced by icon + border (never colour alone). */
@@ -6804,13 +6696,12 @@
   :is(td, th, .atlas-list__end) > .atlas-badge { white-space: nowrap; }
   .atlas-badge__icon { flex: none; inline-size: var(--atlas-size-12); block-size: var(--atlas-size-12); fill: currentColor; }
 
-
   /* Links inside a toned badge use the tone's own text colour (the only tested pair on that background). */
   .atlas-badge :where(a) { color: inherit; }
 }
 
 /* ==========================================================================
-   58. Component: tag (Data display and layout)
+   57. Component: tag (Data display and layout)
    ========================================================================== */
 
 /* Atlas tag (chip). Removable tag = label + button. Tag-input is a combobox [multiple] (see combobox). */
@@ -6874,12 +6765,11 @@
     .atlas-tag__remove::before { content: ""; position: absolute; inset: calc((var(--atlas-size-44) - var(--atlas-size-24)) / -2); }
   }
 
-
   .atlas-tag__label :where(a) { color: inherit; }
 }
 
 /* ==========================================================================
-   59. Component: avatar (Data display and layout)
+   58. Component: avatar (Data display and layout)
    ========================================================================== */
 
 /* Atlas avatar. Image or initials. Initials are aria-hidden: the adjacent name is the accessible text. */
@@ -6937,7 +6827,7 @@
 }
 
 /* ==========================================================================
-   60. Component: card (Data display and layout)
+   59. Component: card (Data display and layout)
    ========================================================================== */
 
 /* Atlas card. Single primary action via stretched link on the title link only. */
@@ -7041,14 +6931,14 @@
 }
 
 /* ==========================================================================
-   61. Component: table (Data display and layout)
+   60. Component: table (Data display and layout)
    ========================================================================== */
 
 /* Atlas table. Native <table>. Wrap in .atlas-table-wrap (role=region, tabindex=0, aria-labelledby caption) for horizontal scroll. */
 @layer atlas.components {
   /* Scroll affordance shared by every horizontal scroller in this group (table wrap, data-grid, code block, chart plot):
      an edge shadow shows only on the side that still has content (a "local" cover hides it at the end of the scroll).
-     The two sides are symmetric, so the same layers work in LTR and RTL. Scrollbars alone are not enough: overlay scrollbars hide. */
+     The two sides are symmetric, so the same layers work in both directions. Scrollbars alone are not enough: overlay scrollbars hide. */
   :is(.atlas-table-wrap, atlas-data-grid, .atlas-code-block__pre, .atlas-chart-frame__plot) {
     --_scroll-bg: var(--atlas-color-bg-surface);
     --_scroll-shadow: var(--atlas-color-border-strong);
@@ -7134,7 +7024,6 @@
   .atlas-table[data-hover] tbody tr:hover { background: var(--atlas-color-bg-hover); }
   .atlas-table tbody tr[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
   .atlas-table tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-width-thick) 0 0 var(--atlas-color-action-primary-bg); }
-  [dir="rtl"] .atlas-table tbody tr[aria-selected="true"] > :first-child { box-shadow: inset calc(var(--atlas-border-width-thick) * -1) 0 0 var(--atlas-color-action-primary-bg); }
 
   /* Density from tokens only; this opt-in shrinks cell padding further for dense data. */
   .atlas-table[data-size="sm"] :is(th, td) { block-size: var(--atlas-density-control-height-sm); padding-block: var(--atlas-density-space-1); }
@@ -7199,13 +7088,12 @@
     .atlas-table[data-responsive="stack"] > caption { display: block; inline-size: 100%; box-sizing: border-box; }
   }
 
-
   /* text.link on bg.hover fails 4.5:1 in light: use the hover link colour on hover and selected rows. */
   .atlas-table[data-hover] tbody tr:hover :where(a), .atlas-table tbody tr[aria-selected="true"] :where(a) { color: var(--atlas-color-text-link-hover); }
 }
 
 /* ==========================================================================
-   62. Component: data-grid (Data display and layout)
+   61. Component: data-grid (Data display and layout)
    ========================================================================== */
 
 /* Atlas data-grid (Custom Element atlas-data-grid, light DOM). Wraps a <table>; JS upgrades it to role=grid. Without JS it is a plain scrollable table. */
@@ -7274,7 +7162,6 @@
   atlas-data-grid tbody tr:hover { background: var(--atlas-color-bg-hover); }
   atlas-data-grid tbody tr[aria-selected="true"] { background: var(--atlas-color-bg-selected); }
   atlas-data-grid tbody tr[aria-selected="true"] > :first-child { box-shadow: inset var(--atlas-border-width-thick) 0 0 var(--atlas-color-action-primary-bg); }
-  [dir="rtl"] atlas-data-grid tbody tr[aria-selected="true"] > :first-child { box-shadow: inset calc(var(--atlas-border-width-thick) * -1) 0 0 var(--atlas-color-action-primary-bg); }
 
   /* Sortable header cell: Enter/Space on the focused cell sorts; no nested button (single tab stop). */
   atlas-data-grid th[data-atlas-sortable] { cursor: pointer; padding-inline-end: calc(var(--atlas-density-control-padding-x) + var(--atlas-size-16)); }
@@ -7353,7 +7240,6 @@
     atlas-data-grid col { min-inline-size: 7rem; }
   }
 
-
   /* Visible non-drag alternative (2.5.7): Narrower / Wider buttons while the header is hovered or holds focus.
      They are focus-targets only for pointer and touch (tabindex -1): keyboard users have + / - / 0 and Ctrl+Shift+Arrow. */
   .atlas-data-grid__resize-buttons { position: absolute; inset-block: 0; inset-inline-end: var(--atlas-size-24); display: none; align-items: center; gap: var(--atlas-density-space-0-5); padding-inline: var(--atlas-density-space-1); background: var(--atlas-color-bg-surface-raised); z-index: var(--atlas-z-10); }
@@ -7365,7 +7251,7 @@
 }
 
 /* ==========================================================================
-   63. Component: list (Data display and layout)
+   62. Component: list (Data display and layout)
    ========================================================================== */
 
 /* Atlas list. Use <ul role="list"> (Safari/VoiceOver drop list semantics when list-style is none). */
@@ -7419,14 +7305,14 @@
   .atlas-list__link:hover .atlas-list__title { text-decoration: underline; text-decoration-thickness: var(--atlas-border-width-thin); }
   .atlas-list__link:focus-visible { outline-offset: calc(var(--atlas-border-width-medium) * -1); }
   .atlas-list__link[aria-current="true"], .atlas-list__link[aria-current="page"] { background: var(--atlas-color-bg-selected); box-shadow: inset var(--atlas-border-width-thick) 0 0 var(--atlas-color-action-primary-bg); }
-  [dir="rtl"] .atlas-list__link[aria-current="true"], [dir="rtl"] .atlas-list__link[aria-current="page"] { box-shadow: inset calc(var(--atlas-border-width-thick) * -1) 0 0 var(--atlas-color-action-primary-bg); }
+
   .atlas-list__item:has(.atlas-list__link) { overflow: hidden; }
 
   @media (pointer: coarse) { .atlas-list__link { min-block-size: var(--atlas-size-44); } }
 }
 
 /* ==========================================================================
-   64. Component: description-list (Data display and layout)
+   63. Component: description-list (Data display and layout)
    ========================================================================== */
 
 /* Atlas description-list. <dl> with <div> groups of dt/dd. Layout adapts to its own container. */
@@ -7457,7 +7343,7 @@
 }
 
 /* ==========================================================================
-   65. Component: stat (Data display and layout)
+   64. Component: stat (Data display and layout)
    ========================================================================== */
 
 /* Atlas stat (KPI). <dl> with one term (label), one value and an optional delta that always carries text. */
@@ -7507,7 +7393,7 @@
 }
 
 /* ==========================================================================
-   66. Component: empty-state (Data display and layout)
+   65. Component: empty-state (Data display and layout)
    ========================================================================== */
 
 /* Atlas empty-state. Heading + short reason + ONE primary action. Illustration is decorative (alt="" / aria-hidden). */
@@ -7534,7 +7420,7 @@
 }
 
 /* ==========================================================================
-   67. Component: divider (Data display and layout)
+   66. Component: divider (Data display and layout)
    ========================================================================== */
 
 /* Atlas divider. Decorative = <hr class="atlas-divider">. Labelled/vertical = role="separator" (+ aria-orientation="vertical"). */
@@ -7580,7 +7466,7 @@
 }
 
 /* ==========================================================================
-   68. Component: figure (Data display and layout)
+   67. Component: figure (Data display and layout)
    ========================================================================== */
 
 /* Atlas figure / media. <figure> + <figcaption>; alt text is required on every <img> (alt="" only when decorative). */
@@ -7603,7 +7489,7 @@
 }
 
 /* ==========================================================================
-   69. Component: carousel (Data display and layout)
+   68. Component: carousel (Data display and layout)
    ========================================================================== */
 
 /* Atlas carousel (basic). CSS scroll-snap list + mandatory Prev/Next buttons (2.5.7). No auto-rotation. */
@@ -7663,7 +7549,7 @@
 }
 
 /* ==========================================================================
-   70. Component: timeline (Data display and layout)
+   69. Component: timeline (Data display and layout)
    ========================================================================== */
 
 /* Atlas timeline. <ol> in chronological order; markers are decorative (aria-hidden). */
@@ -7688,7 +7574,7 @@
     border-inline-start: var(--atlas-border-width-medium) solid var(--atlas-color-border-strong);
     translate: calc(var(--atlas-border-width-medium) / -2) 0;
   }
-  [dir="rtl"] .atlas-timeline__item:not(:last-child)::before { translate: calc(var(--atlas-border-width-medium) / 2) 0; }
+
   .atlas-timeline__marker {
     inline-size: var(--_marker);
     block-size: var(--_marker);
@@ -7707,12 +7593,12 @@
   .atlas-timeline__title { color: var(--atlas-color-text-primary); }
   .atlas-timeline__body { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
 
-  /* Dates and times stay in one piece inside RTL text. */
+  /* Dates and times stay in one piece. */
   .atlas-timeline__time, .atlas-timeline__item :where(time) { unicode-bidi: isolate; }
 }
 
 /* ==========================================================================
-   71. Component: code-block (Data display and layout)
+   70. Component: code-block (Data display and layout)
    ========================================================================== */
 
 /* Atlas code-block. <figure> with header (language + copy button) and a focusable, scrollable <pre><code dir="ltr">. */
@@ -7783,7 +7669,7 @@
 }
 
 /* ==========================================================================
-   72. Component: chart-frame (Data display and layout)
+   71. Component: chart-frame (Data display and layout)
    ========================================================================== */
 
 /* Atlas chart-frame. Layout + colour frame for hand-authored SVG charts. No chart engine.
@@ -7812,11 +7698,9 @@
   .atlas-chart-frame__plot { min-inline-size: 0; overflow-x: auto; }
   .atlas-chart-frame__plot:focus-visible { outline-offset: calc(var(--atlas-border-width-medium) * -1); }
   /* Chart text is SVG user units: below ~30rem wide it would shrink under legible size, so the plot keeps a minimum width and scrolls instead (tick and label text then renders at >= the body-sm size, never smaller than 1 user unit per CSS px).
-     direction:ltr keeps text-anchor (start/end) and geometry deterministic in RTL pages: Arabic labels still shape correctly (bidi is per text run). */
+     direction:ltr keeps text-anchor (start/end) and geometry deterministic. */
   .atlas-chart-frame__plot > svg { inline-size: 100%; min-inline-size: var(--atlas-chart-frame-min-inline-size, 30rem); max-inline-size: var(--atlas-chart-frame-max-inline-size, 40rem); block-size: auto; overflow: visible; direction: ltr; unicode-bidi: isolate; }
-  /* Charts keep their own geometry in RTL (time axes do not mirror by default). Opt in with data-mirror-rtl. */
-  [dir="rtl"] .atlas-chart-frame[data-mirror-rtl] .atlas-chart-frame__plot > svg { transform: scaleX(-1); }
-  [dir="rtl"] .atlas-chart-frame[data-mirror-rtl] .atlas-chart-frame__plot text { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+  /* Charts keep their own geometry. */
 
   .atlas-chart-frame__axis { stroke: var(--atlas-color-border-strong); stroke-width: var(--atlas-border-width-thin); fill: none; }
   .atlas-chart-frame__grid { stroke: var(--atlas-color-border-subtle); stroke-width: var(--atlas-border-width-thin); fill: none; }
@@ -7875,7 +7759,7 @@
 }
 
 /* ==========================================================================
-   73. Component: page-header (Data display and layout)
+   72. Component: page-header (Data display and layout)
    ========================================================================== */
 
 /* Atlas page-header (pattern). <header> inside <main>: breadcrumb, the single <h1>, description, actions. */
@@ -7923,7 +7807,7 @@
 }
 
 /* ==========================================================================
-   74. Component: prose (Data display and layout)
+   73. Component: prose (Data display and layout)
    ========================================================================== */
 
 /* Atlas prose. Long-form content (articles, help pages, policies) from plain semantic HTML.
@@ -7947,7 +7831,7 @@
 }
 
 /* ==========================================================================
-   75. Component: quote (Data display and layout)
+   74. Component: quote (Data display and layout)
    ========================================================================== */
 
 /* Atlas quote. <figure> + <blockquote> + <figcaption> with <cite>. Inline quotes use the native <q> element. */
@@ -7995,7 +7879,7 @@
 }
 
 /* ==========================================================================
-   76. Component: media (Data display and layout)
+   75. Component: media (Data display and layout)
    ========================================================================== */
 
 /* Atlas media. Native <video> and <audio> with <source> and <track>, and embedded content (<iframe>, <object>, <embed>).
@@ -8054,7 +7938,7 @@
 }
 
 /* ==========================================================================
-   77. Component: calendar (Forms)
+   76. Component: calendar (Forms)
    ========================================================================== */
 
 /* Atlas calendar. Inline month grid (APG date grid). Also provides the month grid parts used by date-range.
@@ -8156,7 +8040,7 @@
   }
   td[aria-selected="true"] > .atlas-calendar__day[aria-disabled="true"] { background: var(--atlas-color-bg-disabled); border-color: var(--atlas-color-border-strong); color: var(--atlas-color-text-disabled); text-decoration: line-through; }
 
-  /* Range band (date-range): one pseudo-element per cell, logical insets so it mirrors in RTL. */
+  /* Range band (date-range): one pseudo-element per cell, logical insets. */
   .atlas-calendar__cell[data-range]::before,
   .atlas-calendar__cell[data-preview]::before {
     content: "";
@@ -8195,7 +8079,7 @@
 }
 
 /* ==========================================================================
-   78. Component: date-range (Forms)
+   77. Component: date-range (Forms)
    ========================================================================== */
 
 /* Atlas date-range. Inline range calendar: optional presets, one or two months, summary line.
@@ -8269,7 +8153,7 @@
 }
 
 /* ==========================================================================
-   79. Component: time-picker (Forms)
+   78. Component: time-picker (Forms)
    ========================================================================== */
 
 /* Atlas time-picker. Control box around a native <input type="time"> (default) or, with data-variant="listbox", a combobox text input plus a listbox popup.
@@ -8321,7 +8205,7 @@
   }
   .atlas-time-picker[data-size="sm"] .atlas-time-picker__input { font-size: var(--atlas-font-size-12); }
   .atlas-time-picker[data-size="lg"] .atlas-time-picker__input { font-size: var(--atlas-font-size-16); }
-  [dir="rtl"] .atlas-time-picker__input[dir="ltr"] { text-align: end; }
+
   .atlas-time-picker[data-variant="native"] > .atlas-time-picker__input { min-inline-size: 7rem; }
   .atlas-time-picker[data-variant="listbox"] > .atlas-time-picker__input { cursor: text; }
   .atlas-time-picker__input::placeholder { color: var(--atlas-color-text-placeholder); opacity: 1; }
@@ -8393,7 +8277,7 @@
 }
 
 /* ==========================================================================
-   80. Component: kbd (Data display and layout)
+   79. Component: kbd (Data display and layout)
    ========================================================================== */
 
 /* Atlas kbd. Inline key display on the native <kbd> element. Combos are several <kbd> in an .atlas-kbd-group.
@@ -8475,7 +8359,7 @@
 }
 
 /* ==========================================================================
-   81. Component: fab (Forms)
+   80. Component: fab (Forms)
    ========================================================================== */
 
 /* Atlas fab (floating action button). One primary action per screen. Native <button>.
@@ -8611,7 +8495,7 @@
 }
 
 /* ==========================================================================
-   82. Component: bottom-navigation (Overlays, feedback and navigation)
+   81. Component: bottom-navigation (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas bottom-navigation. A <nav> of 3 to 5 top-level destinations for small screens. Items are links (or buttons for in-page views).
@@ -8784,7 +8668,7 @@
 }
 
 /* ==========================================================================
-   83. Component: menubar (Overlays, feedback and navigation)
+   82. Component: menubar (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas menubar (APG Menubar). A horizontal bar of menu triggers; each opens an .atlas-menu popover (see menu).
@@ -8807,7 +8691,7 @@
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
-  .atlas-menubar:dir(rtl) { --_dir: -1; }
+
   .atlas-menubar[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); font-size: var(--atlas-font-size-12); }
   .atlas-menubar[data-size="lg"] { --_h: var(--atlas-density-control-height-lg); }
 
@@ -8879,7 +8763,7 @@
 }
 
 /* ==========================================================================
-   84. Component: hover-card (Overlays, feedback and navigation)
+   83. Component: hover-card (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas hover-card. A rich, non-modal preview that opens on hover and on keyboard focus of its trigger link.
@@ -8987,7 +8871,7 @@
 }
 
 /* ==========================================================================
-   85. Component: command-palette (Overlays, feedback and navigation)
+   84. Component: command-palette (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas command-palette. A native <dialog> (showModal) holding a search input and a listbox of commands.
@@ -9209,7 +9093,7 @@
 }
 
 /* ==========================================================================
-   86. Component: tag-input (Forms)
+   85. Component: tag-input (Forms)
    ========================================================================== */
 
 /* Atlas tag-input. Chips and a text input in one bordered control (same height, border and focus ring as text-field).
@@ -9348,7 +9232,7 @@
 }
 
 /* ==========================================================================
-   87. Component: rating (Forms)
+   86. Component: rating (Forms)
    ========================================================================== */
 
 /* Atlas rating. A radio group of stars: real <input type="radio"> per value, so keyboard, form value and screen readers are native.
@@ -9454,7 +9338,7 @@
 }
 
 /* ==========================================================================
-   88. Component: split-button (Forms)
+   87. Component: split-button (Forms)
    ========================================================================== */
 
 /* Atlas split-button. A primary action button joined to a menu button. Buttons are .atlas-button; the menu is .atlas-menu (overlays group).
@@ -9493,7 +9377,7 @@
 }
 
 /* ==========================================================================
-   89. Component: toc (Overlays, feedback and navigation)
+   88. Component: toc (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas toc (on this page). A <nav> holding nested ordered lists of in-page links. The scrollspy marks the section being read with aria-current="location".
@@ -9508,7 +9392,7 @@
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
-  .atlas-toc:dir(rtl) { --_dir: -1; }
+
   .atlas-toc[data-size="lg"] { font-size: var(--atlas-font-size-14); line-height: var(--atlas-leading-22); }
 
   /* Sticky: pinned below the top edge, scrolls inside itself when taller than the viewport. */
@@ -9560,7 +9444,7 @@
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .atlas-toc__link:dir(rtl) { border-radius: var(--atlas-radius-md) 0 0 var(--atlas-radius-md); }
+
   .atlas-toc__link:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); text-decoration: none; }
   /* Current section: bar, darker text and a fill, so the mark is not colour alone. */
   .atlas-toc__link[aria-current="location"] {
@@ -9610,7 +9494,7 @@
 }
 
 /* ==========================================================================
-   90. Component: avatar-group (Data display and layout)
+   89. Component: avatar-group (Data display and layout)
    ========================================================================== */
 
 /* Atlas avatar-group extensions. The stack (.atlas-avatar-group) and its overflow count (__more) live in the avatar section of atlas.css and are not redefined here.
@@ -9641,7 +9525,7 @@
 }
 
 /* ==========================================================================
-   91. Component: meter (Overlays, feedback and navigation)
+   90. Component: meter (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas meter. A scalar measurement inside a known range (disk use, score, strength), not task progress.
@@ -9768,7 +9652,7 @@
 }
 
 /* ==========================================================================
-   92. Component: progress-circle (Overlays, feedback and navigation)
+   91. Component: progress-circle (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas progress-circle. Circular task progress with the value in the centre.
@@ -9798,7 +9682,6 @@
   }
   .atlas-progress-circle[data-size="sm"] { --_size: var(--atlas-space-12); --_stroke: 4; }
   .atlas-progress-circle[data-size="lg"] { --_size: var(--atlas-space-24); --_stroke: 2.5; font-size: var(--atlas-font-size-18); }
-  .atlas-progress-circle:dir(rtl) { --_start: 90deg; --_flip: -1; }
 
   .atlas-progress-circle__svg {
     grid-area: 1 / 1;
@@ -9855,7 +9738,7 @@
 }
 
 /* ==========================================================================
-   93. Component: navigation-rail (Overlays, feedback and navigation)
+   92. Component: navigation-rail (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas navigation-rail. A vertical <nav> of 3 to 7 top-level destinations: icon above a short label. Expands to a full side navigation
@@ -9879,7 +9762,7 @@
     line-height: var(--atlas-leading-14);
     transition: inline-size var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
-  .atlas-nav-rail:dir(rtl) { --_dir: -1; }
+
   .atlas-nav-rail[data-variant="icons"] { --_w: var(--atlas-nav-rail-inline-size, var(--atlas-space-16)); }
   .atlas-nav-rail[data-state="expanded"] {
     --_w: var(--atlas-nav-rail-expanded-inline-size, 15rem);
@@ -9946,7 +9829,7 @@
     border-end-end-radius: var(--atlas-radius-full);
     background: var(--atlas-color-action-primary-bg);
   }
-  .atlas-nav-rail__item[aria-current]:dir(rtl)::before { border-radius: var(--atlas-radius-full) 0 0 var(--atlas-radius-full); }
+
   .atlas-nav-rail__item:focus-visible, .atlas-nav-rail__toggle:focus-visible { outline-offset: calc(var(--atlas-border-width-medium) * -1); }
 
   /* Badge: solid status pair on a ring that matches the rail surface. The count is real text. */
@@ -10003,10 +9886,9 @@
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__badge { inset-block-start: 50%; inset-inline: auto var(--atlas-space-3); translate: 0 -50%; border-color: transparent; }
   .atlas-nav-rail[data-state="expanded"] .atlas-nav-rail__item:has(.atlas-nav-rail__badge) .atlas-nav-rail__label { padding-inline-end: var(--atlas-density-space-8); }
 
-  /* Toggle chevron points toward inline-end when collapsed, inline-start when expanded; it mirrors in RTL. */
+  /* Toggle chevron points toward inline-end when collapsed, inline-start when expanded; it follows the inline axis. */
   .atlas-nav-rail__toggle .atlas-nav-rail__icon > svg { transition: rotate var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
   .atlas-nav-rail__toggle[aria-expanded="true"] .atlas-nav-rail__icon > svg { rotate: 180deg; }
-  .atlas-nav-rail:dir(rtl) .atlas-nav-rail__toggle .atlas-nav-rail__icon > svg { scale: -1 1; }
 
   @media (prefers-reduced-motion: reduce) {
     .atlas-nav-rail, .atlas-nav-rail__toggle .atlas-nav-rail__icon > svg { transition: none; }
@@ -10015,7 +9897,7 @@
 }
 
 /* ==========================================================================
-   94. Component: context-menu (Overlays, feedback and navigation)
+   93. Component: context-menu (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas context-menu. The menu is the existing .atlas-menu surface (see menu) opened at the pointer or the focused element instead of from a button.
@@ -10037,13 +9919,13 @@
   .atlas-context-region :is(input, textarea, [contenteditable="true"]) { user-select: text; }
 
   .atlas-context-menu { z-index: var(--atlas-z-1400); }
-  .atlas-context-menu:dir(rtl) { --_dir: -1; }
+
   .atlas-context-menu[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
   .atlas-context-menu__hint { margin: 0; padding-block: var(--atlas-density-space-1-5); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
 }
 
 /* ==========================================================================
-   95. Component: sparkline (Data display and layout)
+   94. Component: sparkline (Data display and layout)
    ========================================================================== */
 
 /* Atlas sparkline. A tiny inline chart of one series: line, bar or area, drawn as SVG by the enhancer.
@@ -10093,7 +9975,6 @@
     flex: none;
   }
   /* Time runs in the reading direction: the plot mirrors in right-to-left. */
-  .atlas-sparkline__svg:dir(rtl) { transform: scaleX(-1); }
 
   .atlas-sparkline__line,
   .atlas-sparkline__end,
@@ -10130,7 +10011,7 @@
 }
 
 /* ==========================================================================
-   96. Component: filter-bar (Forms)
+   95. Component: filter-bar (Forms)
    ========================================================================== */
 
 /* Atlas filter bar. Applied filters as removable chips, an "Add filter" menu button and "Clear all".
@@ -10196,7 +10077,7 @@
 }
 
 /* ==========================================================================
-   97. Component: split-pane (Data display and layout)
+   96. Component: split-pane (Data display and layout)
    ========================================================================== */
 
 /* Atlas split pane. Two panes divided by a draggable, keyboard operable separator (WAI-ARIA window splitter).
@@ -10283,7 +10164,7 @@
 }
 
 /* ==========================================================================
-   98. Component: transfer-list (Forms)
+   97. Component: transfer-list (Forms)
    ========================================================================== */
 
 /* Atlas transfer-list. Two multi-select listboxes with move buttons between them (APG listbox, multiple selection).
@@ -10385,8 +10266,7 @@
   .atlas-transfer-list__actions { display: flex; flex-direction: column; gap: var(--atlas-density-space-2); align-items: center; }
   .atlas-transfer-list__actions .atlas-icon-button > svg { --_flip: 1; --_rot: 0deg; transform: scaleX(var(--_flip)) rotate(var(--_rot)); }
   .atlas-transfer-list__actions [data-atlas-dir="back"] > svg { --_flip: -1; }
-  .atlas-transfer-list:dir(rtl) .atlas-transfer-list__actions [data-atlas-dir="forward"] > svg { --_flip: -1; }
-  .atlas-transfer-list:dir(rtl) .atlas-transfer-list__actions [data-atlas-dir="back"] > svg { --_flip: 1; }
+
   .atlas-transfer-list__actions .atlas-icon-button[aria-disabled="true"] { cursor: not-allowed; }
 
   /* Stacked: panels one above the other, buttons in a row between them, arrows turn to point down and up. */
@@ -10407,7 +10287,7 @@
 }
 
 /* ==========================================================================
-   99. Component: inline-edit (Forms)
+   98. Component: inline-edit (Forms)
    ========================================================================== */
 
 /* Atlas inline-edit. Text that becomes an input in place. Without JS the input is an ordinary field.
@@ -10510,7 +10390,7 @@
 }
 
 /* ==========================================================================
-   100. Component: copy-button (Forms)
+   99. Component: copy-button (Forms)
    ========================================================================== */
 
 /* Atlas copy-button. Adds the copy / copied / failed icon swap and confirmation colours to .atlas-button or .atlas-icon-button.
@@ -10565,7 +10445,7 @@
 }
 
 /* ==========================================================================
-   101. Component: bottom-sheet (Overlays, feedback and navigation)
+   100. Component: bottom-sheet (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas bottom-sheet. Native <dialog>: showModal() gives the focus trap, inert page, Esc and top layer; show() gives a non-modal sheet.
@@ -10755,7 +10635,7 @@
 }
 
 /* ==========================================================================
-   102. Component: range-slider (Forms)
+   101. Component: range-slider (Forms)
    ========================================================================== */
 
 /* Atlas range-slider. One or two thumbs on a custom track (ARIA slider per thumb). Native <input type=range> elements remain inside
@@ -10867,7 +10747,7 @@
 }
 
 /* ==========================================================================
-   103. Component: color-picker (Forms)
+   102. Component: color-picker (Forms)
    ========================================================================== */
 
 /* Atlas color-picker. Saturation/brightness area, hue and optional alpha sliders, hex field and preset swatches, built by JavaScript from
@@ -10896,7 +10776,7 @@
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
-  [dir="rtl"] .atlas-color-picker, .atlas-color-picker[dir="rtl"] { --_to: to left; }
+
   .atlas-color-picker[data-size="sm"] { --_area: var(--atlas-space-32); --_rail: var(--atlas-space-2); --_preview: var(--atlas-space-8); }
   .atlas-color-picker[data-size="lg"] { --_thumb: var(--atlas-space-7); --_area: calc(var(--atlas-space-32) * 1.5); --_rail: var(--atlas-space-4); --_preview: var(--atlas-space-12); }
   .atlas-color-picker[data-variant="flat"] { padding: 0; border-color: transparent; background-color: transparent; }
@@ -10963,7 +10843,7 @@
   .atlas-color-picker__fields { display: flex; align-items: center; gap: var(--atlas-density-gap-control); }
   .atlas-color-picker__label { flex: none; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); letter-spacing: var(--atlas-tracking-0-02); }
   .atlas-color-picker__hex { flex: 1 1 auto; font-family: var(--atlas-font-family-mono); font-variant-numeric: tabular-nums; text-align: start; }
-  [dir="rtl"] .atlas-color-picker__hex { text-align: end; }
+
   .atlas-color-picker__eyedropper {
     flex: none;
     display: inline-grid;
@@ -11016,26 +10896,26 @@
 }
 
 /* ==========================================================================
-   104. Component: masked-input (Forms)
+   103. Component: masked-input (Forms)
    ========================================================================== */
 
 /* Atlas masked-input. A native text field (atlas-text-field supplies size, border, focus, invalid, read only and disabled states)
    whose value is formatted by JavaScript against data-atlas-mask. Markup:
    <input class="atlas-text-field atlas-masked-input" data-atlas-mask="(###) ###-####" aria-describedby="hint">
-   Formatted values (phone, card, date, IBAN) keep their left to right order on a right to left page and sit at the inline end. */
+   Formatted values (phone, card, date) stay left to right and sit at the inline end. */
 @layer atlas.components {
   .atlas-masked-input {
     direction: ltr;
     text-align: start;
     font-variant-numeric: tabular-nums;
   }
-  [dir="rtl"] .atlas-masked-input { text-align: end; }
+
   .atlas-masked-input[data-variant="mono"] { font-family: var(--atlas-font-family-mono); }
   .atlas-masked-input::placeholder { font-variant-numeric: tabular-nums; }
 }
 
 /* ==========================================================================
-   105. Component: lightbox (Overlays, feedback and navigation)
+   104. Component: lightbox (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas lightbox. A full-screen image viewer in a native <dialog> (showModal): focus trap, inert page, Esc and focus return come from the browser.
@@ -11154,8 +11034,8 @@
   .atlas-lightbox__nav { position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: var(--atlas-z-10); background: var(--atlas-color-bg-scrim); border-color: var(--atlas-color-text-on-nav-muted); }
   .atlas-lightbox__nav[data-dir="prev"] { inset-inline-start: max(var(--atlas-space-2), env(safe-area-inset-left, 0px)); }
   .atlas-lightbox__nav[data-dir="next"] { inset-inline-end: max(var(--atlas-space-2), env(safe-area-inset-right, 0px)); }
-  /* The arrows point toward the direction they move in, so they mirror in RTL. */
-  .atlas-lightbox:dir(rtl) .atlas-lightbox__nav svg { scale: -1 1; }
+  /* The arrows point toward the direction they move in, so they follow the inline axis. */
+
   .atlas-lightbox[data-single] .atlas-lightbox__nav { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -11175,7 +11055,7 @@
 }
 
 /* ==========================================================================
-   106. Component: tour (Overlays, feedback and navigation)
+   105. Component: tour (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas tour (coachmarks). The authored steps live in an <ol class="atlas-tour"> that stays hidden; on start the enhancer shows one step at a time
@@ -11280,7 +11160,7 @@
 }
 
 /* ==========================================================================
-   107. Component: footer (Overlays, feedback and navigation)
+   106. Component: footer (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas footer. <footer class="atlas-footer"> at the end of a page: a row of links and a legal line. */
@@ -11329,7 +11209,7 @@
 }
 
 /* ==========================================================================
-   108. Component: coachmark (Overlays, feedback and navigation)
+   107. Component: coachmark (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas coachmark. An anchored bubble that points at one control: a step, a title, a body and two actions. */
@@ -11370,7 +11250,7 @@
 }
 
 /* ==========================================================================
-   109. Component: captcha (Forms)
+   108. Component: captcha (Forms)
    ========================================================================== */
 
 /* Atlas captcha. The slot for a provider's widget: a labelled box, the challenge, a refresh and a status line. */
@@ -11432,7 +11312,7 @@
 }
 
 /* ==========================================================================
-   110. Component: affix (Forms)
+   109. Component: affix (Forms)
    ========================================================================== */
 
 /* Atlas affix. A control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field. */
@@ -11479,7 +11359,7 @@
 }
 
 /* ==========================================================================
-   111. Component: show-more (Data display and layout)
+   110. Component: show-more (Data display and layout)
    ========================================================================== */
 
 /* Atlas show-more. A details element whose summary is the visible excerpt: no script, and the open state is the browser's. */
@@ -11516,7 +11396,7 @@
 }
 
 /* ==========================================================================
-   112. Component: load-more (Data display and layout)
+   111. Component: load-more (Data display and layout)
    ========================================================================== */
 
 /* Atlas load-more. The button that appends the next page, with a status line that says where the list has got to. */
@@ -11539,7 +11419,7 @@
 }
 
 /* ==========================================================================
-   113. Component: datetime (Forms)
+   112. Component: datetime (Forms)
    ========================================================================== */
 
 /* Atlas datetime. A date field and a time field as one labelled group, with the zone named in words. */
@@ -11563,7 +11443,7 @@
 }
 
 /* ==========================================================================
-   114. Component: count (Data display and layout)
+   113. Component: count (Data display and layout)
    ========================================================================== */
 
 /* Atlas count. A number in a pill, standalone or pinned to the corner of a control. */
@@ -11601,222 +11481,7 @@
 }
 
 /* ==========================================================================
-   115. Component: amount (Data display and layout)
-   ========================================================================== */
-
-/* Atlas amount. A money figure at display size with its currency, an optional sign and trend, and a
-   hide/show mask. The digits stay text: the mask swaps them for bullets and says "Amount hidden" to a
-   screen reader, rather than reading a row of zeros or a figure the customer asked to hide. */
-@layer atlas.components {
-  .atlas-amount {
-    --_size: var(--atlas-font-size-28);
-    --_line: var(--atlas-leading-36);
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--atlas-density-space-1) var(--atlas-density-space-2);
-    max-inline-size: 100%;
-    color: var(--atlas-color-text-primary);
-    font-size: var(--_size);
-    line-height: var(--_line);
-    letter-spacing: var(--atlas-tracking-neg-0-01);
-    font-variant-numeric: tabular-nums;
-  }
-  .atlas-amount[data-size="display"] { --_size: var(--atlas-font-size-fluid-32-40); --_line: var(--atlas-leading-48); letter-spacing: var(--atlas-tracking-neg-0-01); }
-  .atlas-amount[data-size="md"] { --_size: var(--atlas-font-size-22); --_line: var(--atlas-leading-30); letter-spacing: var(--atlas-tracking-0); }
-  .atlas-amount[data-size="sm"] { --_size: var(--atlas-font-size-16); --_line: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
-
-  /* The currency sits at half the digits' size so the number is what the eye lands on. */
-  .atlas-amount__currency {
-    font-size: calc(var(--_size) * 0.5);
-    color: var(--atlas-color-text-secondary);
-    font-variant-numeric: normal;
-  }
-  .atlas-amount__sign { font-size: calc(var(--_size) * 0.7); color: var(--atlas-color-text-secondary); }
-  .atlas-amount__value { min-inline-size: 0; overflow-wrap: anywhere; }
-  /* The bullets are a shape change as well as a colour change, so a masked amount never reads as a real one. */
-  .atlas-amount__mask { letter-spacing: var(--atlas-tracking-0-08); }
-  /* Masking has three settings on the same mask, picked by data-mask-style: dots (the default, ••••••••),
-     bullets (●●●●●●●●, a heavier round so a large figure still reads as hidden) and reveal (the dots, and
-     a tap on the toggle shows the figure for ten seconds before it hides again). The glyph is written by
-     the script from the same attribute, so no character is invented in CSS; these rules carry the spacing. */
-  .atlas-amount[data-mask-style="dots"] .atlas-amount__mask,
-  .atlas-amount[data-mask-style="reveal"] .atlas-amount__mask { letter-spacing: var(--atlas-tracking-0-08); }
-  .atlas-amount[data-mask-style="bullets"] .atlas-amount__mask { letter-spacing: calc(var(--atlas-tracking-0-08) * 0.4); font-size: 0.8em; }
-  .atlas-amount[data-mask="on"] .atlas-amount__value { color: var(--atlas-color-text-secondary); }
-
-  .atlas-amount__trend {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--atlas-density-space-1);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    letter-spacing: var(--atlas-tracking-0);
-    color: var(--atlas-color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  .atlas-amount__trend[data-direction="up"] { color: var(--atlas-color-status-success-text); }
-  .atlas-amount__trend[data-direction="down"] { color: var(--atlas-color-status-danger-text); }
-  .atlas-amount__trend[data-direction="flat"] { color: var(--atlas-color-text-secondary); }
-  .atlas-amount__trend > svg { flex: none; inline-size: var(--atlas-size-12); block-size: var(--atlas-size-12); fill: currentColor; }
-
-  .atlas-amount__toggle {
-    position: relative;
-    flex: none;
-    align-self: center;
-    display: inline-grid;
-    place-items: center;
-    box-sizing: border-box;
-    inline-size: var(--atlas-size-24);
-    block-size: var(--atlas-size-24);
-    padding: 0;
-    border: var(--atlas-border-width-thin) solid transparent;
-    border-radius: var(--atlas-radius-full);
-    background: transparent;
-    color: var(--atlas-color-icon-secondary);
-    cursor: pointer;
-  }
-  .atlas-amount__toggle:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-icon-primary); }
-  .atlas-amount__toggle:active { background: var(--atlas-color-bg-active); }
-  .atlas-amount__toggle[aria-pressed="true"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-icon-primary); }
-  .atlas-amount__toggle:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
-  .atlas-amount__toggle > svg { inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); fill: none; stroke: currentColor; stroke-width: var(--atlas-border-width-medium); }
-  /* Coarse pointers get 44px of target without the icon growing. */
-  @media (pointer: coarse) {
-    .atlas-amount__toggle::before { content: ""; position: absolute; inset: calc((var(--atlas-size-44) - var(--atlas-size-24)) / -2); }
-  }
-}
-
-/* ==========================================================================
-   116. Component: limit-bar (Overlays, feedback and navigation)
-   ========================================================================== */
-
-/* Atlas limit-bar. Utilisation against an allowance: the fill is what is used, the track is what is left,
-   and both numbers are text. It refines what meter does not do: meter is one value in a range with a
-   status region, while a limit is two named numbers that a customer reads as "left to spend". */
-@layer atlas.components {
-  .atlas-limit-bar {
-    --_track: var(--atlas-color-bg-surface-sunken);
-    --_fill: var(--atlas-color-action-primary-bg);
-    display: grid;
-    gap: var(--atlas-density-space-1-5);
-    inline-size: 100%;
-    min-inline-size: 0;
-    color: var(--atlas-color-text-primary);
-  }
-  .atlas-limit-bar__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--atlas-density-space-1) var(--atlas-density-space-3);
-  }
-  .atlas-limit-bar__label {
-    min-inline-size: 0;
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-  }
-  .atlas-limit-bar__value {
-    color: var(--atlas-color-text-primary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  /* The track is the remaining part; the fill is the used part. Both numbers are also in words below. */
-  .atlas-limit-bar__track {
-    --atlas-limit-used: 0%;
-    position: relative;
-    box-sizing: border-box;
-    block-size: var(--atlas-space-2);
-    overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
-    border-radius: var(--atlas-radius-full);
-    background: var(--_track);
-  }
-  .atlas-limit-bar__used {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: clamp(0%, var(--atlas-limit-used), 100%);
-    border-radius: var(--atlas-radius-full);
-    background: var(--_fill);
-    transition: inline-size var(--atlas-motion-duration-200) var(--atlas-easing-standard);
-  }
-  @media (prefers-reduced-motion: reduce) { .atlas-limit-bar__used { transition: none; } }
-  .atlas-limit-bar__remaining {
-    margin: 0;
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    font-variant-numeric: tabular-nums;
-  }
-  .atlas-limit-bar[data-tone="warning"] { --_fill: var(--atlas-color-status-warning-icon); }
-  .atlas-limit-bar[data-tone="danger"] { --_fill: var(--atlas-color-status-danger-icon); }
-  .atlas-limit-bar[data-over="true"] { --_fill: var(--atlas-color-status-danger-icon); }
-  .atlas-limit-bar[data-over="true"] .atlas-limit-bar__remaining { color: var(--atlas-color-status-danger-text); }
-}
-
-/* ==========================================================================
-   117. Component: duration-input (Forms)
-   ========================================================================== */
-
-/* Atlas duration-input. Years, months and days as three numeric fields under one legend, with the total in
-   days in words and a day count refused when the month it would land in is unknown. */
-@layer atlas.components {
-  .atlas-duration-input {
-    box-sizing: border-box;
-    display: grid;
-    gap: var(--atlas-density-space-2);
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: var(--atlas-border-width-none);
-    color: var(--atlas-color-text-primary);
-  }
-  .atlas-duration-input__label {
-    margin-block-end: var(--atlas-density-space-1);
-    padding: 0;
-    color: var(--atlas-color-text-primary);
-    font-size: var(--atlas-font-size-14);
-    line-height: var(--atlas-leading-22);
-    letter-spacing: var(--atlas-tracking-0-02);
-  }
-  .atlas-duration-input__fields {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--atlas-density-gap-field);
-  }
-  .atlas-duration-input__field { display: grid; gap: var(--atlas-density-space-1); min-inline-size: 0; }
-  .atlas-duration-input__control {
-    inline-size: 100%;
-    font-variant-numeric: tabular-nums;
-    text-align: end;
-  }
-  .atlas-duration-input__unit {
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-  }
-  /* The total reads as one sentence: the day count, then the same span in words. */
-  .atlas-duration-input__total {
-    margin: 0;
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    font-variant-numeric: tabular-nums;
-  }
-  .atlas-duration-input__total:empty { display: none; }
-  /* Two fields abreast on a phone, with the day count across the full width under them. */
-  @media (max-width: 30rem) {
-    .atlas-duration-input__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .atlas-duration-input__field:last-child { grid-column: 1 / -1; }
-  }
-}
-
-/* ==========================================================================
-   118. Component: notification-row (Data display and layout)
+   114. Component: notification-row (Data display and layout)
    ========================================================================== */
 
 /* Atlas notification-row. One thing that happened: icon, title, body, when, unread state and a link.
@@ -11930,7 +11595,7 @@
 }
 
 /* ==========================================================================
-   119. Component: export-menu (Overlays, feedback and navigation)
+   115. Component: export-menu (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas export-menu. One control that asks the server for a file in one of a few formats, with a line on
@@ -11971,7 +11636,7 @@
 }
 
 /* ==========================================================================
-   120. Component: row-actions (Overlays, feedback and navigation)
+   116. Component: row-actions (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas row-actions. The contextual actions of one table row behind one compact trigger. The menu it opens
@@ -11990,133 +11655,7 @@
 }
 
 /* ==========================================================================
-   121. Component: entity-option (Forms)
-   ========================================================================== */
-
-/* Atlas entity-option. The one row pattern for choosing a customer, an account, a card or a biller:
-   a mark, a primary label and a reference. It is a listbox or combobox option, so selection, hover,
-   focus and the check mark come from those components. */
-@layer atlas.components {
-  .atlas-entity-option {
-    --_media: var(--atlas-size-40);
-    align-items: center;
-    gap: var(--atlas-density-space-2-5);
-    min-inline-size: 0;
-  }
-  .atlas-entity-option__media {
-    flex: none;
-    display: inline-grid;
-    place-items: center;
-    box-sizing: border-box;
-    inline-size: var(--_media);
-    block-size: var(--_media);
-    overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-surface-sunken);
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  .atlas-entity-option__media > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .atlas-entity-option__text { display: grid; gap: var(--atlas-density-space-0-5); min-inline-size: 0; }
-  .atlas-entity-option__primary { overflow-wrap: anywhere; }
-  .atlas-entity-option__secondary {
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-}
-
-/* ==========================================================================
-   122. Component: biller-row (Forms)
-   ========================================================================== */
-
-/* Atlas biller-row. An entity option for a biller: its logo or its initials, its name and the reference
-   the bank holds for it. Selection and focus come from listbox or combobox, as entity-option does. */
-@layer atlas.components {
-  .atlas-biller-row { --_logo: var(--atlas-size-40); }
-  /* A brand mark is not a photo: it keeps its own white card, is contained rather than cropped, and is
-     never tinted behind a transparent PNG. */
-  .atlas-biller-row__logo {
-    flex: none;
-    display: inline-grid;
-    place-items: center;
-    box-sizing: border-box;
-    inline-size: var(--_logo);
-    block-size: var(--_logo);
-    overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    border-radius: var(--atlas-radius-sm);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  .atlas-biller-row__logo > img { inline-size: 100%; block-size: 100%; object-fit: contain; }
-  .atlas-biller-row[aria-selected="true"] .atlas-biller-row__logo { border-color: var(--atlas-color-border-selected); }
-  .atlas-biller-row__name { overflow-wrap: anywhere; }
-  /* A reference is an identifier, not prose: it stays left to right inside an Arabic row and is tabular. */
-  .atlas-biller-row__reference {
-    direction: ltr;
-    unicode-bidi: isolate;
-    color: var(--atlas-color-text-secondary);
-    font-size: var(--atlas-font-size-12);
-    line-height: var(--atlas-leading-18);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-}
-
-/* ==========================================================================
-   123. Component: statement-row (Data display and layout)
-   ========================================================================== */
-
-/* Atlas statement-row. One movement in a statement: the date in DD/MMM/YYYY, the description, the
-   reference, the debit or credit amount with its sign and currency, the running balance and a status.
-   It is a native table row; stacking on a phone is the table's own data-responsive="stack". */
-@layer atlas.components {
-  .atlas-statement-row { vertical-align: middle; }
-  .atlas-statement-row__date { white-space: nowrap; }
-  .atlas-statement-row__description { min-inline-size: 12rem; overflow-wrap: anywhere; }
-  .atlas-statement-row__reference {
-    direction: ltr;
-    unicode-bidi: isolate;
-    color: var(--atlas-color-text-secondary);
-    font-family: var(--atlas-font-family-mono);
-    font-size: var(--atlas-font-size-12);
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-  /* The sign is in the text; the tint only repeats what the sign already says. A debit keeps the page ink,
-     which is why it is stated here rather than left to the cascade. */
-  .atlas-statement-row__amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .atlas-statement-row[data-direction="debit"] .atlas-statement-row__amount { color: var(--atlas-color-text-primary); }
-  .atlas-statement-row[data-direction="credit"] .atlas-statement-row__amount { color: var(--atlas-color-status-success-text); }
-  .atlas-statement-row__balance { white-space: nowrap; color: var(--atlas-color-text-secondary); font-variant-numeric: tabular-nums; }
-  .atlas-statement-row__status { white-space: nowrap; }
-
-  /* Stacked: a description is prose, so it reads left under its label instead of being pushed to the end. */
-  @container atlas-table (inline-size < 36rem) {
-    .atlas-table[data-responsive="stack"] .atlas-statement-row__description {
-      display: block;
-      inline-size: auto;
-      min-inline-size: 0;
-      text-align: start;
-    }
-    .atlas-table[data-responsive="stack"] .atlas-statement-row__description::before {
-      display: block;
-      margin-block-end: var(--atlas-density-space-0-5);
-    }
-  }
-}
-
-/* ==========================================================================
-   124. Component: utility-bar (Overlays, feedback and navigation)
+   117. Component: utility-bar (Overlays, feedback and navigation)
    ========================================================================== */
 
 /* Atlas utility-bar. A slim inverse strip above the navbar: a short note and a phone or email. */
@@ -12156,7 +11695,7 @@
 }
 
 /* ==========================================================================
-   125. Component: cta-band (Data display and layout)
+   118. Component: cta-band (Data display and layout)
    ========================================================================== */
 
 /* Atlas cta-band. A full-width call-to-action band on the inverse surface, with one heading, one line and two actions. */
@@ -12202,7 +11741,7 @@
 }
 
 /* ==========================================================================
-   126. Component: hero (Data display and layout)
+   119. Component: hero (Data display and layout)
    ========================================================================== */
 
 /* Atlas hero. A page hero: overline, h1, lead, two actions and an optional metrics slot. */
@@ -12291,7 +11830,7 @@
 }
 
 /* ==========================================================================
-   127. Component: filter-pills (Forms)
+   120. Component: filter-pills (Forms)
    ========================================================================== */
 
 /* Atlas filter-pills. A single-select row of pills that filters a list. Each pill is a button with
@@ -12351,7 +11890,7 @@
 }
 
 /* ==========================================================================
-   128. Component: choice-card (Forms)
+   121. Component: choice-card (Forms)
    ========================================================================== */
 
 /* Atlas choice-card. Selectable cards built on native radios inside a fieldset: one choice, native
@@ -12465,7 +12004,7 @@
 }
 
 /* ==========================================================================
-   129. Component: copy-value (Data display and layout)
+   122. Component: copy-value (Data display and layout)
    ========================================================================== */
 
 /* Atlas copy-value. A one-line monospace value (a DNS TXT record, a reference code) beside the existing
@@ -12504,7 +12043,7 @@
 }
 
 /* ==========================================================================
-   130. Component: output (Forms)
+   123. Component: output (Forms)
    ========================================================================== */
 
 /* Atlas output. The native <output> element for a calculated or result value: label it with for,
@@ -12564,7 +12103,7 @@
 }
 
 /* ==========================================================================
-   131. Utilities
+   124. Utilities
    ========================================================================== */
 
 /* Atlas utilities. Token-backed helper classes. Prefer components and layout primitives first. */
@@ -12666,7 +12205,6 @@
     white-space: normal;
   }
 
-
   /* Inline preformatted sample. Overflow scrolls, so give it tabindex="0" and an accessible name in markup (WCAG 2.1.1). */
   pre.atlas-code {
     margin: 0;
@@ -12754,35 +12292,3 @@
 
 }
 
-/* ==========================================================================
-   132. Right-to-left (Arabic)
-   ========================================================================== */
-
-/* Atlas RTL. Components use logical properties, so this file only holds what logic cannot solve. */
-@layer atlas.utilities {
-  /* Arabic, Hebrew and other cursive or RTL scripts must not be letter-spaced.
-     This sits in the utilities layer on purpose so it beats component styles. Pin-input uses data-split in RTL. */
-  [dir="rtl"] * {
-    letter-spacing: 0;
-  }
-
-
-  /* CSS-drawn chevrons use border-inline-end plus border-block-end. In RTL the inline end is the left side, so the rotation flips to keep the chevron pointing down. */
-  [dir="rtl"] { --atlas-chevron-rotate: -45deg; }
-  [dir="ltr"] { --atlas-chevron-rotate: 45deg; }
-
-  /* Icons that point somewhere (arrows, chevrons, back) mirror in RTL. Icons that do not (search, play, check) stay as is. */
-  [dir="rtl"] .atlas-flip-rtl {
-    transform: scaleX(-1);
-  }
-
-  /* Numbers, code and URLs stay left-to-right inside RTL text. */
-  [dir="rtl"] :where(code, kbd, samp, pre, .atlas-ltr) {
-    direction: ltr;
-    unicode-bidi: isolate;
-  }
-
-  bdi {
-    unicode-bidi: isolate;
-  }
-}

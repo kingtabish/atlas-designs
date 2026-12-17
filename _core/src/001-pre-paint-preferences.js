@@ -3,11 +3,10 @@
 // ==========================================================================
 (function () {
   var d = document.documentElement, p = {};
-  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', dir: 'dir', lang: 'lang' };
-  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'], dir: ['ltr', 'rtl'] };
-  var def = { theme: 'light', brand: 'default', density: 'comfortable', dir: 'ltr' };
+  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
+  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'] };
+  var def = { theme: 'light', brand: 'default', density: 'comfortable' };
   function ok(k, v) {
-    if (k === 'lang') return typeof v === 'string' && /^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(v);
     if (k === 'brand') return typeof v === 'string' && /^[a-z0-9-]+$/i.test(v);
     return opt[k].indexOf(v) > -1;
   }
@@ -20,13 +19,8 @@
       if (!ok(k, v)) { v = d.getAttribute(attr[k]); if (!ok(k, v)) v = def[k]; }
       d.setAttribute(attr[k], v);
     }
-    var l = p.lang;
-    if (!ok('lang', l)) l = ok('dir', p.dir) ? (p.dir === 'rtl' ? 'ar' : 'en') : d.getAttribute('lang');
-    if (!ok('lang', l)) l = d.getAttribute('dir') === 'rtl' ? 'ar' : 'en';
-    d.setAttribute('lang', l);
   } catch (e) {}
 })();
 
 var Atlas = (function (exports) {
 'use strict';
-

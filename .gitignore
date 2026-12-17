@@ -4,3 +4,4 @@ package.json
 package-lock.json
 dist/atlas-design-[0-9]*.zip
 !dist/atlas-design-1.43.0.zip
+!dist/atlas-design-1.44.0.zip

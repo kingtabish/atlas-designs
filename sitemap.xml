@@ -11,7 +11,6 @@
   <url><loc>https://atlas-designs-iota.vercel.app/#templates</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#canvas</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#byollm</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#banking</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#dodont</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#accessibility</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#authentication</loc><lastmod>2026-12-17</lastmod></url>
@@ -43,7 +42,6 @@
   <url><loc>https://atlas-designs-iota.vercel.app/#c/checkbox</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/color-picker</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/combobox</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/country-select</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/copy-button</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/date-picker</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/date-range</loc><lastmod>2026-12-17</lastmod></url>
@@ -138,41 +136,18 @@
   <url><loc>https://atlas-designs-iota.vercel.app/#c/tag</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/text</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/timeline</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/amount</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/limit-bar</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/duration-input</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/notification-row</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/export-menu</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/row-actions</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/entity-option</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/biller-row</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/statement-row</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/utility-bar</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/cta-band</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/hero</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-accounts</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-transfer</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-footer</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-statement</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-result</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/template-error</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-form</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/filter-pills</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/choice-card</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/output</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/copy-value</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/template-auth-password</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/template-otp</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-cif</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-search</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-payments</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-clearing</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-documents</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-deposits</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/template-notifications</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-estatements</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-onboarding</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-vat-invoice</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-approvals</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#c/template-workflow-history</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

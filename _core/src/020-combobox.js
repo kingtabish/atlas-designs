@@ -212,7 +212,7 @@ class AtlasCombobox extends HTMLElement {
 
   // Rendering ------------------------------------------------------------------
   // Two hooks a subclass overrides, and nothing else changes. The default is what this component has
-  // always done: an option matches on its label, and its row is that label as text. country-select
+  // always done: an option matches on its label, and its row is that label as text. other consumers
   // carries codes and a dialling code beside the label, so it overrides both.
   _matches(o, q) { return strip(o.label).includes(q); }
   _renderOption(li, o) { li.textContent = o.label; }

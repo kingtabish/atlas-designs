@@ -190,9 +190,9 @@ class AtlasDatePicker extends HTMLElement {
     };
     const header = mk('div', 'atlas-date-picker__header');
     header.append(
-      navBtn(-1, 'prev-month', 'Previous month', '<svg class="atlas-flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+      navBtn(-1, 'prev-month', 'Previous month', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
       mk('div', 'atlas-date-picker__title', { 'aria-live': 'polite', 'aria-atomic': 'true' }),
-      navBtn(1, 'next-month', 'Next month', '<svg class="atlas-flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
+      navBtn(1, 'next-month', 'Next month', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
     const table = mk('table', 'atlas-date-picker__grid', { role: 'grid' });
     table.append(document.createElement('thead'), document.createElement('tbody'));
     table.firstChild.appendChild(document.createElement('tr'));
