@@ -1414,7 +1414,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 - **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\`, a versioned pack and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
-- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup.
+- **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
@@ -1624,15 +1624,15 @@ Atlas makes no network calls at runtime and ships no analytics or telemetry. Any
   };
 
   S.canvas = (L) => [
-    "The Canvas page (`#canvas`) builds a page from Atlas blocks on a device frame and exports clean markup.",
+    "The Canvas page (`#canvas`) is a prompt-first page builder: describe a page, press Compose page, and a deterministic offline composer turns the prompt into a layout intent and Atlas blocks, then exports one HTML file.",
     "",
-    "- Palette: click a block to add it (inside the selected container, or at the end of the page), or drag it onto the stage. The sticky search box filters by name across grouped cards.",
-    "- Containers (Stack, Cluster, Grid, Box, Card, Section) take children: drag over one and the drop line shows where the block lands; drag between blocks to reorder, or onto the empty stage for the top level.",
-    "- Outline: click a row to select that block, or drag the row to move it; the tree is a bounded scroll list for long pages. Inspector: Gap, Columns, Padding, Surface, Justify, Align and Variant where the block type uses them, plus Move up, Move down, Duplicate and Delete. Delete removes the selection, Escape clears it.",
-    "- Stage: zoom with the minus and plus controls, the percentage to reset to 100%, Fit width, Ctrl/Cmd +/- and Ctrl/Cmd 0; dragging still lands on the right block at any zoom. Grid lines overlays 12, 8 or 4 columns and never enters the export.",
-    "- Layout: three independently scrolling columns on wide desktops; below 1200px the Blocks and Inspector buttons open a second column; on phones they open as bottom sheets and the stage scales to fit the width.",
-    "- Load template seeds any of the ${nType('template')} templates' examples as editable blocks; Clear resets to one empty Stack; Undo or Ctrl/Cmd Z restores the last change.",
-    "- Code opens a drawer with the full page using the pack's skeleton (doctype, html with lang, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
+    "- Prompt composer: no model and no network call. The prompt is parsed into a page kind (login, sign up, dashboard, contact, settings, pricing, landing, form, a template name or a generic page), fields, stat count, spacing gap from the Atlas space scale, density, theme, high contrast and alert tone; the same prompt always gives the same page.",
+    "- Atlas only: built blocks come from the component specs and layout blocks, using atlas-* classes, data-* contract attributes and Atlas tokens, with no inline styles, no scaffolding classes and no external assets.",
+    "- Tokens everywhere: the canvas chrome and stage draw spacing from the Atlas space scale, and radius, elevation, motion, colour and type from Atlas semantic tokens; the grid overlay uses space-4 gutters and space-6 margins (space-4 on mobile) and never enters the export.",
+    "- Edit and inspect: click a block on the stage or in the outline to edit its text or variant and layout Gap, Columns, Padding, Surface, Justify or Align in the inspector; Move, Duplicate and Delete sit above the controls; Undo or Ctrl/Cmd Z restores the last change and Clear resets the page.",
+    "- Device and preview: Desktop, Tablet and Mobile frames; Preview shows the page at the chosen device with the editor hidden; the Advanced bar holds zoom, Fit width, Grid lines, Clear and the block count.",
+    "- Export: Code opens the single HTML file with doctype, html carrying lang, dir, data-theme, data-brand, data-density and data-contrast when high contrast is asked, and a head linking the published stylesheet, custom stylesheet and script by absolute https URL (https://atlas-designs-iota.vercel.app/_core/atlas.css, /_custom/custom.css and /_core/atlas.js) so the file works online.",
+    "- Validation: the status line checks every class against atlas.css and validates the generated HTML against the component contracts with _core/validate.mjs (which runs in the browser and Node); Copy markup copies it and Download canvas.html saves it.",
   ].join("\n");
 
 

@@ -6,9 +6,6 @@
 // API: import { loadContracts, validateHtml } from './validate.mjs'
 // Exit code 1 when any error is reported.
 
-import fs from 'node:fs';
-import path from 'node:path';
-
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 const ARIA_REF = ['aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage'];
 
@@ -100,7 +97,9 @@ export function parseHtml(html) {
   return root;
 }
 
-export function loadContracts(dir) {
+export async function loadContracts(dir) {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
   const contracts = {};
   for (const name of fs.readdirSync(dir)) {
     if (!name.endsWith('.json') || name === 'schema.json' || name === 'index.json') continue;
@@ -342,7 +341,9 @@ function extractCssClasses(css) {
   return set;
 }
 
-function main() {
+async function main() {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
   const args = process.argv.slice(2);
   let contractsDir = path.join(path.dirname(new URL(import.meta.url).pathname), 'contracts');
   let cssFile = null, json = false;
@@ -358,7 +359,7 @@ function main() {
     console.error('Usage: node _core/validate.mjs [--contracts dir] [--css atlas.css] [--json] <html files...>');
     process.exit(2);
   }
-  const contracts = loadContracts(contractsDir);
+  const contracts = await loadContracts(contractsDir);
   const cssClasses = cssFile ? extractCssClasses(fs.readFileSync(cssFile, 'utf8')) : null;
   let allErrors = [];
   for (const file of files) {
@@ -377,4 +378,8 @@ function main() {
   process.exit(allErrors.length ? 1 : 0);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
+if (typeof process !== 'undefined' && process.argv && process.argv[1]) {
+  import('node:path').then(({ default: path }) => {
+    if (path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
+  }).catch(() => {});
+}

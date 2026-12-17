@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.47.0">
+<meta name="atlas-version" content="1.48.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.47.0",
+  "version": "1.48.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.47.0"
+  "version": "1.48.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -275,7 +275,7 @@
   .ds-cv-screen { position: relative; block-size: clamp(26rem, 58vh, 44rem); overflow: auto; background: var(--atlas-color-bg-canvas); }
   @media (min-width: 768px) { .ds-cv-screen { block-size: 56rem; } }
   @media (min-width: 1200px) { .ds-cv-screen { block-size: 64rem; } }
-  .ds-cv-grid { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--cv-cols, 12), minmax(0, 1fr)); column-gap: 16px; padding-inline: var(--cv-margin, 24px); pointer-events: none; }
+  .ds-cv-grid { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--cv-cols, 12), minmax(0, 1fr)); column-gap: var(--atlas-space-4); padding-inline: var(--cv-margin, var(--atlas-space-6)); pointer-events: none; }
   .ds-cv-grid[hidden] { display: none; }
   .ds-cv-col { background: var(--atlas-color-border-focus); opacity: 0.10; pointer-events: none; }
   #cv-blocks { box-sizing: border-box; min-block-size: 100%; padding: var(--atlas-space-6); display: flex; flex-direction: column; gap: var(--atlas-space-4); }
@@ -332,6 +332,20 @@
   .ds-cv-guide h2 { margin: var(--atlas-space-8) 0 var(--atlas-space-2); padding: 0; border: 0; font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); }
   .ds-cv-guide p, .ds-cv-guide ul { max-inline-size: var(--atlas-size-68ch); }
 
+  /* 1.48.0: prompt-first canvas. The prompt panel, chips and status draw only from Atlas tokens. */
+  .ds-cv-prompt-body { display: grid; gap: var(--atlas-space-3); align-content: start; padding: var(--atlas-space-3); overflow: auto; }
+  .ds-cv-prompt-input { inline-size: 100%; box-sizing: border-box; min-block-size: calc(var(--atlas-space-16) * 3); resize: vertical; }
+  .ds-cv-prompt-row { display: flex; flex-wrap: wrap; gap: var(--atlas-space-2); }
+  .ds-cv-prompt-hint { margin: 0; font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-tertiary); }
+  .ds-cv-prompt-chips { display: grid; gap: var(--atlas-space-1); }
+  .ds-cv-prompt-chip { display: block; inline-size: 100%; box-sizing: border-box; min-block-size: var(--atlas-size-32); padding: var(--atlas-space-1) var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); text-align: start; cursor: pointer; transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
+  .ds-cv-prompt-chip:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); color: var(--atlas-color-text-primary); }
+  .ds-cv-prompt-chip:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
+  .ds-cv-intent { margin: 0; padding: var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface-sunken); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
+  .ds-cv-intent[data-state="error"] { border-color: var(--atlas-color-status-danger-border); background: var(--atlas-color-status-danger-bg); color: var(--atlas-color-status-danger-text); }
+  .ds-cv-seg-btn, .ds-cv-toggle, .ds-cv-zoom-btn, .ds-cv-zoom-label, .ds-cv-trow { transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
+  @media (prefers-reduced-motion: reduce) { .ds-cv-app *, .ds-cv-app *::before, .ds-cv-app *::after { transition: none !important; animation: none !important; } }
+
   /* 1.40.0: Editor affordances - block menu, inspector help, button-group editor, inline text edit,
      calendar custom element, and natural block sizing on the stage. */
   .ds-cv-menu { position: fixed; z-index: var(--atlas-z-1400); min-inline-size: 12rem; box-sizing: border-box; padding: var(--atlas-space-1); display: grid; gap: var(--atlas-border-width-thin); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2); }
@@ -379,7 +393,7 @@
   .ds-cv-pal-tech { font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-tertiary); overflow-wrap: anywhere; }
   .ds-cv-starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--atlas-space-2); }
   @media (max-width: 420px) { .ds-cv-starters { grid-template-columns: minmax(0, 1fr); } }
-  .ds-cv-starter { display: grid; gap: 2px; block-size: auto; min-block-size: 6.5rem; text-align: start; padding: var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; cursor: pointer; }
+  .ds-cv-starter { display: grid; gap: var(--atlas-space-0-5); block-size: auto; min-block-size: 6.5rem; text-align: start; padding: var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; cursor: pointer; }
   .ds-cv-starter:hover { border-color: var(--atlas-color-border-brand); background: var(--atlas-color-bg-hover); }
   .ds-cv-starter-art { display: block; inline-size: 100%; block-size: 2.25rem; }
   .ds-cv-starter-art svg { display: block; inline-size: 100%; block-size: 100%; }
@@ -1009,189 +1023,56 @@
 
 
   // ---------------------------------------------------------------- canvas
-  // The Canvas builds a page from Atlas markup. Blocks live in one tree kept in localStorage; the
-  // stage renders real Atlas markup from that tree, and the code panel is written from the same tree,
-  // so what is on the stage and what is exported cannot drift apart.
+  // 1.48.0 prompt-first canvas. A deterministic offline composer turns a plain
+  // prompt into Atlas blocks; every spacing, radius, elevation, motion and colour
+  // value in the canvas and its export comes from Atlas tokens. The export links
+  // the published Atlas assets and is checked by the contract validator.
   const CV_KEY = 'atlas-canvas';
+  const CV_SITE = 'https://atlas-designs-iota.vercel.app';
+  const CV_ASSETS = { css: CV_SITE + '/_core/atlas.css', custom: CV_SITE + '/_custom/custom.css', js: CV_SITE + '/_core/atlas.js' };
   const CV_GAPS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'];
   const CV_PADS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12'];
   const CV_LAYOUT = {
-    stack: { label: 'Stack', tag: 'div', cls: 'atlas-stack', desc: 'Stacks items top to bottom; lay out a page section in reading order.', help: 'A Stack is a vertical column. Drop blocks into it and they flow top to bottom with an even gap, so a section reads in order on any screen width. Use it for most page layouts, and set Align when the items should sit centred or pushed to one side.', def: { 'data-gap': '4' }, controls: ['data-gap', 'data-align'],
-      attrs: { 'data-gap': CV_GAPS, 'data-align': ['start', 'center', 'end'] } },
-    cluster: { label: 'Cluster', tag: 'div', cls: 'atlas-cluster', desc: 'Lines items up in a row; use it for buttons, tags or short lists.', help: 'A Cluster lays items side by side and wraps them onto the next line when they run out of room. It suits a row of buttons, a set of tags or a short inline list. Justify decides how the row sits and Align keeps items level or stretched.', def: { 'data-gap': '3' }, controls: ['data-gap', 'data-justify', 'data-align'],
-      attrs: { 'data-gap': CV_GAPS, 'data-justify': ['start', 'center', 'end', 'between'], 'data-align': ['start', 'stretch'] } },
-    grid: { label: 'Grid', tag: 'div', cls: 'atlas-grid', desc: 'Splits a row into equal columns; use it for cards, forms or dashboards.', help: 'A Grid places blocks in equal columns, from 1 up to 12, and drops to fewer columns on tablet and mobile automatically. Use it for rows of cards, forms or dashboard tiles; set Columns for the count and Gap for the space between them.', def: { 'data-gap': '4' }, controls: ['data-gap', 'data-cols'],
-      attrs: { 'data-gap': CV_GAPS, 'data-cols': ['1', '2', '3', '4', '6', '8', '12'] } },
-    box: { label: 'Box', tag: 'div', cls: 'atlas-box', desc: 'Wraps one thing in padding; use it to give a block breathing room.', help: 'A Box adds padding around whatever you put inside, with no border or background of its own. Use it to push a block away from the edge of its parent or to create a spacing band between two parts of a page.', def: { 'data-pad': '4' }, controls: ['data-pad'],
-      attrs: { 'data-pad': CV_PADS } },
-    card: { label: 'Card', tag: 'article', cls: 'atlas-card', desc: 'Puts a surface around related content; use it to group info in a card.', help: 'A Card wraps content in a bordered surface with padding, raised or filled variants and an optional inverse look. Use it to group related details, a summary or one action into a self-contained block that stands apart from the page.', def: {}, controls: ['data-variant', 'data-pad'],
-      attrs: { 'data-variant': ['outlined', 'raised', 'filled', 'inverse'], 'data-pad': ['0', '6'] } },
-    section: { label: 'Section', tag: 'section', cls: 'atlas-section', desc: 'Marks a full-width band of the page; use it to separate major parts.', help: 'A Section is a page band that holds one part of the page, optionally on a subtle or inverse surface. Use it to separate major parts of a page from each other without adding a visible border.', def: {}, controls: ['data-surface'],
-      attrs: { 'data-surface': ['subtle', 'inverse'] } },
+    stack: { label: 'Stack', tag: 'div', cls: 'atlas-stack', desc: 'Stacks items top to bottom; a page section in reading order.', help: 'A vertical column: blocks flow top to bottom with an even gap drawn from the Atlas space scale.', def: { 'data-gap': '6' }, controls: ['data-gap', 'data-align'], attrs: { 'data-gap': CV_GAPS, 'data-align': ['start', 'center', 'end'] } },
+    cluster: { label: 'Cluster', tag: 'div', cls: 'atlas-cluster', desc: 'Lines items up in a row; buttons, tags or short lists.', help: 'A wrapping row for actions or short groups, with a gap from the Atlas space scale.', def: { 'data-gap': '3' }, controls: ['data-gap', 'data-justify', 'data-align'], attrs: { 'data-gap': CV_GAPS, 'data-justify': ['start', 'center', 'end', 'between'], 'data-align': ['start', 'stretch'] } },
+    grid: { label: 'Grid', tag: 'div', cls: 'atlas-grid', desc: 'Equal columns for cards, forms or dashboards.', help: 'Equal columns from 1 to 12 with a gap from the Atlas space scale.', def: { 'data-gap': '4' }, controls: ['data-gap', 'data-cols'], attrs: { 'data-gap': CV_GAPS, 'data-cols': ['1', '2', '3', '4', '6', '8', '12'] } },
+    box: { label: 'Box', tag: 'div', cls: 'atlas-box', desc: 'Wraps one thing in padding drawn from the Atlas space scale.', help: 'A padding wrapper with no border or background; padding values are Atlas space tokens.', def: { 'data-pad': '4' }, controls: ['data-pad'], attrs: { 'data-pad': CV_PADS } },
+    card: { label: 'Card', tag: 'article', cls: 'atlas-card', desc: 'Puts a surface around related content.', help: 'A bordered surface with padding and variant from the Atlas card contract.', def: {}, controls: ['data-variant', 'data-pad'], attrs: { 'data-variant': ['outlined', 'raised', 'filled', 'inverse'], 'data-pad': ['0', '6'] } },
+    section: { label: 'Section', tag: 'section', cls: 'atlas-section', desc: 'A full-width band of the page.', help: 'A page band on the default or a subtle surface.', def: {}, controls: ['data-surface'], attrs: { 'data-surface': ['subtle', 'inverse'] } },
   };
   const CV_ATTR_LABEL = { 'data-gap': 'Gap', 'data-cols': 'Columns', 'data-pad': 'Padding', 'data-surface': 'Surface', 'data-justify': 'Justify', 'data-align': 'Align', 'data-variant': 'Variant' };
-  const CV_PLAIN = {
-    "show-more": ["Show more", "Opens the rest of a long text block"],
-    "load-more": ["Load more", "Adds the next page of items to a list"],
-    "datetime": ["Date and time", "A date field and a time field together"],
-    "count": ["Count badge", "A number in a small pill"],
-    "footer": ["Footer", "Links and legal notes at the bottom of a page"],
-    "coachmark": ["Coachmark", "A small bubble pointing at one control"],
-    "captcha": ["Captcha", "A verification challenge box"],
-    "affix": ["Text with prefix", "A text field with a fixed start or end part"],
-    "button": ["Button", "A clickable action"],
-    "button-group": ["Button group", "Related buttons in one row"],
-    "calendar": ["Calendar", "A month grid for picking a date"],
-    "checkbox": ["Checkbox", "A box to tick on or off"],
-    "color-picker": ["Colour picker", "Choose a colour from a palette"],
-    "combobox": ["Searchable dropdown", "A text box with a filtered list of choices"],
-    "copy-button": ["Copy button", "Copies text to the clipboard"],
-    "date-picker": ["Date field", "Type or pick a date from a calendar"],
-    "date-range": ["Date range", "Pick a start and an end date"],
-    "error-summary": ["Error summary", "Lists what went wrong at the top of a form"],
-    "fab": ["Floating action button", "The one main action on a screen"],
-    "field": ["Form field wrapper", "Joins a label, hint, input and error"],
-    "file-upload": ["File upload", "A drop zone and file list for uploads"],
-    "filter-bar": ["Filter bar", "Applied filters you can remove"],
-    "icon-button": ["Icon button", "A button with only an icon"],
-    "inline-edit": ["Edit in place", "Text that turns into an input when clicked"],
-    "listbox": ["List box", "A list you choose from"],
-    "masked-input": ["Formatted field", "A field with a fixed pattern like a phone number"],
-    "number-field": ["Number field", "A text box for numbers with small step buttons"],
-    "password-field": ["Password field", "A password box with a show and hide switch"],
-    "pin-input": ["PIN and code boxes", "Boxes for a one-time code or PIN"],
-    "passkey-button": ["Passkey button", "Sign in with a passkey"],
-    "radio-group": ["Radio buttons", "Pick one option from a short list"],
-    "range-slider": ["Range slider", "Slide to pick one or two values"],
-    "rating": ["Star rating", "Rate something with stars"],
-    "search-field": ["Search box", "A search field with a clear button"],
-    "segmented-control": ["Segmented control", "A row of options where you pick one"],
-    "select": ["Dropdown", "Pick one option from a list"],
-    "slider": ["Slider", "Slide to pick a value"],
-    "split-button": ["Split button", "A main action joined to a menu"],
-    "switch": ["Toggle switch", "Turn a setting on or off"],
-    "tag-input": ["Tag input", "Type and add chips"],
-    "text-field": ["Text box", "A single line box to type in"],
-    "textarea": ["Text area", "A larger box for paragraphs"],
-    "time-picker": ["Time field", "Type or pick a time"],
-    "toggle-button": ["Toggle button", "A button that stays pressed when on"],
-    "transfer-list": ["Transfer list", "Move items between two lists"],
-    "accordion": ["Accordion", "Expand and collapse sections"],
-    "alert": ["Alert", "An inline message with a tone"],
-    "alert-dialog": ["Confirm dialog", "Asks before a risky action"],
-    "banner": ["Banner", "A full-width notice across the page"],
-    "bottom-navigation": ["Bottom navigation", "Tabs along the bottom on small screens"],
-    "bottom-sheet": ["Bottom sheet", "A panel that rises from the bottom"],
-    "breadcrumb": ["Breadcrumb", "A trail showing where you are"],
-    "command-palette": ["Command palette", "Search and jump to actions"],
-    "context-menu": ["Right-click menu", "A menu opened at the pointer"],
-    "dialog": ["Dialog", "A modal window on top of the page"],
-    "disclosure": ["Show and hide", "One control that opens a section"],
-    "drawer": ["Drawer", "A side panel that slides in"],
-    "hover-card": ["Hover card", "A rich preview on hover"],
-    "lightbox": ["Image viewer", "A full-screen image viewer"],
-    "link": ["Link", "A text link"],
-    "menu": ["Menu", "A dropdown list of actions"],
-    "menubar": ["Menu bar", "A horizontal row of menus"],
-    "meter": ["Meter", "Shows a value inside a known range"],
-    "navbar": ["Navigation bar", "The top bar of a site"],
-    "navigation-rail": ["Navigation rail", "A narrow column of destinations"],
-    "pagination": ["Pagination", "Page links to move through results"],
-    "popover": ["Popover", "A small panel anchored to a control"],
-    "progress": ["Progress bar", "Shows how much is done"],
-    "progress-circle": ["Progress circle", "A ring showing progress"],
-    "sidenav": ["Side navigation", "A column of page links"],
-    "skeleton": ["Loading placeholder", "Grey blocks while content loads"],
-    "skip-link": ["Skip link", "Jumps past navigation to the main content"],
-    "spinner": ["Loading spinner", "A spinning loading indicator"],
-    "stepper": ["Step indicator", "Shows the steps in a process"],
-    "tabs": ["Tabs", "Switches between panels"],
-    "toast": ["Toast", "A short temporary message"],
-    "toc": ["On this page", "In-page contents links"],
-    "toggletip": ["Info popup", "A small info button and message"],
-    "toolbar": ["Toolbar", "A row of related controls"],
-    "tooltip": ["Tooltip", "A short hint on hover"],
-    "tour": ["Tour", "A guided walk through the product"],
-    "tree-view": ["Tree view", "A nested, expandable list"],
-    "avatar": ["Avatar", "A person picture or initials"],
-    "avatar-group": ["Avatar group", "A row of avatars"],
-    "badge": ["Badge", "A small status or count label"],
-    "card": ["Card", "A surface that groups related content"],
-    "carousel": ["Carousel", "A row of slides with next and previous"],
-    "chart-frame": ["Chart", "A frame for a chart with a text summary"],
-    "code-block": ["Code block", "Preformatted code with a copy button"],
-    "data-grid": ["Data grid", "A spreadsheet-like table"],
-    "description-list": ["Details list", "Term and description pairs"],
-    "divider": ["Divider", "A line between groups"],
-    "empty-state": ["Empty state", "A friendly message for a blank area"],
-    "figure": ["Picture", "An image with a caption"],
-    "kbd": ["Key cap", "Shows a keyboard key"],
-    "layout": ["Layout", "Layout blocks that arrange other blocks"],
-    "list": ["List", "A list of items"],
-    "media": ["Video and audio", "Video, audio and embedded content"],
-    "page-header": ["Page heading", "The title block at the top of a page"],
-    "prose": ["Article text", "Long-form text in plain markup"],
-    "quote": ["Quote", "A quotation with its source"],
-    "sparkline": ["Sparkline", "A tiny trend chart"],
-    "split-pane": ["Split pane", "Two resizable panes"],
-    "stat": ["Statistic", "A key number with a label"],
-    "table": ["Table", "A table of rows and columns"],
-    "tag": ["Tag", "A small keyword chip"],
-    "text": ["Text", "Ordinary text with emphasis and meaning"],
-    "timeline": ["Timeline", "A list of events in order"],
-    "notification-row": ["Notification row", "One notification in a list"],
-    "export-menu": ["Export menu", "Download in one of several formats"],
-    "row-actions": ["Row actions", "A menu of actions for a table row"],
-    "utility-bar": ["Utility bar", "A slim strip above the top bar"],
-    "cta-band": ["Call-to-action band", "A full-width band with a headline and actions"],
-    "hero": ["Hero", "A large opening section with a headline and actions"],
-    "filter-pills": ["Filter pills", "Pill buttons that filter a list"],
-    "choice-card": ["Choice cards", "Cards you pick one from"],
-    "output": ["Result value", "A calculated value that updates"],
-    "copy-value": ["Copyable value", "A one-line value with a copy button"],
-  };
-  const CV_PLAIN_LAYOUT = { stack: 'Column', cluster: 'Row', grid: 'Grid', box: 'Space box', card: 'Card panel', section: 'Section band' };
-  const CV_BASICS = {
-    heading: { plain: 'Heading', tech: 'Heading', hint: 'A title line for a section', html: '<h2 class="atlas-type-h3">Your heading</h2>' },
-    text: { plain: 'Text', tech: 'Text', hint: 'A paragraph of ordinary text', html: '<p class="atlas-type-body">Write your text here.</p>' },
-    field: { plain: 'Form field', tech: 'Form field', hint: 'A labelled box to type an answer', html: '<div class="atlas-field"><label class="atlas-field__label" for="field-name">Label</label><input class="atlas-text-field" id="field-name" type="text" name="field"></div>' },
-  };
-  const CV_BASIC_KEYS = ['basic:heading', 'basic:text', 'basic:field', 'spec:button', 'spec:card', 'spec:figure', 'spec:table', 'spec:divider', 'spec:link'];
-  const CV_HOWTO_KEY = 'atlas-canvas-howto';
-  const CV_STARTERS = [
-    { id: 'login', name: 'Login page', hint: 'Sign-in form with email and password', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="a" x="18" y="3" width="28" height="26" rx="3"/><rect class="b" x="22" y="8" width="20" height="3" rx="1.5"/><rect class="b" x="22" y="14" width="20" height="4" rx="1.5"/><rect class="b" x="22" y="20" width="20" height="4" rx="1.5"/><rect class="c" x="22" y="25" width="12" height="2.5" rx="1.25"/></svg>' },
-    { id: 'dashboard', name: 'Dashboard', hint: 'Heading, three key numbers and a recent list', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="b" x="4" y="4" width="24" height="3" rx="1.5"/><rect class="a" x="4" y="11" width="16" height="8" rx="2"/><rect class="a" x="24" y="11" width="16" height="8" rx="2"/><rect class="a" x="44" y="11" width="16" height="8" rx="2"/><rect class="b" x="4" y="23" width="56" height="2" rx="1"/><rect class="b" x="4" y="27" width="40" height="2" rx="1"/></svg>' },
-    { id: 'contact', name: 'Contact form', hint: 'Name, email and message fields', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="b" x="4" y="4" width="22" height="3" rx="1.5"/><rect class="a" x="4" y="10" width="56" height="6" rx="2"/><rect class="a" x="4" y="18" width="56" height="6" rx="2"/><rect class="c" x="44" y="26" width="16" height="3" rx="1.5"/></svg>' },
-    { id: 'empty', name: 'Empty page', hint: 'Start from a blank page', art: '<svg viewBox="0 0 64 32" focusable="false"><rect class="d" x="8" y="5" width="48" height="22" rx="3"/></svg>' },
-  ];
   const CV_DEVICE = { desktop: { label: 'Desktop', width: 1280 }, tablet: { label: 'Tablet', width: 768 }, mobile: { label: 'Mobile', width: 390 } };
-  const CV_GRID = { desktop: { cols: 12, margin: 24 }, tablet: { cols: 8, margin: 24 }, mobile: { cols: 4, margin: 16 } };
+  const CV_GRID = { desktop: { cols: 12, margin: 'space-6' }, tablet: { cols: 8, margin: 'space-6' }, mobile: { cols: 4, margin: 'space-4' } };
   const CV_ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2];
-  const CV_TREE_MAX = 240;
-  const CV_INTERACTIVE = 'a[href], button, input, select, textarea, label, summary, [contenteditable], [role="button"], [role="link"], [role="tab"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="combobox"], [role="listbox"], [role="menuitem"], [tabindex]';
-  // Classes the script creates at run time, which the stylesheet therefore never names. Used only
-  // when the class list cannot be read from atlas.css itself (a file:// page).
+  const CV_SPACING = { tight: '2', normal: '4', roomy: '8' };
+  const CV_SUGGESTIONS = [
+    'Login page with email and password, dark, roomy',
+    'Dashboard with 4 stats and a recent list, high contrast',
+    'Contact form with name, email, phone and message, with a warning alert',
+    'Pricing page with three plans',
+    'Settings page with account and notification switches',
+    'Landing page called Atlas Studio with a hero and three features',
+  ];
+  const CV_PLAIN_FIELDS = { name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', subject: 'Subject', role: 'Role', password: 'Password', message: 'Message', date: 'Date', address: 'Address', notes: 'Notes', budget: 'Budget', website: 'Website' };
+
+  // Classes the script creates at run time, which the stylesheet never names.
   const CV_JS_ONLY = ['atlas-no-anchor', 'atlas-field-control', 'atlas-field-part', 'atlas-option', 'atlas-control', 'atlas-combobox', 'atlas-combobox-list', 'atlas-date-picker', 'atlas-date-title', 'atlas-passkey-button', 'atlas-dialog-title', 'atlas-alert-desc', 'atlas-menu-trigger', 'atlas-tab', 'atlas-tabpanel', 'atlas-data-grid-caption', 'atlas-data-grid', 'atlas-cal', 'atlas-calendar__blank', 'atlas-time-list', 'atlas-tag-suggest', 'atlas-tag-error', 'atlas-fab-tip', 'atlas-hover-card-title', 'atlas-command-palette-list', 'atlas-command-palette__status', 'atlas-command', 'atlas-command-group', 'atlas-toc-h', 'atlas-toc-title', 'atlas-nav-rail-tip', 'atlas-pane', 'atlas-tl-opt', 'atlas-tl-hint', 'atlas-ie', 'atlas-ie-hint', 'atlas-ie-error', 'atlas-range-thumb', 'atlas-color-hex', 'atlas-color-err', 'atlas-mask-hint', 'atlas-mask-error', 'atlas-lightbox__status', 'atlas-lightbox-caption', 'atlas-tour__content', 'atlas-tour-title', 'atlas-tour-body'];
 
-  // Calendar blocks render on the stage as the atlas-calendar custom element holding the library's
-  // data-atlas-calendar markup; Atlas.init builds the month grid inside it. The stored block markup
-  // stays the library's standard <div class="atlas-calendar" data-atlas-calendar> for export.
   if (window.customElements && !customElements.get('atlas-calendar')) {
     customElements.define('atlas-calendar', class extends HTMLElement {});
   }
-  let CV = null;        // { device, grid, zoom, seq, root: [block] }
-  let cvUndo = [];      // undo stack of { root, sel } snapshots
-  let cvSel = null;     // selected block id
-  let cvDrag = null;    // the drag in progress, if any
-  let cvEdit = null;    // the inline text edit in progress, if any
-  let cvClassSet = null; // Set of atlas classes that exist in the stylesheet and script
-  let cvPanel = 'none'; // 'none' | 'palette' | 'side' at narrow widths
+  let CV = null;
+  let cvUndo = [];
+  let cvSel = null;
+  let cvClassSet = null;
+  let cvPanel = 'none';
   let cvPreviewOpen = false;
+  let cvContractValidator = null;
+  let cvContractState = 'pending';
 
-  function cvSpecTitle(name) { return title(name); }
+  function cvSpecByName(name) { return S.find((x) => x.name === name) || null; }
   function cvNewId() { CV.seq = (CV.seq || 0) + 1; return 'b' + CV.seq; }
-  function cvFreshStack() { return { id: cvNewId(), k: 'layout', type: 'stack', tag: 'div', attrs: { 'data-gap': '4' }, kids: [] }; }
-  function cvFresh() { CV = { device: 'desktop', grid: true, zoom: 'fit', seq: 0, root: [] }; CV.root = [cvFreshStack()]; cvSel = null; }
+  function cvFresh() { CV = { device: 'desktop', grid: true, zoom: 'fit', seq: 0, prompt: '', theme: 'light', contrast: 'standard', density: 'comfortable', root: [], intent: '' }; cvSel = null; }
   function cvValidBlock(b) {
     if (!b || typeof b !== 'object' || !b.id) return false;
     if (b.k === 'layout') return !!CV_LAYOUT[b.type] && Array.isArray(b.kids) && b.kids.every(cvValidBlock);
@@ -1202,7 +1083,12 @@
       const raw = JSON.parse(localStorage.getItem(CV_KEY) || 'null');
       if (raw && typeof raw === 'object' && Array.isArray(raw.root) && raw.root.every(cvValidBlock)) {
         const zoom = raw.zoom === 'fit' || (typeof raw.zoom === 'number' && raw.zoom >= 0.2 && raw.zoom <= 2) ? raw.zoom : 'fit';
-        CV = { device: CV_DEVICE[raw.device] ? raw.device : 'desktop', grid: raw.grid !== false, zoom, seq: Number(raw.seq) || 0, root: raw.root };
+        CV = {
+          device: CV_DEVICE[raw.device] ? raw.device : 'desktop', grid: raw.grid !== false, zoom, seq: Number(raw.seq) || 0,
+          prompt: typeof raw.prompt === 'string' ? raw.prompt : '', theme: raw.theme === 'dark' ? 'dark' : 'light',
+          contrast: raw.contrast === 'high' ? 'high' : 'standard', density: ['compact', 'comfortable', 'spacious'].includes(raw.density) ? raw.density : 'comfortable',
+          root: raw.root, intent: typeof raw.intent === 'string' ? raw.intent : '',
+        };
         let max = 0;
         const scan = (l) => l.forEach((b) => { const n = parseInt(String(b.id).replace(/^b/, ''), 10); if (n > max) max = n; if (b.kids) scan(b.kids); });
         scan(CV.root);
@@ -1218,18 +1104,25 @@
     const el = document.getElementById('cv-saved');
     if (el) { el.setAttribute('data-saved', ''); clearTimeout(cvSave.t); cvSave.t = setTimeout(() => el.removeAttribute('data-saved'), 900); }
   }
-  function cvPushUndo() { if (!CV) return; cvUndo.push({ root: JSON.stringify(CV.root), sel: cvSel }); if (cvUndo.length > 40) cvUndo.shift(); cvUpdateUndo(); }
+  function cvPushUndo() { if (!CV) return; cvUndo.push({ root: JSON.stringify(CV.root), sel: cvSel, theme: CV.theme, contrast: CV.contrast, density: CV.density, prompt: CV.prompt, intent: CV.intent }); if (cvUndo.length > 40) cvUndo.shift(); cvUpdateUndo(); }
   function cvUpdateUndo() { const b = document.getElementById('cv-undo'); if (b) b.disabled = !cvUndo.length; }
-  function cvUndoLast() { if (!CV || !cvUndo.length) return; const s = cvUndo.pop(); try { CV.root = JSON.parse(s.root); } catch (e) { return; } cvSel = s.sel; cvRender(); cvUpdateUndo(); }
+  function cvUndoLast() {
+    if (!CV || !cvUndo.length) return;
+    const s = cvUndo.pop();
+    try { CV.root = JSON.parse(s.root); } catch (e) { return; }
+    cvSel = s.sel; CV.theme = s.theme; CV.contrast = s.contrast; CV.density = s.density; CV.prompt = s.prompt; CV.intent = s.intent;
+    const ta = document.getElementById('cv-prompt'); if (ta) ta.value = CV.prompt;
+    cvRender(); cvUpdateUndo();
+  }
 
-  // ---- clean markup at ingest: examples carry preview-only styles and docs scaffolding, never exported
+  // ---- clean markup at ingest and unique ids per block
   function cvClean(root) {
     root.querySelectorAll('script, style, link, meta').forEach((n) => n.remove());
     const walk = (parent) => {
       for (const el of [...parent.children]) {
         for (const attr of [...el.attributes]) {
           const n = attr.name.toLowerCase();
-          if (n === 'style' || n.startsWith('data-ds')) el.removeAttribute(attr.name);
+          if (n === 'style' || n.startsWith('data-ds') || n.startsWith('on')) el.removeAttribute(attr.name);
         }
         if (el.hasAttribute('class')) {
           const kept = el.getAttribute('class').split(/\s+/).filter((c) => c && !c.startsWith('ds-'));
@@ -1246,31 +1139,48 @@
     cvClean(tpl.content);
     return tpl.innerHTML.trim();
   }
-
-  // ---- template seeding: parse example markup into editable blocks; layout containers recurse
+  function cvUniqueIds(html, suffix) {
+    if (!suffix) return html;
+    const ids = [...new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))];
+    if (!ids.length) return html;
+    let out = html;
+    for (const id of ids) {
+      const nid = id + '-' + suffix;
+      out = out.split('id="' + id + '"').join('id="' + nid + '"');
+      out = out.split('for="' + id + '"').join('for="' + nid + '"');
+      for (const a of ['aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage']) {
+        out = out.replace(new RegExp(a + '="([^"]*)"', 'g'), (m, v) => `${a}="${v.split(/\s+/).map((t) => (t === id ? nid : t)).join(' ')}"`);
+      }
+    }
+    return out;
+  }
+  function cvBlock(html, spec, label) {
+    const id = cvNewId();
+    const clean = cvUniqueIds(cvCleanHtml(html), id);
+    return { id, k: 'html', spec: spec || undefined, label: label || (spec ? title(spec) : 'Block'), html: clean };
+  }
+  function cvLay(type, kids, attrs) {
+    return { id: cvNewId(), k: 'layout', type, tag: CV_LAYOUT[type].tag, attrs: Object.assign({}, CV_LAYOUT[type].def, attrs || {}), kids: kids || [] };
+  }
+  function cvSpecBlock(name, idx) {
+    const sp = cvSpecByName(name);
+    if (!sp || !sp.examples || !sp.examples.length) return null;
+    return cvBlock((sp.examples[idx || 0] || sp.examples[0]).html, name, title(name));
+  }
   function cvLayoutType(el) {
     if (!el.classList) return null;
     for (const type of Object.keys(CV_LAYOUT)) if (el.classList.contains(CV_LAYOUT[type].cls)) return type;
     return null;
   }
-  function cvBlockLabel(el) {
-    const cl = el.getAttribute('class') || '';
-    const a = cl.split(/\s+/).find((c) => c.startsWith('atlas-'));
-    if (a) { const t = a.replace(/^atlas-/, '').replace(/__.*$/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
-    const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
-    return txt ? el.tagName.toLowerCase() + ' · ' + txt.slice(0, 22) : el.tagName.toLowerCase();
-  }
   function cvAttrsFrom(el, type) {
     const out = {};
     for (const a of Object.keys(CV_LAYOUT[type].attrs)) if (el.hasAttribute(a)) out[a] = el.getAttribute(a);
-    for (const a of ['lang', 'dir']) if (el.hasAttribute(a)) out[a] = el.getAttribute(a);
     return out;
   }
   function cvParseEl(el) {
     const type = cvLayoutType(el);
-    if (!type) { const sp = cvInferSpec(el); return { id: cvNewId(), k: 'html', label: cvBlockLabel(el), spec: sp ? sp.name : undefined, html: el.outerHTML }; }
-    const kids = [...el.children].map(cvParseEl);
-    return { id: cvNewId(), k: 'layout', type, tag: el.tagName.toLowerCase(), attrs: cvAttrsFrom(el, type), kids };
+    if (!type) return cvBlock(el.outerHTML, undefined, 'Block');
+    return cvLay(type, [...el.children].map(cvParseEl), cvAttrsFrom(el, type));
   }
   function cvParseHtml(html) {
     const tpl = document.createElement('template'); tpl.innerHTML = html;
@@ -1278,115 +1188,207 @@
     return [...tpl.content.children].map(cvParseEl);
   }
 
-  // ---- palette (beginner first: starter cards, Basics, Layout, then every component group)
-  function cvPaletteItem(it) {
-    const tech = it.tech && it.tech !== it.plain ? `<span class="ds-cv-pal-tech">${esc(it.tech)}</span>` : '';
-    const title = it.tech && it.tech !== it.plain ? `${it.plain} (${it.tech}): ${it.hint}` : `${it.plain}: ${it.hint}`;
-    return `<button type="button" class="ds-cv-pal-item" data-pal="${esc(it.key)}" data-label="${esc(it.plain)}" title="${esc(title)}"><span class="ds-cv-pal-name">${esc(it.plain)}</span>${tech}<span class="ds-cv-pal-sub">${esc(it.hint)}</span></button>`;
+  // ---- deterministic prompt composer: prompt -> layout intent -> Atlas blocks
+  function cvTitleCase(s) { return String(s || '').trim().replace(/\b\w/g, (c) => c.toUpperCase()); }
+  function cvParseIntent(raw) {
+    const text = String(raw || '').trim();
+    const p = text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+    const nums = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+    const numOf = (m) => (m ? (nums[m] || parseInt(m, 10)) : 0);
+    const theme = /\b(dark|night)\b/.test(p) ? 'dark' : 'light';
+    const contrast = /(high[ -]?contrast|\baaa\b)/.test(p) ? 'high' : 'standard';
+    const density = /\b(compact|dense)\b/.test(p) ? 'compact' : /\b(spacious|airy)\b/.test(p) ? 'spacious' : 'comfortable';
+    const gap = /\b(roomy|spacious|airy)\b/.test(p) ? '8' : /\b(compact|tight|dense)\b/.test(p) ? '3' : '6';
+    let type = 'page';
+    if (/\blog[ -]?in\b|\bsign[ -]?in\b/.test(p)) type = 'login';
+    else if (/\bsign[ -]?up\b|\bregister\b|\bcreate account\b/.test(p)) type = 'signup';
+    else if (/\bdashboard\b|\banalytics\b|\breport\b/.test(p)) type = 'dashboard';
+    else if (/\bcontact\b/.test(p)) type = 'contact';
+    else if (/\bsettings?\b|\bpreferences\b|\baccount\b/.test(p)) type = 'settings';
+    else if (/\bpricing\b|\bplans?\b/.test(p)) type = 'pricing';
+    else if (/\blanding\b|\bhomepage\b|\bmarketing\b/.test(p)) type = 'landing';
+    else if (/\bform\b|\bfeedback\b|\bsurvey\b/.test(p)) type = 'form';
+    else if (/\bempty\b|\bblank\b/.test(p)) type = 'empty';
+    else if (/\bprofile\b/.test(p)) type = 'settings';
+    else if (/\bhero\b/.test(p)) type = 'landing';
+    const defaults = { login: 'Sign in', signup: 'Create your account', dashboard: 'Dashboard', contact: 'Contact us', settings: 'Settings', pricing: 'Pricing', landing: 'Build something great', form: 'Tell us what you need', page: 'Your page', empty: '' };
+    const quoted = text.match(/["\u201c]([^"\u201d]{1,60})["\u201d]/);
+    const named = text.match(/\b(?:called|titled|named)\s+([A-Za-z0-9][A-Za-z0-9 &'-]{1,48}?)(?=\s+(?:with|for|in|on|using|and)\b|[,.;]|$)/i);
+    let titleText = quoted ? quoted[1].trim() : named ? named[1].trim() : '';
+    if (titleText && type === 'landing') titleText = titleText;
+    const forMatch = text.match(/\bfor\s+([A-Z][A-Za-z0-9 &'-]{1,40}?)(?=\s+(?:with|in|using|and)\b|[,.;]|$)/);
+    const subject = forMatch ? forMatch[1].trim() : '';
+    const fl = text.toLowerCase();
+    const wanted = [];
+    for (const f of Object.keys(CV_PLAIN_FIELDS)) if (new RegExp('\\b' + f + '\\b').test(fl)) wanted.push(f);
+    if (type === 'login' && !wanted.includes('email')) wanted.unshift('email');
+    if (type === 'login' && !wanted.includes('password')) wanted.push('password');
+    if (type === 'signup') { if (!wanted.includes('name')) wanted.unshift('name'); if (!wanted.includes('email')) wanted.push('email'); if (!wanted.includes('password')) wanted.push('password'); }
+    const statM = p.match(/\b(\d+|one|two|three|four|five|six)\s+(?:stats?|kpis?|metrics?)\b/);
+    const stats = statM ? Math.max(1, Math.min(6, numOf(statM[1]))) : 3;
+    const colM = p.match(/\b(\d+|one|two|three|four|five|six)\s+columns?\b/);
+    const cols = colM ? Math.min(4, Math.max(1, numOf(colM[1]))) : 3;
+    let tone = '';
+    if (/\b(warning|warn)\b/.test(p)) tone = 'warning';
+    else if (/\b(error|danger|failed|declined)\b/.test(p)) tone = 'danger';
+    else if (/\b(success|saved|done|confirm)/.test(p)) tone = 'success';
+    else if (/\b(alert|notice|info|banner)\b/.test(p)) tone = 'info';
+    const wantsAlert = !!tone || /\b(alert|banner|notice|error)\b/.test(p);
+    let template = null;
+    const tm = p.match(/\btemplate[-\s]([a-z0-9-]+)/);
+    if (tm) { template = tm[1]; if (!template.startsWith('template-')) template = 'template-' + template; }
+    else for (const s of S) if (s.type === 'template' && new RegExp('\\b' + s.name.replace(/-/g, '[ -]') + '\\b').test(p)) { template = s.name; break; }
+    const wantsChart = /\bchart\b|\bgraph\b/.test(p);
+    const wantsTable = /\btable\b/.test(p);
+    return { type, theme, contrast, density, gap, titleText, subject, fields: wanted, stats, cols, tone, wantsAlert, template, wantsChart, wantsTable };
   }
-  function cvPaletteHtml(q) {
-    q = (q || '').trim().toLowerCase();
-    const match = (it) => !q || it.plain.toLowerCase().includes(q) || (it.tech || '').toLowerCase().includes(q) || it.hint.toLowerCase().includes(q) || it.key.toLowerCase().includes(q);
-    const basics = CV_BASIC_KEYS.map((key) => {
-      if (key.startsWith('basic:')) { const b = CV_BASICS[key.slice(6)]; return b ? { key, plain: b.plain, tech: b.tech, hint: b.hint } : null; }
-      const name = key.slice(5); const sp = cvSpecByName(name);
-      return { key, plain: cvPlainOfSpec(name), tech: title(name), hint: sp ? cvHintOfSpec(name, sp) : '' };
-    }).filter(Boolean);
-    const layout = Object.entries(CV_LAYOUT).map(([t, L]) => ({ key: 'layout:' + t, plain: CV_PLAIN_LAYOUT[t] || L.label, tech: L.label, hint: L.desc }));
-    const basicsSpecs = new Set(CV_BASIC_KEYS.filter((k) => k.startsWith('spec:')).map((k) => k.slice(5)));
-    const groups = [{ label: 'Basics', items: basics }, { label: 'Layout', items: layout }];
-    for (const [g, glabel] of D.groups) {
-      const items = S.filter((s) => s.group === g && s.type === 'component' && !basicsSpecs.has(s.name)).map((s) => ({ key: 'spec:' + s.name, plain: cvPlainOfSpec(s.name), tech: title(s.name), hint: cvHintOfSpec(s.name, s) }));
-      if (items.length) groups.push({ label: glabel, items });
+  function cvFieldBlock(kind, labelText) {
+    const id = 'cv-' + kind + '-' + CV.seq + '-' + Math.floor(Math.random() * 1e4);
+    const lab = labelText || CV_PLAIN_FIELDS[kind] || cvTitleCase(kind);
+    const name = kind.replace(/[^a-z0-9]/g, '') || 'field';
+    if (kind === 'message' || kind === 'notes') {
+      return cvBlock(`<div class="atlas-field"><label class="atlas-field__label" for="${id}">${lab}</label><textarea class="atlas-textarea" id="${id}" name="${name}" rows="4"></textarea></div>`, 'textarea', 'Text area');
     }
-    const parts = ['<p class="ds-cv-pal-hint">Click a block to add it to the page, or drag it where you want it.</p>'];
-    if (!q) {
-      const starters = CV_STARTERS.map((st) => `<button type="button" class="ds-cv-starter" data-starter="${esc(st.id)}" title="${esc(st.hint)}"><span class="ds-cv-starter-art" aria-hidden="true">${st.art}</span><span class="ds-cv-starter-name">${esc(st.name)}</span><span class="ds-cv-starter-sub">${esc(st.hint)}</span></button>`).join('');
-      parts.push(`<section class="ds-cv-pal-group" aria-label="Start a page"><h2 class="atlas-type-overline ds-cv-pal-h">Start a page</h2><div class="ds-cv-starters">${starters}</div></section>`);
+    if (kind === 'password') {
+      return cvBlock(`<div class="atlas-field"><label class="atlas-field__label" for="${id}">${lab}</label><div class="atlas-password-field"><input class="atlas-password-field__input" id="${id}" name="password" type="password" autocomplete="current-password"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></button></div></div>`, 'password-field', 'Password field');
     }
-    let shown = 0;
-    for (const g of groups) {
-      const items = g.items.filter(match);
-      if (!items.length) continue;
-      shown += items.length;
-      parts.push(`<section class="ds-cv-pal-group" aria-label="${esc(g.label)}"><h2 class="atlas-type-overline ds-cv-pal-h">${esc(g.label)}</h2><div class="ds-cv-pal-grid">${items.map(cvPaletteItem).join('')}</div></section>`);
+    if (kind === 'topic' || kind === 'select') {
+      return cvBlock(`<div class="atlas-field"><label class="atlas-field__label" for="${id}">Topic</label><div class="atlas-select-wrap"><select class="atlas-select" id="${id}" name="topic"><option value="">Choose a topic</option><option>General question</option><option>Support</option><option>Feedback</option></select></div></div>`, 'select', 'Dropdown');
     }
-    const count = document.getElementById('cv-pal-count');
-    if (count) count.textContent = String(shown + (q ? 0 : CV_STARTERS.length));
-    return parts.join('') + (shown ? '' : '<p class="atlas-type-body-sm atlas-color-secondary ds-cv-pal-empty">No block matches that name. Try a simpler word like button, card or form.</p>');
+    const map = { email: ['email', 'email'], phone: ['tel', 'tel'], date: ['date', ''], website: ['url', 'url'], name: ['text', 'name'], company: ['text', 'organization'], subject: ['text', ''], role: ['text', ''], address: ['text', 'street-address'], budget: ['number', ''], notes: ['text', ''], message: ['text', ''] };
+    const [inputType, auto] = map[kind] || ['text', ''];
+    const autoAttr = auto ? ` autocomplete="${auto}"` : '';
+    return cvBlock(`<div class="atlas-field"><label class="atlas-field__label" for="${id}">${lab}</label><input class="atlas-text-field" id="${id}" name="${name}" type="${inputType}"${autoAttr}></div>`, 'text-field', 'Text box');
   }
-  function cvRenderPalette(q) { const el = document.getElementById('cv-palette'); if (el) el.innerHTML = cvPaletteHtml(q); }
-  function cvBlockFromPal(key) {
-    if (key.startsWith('basic:')) {
-      const b = CV_BASICS[key.slice(6)]; if (!b) return null;
-      return { id: cvNewId(), k: 'html', label: b.tech, plain: b.plain, hint: b.hint, html: cvCleanHtml(b.html) };
+  function cvHeading(text, level) { return cvBlock(`<h${level || 1} class="atlas-type-h${level === 2 ? '3' : '2'}">${esc(text)}</h${level || 1}>`, undefined, 'Heading'); }
+  function cvPara(text) { return cvBlock(`<p class="atlas-type-body">${esc(text)}</p>`, undefined, 'Text'); }
+  function cvStatBlock(label, display, value) {
+    return cvBlock(`<dl class="atlas-stat"><dt class="atlas-stat__label">${esc(label)}</dt><dd class="atlas-stat__value" data-value="${esc(value || '')}"><bdi>${esc(display)}</bdi></dd></dl>`, 'stat', 'Statistic');
+  }
+  function cvAlertBlock(tone, titleText, bodyText) {
+    const icon = tone === 'danger'
+      ? '<circle cx="10" cy="10" r="8"/><path d="m7.5 7.5 5 5m0-5-5 5"/>'
+      : tone === 'success'
+        ? '<path d="M4 10.5 8 14l8-8"/>'
+        : tone === 'info'
+          ? '<circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.5v.01"/>'
+          : '<path d="M10 3 18 17H2z"/><path d="M10 8v4M10 14.5v.01"/>';
+    return cvBlock(`<div class="atlas-alert" data-tone="${tone}"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><div class="atlas-alert__body"><p class="atlas-alert__title">${esc(titleText)}</p><p class="atlas-alert__text">${esc(bodyText)}</p></div></div>`, 'alert', 'Alert');
+  }
+  function cvComposeBlocks(it) {
+    const gap = it.gap;
+    const out = [];
+    if (it.template) {
+      const sp = S.find((x) => x.type === 'template' && x.name === it.template);
+      if (sp && sp.examples && sp.examples.length) {
+        const blocks = cvParseHtml(sp.examples[0].html);
+        return { blocks, summary: `Template ${title(sp.name)}: ${sp.examples[0].title || 'example 1'}`, template: true };
+      }
     }
-    if (key.startsWith('layout:')) {
-      const type = key.slice(7); const L = CV_LAYOUT[type]; if (!L) return null;
-      return { id: cvNewId(), k: 'layout', type, tag: L.tag, attrs: { ...L.def }, kids: [] };
+    const pageTitle = it.titleText || ({ login: 'Sign in', signup: 'Create your account', dashboard: 'Dashboard', contact: 'Contact us', settings: 'Settings', pricing: 'Pricing', landing: 'Build something great', form: 'Tell us what you need', page: 'Your page', empty: '' }[it.type]);
+    if (it.type === 'empty') return { blocks: [cvLay('stack', [], { 'data-gap': gap })], summary: 'Empty page' };
+    if (it.type === 'login' || it.type === 'signup') {
+      const kids = [cvHeading(pageTitle, 1), cvPara(it.type === 'login' ? `Welcome back${it.subject ? ' to ' + it.subject : ''}. Enter your details to continue.` : `Create an account${it.subject ? ' for ' + it.subject : ''} to get started.`)];
+      for (const f of it.fields) kids.push(cvFieldBlock(f));
+      kids.push(cvLay('cluster', [
+        cvBlock(`<button type="button" class="atlas-button" data-variant="primary">${it.type === 'login' ? 'Sign in' : 'Create account'}</button>`, 'button', 'Button'),
+        cvBlock(it.type === 'login' ? '<a class="atlas-link" href="#forgot">Forgot password?</a>' : '<a class="atlas-link" href="#signin">Already have an account?</a>', 'link', 'Link'),
+      ], { 'data-gap': '3' }));
+      out.push(cvLay('stack', kids, { 'data-gap': gap }));
+      return { blocks: out, summary: `${it.type === 'login' ? 'Login' : 'Sign-up'} page · ${it.fields.join(', ')}` };
     }
-    const name = key.slice(5); const sp = S.find((x) => x.name === name);
-    if (!sp || !sp.examples || !sp.examples.length) return null;
-    return { id: cvNewId(), k: 'html', spec: name, label: cvSpecTitle(name), html: cvCleanHtml(sp.examples[0].html) };
+    if (it.type === 'dashboard') {
+      const kids = [cvHeading(pageTitle, 1), cvPara(`Here is what is happening${it.subject ? ' at ' + it.subject : ''} today.`)];
+      const gridKids = [];
+      const labels = ['Total balance', 'Monthly spend', 'Pending tasks', 'Active users', 'Open tickets', 'Conversion rate'];
+      const values = ['48,200', '12,400', '7', '1,284', '18', '4.2%'];
+      for (let i = 0; i < it.stats; i += 1) gridKids.push(cvStatBlock(labels[i], values[i], values[i].replace(/[^0-9.]/g, '')));
+      kids.push(cvLay('grid', gridKids, { 'data-cols': String(Math.min(4, it.stats === 3 ? 3 : it.stats === 2 ? 2 : Math.min(4, it.stats))) || '3', 'data-gap': '4' }));
+      if (it.wantsChart) { const chart = cvSpecBlock('chart-frame', 0); if (chart) kids.push(chart); }
+      if (it.wantsTable) { const tbl = cvSpecBlock('table', 0); if (tbl) kids.push(tbl); }
+      kids.push(cvHeading('Recent activity', 2));
+      const list = cvSpecBlock('list', 0); if (list) kids.push(list);
+      if (it.wantsAlert) { kids.unshift(cvAlertBlock(it.tone || 'info', 'Notice', 'This dashboard is a composed Atlas preview.')); }
+      out.push(cvLay('stack', kids, { 'data-gap': gap }));
+      return { blocks: out, summary: `Dashboard · ${it.stats} stats · ${it.wantsTable ? 'table ' : ''}${it.wantsChart ? 'chart ' : ''}list` };
+    }
+    if (it.type === 'contact' || it.type === 'form') {
+      const kids = [cvHeading(pageTitle, 1), cvPara(it.type === 'contact' ? `Send a message${it.subject ? ' to ' + it.subject : ''} and we will get back to you.` : 'Fill in the fields below and send your response.')];
+      if (it.wantsAlert) kids.push(cvAlertBlock(it.tone || 'info', it.tone === 'danger' ? 'Something went wrong' : 'Please check this notice', 'The composed form keeps the message visible with text and icon, never colour alone.'));
+      const fields = it.fields.length ? [...it.fields] : ['name', 'email', 'message'];
+      if (it.type === 'contact' && !fields.includes('message')) fields.push('message');
+      if (it.type === 'contact' && !fields.includes('email')) fields.splice(1, 0, 'email');
+      const seen = new Set();
+      for (const f of fields) { if (seen.has(f)) continue; seen.add(f); kids.push(cvFieldBlock(f)); if (it.type === 'contact' && f === 'email' && !seen.has('topic')) { seen.add('topic'); kids.push(cvFieldBlock('topic')); } }
+      if (it.wantsAlert && it.tone === 'warning') kids.push(cvAlertBlock('warning', 'Before you send', 'Check the details above; required fields are marked by their labels.'));
+      kids.push(cvLay('cluster', [
+        cvBlock(`<button type="button" class="atlas-button" data-variant="primary">${it.type === 'contact' ? 'Send message' : 'Submit'}</button>`, 'button', 'Button'),
+        cvBlock(`<button type="button" class="atlas-button" data-variant="secondary">Cancel</button>`, 'button', 'Button'),
+      ], { 'data-gap': '3' }));
+      out.push(cvLay('stack', kids, { 'data-gap': gap }));
+      return { blocks: out, summary: `${it.type === 'contact' ? 'Contact' : 'Form'} · fields ${[...seen].join(', ')}` };
+    }
+    if (it.type === 'settings') {
+      const sw = (label, name, on) => `<label class="atlas-switch"><input class="atlas-switch__input" type="checkbox" role="switch" name="${name}"${on ? ' checked' : ''}><span class="atlas-switch__label">${label}</span></label>`;
+      const account = `<article class="atlas-card" data-variant="outlined"><div class="atlas-card__header"><h2 class="atlas-card__title">Account</h2></div><div class="atlas-card__body">${sw('Email notifications', 'notify-email', true)}${sw('Product updates', 'notify-product', false)}</div></article>`;
+      const prefs = `<article class="atlas-card" data-variant="outlined"><div class="atlas-card__header"><h2 class="atlas-card__title">Appearance</h2></div><div class="atlas-card__body">${sw('Compact density', 'density-compact', false)}${sw('Reduce motion', 'reduce-motion', false)}</div></article>`;
+      const kids = [cvHeading(pageTitle, 1), cvPara('Choose how the account behaves and how the interface looks.')];
+      if (it.fields.length) { for (const f of it.fields) if (f !== 'password') kids.push(cvFieldBlock(f)); }
+      kids.push(cvLay('grid', [cvBlock(account, 'card', 'Card'), cvBlock(prefs, 'card', 'Card')], { 'data-cols': '2', 'data-gap': '4' }));
+      kids.push(cvLay('cluster', [cvBlock('<button type="button" class="atlas-button" data-variant="primary">Save settings</button>', 'button', 'Button')], { 'data-gap': '3' }));
+      out.push(cvLay('stack', kids, { 'data-gap': gap }));
+      return { blocks: out, summary: 'Settings · account and appearance cards with switches' };
+    }
+    if (it.type === 'pricing') {
+      const plans = [['Starter', 'For personal projects and first prototypes.', '$0'], ['Team', 'For growing teams shipping every week.', '$24'], ['Enterprise', 'For organisations with governance needs.', 'Custom']];
+      const cards = plans.map(([name, desc, price]) => cvBlock(`<article class="atlas-card" data-variant="${name === 'Team' ? 'raised' : 'outlined'}"><div class="atlas-card__header"><h2 class="atlas-card__title">${name}</h2></div><div class="atlas-card__body"><p class="atlas-type-h3">${price}</p><p class="atlas-type-body">${desc}</p></div><div class="atlas-card__footer"><button type="button" class="atlas-button" data-variant="${name === 'Team' ? 'primary' : 'secondary'}">Choose ${name}</button></div></article>`, 'card', 'Card'));
+      out.push(cvLay('stack', [cvHeading(pageTitle, 1), cvPara('Simple plans that grow with the work.'), cvLay('grid', cards, { 'data-cols': String(Math.min(4, it.cols || 3)), 'data-gap': '4' })], { 'data-gap': gap }));
+      return { blocks: out, summary: 'Pricing page · three plan cards' };
+    }
+    if (it.type === 'landing') {
+      const hero = cvSpecBlock('hero', 0);
+      const featureCards = [1, 2, 3].map((n) => cvBlock(`<article class="atlas-card" data-variant="outlined"><div class="atlas-card__header"><h2 class="atlas-card__title">Feature ${n}</h2></div><div class="atlas-card__body"><p class="atlas-type-body">A short description of what this part of the product does.</p></div></article>`, 'card', 'Card'));
+      const kids = [];
+      if (hero) kids.push(hero); else kids.push(cvHeading(pageTitle, 1), cvPara('A clear opening statement for the page.'));
+      kids.push(cvHeading('What you get', 2));
+      kids.push(cvLay('grid', featureCards, { 'data-cols': String(Math.min(3, it.cols || 3)), 'data-gap': '4' }));
+      if (it.wantsAlert) kids.push(cvAlertBlock(it.tone || 'info', 'Notice', 'A short message for visitors.'));
+      out.push(cvLay('stack', kids, { 'data-gap': gap }));
+      return { blocks: out, summary: 'Landing page · hero and feature cards' };
+    }
+    // Generic page fallback: always Atlas markup, fields and components where asked.
+    const kids = [cvHeading(pageTitle, 1), cvPara(it.subject ? `A page prepared for ${it.subject} using Atlas tokens and components.` : 'A page built from Atlas components, primitives and tokens.')];
+    if (it.wantsAlert) kids.push(cvAlertBlock(it.tone || 'info', it.tone === 'danger' ? 'Something needs attention' : 'Notice', 'The message uses an Atlas status tone and always pairs icon with text.'));
+    if (it.fields.length) { for (const f of it.fields) kids.push(cvFieldBlock(f)); }
+    if (it.wantsTable) { const tbl = cvSpecBlock('table', 0); if (tbl) kids.push(tbl); }
+    if (it.wantsChart) { const chart = cvSpecBlock('chart-frame', 0); if (chart) kids.push(chart); }
+    if (/\blist\b/.test(it.type + ' ' + (it.titleText || '')) || it.wantsTable) { const list = cvSpecBlock('list', 0); if (list) kids.push(list); }
+    kids.push(cvLay('cluster', [
+      cvBlock('<button type="button" class="atlas-button" data-variant="primary">Get started</button>', 'button', 'Button'),
+      cvBlock('<button type="button" class="atlas-button" data-variant="secondary">Learn more</button>', 'button', 'Button'),
+    ], { 'data-gap': '3' }));
+    out.push(cvLay('stack', kids, { 'data-gap': gap }));
+    return { blocks: out, summary: 'Generic page · heading, text, actions' };
+  }
+  function cvCompose(raw) {
+    if (!CV) return;
+    const text = String(raw == null ? '' : raw).trim();
+    if (!text) {
+      const st = document.getElementById('cv-intent');
+      if (st) { st.setAttribute('data-state', 'error'); st.textContent = 'Type what you want to build, for example: Login page with email and password, dark, roomy.'; }
+      return;
+    }
+    const it = cvParseIntent(text);
+    const res = cvComposeBlocks(it);
+    if (!res || !res.blocks.length) return;
+    cvPushUndo();
+    CV.root = res.blocks; CV.prompt = text; CV.intent = res.summary;
+    CV.theme = it.theme; CV.contrast = it.contrast; CV.density = it.density;
+    cvSel = null;
+    cvRender();
   }
 
-  // ---- tree helpers
-  function cvFind(id, list = CV.root, parent = null) {
-    for (let i = 0; i < list.length; i += 1) {
-      const b = list[i];
-      if (b.id === id) return { block: b, list, index: i, parent };
-      if (b.k === 'layout') { const hit = cvFind(id, b.kids, b); if (hit) return hit; }
-    }
-    return null;
-  }
-  function cvContains(block, id) { if (block.id === id) return true; return block.k === 'layout' && block.kids.some((k) => cvContains(k, id)); }
-  function cvClone(b) {
-    const c = JSON.parse(JSON.stringify(b));
-    const re = (x) => { x.id = cvNewId(); if (x.kids) x.kids.forEach(re); };
-    re(c);
-    return c;
-  }
-  function cvBlockLabelOf(b) { return b.k === 'layout' ? CV_LAYOUT[b.type].label : (b.label || 'Block'); }
-  function cvSpecOfBlock(b) {
-    if (!b || b.k !== 'html') return null;
-    if (b.spec) { const sp = cvSpecByName(b.spec); if (sp) return sp; }
-    const info = cvRootInfo(b);
-    return info.spec || null;
-  }
-  function cvPlainOfSpec(name) { const p = CV_PLAIN[name]; return p ? p[0] : title(name); }
-  function cvHintOfSpec(name, spec) {
-    const p = CV_PLAIN[name];
-    if (p && p[1]) return p[1];
-    const d = spec && spec.description ? String(spec.description).replace(/\s+/g, ' ').trim() : '';
-    if (!d) return '';
-    return d.length > 88 ? d.slice(0, 88).replace(/\s+\S*$/, '') + '…' : d;
-  }
-  function cvPlainLabelOf(b) {
-    if (!b) return 'Block';
-    if (b.k === 'layout') return CV_PLAIN_LAYOUT[b.type] || CV_LAYOUT[b.type].label;
-    if (b.plain) return b.plain;
-    const sp = cvSpecOfBlock(b);
-    return sp ? cvPlainOfSpec(sp.name) : (b.label || 'Block');
-  }
-  function cvHintOf(b) {
-    if (!b) return '';
-    if (b.k === 'layout') return CV_LAYOUT[b.type].desc;
-    if (b.hint) return b.hint;
-    const sp = cvSpecOfBlock(b);
-    if (sp) return cvHintOfSpec(sp.name, sp);
-    if (b.spec) return cvHintOfSpec(b.spec, null);
-    return '';
-  }
-  function cvCountBlocks(list) { let n = 0; for (const b of list) { n += 1; if (b.k === 'layout') n += cvCountBlocks(b.kids); } return n; }
-
-  // ---- zoom: the frame keeps its logical device width; a transform scales the whole stage, and
-  // drag hit-testing reads client rects so it still lands correctly at any scale.
-  function cvScaleNow() {
-    const f = document.getElementById('cv-frame');
-    if (!f) return 1;
-    const w = f.offsetWidth;
-    return w ? (f.getBoundingClientRect().width / w) || 1 : 1;
-  }
+  // ---- zoom and stage rendering
   function cvScaleCalc() {
     const d = CV_DEVICE[CV.device] || CV_DEVICE.desktop;
     if (!CV || CV.zoom !== 'fit') return Math.min(2, Math.max(0.25, Number(CV.zoom) || 1));
@@ -1415,8 +1417,7 @@
     let next;
     if (dir > 0) next = CV_ZOOMS.find((z) => z > s + 0.001) || CV_ZOOMS[CV_ZOOMS.length - 1];
     else { const lower = CV_ZOOMS.filter((z) => z < s - 0.001); next = lower.length ? lower[lower.length - 1] : CV_ZOOMS[0]; }
-    CV.zoom = next;
-    cvApplyZoom(); cvSave();
+    CV.zoom = next; cvApplyZoom(); cvSave();
   }
   function cvZoomReset() { if (!CV) return; CV.zoom = 1; cvApplyZoom(); cvSave(); }
   function cvZoomFit() { if (!CV) return; CV.zoom = 'fit'; cvApplyZoom(); cvSave(); }
@@ -1427,11 +1428,8 @@
     const pal = document.getElementById('cv-pal-btn'), insp = document.getElementById('cv-insp-btn');
     if (pal) pal.setAttribute('aria-expanded', cvPanel === 'palette' ? 'true' : 'false');
     if (insp) insp.setAttribute('aria-expanded', cvPanel === 'side' ? 'true' : 'false');
-    cvApplyZoom();
-    requestAnimationFrame(cvApplyZoom);
+    cvApplyZoom(); requestAnimationFrame(cvApplyZoom);
   }
-
-  // ---- stage rendering
   function cvApplyAttrs(el, b) {
     const L = CV_LAYOUT[b.type] || {};
     const allowed = new Set([...Object.keys(L.attrs || {}), 'lang', 'dir']);
@@ -1446,7 +1444,7 @@
       el.setAttribute('data-cv-id', b.id);
       el.setAttribute('data-cv-container', b.id);
       for (const kid of b.kids) for (const n of cvRenderBlock(kid)) el.appendChild(n);
-      if (!b.kids.length) { const ph = document.createElement('span'); ph.className = 'ds-cv-drop'; ph.textContent = 'Drop a block here'; el.appendChild(ph); }
+      if (!b.kids.length) { const ph = document.createElement('span'); ph.className = 'ds-cv-drop'; ph.textContent = 'Empty container: compose a page or add blocks from the prompt.'; el.appendChild(ph); }
       return [el];
     }
     const tpl = document.createElement('template'); tpl.innerHTML = b.html;
@@ -1462,23 +1460,33 @@
       el.setAttribute('data-cv-id', b.id);
       el.setAttribute('data-cv-part', String(i));
     }
-    if (els.length) return els;
-    return [...tpl.content.childNodes];
+    return els.length ? els : [...tpl.content.childNodes];
   }
+  function cvFind(id, list = CV.root, parent = null) {
+    for (let i = 0; i < list.length; i += 1) {
+      const b = list[i];
+      if (b.id === id) return { block: b, list, index: i, parent };
+      if (b.k === 'layout') { const hit = cvFind(id, b.kids, b); if (hit) return hit; }
+    }
+    return null;
+  }
+  function cvCountBlocks(list) { let n = 0; for (const b of list) { n += 1; if (b.k === 'layout') n += cvCountBlocks(b.kids); } return n; }
   function cvRender() {
     const blocks = document.getElementById('cv-blocks'); if (!blocks) return;
-    cvMenuClose();
     if (cvSel && !cvFind(cvSel)) cvSel = null;
     const frag = document.createDocumentFragment();
     for (const b of CV.root) for (const n of cvRenderBlock(b)) frag.appendChild(n);
-    if (!CV.root.length) { const ph = document.createElement('p'); ph.className = 'ds-cv-drop'; ph.textContent = 'This page is empty. Pick a starter page or add a block from the palette.'; frag.appendChild(ph); }
+    if (!CV.root.length) { const ph = document.createElement('p'); ph.className = 'ds-cv-drop'; ph.textContent = 'Describe the page in the prompt panel and press Compose page. The builder works offline with no model: the prompt is parsed into a layout intent and Atlas blocks.'; frag.appendChild(ph); }
     blocks.replaceChildren(frag);
+    blocks.setAttribute('data-theme', CV.theme);
+    if (CV.contrast === 'high') blocks.setAttribute('data-contrast', 'high'); else blocks.removeAttribute('data-contrast');
     if (window.Atlas && Atlas.init) Atlas.init(blocks);
     cvApplySel();
     cvRenderTree();
     cvRenderInspector();
     cvRenderDevice();
     cvUpdateCode();
+    cvUpdateIntent();
     cvSave();
     cvUpdateUndo();
     const bc = document.getElementById('cv-blockcount');
@@ -1495,69 +1503,63 @@
     frame.setAttribute('data-device', CV.device);
     const lab = document.getElementById('cv-device-label'); if (lab) lab.textContent = d.label + ' · ' + d.width + 'px';
     const flab = document.getElementById('cv-frame-size'); if (flab) flab.textContent = d.label + ' · ' + d.width + 'px';
-    document.querySelectorAll('#cv-app [data-device-btn]').forEach((b) => {
-      const on = b.getAttribute('data-device-btn') === CV.device;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    cvRenderGrid();
-    cvApplyZoom();
+    document.querySelectorAll('#cv-app [data-device-btn]').forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-device-btn') === CV.device ? 'true' : 'false'));
+    cvRenderGrid(); cvApplyZoom();
   }
   function cvRenderGrid() {
     const grid = document.getElementById('cv-grid'); if (!grid || !CV) return;
     const g = CV_GRID[CV.device] || CV_GRID.desktop;
     grid.hidden = !CV.grid;
     grid.setAttribute('data-cols', String(g.cols));
-    grid.setAttribute('data-gap', '16');
-    grid.setAttribute('data-margin', String(g.margin));
+    grid.setAttribute('data-gap', '4');
+    grid.setAttribute('data-margin', g.margin);
     grid.style.setProperty('--cv-cols', String(g.cols));
-    grid.style.setProperty('--cv-margin', g.margin + 'px');
+    grid.style.setProperty('--cv-margin', `var(--atlas-${g.margin})`);
     grid.replaceChildren(...(CV.grid ? Array.from({ length: g.cols }, () => { const c = document.createElement('span'); c.className = 'ds-cv-col'; return c; }) : []));
     const btn = document.getElementById('cv-grid-btn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', CV.grid ? 'true' : 'false');
-    }
+    if (btn) btn.setAttribute('aria-pressed', CV.grid ? 'true' : 'false');
+  }
+  function cvUpdateIntent() {
+    const st = document.getElementById('cv-intent'); if (!st || !CV) return;
+    st.removeAttribute('data-state');
+    st.textContent = CV.intent || 'No page composed yet. Describe a page above, or pick a suggestion.';
   }
 
-  // ---- outline (bounded so a long page stays responsive)
+  // ---- outline and inspector
+  function cvBlockLabelOf(b) { return b.k === 'layout' ? CV_LAYOUT[b.type].label : (b.label || 'Block'); }
   function cvTreeWalk(list, depth, st) {
     for (const b of list) {
-      if (st.n >= CV_TREE_MAX) { st.more += 1 + (b.k === 'layout' ? cvCountBlocks(b.kids) : 0); continue; }
       const isL = b.k === 'layout';
       const label = cvBlockLabelOf(b);
       const d = Math.min(depth, 12);
       const sel = cvSel === b.id;
-      const plain = cvPlainLabelOf(b);
-      const hint = cvHintOf(b);
-      const tip = plain === label ? (hint ? `${plain}: ${hint}` : plain) : `${plain} (${label})${hint ? ': ' + hint : ''}`;
-      st.html += `<button type="button" class="ds-cv-trow${sel ? ' is-sel' : ''}" data-cv-tree="${esc(b.id)}" data-kind="${isL ? 'layout' : 'block'}" style="--cv-d:${d}" title="${esc(tip)}"${sel ? ' aria-current="true"' : ''}><span class="ds-cv-tdot" aria-hidden="true"></span>${plain !== label ? `<span class="ds-cv-tplain">${esc(plain)}</span>` : ''}<span class="ds-cv-tname">${esc(label)}</span><span class="ds-cv-tmeta">${isL ? b.kids.length : ''}</span></button>`;
+      st.html += `<button type="button" class="ds-cv-trow${sel ? ' is-sel' : ''}" data-cv-tree="${esc(b.id)}" data-kind="${isL ? 'layout' : 'block'}" style="--cv-d:${d}"${sel ? ' aria-current="true"' : ''}><span class="ds-cv-tdot" aria-hidden="true"></span><span class="ds-cv-tname">${esc(label)}</span><span class="ds-cv-tmeta">${isL ? b.kids.length : ''}</span></button>`;
       st.n += 1;
       if (isL && b.kids.length) cvTreeWalk(b.kids, depth + 1, st);
     }
   }
   function cvRenderTree() {
     const el = document.getElementById('cv-tree'); if (!el) return;
-    const st = { n: 0, more: 0, html: '' };
+    const st = { n: 0, html: '' };
     if (CV.root.length) cvTreeWalk(CV.root, 0, st);
     el.innerHTML = st.html || '<p class="ds-cv-empty">The page is empty.</p>';
-    if (st.more) el.insertAdjacentHTML('beforeend', `<p class="ds-cv-tree-more">+ ${st.more} more blocks not shown (first ${CV_TREE_MAX})</p>`);
     const count = document.getElementById('cv-tree-count');
     if (count) count.textContent = String(cvCountBlocks(CV.root));
   }
-
-  // ---- inspector
-  function cvTplOf(b) { const t = document.createElement('template'); t.innerHTML = b.html || ''; return t; }
-  function cvSpecByName(name) { return S.find((x) => x.name === name) || null; }
-  function cvInferSpec(el) {
-    if (!el || !el.classList) return null;
-    let best = null;
-    for (const s of S) {
-      if (s.type !== 'component') continue;
-      if (el.classList.contains('atlas-' + s.name) && (!best || s.name.length > best.name.length)) best = s;
+  function cvVariantAttrs(spec) {
+    const out = [];
+    if (!spec || !spec.variants) return out;
+    for (const [attr, vals] of Object.entries(spec.variants)) {
+      if (!attr.startsWith('data-')) continue;
+      const clean = (vals || []).map(String).filter((v) => /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(v));
+      if (clean.length) out.push({ attr, vals: clean });
     }
-    return best;
+    return out;
   }
-  function cvRootInfo(b, tpl) {
-    const t = tpl || cvTplOf(b);
+  function cvAttrLabel(attr) { return CV_ATTR_LABEL[attr] || cap(attr.replace(/^data-/, '').replace(/-/g, ' ')); }
+  function cvTplOf(b) { const t = document.createElement('template'); t.innerHTML = b.html || ''; return t; }
+  function cvRootInfo(b) {
+    const t = cvTplOf(b);
     const els = [...t.content.children];
     let spec = b.spec ? cvSpecByName(b.spec) : null;
     let root = null;
@@ -1566,29 +1568,35 @@
       root = els.find((e) => e.classList.contains(cls)) || null;
       if (!root) for (const e of els) { if (e.querySelector && e.querySelector('.' + cls)) { root = e.querySelector('.' + cls); break; } }
     }
-    if (!root) { for (const e of els) { const s2 = cvInferSpec(e); if (s2) { spec = s2; root = e; break; } } }
-    if (!root) { root = els[0] || null; if (!spec) spec = cvInferSpec(root); }
+    if (!root) {
+      for (const e of els) {
+        for (const s of S) {
+          if (s.type !== 'component') continue;
+          if (e.classList && e.classList.contains('atlas-' + s.name)) { spec = s; root = e; break; }
+        }
+        if (root) break;
+      }
+      if (!root) { root = els[0] || null; }
+    }
     return { tpl: t, els, root, spec };
   }
-  function cvCleanVariantValues(vals) { return (vals || []).map(String).filter((v) => /^[A-Za-z0-9][A-Za-z0-9-]*$/.test(v)); }
-  function cvVariantAttrs(spec) {
-    const out = [];
-    if (!spec || !spec.variants) return out;
-    for (const [attr, vals] of Object.entries(spec.variants)) {
-      if (!attr.startsWith('data-')) continue;
-      const clean = cvCleanVariantValues(vals);
-      if (clean.length) out.push({ attr, vals: clean });
+  function cvFirstTextEl(root) {
+    if (!root) return null;
+    if (!root.children.length && root.textContent.trim() && !root.matches('input, textarea, select, script, style') && !root.closest('svg')) return root;
+    for (const el of root.querySelectorAll('*')) {
+      if (!el.children.length && el.textContent.trim() && !el.matches('input, textarea, select, script, style, svg, path') && !el.closest('svg')) return el;
     }
-    return out;
+    return null;
   }
-  function cvAttrLabel(attr) { return CV_ATTR_LABEL[attr] || cap(attr.replace(/^data-/, '').replace(/-/g, ' ')); }
-  function cvButtonVariants() {
-    const sp = cvSpecByName('button');
-    const clean = cvCleanVariantValues(sp && sp.variants && sp.variants['data-variant']);
-    return clean.length ? clean : ['primary', 'secondary', 'ghost', 'danger'];
+  function cvMainTextEl(root) {
+    if (!root) return null;
+    const head = root.matches('h1,h2,h3,h4,h5,h6') ? root : root.querySelector('h1,h2,h3,h4,h5,h6');
+    if (head && head.textContent.trim() && !head.children.length) return head;
+    if (root.matches && root.matches('button.atlas-button, a.atlas-button') && root.textContent.trim() && !root.children.length) return root;
+    const lab = root.querySelector('.atlas-field__label, label');
+    if (lab && lab.textContent.trim() && !lab.children.length) return lab;
+    return cvFirstTextEl(root);
   }
-  function cvIsButtonGroup(root, spec) { return (spec && spec.name === 'button-group') || !!(root && root.classList && root.classList.contains('atlas-button-group')); }
-  function cvGroupButtons(root) { return root ? [...root.children].filter((el) => el.matches && el.matches('.atlas-button, .atlas-toggle-button')) : []; }
   function cvEditRoot(apply) {
     const hit = cvSel ? cvFind(cvSel) : null;
     if (!hit || hit.block.k !== 'html') return false;
@@ -1600,8 +1608,6 @@
     cvRender();
     return true;
   }
-  const CV_LAYOUT_PRIMARY = { stack: ['data-gap'], cluster: ['data-gap'], grid: ['data-cols'], box: ['data-pad'], card: ['data-variant'], section: ['data-surface'] };
-  const CV_SPACING = { tight: '2', normal: '4', roomy: '8' };
   function cvSpacingSelect(b) {
     const cur = (b.attrs || {})['data-gap'] || '';
     const sel = Object.keys(CV_SPACING).find((k) => CV_SPACING[k] === cur) || '';
@@ -1610,112 +1616,66 @@
   }
   function cvAttrSelect(b, L, attr) {
     const cur = (b.attrs || {})[attr] || '';
-    return `<div class="atlas-field"><label class="atlas-field__label" for="cv-attr-${attr}">${esc(CV_ATTR_LABEL[attr] || attr)}</label><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="cv-attr-${attr}" data-cv-attr="${attr}"><option value="">Default</option>${L.attrs[attr].map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${v}</option>`).join('')}</select></span></div>`;
+    return `<div class="atlas-field"><label class="atlas-field__label" for="cv-attr-${attr}">${esc(cvAttrLabel(attr))}</label><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="cv-attr-${attr}" data-cv-attr="${attr}"><option value="">Default</option>${L.attrs[attr].map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${v}</option>`).join('')}</select></span></div>`;
   }
   function cvVariantSelect(root, v) {
     const cur = root.getAttribute(v.attr) || '';
     const id = 'cv-var-' + v.attr.replace(/[^a-z0-9-]/gi, '-');
     return `<div class="atlas-field"><label class="atlas-field__label" for="${id}">${esc(cvAttrLabel(v.attr))}</label><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="${id}" data-cv-var="${esc(v.attr)}"><option value="">Default</option>${v.vals.map((val) => `<option value="${esc(val)}"${val === cur ? ' selected' : ''}>${esc(val)}</option>`).join('')}</select></span></div>`;
   }
-  function cvButtonGroupEditor(root) {
-    const btns = cvGroupButtons(root);
-    const opts = cvButtonVariants();
-    let h = `<div class="ds-cv-ins-sec"><h3 class="ds-cv-ins-h">Buttons</h3>`;
-    btns.forEach((btn, i) => {
-      const txt = (btn.textContent || '').trim();
-      const curV = btn.getAttribute('data-variant') || '';
-      const lab = 'cv-bg-label-' + i, vsel = 'cv-bg-variant-' + i;
-      h += `<div class="ds-cv-bg-row">` +
-        `<div class="atlas-field"><label class="atlas-field__label" for="${lab}">Button ${i + 1} label</label><input class="atlas-text-field" data-size="sm" id="${lab}" type="text" autocomplete="off" value="${esc(txt)}" data-cv-bg-label="${i}"></div>` +
-        `<div class="atlas-field"><label class="atlas-field__label" for="${vsel}">Button ${i + 1} variant</label><span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="${vsel}" data-cv-bg-variant="${i}"><option value="">Default</option>${opts.map((val) => `<option value="${esc(val)}"${val === curV ? ' selected' : ''}>${esc(val)}</option>`).join('')}</select></span></div>` +
-        `<button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-cv-bg-remove="${i}">Remove button ${i + 1}</button>` +
-        `</div>`;
-    });
-    h += `<button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-cv-bg-add>Add button</button></div>`;
-    return h;
+  function cvRenderInspector() {
+    const el = document.getElementById('cv-inspector'); if (!el) return;
+    const hit = cvSel ? cvFind(cvSel) : null;
+    if (!hit) { el.innerHTML = '<p class="ds-cv-empty">Select a block on the page or in the outline to edit its text, variant or spacing.</p>'; return; }
+    const b = hit.block;
+    const info = b.k === 'html' ? cvRootInfo(b) : null;
+    let h = `<div class="ds-cv-ins-head"><p class="ds-cv-ins-title">${esc(cvBlockLabelOf(b))}</p>`;
+    const hint = b.k === 'layout' ? CV_LAYOUT[b.type].help : (b.spec ? (cvSpecByName(b.spec)?.description || '') : '');
+    if (hint) h += `<p class="ds-cv-ins-sub">${esc(String(hint).slice(0, 140))}</p>`;
+    h += '</div><div class="ds-cv-actions">';
+    if (hit.index > 0) h += '<button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-cv-act="up">Move up</button>';
+    if (hit.index < hit.list.length - 1) h += '<button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-cv-act="down">Move down</button>';
+    h += '<button type="button" class="atlas-button" data-size="sm" data-variant="secondary" data-cv-act="dup">Duplicate</button>';
+    h += '<button type="button" class="atlas-button" data-size="sm" data-variant="danger" data-cv-act="del">Delete</button></div>';
+    if (b.k === 'layout') {
+      const L = CV_LAYOUT[b.type];
+      h += `<div class="ds-cv-ins-sec"><h3 class="ds-cv-ins-h">Layout</h3>`;
+      for (const attr of L.controls) {
+        if (attr === 'data-gap') h += cvSpacingSelect(b);
+        else h += cvAttrSelect(b, L, attr);
+      }
+      h += '</div>';
+    } else if (info) {
+      const txtEl = info.root ? cvMainTextEl(info.root) : null;
+      if (txtEl) {
+        const txt = (txtEl.textContent || '').replace(/\s+/g, ' ').trim();
+        h += `<div class="ds-cv-ins-sec"><div class="atlas-field"><label class="atlas-field__label" for="cv-text-main">Text</label><input class="atlas-text-field" data-size="sm" id="cv-text-main" type="text" autocomplete="off" value="${esc(txt)}" data-cv-text></div></div>`;
+      }
+      const vars = cvVariantAttrs(info.spec);
+      if (vars.length && info.root) {
+        h += `<div class="ds-cv-ins-sec"><h3 class="ds-cv-ins-h">Style</h3>${vars.map((v) => cvVariantSelect(info.root, v)).join('')}</div>`;
+      }
+      if (!txtEl && !vars.length) h += '<p class="ds-cv-ins-help">This block has no editable settings here; use Move, Duplicate or Delete above.</p>';
+    }
+    el.innerHTML = h;
   }
-  function cvMainTextEl(root) {
-    if (!root) return null;
-    const head = root.querySelector('h1,h2,h3,h4,h5,h6');
-    if (head && head.textContent.trim() && !head.children.length && !head.closest('svg')) return head;
-    if (root.matches && root.matches('button.atlas-button, a.atlas-button') && root.textContent.trim() && !root.children.length) return root;
-    const btn = root.querySelector('button.atlas-button, a.atlas-button');
-    if (btn && btn.textContent.trim() && !btn.children.length) return btn;
-    const lab = root.querySelector('.atlas-field__label, label');
-    if (lab && lab.textContent.trim() && !lab.children.length) return lab;
-    return cvFirstTextEl(root);
+  function cvSelect(id) {
+    if (!CV || cvSel === id) return;
+    cvSel = id && cvFind(id) ? id : null;
+    cvApplySel(); cvRenderTree(); cvRenderInspector();
   }
   function cvSetMainText(value) {
     const hit = cvSel ? cvFind(cvSel) : null;
     if (!hit || hit.block.k !== 'html') return;
     const info = cvRootInfo(hit.block);
     if (!info.root) return;
-    const el = cvMainTextEl(info.root);
-    if (!el) return;
+    const el = cvMainTextEl(info.root); if (!el) return;
     const raw = String(value || '').replace(/\s+/g, ' ').trim();
     if (!raw || raw === el.textContent.replace(/\s+/g, ' ').trim()) { cvRenderInspector(); return; }
     cvPushUndo();
     el.textContent = raw;
     hit.block.html = info.tpl.innerHTML.trim();
     cvRender();
-  }
-  function cvRenderInspector() {
-    const el = document.getElementById('cv-inspector'); if (!el) return;
-    const hit = cvSel ? cvFind(cvSel) : null;
-    if (!hit) { el.innerHTML = '<p class="ds-cv-empty">Select a block on the page or in the outline to edit it.</p>'; return; }
-    const b = hit.block;
-    const info = b.k === 'html' ? cvRootInfo(b) : null;
-    const plain = cvPlainLabelOf(b);
-    const tech = cvBlockLabelOf(b);
-    const hint = cvHintOf(b);
-    let h = `<div class="ds-cv-ins-head"><p class="ds-cv-ins-title">${esc(plain)}</p>`;
-    if (tech && tech !== plain) h += `<p class="ds-cv-ins-tech">${esc(tech)}</p>`;
-    if (hint) h += `<p class="ds-cv-ins-sub">${esc(hint)}</p>`;
-    h += `</div>`;
-    const more = [];
-    if (b.k === 'layout') {
-      const L = CV_LAYOUT[b.type];
-      h += `<p class="ds-cv-ins-help">${esc(L.help)}</p>`;
-      const primary = (CV_LAYOUT_PRIMARY[b.type] || L.controls).filter((a) => L.controls.includes(a));
-      const hasGap = L.controls.includes('data-gap');
-      const shown = hasGap && !primary.includes('data-gap') ? [...primary, 'data-gap'] : primary;
-      const rest = L.controls.filter((a) => !shown.includes(a));
-      if (shown.length) {
-        h += `<div class="ds-cv-ins-sec"><h3 class="ds-cv-ins-h">Layout</h3>`;
-        h += shown.map((attr) => attr === 'data-gap' ? cvSpacingSelect(b) : cvAttrSelect(b, L, attr)).join('');
-        h += `</div>`;
-      }
-      if (hasGap) more.push(cvAttrSelect(b, L, 'data-gap'));
-      for (const attr of rest) more.push(cvAttrSelect(b, L, attr));
-    } else if (info) {
-      const txtEl = info.root ? cvMainTextEl(info.root) : null;
-      const isGroup = cvIsButtonGroup(info.root, info.spec);
-      const vars = cvVariantAttrs(info.spec);
-      const commonAttrs = new Set(['data-variant', 'data-tone', 'data-size']);
-      const common = vars.filter((v) => commonAttrs.has(v.attr));
-      const rest = vars.filter((v) => !commonAttrs.has(v.attr));
-      if (txtEl && !isGroup) {
-        const txt = (txtEl.textContent || '').replace(/\s+/g, ' ').trim();
-        h += `<div class="ds-cv-ins-sec"><div class="atlas-field"><label class="atlas-field__label" for="cv-text-main">Text</label><input class="atlas-text-field" data-size="sm" id="cv-text-main" type="text" autocomplete="off" value="${esc(txt)}" data-cv-text></div></div>`;
-      }
-      if (common.length && info.root) {
-        h += `<div class="ds-cv-ins-sec"><h3 class="ds-cv-ins-h">Style</h3>`;
-        for (const v of common) h += cvVariantSelect(info.root, v);
-        h += `</div>`;
-      }
-      for (const v of rest) more.push(cvVariantSelect(info.root, v));
-      if (isGroup && info.root) more.push(cvButtonGroupEditor(info.root));
-      if (!txtEl && !common.length && !rest.length && !isGroup) h += `<p class="ds-cv-ins-help">This block has no settings to change here. Right-click it to move, duplicate or delete it.</p>`;
-    }
-    if (more.length) h += `<details class="ds-cv-more" id="cv-more"><summary>More options</summary><div class="ds-cv-ins-sec">${more.join('')}</div></details>`;
-    h += `<p class="ds-cv-ins-hint">Tip: right-click a block to move, duplicate or delete it, double-click its text to edit it in place, or use Preview to see the page without the editor.</p>`;
-    el.innerHTML = h;
-  }
-  function cvSelect(id) {
-    if (!CV || cvSel === id) return;
-    cvMenuClose();
-    cvSel = id && cvFind(id) ? id : null;
-    cvApplySel(); cvRenderTree(); cvRenderInspector();
   }
   function cvAct(act) {
     if (!CV) return;
@@ -1724,129 +1684,15 @@
     const can = (act === 'up' && hit.index > 0) || (act === 'down' && hit.index < hit.list.length - 1) || act === 'dup' || act === 'del';
     if (!can) return;
     cvPushUndo();
+    const clone = (x) => { const c = JSON.parse(JSON.stringify(x)); const re = (y) => { y.id = cvNewId(); if (y.kids) y.kids.forEach(re); }; re(c); return c; };
     if (act === 'up') { hit.list.splice(hit.index, 1); hit.list.splice(hit.index - 1, 0, b); }
     else if (act === 'down') { hit.list.splice(hit.index, 1); hit.list.splice(hit.index + 1, 0, b); }
-    else if (act === 'dup') { const c = cvClone(b); hit.list.splice(hit.index + 1, 0, c); cvSel = c.id; }
+    else if (act === 'dup') { const c = clone(b); hit.list.splice(hit.index + 1, 0, c); cvSel = c.id; }
     else if (act === 'del') { hit.list.splice(hit.index, 1); cvSel = null; }
     cvRender();
   }
 
-  // ---- right-click context menu for a block (stage or outline), with keyboard shortcuts
-  function cvMenuClose() {
-    const m = document.getElementById('cv-menu');
-    if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; m.removeAttribute('data-cv-for'); }
-  }
-  function cvMenuOpen(id, x, y) {
-    if (!CV || !cvFind(id)) return;
-    if (cvSel !== id) cvSelect(id);
-    const hit = cvFind(id); if (!hit) return;
-    const m = document.getElementById('cv-menu'); if (!m) return;
-    const canUp = hit.index > 0, canDown = hit.index < hit.list.length - 1;
-    m.innerHTML = `<button type="button" class="ds-cv-menu-item" role="menuitem" data-cv-menu="up"${canUp ? '' : ' disabled'}>Move up<span class="ds-cv-menu-key">Alt + Up</span></button>` +
-      `<button type="button" class="ds-cv-menu-item" role="menuitem" data-cv-menu="down"${canDown ? '' : ' disabled'}>Move down<span class="ds-cv-menu-key">Alt + Down</span></button>` +
-      `<button type="button" class="ds-cv-menu-item" role="menuitem" data-cv-menu="dup">Duplicate<span class="ds-cv-menu-key">Ctrl/&#8984; D</span></button>` +
-      `<div class="ds-cv-menu-sep" role="separator"></div>` +
-      `<button type="button" class="ds-cv-menu-item" role="menuitem" data-cv-menu="del" data-variant="danger">Delete<span class="ds-cv-menu-key">Delete</span></button>`;
-    m.setAttribute('data-cv-for', id);
-    m.hidden = false;
-    const r = m.getBoundingClientRect();
-    const vw = window.innerWidth || 1280, vh = window.innerHeight || 800;
-    m.style.left = Math.max(4, Math.min(x, vw - r.width - 4)) + 'px';
-    m.style.top = Math.max(4, Math.min(y, vh - r.height - 4)) + 'px';
-    const first = m.querySelector('.ds-cv-menu-item:not(:disabled)');
-    if (first) first.focus({ preventScroll: true });
-  }
-  function cvMenuMove(dir) {
-    const m = document.getElementById('cv-menu'); if (!m) return;
-    const items = [...m.querySelectorAll('.ds-cv-menu-item:not(:disabled)')];
-    if (!items.length) return;
-    let i = items.indexOf(document.activeElement);
-    i = dir > 0 ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
-    items[i].focus();
-  }
-
-  // ---- inline text edit: double-click any text written in a block's markup (or Enter on a selected
-  // block) to edit it in place; Enter saves, Escape cancels, and the saved text goes into block.html.
-  function cvBlockTextTarget(el) {
-    if (!el) return null;
-    const target = el.nodeType === 3 ? el.parentElement : el;
-    if (!target || !target.closest) return null;
-    if (target.closest('input, textarea, select, svg, #cv-menu')) return null;
-    const root = target.closest('#cv-blocks [data-cv-id]');
-    if (!root || !root.contains(target)) return null;
-    if (target === root && root.hasAttribute('data-cv-container')) return null;
-    if (target.closest('[contenteditable]')) return null;
-    return target;
-  }
-  function cvTplTargetFor(id, part, path) {
-    const hit = cvFind(id); if (!hit || hit.block.k !== 'html') return null;
-    const tpl = cvTplOf(hit.block);
-    let node = [...tpl.content.children][part];
-    if (!node) return null;
-    for (const i of path) { node = node.children[i]; if (!node) return null; }
-    if (node.children.length) return null;
-    return { hit, tpl, node };
-  }
-  function cvFirstTextEl(root) {
-    if (!root) return null;
-    if (!root.children.length && root.textContent.trim() && !root.matches('input, textarea, select, script, style') && !root.closest('svg')) return root;
-    for (const el of root.querySelectorAll('*')) {
-      if (!el.children.length && el.textContent.trim() && !el.matches('input, textarea, select, script, style, svg, path') && !el.closest('svg')) return el;
-    }
-    return null;
-  }
-  function cvEditKey(e) {
-    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); cvEditFinish(true); }
-    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cvEditFinish(false); }
-  }
-  function cvEditBlur() { cvEditFinish(true); }
-  function cvEditFinish(commit) {
-    if (!cvEdit) return;
-    const ed = cvEdit; cvEdit = null;
-    const el = ed.el;
-    el.removeEventListener('keydown', cvEditKey);
-    el.removeEventListener('blur', cvEditBlur);
-    el.removeAttribute('contenteditable');
-    const before = ed.orig.replace(/\s+/g, ' ').trim();
-    const text = commit ? (el.textContent || '').replace(/\s+/g, ' ').trim() : before;
-    el.textContent = commit && text ? text : ed.orig;
-    if (!commit || !text || text === before) return;
-    const hit = cvFind(ed.id); if (!hit || hit.block.k !== 'html') return;
-    const tpl = cvTplOf(hit.block);
-    let node = [...tpl.content.children][ed.part];
-    if (node) for (const i of ed.path) { node = node.children[i]; if (!node) break; }
-    if (!node || node.children.length) return;
-    cvPushUndo();
-    node.textContent = text;
-    hit.block.html = tpl.innerHTML.trim();
-    cvRender();
-  }
-  function cvStartEdit(el) {
-    if (!CV || cvEdit || !el) return false;
-    const target = cvBlockTextTarget(el);
-    if (!target) return false;
-    const root = target.closest('#cv-blocks [data-cv-id]');
-    if (!root) return false;
-    const id = root.getAttribute('data-cv-id');
-    const part = Number(root.getAttribute('data-cv-part') || 0);
-    const path = [];
-    let cur = target;
-    while (cur && cur !== root) { const par = cur.parentElement; if (!par) return false; path.unshift([...par.children].indexOf(cur)); cur = par; }
-    if (cur !== root) return false;
-    if (!cvTplTargetFor(id, part, path)) return false;
-    cvEdit = { id, part, path, el: target, orig: target.textContent };
-    target.setAttribute('contenteditable', 'true');
-    target.setAttribute('spellcheck', 'false');
-    cvSelect(id);
-    target.focus();
-    const sel = window.getSelection();
-    if (sel) { const r = document.createRange(); r.selectNodeContents(target); sel.removeAllRanges(); sel.addRange(r); }
-    target.addEventListener('keydown', cvEditKey);
-    target.addEventListener('blur', cvEditBlur);
-    return true;
-  }
-
-  // ---- export
+  // ---- export: one self-contained HTML file linked to the published Atlas assets
   function cvAttrString(b) {
     const L = CV_LAYOUT[b.type];
     let s = '';
@@ -1868,20 +1714,21 @@
   }
   function cvMarkup() { return CV ? CV.root.map((b) => cvExportBlock(b, 0)).join('\n') : ''; }
   function cvFullPage() {
-    const rootEl = document.documentElement;
-    const theme = rootEl.getAttribute('data-theme') || 'light';
-    const brand = rootEl.getAttribute('data-brand') || 'default';
-    const density = rootEl.getAttribute('data-density') || 'comfortable';
+    const theme = CV ? CV.theme : 'light';
+    const contrast = CV ? CV.contrast : 'standard';
+    const density = CV ? CV.density : 'comfortable';
+    const brand = 'default';
     const body = cvMarkup().split('\n').map((l) => (l ? '  ' + l : l)).join('\n');
+    const attrs = `lang="en" dir="ltr" data-theme="${theme}"${contrast === 'high' ? ' data-contrast="high"' : ''} data-brand="${brand}" data-density="${density}"`;
     return ['<!doctype html>',
-      `<html lang="en" dir="ltr" data-theme="${theme}" data-brand="${brand}" data-density="${density}">`,
+      `<html ${attrs}>`,
       '<head>',
       '  <meta charset="utf-8">',
       '  <meta name="viewport" content="width=device-width, initial-scale=1">',
       '  <title>Page title</title>',
-      '  <link rel="stylesheet" href="_core/atlas.css">',
-      '  <link rel="stylesheet" href="_custom/custom.css">',
-      '  <script src="_core/atlas.js"></scr' + 'ipt>',
+      `  <link rel="stylesheet" href="${CV_ASSETS.css}">`,
+      `  <link rel="stylesheet" href="${CV_ASSETS.custom}">`,
+      `  <script src="${CV_ASSETS.js}"></scr` + 'ipt>',
       '</head>',
       '<body>',
       body,
@@ -1900,8 +1747,15 @@
     }
     if (/\sstyle\s*=/i.test(markup)) problems.push('inline style');
     if (/<style[\s>]/i.test(markup)) problems.push('style block');
-    if (/<script[\s>]/i.test(markup.replace('<script src="_core/atlas.js"></scr' + 'ipt>', ''))) problems.push('script block');
+    if (/<script[\s>]/i.test(markup.replace(/<script src="[^"]*\/_core\/atlas\.js"><\/script>/, ''))) problems.push('script block');
     return [...new Set(problems)];
+  }
+  function cvContractErrors(page) {
+    if (!cvContractValidator) return null;
+    try {
+      const errs = cvContractValidator.validateHtml(page, cvContractValidator.contracts, { cssClasses: cvClassSet || undefined });
+      return errs.map((e) => `${e.code}${e.component ? ' ' + e.component : ''}: ${e.message}`);
+    } catch (e) { return ['validator failed: ' + String(e && e.message || e)]; }
   }
   function cvUpdateCode() {
     if (!CV) return;
@@ -1909,11 +1763,21 @@
     const page = cvFullPage();
     pre.textContent = page;
     const st = document.getElementById('cv-code-status'); if (!st) return;
-    const p = cvValidate(page);
+    const inline = cvValidate(page);
+    const contract = cvContractErrors(page);
+    const problems = inline.concat(contract || []);
     let n = 0;
     for (const m of page.matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith('atlas-')) n += 1;
-    st.setAttribute('data-ok', p.length ? 'false' : 'true');
-    st.textContent = p.length ? `${p.length} problem${p.length > 1 ? 's' : ''}: ${p.slice(0, 3).join(', ')}` : `Clean markup · ${n} atlas classes · no inline styles · no scaffolding`;
+    const cr = cvContractValidator ? Object.keys(cvContractValidator.contracts).length : 0;
+    st.setAttribute('data-ok', problems.length ? 'false' : 'true');
+    if (cvContractValidator) st.setAttribute('data-validator', 'contracts');
+    else if (cvContractState === 'unavailable') st.setAttribute('data-validator', 'inline');
+    else st.setAttribute('data-validator', 'pending');
+    st.textContent = problems.length
+      ? `${problems.length} problem${problems.length > 1 ? 's' : ''}: ${problems.slice(0, 3).join(' | ')}`
+      : cvContractValidator
+        ? `Validated by the contract validator · ${cr} contracts · ${n} atlas classes · no inline styles · no scaffolding`
+        : `Clean markup · ${n} atlas classes · no inline styles · no scaffolding${cvContractState === 'pending' ? ' · loading contract validator' : ''}`;
   }
   function cvClassSetFromCss() {
     const set = new Set();
@@ -1939,276 +1803,31 @@
       }).catch(() => { /* keep the stylesheet-read set */ });
     }
   }
-
-
-  // ---- drag and drop (pointer events, so one code path runs in Chromium, Firefox and WebKit).
-  // Coordinates are client coordinates throughout; the insertion maths converts the container's
-  // computed padding and gap by the frame's scale so hit-testing stays exact at any zoom.
-  function cvShowGhost(label) {
-    let g = document.getElementById('cv-ghost');
-    if (!g) { g = document.createElement('div'); g.id = 'cv-ghost'; g.className = 'ds-cv-ghost'; g.hidden = true; document.body.appendChild(g); }
-    g.textContent = label || 'Block';
-    g.hidden = false;
-  }
-  function cvPlaceGhost(x, y) {
-    const g = document.getElementById('cv-ghost'); if (!g) return;
-    g.style.left = (x + 14) + 'px'; g.style.top = (y + 14) + 'px';
-  }
-  function cvHideGhost() { const g = document.getElementById('cv-ghost'); if (g) g.hidden = true; }
-  function cvSegDist(x, y, s) {
-    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, l2 = dx * dx + dy * dy;
-    let t = l2 ? ((x - s.x1) * dx + (y - s.y1) * dy) / l2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    return Math.hypot(x - (s.x1 + t * dx), y - (s.y1 + t * dy));
-  }
-  function cvChildAnchors(contEl) {
-    const isRoot = contEl.id === 'cv-blocks';
-    let list = CV.root;
-    if (!isRoot) { const hit = cvFind(contEl.getAttribute('data-cv-container')); list = hit ? hit.block.kids : []; }
-    const out = [];
-    for (const b of list) {
-      const els = [...contEl.children].filter((c) => c.getAttribute && c.getAttribute('data-cv-id') === b.id);
-      if (!els.length) continue;
-      const first = els[0].getBoundingClientRect();
-      let left = first.left, right = first.right, top = first.top, bottom = first.bottom;
-      for (const e of els) { const q = e.getBoundingClientRect(); left = Math.min(left, q.left); right = Math.max(right, q.right); top = Math.min(top, q.top); bottom = Math.max(bottom, q.bottom); }
-      out.push({ id: b.id, rect: { left, right, top, bottom, width: right - left, height: bottom - top } });
+  async function cvLoadValidator() {
+    if (cvContractValidator || cvContractState === 'unavailable') return;
+    try {
+      if (!/^https?:$/.test(location.protocol)) throw new Error('file protocol');
+      const mod = await import('./_core/validate.mjs');
+      const idx = await (await fetch('_core/contracts/index.json')).json();
+      const docs = await Promise.all(idx.contracts.map((c) => fetch(c.file).then((r) => r.json())));
+      const contracts = {};
+      for (const d of docs) contracts[d.name] = d;
+      cvContractValidator = { validateHtml: mod.validateHtml, contracts };
+      cvContractState = 'loaded';
+    } catch (e) {
+      cvContractState = 'unavailable';
     }
-    return out;
-  }
-  function cvInsertion(contEl, kids, x, y) {
-    const isRoot = contEl.id === 'cv-blocks';
-    const sc = cvScaleNow();
-    const cs = getComputedStyle(contEl);
-    const rect = contEl.getBoundingClientRect();
-    const bL = (parseFloat(cs.borderLeftWidth) || 0) * sc, bR = (parseFloat(cs.borderRightWidth) || 0) * sc;
-    const bT = (parseFloat(cs.borderTopWidth) || 0) * sc, bB = (parseFloat(cs.borderBottomWidth) || 0) * sc;
-    const padL = (parseFloat(cs.paddingLeft) || 0) * sc, padR = (parseFloat(cs.paddingRight) || 0) * sc;
-    const padT = (parseFloat(cs.paddingTop) || 0) * sc, padB = (parseFloat(cs.paddingBottom) || 0) * sc;
-    const bl = rect.left + bL + padL, br = rect.right - bR - padR, bt = rect.top + bT + padT, bb = rect.bottom - bB - padB;
-    const flowRow = !isRoot && ((cs.display.includes('flex') && /^row/.test(cs.flexDirection)) || cs.display.includes('grid'));
-    const gapV = (parseFloat(cs.rowGap) || 0) * sc, gapH = (parseFloat(cs.columnGap) || 0) * sc;
-    const segs = [];
-    const n = kids.length;
-    if (!n) {
-      const cy = (bt + bb) / 2;
-      segs.push({ i: 0, x1: bl, y1: cy, x2: br, y2: cy, vertical: false });
-    } else {
-      const sameRow = (a, b) => Math.abs(a.top - b.top) < Math.min(a.height, b.height) * 0.5;
-      const first = kids[0].rect, last = kids[n - 1].rect;
-      if (flowRow) segs.push({ i: 0, x1: first.left - gapH / 2, y1: first.top, x2: first.left - gapH / 2, y2: first.bottom, vertical: true });
-      else segs.push({ i: 0, x1: bl, y1: first.top - gapV / 2, x2: br, y2: first.top - gapV / 2, vertical: false });
-      for (let i = 1; i < n; i += 1) {
-        const a = kids[i - 1].rect, b = kids[i].rect;
-        if (sameRow(a, b)) { const xx = (a.right + b.left) / 2; segs.push({ i, x1: xx, y1: Math.min(a.top, b.top), x2: xx, y2: Math.max(a.bottom, b.bottom), vertical: true }); }
-        else { const yy = (a.bottom + b.top) / 2; segs.push({ i, x1: bl, y1: yy, x2: br, y2: yy, vertical: false }); }
-      }
-      if (flowRow) segs.push({ i: n, x1: last.right + gapH / 2, y1: last.top, x2: last.right + gapH / 2, y2: last.bottom, vertical: true });
-      else segs.push({ i: n, x1: bl, y1: last.bottom + gapV / 2, x2: br, y2: last.bottom + gapV / 2, vertical: false });
-    }
-    let best = null, bestD = Infinity;
-    for (const s of segs) { const d = cvSegDist(x, y, s); if (d < bestD) { bestD = d; best = s; } }
-    return best ? { index: best.i, seg: best } : null;
-  }
-  function cvTargetAt(x, y) {
-    if (!CV) return null;
-    const blocks = document.getElementById('cv-blocks'), stage = document.getElementById('cv-stage');
-    if (!blocks || !stage) return null;
-    const el = document.elementFromPoint(x, y);
-    if (!el || !(stage.contains(el) || el === stage)) return null;
-    let contEl = blocks.contains(el) ? el.closest('[data-cv-container]') : null;
-    if (!contEl || !blocks.contains(contEl)) contEl = blocks;
-    if (cvDrag && cvDrag.kind === 'move') {
-      const hit = cvFind(cvDrag.id); if (!hit) return null;
-      if (contEl !== blocks) {
-        const cid = contEl.getAttribute('data-cv-container');
-        if (cid === cvDrag.id || cvContains(hit.block, cid)) return null;
-      }
-    }
-    const kids = cvChildAnchors(contEl);
-    const g = cvInsertion(contEl, kids, x, y);
-    if (!g) return null;
-    return { contEl, contId: contEl === blocks ? null : contEl.getAttribute('data-cv-container'), index: g.index, seg: g.seg };
-  }
-  function cvDrawIndicator(t) {
-    const ind = document.getElementById('cv-indicator'); if (!ind) return;
-    if (!t || !t.seg) { ind.hidden = true; return; }
-    const s = t.seg;
-    let x, y, w, h;
-    if (s.vertical) { w = 3; h = Math.max(12, s.y2 - s.y1); x = s.x1 - 1.5; y = s.y1; }
-    else { h = 3; w = Math.max(12, s.x2 - s.x1); x = s.x1; y = s.y1 - 1.5; }
-    ind.hidden = false;
-    ind.setAttribute('data-o', s.vertical ? 'v' : 'h');
-    ind.style.left = x + 'px';
-    ind.style.top = y + 'px';
-    ind.style.width = w + 'px';
-    ind.style.height = h + 'px';
-  }
-  function cvStartDrag(e, data) {
-    cvDrag = Object.assign({ x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false, target: null }, data);
-    document.addEventListener('pointermove', cvOnMove);
-    document.addEventListener('pointerup', cvOnUp);
-    document.addEventListener('pointercancel', cvOnCancel);
-  }
-  function cvEndDrag() {
-    cvDrag = null;
-    document.removeEventListener('pointermove', cvOnMove);
-    document.removeEventListener('pointerup', cvOnUp);
-    document.removeEventListener('pointercancel', cvOnCancel);
-    cvHideGhost();
-    const ind = document.getElementById('cv-indicator'); if (ind) ind.hidden = true;
-    const app = document.getElementById('cv-app'); if (app) app.classList.remove('is-dragging');
-  }
-  function cvOnCancel() { cvEndDrag(); }
-  function cvOnMove(e) {
-    if (!cvDrag) return;
-    if (!document.getElementById('cv-app')) { cvEndDrag(); return; }
-    cvDrag.x = e.clientX; cvDrag.y = e.clientY;
-    if (!cvDrag.active) {
-      if (Math.hypot(e.clientX - cvDrag.x0, e.clientY - cvDrag.y0) < 5) return;
-      if (cvDrag.kind === 'move' && !cvFind(cvDrag.id)) { cvEndDrag(); return; }
-      cvDrag.active = true;
-      cvShowGhost(cvDrag.label);
-      const app = document.getElementById('cv-app'); if (app) app.classList.add('is-dragging');
-      cvSelect(null);
-    }
-    cvPlaceGhost(e.clientX, e.clientY);
-    const t = cvTargetAt(e.clientX, e.clientY);
-    cvDrag.target = t;
-    cvDrawIndicator(t);
-  }
-  function cvOnUp(e) {
-    if (!cvDrag) return;
-    const d = cvDrag;
-    if (!d.active) {
-      cvEndDrag();
-      if (d.kind === 'new') cvAddFromPalette(d.key);
-      else if (d.kind === 'move') cvSelect(d.id);
-      return;
-    }
-    const t = cvTargetAt(e.clientX, e.clientY);
-    cvEndDrag();
-    if (t) cvDrop(d, t);
-  }
-  function cvAddFromPalette(key, target) {
-    if (!CV) return;
-    const blk = cvBlockFromPal(key); if (!blk) return;
-    let dest = CV.root;
-    if (!target && cvSel) { const sel = cvFind(cvSel); if (sel && sel.block.k === 'layout') dest = sel.block.kids; }
-    if (target) {
-      if (target.contId) { const c = cvFind(target.contId); if (c && c.block.k === 'layout') dest = c.block.kids; }
-      else dest = CV.root;
-    }
-    const idx = target ? Math.max(0, Math.min(target.index, dest.length)) : dest.length;
-    cvPushUndo();
-    dest.splice(idx, 0, blk);
-    cvSel = blk.id;
-    cvRender();
-  }
-  function cvDrop(d, t) {
-    if (d.kind === 'new') { cvAddFromPalette(d.key, t); return; }
-    const hit = cvFind(d.id); if (!hit) return;
-    const contHit = t.contId ? cvFind(t.contId) : null;
-    if (contHit && (t.contId === d.id || cvContains(hit.block, t.contId))) return;
-    const dest = contHit ? contHit.block.kids : CV.root;
-    const same = hit.list === dest;
-    cvPushUndo();
-    let idx = t.index;
-    hit.list.splice(hit.index, 1);
-    if (same && hit.index < idx) idx -= 1;
-    idx = Math.max(0, Math.min(idx, dest.length));
-    dest.splice(idx, 0, hit.block);
-    cvSel = hit.block.id;
-    cvRender();
+    cvUpdateCode();
   }
 
-  // ---- templates, toolbar, code panel
-  function cvFillExamples() {
-    const tplSel = document.getElementById('cv-tpl'), exSel = document.getElementById('cv-tpl-example');
-    if (!tplSel || !exSel) return;
-    const sp = S.find((x) => x.name === tplSel.value);
-    exSel.innerHTML = ((sp && sp.examples) || []).map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join('');
-  }
-  function cvLoadTemplate() {
-    const tplSel = document.getElementById('cv-tpl'), exSel = document.getElementById('cv-tpl-example');
-    if (!CV || !tplSel) return;
-    const sp = S.find((x) => x.name === tplSel.value); if (!sp) return;
-    const ex = (sp.examples || [])[Number(exSel ? exSel.value : 0) || 0]; if (!ex) return;
-    const blocks = cvParseHtml(ex.html);
-    if (!blocks.length) return;
-    cvPushUndo();
-    CV.root = blocks; cvSel = null;
-    cvRender();
-  }
-  // ---- 1.41.0: starter pages (Balsamiq-style starting points) and the how-to strip
-  function cvStarterBlocks(id) {
-    const blk = (html, spec, label) => ({ id: cvNewId(), k: 'html', spec: spec || undefined, label: label || (spec ? title(spec) : 'Block'), html: cvCleanHtml(html) });
-    const lay = (type, kids, attrs) => ({ id: cvNewId(), k: 'layout', type, tag: CV_LAYOUT[type].tag, attrs: Object.assign({}, CV_LAYOUT[type].def, attrs || {}), kids: kids || [] });
-    const stat = (label, display, value, cur, delta) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${label}</dt><dd class="atlas-stat__value"${cur ? ` data-value="${value}" data-currency="${cur}"` : ''}><bdi>${display}</bdi>${cur ? ` <span class="atlas-stat__unit">${cur}</span>` : ''}</dd>${delta ? `<dd class="atlas-stat__delta" data-trend="up" data-tone="success"><svg class="atlas-stat__delta-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l5 6H3zM7 9h2v4H7z"/></svg><span>${delta}</span></dd>` : ''}</dl>`;
-    if (id === 'login') {
-      return [lay('stack', [
-        blk('<h1 class="atlas-type-h2">Sign in</h1>', null, 'Heading'),
-        blk('<p class="atlas-type-body">Welcome back. Enter your details to continue.</p>', null, 'Text'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="signin-email">Email</label><input class="atlas-text-field" id="signin-email" name="email" type="email" autocomplete="email"></div>', 'field', 'Form field'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="signin-password">Password</label><div class="atlas-password-field"><input class="atlas-password-field__input" id="signin-password" name="password" type="password" autocomplete="current-password"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></button></div></div>', 'password-field'),
-        lay('cluster', [
-          blk('<button type="button" class="atlas-button" data-variant="primary">Sign in</button>', 'button'),
-          blk('<a class="atlas-link" href="#forgot">Forgot password?</a>', 'link'),
-        ], { 'data-gap': '3' }),
-      ], { 'data-gap': '4' })];
-    }
-    if (id === 'dashboard') {
-      return [lay('stack', [
-        blk('<h1 class="atlas-type-h2">Dashboard</h1>', null, 'Heading'),
-        blk('<p class="atlas-type-body">Here is what is happening with your work today.</p>', null, 'Text'),
-        lay('grid', [
-          blk(stat('Total balance', '48,200', '48200', 'USD', ''), 'stat'),
-          blk(stat('Monthly spend', '12,400', '12400', 'USD', 'Up 4.2% vs last month'), 'stat'),
-          blk(stat('Pending tasks', '7', '', '', ''), 'stat'),
-        ], { 'data-cols': '3', 'data-gap': '4' }),
-        blk('<h2 class="atlas-type-h3">Recent activity</h2>', null, 'Heading'),
-        blk('<ul class="atlas-list" role="list" data-variant="plain"><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Order from Acme Studio</span><span class="atlas-list__meta">Today, 09:12</span></span><span class="atlas-list__end"><bdi>USD 420.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Salary received</span><span class="atlas-list__meta">Yesterday, 18:04</span></span><span class="atlas-list__end"><bdi>USD 3,200.00</bdi></span></li><li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Card payment to Blue Cafe</span><span class="atlas-list__meta">16/Dec/2026</span></span><span class="atlas-list__end"><bdi>USD 18.50</bdi></span></li></ul>', 'list'),
-      ], { 'data-gap': '6' })];
-    }
-    if (id === 'contact') {
-      return [lay('stack', [
-        blk('<h1 class="atlas-type-h2">Contact us</h1>', null, 'Heading'),
-        blk('<p class="atlas-type-body">Send a message and we will get back to you.</p>', null, 'Text'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-name">Name</label><input class="atlas-text-field" id="contact-name" name="name" type="text" autocomplete="name"></div>', 'text-field'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-email">Email</label><input class="atlas-text-field" id="contact-email" name="email" type="email" autocomplete="email"></div>', 'text-field'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-topic">Topic</label><div class="atlas-select-wrap"><select class="atlas-select" id="contact-topic" name="topic"><option>General question</option><option>Support</option><option>Feedback</option></select></div></div>', 'select'),
-        blk('<div class="atlas-field"><label class="atlas-field__label" for="contact-message">Message</label><textarea class="atlas-textarea" id="contact-message" name="message" rows="4"></textarea></div>', 'textarea'),
-        lay('cluster', [
-          blk('<button type="button" class="atlas-button" data-variant="primary">Send message</button>', 'button'),
-          blk('<button type="button" class="atlas-button" data-variant="secondary">Cancel</button>', 'button'),
-        ], { 'data-gap': '3' }),
-      ], { 'data-gap': '4' })];
-    }
-    if (id === 'empty') return [cvFreshStack()];
-    return null;
-  }
-  function cvLoadStarter(id) {
-    if (!CV) return;
-    const st = CV_STARTERS.find((x) => x.id === id);
-    const blocks = cvStarterBlocks(id);
-    if (!st || !blocks) return;
-    cvPushUndo();
-    CV.root = blocks; cvSel = null;
-    cvRender();
-  }
-  function cvHowtoSet(show) { const el = document.getElementById('cv-howto'); if (el) el.hidden = !show; }
-  function cvDismissHowto() {
-    try { localStorage.setItem(CV_HOWTO_KEY, '1'); } catch (e) { /* storage blocked: hide for this visit */ }
-    cvHowtoSet(false);
-  }
-
-  // ---- 1.41.0: preview mode, the page on the chosen device with no editor chrome
+  // ---- preview, code drawer, download
   function cvRenderPreview() {
     const overlay = document.getElementById('cv-preview'); if (!overlay || !CV) return;
     const page = document.getElementById('cv-preview-page'); if (!page) return;
     const d = CV_DEVICE[CV.device] || CV_DEVICE.desktop;
-    const markup = cvMarkup();
-    page.innerHTML = markup || '<p class="atlas-type-body atlas-color-secondary">This page is empty.</p>';
+    page.innerHTML = cvMarkup() || '<p class="atlas-type-body atlas-color-secondary">This page is empty.</p>';
+    page.setAttribute('data-theme', CV.theme);
+    if (CV.contrast === 'high') page.setAttribute('data-contrast', 'high'); else page.removeAttribute('data-contrast');
     if (window.Atlas && Atlas.init) Atlas.init(page);
     const frame = document.getElementById('cv-preview-frame');
     const canvas = document.getElementById('cv-preview-canvas');
@@ -2227,22 +1846,13 @@
   function cvTogglePreview(open) {
     const overlay = document.getElementById('cv-preview'); if (!overlay || !CV) return;
     const show = open === undefined ? overlay.hidden : !!open;
-    overlay.hidden = !show;
-    cvPreviewOpen = show;
-    const app = document.getElementById('cv-app');
-    if (app) app.setAttribute('data-preview', show ? 'true' : 'false');
-    const btn = document.getElementById('cv-preview-btn');
-    if (btn) btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    overlay.hidden = !show; cvPreviewOpen = show;
+    const app = document.getElementById('cv-app'); if (app) app.setAttribute('data-preview', show ? 'true' : 'false');
+    const btn = document.getElementById('cv-preview-btn'); if (btn) btn.setAttribute('aria-pressed', show ? 'true' : 'false');
     if (show) {
-      cvMenuClose();
-      cvToggleCode(false);
-      cvRenderPreview();
-      requestAnimationFrame(cvRenderPreview);
-      const back = document.getElementById('cv-preview-exit');
-      if (back) back.focus({ preventScroll: true });
-    } else {
-      cvApplyZoom();
-    }
+      cvToggleCode(false); cvRenderPreview(); requestAnimationFrame(cvRenderPreview);
+      const back = document.getElementById('cv-preview-exit'); if (back) back.focus({ preventScroll: true });
+    } else cvApplyZoom();
   }
   function cvDownload() {
     const page = cvFullPage();
@@ -2261,128 +1871,54 @@
     if (btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
     if (show) { if (cvPanel !== 'none') cvSetPanel('none'); cvUpdateCode(); }
   }
-
-  function mountCanvas() {
-    const app = document.getElementById('cv-app'); if (!app) return;
-    cvUndo = [];
-    cvPanel = 'none';
-    cvPreviewOpen = false;
-    app.setAttribute('data-panel', 'none');
-    app.setAttribute('data-preview', 'false');
-    const pv = document.getElementById('cv-preview'); if (pv) pv.hidden = true;
-    if (!CV) cvLoad();
-    const tplSel = document.getElementById('cv-tpl');
-    if (tplSel && !tplSel.options.length) {
-      tplSel.innerHTML = S.filter((s) => s.type === 'template').map((s) => `<option value="${esc(s.name)}">${esc(cvSpecTitle(s.name))}</option>`).join('');
-      cvFillExamples();
-    }
-    const search = document.getElementById('cv-search'); if (search) search.value = '';
-    cvRenderPalette('');
-    cvToggleCode(false);
-    cvLoadClasses();
-    let howtoSeen = false;
-    try { howtoSeen = localStorage.getItem(CV_HOWTO_KEY) === '1'; } catch (e) { /* storage blocked: show the strip */ }
-    cvHowtoSet(!howtoSeen);
-    cvRender();
-    cvFitApp();
-    requestAnimationFrame(cvFitApp);
-  }
-
   function cvFitApp() {
     const app = document.getElementById('cv-app'); if (!app) return;
     const top = app.getBoundingClientRect().top + (window.scrollY || 0);
     const h = Math.max(320, Math.round((window.innerHeight || 0) - top));
     app.style.setProperty('--ds-cv-h', h + 'px');
   }
-
   function cvOnResize() {
     if (!document.getElementById('cv-app')) { window.removeEventListener('resize', cvOnResize); return; }
-    cvFitApp();
-    if (CV) cvApplyZoom();
-    if (cvPreviewOpen) cvRenderPreview();
+    cvFitApp(); if (CV) cvApplyZoom(); if (cvPreviewOpen) cvRenderPreview();
   }
   window.addEventListener('resize', cvOnResize);
+  function mountCanvas() {
+    const app = document.getElementById('cv-app'); if (!app) return;
+    cvUndo = []; cvPanel = 'none'; cvPreviewOpen = false;
+    app.setAttribute('data-panel', 'none'); app.setAttribute('data-preview', 'false');
+    const pv = document.getElementById('cv-preview'); if (pv) pv.hidden = true;
+    if (!CV) cvLoad();
+    const ta = document.getElementById('cv-prompt'); if (ta) ta.value = CV.prompt || '';
+    const sug = document.getElementById('cv-suggestions');
+    if (sug && !sug.children.length) sug.innerHTML = CV_SUGGESTIONS.map((s) => `<button type="button" class="ds-cv-prompt-chip" data-cv-suggest="${esc(s)}">${esc(s)}</button>`).join('');
+    cvToggleCode(false);
+    cvLoadClasses();
+    cvLoadValidator();
+    cvRender();
+    cvFitApp();
+    requestAnimationFrame(cvFitApp);
+  }
 
-  // ---- canvas events (delegated once on the document; they check the canvas is on screen)
-  document.addEventListener('pointerdown', (e) => {
-    const m = document.getElementById('cv-menu');
-    if (m && !m.hidden && !(e.target && e.target.closest && e.target.closest('#cv-menu'))) cvMenuClose();
-  }, true);
-  document.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || !document.getElementById('cv-app')) return;
-    const t = e.target;
-    if (!t || !t.closest) return;
-    if (t.closest('[contenteditable]')) return;
-    const pal = t.closest('#cv-palette [data-pal]');
-    if (pal) {
-      e.preventDefault();
-      const key = pal.getAttribute('data-pal');
-      cvStartDrag(e, { kind: 'new', key, label: pal.getAttribute('data-label') || pal.textContent });
-      return;
-    }
-    const row = t.closest('[data-cv-tree]');
-    if (row) {
-      e.preventDefault();
-      const id = row.getAttribute('data-cv-tree');
-      const hit = cvFind(id);
-      cvStartDrag(e, { kind: 'move', id, label: hit ? cvBlockLabelOf(hit.block) : 'Block' });
-      return;
-    }
-    const blocks = t.closest('#cv-blocks');
-    if (blocks) {
-      const node = t.closest('[data-cv-id]');
-      if (!node) return;
-      const inter = t.closest(CV_INTERACTIVE);
-      if (inter && inter !== node && blocks.contains(inter)) return;
-      e.preventDefault();
-      const id = node.getAttribute('data-cv-id');
-      const hit = cvFind(id);
-      cvStartDrag(e, { kind: 'move', id, label: hit ? cvBlockLabelOf(hit.block) : 'Block' });
-    }
-  });
-  document.addEventListener('contextmenu', (e) => {
-    if (!document.getElementById('cv-app') || !CV) return;
-    const t = e.target; if (!t || !t.closest) return;
-    const node = t.closest('#cv-blocks [data-cv-id]');
-    const row = node ? null : t.closest('#cv-tree [data-cv-tree]');
-    const id = node ? node.getAttribute('data-cv-id') : row ? row.getAttribute('data-cv-tree') : null;
-    if (!id) return;
-    e.preventDefault();
-    cvMenuOpen(id, e.clientX, e.clientY);
-  });
-  document.addEventListener('dblclick', (e) => {
-    if (!document.getElementById('cv-app') || !CV) return;
-    const t = e.target; if (!t || !t.closest) return;
-    if (t.closest('#cv-menu')) return;
-    const target = cvBlockTextTarget(t);
-    if (!target) return;
-    if (cvStartEdit(target)) e.preventDefault();
-  });
+  // ---- delegated canvas events
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (!t || !t.closest) return;
-    const mi = t.closest('#cv-menu [data-cv-menu]');
-    if (mi) { e.preventDefault(); const act = mi.getAttribute('data-cv-menu'); cvMenuClose(); cvAct(act); return; }
-    if (t.closest('#cv-menu')) return;
     if (!document.getElementById('cv-app') || !CV) return;
     if (t.closest('#cv-preview-exit')) { cvTogglePreview(false); return; }
     if (t.closest('#cv-preview-btn')) { cvTogglePreview(true); return; }
     if (t.closest('#cv-preview')) { const pa = t.closest('a[href]'); if (pa) e.preventDefault(); return; }
-    if (t.closest('#cv-howto-close')) { cvDismissHowto(); return; }
-    const starterBtn = t.closest('[data-starter]');
-    if (starterBtn) { cvLoadStarter(starterBtn.getAttribute('data-starter')); return; }
     if (t.closest('#cv-blocks')) {
-      const a = t.closest('a[href]');
-      if (a) e.preventDefault();
+      const a = t.closest('a[href]'); if (a) e.preventDefault();
       const node = t.closest('[data-cv-id]');
       cvSelect(node ? node.getAttribute('data-cv-id') : null);
       return;
     }
     if (t.closest('#cv-stage')) { cvSelect(null); return; }
-    const pal = t.closest('#cv-palette [data-pal]');
-    if (pal) { if (e.detail === 0) cvAddFromPalette(pal.getAttribute('data-pal')); return; }
+    const sug = t.closest('[data-cv-suggest]');
+    if (sug) { const ta = document.getElementById('cv-prompt'); if (ta) { ta.value = sug.getAttribute('data-cv-suggest'); ta.focus(); } cvCompose(sug.getAttribute('data-cv-suggest')); return; }
+    if (t.closest('#cv-compose')) { const ta = document.getElementById('cv-prompt'); cvCompose(ta ? ta.value : ''); return; }
     const row = t.closest('[data-cv-tree]');
-    if (row) { if (e.detail === 0) cvSelect(row.getAttribute('data-cv-tree')); return; }
+    if (row) { cvSelect(row.getAttribute('data-cv-tree')); return; }
     const db = t.closest('[data-device-btn]');
     if (db) { CV.device = db.getAttribute('data-device-btn'); cvRenderDevice(); cvSave(); return; }
     if (t.closest('#cv-grid-btn')) { CV.grid = !CV.grid; cvRenderGrid(); cvSave(); return; }
@@ -2396,41 +1932,22 @@
     if (t.closest('#cv-code-close')) { cvToggleCode(false); return; }
     const act = t.closest('[data-cv-act]');
     if (act) { cvAct(act.getAttribute('data-cv-act')); return; }
-    if (t.closest('[data-cv-bg-add]')) {
-      cvEditRoot((root) => {
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'atlas-button'; btn.setAttribute('data-variant', 'secondary'); btn.textContent = 'Button';
-        root.appendChild(btn);
-        return true;
-      });
-      return;
-    }
-    const bgRem = t.closest('[data-cv-bg-remove]');
-    if (bgRem) {
-      const i = Number(bgRem.getAttribute('data-cv-bg-remove'));
-      cvEditRoot((root) => { const btn = cvGroupButtons(root)[i]; if (!btn) return false; btn.remove(); return true; });
-      return;
-    }
     if (t.closest('#cv-undo')) { cvUndoLast(); return; }
-    if (t.closest('#cv-clear')) { cvPushUndo(); CV.root = [cvFreshStack()]; cvSel = null; cvRender(); stoast('Page cleared', { label: 'Undo', fn: cvUndoLast }); return; }
+    if (t.closest('#cv-clear')) { cvPushUndo(); CV.root = []; CV.prompt = ''; CV.intent = ''; cvSel = null; const ta = document.getElementById('cv-prompt'); if (ta) ta.value = ''; cvRender(); stoast('Page cleared', { label: 'Undo', fn: cvUndoLast }); return; }
     if (t.closest('#cv-code-btn')) { cvToggleCode(); return; }
     if (t.closest('#cv-copy')) { copy(cvFullPage(), t.closest('#cv-copy')); return; }
     if (t.closest('#cv-download')) { cvDownload(); return; }
-    if (t.closest('#cv-tpl-load')) { cvLoadTemplate(); return; }
   });
   document.addEventListener('change', (e) => {
     if (!document.getElementById('cv-app') || !CV) return;
     const t = e.target; if (!t || !t.getAttribute) return;
-    if (t.id === 'cv-tpl') { cvFillExamples(); return; }
     const textMain = t.getAttribute('data-cv-text');
     if (textMain !== null) { cvSetMainText(t.value); return; }
     const attr = t.getAttribute('data-cv-attr');
     if (attr) {
       const hit = cvSel ? cvFind(cvSel) : null;
       if (hit && hit.block.k === 'layout') {
-        const v = t.value;
-        cvPushUndo();
-        hit.block.attrs = hit.block.attrs || {};
+        const v = t.value; cvPushUndo(); hit.block.attrs = hit.block.attrs || {};
         if (v === '') delete hit.block.attrs[attr]; else hit.block.attrs[attr] = v;
         cvRender();
       }
@@ -2440,10 +1957,7 @@
     if (spacing !== null) {
       const hit = cvSel ? cvFind(cvSel) : null;
       if (hit && hit.block.k === 'layout') {
-        const key = t.value;
-        const v = CV_SPACING[key] || key;
-        cvPushUndo();
-        hit.block.attrs = hit.block.attrs || {};
+        const v = CV_SPACING[t.value] || t.value; cvPushUndo(); hit.block.attrs = hit.block.attrs || {};
         if (!v) delete hit.block.attrs['data-gap']; else hit.block.attrs['data-gap'] = v;
         cvRender();
       }
@@ -2453,28 +1967,7 @@
     if (varAttr) {
       const v = t.value;
       cvEditRoot((root) => { if (v === '') root.removeAttribute(varAttr); else root.setAttribute(varAttr, v); return true; });
-      return;
     }
-    const bgVar = t.getAttribute('data-cv-bg-variant');
-    if (bgVar !== null) {
-      const idx = Number(bgVar), v = t.value;
-      cvEditRoot((root) => {
-        const btn = cvGroupButtons(root)[idx]; if (!btn) return false;
-        if (v === '') btn.removeAttribute('data-variant'); else btn.setAttribute('data-variant', v);
-        return true;
-      });
-      return;
-    }
-    const bgLab = t.getAttribute('data-cv-bg-label');
-    if (bgLab !== null) {
-      const idx = Number(bgLab);
-      const raw = t.value.replace(/\s+/g, ' ').trim();
-      if (!raw) { cvRenderInspector(); return; }
-      cvEditRoot((root) => { const btn = cvGroupButtons(root)[idx]; if (!btn) return false; btn.textContent = raw; return true; });
-    }
-  });
-  document.addEventListener('input', (e) => {
-    if (e.target && e.target.id === 'cv-search' && document.getElementById('cv-app')) cvRenderPalette(e.target.value);
   });
   document.addEventListener('submit', (e) => {
     if (e.target && e.target.closest && e.target.closest('#cv-blocks')) e.preventDefault();
@@ -2482,56 +1975,26 @@
   document.addEventListener('keydown', (e) => {
     if (!document.getElementById('cv-app') || !CV) return;
     const t = e.target;
-    if (cvPreviewOpen) {
-      if (e.key === 'Escape') { e.preventDefault(); cvTogglePreview(false); }
-      return;
-    }
-    const menu = document.getElementById('cv-menu');
-    if (menu && !menu.hidden) {
-      if (e.key === 'Escape') { e.preventDefault(); cvMenuClose(); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); cvMenuMove(1); return; }
-      if (e.key === 'ArrowUp') { e.preventDefault(); cvMenuMove(-1); return; }
-    }
-    if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
-    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
-      if (cvSel) { e.preventDefault(); cvAct(e.key === 'ArrowUp' ? 'up' : 'down'); }
-      return;
-    }
-    if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
-      if (cvSel) {
-        e.preventDefault();
-        const node = document.querySelector(`#cv-blocks [data-cv-id="${CSS.escape(cvSel)}"]`);
-        const r = node ? node.getBoundingClientRect() : { left: 24, top: 90 };
-        cvMenuOpen(cvSel, r.left + 12, r.top + 12);
-      }
+    if (cvPreviewOpen) { if (e.key === 'Escape') { e.preventDefault(); cvTogglePreview(false); } return; }
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) {
+      if (t.id === 'cv-prompt' && (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); cvCompose(t.value); }
       return;
     }
     if (e.metaKey || e.ctrlKey) {
       if (!e.altKey && (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd')) { e.preventDefault(); cvZoomStep(1); return; }
       if (!e.altKey && (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract')) { e.preventDefault(); cvZoomStep(-1); return; }
       if (!e.altKey && e.key === '0') { e.preventDefault(); cvZoomFit(); return; }
-      if (!e.shiftKey && !e.altKey && (e.key === 'd' || e.key === 'D')) { if (cvSel) { e.preventDefault(); cvAct('dup'); } return; }
       if (!e.shiftKey && !e.altKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); cvUndoLast(); return; }
       return;
     }
     if (e.key === 'Escape') {
       if (cvSel) { e.preventDefault(); cvSelect(null); return; }
       if (cvPanel !== 'none') { e.preventDefault(); cvSetPanel('none'); return; }
-      const cp = document.getElementById('cv-code-panel');
-      if (cp && !cp.hidden) { e.preventDefault(); cvToggleCode(false); }
+      const cp = document.getElementById('cv-code-panel'); if (cp && !cp.hidden) { e.preventDefault(); cvToggleCode(false); }
       return;
     }
-    if (e.key === 'Delete' || e.key === 'Backspace') { if (cvSel) { e.preventDefault(); cvAct('del'); } return; }
-    if (e.key === 'Enter' && cvSel) {
-      const hit = cvFind(cvSel);
-      if (hit && hit.block.k === 'html' && !(t && t.closest && t.closest('button, a'))) {
-        const node = document.querySelector(`#cv-blocks [data-cv-id="${CSS.escape(cvSel)}"]`);
-        const target = cvFirstTextEl(node);
-        if (target && cvStartEdit(target)) e.preventDefault();
-      }
-    }
+    if (e.key === 'Delete' && cvSel) { e.preventDefault(); cvAct('del'); }
   });
-
 
   P.canvas = () => `${head('canvas')}
     <div class="ds-cv ds-cv-app" id="cv-app" data-panel="none">
@@ -2543,16 +2006,9 @@
             <button type="button" class="ds-cv-seg-btn" data-device-btn="mobile" id="cv-device-mobile" aria-pressed="false">Mobile</button>
           </div>
         </div>
-        <div class="ds-cv-tb ds-cv-tb-tpl" role="group" aria-label="Starter and template">
-          <label class="atlas-sr-only" for="cv-tpl">Template</label>
-          <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="cv-tpl"></select></span>
-          <label class="atlas-sr-only" for="cv-tpl-example">Template example</label>
-          <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="cv-tpl-example"></select></span>
-          <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-tpl-load">Load template</button>
-        </div>
         <div class="ds-cv-tb ds-cv-tb-end" data-end>
           <span class="ds-cv-saved" id="cv-saved" role="status" aria-live="polite">Saved in this browser</span>
-          <button type="button" class="atlas-button ds-cv-panel-toggle" data-size="sm" data-variant="secondary" id="cv-pal-btn" aria-expanded="false" aria-controls="cv-palette-panel">Blocks</button>
+          <button type="button" class="atlas-button ds-cv-panel-toggle" data-size="sm" data-variant="secondary" id="cv-pal-btn" aria-expanded="false" aria-controls="cv-palette-panel">Prompt</button>
           <button type="button" class="atlas-button ds-cv-panel-toggle" data-size="sm" data-variant="secondary" id="cv-insp-btn" aria-expanded="false" aria-controls="cv-side-panel">Inspector</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-undo" aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last change (Ctrl or &#8984; Z)" disabled>Undo</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-preview-btn" aria-pressed="false" title="See the page on the chosen device with no editor controls">Preview</button>
@@ -2569,7 +2025,7 @@
         </span>
         <button type="button" class="ds-cv-toggle" id="cv-zoom-fit" aria-pressed="false" title="Scale the device frame to fit the stage width">Fit width</button>
         <button type="button" class="ds-cv-toggle" id="cv-grid-btn" aria-pressed="true" title="Show or hide the column grid overlay"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M1.5 1.5h13v13h-13zM5 1.5v13M8 1.5v13M11 1.5v13M1.5 5h13M1.5 8h13M1.5 11h13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Grid lines</button>
-        <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-clear" title="Reset to one empty Stack; Undo brings the page back">Clear</button>
+        <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-clear" title="Reset the page; Undo brings it back">Clear</button>
         <span class="ds-cv-blockcount" id="cv-blockcount"></span>
       </div>
       <div class="ds-cv-code" id="cv-code-panel" hidden aria-label="Page code">
@@ -2585,27 +2041,23 @@
         <pre class="atlas-code" id="cv-code" tabindex="0" role="region" aria-label="Exported markup"></pre>
       </div>
       <div class="ds-cv-body">
-        <aside class="ds-cv-palette" id="cv-palette-panel" aria-label="Component palette">
+        <aside class="ds-cv-palette ds-cv-prompt" id="cv-palette-panel" aria-label="Prompt builder">
           <div class="ds-cv-panel-head">
-            <h2 class="ds-cv-panel-title">Blocks</h2>
-            <span class="ds-cv-count" id="cv-pal-count"></span>
-            <button type="button" class="ds-cv-panel-close" data-cv-panel-close aria-label="Close blocks panel">&times;</button>
+            <h2 class="ds-cv-panel-title">Prompt builder</h2>
+            <button type="button" class="ds-cv-panel-close" data-cv-panel-close aria-label="Close prompt panel">&times;</button>
           </div>
-          <div class="ds-cv-pal-search">
-            <label class="atlas-sr-only" for="cv-search">Search blocks</label>
-            <input class="atlas-text-field" data-size="sm" id="cv-search" type="search" placeholder="Search blocks" autocomplete="off">
+          <div class="ds-cv-prompt-body">
+            <label class="atlas-field__label" for="cv-prompt">Describe the page</label>
+            <textarea class="atlas-textarea ds-cv-prompt-input" id="cv-prompt" rows="5" placeholder="Login page with email and password, dark, roomy"></textarea>
+            <div class="ds-cv-prompt-row">
+              <button type="button" class="atlas-button" data-variant="primary" id="cv-compose">Compose page</button>
+            </div>
+            <p class="ds-cv-prompt-hint">The prompt is parsed offline into a layout intent and Atlas blocks: no model, no network. Every gap, radius, elevation, motion and colour comes from Atlas tokens.</p>
+            <div class="ds-cv-prompt-chips" id="cv-suggestions" aria-label="Example prompts"></div>
+            <p class="ds-cv-intent" id="cv-intent" role="status"></p>
           </div>
-          <div id="cv-palette" class="ds-cv-pal-list"></div>
         </aside>
         <section class="ds-cv-center" aria-label="Canvas stage">
-          <div class="ds-cv-howto" id="cv-howto" role="note" aria-label="How to build a page" hidden>
-            <ol class="ds-cv-howto-steps">
-              <li class="ds-cv-howto-step"><span class="ds-cv-howto-num" aria-hidden="true">1</span>Choose a starter page or click a block</li>
-              <li class="ds-cv-howto-step"><span class="ds-cv-howto-num" aria-hidden="true">2</span>Drop it on the page</li>
-              <li class="ds-cv-howto-step"><span class="ds-cv-howto-num" aria-hidden="true">3</span>Double-click text to edit, then Preview</li>
-            </ol>
-            <button type="button" class="ds-cv-howto-close" id="cv-howto-close">Got it</button>
-          </div>
           <div class="ds-cv-vp">
             <div class="ds-cv-canvas" id="cv-canvas">
               <div class="ds-cv-frame" id="cv-frame" data-device="desktop">
@@ -2615,7 +2067,7 @@
                 </div>
                 <div class="ds-cv-screen-wrap">
                   <div class="ds-cv-screen" id="cv-stage">
-                    <div id="cv-blocks" data-cv-container="root"></div>
+                    <div id="cv-blocks" data-cv-container="root" data-theme="light"></div>
                   </div>
                   <div class="ds-cv-grid" id="cv-grid" aria-hidden="true" hidden></div>
                 </div>
@@ -2651,38 +2103,22 @@
         </div>
       </div>
     </div>
-    <div id="cv-indicator" class="ds-cv-indicator" hidden></div>
-    <div class="ds-cv-menu" id="cv-menu" role="menu" aria-label="Block actions" hidden></div>
     <section class="ds-cv-guide">
       <h2 class="atlas-type-h4">What the canvas does</h2>
-      <p>It builds a page out of Atlas blocks on a device frame and writes the markup back out. Every block is live Atlas markup from the same stylesheet and script; the canvas only wraps it for selection and dragging.</p>
-      <h2 class="atlas-type-h4">Start in three steps</h2>
+      <p>A prompt-first page builder. Describe the page you want, press Compose page, and the offline composer parses the prompt into a layout intent and builds it from Atlas blocks, components and tokens. No model and no network call is involved; the same prompt always gives the same page.</p>
+      <h2 class="atlas-type-h4">Prompt first</h2>
       <ul class="atlas-list">
-        <li>Pick a starter page: Login page, Dashboard, Contact form and Empty page open as large cards at the top of the Blocks panel, so a page takes shape in one click.</li>
-        <li>Add a block: the Basics group carries Heading, Text, Form field, Button, Card, Picture, Table, Divider and Link, followed by Column, Row, Grid, Space box, Card panel and Section band, then every component grouped as before. Click a block to add it, or drag it onto the page; a line shows where it will land.</li>
-        <li>Edit and preview: double-click any text on the stage, or change the Text, Variant and Size fields in the inspector. Preview opens the page on the chosen device with the editor hidden, and Back to editor or Escape returns.</li>
-      </ul>
-      <h2 class="atlas-type-h4">Words for beginners</h2>
-      <ul class="atlas-list">
-        <li>Each block shows a plain everyday name first with the technical name beside it, and a one-line hint in the palette, on hover and in the inspector. The technical vocabulary stays in the Code panel and on the component pages.</li>
-        <li>The inspector shows the common choices first: text, variant or tone and size for a component; the main setting for a layout block. Everything else sits under More options.</li>
-        <li>Right-click a block on the stage or in the outline (or press Shift+F10 or the ContextMenu key) for Move up, Move down, Duplicate and Delete. Alt with Up or Down moves the selected block, Ctrl or &#8984; D duplicates it, Delete removes it and Escape clears the selection (then closes a panel or the code drawer).</li>
-        <li>The outline lists the page tree; click a row to select that block, or drag the row to move it. A selected layout block shows what it is for and its controls, with the fuller help in the inspector. The outline keeps a bounded scroll list so long pages stay responsive.</li>
-        <li>Double-click any text on the stage (a button, heading, label or paragraph) to edit it in place; Enter saves the text into the block and the export, and Escape cancels. Enter on a selected block starts editing its first text. The inspector Text field edits the same text without reaching for the stage.</li>
-        <li>Blocks with page weight fill the device frame at the top level, so a page header, card or table spans the page instead of collapsing; form controls and small controls keep their natural width. Inside a Grid, blocks fill their column.</li>
-        <li>Calendar blocks render the Atlas calendar window on the stage: the calendar markup becomes an <code>atlas-calendar</code> element and Atlas.init builds the month grid, never the browser's native date picker.</li>
-        <li>The top toolbar keeps the everyday tools: device buttons, the template list and Load template, Undo, Preview and Code, with Blocks and Inspector toggles at narrow widths. The Advanced bar below it holds the zoom controls (the &minus; and + buttons, the percentage to reset to 100%, and Fit width), Grid lines, Clear and the block count. Ctrl or &#8984; with + or &minus; zooms, and Ctrl or &#8984; 0 fits to width; dragging still lands on the right block at every zoom level.</li>
-        <li>Preview hides the editor chrome and shows the page as a visitor sees it on the chosen device, scaled to fit the window; Back to editor or Escape returns to the editor.</li>
-        <li>On the first visit a short How to build a page strip shows the three steps; Got it dismisses it for this browser.</li>
-        <li>At wide widths the palette, stage and inspector sit in three columns, each scrolling on its own. Below 1200px the palette and inspector open from the Blocks and Inspector buttons, and on phones they open as sheets over the stage.</li>
-        <li>Undo (the toolbar button or Ctrl or &#8984; Z) restores the last change; Clear can be undone too, and the toolbar reads &ldquo;Saved in this browser&rdquo; as you edit. Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples. Clear resets the page to one empty Stack.</li>
-        <li>The device buttons switch between Desktop 1280px, Tablet 768px and Mobile 390px. The page tree, device and zoom stay in this browser, so a reload brings the canvas back.</li>
-        <li>Grid lines overlays the device frame with the layout grid: 12 columns on Desktop, 8 on Tablet and 4 on Mobile, with 16px gutters and 16px page margins on mobile or 24px otherwise. It is a visual guide only, pointer events pass through it, and it never enters the exported markup.</li>
+        <li>Write a plain sentence, such as “Login page with email and password, dark, roomy” or “Dashboard with 4 stats and a recent list, high contrast”. The composer detects the page kind (login, sign up, dashboard, contact, settings, pricing, landing, form or a generic page), the fields, the stat count, the density, the spacing (Data gap from the space scale) and the look (theme, high contrast).</li>
+        <li>Every built block is live Atlas markup drawn from the component specs: only atlas-* classes, data-* contract attributes and Atlas tokens. No inline styles, no external assets and no scaffolding reach the page or the export.</li>
+        <li>Select any block on the stage or in the outline to edit its text, variant, columns, padding or spacing in the inspector; Move, Duplicate and Delete sit above the controls. Clear resets the page and Undo or Ctrl/Cmd Z brings it back.</li>
+        <li>The canvas chrome and stage draw from the same tokens: spacing from the Atlas space scale, radius, elevation, motion, colour and type from Atlas semantic tokens. Grid lines are Atlas space tokens (space-4 gutters, space-6 margins on desktop and tablet, space-4 on mobile) and never enter the export.</li>
+        <li>Preview shows the composed page on the active device with the editor hidden; Back to editor or Escape returns. Device buttons switch Desktop, Tablet and Mobile, and the Advanced bar holds zoom, Fit width, Grid lines, Clear and the block count.</li>
       </ul>
       <h2 class="atlas-type-h4">The markup out</h2>
-      <p>Code opens a drawer with the full page: doctype, html with lang, dir, data-theme, data-brand and data-density from the current preview settings, head with atlas.css, custom.css and atlas.js exactly as the pack's skeleton, and body holding the canvas blocks. Copy markup copies it; Download canvas.html saves it.</p>
-      <p>Only Atlas markup goes out: atlas-* classes and data-* attributes, with no inline style and no documentation scaffolding. Preview-only styles and scripts inside an example are dropped when the block is added, and the status line checks the output against the class list in atlas.css and atlas.js.</p>
+      <p>Code opens the single exported HTML file: doctype, html with lang, dir, data-theme, data-brand, data-density and data-contrast when high contrast is asked, and a head that links the published Atlas stylesheet, custom stylesheet and script by absolute URL (${CV_ASSETS.css}, ${CV_ASSETS.custom}, ${CV_ASSETS.js}) so the file works when online. The page body holds only Atlas components, primitives and tokens.</p>
+      <p>The status line validates the generated HTML against the contracts with the same zero-dependency validator the build and CLI use (_core/validate.mjs), and checks every class against atlas.css. Copy markup copies it; Download canvas.html saves it.</p>
     </section>`;
+
 
 
   // ---------------------------------------------------------------- component page

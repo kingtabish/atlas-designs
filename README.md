@@ -23,7 +23,7 @@ node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css _core/
 node _core/smoke.mjs --harness
 node _core/smoke.mjs --browser chromium   # firefox, webkit
 node _core/smoke.mjs --widths
-node _core/canvas-proof.mjs               # chromium, firefox and webkit
+node _core/canvas-proof.mjs               # prompt composer, token sourcing, export validation; chromium, firefox and webkit
 ```
 
 The build generates all 116 component contracts from `_core/atlas.data.js`, runs the drift check against the specs, validates every spec example and template against the contracts, proves the validator with positive and negative fixtures, checks every component token resolves and is wired, checks contrast in light, dark and high-contrast light/dark, and fails on invented classes, attributes, variants, stale files or token drift.
@@ -35,6 +35,11 @@ Set on `<html>` (or any container subtree): `data-theme` (`light`, `dark`, `auto
 ## Telemetry
 
 Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers.
+
+
+## Canvas
+
+The Canvas (`#canvas`) is a prompt-first page builder. A deterministic offline composer parses a plain prompt into a layout intent (page kind, fields, stat count, spacing, density, theme, high contrast, alert tone) and builds the page only from Atlas components, primitives and tokens: no model and no network call. Every canvas chrome and stage value comes from Atlas tokens (space scale for spacing, semantic tokens for radius, elevation, motion and colour). The exported single HTML file links the published assets by absolute URL (`https://atlas-designs-iota.vercel.app/_core/atlas.css`, `_custom/custom.css`, `_core/atlas.js`) and is checked by `_core/validate.mjs` against the contracts; the validator runs in the browser as well as Node.
 
 ## CI
 

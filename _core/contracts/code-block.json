@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "code-block",
   "version": "1.0.0",
-  "atlas": "1.47.0",
+  "atlas": "1.48.0",
   "status": "stable",
   "description": "Preformatted code with a language label and a copy button.",
   "root": {
