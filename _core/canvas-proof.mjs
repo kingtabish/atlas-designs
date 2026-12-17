@@ -5,6 +5,9 @@
  * switch device, edit the inspector and undo, seed a template example, delete and clear selection,
  * read and check the exported markup, reload and confirm persistence, drag at non-100% zoom,
  * and the responsive layout at 320, 390, 768 and 1280 (no sideways overflow, panels collapse).
+ * Generate with AI is proved against local mock Ollama and OpenAI-compatible servers (endpoint, model
+ * picker, system prompt, sanitising, editable blocks, Undo, remote refusal, localStorage); when Ollama
+ * answers on http://127.0.0.1:11434, one real generation runs and must contain only Atlas classes.
  * Any console error or page error fails the engine.
  *
  *   node _core/canvas-proof.mjs                 (chromium, firefox and webkit)
@@ -34,6 +37,54 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
+// Local mock LLMs for the Generate with AI flow: one speaks Ollama's native API, the other only
+// OpenAI's. They record what the canvas sends so the whole flow is proved without a real model.
+const mockRequests = [];
+const sendJson = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify(obj)); };
+const cors = (req, res) => {
+  if (req.method !== 'OPTIONS') return false;
+  res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' }); res.end(); return true;
+};
+const mockCanned = '```html\n<style>.cv-x { color: red; }</style>\n<section class="atlas-section" data-surface="subtle">\n  <h2 class="atlas-type-h3">Mock generated heading</h2>\n  <p class="atlas-type-body">Built by the local mock model.</p>\n  <div class="atlas-alert" data-tone="info"><p class="atlas-alert__title">Local only</p></div>\n  <button type="button" class="atlas-button bogus-class atlas-not-a-real-class" data-variant="primary" style="color:red" onclick="window.__cvPwned = true">Continue</button>\n  <img src="https://example.com/tracker.png" alt="">\n  <script>window.__cvPwned = true;</script>\n</section>\n```';
+const mockLlm = http.createServer((req, res) => {
+  const u = new URL(req.url, 'http://127.0.0.1');
+  let body = '';
+  req.on('data', (c) => { body += c; });
+  req.on('end', () => {
+    if (cors(req, res)) return;
+    if (req.method === 'GET' && u.pathname === '/api/tags') { sendJson(res, 200, { models: [{ name: 'atlas-mock:latest', model: 'atlas-mock:latest', size: 0 }] }); return; }
+    if (req.method === 'GET' && u.pathname === '/v1/models') { sendJson(res, 200, { object: 'list', data: [{ id: 'atlas-mock:latest', object: 'model' }] }); return; }
+    if (req.method === 'POST' && (u.pathname === '/api/chat' || u.pathname === '/v1/chat/completions')) {
+      let parsed = {}; try { parsed = JSON.parse(body || '{}'); } catch (e) { parsed = {}; }
+      mockRequests.push({ path: u.pathname, body: parsed });
+      if (u.pathname === '/api/chat') sendJson(res, 200, { model: 'atlas-mock:latest', message: { role: 'assistant', content: mockCanned }, done: true });
+      else sendJson(res, 200, { id: 'mock', object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: mockCanned }, finish_reason: 'stop' }] });
+      return;
+    }
+    sendJson(res, 404, { error: 'not found' });
+  });
+});
+await new Promise((r) => mockLlm.listen(0, '127.0.0.1', r));
+const mockBase = `http://127.0.0.1:${mockLlm.address().port}`;
+const mockOpenai = http.createServer((req, res) => {
+  const u = new URL(req.url, 'http://127.0.0.1');
+  let body = '';
+  req.on('data', (c) => { body += c; });
+  req.on('end', () => {
+    if (cors(req, res)) return;
+    if (req.method === 'GET' && u.pathname === '/v1/models') { sendJson(res, 200, { object: 'list', data: [{ id: 'atlas-openai-mock', object: 'model' }] }); return; }
+    if (req.method === 'POST' && u.pathname === '/v1/chat/completions') {
+      let parsed = {}; try { parsed = JSON.parse(body || '{}'); } catch (e) { parsed = {}; }
+      mockRequests.push({ path: u.pathname, body: parsed });
+      sendJson(res, 200, { choices: [{ index: 0, message: { role: 'assistant', content: '<div class="atlas-card"><h2 class="atlas-type-h3">OpenAI mock card</h2><button type="button" class="atlas-button" data-variant="secondary">Go</button></div>' }, finish_reason: 'stop' }] });
+      return;
+    }
+    sendJson(res, 404, { error: 'not found' });
+  });
+});
+await new Promise((r) => mockOpenai.listen(0, '127.0.0.1', r));
+const mockOpenaiBase = `http://127.0.0.1:${mockOpenai.address().port}/v1`;
+
 // The same class universe the build checks examples against.
 const cssText = fs.readFileSync(path.join(root, '_core/atlas.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const jsText = fs.readFileSync(path.join(root, '_core/atlas.js'), 'utf8');
@@ -41,6 +92,7 @@ const atlasClasses = new Set([...cssText.matchAll(/\.(atlas-[\w-]+)/g)].map((m) 
 for (const m of jsText.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)) atlasClasses.add(m[1]);
 
 const argEngine = (() => { const i = process.argv.indexOf('--browser'); return i > -1 ? process.argv[i + 1] : null; })();
+const argNoReal = process.argv.includes('--no-real');
 const engines = argEngine ? [argEngine] : ['chromium', 'firefox', 'webkit'];
 
 const check = (cond, msg, fails) => { if (!cond) fails.push(msg); };
@@ -87,6 +139,9 @@ for (const engine of engines) {
     if (m.type() !== 'error') return;
     const text = m.text();
     if (engine === 'firefox' && /Skipped ViewTransition due to document being hidden/.test(text)) return;
+    const loc = (typeof m.location === 'function' && m.location()) || {};
+    // the dead-endpoint test deliberately fetches 127.0.0.1:59999; browsers log the refusal
+    if (/127\.0\.0\.1:59999/.test((loc.url || '') + ' ' + text) && /Failed to load resource|Cross-Origin Request Blocked/.test(text)) return;
     errors.push('console: ' + text);
   });
   page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));
@@ -215,15 +270,15 @@ for (const engine of engines) {
   const gridOn = await page.evaluate(() => ({ hidden: document.getElementById('cv-grid').hidden, pressed: document.getElementById('cv-grid-btn').getAttribute('aria-pressed'), n: document.getElementById('cv-grid').children.length }));
   check(!gridOn.hidden && gridOn.pressed === 'true' && gridOn.n === 12, 'grid overlay toggle did not bring the 12 guides back', fails);
 
-  // 5. Select the first stack in the outline, change Gap to 6 in the inspector
+  // 5. Select the first stack in the outline, set Spacing to Roomy in the inspector (maps to data-gap 8)
   await page.click('#cv-tree [data-cv-tree] >> nth=0');
   await sleep(80);
-  check(await page.evaluate(() => !!document.querySelector('#cv-inspector #cv-attr-data-gap')), 'gap control missing for stack', fails);
-  await page.selectOption('#cv-inspector #cv-attr-data-gap', '6');
+  check(await page.evaluate(() => !!document.querySelector('#cv-inspector #cv-spacing')), 'spacing control missing for stack', fails);
+  await page.selectOption('#cv-inspector #cv-spacing', 'roomy');
   await sleep(100);
   m = await markup();
-  check(m.includes('<div class="atlas-stack" data-gap="6">'), 'inspector gap change not in markup', fails);
-  check(/<div class="atlas-stack" data-gap="6">\s*<div class="atlas-alert"/.test(m), 'stack lost its child after the inspector change', fails);
+  check(m.includes('<div class="atlas-stack" data-gap="8">'), 'inspector spacing change not in markup', fails);
+  check(/<div class="atlas-stack" data-gap="8">\s*<div class="atlas-alert"/.test(m), 'stack lost its child after the inspector change', fails);
 
   // 6. Delete the button with the keyboard; Escape clears a selection
   const btnId = await page.evaluate(() => { const r = [...document.querySelectorAll('#cv-tree [data-cv-tree]')].find((x) => x.querySelector('.ds-cv-tname').textContent === 'Button'); return r && r.getAttribute('data-cv-tree'); });
@@ -343,25 +398,25 @@ for (const engine of engines) {
   await sleep(60);
   await page.click('#cv-zoom-label');
   await sleep(80);
-  const gapVal = () => page.evaluate(() => { const s = document.querySelector('#cv-inspector #cv-attr-data-gap'); return s ? s.value : null; });
+  const gapVal = () => page.evaluate(() => { const s = document.querySelector('#cv-inspector #cv-spacing'); return s ? s.value : null; });
   await page.click('#cv-tree [data-cv-tree] >> nth=0');
   await sleep(80);
   const gapBefore = await gapVal();
-  check(gapBefore !== null, 'gap control missing for the undo check', fails);
-  await page.selectOption('#cv-inspector #cv-attr-data-gap', '10');
+  check(gapBefore !== null, 'spacing control missing for the undo check', fails);
+  await page.selectOption('#cv-inspector #cv-spacing', 'roomy');
   await sleep(100);
-  check((await gapVal()) === '10' && (await markup()).includes('<div class="atlas-stack" data-gap="10">'), 'inspector edit to gap 10 not applied', fails);
+  check((await gapVal()) === 'roomy' && (await markup()).includes('<div class="atlas-stack" data-gap="8">'), 'inspector spacing change to roomy not applied', fails);
   await page.click('#cv-undo');
   await sleep(100);
-  check((await gapVal()) === gapBefore && !(await markup()).includes('<div class="atlas-stack" data-gap="10">'), 'Undo button did not restore the gap', fails);
+  check((await gapVal()) === gapBefore && !(await markup()).includes('<div class="atlas-stack" data-gap="8">'), 'Undo button did not restore the spacing', fails);
   await page.click('#cv-tree [data-cv-tree] >> nth=0');
   await sleep(60);
-  await page.selectOption('#cv-inspector #cv-attr-data-gap', '8');
+  await page.selectOption('#cv-inspector #cv-spacing', 'tight');
   await sleep(100);
-  check((await gapVal()) === '8', 'second inspector edit not applied', fails);
+  check((await gapVal()) === 'tight', 'second inspector spacing edit not applied', fails);
   await page.keyboard.down('Control'); await page.keyboard.press('KeyZ'); await page.keyboard.up('Control');
   await sleep(100);
-  check((await gapVal()) === gapBefore, `Ctrl+Z did not undo the inspector edit (gap ${await gapVal()}, expected ${gapBefore})`, fails);
+  check((await gapVal()) === gapBefore, `Ctrl+Z did not undo the inspector edit (spacing ${await gapVal()}, expected ${gapBefore})`, fails);
   await page.click('#cv-clear');
   await sleep(80);
   check(!(await markup()).includes('Transfer money'), 'Clear did not empty the page', fails);
@@ -518,6 +573,271 @@ for (const engine of engines) {
   }
   await page.setViewportSize({ width: 1280, height: 900 });
 
+  // 15. 1.41.0 beginner-first canvas: plain labels and hints, starter pages, the how-to strip,
+  // preview mode, the Advanced bar, the inspector's More options and the root-level sizing fix.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base + '#canvas', { waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(220);
+  const bars141 = await page.evaluate(() => {
+    const vis = (sel) => { const el = document.querySelector(sel); if (!el) return false; const r = el.getBoundingClientRect(); return !!r.width && !!r.height; };
+    return {
+      top: !!document.querySelector('.ds-cv-top'), adv: !!document.querySelector('#cv-advanced'),
+      preview: vis('#cv-preview-btn'), undo: vis('#cv-undo'), code: vis('#cv-code-btn'), tpl: vis('#cv-tpl'),
+      zoomInAdv: !!document.querySelector('#cv-advanced #cv-zoom-in'), gridInAdv: !!document.querySelector('#cv-advanced #cv-grid-btn'),
+      topHasZoom: !!document.querySelector('.ds-cv-top #cv-zoom-in'),
+    };
+  });
+  check(bars141.top && bars141.adv && bars141.preview && bars141.undo && bars141.code && bars141.tpl, 'the primary toolbar is missing a tool', fails);
+  check(bars141.zoomInAdv && bars141.gridInAdv && !bars141.topHasZoom, 'zoom and grid lines are not in the Advanced bar', fails);
+  const fit141 = await page.evaluate(() => { const app = document.getElementById('cv-app'); const r = app.getBoundingClientRect(); return { varH: app.style.getPropertyValue('--ds-cv-h'), bottom: r.bottom, winH: window.innerHeight, scrollY: window.scrollY }; });
+  check(/^\d+px$/.test(fit141.varH) && Math.abs(fit141.bottom - fit141.winH) <= 2 && fit141.scrollY === 0, `canvas app does not fit the viewport (--ds-cv-h ${fit141.varH || 'unset'}, bottom ${Math.round(fit141.bottom)} of ${fit141.winH})`, fails);
+  const pal141 = await page.evaluate(() => {
+    const get = (k) => { const el = document.querySelector('#cv-palette [data-pal="' + k + '"]'); if (!el) return null; return { name: (el.querySelector('.ds-cv-pal-name') || {}).textContent || '', tech: (el.querySelector('.ds-cv-pal-tech') || {}).textContent || '', sub: (el.querySelector('.ds-cv-pal-sub') || {}).textContent || '', title: el.getAttribute('title') || '' }; };
+    return { fld: get('basic:field'), ph: get('spec:page-header'), btn: get('spec:button'), hd: get('basic:heading'), pic: get('spec:figure'), stack: get('layout:stack') };
+  });
+  check(!!pal141.fld && pal141.fld.name === 'Form field' && pal141.fld.sub.length > 5 && pal141.fld.title.length > 8, 'the Form field block lacks a plain name or hint', fails);
+  check(!!pal141.ph && pal141.ph.name === 'Page heading' && pal141.ph.tech === 'Page header' && pal141.ph.sub.length > 5, 'the page header is not shown as a plain name over its technical name', fails);
+  check(!!pal141.btn && pal141.btn.name === 'Button' && pal141.btn.sub.length > 5 && !!pal141.hd && pal141.hd.name === 'Heading' && !!pal141.pic && pal141.pic.name === 'Picture', 'the Basics blocks or their hints are missing', fails);
+  check(!!pal141.stack && pal141.stack.name === 'Column' && pal141.stack.tech === 'Stack', 'the Column layout block is not named plainly over Stack', fails);
+  const starters141 = await page.evaluate(() => [...document.querySelectorAll('#cv-palette [data-starter]')].map((b) => ({ id: b.getAttribute('data-starter'), h: b.getBoundingClientRect().height })));
+  check(starters141.length === 4 && starters141.every((s) => s.h >= 64), `starter cards are ${starters141.length}, expected 4 large cards`, fails);
+  check(starters141.map((s) => s.id).join(',') === 'login,dashboard,payment,empty', 'starter cards are not Login, Dashboard, Payment form and Empty page', fails);
+  await page.click('#cv-palette [data-starter="login"]');
+  await sleep(160);
+  m = await markup();
+  check(m.includes('Sign in') && m.includes('type="email"') && m.includes('type="password"'), 'Login starter did not build a sign-in page', fails);
+  await page.click('#cv-palette [data-starter="dashboard"]');
+  await sleep(160);
+  m = await markup();
+  check((m.match(/class="atlas-stat"/g) || []).length >= 3 && m.includes('Dashboard'), 'Dashboard starter did not build three stats', fails);
+  const st141 = await page.evaluate(() => ({ ok: document.getElementById('cv-code-status').getAttribute('data-ok'), text: document.getElementById('cv-code-status').textContent }));
+  check(st141.ok === 'true' && /^Clean markup/.test(st141.text), `starter markup is not clean: ${st141.text}`, fails);
+  await page.click('#cv-palette [data-starter="payment"]');
+  await sleep(160);
+  m = await markup();
+  check(m.includes('Make a payment') && m.includes('atlas-select') && m.includes('atlas-textarea'), 'Payment form starter is incomplete', fails);
+  await page.click('#cv-palette [data-starter="empty"]');
+  await sleep(120);
+  check(await page.evaluate(() => document.querySelectorAll('#cv-blocks > [data-cv-container]').length === 1 && document.querySelectorAll('#cv-blocks [data-cv-id]').length === 1), 'Empty page starter did not reset to one empty stack', fails);
+  // root-level sizing: a page header fills the frame instead of measuring 0px, a button stays natural
+  await page.click('#cv-palette [data-pal="spec:page-header"]');
+  await sleep(140);
+  const hdrW = await page.evaluate(() => { const el = document.querySelector('#cv-blocks > .atlas-page-header'); if (!el) return null; const r = el.getBoundingClientRect(); const stage = document.getElementById('cv-stage').getBoundingClientRect(); return { w: r.width, h: r.height, stage: stage.width }; });
+  check(!!hdrW && hdrW.w > 200 && hdrW.h > 20 && hdrW.w <= hdrW.stage + 1, `root page header measures ${hdrW ? Math.round(hdrW.w) : 'none'}px wide in a ${hdrW ? Math.round(hdrW.stage) : 0}px frame`, fails);
+  await page.click('#cv-palette [data-pal="spec:button"]');
+  await sleep(140);
+  const btnW141 = await page.evaluate(() => { const els = [...document.querySelectorAll('#cv-blocks > .atlas-button')]; const el = els[els.length - 1]; return el ? el.getBoundingClientRect().width : 0; });
+  check(btnW141 > 30 && btnW141 < 300, `root button keeps its natural width (${Math.round(btnW141)}px)`, fails);
+  // inspector: hint, common controls first, a closed More options disclosure and the Text field
+  await page.click('#cv-tree [data-cv-tree] >> nth=0');
+  await sleep(80);
+  const ins141 = await page.evaluate(() => { const i = document.getElementById('cv-inspector'); const d = i.querySelector('details.ds-cv-more'); return { hint: (i.querySelector('.ds-cv-ins-sub') || {}).textContent || '', more: !!d, moreOpen: !!(d && d.open), gap: !!i.querySelector('#cv-spacing') }; });
+  check(ins141.hint.length > 8 && ins141.more && !ins141.moreOpen && ins141.gap, 'the inspector does not show a hint, the spacing control and a closed More options disclosure', fails);
+  await page.click('#cv-tree [data-cv-tree] >> nth=1');
+  await sleep(80);
+  const txtField141 = await page.evaluate(() => { const f = document.getElementById('cv-text-main'); return f ? f.value : null; });
+  check(!!txtField141, 'the inspector has no Text field for a block with text', fails);
+  await page.fill('#cv-text-main', 'Edited heading');
+  await page.keyboard.press('Tab');
+  await sleep(140);
+  m = await markup();
+  check(m.includes('Edited heading'), 'the inspector Text edit did not reach the markup', fails);
+  // how-to strip: shown on first use, dismissible, dismissal survives a reload
+  const howto141 = await page.evaluate(() => { const h = document.getElementById('cv-howto'); return h ? { hidden: h.hidden, text: h.textContent } : null; });
+  check(!!howto141 && !howto141.hidden && /step|starter|block/i.test(howto141.text), 'the how-to strip is not shown on first use', fails);
+  await page.click('#cv-howto-close');
+  await sleep(60);
+  check(await page.evaluate(() => document.getElementById('cv-howto').hidden), 'Got it did not dismiss the how-to strip', fails);
+  // preview mode hides the editor chrome and shows the page on the chosen device
+  await page.click('#cv-device-mobile');
+  await sleep(80);
+  await page.click('#cv-preview-btn');
+  await sleep(180);
+  const prev141 = await page.evaluate(() => {
+    const p = document.getElementById('cv-preview'); if (!p) return null;
+    const visible = (el) => { if (!el) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().width > 0; };
+    const f = document.getElementById('cv-preview-frame');
+    return { shown: !p.hidden && visible(p), chromeTop: visible(document.querySelector('.ds-cv-top')), chromeBody: visible(document.querySelector('.ds-cv-body')), frameW: f ? parseFloat(f.style.width || getComputedStyle(f).width) : 0, hasHeading: p.textContent.includes('Edited heading'), back: !!document.getElementById('cv-preview-exit') };
+  });
+  check(!!prev141 && prev141.shown && !prev141.chromeTop && !prev141.chromeBody, 'Preview did not hide the editor chrome and show the page', fails);
+  check(prev141.frameW === 390 && prev141.hasHeading && prev141.back, 'Preview does not show the page at the mobile width with a way back', fails);
+  await page.click('#cv-preview-exit');
+  await sleep(160);
+  check(await page.evaluate(() => { const p = document.getElementById('cv-preview'); const top = document.querySelector('.ds-cv-top'); return p.hidden && getComputedStyle(top).display !== 'none' && document.getElementById('cv-app').getAttribute('data-preview') === 'false'; }), 'Back to editor did not restore the editor', fails);
+  await page.click('#cv-device-desktop');
+  await sleep(60);
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(220);
+  check(await page.evaluate(() => document.getElementById('cv-howto').hidden), 'the how-to dismissal did not survive a reload', fails);
+
+
+  // 16. 1.41.0 auto layout and text sizing: text-bearing blocks span the page instead of wrapping
+  // one word per row, top-level blocks sit on a real gap, page padding is comfortable, and the
+  // simple Spacing choice (Tight / Normal / Roomy) drives data-gap.
+  await page.click('#cv-palette [data-starter="empty"]');
+  await sleep(140);
+  await page.click('#cv-palette [data-pal="basic:heading"]');
+  await sleep(140);
+  const head141 = await page.evaluate(() => {
+    const root = document.getElementById('cv-blocks');
+    const h = [...root.querySelectorAll('[data-cv-id]')].find((el) => /atlas-type-h/.test(el.className));
+    if (!h) return null;
+    const cs = getComputedStyle(root);
+    const contentW = root.offsetWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const lh = parseFloat(getComputedStyle(h).lineHeight) || 1;
+    return { w: h.offsetWidth, h: h.offsetHeight, contentW, padT: parseFloat(cs.paddingTop) || 0, padL: parseFloat(cs.paddingLeft) || 0, lines: Math.max(1, Math.round(h.offsetHeight / lh)) };
+  });
+  check(!!head141 && head141.w >= head141.contentW * 0.85 && head141.lines <= 2, `bare heading measures ${head141 ? Math.round(head141.w) + 'x' + Math.round(head141.h) : 'none'}px in a ${head141 ? Math.round(head141.contentW) : 0}px page`, fails);
+  check(!!head141 && head141.padT >= 16 && head141.padL >= 16, `page padding is ${head141 ? head141.padT + '/' + head141.padL : 'none'}px, expected comfortable padding`, fails);
+  await page.click('#cv-palette [data-pal="basic:text"]');
+  await sleep(140);
+  const gap141 = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('#cv-blocks > [data-cv-id]')].filter((el) => !el.hasAttribute('data-cv-container'));
+    if (els.length < 2) return null;
+    const a = els[0].getBoundingClientRect(), b = els[1].getBoundingClientRect();
+    return { gap: b.top - a.bottom };
+  });
+  check(!!gap141 && gap141.gap > 2, `two dropped blocks have a gap of ${gap141 ? Math.round(gap141.gap) : 'none'}px, expected real whitespace between them`, fails);
+  await page.selectOption('#cv-tpl', 'template-accounts');
+  await sleep(100);
+  await page.selectOption('#cv-tpl-example', '0');
+  await page.click('#cv-tpl-load');
+  await sleep(360);
+  const tpl141 = await page.evaluate(() => {
+    const root = document.getElementById('cv-blocks');
+    const ph = root.querySelector('.atlas-page-header');
+    const title = ph ? ph.querySelector('h1, h2, .atlas-page-header__title') : null;
+    const bc = root.querySelector('.atlas-breadcrumb');
+    const cs = getComputedStyle(root);
+    const contentW = root.offsetWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const lines = (el) => el ? Math.max(1, Math.round(el.offsetHeight / (parseFloat(getComputedStyle(el).lineHeight) || 1))) : 0;
+    return { contentW, phW: ph ? ph.offsetWidth : 0, titleW: title ? title.offsetWidth : 0, titleLines: lines(title), bcW: bc ? bc.offsetWidth : 0, bcLines: lines(bc) };
+  });
+  check(tpl141.phW >= tpl141.contentW * 0.8 && tpl141.titleW >= 120 && tpl141.titleLines <= 3, `seeded page header is ${Math.round(tpl141.phW)}px wide with a ${Math.round(tpl141.titleW)}px title over ${tpl141.titleLines} lines in a ${Math.round(tpl141.contentW)}px page`, fails);
+  check(!tpl141.bcW || (tpl141.bcW >= tpl141.contentW * 0.2 && tpl141.bcLines <= 3), `seeded breadcrumb is ${Math.round(tpl141.bcW)}px wide over ${tpl141.bcLines} lines`, fails);
+  await page.click('#cv-tree [data-cv-tree] >> nth=0');
+  await sleep(100);
+  const sp141 = await page.evaluate(() => { const s = document.getElementById('cv-spacing'); return s ? { val: s.value, opts: [...s.options].map((o) => o.textContent) } : null; });
+  check(!!sp141 && sp141.opts.join(',') === 'Default,Tight,Normal,Roomy', `Spacing choice options are ${sp141 ? sp141.opts.join(',') : 'missing'}`, fails);
+  const kidGap141 = () => page.evaluate(() => {
+    const st = document.querySelector('#cv-blocks [data-cv-id][data-cv-container]');
+    if (!st) return null;
+    const kids = [...st.children].filter((c) => c.hasAttribute && c.hasAttribute('data-cv-id'));
+    if (kids.length < 2) return null;
+    return { attr: st.getAttribute('data-gap'), gap: kids[1].getBoundingClientRect().top - kids[0].getBoundingClientRect().bottom };
+  });
+  await page.selectOption('#cv-inspector #cv-spacing', 'roomy');
+  await sleep(150);
+  const gRoomy141 = await kidGap141();
+  await page.click('#cv-tree [data-cv-tree] >> nth=0');
+  await sleep(60);
+  await page.selectOption('#cv-inspector #cv-spacing', 'tight');
+  await sleep(150);
+  const gTight141 = await kidGap141();
+  m = await markup();
+  check(!!gRoomy141 && !!gTight141 && gRoomy141.attr === '8' && gTight141.attr === '2' && gRoomy141.gap > gTight141.gap + 4, `Spacing choice did not change the gap between blocks (roomy ${gRoomy141 && Math.round(gRoomy141.gap)}, tight ${gTight141 && Math.round(gTight141.gap)})`, fails);
+  check(/<div class="atlas-stack" data-gap="2"/.test(m), 'Spacing tight is not in the exported markup', fails);
+
+  // 16. 1.42.0: Generate with AI. The local mock proves the whole flow: the panel sits behind the
+  // Generate with AI button, lists models from /api/tags, sends the strict Atlas system prompt,
+  // sanitises the canned answer, adds editable blocks, refuses remote addresses and keeps settings.
+  await page.goto(base + '#canvas', { waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(220);
+  await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(220);
+  await page.click('#cv-clear');
+  await sleep(80);
+  check(await page.evaluate(() => { const b = document.getElementById('cv-ai-btn'); return !!b && /generate with ai/i.test(b.textContent) && b.getAttribute('aria-expanded') === 'false'; }), 'Generate with AI button missing or mislabelled', fails);
+  await page.click('#cv-ai-btn');
+  await sleep(150);
+  check(await page.evaluate(() => !document.getElementById('cv-ai-panel').hidden && document.getElementById('cv-ai-btn').getAttribute('aria-expanded') === 'true'), 'Generate with AI panel did not open', fails);
+  check(await page.evaluate(() => /ollama/i.test(document.getElementById('cv-ai-fallback').textContent) && /install/i.test(document.getElementById('cv-ai-fallback').textContent) && /privacy|local address|internet/i.test(document.getElementById('cv-ai-privacy').textContent)), 'no-LLM fallback or privacy line missing', fails);
+  // a dead local port answers with the plain install message
+  await page.fill('#cv-ai-endpoint', 'http://127.0.0.1:59999');
+  await page.click('#cv-ai-connect');
+  await page.waitForFunction(() => /No answer|only talks to/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 12000 });
+  const aiDown = await page.evaluate(() => ({ text: document.getElementById('cv-ai-status').textContent, tone: document.getElementById('cv-ai-status').getAttribute('data-tone') }));
+  check(aiDown.tone === 'error' && /No answer at http:\/\/127\.0\.0\.1:59999/.test(aiDown.text) && /ollama\.com\/download/.test(aiDown.text) && /ollama pull/.test(aiDown.text), `dead endpoint message unclear: ${aiDown.text}`, fails);
+  // connect to the Ollama-style mock: the picker lists installed models from /api/tags
+  await page.fill('#cv-ai-endpoint', mockBase);
+  await page.click('#cv-ai-connect');
+  await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
+  const aiConn = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, models: [...document.querySelectorAll('#cv-ai-model option')].map((o) => o.value), model: document.getElementById('cv-ai-model').value, stored: JSON.parse(localStorage.getItem('atlas-canvas-ai') || '{}') }));
+  check(/^Connected\. 1 model found; using atlas-mock:latest\.$/.test(aiConn.status) && aiConn.models.join(',') === 'atlas-mock:latest' && aiConn.model === 'atlas-mock:latest', `model picker did not use /api/tags: ${aiConn.status} / ${aiConn.models.join(',')}`, fails);
+  check(aiConn.stored.endpoint === mockBase && aiConn.stored.model === 'atlas-mock:latest' && aiConn.stored.kind === 'ollama', `endpoint or model not stored in localStorage: ${JSON.stringify(aiConn.stored)}`, fails);
+  // remote addresses are refused before any request is sent
+  const beforeRemote = mockRequests.length;
+  await page.fill('#cv-ai-endpoint', 'https://api.example.com/v1');
+  await page.click('#cv-ai-connect');
+  await sleep(150);
+  const aiRemote = await page.evaluate(() => document.getElementById('cv-ai-status').textContent);
+  check(/only talks to an LLM on this computer/i.test(aiRemote) && mockRequests.length === beforeRemote, `remote endpoint not refused: ${aiRemote}`, fails);
+  await page.fill('#cv-ai-endpoint', mockBase);
+  await page.click('#cv-ai-connect');
+  await page.waitForFunction(() => /^Connected/.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
+  // generate against the mock: system prompt, sanitising, editable blocks
+  const beforeMock = mockRequests.length;
+  await page.fill('#cv-ai-prompt', 'Make a small notice section');
+  await page.click('#cv-ai-generate');
+  await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 15000 });
+  const aiGen = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, tone: document.getElementById('cv-ai-status').getAttribute('data-tone'), pwned: typeof window.__cvPwned !== 'undefined' }));
+  check(aiGen.tone === 'ok' && /^Added 1 block from atlas-mock:latest\./.test(aiGen.status), `generate status unexpected: ${aiGen.status}`, fails);
+  check(/Rejected 2 classes not in Atlas \(bogus-class, atlas-not-a-real-class\)/.test(aiGen.status), `rejected classes not reported: ${aiGen.status}`, fails);
+  check(/Stripped style, script\./.test(aiGen.status) && /Removed 3 unsafe attributes\./.test(aiGen.status), `stripped tags or attributes not reported: ${aiGen.status}`, fails);
+  check(!aiGen.pwned, 'a generated script ran on the page', fails);
+  m = await markup();
+  check(m.includes('Mock generated heading') && m.includes('atlas-section') && m.includes('atlas-alert') && m.includes('Continue'), 'generated Atlas blocks were not added to the canvas', fails);
+  check(!/bogus-class|atlas-not-a-real-class|style=|<script|onclick|example\.com/.test(m.replace(/<script src="_core\/atlas\.js"><\/script>/, '')), 'sanitizer let a non-Atlas class, style, script, handler or remote image into the canvas', fails);
+  const genUnknown = [];
+  for (const x of m.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c && (!c.startsWith('atlas-') || !atlasClasses.has(c))) genUnknown.push(c);
+  check(genUnknown.length === 0, `generated markup has classes outside the stylesheet: ${[...new Set(genUnknown)].slice(0, 5).join(', ')}`, fails);
+  const genRows = await page.evaluate(() => ({ names: [...document.querySelectorAll('#cv-tree .ds-cv-tname')].map((x) => x.textContent), nodes: document.querySelectorAll('#cv-blocks [data-cv-id]').length }));
+  check(genRows.names.includes('Section') && genRows.nodes >= 1, `generated blocks are not editable in the outline and stage: ${genRows.names.join('|')}`, fails);
+  check(mockRequests.length === beforeMock + 1, `expected one mock request, got ${mockRequests.length - beforeMock}`, fails);
+  const req0 = mockRequests[beforeMock] || {};
+  const msgs0 = (req0.body && req0.body.messages) || [];
+  const sys0 = (msgs0.find((x) => x.role === 'system') || {}).content || '';
+  const user0 = (msgs0.find((x) => x.role === 'user') || {}).content || '';
+  check(req0.path === '/api/chat' && req0.body.model === 'atlas-mock:latest' && /Make a small notice section/.test(user0), 'the mock request is not an Ollama chat call with the prompt', fails);
+  check(sys0.includes('_core/atlas.css') && sys0.includes('_custom/custom.css') && sys0.includes('_core/atlas.js'), 'system prompt does not link the three Atlas assets', fails);
+  check(sys0.includes('Hard rule: every generated component inherits only from Atlas Design') && sys0.includes('Atlas rules:') && sys0.includes('Every atlas-* class that exists') && sys0.includes('atlas-button') && sys0.includes('Component summaries'), 'system prompt is missing the hard rule, rules, class list or component summaries', fails);
+  check(!sys0.includes('atlas-not-a-real-class') && !sys0.includes('bogus-class'), 'system prompt contains a class that does not exist', fails);
+  // Undo removes the generated blocks
+  await page.click('#cv-undo');
+  await sleep(120);
+  check(!(await markup()).includes('Mock generated heading'), 'Undo did not remove the generated blocks', fails);
+  // OpenAI-compatible base URL: listing falls back to /v1/models and Generate uses /v1/chat/completions
+  await page.fill('#cv-ai-endpoint', mockOpenaiBase);
+  await page.click('#cv-ai-connect');
+  await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
+  const aiOpen = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, model: document.getElementById('cv-ai-model').value, stored: JSON.parse(localStorage.getItem('atlas-canvas-ai') || '{}') }));
+  check(/^Connected\. 1 model found; using atlas-openai-mock\.$/.test(aiOpen.status) && aiOpen.model === 'atlas-openai-mock' && aiOpen.stored.kind === 'openai', `OpenAI-compatible listing failed: ${aiOpen.status}`, fails);
+  const beforeOpenai = mockRequests.length;
+  await page.fill('#cv-ai-prompt', 'Make a card with a button');
+  await page.click('#cv-ai-generate');
+  await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 15000 });
+  m = await markup();
+  check(/^Added 1 block from atlas-openai-mock\./.test(await page.evaluate(() => document.getElementById('cv-ai-status').textContent)) && m.includes('OpenAI mock card') && m.includes('atlas-card'), 'OpenAI-compatible generation did not add the card', fails);
+  check((mockRequests[beforeOpenai] || {}).path === '/v1/chat/completions', 'OpenAI-compatible generate did not call /v1/chat/completions', fails);
+  // settings survive a reload; the panel closes from its button
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#cv-blocks');
+  await sleep(220);
+  const aiReload = await page.evaluate(() => ({ ep: document.getElementById('cv-ai-endpoint').value, model: document.getElementById('cv-ai-model').value, hidden: document.getElementById('cv-ai-panel').hidden }));
+  check(aiReload.ep === mockOpenaiBase && aiReload.model === 'atlas-openai-mock' && aiReload.hidden, `Generate with AI settings did not survive a reload: ${JSON.stringify(aiReload)}`, fails);
+  await page.click('#cv-ai-btn');
+  await sleep(150);
+  check(await page.evaluate(() => !document.getElementById('cv-ai-panel').hidden), 'Generate with AI panel did not reopen after reload', fails);
+  await page.click('#cv-ai-close');
+  await sleep(80);
+  check(await page.evaluate(() => document.getElementById('cv-ai-panel').hidden && document.getElementById('cv-ai-btn').getAttribute('aria-expanded') === 'false'), 'Close did not close the Generate with AI panel', fails);
+  await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
+
   check(errors.length === 0, `console/page errors: ${errors.slice(0, 3).join(' | ')}`, fails);
 
   await browser.close();
@@ -529,5 +849,55 @@ for (const engine of engines) {
     console.log(`ok ${engine}: canvas flow passed, 0 console errors, ${exportedClasses.size} atlas classes in the export`);
   }
 }
+// Real local LLM check: only when Ollama answers on this machine. One real generation must land
+// with only Atlas classes in the output; no model server means the check is skipped and said so.
+if (!argNoReal) {
+  let models = null;
+  try {
+    const r = await fetch('http://127.0.0.1:11434/api/tags');
+    if (r.ok) models = ((await r.json()).models || []).map((m) => m.name).filter(Boolean);
+  } catch (e) { /* Ollama not running */ }
+  if (models && models.length) {
+    const model = models.find((n) => /qwen2\.5-coder:3b/.test(n)) || models.find((n) => /llama3\.2:3b/.test(n)) || models[0];
+    const browser = await playwright.chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));
+    await page.goto(base + '#canvas', { waitUntil: 'load' });
+    await page.waitForSelector('#cv-blocks');
+    await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('#cv-blocks');
+    await sleep(220);
+    await page.click('#cv-clear');
+    await page.click('#cv-ai-btn');
+    await sleep(200);
+    await page.fill('#cv-ai-endpoint', 'http://127.0.0.1:11434');
+    await page.click('#cv-ai-connect');
+    await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 15000 });
+    const listed = await page.evaluate(() => [...document.querySelectorAll('#cv-ai-model option')].map((o) => o.value));
+    if (listed.includes(model)) await page.selectOption('#cv-ai-model', model);
+    await page.fill('#cv-ai-prompt', 'Create a small sign-in card with an email field, a password field and a Sign in button.');
+    await page.click('#cv-ai-generate');
+    await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 900000 });
+    const status = await page.evaluate(() => document.getElementById('cv-ai-status').textContent);
+    const pageMarkup = await page.evaluate(() => document.getElementById('cv-code').textContent);
+    const bad = [];
+    for (const x of pageMarkup.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c && (!c.startsWith('atlas-') || !atlasClasses.has(c))) bad.push(c);
+    const safe = !/<script|<style/i.test(pageMarkup.replace(/<script src="_core\/atlas\.js"><\/script>/, ''));
+    if (/^Added /.test(status) && bad.length === 0 && safe && errors.length === 0) {
+      console.log(`ok real generation with ${model}: ${status}`);
+    } else {
+      allOk = false;
+      console.log(`FAIL real generation with ${model}: ${status} | bad classes: ${[...new Set(bad)].slice(0, 6).join(', ') || 'none'} | safe: ${safe} | errors: ${errors.slice(0, 2).join(' | ') || 'none'}`);
+    }
+    await browser.close();
+  } else {
+    console.log('skipped real generation: no Ollama server answered on http://127.0.0.1:11434');
+  }
+} else console.log('skipped real generation: --no-real');
+mockLlm.close();
+mockOpenai.close();
 server.close();
 process.exit(allOk ? 0 : 1);

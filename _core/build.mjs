@@ -1214,6 +1214,7 @@ const declared = new Set([...css.matchAll(/(--atlas-[\w-]+)\s*:/g), ...customCss
 const cssNoComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const classes = new Set([...cssNoComments.matchAll(/\.(atlas-[\w-]+)/g)].map((m) => m[1]));
 const jsClasses = new Set([...js.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)].map((m) => m[1]));
+D.classes = [...new Set([...classes, ...jsClasses])].sort();
 const seen = new Set();
 const scaffolded = new Set();
 for (const s of specs) {
@@ -2067,7 +2068,7 @@ ${simpleTable(pick(/^--atlas-easing-/), false)}`;
 ${G.utilities.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}
 
 ${G.utilitiesNote}`;
-  S.canvas = () => [
+  S.canvas = (L) => [
     "The Canvas page (`#canvas`) builds a page from Atlas blocks on a device frame and exports clean markup.",
     "",
     "- Palette: click a block to add it (inside the selected container, or at the end of the page), or drag it onto the stage. The sticky search box filters by name across grouped cards.",
@@ -2077,7 +2078,73 @@ ${G.utilitiesNote}`;
     "- Layout: three independently scrolling columns on wide desktops; below 1200px the Blocks and Inspector buttons open a second column; on phones they open as bottom sheets and the stage scales to fit the width.",
     "- Load template seeds any of the ${nType('template')} templates' examples, English or Arabic, as editable blocks; Clear resets to one empty Stack; Undo or Ctrl/Cmd Z restores the last change.",
     "- Code opens a drawer with the full page using the pack's skeleton (doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
+    "- Generate with AI (in the toolbar) opens a prompt panel for a local LLM (Ollama or any OpenAI-compatible server on this computer). Connect, pick a model and describe a section; the reply is checked against the stylesheet class set and added as editable blocks, and nothing is sent off the machine. See [Bring your own LLM](" + L.index + "#byollm).",
   ].join("\n");
+  S.byollm = (L) => `The Canvas can generate a page section from a plain-English prompt using an LLM that runs on your own computer. No account, no API key and no cloud: the prompt goes to the local address you set and nowhere else.
+
+### Quick start with Ollama
+
+1. Install Ollama from [ollama.com/download](https://ollama.com/download) (macOS, Windows or Linux) or run its install script. On macOS the app starts the server on port 11434.
+2. Pull a small model: \`ollama pull qwen2.5-coder:3b\` (about 1.9 GB) or \`ollama pull llama3.2:3b\` (about 2.0 GB).
+3. If the server is not already running, start it with \`ollama serve\`.
+4. Open the [Canvas](${L.index}#canvas), click **Generate with AI**, click **Find models**, pick the model, describe what to build (for example "a sign-in card with email, password and a Sign in button") and click **Generate**.
+
+The answer is added to the page as editable blocks at the end of the page, or inside the layout block you selected. Undo (Ctrl or Cmd Z) brings the previous page back. With no LLM installed, the panel says how to install one: install Ollama, pull a model, then start \`ollama serve\`.
+
+### The endpoint
+
+| Address | What it talks to |
+|---|---|
+| \`http://localhost:11434\` (default) | Ollama's native API: models from \`/api/tags\`, chat from \`/api/chat\`; \`/v1/chat/completions\` answers too. |
+| \`http://localhost:1234/v1\` | Any OpenAI-compatible local server, such as LM Studio: models from \`/v1/models\`, chat from \`/v1/chat/completions\`. |
+| \`http://localhost:8080/v1\` | A local llama.cpp server, vLLM or another OpenAI-compatible runner. |
+
+The endpoint and chosen model are kept in this browser's localStorage (\`atlas-canvas-ai\`), so the panel reconnects next time. Only addresses on this computer (\`localhost\`, \`127.0.0.1\`, \`::1\`) are accepted: a remote address is refused before any request is made. If a browser blocks the local request, start Ollama with \`OLLAMA_ORIGINS=*\` so the page's origin is allowed.
+
+### Privacy and offline use
+
+- The prompt, the Atlas rules, the class list and the component summaries are sent only to the local address above. Nothing is sent to Atlas, to any cloud service or anywhere else.
+- The panel is offline-first: it uses no CDN and no server of its own, so it works when \`index.html\` is opened straight from the folder or the kit.
+- The prompt reaches the model exactly as you typed it; do not paste passwords, keys or customer data into it.
+
+### The system prompt
+
+Every Generate request sends a strict system prompt built from the design system itself:
+
+- the Atlas rules, the same list as the Rules page and the import pack;
+- every \`atlas-*\` class that exists in the stylesheet, so the model can only choose real names;
+- a one-line summary of every component: what it is, its variants and its sizes;
+- the three asset links in the page skeleton, in order: \`_core/atlas.css\`, \`_custom/custom.css\`, \`_core/atlas.js\`.
+
+\`\`\`text
+You write HTML for Atlas Design, a CSS-first design system. Return only an HTML fragment...
+<link rel="stylesheet" href="_core/atlas.css">
+<link rel="stylesheet" href="_custom/custom.css">
+<script src="_core/atlas.js"></script>
+Hard rule: every generated component inherits only from Atlas Design...
+\`\`\`
+
+### Sanitising the answer
+
+The reply is cleaned before anything reaches the canvas, so a generated component inherits only from Atlas Design:
+
+- \`<script>\`, \`<style>\`, \`<link>\`, \`<meta>\`, \`<iframe>\`, \`<object>\`, \`<embed>\`, \`<noscript>\` and \`<template>\` are stripped;
+- inline \`style\` attributes and \`on*\` event handlers are removed, and remote \`http(s)\` image sources are dropped so the page stays offline;
+- any class that is not \`atlas-*\`, or that is an \`atlas-*\` name absent from the stylesheet class set, is rejected and removed;
+- only Atlas markup is left; the status line reports how many blocks were added and what was removed.
+
+### Model suggestions
+
+| Model | Download | Notes |
+|---|---|---|
+| \`qwen2.5-coder:3b\` | about 1.9 GB | Trained on code, a good default for HTML that follows the class list; fits an 8 GB machine. |
+| \`llama3.2:3b\` | about 2.0 GB | General purpose and quick, good for short sections. |
+| \`qwen2.5-coder:1.5b\` | about 1 GB | Smallest useful download; weaker at layout. |
+| \`llama3.2:1b\` | about 1.3 GB | Fastest on a slow CPU; simplest pages only. |
+
+The model needs room for the system prompt; the panel asks Ollama for a 16,384-token context. A CPU-only machine can take a few minutes; a GPU is much faster. Any OpenAI-compatible local server works too.
+`;
+
   S.html = () => {
     const H = G.html || { intro: '', groups: [] };
     return `${H.intro}
@@ -2119,6 +2186,10 @@ ${H.proof}`;
     const A = G.ai || {};
     const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows].join('\n');
     return `${A.intro}
+
+### Generating components with a local LLM
+
+The Canvas can ask a model on your own computer to build a section from a plain-English prompt. **Generate with AI** sends the rules on this page, the full class list and a summary of every component to a local Ollama or OpenAI-compatible model, then cleans the reply so generated components inherit only from Atlas Design: style, link and script tags are stripped, and non-Atlas or invented classes are rejected against the stylesheet class set. Setup, endpoint, privacy and model suggestions are in [Bring your own LLM](llm.md).
 
 ### Principles
 
@@ -2400,6 +2471,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['ai', 'AI agents', 'The machine-readable contract: structured data, data attributes, accessible names, ARIA state, a parseable price card and a checklist.', [sec('ai')]],
+    ['llm', 'Bring your own LLM', 'How the Canvas generates Atlas blocks with a local LLM: endpoint, system prompt, sanitising, privacy, offline use and model suggestions.', [sec('byollm')]],
     ['heuristic', 'Heuristic evaluation', 'A Nielsen heuristic evaluation of the documentation browser: every finding, its severity, what was fixed in 1.38.0 and what was left open with the reason.', [sec('heuristic')]],
     ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];
@@ -2575,6 +2647,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Tokens](${doc('tokens')}): every primitive and semantic token with its value in each mode.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
       `- [AI agents](${doc('ai')}): the machine-readable contract: structured data, data attributes, accessible names, ARIA state and a checklist.`,
+      `- [Bring your own LLM](${doc('llm')}): the Canvas Generate with AI panel, the local endpoint, the system prompt, sanitising, privacy and model suggestions.`,
       `- [Branding](${doc('branding')}): character, palette, writing and icons.`,
       `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
       '',
@@ -2599,7 +2672,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       groupLines,
       '',
     ].join('\n');
-    const FULL = ['start', 'components', 'tokens', 'accessibility', 'ai', 'branding'];
+    const FULL = ['start', 'components', 'tokens', 'accessibility', 'ai', 'llm', 'branding'];
     out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (out[`_core/docs/${f}.md`] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
     out['robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
