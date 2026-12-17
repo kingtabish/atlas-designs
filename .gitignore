@@ -3,3 +3,4 @@ node_modules/
 package.json
 package-lock.json
 dist/atlas-design-[0-9]*.zip
+!dist/atlas-design-1.40.0.zip
