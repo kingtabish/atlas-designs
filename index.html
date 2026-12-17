@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
-<meta name="description" content="Atlas Design is a design system for finance and business software: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.42.0">
+<meta name="description" content="Atlas Design is a banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
+<meta name="atlas-version" content="1.43.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -14,8 +14,8 @@
   "applicationCategory": "DesignApplication",
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
-  "description": "Atlas Design is a design system for finance and business software: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.42.0",
+  "description": "Atlas Design is a banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
+  "version": "1.43.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.42.0"
+  "version": "1.43.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -530,6 +530,59 @@
     .ds-prefs label { gap: var(--atlas-space-1); font-size: var(--atlas-font-size-10); }
     .ds-preview { padding: var(--atlas-space-4); }
   }
+
+  /* 1.43.0: Overview landing, after Kigumi: centered hero, why grid, live preview tabs, template gallery, two steps. */
+  .ds-ov-hero { text-align: center; display: flex; flex-direction: column; align-items: center; margin-block-end: var(--atlas-space-2); padding-block: var(--atlas-space-6) var(--atlas-space-2); }
+  .ds-ov-hero > * { min-inline-size: 0; max-inline-size: 100%; }
+  .ds-ov-hero h1 { margin: 0 0 var(--atlas-space-3); }
+  .ds-ov-hero .ds-lead { margin: 0 auto var(--atlas-space-5); max-inline-size: 46rem; }
+  .ds-hero-actions.ds-ov-actions { justify-content: center; margin-block-end: var(--atlas-space-4); }
+  .ds-ov-install { display: flex; flex-direction: column; align-items: center; gap: var(--atlas-space-2); inline-size: 100%; max-inline-size: 46rem; }
+  .ds-ov-snippet { inline-size: 100%; max-inline-size: 44rem; min-inline-size: 0; margin-block: 0; }
+  .ds-ov-downloads { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--atlas-space-1) var(--atlas-space-4); }
+  .ds-ov-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-inline-size: 46rem; inline-size: 100%; margin: var(--atlas-space-6) auto 0; text-align: start; }
+  .ds-ov-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--atlas-space-3); }
+  @media (max-width: 900px) { .ds-ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .ds-ov-grid { grid-template-columns: minmax(0, 1fr); } }
+  .ds-ov-card { display: grid; gap: var(--atlas-space-1); align-content: start; padding: var(--atlas-space-5); }
+  .ds-ov-card h3, .ds-ov-card p { margin: 0; }
+  .ds-ov-sub { margin-block: 0 var(--atlas-space-4); max-inline-size: var(--atlas-size-68ch); color: var(--atlas-color-text-secondary); }
+  .ds-ov-tabs { margin-block: var(--atlas-space-4) var(--atlas-space-2); }
+  .ds-ov-preview { padding: var(--atlas-space-6); background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); }
+  .ds-ov-sample { margin-inline: auto; max-inline-size: 30rem; }
+  .ds-ov-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--atlas-space-3); }
+  .ds-ov-tpl-card { block-size: 100%; }
+  .ds-ov-tpl-card .atlas-card__body { padding-block-start: var(--atlas-space-3); }
+  .ds-ov-mini { display: flex; flex-direction: column; justify-content: center; gap: var(--atlas-space-2); block-size: 7.5rem; overflow: hidden; padding: var(--atlas-space-3); background: var(--atlas-color-bg-canvas); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); }
+  .ds-ov-mini > * { max-inline-size: 100%; }
+  .ds-ov-mini .atlas-stat { margin: 0; }
+  .ds-ov-mini .atlas-footer__inner { padding: 0; }
+  .ds-ov-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--atlas-space-3); margin: var(--atlas-space-4) 0 var(--atlas-space-4); padding: 0; list-style: none; }
+  .ds-ov-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--atlas-space-2); align-content: start; min-inline-size: 0; padding: var(--atlas-space-5); }
+  .ds-ov-step > * { min-inline-size: 0; max-inline-size: 100%; }
+  .ds-ov-step h3, .ds-ov-step p { margin: 0; }
+  .ds-ov-step .ds-codeblock { margin-block: auto 0; min-inline-size: 0; }
+  .ds-ov-step .ds-codeblock pre { max-inline-size: 100%; }
+  .ds-ov-more { margin-block: var(--atlas-space-6) 0; color: var(--atlas-color-text-secondary); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-ov-tpl-card { animation: ds-ov-rise var(--atlas-motion-duration-500) var(--atlas-easing-decelerate) backwards; transition: transform var(--atlas-motion-duration-200) var(--atlas-easing-standard), box-shadow var(--atlas-motion-duration-200) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-200) var(--atlas-easing-standard); }
+    .ds-ov-tpl-grid > :nth-child(7n+2) .ds-ov-tpl-card { animation-delay: var(--atlas-motion-duration-100); }
+    .ds-ov-tpl-grid > :nth-child(7n+3) .ds-ov-tpl-card { animation-delay: calc(var(--atlas-motion-duration-100) * 2); }
+    .ds-ov-tpl-grid > :nth-child(7n+4) .ds-ov-tpl-card { animation-delay: calc(var(--atlas-motion-duration-100) * 3); }
+    .ds-ov-tpl-grid > :nth-child(7n+5) .ds-ov-tpl-card { animation-delay: calc(var(--atlas-motion-duration-100) * 4); }
+    .ds-ov-tpl-grid > :nth-child(7n+6) .ds-ov-tpl-card { animation-delay: calc(var(--atlas-motion-duration-100) * 5); }
+    .ds-ov-tpl-grid > :nth-child(7n+7) .ds-ov-tpl-card { animation-delay: calc(var(--atlas-motion-duration-100) * 6); }
+    .ds-ov-tpl-card:hover { transform: translateY(-2px); box-shadow: var(--atlas-elevation-2); border-color: var(--atlas-color-border-strong); }
+  }
+  @keyframes ds-ov-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-ov-tpl-card { animation: none; transition: none; }
+    .ds-ov-tpl-card:hover { transform: none; }
+  }
+  @media (max-width: 640px) {
+    .ds-ov-preview { padding: var(--atlas-space-4); }
+    .ds-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -746,35 +799,131 @@
   const modeTable = (list, modes, labels) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`));
 
   const P = {};
+  const ovTplLabel = { accounts: 'Accounts', transfer: 'Transfer', footer: 'Footer', statement: 'Statement', result: 'Result', error: 'Error page', form: 'Form', 'auth-password': 'Password screens', otp: 'One-time code', cif: 'Customer picker', search: 'Search', payments: 'Payments', clearing: 'Service requests', documents: 'Document requests', deposits: 'Deposits', notifications: 'Notifications', estatements: 'eStatements', onboarding: 'Onboarding', 'vat-invoice': 'VAT invoice', approvals: 'Approvals', 'workflow-history': 'Workflow history' };
+  const ovMini = {
+    accounts: '<dl class="atlas-stat"><dt class="atlas-stat__label">Total balance</dt><dd class="atlas-stat__value"><bdi>24,850.00</bdi> <span class="atlas-stat__unit">AED</span></dd><dd class="atlas-stat__delta" data-trend="up" data-tone="success"><span>Up 4.2% vs last month</span></dd></dl>',
+    transfer: '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-amt">Amount</label><div class="atlas-affix"><span class="atlas-affix__item">AED</span><input class="atlas-text-field atlas-affix__control" id="ov-mini-amt" name="ov-mini-amt" inputmode="decimal" value="3,000.00"></div></div>',
+    footer: '<footer class="atlas-footer"><div class="atlas-footer__inner"><nav class="atlas-footer__links" aria-label="Footer"><a href="#c/template-footer">Privacy</a><a href="#c/template-footer">Terms</a><a href="#c/template-footer">Accessibility</a></nav><p class="atlas-footer__legal">© 2026 Atlas Bank</p></div></footer>',
+    statement: '<div class="atlas-table-wrap" role="region" tabindex="-1"><table class="atlas-table" data-size="sm"><thead><tr><th scope="col">Date</th><th scope="col" data-align="end">Amount</th></tr></thead><tbody><tr class="atlas-statement-row" data-direction="credit"><td><time datetime="2026-12-15">15/Dec/2026</time></td><td data-align="end">+1,250.00 AED</td></tr><tr class="atlas-statement-row" data-direction="debit"><td><time datetime="2026-12-14">14/Dec/2026</time></td><td data-align="end">-86.50 AED</td></tr></tbody></table></div>',
+    result: '<div class="atlas-alert" data-tone="success"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.5 10.5 2.5 2.5 4.5-5"/></svg><div class="atlas-alert__body"><p class="atlas-alert__title">Payment sent</p><p class="atlas-alert__text">3,026.25 AED to Fatima Al Mansoori.</p></div></div>',
+    error: '<div class="atlas-alert" data-tone="danger"><svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.5 7.5l5 5M12.5 7.5l-5 5"/></svg><div class="atlas-alert__body"><p class="atlas-alert__title">Page not available</p><p class="atlas-alert__text">Reference ATL-2026-004182.</p></div></div>',
+    form: '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-name">Full name</label><input class="atlas-text-field" id="ov-mini-name" name="ov-mini-name" value="Layla Haddad"><p class="atlas-field__hint">As printed on your Emirates ID.</p></div>',
+    'auth-password': '<div class="atlas-field"><label class="atlas-field__label" for="ov-mini-pw">New password</label><input class="atlas-text-field" id="ov-mini-pw" name="ov-mini-pw" type="password" value="correct-horse" aria-describedby="ov-mini-pw-hint"><p class="atlas-field__hint" id="ov-mini-pw-hint">At least 12 characters.</p></div>',
+    otp: '<div class="atlas-pin-input" data-atlas-length="6"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" name="ov-mini-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482913" aria-label="Code, 6 digits"></div>',
+    cif: '<ul class="atlas-listbox" role="listbox" aria-label="Choose a customer"><li class="atlas-listbox__option atlas-entity-option" role="option" aria-selected="true"><span class="atlas-entity-option__media" aria-hidden="true">NT</span><span class="atlas-entity-option__text"><span class="atlas-entity-option__primary">Northwind Trading LLC</span><span class="atlas-entity-option__secondary">CIF 104829 · Corporate · Active</span></span></li></ul>',
+    search: '<form class="atlas-search-field" role="search"><svg class="atlas-search-field__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M20 20l-4-4" stroke-width="2" stroke-linecap="round"/></svg><input class="atlas-search-field__input" type="search" name="ov-mini-q" aria-label="Search transactions" placeholder="Search transactions"></form>',
+    payments: '<dl class="atlas-stat"><dt class="atlas-stat__label">Electricity bill</dt><dd class="atlas-stat__value"><bdi>₹2,450.00</bdi></dd><dd class="atlas-stat__delta"><span>BESCOM · due 28/Dec/2026</span></dd></dl>',
+    clearing: '<div class="atlas-stack" data-gap="2"><div class="atlas-cluster" data-gap="2"><span class="atlas-badge" data-tone="info">In progress</span><span class="atlas-badge">SR-2026-0412</span></div><span class="atlas-type-body-sm atlas-color-secondary">Cheque book request</span></div>',
+    documents: '<fieldset class="atlas-choice-group"><legend class="atlas-choice-group__legend">Document</legend><label class="atlas-choice-card"><input class="atlas-choice-card__input" type="radio" name="ov-mini-doc" checked><span class="atlas-choice-card__content"><span class="atlas-choice-card__badge">PDF</span><span class="atlas-choice-card__title">Balance certificate</span></span></label></fieldset>',
+    deposits: '<dl class="atlas-stat"><dt class="atlas-stat__label">Fixed deposit</dt><dd class="atlas-stat__value"><bdi>50,000.00</bdi> <span class="atlas-stat__unit">AED</span></dd><dd class="atlas-stat__delta"><span>5.25% p.a. · 12 months</span></dd></dl>',
+    notifications: '<div class="atlas-notification-row" data-unread="true"><span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="atlas-notification-row__text"><span class="atlas-notification-row__title">Salary credited</span><p class="atlas-notification-row__body">₹1,84,500.00 from Meridian Systems.</p></div><time class="atlas-notification-row__time" datetime="2026-12-15T09:12">09:12</time></div>',
+    estatements: '<div class="atlas-table-wrap" role="region" tabindex="-1"><table class="atlas-table" data-size="sm"><tbody><tr><td>November 2026</td><td><span class="atlas-badge" data-tone="brand">PDF</span></td></tr><tr><td>October 2026</td><td><span class="atlas-badge">PDF</span></td></tr></tbody></table></div>',
+    onboarding: '<div class="atlas-progress"><div class="atlas-progress__header"><span class="atlas-progress__label">Step 2 of 5 · Identity</span><span class="atlas-progress__value">40%</span></div><progress class="atlas-progress__bar" max="100" value="40" aria-label="Application progress"></progress></div>',
+    'vat-invoice': '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Total before VAT</dt><dd class="atlas-description-list__desc"><bdi>10,000.00</bdi> AED</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Total</dt><dd class="atlas-description-list__desc"><bdi>10,500.00</bdi> AED</dd></div></dl>',
+    approvals: '<div class="atlas-stack" data-gap="2"><div class="atlas-cluster" data-gap="2"><span class="atlas-badge" data-tone="warning">Pending</span><span class="atlas-badge" data-tone="info">Maker approved</span></div><dl class="atlas-stat"><dt class="atlas-stat__label">Transfer approval</dt><dd class="atlas-stat__value"><bdi>48,500.00</bdi> <span class="atlas-stat__unit">AED</span></dd></dl></div>',
+    'workflow-history': '<ol class="atlas-timeline" role="list" aria-label="Approval history"><li class="atlas-timeline__item" data-tone="success"><span class="atlas-timeline__marker" aria-hidden="true"></span><div class="atlas-timeline__content"><time class="atlas-timeline__time" datetime="2026-12-15T09:14">15/Dec/2026, 09:14</time><span class="atlas-timeline__title">Submitted</span></div></li><li class="atlas-timeline__item" data-tone="success"><span class="atlas-timeline__marker" aria-hidden="true"></span><div class="atlas-timeline__content"><time class="atlas-timeline__time" datetime="2026-12-15T09:40">15/Dec/2026, 09:40</time><span class="atlas-timeline__title">Approved</span></div></li></ol>'
+  };
+  const ovSample = (key, lang) => {
+    const ar = lang === 'ar';
+    const t = ar
+      ? { title: 'تحويل الأموال', sub: 'داخل الإمارات، بالدرهم.', amt: 'المبلغ', hint: 'الدرهم بخانتين عشريتين. المتاح في الحساب الجاري اليومي: 3,200.00 AED.', to: 'إلى من', to1: 'فاطمة المنصوري · بنك الإمارات دبي الوطني', to2: 'راهول مينون · بنك أبوظبي الأول', fee: 'الرسوم', total: 'إجمالي الخصم', go: 'تأكيد وإرسال', back: 'رجوع' }
+      : { title: 'Transfer money', sub: 'Within the UAE, in dirhams.', amt: 'Amount', hint: 'The dirham takes two decimals. Available in Everyday current account: 3,200.00 AED.', to: 'To', to1: 'Fatima Al Mansoori · Emirates NBD', to2: 'Rahul Menon · First Abu Dhabi Bank', fee: 'Fee', total: 'Total debit', go: 'Continue to confirmation', back: 'Cancel' };
+    return '<div class="atlas-card ds-ov-sample" data-variant="outlined">' +
+      '<div class="atlas-card__header"><h3 class="atlas-card__title">' + t.title + '</h3><p class="atlas-card__subtitle">' + t.sub + '</p></div>' +
+      '<div class="atlas-card__body"><div class="atlas-stack" data-gap="3">' +
+      '<div class="atlas-field"><label class="atlas-field__label" for="ov-amt-' + key + '">' + t.amt + '</label>' +
+      '<div class="atlas-affix"><span class="atlas-affix__item">AED</span><input class="atlas-text-field atlas-affix__control" id="ov-amt-' + key + '" name="ov-amt-' + key + '" inputmode="decimal" value="3,000.00" aria-describedby="ov-hint-' + key + '"></div>' +
+      '<p class="atlas-field__hint" id="ov-hint-' + key + '">' + t.hint + '</p></div>' +
+      '<div class="atlas-field"><label class="atlas-field__label" for="ov-to-' + key + '">' + t.to + '</label><div class="atlas-select-wrap"><select class="atlas-select" id="ov-to-' + key + '" name="ov-to-' + key + '"><option>' + t.to1 + '</option><option>' + t.to2 + '</option></select></div></div>' +
+      '<dl class="atlas-description-list"><div class="atlas-description-list__group"><dt class="atlas-description-list__term">' + t.fee + '</dt><dd class="atlas-description-list__desc"><bdi>26.25</bdi> AED</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">' + t.total + '</dt><dd class="atlas-description-list__desc"><bdi>3,026.25</bdi> AED</dd></div></dl>' +
+      '<div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">' + t.go + '</button><button type="button" class="atlas-button" data-variant="ghost">' + t.back + '</button></div>' +
+      '</div></div></div>';
+  };
   P.overview = () => {
     const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
     const n = (k) => S.filter((s) => s.type === k).length;
-    return `<header class="ds-hero">
+    const templates = S.filter((s) => s.type === 'template');
+    const features = [
+      ['Three markets', 'India, the UAE and Saudi Arabia, with currency rules, identity formats and right-to-left Arabic.'],
+      ['Tokens, one value each', prim + ' primitive and ' + sem + ' semantic tokens across light, dark, density and motion, contrast-checked by the build.'],
+      ['Readable by AI agents', 'llms.txt, llms-full.txt and a versioned pack with the rules, tokens and markup in one file.'],
+      ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame, generate with a local LLM, and export clean markup.'],
+      ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
+      ['Free and self-contained', 'No framework, no build step, no dependency. Copy two folders, or hand over the versioned pack.']
+    ];
+    return `<header class="ds-hero ds-ov-hero">
       <p class="atlas-type-overline atlas-color-tertiary">Design system · version ${esc(D.version)}</p>
-      <h1>Atlas Design</h1>
+      <h1 class="atlas-type-display">Atlas Design</h1>
       <p class="ds-lead">${md(PAGES[0].lead)}</p>
+      <div class="ds-hero-actions ds-ov-actions">
+        <a class="atlas-button" data-variant="primary" data-size="lg" href="#canvas">Open the canvas</a>
+        <a class="atlas-button" data-variant="secondary" data-size="lg" href="#start">Start here</a>
+      </div>
+      <div class="ds-ov-install">
+        <div class="ds-codeblock ds-ov-snippet"><pre class="atlas-code" tabindex="0" role="region" aria-label="Asset snippet"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css"><script src="_core/atlas.js"><\/script>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
+        <p class="ds-ov-downloads atlas-type-body-sm"><a class="atlas-link" href="_core/atlas-${esc(D.version)}.md" download="atlas-design-${esc(D.version)}.md">Pack (.md)</a><a class="atlas-link" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a></p>
+      </div>
+      <div class="ds-stats ds-ov-stats">${[[n('component'), 'Components'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
+    </header>
+    <h2 class="atlas-type-h3">Why Atlas</h2>
+    <p class="ds-ov-sub atlas-type-body">Everything a banking screen needs, in one folder.</p>
+    <div class="ds-ov-grid">${features.map(([h, t]) => `<div class="ds-card ds-ov-card"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
+    <h2 class="atlas-type-h3">See it live</h2>
+    <p class="ds-ov-sub atlas-type-body">Real Atlas markup in light, dark and Arabic right to left.</p>
+    <div class="atlas-tabs ds-ov-tabs">
+      <div class="atlas-tabs__list" role="tablist" aria-label="Preview mode">
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-light" aria-selected="true" aria-controls="ov-panel-light">Light</button>
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-dark" aria-selected="false" aria-controls="ov-panel-dark" tabindex="-1">Dark</button>
+        <button type="button" class="atlas-tabs__tab" role="tab" id="ov-tab-rtl" aria-selected="false" aria-controls="ov-panel-rtl" tabindex="-1">RTL Arabic</button>
+      </div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-light" aria-labelledby="ov-tab-light" tabindex="0"><div class="ds-ov-preview" data-theme="light">${ovSample('l', 'en')}</div></div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-dark" aria-labelledby="ov-tab-dark" tabindex="0" hidden><div class="ds-ov-preview" data-theme="dark">${ovSample('d', 'en')}</div></div>
+      <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-rtl" aria-labelledby="ov-tab-rtl" tabindex="0" hidden><div class="ds-ov-preview" data-theme="light" lang="ar" dir="rtl">${ovSample('a', 'ar')}</div></div>
+    </div>
+    <h2 class="atlas-type-h3">Start from a template</h2>
+    <p class="ds-ov-sub atlas-type-body">${templates.length} bank screens built from Atlas components, each with an English and an Arabic example.</p>
+    <div class="ds-ov-tpl-grid">${templates.map((s) => { const key = s.name.replace(/^template-/, ''); return `<article class="atlas-card ds-ov-tpl-card" data-variant="outlined" data-interactive><div class="atlas-card__header"><h3 class="atlas-card__title"><a href="#c/${esc(s.name)}">${esc(ovTplLabel[key] || title(key))}</a></h3><p class="atlas-card__subtitle">${s.uses.length} components</p></div><div class="atlas-card__body"><div class="ds-ov-mini" inert aria-hidden="true">${ovMini[key] || ovMini.form}</div></div></article>`; }).join('')}</div>
+    <h2 class="atlas-type-h3">Get started in two steps</h2>
+    <p class="ds-ov-sub atlas-type-body">From folder to page in two steps.</p>
+    <ol class="ds-ov-steps">
+      <li class="ds-card ds-ov-step">
+        <p class="atlas-type-overline atlas-color-tertiary">1</p>
+        <h3 class="atlas-type-h6">Load the assets</h3>
+        <p class="atlas-type-body-sm atlas-color-secondary">Copy <code>_core</code> and <code>_custom</code>, then link the stylesheet, overrides and script in the head.</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Link the assets"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_custom/custom.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre></div>
+      </li>
+      <li class="ds-card ds-ov-step">
+        <p class="atlas-type-overline atlas-color-tertiary">2</p>
+        <h3 class="atlas-type-h6">Compose with Atlas</h3>
+        <p class="atlas-type-body-sm atlas-color-secondary">Open the Canvas or a template, then copy only Atlas classes and <code>data-*</code> variants.</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use Atlas markup"><code dir="ltr">${esc('<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre></div>
+      </li>
+    </ol>
+    <p class="ds-ov-more atlas-type-body-sm">Full guide, JavaScript API and folder reference: <a class="atlas-link" href="#start">Start here</a>. Rules: <a class="atlas-link" href="#rules">Rules</a>. Template guide: <a class="atlas-link" href="#templates">Templates</a>. Machine-readable contract: <a class="atlas-link" href="#ai">AI agents</a>.</p>`;
+  };
+  P.start = () => {
+    const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
+    const n = (k) => S.filter((s) => s.type === k).length;
+    return `${head('start')}
+      <h2 class="atlas-type-h3">Your first page in 30 minutes</h2>
+      <ol>${G.start.map((x) => `<li><span class="atlas-type-h6">${esc(x.title)}.</span> ${md(x.text)}</li>`).join('')}</ol>
+      <h2 class="atlas-type-h3">Downloads and versions</h2>
       <div class="ds-hero-actions">
         <a class="atlas-button" data-variant="primary" href="_core/atlas-${esc(D.version)}.md" download="atlas-design-${esc(D.version)}.md">Download the pack</a>
         <a class="atlas-button" data-variant="secondary" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a>
       </div>
-      <div class="ds-stats">${[[S.length, 'Specifications'], [n('component'), 'Components'], [n('foundation'), 'Foundations'], [n('template'), 'Templates'], [prim, 'Primitive tokens'], [sem, 'Semantic tokens']].map(([v, l]) => `<dl class="atlas-stat"><dt class="atlas-stat__label">${l}</dt><dd class="atlas-stat__value"><data value="${v}">${v}</data></dd></dl>`).join('')}</div>
-      <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads from <code>_core/atlas-${esc(D.version)}.md</code> and the kit from <code>dist/atlas-design-${esc(D.version)}.zip</code>, so every browser saves them as <code>atlas-design-${esc(D.version)}.md</code> and <code>atlas-design-${esc(D.version)}.zip</code>; the stable copies at <code>_core/atlas.md</code> and <code>dist/atlas-design.zip</code> stay as fallbacks. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</p>
-      <p class="ds-hero-note atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
-    </header>
-      <h2 class="atlas-type-h3">Your first page in 30 minutes</h2>
-      <ol>${G.start.map((x) => `<li><span class="atlas-type-h6">${esc(x.title)}.</span> ${md(x.text)}</li>`).join('')}</ol>
+      <p class="atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads from <code>_core/atlas-${esc(D.version)}.md</code> and the kit from <code>dist/atlas-design-${esc(D.version)}.zip</code>, so every browser saves them as <code>atlas-design-${esc(D.version)}.md</code> and <code>atlas-design-${esc(D.version)}.zip</code>; the stable copies at <code>_core/atlas.md</code> and <code>dist/atlas-design.zip</code> stay as fallbacks. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</p>
+      <p class="atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
       <h2 class="atlas-type-h3">Quick start</h2>
-      <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Quick start"><code dir="ltr">${esc(`<link rel="stylesheet" href="_core/atlas.css">
-<link rel="stylesheet" href="_custom/custom.css">
-<script src="_core/atlas.js"><\/script>`)}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
+      <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Quick start"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_custom/custom.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
       <h2 class="atlas-type-h3">Groups</h2>
-      ${table(['Group', 'Components', 'Foundations', 'Templates'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; return `<tr><td><a href="#c/${S.find((s) => s.group === g).name}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td><td>${c('template')}</td></tr>`; }))}
+      ${table(['Group', 'Components', 'Foundations', 'Templates'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; const first = S.find((s) => s.group === g && s.type === 'component') || S.find((s) => s.group === g); return `<tr><td><a href="#c/${first ? first.name : ''}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td><td>${c('template')}</td></tr>`; }))}
       <h2 class="atlas-type-h3">JavaScript API</h2><p><code>window.Atlas</code>, set by <code>_core/atlas.js</code>.</p>
       ${table(['Name', 'Use', 'What it does'], G.api.map((a) => `<tr><td><code>${esc(a.name)}</code></td><td><code>${esc(a.use)}</code></td><td>${md(a.text.replace('X.Y.Z', D.version))}</td></tr>`))}
       <h2 class="atlas-type-h3">The folder</h2>
       ${table(['Path', 'What it is', 'An app needs it'], G.folder.map((f) => `<tr><td>${f.path.split(', ').map((x) => `<code>${esc(x)}</code>`).join(' ')}</td><td>${md(f.what)}</td><td>${f.app ? 'Yes' : 'No'}</td></tr>`))}
       <h2 class="atlas-type-h3">Browse</h2>
-      <div class="ds-links">${[...GUIDE.slice(1), ...FOUND].map(([id, l]) => `<a href="#${id}"><div class="ds-card"><p class="atlas-type-h6">${l}</p></div></a>`).join('')}${D.groups.map(([g, l]) => `<a href="#c/${S.find((s) => s.group === g).name}"><div class="ds-card"><p class="atlas-type-h6">${esc(l)}</p><p class="atlas-type-body-sm atlas-color-secondary">${S.filter((s) => s.group === g).length} specifications</p></div></a>`).join('')}</div>`;
+      <div class="ds-links">${[...GUIDE.slice(1), ...FOUND].map(([id, l]) => `<a href="#${id}"><div class="ds-card"><p class="atlas-type-h6">${l}</p></div></a>`).join('')}${D.groups.map(([g, l]) => { const first = S.find((s) => s.group === g && s.type === 'component') || S.find((s) => s.group === g); return `<a href="#c/${first ? first.name : ''}"><div class="ds-card"><p class="atlas-type-h6">${esc(l)}</p><p class="atlas-type-body-sm atlas-color-secondary">${S.filter((s) => s.group === g).length} specifications</p></div></a>`; }).join('')}</div>`;
   };
   P.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.v.split('-')[4]))];

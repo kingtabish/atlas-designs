@@ -1860,17 +1860,32 @@ ${G.browsers.tiers.map((t) => `| ${t.tier} | ${cell(t.rule)} | ${cell(t.examples
 
 ${G.browsers.notes.map((x) => `- ${x}`).join('\n')}`;
 
-  S.overview = (L) => `### Your first page in 30 minutes
+  S.overview = (L) => `### What Atlas is
 
-${S.start(L)}
+A banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, checked by the build and proven in Chromium, Firefox and WebKit.
+
+- **Three markets.** India, the UAE and Saudi Arabia, with currency rules, identity formats and right-to-left Arabic.
+- **Tokens, one value each.** ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens across light, dark, density and motion.
+- **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\` and a versioned pack with the rules, tokens and markup in one file.
+- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup, with a local LLM if you want one.
+- **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
+- **Free and self-contained.** No framework, no build step, no dependency.
+
+### Get started
+
+1. **Load the assets.** Copy \`_core\` and \`_custom\`, then link the stylesheet, overrides and script in the head.
+2. **Compose with Atlas.** Open the Canvas or a template, then copy only Atlas classes and \`data-*\` variants.
+
+See every component live in [index.html](${L.index}) (double-click it).`;
+  S.start = (L) => `### Your first page in 30 minutes
+
+${G.start.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
+
+See every component live in [index.html](${L.index}) (double-click it).
 
 ### Load Atlas
 
 ${S.load(L)}`;
-  S.start = (L) => `${G.start.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
-
-See every component live in [index.html](${L.index}) (double-click it).`;
-
   S.choosing = (L) => `${G.decisions.map((t) => {
     const steps = t.steps;
     const flow = ['flowchart TD'];
@@ -2466,7 +2481,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const L2 = { index: '../../index.html' };
   const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
   const DOCS = [
-    ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'architecture', 'rules', 'html'].map(sec)],
+    ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'start', 'architecture', 'rules', 'html'].map(sec)],
     ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the banking building blocks, the authentication patterns a bank screen needs, and every component and template with its markup.', [...['choosing', 'templates', 'banking', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
@@ -2635,7 +2650,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     out['llms.txt'] = [
       '# Atlas Design',
       '',
-      `> A design system for finance and business software: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
+      `> A banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',

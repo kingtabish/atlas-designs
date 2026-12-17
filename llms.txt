@@ -1,8 +1,8 @@
 # Atlas Design
 
-> A design system for finance and business software: one stylesheet, one script and one data file. 178 primitive and 189 semantic tokens, 146 specifications (123 components, 2 foundations, 21 templates), rules, examples and a page builder.
+> A banking design system for India, the UAE and Saudi Arabia: one stylesheet, one script and one data file. 178 primitive and 189 semantic tokens, 146 specifications (123 components, 2 foundations, 21 templates), rules, examples and a page builder.
 
-Version 1.42.0, released 17 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
+Version 1.43.0, released 17 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
 
 Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Start here page.
 
@@ -26,7 +26,8 @@ Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt
 
 ## Guides
 
-- [Overview](https://atlas-designs-iota.vercel.app/): One stylesheet, one script, one data file. Start here: your first page, the files, the modes and the JavaScript API.
+- [Overview](https://atlas-designs-iota.vercel.app/): A banking design system for India, the UAE and Saudi Arabia.
+- [Start here](https://atlas-designs-iota.vercel.app/#start): Your first page in 30 minutes, the downloads, the load skeleton, the JavaScript API, the folder and every group.
 - [Architecture](https://atlas-designs-iota.vercel.app/#architecture): Atlas has four layers. Each layer uses only the one before it, so a change flows one way: edit a primitive and every semantic role, component and…
 - [Rules](https://atlas-designs-iota.vercel.app/#rules): The rules every page, component and AI tool follows. The build enforces the ones it can check.
 - [Heuristic evaluation](https://atlas-designs-iota.vercel.app/#heuristic): A Nielsen heuristic evaluation of the whole documentation browser: guides, foundations, components, templates, Canvas and palette builder, with each…
