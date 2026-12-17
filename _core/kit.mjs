@@ -80,14 +80,14 @@ const index = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Atlas Designs kit, v${version}</title>
+<title>Atlas Design kit, v${version}</title>
 <link rel="stylesheet" href="_core/atlas.css">
 <style>body{margin:0;padding:2rem;font-family:var(--atlas-font-family-sans);background:var(--atlas-color-bg-canvas);color:var(--atlas-color-text-primary);max-inline-size:48rem}h1{font-size:var(--atlas-font-size-32)}ol{columns:2;gap:2rem}</style>
 <script src="_core/atlas.data.js"></script>
 <script src="_core/atlas.js"></script>
 </head>
 <body>
-<h1>Atlas Designs, v${version}</h1>
+<h1>Atlas Design, v${version}</h1>
 <p>The portable kit: the stylesheet, the script, the specs and the tokens, with every component rendered in <a href="components.html">components.html</a> in numbered order. Open it directly, no server needed.</p>
 <h2>${flat.length} components</h2>
 <ol>${flat.map(({ n, p }) => `<li><a href="components.html#c${n}">${p.name}</a></li>`).join('')}</ol>

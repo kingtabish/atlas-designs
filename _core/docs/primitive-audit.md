@@ -1,7 +1,7 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Primitive token audit
 
-Audit of all 193 primitive tokens in `_core/primitives.json` for Atlas Designs 1.31.0 (16 Dec 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into components.
+Audit of all 193 primitive tokens in `_core/primitives.json` for Atlas Design 1.31.0 (16 Dec 2026). Every token was checked one by one for necessity, single purpose, value justification, definition quality and inheritance into components.
 
 **Counts:** 193 audited = **153 pass** + **25 beta** + **15 removed**. Pass = reachable from at least one component or foundation section (direct CSS use or via a semantic token that a component uses) with a clear definition and no same-purpose duplicate. Beta = marked `$extensions.atlas.status: "beta"` in `_core/primitives.json`, labelled Beta in the docs, and kept only where the scale/brand ramp or a semantic role exists but no component inherits it yet. Removed = deleted from primitives (and from semantics where referenced), with no component or semantic consumer left dangling.
 

@@ -1,4 +1,4 @@
-// Atlas Designs data: component specs, examples and documentation, and the guides (architecture, decision trees, do and don't, rules, accessibility, brand).
+// Atlas Design data: component specs, examples and documentation, and the guides (architecture, decision trees, do and don't, rules, accessibility, brand).
 // Plain JSON inside one assignment so index.html works by double-click. Edit the JSON and keep it valid.
 // "tokens", "scaleDesc", "brands" and "registry.counts" are written by node _core/build.mjs from the token and brand files: do not edit them here.
 window.ATLAS_DATA = {
@@ -5767,7 +5767,7 @@ window.ATLAS_DATA = {
     "Toasts and alerts are full sentences ending in a period. Digits for numbers. No emoji, no exclamation marks, no jargon."
    ],
    "iconography": "No icon font. Inline SVGs on a 20 or 24 unit box, `stroke=\"currentColor\"`, 1.5 to 2 unit strokes, round caps and joins, no fill. Sizes: `--atlas-size-16` (16px beside text), `--atlas-size-20` (20px in controls), `--atlas-size-24` (24px), `--atlas-size-32` (32px in empty states).",
-   "logo": "Not supplied yet. Set the name \"Atlas Designs\" in ABeeZee as plain text.",
+   "logo": "Not supplied yet. Set the name \"Atlas Design\" in ABeeZee as plain text.",
    "brands": "A palette is a brand scale (50 to 950) and optionally an accent scale, stored in _custom/brands.json as `{...}` references or #rrggbb values, with a name. Three ship: Conventional (the default), Islamic, Brand 2 (brand from jade, accent from gold) and Mars and Jupiter (brand from Mars rust red, accent from Jupiter gold). Add another with `node _core/brand.mjs add <name> --name \"Acme\" --brand #rrggbb [--accent #rrggbb]`, which builds both ramps and writes the entry; change any single step by editing its hex in brands.json; remove one with `node _core/brand.mjs remove <name>`. After either, `node _core/build.mjs` writes the `[data-brand]` block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand on the same element as data-theme."
   },
   "browsers": {
@@ -7398,11 +7398,11 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Links and legal line",
-     "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-footer__inner\">\n    <nav class=\"atlas-footer__links\" aria-label=\"Footer\">\n      <a href=\"#privacy\">Privacy</a>\n      <a href=\"#terms\">Terms</a>\n      <a href=\"#accessibility\">Accessibility</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <p class=\"atlas-footer__legal\">© 2026 Atlas Designs</p>\n  </div>\n</footer>"
+     "html": "<footer class=\"atlas-footer\">\n  <div class=\"atlas-footer__inner\">\n    <nav class=\"atlas-footer__links\" aria-label=\"Footer\">\n      <a href=\"#privacy\">Privacy</a>\n      <a href=\"#terms\">Terms</a>\n      <a href=\"#accessibility\">Accessibility</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <p class=\"atlas-footer__legal\">© 2026 Atlas Design</p>\n  </div>\n</footer>"
     },
     {
      "title": "Minimal: one line",
-     "html": "<footer class=\"atlas-footer\" data-variant=\"minimal\">\n  <div class=\"atlas-footer__inner\">\n    <p class=\"atlas-footer__legal\">Atlas Designs 1.1 · Dubai</p>\n  </div>\n</footer>"
+     "html": "<footer class=\"atlas-footer\" data-variant=\"minimal\">\n  <div class=\"atlas-footer__inner\">\n    <p class=\"atlas-footer__legal\">Atlas Design 1.1 · Dubai</p>\n  </div>\n</footer>"
     }
    ],
    "doDont": {
@@ -38233,6 +38233,11 @@ window.ATLAS_DATA = {
    "version": "1.35.0",
    "date": "2026-12-17",
    "summary": "Third deep audit: layout fixes for the sidebar column, file upload, list meta and layers example; bracketed placeholders replaced with real bank wording plus a build check against them; comments, breakpoint units and border tokens cleaned; malformed audit table rows fixed; pack rules tightened against other frameworks and invented names."
+  },
+  {
+   "version": "1.36.0",
+   "date": "2026-12-17",
+   "summary": "Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged."
   }
  ],
  "colorPalettes": {

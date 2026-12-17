@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Designs 1.35.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.35.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (75 of 122 components); the rest are CSS-only or native HTML.

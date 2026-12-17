@@ -1,7 +1,7 @@
 <!-- Source file, not generated: node _core/build.mjs never overwrites this file. Linked from tokens.md. -->
 # Semantic token audit
 
-Audit of all 241 semantic tokens in `_core/semantics.json` for Atlas Designs 1.32.0 (16 Dec 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
+Audit of all 241 semantic tokens in `_core/semantics.json` for Atlas Design 1.32.0 (16 Dec 2026). Every token was checked one by one for resolved value in every mode, primitive references, component use in `_core/atlas.css` and `_core/atlas.js`, duplicate value/purpose, purpose, name, definition and inheritance into components.
 
 **Counts:** 241 audited = **146 pass** + **43 beta** + **48 removed** + **4 merged**. Pass = inherited by at least one component or foundation section, one clear purpose, distinct from every other semantic token, accurate name and a use-based definition. Beta = marked `$extensions.atlas.status: "beta"` in `_core/semantics.json`, labelled Beta in the docs, and kept only for coherent scales, chart roles, syntax palette or utility-only steps no component inherits yet. Merged = same resolved value in every mode and same purpose as the target token, with references rewritten. Removed = deleted from `_core/semantics.json` and all references removed.
 

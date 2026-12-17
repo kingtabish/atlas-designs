@@ -1,6 +1,10 @@
 # Changelog
 
-Every release of Atlas Designs, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
+Every release of Atlas Design, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
+
+## 1.36.0 — 17 Dec 2026
+
+Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged.
 
 ## 1.35.0 — 17 Dec 2026
 

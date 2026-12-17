@@ -1,4 +1,4 @@
-/* Atlas Designs: project customisations. Loaded after _core/atlas.css, so anything here wins.
+/* Atlas Design: project customisations. Loaded after _core/atlas.css, so anything here wins.
    Put extra components and small fixes here, never in _core. Brands go in _custom/brands.json; the build writes them below.
    Write rules inside the overrides layer with semantic tokens and logical properties:
 

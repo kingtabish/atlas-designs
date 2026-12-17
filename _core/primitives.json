@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Designs primitive tokens: the raw palette and scales. W3C Design Tokens (DTCG) format. Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
+ "$description": "Atlas Design primitive tokens: the raw palette and scales. W3C Design Tokens (DTCG) format. Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
  "border": {
   "width": {
    "none": {

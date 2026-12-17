@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ==========================================================================
-// Atlas Designs build. One small script, no dependencies (Node 22 LTS or later).
+// Atlas Design build. One small script, no dependencies (Node 22 LTS or later).
 //
 //   node _core/build.mjs           rebuild every generated part, then check the whole system
 //   node _core/build.mjs --check   change nothing; exit 1 if a generated part is stale or a check fails
@@ -253,15 +253,15 @@ function cssBanners(text) { return [...text.matchAll(BANNER)].map((m) => ({ n: +
   css = css.replace(BANNER, (m0, num, title) => m0.replace(/ {3}\d+\. /, `   ${++n}. `));
   const list = cssBanners(css).map((x) => `   ${String(x.n).padStart(3)}. ${x.title}`).join('\n');
   css = css.replace(/( {3}Contents\n)(?: +\d+\. [^\n]*\n)+/, (m0, a) => `${a}${list}\n`);
-  css = css.replace(/Atlas Designs \d+\.\d+\.\d+: the complete stylesheet/, `Atlas Designs ${version}: the complete stylesheet`);
+  css = css.replace(/Atlas Design \d+\.\d+\.\d+: the complete stylesheet/, `Atlas Design ${version}: the complete stylesheet`);
 }
 
 // atlas.js: version line and contents list
 {
-  const heads = [...js.matchAll(/\/\/ =+\n\/\/ ([^\n]+)\n\/\/ =+\n/g)].map((m) => m[1]).filter((x) => !/^Atlas Designs /.test(x));
+  const heads = [...js.matchAll(/\/\/ =+\n\/\/ ([^\n]+)\n\/\/ =+\n/g)].map((m) => m[1]).filter((x) => !/^Atlas Design /.test(x));
   const list = heads.map((h, i) => `//   ${String(i + 1).padStart(3)}. ${h}`).join('\n');
   js = js.replace(/(\/\/ Contents\n)(\/\/ +\d+\.[^\n]*\n)+/, `$1${list}\n`);
-  js = js.replace(/Atlas Designs \d+\.\d+\.\d+: all component scripting/, `Atlas Designs ${version}: all component scripting`);
+  js = js.replace(/Atlas Design \d+\.\d+\.\d+: all component scripting/, `Atlas Design ${version}: all component scripting`);
 }
 
 // ---------------------------------------------------------------- 3b. regions
@@ -1554,7 +1554,7 @@ for (const [p, text] of Object.entries(buildDocs())) write(p, text);
   const rel = (D.releases || []).slice().reverse();
   const fmt = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const body = rel.map((r) => `## ${r.version} — ${fmt(r.date)}\n\n${r.summary}\n`).join('\n');
-  write('CHANGELOG.md', `# Changelog\n\nEvery release of Atlas Designs, newest first. The build writes this file from \`releases\` in \`_core/atlas.data.js\`: add an entry there and run \`node _core/build.mjs\`.\n\n${body}`);
+  write('CHANGELOG.md', `# Changelog\n\nEvery release of Atlas Design, newest first. The build writes this file from \`releases\` in \`_core/atlas.data.js\`: add an entry there and run \`node _core/build.mjs\`.\n\n${body}`);
 }
 
 // ---------------------------------------------------------------- 10. write and report
@@ -1580,7 +1580,7 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
-console.log(`Atlas Designs ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+console.log(`Atlas Design ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta) and ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) tokens, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
 if (c.betaPrimitiveTokens) console.log(`beta primitive tokens: ${c.betaPrimitiveTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (c.betaSemanticTokens) console.log(`beta semantic tokens: ${c.betaSemanticTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
 if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}` : CHECK ? 'Checked: everything is up to date.' : 'Everything was already up to date.');
@@ -2114,9 +2114,9 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '9. Check before you return. Search your own output and confirm: no <style> block; the three asset links above present and unchanged; no Tailwind, Bootstrap, framework or other library class anywhere; every atlas- class matches the Class index; no invented class or token name; no #hex, rgb() or hsl() colour anywhere; no --atlas- variable assigned in :root; no inline style on a component. Fix anything that fails before answering.',
     ];
     return [
-      `${GEN}# Atlas Designs ${version}: import pack`,
+      `${GEN}# Atlas Design ${version}: import pack`,
       '',
-      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Designs ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
+      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
       '',
       '## The page',
       '',
@@ -2187,7 +2187,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
     out[`_core/docs/${file}.md`] = tidy(`${GEN}
-# Atlas Designs ${version}: ${title}
+# Atlas Design ${version}: ${title}
 
 ${lead}
 
@@ -2301,7 +2301,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
   const leftCount = Object.fromEntries([...new Set(left)].map((k) => [k, left.filter((x) => x === k).length]));
   warnings.push('figma export: ' + importable.length + ' tokens importable, left out by type ' + JSON.stringify(leftCount));
   out['_external/figma/README.md'] = [
-    '# Atlas Designs ' + version + ', tokens for Figma',
+    '# Atlas Design ' + version + ', tokens for Figma',
     '',
     'Import these in Figma Design, in the Variables view. Each file becomes one mode, so drag a collection\'s files in together.',
     '',

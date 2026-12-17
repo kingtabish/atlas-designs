@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Designs semantic tokens: meaning-based roles that point at primitives with {group.name} references. $value is the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) are in $extensions.atlas.modes. A value like {space.4} * {density.scale} becomes a calc(). Source of truth: edit here, then run node _core/build.mjs.",
+ "$description": "Atlas Design semantic tokens: meaning-based roles that point at primitives with {group.name} references. $value is the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) are in $extensions.atlas.modes. A value like {space.4} * {density.scale} becomes a calc(). Source of truth: edit here, then run node _core/build.mjs.",
  "focus": {
   "ring-offset": {
    "$type": "dimension",
