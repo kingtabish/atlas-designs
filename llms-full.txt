@@ -1,17 +1,14 @@
-# Atlas Design 1.45.0, full documentation
+# Atlas Design 1.46.0, full documentation
 
-# Atlas Design 1.45.0: Start here
+# Atlas Design 1.46.0: Overview
 
-What Atlas is, how it is built, the rules, and your first page in 30 minutes.
+What Atlas is and how it is built.
 
-Start here · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [AI agents](ai.md) · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
+Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Overview
-2. Start here
-3. Architecture
-4. Rules
-5. HTML coverage
+2. Load Atlas, API and folder
 
 ## Overview
 
@@ -24,7 +21,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 - **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** 156 primitive and 189 semantic tokens across light, dark, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt` and a versioned pack with the rules, tokens and markup in one file.
-- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup, with a local LLM if you want one.
+- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
@@ -35,23 +32,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 See every component live in [index.html](../../index.html) (double-click it).
 
-## Start here
-
-Your first page in 30 minutes, the downloads, the load skeleton, the JavaScript API, the folder and every group.
-
-### Your first page in 30 minutes
-
-1. **Copy the folder.** Copy `_core` and `_custom` into your project. An app needs `_core/atlas.css`, `_core/atlas.js` and `_core/assets/fonts/`; keep their relative paths.
-2. **Load Atlas.** Link `_core/atlas.css`, then `_custom/custom.css`, and load `_core/atlas.js` in the head without `defer`, so saved theme, density and brand apply before the first paint.
-3. **Lay out the page.** Inside `header`, `main` and `footer` landmarks, arrange content with the layout primitives (`atlas-container`, `atlas-stack`, `atlas-cluster`, `atlas-grid`, `atlas-sidebar-layout`) instead of custom CSS.
-4. **Add components.** Answer the questions in Choosing components to pick a component, copy its canonical example and change only text, values and ids. Variants are data attributes, state is ARIA or native.
-5. **Set the modes.** Put `data-theme` and `data-density` on `<html>` (with `data-brand` when you define one). Any container can override theme or density for its own subtree.
-6. **Fit the device.** Components are built to reflow, not to a fixed width. At 320px nothing scrolls sideways; below 48rem tables, data grids and the split pane scroll or stack instead of squeezing; below 22.5rem the bottom navigation wraps its labels and drops a type step; on coarse pointers every control keeps a 44px target. The supported widths are handheld from 320, tablet from 768, desktop and laptop from 1024, and television as a large-width mode from 1920 where type and targets are already generous. A watch is out of scope: its screens need their own set, not a breakpoint. `node _core/smoke.mjs --widths` checks every specification at seven widths and fails on sideways scroll or a control under 24px.
-7. **Customise without forking.** Write project CSS in `_custom/custom.css` inside `@layer atlas.overrides`, using semantic tokens only. Add a brand in `_custom/brands.json` and run `node _core/build.mjs`.
-
-See every component live in [index.html](../../index.html) (double-click it).
-
-### Load Atlas
+## Load Atlas, API and folder
 
 ```html
 <!doctype html>
@@ -78,7 +59,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.45.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.46.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
@@ -123,106 +104,24 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG) format. The token source. | No |
 | `_core/build.mjs` | Generates the token CSS, the token list, the brand CSS and the documents, and checks the system. | No |
 | `_core/atlas-<version>.md` | The full reference in one file, for AI tools. | No |
-| `_core/docs/` | The same reference split for people: start, components, tokens, accessibility, branding, primitive-audit.md and semantic-audit.md. | No |
+| `_core/docs/` | The same reference split for people: overview, components, tokens, accessibility, AI agents, LLM, heuristic and branding, plus the primitive and semantic audits. | No |
 | `_custom/custom.css` | Your project's changes, loaded after Atlas so they win. Its brand block is generated. | Yes |
 | `_custom/brands.json` | Your brands. | No |
 | `_external/figma/` | Figma variable export: seven JSON files plus README, one JSON per mode (theme light and dark, density comfortable, compact and spacious, motion full and reduced), imported by dragging a collection's files into Figma's Variables view. | No |
 
-## Architecture
+---
 
-Atlas has four layers. Each layer uses only the one before it, so a change flows one way: edit a primitive and every semantic role, component and page that depends on it follows.
+# Atlas Design 1.46.0: Components
 
-```mermaid
-flowchart LR
-  L0["Primitive tokens<br/>156<br/>_core/primitives.json"]
-  L1["Semantic tokens<br/>189<br/>_core/semantics.json"]
-  L2["Components<br/>116<br/>_core/atlas.css and _core/atlas.js"]
-  L3["Templates<br/>4<br/>_core/atlas.data.js"]
-  L4["Pages<br/>your product"]
-  L0 --> L1 --> L2 --> L3 --> L4
-  M(["Modes: theme, density, motion"]) -.-> L1
-  B(["Brands: _custom/brands.json"]) -.-> L0
-```
+The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.
 
-| Layer | Lives in | How many | What it is | Rule |
-|---|---|---|---|---|
-| Primitive tokens | `_core/primitives.json` | 156 | Raw values with no meaning: the colour palettes, the 4px space scale, type sizes, radii, durations and easings. | Reference only. Product code never uses them; brands swap the brand and accent scales here. |
-| Semantic tokens | `_core/semantics.json` | 189 | Roles such as page background, primary action or control height. They point at primitives and switch with the modes: theme, density and reduced motion. | The only tokens components and your CSS use. |
-| Components | `_core/atlas.css` and `_core/atlas.js` | 116 | Native HTML with `atlas-*` classes, `data-*` attributes for variants and sizes, ARIA or native attributes for state, and a script only where interaction needs one. | Built from semantic tokens only. |
-| Templates | `_core/atlas.data.js` | 4 | Screens: components arranged with the layout primitives and semantic tokens, with real content, each declaring the specs it is composed of in `uses`. | Composed of components and tokens only, and every name in `uses` must be a real spec. |
-| Pages | your product |  | Your screens: components arranged with the layout primitives and filled with your content, plus project rules in `_custom/custom.css`. | Never edit `_core` for one project. |
+[Overview](overview.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Live browser](../../index.html)
 
-One value, followed through every layer:
-
-| Layer | Code | What happens |
-|---|---|---|
-| Primitive | `--atlas-color-brand-700` | The raw brand blue step the action role reads. |
-| Primitive (brand) | `--atlas-color-brand-700` | Brand 700. A brand in _custom/brands.json overrides this scale. |
-| Semantic | `--atlas-color-action-primary-bg` | Brand 700 in light, brand 300 in dark. |
-| Component | `<button class="atlas-button" data-variant="primary">` | Reads the semantic token; never a hex value. |
-| Page | `<main id="main" tabindex="-1">` | Every page that uses the button follows theme, brand and density with no extra code. |
-
-Modes change semantic tokens only, so components never need to know about them:
-
-| Mode | Set with | Default | Changes |
-|---|---|---|---|
-| Theme | data-theme: light, dark or auto (auto follows the operating system) | light | Colour and elevation roles. |
-| Density | data-density compact, comfortable or spacious | comfortable | Control heights and every padding, margin and gap (x0.75, x1, x1.25). |
-| Motion | The operating system setting | full | Durations drop to near zero and loops stop. |
-| Brand | data-brand, from _custom/brands.json | default | The brand and accent scales. |
-
-### The build
-
-Each fact is written once. `node _core/build.mjs` (Node 22 LTS or later, nothing to install) turns the sources into every place that repeats them, then checks the whole system. `node _core/build.mjs --check` changes nothing and fails if a generated part is stale, which suits a pre-commit hook or CI. A `since` names the release a specification landed in, and it has to be a release in `releases`; specifications that predate tracking all carry 1.5.0, the release that began the record. The same data writes `CHANGELOG.md`, and `.github/workflows/atlas.yml` runs the build check and the browser smoke test on every push.
-
-What the build does not do: it checks structure and data, not behaviour. A smoke test ships beside it (`node _core/smoke.mjs`, needs Playwright and a real browser): it loads every specification's page in Chromium, Firefox or WebKit and fails on a console error, an uncaught page error, or a route that renders nothing. Run it in CI on every push. It proves the pages load and run; it does not click through component behaviour, and no assistive-technology report ships in this archive. The browser floors are declared rather than lab-tested here. The documentation browser renders its own bundled examples with innerHTML and runs them with new Function, which is safe only for the trusted examples that ship with it: never point it at content you did not author.
-
-```mermaid
-flowchart LR
-  subgraph edit["You edit"]
-    E0["_core/primitives.json"]
-    E1["_core/semantics.json"]
-    E2["_custom/brands.json"]
-    E3["_core/atlas.data.js (specs and guides)"]
-    E4["_core/atlas.css and _core/atlas.js (styles and scripts)"]
-    E5["const version in _core/src/086-entry.js"]
-  end
-  X[["node _core/build.mjs"]]
-  subgraph out["It writes"]
-    W0["Section 3 (tokens) of _core/atlas.css"]
-    W1["The token list in _core/atlas.data.js"]
-    W2["The brand block in _custom/custom.css"]
-    W3["_core/atlas-#lt;version#gt;.md and _core/docs/*.md"]
-    W4["Version lines, contents lists and counts"]
-  end
-  E0 --> X
-  E1 --> X
-  E2 --> X
-  E3 --> X
-  E4 --> X
-  E5 --> X
-  X --> W0
-  X --> W1
-  X --> W2
-  X --> W3
-  X --> W4
-```
-
-It fails with a clear message unless:
-
-- Every token reference resolves, nothing loops, and no primitive points at a semantic token.
-- Every CSS variable name matches its token path, and every mode name is known.
-- No stylesheet uses a `var(--atlas-...)` that nothing defines.
-- Every spec names a CSS section and script section that exist, and every related component exists.
-- Every `atlas-*` class in an example or a guide is defined in the stylesheet.
-- `!important` appears only in the one Reset rule.
-- Text pairs reach 4.5:1 and borders, icons and focus 3:1, in light and dark, for every brand.
-
-The middle number goes up for features or restructuring, the last for fixes. Change `const version` in `_core/src/086-entry.js` and run the build; it assembles `_core/atlas.js` and stamps every other place.
+## Contents
+1. Rules
+2. Components and foundations (122)
 
 ## Rules
-
-The rules every page, component and AI tool follows. The build enforces the ones it can check.
 
 - Build UI by writing HTML with Atlas classes and data attributes. Use only class names and `data-*` values that this reference documents. If nothing fits, use a layout primitive and leave `<!-- atlas-gap: what is missing -->`. Never invent a class.
 - Use semantic tokens only. Never hard-code a colour, space, radius, shadow or font. Primitive tokens feed the semantic ones and are reference only: a theme or brand change would skip them.
@@ -260,684 +159,6 @@ Judge a CSS property by browser support (Baseline status), not by its spec statu
 - Physical properties (`left`, `margin-left`, `width`, `border-top`) are widely supported but not allowed here: use the logical equivalent so layouts stay direction-safe.
 - Motion layer: every animation and transition in the motion section is built from the motion duration and easing tokens and sits inside `prefers-reduced-motion: no-preference`. The scroll reveal applies only behind `@supports (animation-timeline: view())`, view transitions and `@starting-style` degrade to no transition, and nothing is hidden waiting for an animation, so an unsupported API never blocks input or hides content.
 - In Chromium previews (Figma Make, Lovable, Stitch) the scroll reveal and view transitions look live. Check the same screen in Firefox and Safari before shipping: where the API is missing the content must simply be visible and still.
-
-## HTML coverage
-
-Every native HTML element in the living standard, what Atlas covers it with, and what is deliberately not a component.
-
-Every element in the HTML living standard, what Atlas covers it with, and what is deliberately not a component. The audit ran for 1.37.0: the one missing element-component was `<output>`, added as its own spec in 1.37.0; `data` joined the text examples, `map` and `area` joined the media examples, `optgroup` is named in the select spec, and month and week inputs joined the text-field examples. Document, scripting and web-component elements are not components: they are the page skeleton, the script that loads Atlas, or browser mechanics. Deprecated elements are never styled.
-
-### Document and metadata
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `html` `head` `meta` `title` `base` `link` `style` `script` `noscript` `body` | Page skeleton, not a component | None | Every page opens with the Load Atlas skeleton: doctype, html with lang, dir, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js. Native elements and components work without script, so noscript is not required. |
-
-### Sectioning
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `main` | Page landmark | `skip-link` | One main per page, the target of the skip link; every template wraps its content in it. |
-| `article` | Prose foundation; card root | `prose`, `card` | Prose styles headings, flow and long-form text inside an article; a card renders as an article. |
-| `section` | Prose foundation; layout | `prose`, `layout` | A section needs a labelled heading; the canvas offers a section block built from the layout primitives. |
-| `nav` | Navigation components | `navbar`, `sidenav`, `breadcrumb`, `pagination`, `toc` | Every navigation surface carries an accessible name. |
-| `aside` | Prose foundation | `prose` | Side notes keep the prose rhythm. |
-| `h1` `h2` `h3` `h4` `h5` `h6` | Type scale, prose and page headers | `text`, `prose`, `page-header`, `hero` | One h1 per page; headings never skip a level. |
-| `hgroup` | Prose foundation | `prose` | A heading with its subtitle or tagline; the paragraph under the heading takes secondary ink. |
-| `header` | Page header, prose and navbar | `page-header`, `prose`, `navbar` | Article and section headers are prose; the page masthead is page-header or navbar. |
-| `footer` | Footer component and prose | `footer`, `prose` | The page footer is the footer component; a footer inside an article is prose. |
-| `address` | Prose foundation | `prose` | Keeps contact details in normal style, never italic. |
-| `search` | Search landmark | `search-field` | The search element wraps the search-field form in its landmark example. |
-
-### Grouping content
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `p` | Prose foundation | `prose` | Paragraph rhythm and hyphenation come from prose. |
-| `hr` | Divider component and prose | `divider`, `prose` | A thematic break, styled by the divider component or the prose rule. |
-| `pre` | Code block and prose | `code-block`, `prose` | Wrap a scrollable pre with tabindex 0 and a name; code-block adds the copy button. |
-| `blockquote` | Quote component and prose | `quote`, `prose` | Inline mark and caption rules live in quote. |
-| `ol` `ul` `li` | List, navigation and prose | `list`, `breadcrumb`, `stepper`, `toc`, `prose` | List items stay 24px or taller; nested markers change in prose. |
-| `menu` | Toolbar | `toolbar` | The native menu element is the toolbar's list of commands in the toolbar example. |
-| `dl` `dt` `dd` | Description list, stat and prose | `description-list`, `stat`, `prose` | Source order is always dt before dd; the build rejects a dd that comes first. |
-| `figure` `figcaption` | Figure, media, quote, code block | `figure`, `media`, `quote`, `code-block`, `lightbox` | Every figure keeps its caption; media and quote build their frames on it. |
-| `div` | Layout primitives | `layout` | Div carries no meaning; compose with the layout primitives and box. |
-
-### Text-level semantics
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `a` | Link and skip link | `link`, `skip-link` | Inline links keep link colour and hover underline; never remove the focus ring. |
-| `em` `strong` `b` `i` `small` `s` `cite` `q` `dfn` `var` `samp` `u` `mark` `sub` `sup` `ruby` `rt` `rp` `br` `wbr` `abbr` `time` `ins` `del` `bdi` `bdo` | Text foundation | `text`, `quote`, `kbd` | One weight: strong and b use the brand colour; abbr needs a title and time a datetime; bdi isolates names and numbers. |
-| `data` | Text foundation | `text` | Added to the text examples in 1.37.0: data pairs a machine-readable value with readable text. |
-| `code` `kbd` | Text foundation, kbd and code block | `text`, `kbd`, `code-block`, `copy-value` | kbd styles key caps with platform names; code is inline monospace. |
-| `span` | Text foundation and layout | `text`, `layout` | The neutral inline hook used across components. |
-| `svg` | Text foundation, charts and icons | `text`, `progress-circle`, `chart-frame`, `sparkline` | Inline icons inherit currentColor and take aria-hidden when decorative. |
-| `math` | Text foundation (MathML) | `text` | MathML scales and reads aloud; the text example shows inline and block formulas. |
-
-### Embedded content
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `img` | Media, avatar and card | `media`, `avatar`, `card`, `lightbox` | Always give a real alt text; lightbox enlarges it in a dialog. |
-| `picture` `source` | Media | `media` | The browser picks the first matching source; media frames it with a ratio and caption. |
-| `video` `audio` `track` | Media | `media` | Track supplies captions; the media component pairs it with a transcript. |
-| `iframe` | Media | `media` | An iframe always needs a title; media frames it with a ratio. |
-| `object` `embed` | Media | `media` | object keeps its fallback content; embed has none, so prefer object or iframe. |
-| `canvas` | Media | `media` | Give canvas role img, an accessible name and a fallback link to the data. |
-| `map` `area` | Media | `media` | Added in 1.37.0: an image map example where each area is a focusable link with its own alt text. |
-
-### Tabular data
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `table` `caption` `colgroup` `col` `thead` `tbody` `tfoot` `tr` `td` `th` | Table, data grid and statement row | `table`, `data-grid` | The table component uses every part; the caption names the table and scoped th cells carry the column names. |
-
-### Forms
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `form` | Field, search field and error summary | `field`, `search-field`, `error-summary` | Forms are composed of field, button and error-summary; never submit on change. |
-| `label` | Field and form controls | `field`, `checkbox`, `radio-group`, `switch` | The label sits above or beside its control; helper text sits under the control. |
-| `input[type=text]` `input[type=email]` `input[type=tel]` `input[type=url]` | Text field | `text-field` | Email, tel and url values stay left to right. |
-| `input[type=month]` `input[type=week]` | Text field | `text-field` | Added in 1.37.0: month and week use their native input types with the text-field look; Firefox desktop falls back to a text box. |
-| `input[type=search]` | Search field | `search-field` | Includes the clear button and loading state. |
-| `input[type=password]` | Password field | `password-field` | Includes the reveal toggle and caps-lock hint. |
-| `input[type=number]` | Number field and duration input | `number-field` | Steppers keep a 24px target; duration input composes years, months and days. |
-| `input[type=date]` | Date picker and date range | `date-picker`, `date-range`, `datetime` | Dates always show as DD/MMM/YYYY through the format layer. |
-| `input[type=time]` `input[type=datetime-local]` | Time picker and datetime | `time-picker`, `datetime` | datetime pairs one date field and one time field with the zone in words. |
-| `input[type=color]` | Colour picker | `color-picker` | The native colour input is the no-script fallback. |
-| `input[type=range]` | Slider and range slider | `slider`, `range-slider` | The native input stays underneath for keyboard and form submission. |
-| `input[type=file]` | File upload | `file-upload` | A native file input with a drop zone, progress and retry. |
-| `input[type=checkbox]` `input[type=radio]` | Checkbox and radio group | `checkbox`, `radio-group`, `choice-card` | The native input keeps focus and state; the label is the target. |
-| `input[type=hidden]` | No styling needed | None | Hidden inputs take no space and have no role. |
-| `input[type=submit]` `input[type=reset]` `input[type=button]` | Button | `button` | Prefer a real button element; the button component styles button, not input buttons. |
-| `textarea` | Textarea | `textarea` | Resizable, with an optional max-length counter. |
-| `select` `option` `optgroup` | Select | `select` | optgroup groups options under a label; the select example shows it. |
-| `datalist` | Combobox and country select | `combobox` | Suggestions stay optional; the combobox owns the accessible pattern. |
-| `button` | Button, icon button, toggle, split button, FAB | `button`, `icon-button`, `toggle-button`, `split-button`, `fab`, `load-more` | Native button; variant and size are data attributes. |
-| `output` | Output component | `output` | New in 1.37.0: the one element-component the audit found missing. Native output carries the status role. |
-| `progress` | Progress and file upload | `progress`, `file-upload` | The native progress element is styled on both engines, with an indeterminate state. |
-| `meter` | Meter | `meter` | Meter shows one value in a range with optimum, suboptimum and poor regions. |
-| `fieldset` `legend` | Field, radio group and choice cards | `field`, `radio-group`, `choice-card` | Group related controls under a real legend. |
-
-### Interactive elements and modern attributes
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `details` `summary` | Disclosure, accordion, show more and toc | `disclosure`, `accordion`, `show-more`, `toc` | details name makes an exclusive accordion; show-more swaps the summary label. |
-| `dialog` | Dialog, alert dialog, drawer, bottom sheet, lightbox | `dialog`, `alert-dialog`, `drawer`, `bottom-sheet`, `command-palette`, `lightbox`, `tour` | Native dialog with showModal gives the focus trap and top layer; closedby and command with commandfor are documented on dialog. |
-| `[popover] attribute` | Popover, menu, tooltip, toggletip, hover card | `popover`, `menu`, `tooltip`, `toggletip`, `hover-card`, `context-menu`, `toast`, `export-menu` | Every overlay surface uses the native popover attribute and popovertarget, with an @supports fallback for the rest. |
-| `[commandfor] attribute` | Dialog and menu commands | `dialog`, `menu` | command show-modal and close bind a button to a dialog without script where supported. |
-| `[closedby] attribute` | Dialog light dismiss | `dialog` | Opt-in light dismiss for dialogs that hold no entered data. |
-| `[contenteditable] attribute` | Not a component | None | inline-edit uses a real input so form semantics, validation and the on-screen keyboard work. |
-
-### Web components and templating
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `template` `slot` | Not components | None | Atlas styles light-DOM native HTML; its only custom elements are atlas-combobox, atlas-date-picker and atlas-data-grid. |
-
-### Deprecated and obsolete
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-| `acronym` `applet` `basefont` `bgsound` `big` `blink` `center` `dir` `font` `frame` `frameset` `isindex` `keygen` `marquee` `menuitem` `nobr` `noembed` `noframes` `param` `plaintext` `rb` `rtc` `spacer` `strike` `tt` `xmp` | Never styled | None | Use the living-standard replacement: abbr, object, CSS layout, strong, ruby and so on. The text spec names the deprecated inline elements it does not style. |
-
----
-
-# Atlas Design 1.45.0: Components
-
-Which component to use, what a template is and where it sits beside components and pages, the authentication patterns a product needs, and every component and template with its markup.
-
-[Start here](start.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [AI agents](ai.md) · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
-
-## Contents
-1. Choosing components
-2. Templates
-3. Do and don't
-4. Authentication
-5. Layout primitives and utilities
-6. Components and foundations (122)
-
-## Choosing components
-
-Answer the questions in order; the first yes wins. Each answer opens its component page.
-
-### Which button?
-
-```mermaid
-flowchart TD
-  q0{"Does it go to another page or location?"} -- Yes --> a0["Link"]
-  q0 -- No --> q1
-  q1{"Does it delete something or can it not be undone?"} -- Yes --> a1["Danger button, confirmed with an alert dialog"]
-  q1 -- No --> q2
-  q2{"Is it the one main action of the view?"} -- Yes --> a2["Primary button (one per view)"]
-  q2 -- No --> q3
-  q3{"Is it a quiet action in a toolbar, card or table row?"} -- Yes --> a3["Ghost button"]
-  q3 -- No --> q4
-  q4{"Is there room only for an icon?"} -- Yes --> a4["Icon button with an aria-label"]
-  q4 -- No --> a5["Secondary button"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Does it go to another page or location? | [Link](../../index.html#c/link) | `<a class="atlas-link" href="...">` |
-| Does it delete something or can it not be undone? | [Danger button, confirmed with an alert dialog](../../index.html#c/alert-dialog) | `data-variant="danger"` |
-| Is it the one main action of the view? | [Primary button (one per view)](../../index.html#c/button) | `data-variant="primary"` |
-| Is it a quiet action in a toolbar, card or table row? | [Ghost button](../../index.html#c/button) | `data-variant="ghost"` |
-| Is there room only for an icon? | [Icon button with an aria-label](../../index.html#c/icon-button) | `<button class="atlas-icon-button" aria-label="...">` |
-| Otherwise | [Secondary button](../../index.html#c/button) | `data-variant="secondary"` |
-
-### How do I tell the user something?
-
-```mermaid
-flowchart TD
-  q0{"Must they decide before anything else happens?"} -- Yes --> a0["Alert dialog"]
-  q0 -- No --> q1
-  q1{"Is it about one form field?"} -- Yes --> a1["Field error, plus an error summary when a form has more than one"]
-  q1 -- No --> q2
-  q2{"Does it affect the whole product or session?"} -- Yes --> a2["Banner"]
-  q2 -- No --> q3
-  q3{"Is it a short confirmation that needs no action?"} -- Yes --> a3["Toast"]
-  q3 -- No --> q4
-  q4{"Is something loading or running?"} -- Yes --> a4["Skeleton for known layout, spinner for short waits, progress for long ones"]
-  q4 -- No --> q5
-  q5{"Is a list empty or a search without results?"} -- Yes --> a5["Empty state"]
-  q5 -- No --> a6["Alert inside the page or section"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Must they decide before anything else happens? | [Alert dialog](../../index.html#c/alert-dialog) | `<dialog class="atlas-alert-dialog">` |
-| Is it about one form field? | [Field error, plus an error summary when a form has more than one](../../index.html#c/field) | `<p class="atlas-field__error">` |
-| Does it affect the whole product or session? | [Banner](../../index.html#c/banner) | `<section class="atlas-banner">` |
-| Is it a short confirmation that needs no action? | [Toast](../../index.html#c/toast) | `Atlas.toast('Saved.', { tone: 'success' })` |
-| Is something loading or running? | [Skeleton for known layout, spinner for short waits, progress for long ones](../../index.html#c/progress) | `<div class="atlas-progress">` |
-| Is a list empty or a search without results? | [Empty state](../../index.html#c/empty-state) | `<section class="atlas-empty-state">` |
-| Otherwise | [Alert inside the page or section](../../index.html#c/alert) | `<div class="atlas-alert" data-tone="info">` |
-
-### Which overlay?
-
-```mermaid
-flowchart TD
-  q0{"Is it a task the user must finish or cancel?"} -- Yes --> a0["Dialog"]
-  q0 -- No --> q1
-  q1{"Is it a side task that should keep the page in view, such as filters or details?"} -- Yes --> a1["Drawer (bottom sheet on phones)"]
-  q1 -- No --> q2
-  q2{"Is it a short list of actions on one object?"} -- Yes --> a2["Menu"]
-  q2 -- No --> q3
-  q3{"Does it hold interactive content anchored to a control?"} -- Yes --> a3["Popover"]
-  q3 -- No --> q4
-  q4{"Is it help text that must also work on touch?"} -- Yes --> a4["Toggletip"]
-  q4 -- No --> a5["Tooltip, for a hint on an icon button or truncated text only"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Is it a task the user must finish or cancel? | [Dialog](../../index.html#c/dialog) | `<dialog class="atlas-dialog">` |
-| Is it a side task that should keep the page in view, such as filters or details? | [Drawer (bottom sheet on phones)](../../index.html#c/drawer) | `<dialog class="atlas-drawer">` |
-| Is it a short list of actions on one object? | [Menu](../../index.html#c/menu) | `<div class="atlas-menu" role="menu" popover="auto">` |
-| Does it hold interactive content anchored to a control? | [Popover](../../index.html#c/popover) | `<div class="atlas-popover" popover="auto">` |
-| Is it help text that must also work on touch? | [Toggletip](../../index.html#c/toggletip) | `<span class="atlas-toggletip">` |
-| Otherwise | [Tooltip, for a hint on an icon button or truncated text only](../../index.html#c/tooltip) | `<div class="atlas-tooltip" role="tooltip" popover="manual">` |
-
-### How should they choose?
-
-```mermaid
-flowchart TD
-  q0{"Does a setting apply the moment it changes?"} -- Yes --> a0["Switch"]
-  q0 -- No --> q1
-  q1{"Can they pick several from a short list?"} -- Yes --> a1["Checkboxes"]
-  q1 -- No --> q2
-  q2{"Are they switching between views of the same content?"} -- Yes --> a2["Segmented control"]
-  q2 -- No --> q3
-  q3{"One of 2 to 7 options, all worth seeing?"} -- Yes --> a3["Radio group"]
-  q3 -- No --> q4
-  q4{"One of about 5 to 15 options?"} -- Yes --> a4["Select"]
-  q4 -- No --> q5
-  q5{"Free-form values such as recipients or keywords?"} -- Yes --> a5["Tag input"]
-  q5 -- No --> a6["Combobox, for long or searchable lists"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Does a setting apply the moment it changes? | [Switch](../../index.html#c/switch) | `<label class="atlas-switch"><input class="atlas-switch__input" type="checkbox" role="switch">` |
-| Can they pick several from a short list? | [Checkboxes](../../index.html#c/checkbox) | `<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">` |
-| Are they switching between views of the same content? | [Segmented control](../../index.html#c/segmented-control) | `<fieldset class="atlas-segmented">` |
-| One of 2 to 7 options, all worth seeing? | [Radio group](../../index.html#c/radio-group) | `<fieldset class="atlas-radio-group">` |
-| One of about 5 to 15 options? | [Select](../../index.html#c/select) | `<div class="atlas-select-wrap"><select class="atlas-select">` |
-| Free-form values such as recipients or keywords? | [Tag input](../../index.html#c/tag-input) | `<div class="atlas-tag-input" data-atlas-tag-input>` |
-| Otherwise | [Combobox, for long or searchable lists](../../index.html#c/combobox) | `<atlas-combobox>` |
-
-### How do I show records?
-
-```mermaid
-flowchart TD
-  q0{"Do people edit cells or move through them like a spreadsheet?"} -- Yes --> a0["Data grid"]
-  q0 -- No --> q1
-  q1{"Do they compare many records across columns?"} -- Yes --> a1["Table"]
-  q1 -- No --> q2
-  q2{"Is it the details of one record?"} -- Yes --> a2["Description list"]
-  q2 -- No --> q3
-  q3{"Is it events over time?"} -- Yes --> a3["Timeline"]
-  q3 -- No --> q4
-  q4{"Are items visual, with images or rich summaries?"} -- Yes --> a4["Cards in a grid"]
-  q4 -- No --> a5["List"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Do people edit cells or move through them like a spreadsheet? | [Data grid](../../index.html#c/data-grid) | `<atlas-data-grid>` |
-| Do they compare many records across columns? | [Table](../../index.html#c/table) | `<table class="atlas-table">` |
-| Is it the details of one record? | [Description list](../../index.html#c/description-list) | `<dl class="atlas-description-list">` |
-| Is it events over time? | [Timeline](../../index.html#c/timeline) | `<ol class="atlas-timeline" role="list">` |
-| Are items visual, with images or rich summaries? | [Cards in a grid](../../index.html#c/card) | `<div class="atlas-grid" data-cols="3">` |
-| Otherwise | [List](../../index.html#c/list) | `<ul class="atlas-list" role="list">` |
-
-### Which navigation?
-
-```mermaid
-flowchart TD
-  q0{"Are they moving through steps in order?"} -- Yes --> a0["Stepper"]
-  q0 -- No --> q1
-  q1{"Are they switching panels on the same page?"} -- Yes --> a1["Tabs"]
-  q1 -- No --> q2
-  q2{"Are they paging through results?"} -- Yes --> a2["Pagination"]
-  q2 -- No --> q3
-  q3{"Do they need to see where they are in a deep hierarchy?"} -- Yes --> a3["Breadcrumb"]
-  q3 -- No --> q4
-  q4{"Main navigation on a phone, 3 to 5 places?"} -- Yes --> a4["Bottom navigation"]
-  q4 -- No --> q5
-  q5{"Main navigation in an app with many sections?"} -- Yes --> a5["Side navigation"]
-  q5 -- No --> a6["Navbar, for a few top-level sections"]
-```
-
-| If | Use | Markup |
-|---|---|---|
-| Are they moving through steps in order? | [Stepper](../../index.html#c/stepper) | `<ol class="atlas-stepper">` |
-| Are they switching panels on the same page? | [Tabs](../../index.html#c/tabs) | `<div class="atlas-tabs">` |
-| Are they paging through results? | [Pagination](../../index.html#c/pagination) | `<nav class="atlas-pagination">` |
-| Do they need to see where they are in a deep hierarchy? | [Breadcrumb](../../index.html#c/breadcrumb) | `<nav class="atlas-breadcrumb">` |
-| Main navigation on a phone, 3 to 5 places? | [Bottom navigation](../../index.html#c/bottom-navigation) | `<nav class="atlas-bottom-nav">` |
-| Main navigation in an app with many sections? | [Side navigation](../../index.html#c/sidenav) | `<nav class="atlas-sidenav">` |
-| Otherwise | [Navbar, for a few top-level sections](../../index.html#c/navbar) | `<header class="atlas-navbar">` |
-
-## Templates
-
-A screen, specified like a component: built from components and semantic tokens, checked by the build against the specs it names.
-
-A template is a whole screen, specified like a component: it names the components it is built from, carries its own anatomy, states, accessibility and examples, and the build refuses it if any of that is thin. It is the unit a product team copies when it needs a screen, and the unit a model is given when it is asked for one. Four general-purpose templates ship in this release: `template-auth-password`, `template-otp`, `template-error` and `template-notifications`.
-
-The words atomic design uses for its layers do not all have a home here, so Atlas keeps three. Sub-atomic is the token layer: the primitive and semantic tokens in section 3 of `_core/atlas.css`, the only place a value is written. Atoms, molecules and organisms are all components, because Atlas does not split them: where a molecule ends and an organism begins is a judgement no build can enforce, and in practice the split drifts within a release while the code stays the same. A component is one element with its own class and, where it needs one, its own script. Templates compose components, and pages compose templates, which is the whole chain.
-
-### A template, a component and a page
-
-| Kind | What it is | Who owns it | Example |
-|---|---|---|---|
-| Component | One element with its own class and, where it needs one, its own script: a table, a field, a date picker. | The system. It owns its CSS section and is held to the full ready bar. | `.atlas-table` is a data table. |
-| Template | A screen assembled from components and semantic tokens, with realistic content and no class of its own. | The system. It owns no CSS section, and instead declares `uses`, which the build checks against the real specs. | `template-otp` is the one-time code screen. |
-| Page | Several templates in one product, with the project's own navigation, routing and rules in `_custom/custom.css`. | You. A page never belongs to the system, because it is about your product. | A signed-in area: `template-notifications` behind a menu item. |
-
-### Rules
-
-1. Look for a template first. If one carries the screen you need, copy it and change the content. Compose a page from templates only when no template answers the job.
-2. A template uses components and semantic tokens and nothing else: no new class, no hex value, no inline style for layout. If the screen needs something the system does not have, that is a component to build, not a one-off.
-3. A template declares `uses`, and every name in it must be a real spec. That is what keeps a template from drifting away from the system between releases.
-4. Templates are in English and use logical CSS properties only.
-5. The words are not the system's. Product names, legal lines and policies come from your product; a template shows where they sit and how they are laid out.
-6. A number on a template is computed, not typed: a total is the sum of its parts, and a meter reads its value.
-7. A form page sets its column count per block, on the grid, not per page: the answers decide one, two, three or four, and every count falls to one column on a phone.
-
-### Notes
-
-- A template lives in `_core/atlas.data.js` with `type: "template"`, `cssSection: null` and its `uses` list. The build holds it to the same ready bar as a component: at least two examples, a release in `since`, anatomy naming real selectors, states naming real selectors, a keyboard table wherever it is interactive, and an accessibility record.
-- The checks a template skips are the ones about owning a CSS section, and the build says so where it skips them. Nothing else is loosened: a component still cannot ship without its own section.
-- A template with an empty or unverifiable `uses` fails the build, and so does one that names another template: a template is composed of components and foundations, and a page is where templates meet.
-- All templates work from 320px up: tables scroll or stack, card grids fall to one column, and an action bar stays at the block end.
-- Load the page, not the template: `_core/atlas.css`, then `_custom/custom.css`, then `_core/atlas.js` in the head without `defer`, and the html element carrying `data-theme` and `data-density`.
-- Examples are content samples: names, amounts and references are placeholders to replace with your product's.
-
-### The templates in this release (4)
-
-| Template | Components it composes | Examples | Since |
-|---|---|---|---|
-| [template-error](../../index.html#c/template-error) | `card`, `button`, `link`, `layout` | 2 | 1.14.0 |
-| [template-auth-password](../../index.html#c/template-auth-password) | `page-header`, `layout`, `field`, `password-field`, `meter`, `alert`, `button`, `link`, `tabs`, `stepper`, `card`, `list`, `badge` | 3 | 1.21.0 |
-| [template-otp](../../index.html#c/template-otp) | `page-header`, `layout`, `field`, `pin-input`, `alert`, `button`, `link`, `card` | 2 | 1.21.0 |
-| [template-notifications](../../index.html#c/template-notifications) | `page-header`, `layout`, `filter-pills`, `notification-row`, `button`, `card`, `description-list`, `alert`, `divider`, `link`, `empty-state` | 3 | 1.22.0 |
-
-## Do and don't
-
-The mistakes that break theme, brand, density or accessibility, side by side with the fix. Both versions render live.
-
-### Use the component, not hard-coded styles
-
-Hard-coded values ignore theme, brand, density and the focus ring, and break in dark mode. See [button](../../index.html#c/button).
-
-Do:
-
-```html
-<button type="button" class="atlas-button" data-variant="primary">Save changes</button>
-```
-
-Don't:
-
-```html
-<button style="background:#0068b5;color:#fff;padding:8px 16px;border:0">Save changes</button>
-```
-
-### Variants are data attributes, never invented classes
-
-Atlas has no modifier classes. An invented class does nothing and hides the real API from people and AI tools. See [button](../../index.html#c/button).
-
-Do:
-
-```html
-<button type="button" class="atlas-button" data-variant="secondary" data-size="sm">Export</button>
-```
-
-Don't:
-
-```html
-<button type="button" class="atlas-button atlas-button--secondary atlas-button-small">Export</button>
-```
-
-### Buttons act, links go somewhere
-
-Screen readers announce the role, and keyboards expect Enter and Space on buttons but only Enter on links. See [link](../../index.html#c/link).
-
-Do:
-
-```html
-<button type="button" class="atlas-button" data-variant="secondary">Download statement</button>
-<a class="atlas-link" href="#statements">View all statements</a>
-```
-
-Don't:
-
-```html
-<a href="#" class="atlas-button" onclick="download()">Download statement</a>
-```
-
-### Every control has a visible label
-
-A placeholder disappears while typing and is not a label. The field wrapper also places hints and errors. See [field](../../index.html#c/field).
-
-Do:
-
-```html
-<div class="atlas-field">
-  <label class="atlas-field__label" for="dd-email">Email</label>
-  <input class="atlas-text-field" id="dd-email" type="email" autocomplete="email">
-</div>
-```
-
-Don't:
-
-```html
-<input class="atlas-text-field" type="email" placeholder="Email">
-```
-
-### Icon-only buttons need a name
-
-Without aria-label a screen reader says only "button". Hide the decorative icon with aria-hidden. See [icon-button](../../index.html#c/icon-button).
-
-Do:
-
-```html
-<button type="button" class="atlas-icon-button" aria-label="Delete invoice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
-```
-
-Don't:
-
-```html
-<button type="button" class="atlas-icon-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
-```
-
-### Never rely on colour alone
-
-Red text alone is missed by people who cannot tell colours apart and is not announced. The alert has a title, a role and an icon slot. See [alert](../../index.html#c/alert).
-
-Do:
-
-```html
-<div class="atlas-alert" data-tone="danger" role="alert">
-  <div class="atlas-alert__body"><p class="atlas-alert__title">Payment failed</p><p class="atlas-alert__text">Check the card details and try again.</p></div>
-</div>
-```
-
-Don't:
-
-```html
-<p class="atlas-color-danger">Payment failed</p>
-```
-
-### Hierarchy comes from type styles, not bold
-
-Atlas ships one weight, 400. Bold is faked by the browser, and a styled paragraph is not a heading for assistive technology. See [text](../../index.html#c/text).
-
-Do:
-
-```html
-<h2 class="atlas-type-h5">Account summary</h2>
-```
-
-Don't:
-
-```html
-<p><strong style="font-size:18px">Account summary</strong></p>
-```
-
-### Project CSS uses semantic tokens and logical properties
-
-Pixels skip density, hex skips theme and brand, margin-left does not follow the writing direction, and !important is not needed because your layer already wins. See [layout](../../index.html#c/layout).
-
-Do:
-
-```css
-@layer atlas.overrides {
-  .invoice-panel {
-    padding: var(--atlas-density-space-4);
-    margin-inline-start: var(--atlas-density-space-2);
-    color: var(--atlas-color-text-primary);
-    border-radius: var(--atlas-radius-lg);
-  }
-}
-```
-
-Don't:
-
-```css
-.invoice-panel {
-  padding: 16px;
-  margin-left: 8px;
-  color: #1b1e22 !important;
-  border-radius: 6px;
-}
-```
-
-## Authentication
-
-Passkeys, one-time codes, biometric unlock, device binding and transaction signing: which component carries each step, what the server must do, and the four things that must never be built twice.
-
-### Examples
-
-Each one is live on the Authentication page of `index.html`.
-
-Sign-in: passkey first, code second:
-
-```html
-<div class="atlas-container" data-size="sm"><div class="atlas-stack" data-gap="6">
-  <div class="atlas-stack" data-gap="2"><h2 class="atlas-type-h3">Sign in</h2><p class="atlas-type-body-sm atlas-color-secondary">Use your passkey. It is checked by this device, so nothing is typed and nothing can be phished.</p></div>
-  <atlas-passkey-button>
-    <button type="button" class="atlas-button atlas-passkey-button__action" data-variant="primary">Sign in with a passkey</button>
-  </atlas-passkey-button>
-  <p class="atlas-type-body-sm atlas-color-secondary">or <a class="atlas-link" href="#authentication">use a one-time code</a></p>
-</div></div>
-```
-
-Step-up: a code for one action, with its expiry and its resend:
-
-```html
-<div class="atlas-field"><label class="atlas-field__label" for="au1">Code to approve the order from Northwind Studio</label>
-  <p class="atlas-field__hint" id="au1-hint">Sent to your phone ending 0120. It works once and expires in 5 minutes.</p>
-  <div class="atlas-pin-input" data-atlas-length="6"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" id="au1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="au1-hint"></div>
-  <div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Approve order</button><button type="button" class="atlas-button" data-variant="ghost">Send a new code</button></div>
-</div>
-```
-
-Transaction signing: the facts first, then the passkey:
-
-```html
-<div class="atlas-card"><div class="atlas-card__body"><div class="atlas-stack" data-gap="4">
-  <h3 class="atlas-type-h5">Approve this payment</h3>
-  <dl class="atlas-description-list"><dt>Order</dt><dd>Northwind Studio</dd><dt>Reference</dt><dd>INV-2041</dd><dt>Items</dt><dd>12 units</dd><dt>Total</dt><dd>4,500.00</dd></dl>
-  <atlas-passkey-button>
-    <button type="button" class="atlas-button atlas-passkey-button__action" data-variant="primary">Approve with a passkey</button>
-  </atlas-passkey-button>
-  <p class="atlas-type-caption atlas-color-secondary">The approval covers these four values. If any of them changes, it must be asked for again.</p>
-</div></div></div>
-```Signing a person in and letting them complete a sensitive action needs four separate proofs: that they are who they say, that the device is theirs, that this moment is a fresh one, and that they meant this exact transaction. Atlas already carries each of them. None needs a new widget, and two must never grow one: there is exactly one code field (`pin-input`) and exactly one passkey button (`passkey-button`), and every screen here is a composition of them with the ordinary form pieces around them. The words below say which component renders each step and what the server must do, in plain terms; the sequence is the product decision, and this page only fixes how each part behaves.
-
-### Passkey first
-
-The first thing offered to a returning customer, above the user ID and password. The button hands the ceremony to the browser, which shows its own sheet (Face ID, a fingerprint, a device PIN or a security key) and never hands Atlas the biometric. `passkey-button` renders the offer and reports the states; it does not draw the sheet, and it should not.
-
-- **Carried by:** `passkey-button`, `field`, `button`
-- **What the server must do:** Keep the credential ID and the public key against the customer, and one credential per device so a lost phone can be removed alone. Issue a challenge that expires within a couple of minutes and is single-use. Verify the signature against the stored public key, check the challenge and the origin, then store the new signature counter if the authenticator keeps one. Never accept a registration the customer did not start.
-- **Why:** Nothing is shared that can be replayed or phished: there is no secret in the browser to copy, and the origin is checked by the browser itself.
-
-### One-time code as step-up
-
-The fallback way in, and the second factor for an action that needs a fresh proof: six digits, one field, a resend under it and an expiry that is said out loud. Four digits is the same component for a card PIN. The code is never a second widget, never split across screens, and never asked for twice for one action.
-
-- **Carried by:** `pin-input`, `field`, `button`
-- **What the server must do:** Bind each code to the person, to the action it authorises and to a five-minute window, and store only its hash. Six digits is a million possibilities: five tries and the code dies, then a new one is needed. A resend cancels the previous code, so a person who asks twice cannot use the first. Compare in constant time, and count attempts per person and per device, not per session alone.
-- **Why:** It proves possession of the phone rather than knowledge of a password, so it stands in when a passkey cannot be used, and adds a fresh proof when a session is already open.
-
-### Biometric unlock
-
-Coming back to an app that is already signed in, on a phone that holds the credential: the same `passkey-button` with `userVerification: "required"`, so the platform asks for the face or the finger itself. Where the device has no platform authenticator, the welcome screen offers the code instead, not a second kind of biometric prompt. Atlas draws no biometric UI at all: the operating system owns that sheet.
-
-- **Carried by:** `passkey-button`, `pin-input`
-- **What the server must do:** Accept a user-verifying assertion as a fresh proof, and record what it unlocked and for how long. A passkey with user verification is re-authentication, not a new login: do not issue a new session from it, extend the one that exists, and expire that extension on a timer the customer can see.
-- **Why:** The unlock is faster than typing, and because the private key never leaves the secure hardware the step is stronger than a short PIN on the same phone.
-
-### Device binding
-
-A device is either known or new, and the screen says which. `alert` carries the note on the account ("New device, approved 14:20") and the badge marks the device in the list of them. A new device that wants a sensitive action asks for the step-up; a removed one loses it at once. There is no device widget to invent: the facts are a sentence and a list.
-
-- **Carried by:** `alert`, `badge`, `passkey-button`
-- **What the server must do:** Give each device an id on first successful sign-in and keep it with a label the customer chose, plus the last time and place it was seen. Tie every session and every passkey credential to that id. When a device signs in from a new country or a new network, require the code before anything moves, and tell the customer on the channel they already read.
-- **Why:** Account takeover usually starts with a sign-in from a device the customer never used: binding is what makes that sign-in visible and stoppable before the action is approved.
-
-### Transaction signing
-
-The amount, the payee and the account are shown in full, in words and figures, inside an `alert-dialog` that cannot be dismissed by a stray click; the passkey (or the code, as step-up) approves that exact set of facts. The approval is bound to what is on the screen, so changing the amount afterwards invalidates the approval. One dialog, one button, one proof.
-
-- **Carried by:** `alert-dialog`, `passkey-button`, `description-list`
-- **What the server must do:** Sign the transaction fields themselves (amount, currency, payee, account, reference) into the challenge, so the credential is over those values and not over "approved". Refuse an assertion whose challenge no longer matches the pending transaction, and show the same fields the customer saw in the record. Idempotency key on the payment, so a retried tap cannot pay twice.
-- **Why:** A session can be stolen; a signature over one exact payment cannot be reused for another. That is the difference between "somebody is signed in" and "somebody approved this".
-
-### Rules
-
-1. Passkey first: offer it above the password and above the code, and keep one way in that always works for the person who has neither device nor app.
-2. One code field, one passkey button, on every screen that needs them. A second OTP component, a bespoke biometric dialog or a hand-drawn fingerprint is a defect, not a variant.
-3. Every step-up names the action it unlocks and expires with it: a code that approved a payment is spent, not reusable for the next one.
-4. Say what happened in words, not colour: "verified", "code expired at 14:32", "new device, Dublin".
-5. The server decides, the screen reports: no component here checks a code, verifies a signature or stores a credential.
-6. Re-authentication is not a new session: a passkey with user verification extends the session that exists and says for how long.
-7. Keep one way in that always works: a person with a lost phone must reach a human, from the sign-in screen, without a code.
-
-### Never
-
-- A second OTP widget, or a code field with one box per digit as separate inputs on a phone.
-- A passkey button that opens its own sheet, or a custom biometric prompt drawn in HTML.
-- A code in a URL, a query string, a log line or an email body.
-- Silent expiry: a field that stops working with no sentence saying why.
-- Asking for the code twice for one action, or asking for a password after a successful passkey.
-
-## Layout primitives and utilities
-
-Classes for page structure and text, usable around any component.
-
-### Examples
-
-Each one is live on the Layout primitives and utilities page of `index.html`.
-
-A page section built only from layout primitives:
-
-```html
-<div class="atlas-container" data-size="lg">
-  <div class="atlas-stack" data-gap="6">
-    <div class="atlas-cluster" data-justify="between" data-gap="3">
-      <h2 class="atlas-type-h4">Accounts</h2>
-      <div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="secondary">Export</button><button type="button" class="atlas-button" data-variant="primary">Open account</button></div>
-    </div>
-    <div class="atlas-grid" data-cols="3" data-gap="4">
-      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Current</p><p class="atlas-type-h5">48,200 USD</p></div></div>
-      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Savings</p><p class="atlas-type-h5">120,560 USD</p></div></div>
-      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Business</p><p class="atlas-type-h5">9,875 USD</p></div></div>
-    </div>
-  </div>
-</div>
-```
-
-Type and colour utilities:
-
-```html
-<div class="atlas-stack" data-gap="2">
-  <p class="atlas-type-overline atlas-color-tertiary">atlas-type-overline</p>
-  <p class="atlas-type-h3">atlas-type-h3</p>
-  <p class="atlas-type-body-lg">atlas-type-body-lg</p>
-  <p class="atlas-type-body-sm atlas-color-secondary">atlas-type-body-sm with atlas-color-secondary</p>
-  <div class="atlas-cluster" data-gap="4"><span class="atlas-color-success">atlas-color-success</span><span class="atlas-color-warning">atlas-color-warning</span><span class="atlas-color-danger">atlas-color-danger</span><span class="atlas-color-brand">atlas-color-brand</span></div>
-  <div class="atlas-cluster" data-gap="3">
-    <button type="button" class="atlas-icon-button" data-variant="secondary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg><span class="atlas-sr-only">Delete invoice</span></button>
-    <span class="atlas-type-body-sm atlas-color-secondary">This button's name, "Delete invoice", is text hidden with <code>atlas-sr-only</code>: screen readers read it, sighted users see the icon.</span>
-  </div>
-</div>
-```
-
-Balanced columns for a long list:
-
-```html
-<ul class="atlas-columns" data-count="3" data-rule role="list">
-  <li>Cork</li><li>Ajman</li><li>Al Ain</li><li>Dublin</li><li>Fujairah</li><li>Ras Al Khaimah</li><li>Sharjah</li><li>Umm Al Quwain</li><li>Doha</li><li>Riyadh</li><li>Jeddah</li><li>Muscat</li><li>Manama</li><li>Greece City</li><li>Dammam</li>
-</ul>
-```
-
-### Classes
-
-| Class | Attributes | What it does |
-|---|---|---|
-| `atlas-container` | data-size sm, md, lg, xl, 2xl, prose | Centred page width with responsive side padding. |
-| `atlas-stack` | data-gap, data-align start, center, end | Vertical flow with consistent gaps. |
-| `atlas-cluster` | data-gap, data-justify start, center, end, between; data-align | A row that wraps. |
-| `atlas-grid` | data-cols 1, 2, 3, 4, 6, 8, 12; data-gap | Responsive grid: auto-fit columns, or fixed columns from 1 to 12. |
-| `atlas-sidebar-layout, atlas-switcher, atlas-center, atlas-cover, atlas-frame, atlas-box` | data-gap, data-pad | Further layout primitives. |
-| `atlas-type-display, atlas-type-h1, atlas-type-h2, atlas-type-h3, atlas-type-h4, atlas-type-h5, atlas-type-h6, atlas-type-body, atlas-type-body-lg, atlas-type-body-sm, atlas-type-label, atlas-type-label-lg, atlas-type-caption, atlas-type-overline, atlas-type-code, atlas-type-code-lg, atlas-type-button, atlas-type-button-sm, atlas-type-input, atlas-type-helper, atlas-type-link, atlas-type-tab, atlas-type-tooltip, atlas-type-badge, atlas-type-stat, atlas-type-quote, atlas-type-legal` |  | Text size, line height and tracking: display, h1–h6, body, body-lg, body-sm, label, label-lg, caption, overline, code, code-lg, button, button-sm, input, helper, link, tab, tooltip, badge, stat, quote, legal. |
-| `atlas-color-primary, atlas-color-secondary, atlas-color-tertiary, atlas-color-disabled, atlas-color-inverse, atlas-color-link, atlas-color-brand, atlas-color-accent, atlas-color-success, atlas-color-warning, atlas-color-danger, atlas-color-info` |  | Text colour roles: primary, secondary, tertiary, disabled, inverse, link, brand, accent, success, warning, danger, info. |
-| `atlas-columns` | data-count 2, 3, 4; data-rule; data-gap | Long lists flow into balanced columns; headings and data-span="all" cross all columns. |
-| `atlas-grid children` | data-span 2–12, full; data-row-span 2; grid data-flow="dense", data-rows="equal" | Span columns or rows and pack small items into gaps; a span wider than the row folds to full width. |
-| `atlas-sr-only, atlas-visually-hidden` |  | Visually hidden but still read by screen readers; becomes visible on focus. |
-| `atlas-isolate` |  | Keeps z-index values inside the element. |
-| `atlas-object-cover, atlas-object-contain, atlas-object-top, atlas-object-bottom` |  | How an image or video fills a fixed box. |
-| `atlas-image-crisp` |  | Scales QR codes and barcodes without blurring. |
-| `atlas-scroll-fade` | data-axis="block" | Fades the edges of a scrolling row or column. |
-| `atlas-scroll-contain, atlas-snap-inline, atlas-snap-block, atlas-snap-start` |  | Scroll containment and snap points. |
-| `atlas-balance, atlas-pretty, atlas-break-word, atlas-small-caps` |  | Line wrapping and letterforms. |
-| `atlas-writing-vertical, atlas-text-upright` |  | Vertical text for East Asian copy or narrow headers. |
-| `atlas-select-none, atlas-select-all` |  | Text selection behaviour. |
-| `dialog data-backdrop="blur"` |  | Blurs the page behind a modal; off when the user reduces transparency. |
-| `atlas-bg-canvas, atlas-bg-surface, atlas-bg-raised, atlas-bg-sunken, atlas-bg-inverse, atlas-bg-brand-subtle, atlas-bg-accent-subtle, atlas-bg-selected` |  | Surface background roles for page, card, raised, sunken, inverse, brand, accent and selected surfaces. |
-| `atlas-border, atlas-border-subtle, atlas-radius-none, atlas-radius-xs, atlas-radius-sm, atlas-radius-md, atlas-radius-lg, atlas-radius-xl, atlas-radius-2xl, atlas-radius-full, atlas-elevation-0, atlas-elevation-1, atlas-elevation-2, atlas-elevation-3, atlas-elevation-4, atlas-elevation-5` |  | Border, corner radius and shadow helpers matching the semantic and elevation tokens. |
-| `atlas-hidden, atlas-truncate, atlas-clamp-2, atlas-clamp-3, atlas-nowrap, atlas-tabular, atlas-text-start, atlas-text-center, atlas-text-end` |  | Visibility, truncation, tabular numbers and text alignment helpers. |
-| `atlas-grow, atlas-shrink-0, atlas-w-full, atlas-min-w-0` |  | Flex and sizing helpers for rows and columns. |
-| `atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope` | inline --atlas-animate-delay, --atlas-vt-name | Motion helpers built from the motion tokens: entrance animations, scroll-driven reveal, hover lift and press feedback, named view transitions and a container-query scope; all stop under reduced motion. |
-
-Spacing attributes (`data-gap`, `data-pad`) take 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16 (4px steps). The Layout page shows them live.
 
 ## Components and foundations (122)
 
@@ -1050,7 +271,7 @@ Action button with primary, secondary, ghost, danger, link, inverse and ghost-in
 - **Accessibility:** Native button; roles button; min target 24px (44px on coarse pointers). Always set type. aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler. inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token
 - **Do:** Set type="button" or "submit" explicitly; One primary button per view; Use aria-disabled when a disabled button must stay focusable
 - **Don't:** Use a link styled as a button for actions; Drop the visible label on text buttons; Change the label to show loading, use aria-busy; Use input type=submit, reset, button or image: use button, which can hold an icon and rich text; Offer a reset button on long forms without a way back: people lose their work; Put values the user must not change in visible read-only fields: use input type=hidden, and never trust it on the server
-- **Notes:** data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse".
+- **Notes:** data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse". Choosing (Which button?): Is it the one main action of the view? → Primary button (one per view) (data-variant="primary"). Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? → Ghost button (data-variant="ghost"). Choosing (Which button?): Otherwise → Secondary button (data-variant="secondary").
 - **Related:** icon-button, button-group, toggle-button
 
 Canonical:
@@ -1128,7 +349,7 @@ Native checkbox repainted with a check or dash glyph. Supports indeterminate and
 - **API:** attributes `data-atlas-indeterminate`, `data-atlas-all`, `data-indeterminate (deprecated, use data-atlas-indeterminate)`, `data-all (deprecated, use data-atlas-all)`
 - **Do:** Wrap in label
 - **Don't:** Use for instant settings (switch)
-- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it.
+- **Notes:** data-atlas-indeterminate sets the mixed state. data-atlas-all="selector" makes a select-all parent. Use __description inside __label for a consent or statement that runs to two lines; __hint is the short helper line below it. Choosing (How should they choose?): Can they pick several from a short list? → Checkboxes (<label class="atlas-checkbox"><input class="atlas-checkbox__input" type="checkbox">).
 - **Related:** radio-group, switch
 
 Canonical:
@@ -1184,7 +405,7 @@ Editable combobox with filtered listbox, select-only variant, async options and 
 - **API:** attributes `name`, `value`, `multiple`, `select-only`, `autocomplete`, `allow-custom`, `filter`, `wrap`, `disabled`; properties `value`, `options`, `loading`, `open`; methods `setOptions(list)`, `clear()`; cssHooks `--_x --_y --_w set by JS on the popup`
 - **Do:** Call Atlas.forms.define() once before use; Use setOptions + loading for async
 - **Don't:** Use for fewer than 5 fixed options (select)
-- **Notes:** Value is submitted through a hidden input. Listen to atlas:change or native change. Use filter="none" when the server filters. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form.
+- **Notes:** Value is submitted through a hidden input. Listen to atlas:change or native change. Use filter="none" when the server filters. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Choosing (How should they choose?): Otherwise → Combobox, for long or searchable lists (<atlas-combobox>).
 - **Related:** select, listbox, field
 
 Canonical:
@@ -1370,7 +591,7 @@ Wrapper that joins label, hint, control, error and counter and wires them with a
 - **API:** attributes `data-atlas-validate`, `data-atlas-error-message`, `data-validate (deprecated, use data-atlas-validate)`, `data-error-message (deprecated, use data-atlas-error-message)`
 - **Do:** Show the visible label always; Say "(required)" in text
 - **Don't:** Use placeholder as the label; Use role=alert on page load errors; Put the counter inside the label
-- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows native messages on blur. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>.
+- **Notes:** JS wires ids; markup works without it. data-atlas-validate shows native messages on blur. The counter is a sibling after the control, never inside the label: <p class="atlas-field__counter" aria-hidden="true">0 / 2000</p>. Choosing (How do I tell the user something?): Is it about one form field? → Field error, plus an error summary when a form has more than one (<p class="atlas-field__error">).
 - **Related:** text-field, error-summary
 
 Canonical:
@@ -1470,7 +691,7 @@ Square button holding only an icon. Needs aria-label. Hit area grows to 44px on 
 - **Accessibility:** Native button with accessible name; roles button; min target 24px (44px on coarse pointers). A tooltip is extra help, never the name.
 - **Do:** Give every icon button an aria-label; Flip directional icons with 
 - **Don't:** Rely on title as the name; Shrink below 24px
-- **Notes:** aria-label is required. Icon svg gets aria-hidden="true".
+- **Notes:** aria-label is required. Icon svg gets aria-hidden="true". Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class="atlas-icon-button" aria-label="...">).
 - **Related:** button, toggle-button
 
 Canonical:
@@ -1693,7 +914,7 @@ Native fieldset of radios with custom paint. Native arrow-key roving. [See it li
 - **Accessibility:** Native radio group; roles radio, group; min target 24px (44px on coarse pointers). Do not add role=radiogroup on the fieldset.
 - **Do:** Preselect a safe default when one exists
 - **Don't:** Use for more than 7 options (select)
-- **Notes:** All radios share one name. Legend is the group label.
+- **Notes:** All radios share one name. Legend is the group label. Choosing (How should they choose?): One of 2 to 7 options, all worth seeing? → Radio group (<fieldset class="atlas-radio-group">).
 - **Related:** segmented-control, checkbox, select
 
 Canonical:
@@ -1818,7 +1039,7 @@ Radio group painted as one joined control for choosing one option. [See it live]
 - **Accessibility:** Native radio group; roles radio, group; min target 24px (44px on coarse pointers). Inputs stay focusable (opacity 0, not display none).
 - **Do:** Use for 2 to 5 short options
 - **Don't:** Use for multiple selection (button-group + toggle-button)
-- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control).
+- **Notes:** Single choice only. Legend can be visually hidden. Root class is the short .atlas-segmented (component name segmented-control). Choosing (How should they choose?): Are they switching between views of the same content? → Segmented control (<fieldset class="atlas-segmented">).
 - **Related:** radio-group, button-group, tabs
 
 Canonical:
@@ -1845,7 +1066,7 @@ Native select with a CSS chevron. Where the browser supports it, the open list i
 - **Accessibility:** Native select; roles combobox, listbox; min target 24px (44px on coarse pointers). Never navigate or submit on change (3.2.2). Native select has no readonly: use disabled with a stated reason, or show the value as text. The component ships no script: the open list, its type-ahead and its keys are the browser’s.
 - **Do:** Wrap in .atlas-select-wrap for the chevron
 - **Don't:** Change page on change
-- **Notes:** Short fixed lists use select. Long or searchable lists use combobox. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Group related options with optgroup; the grouped example shows it.
+- **Notes:** Short fixed lists use select. Long or searchable lists use combobox. Put it in .atlas-field; data-label-position top, start or floating works on the field or the form. Group related options with optgroup; the grouped example shows it. Choosing (How should they choose?): One of about 5 to 15 options? → Select (<div class="atlas-select-wrap"><select class="atlas-select">).
 - **Related:** combobox, listbox, radio-group
 
 Canonical:
@@ -1939,7 +1160,7 @@ On/off setting that applies immediately. Native checkbox with role=switch. [See 
 - **Accessibility:** APG Switch; roles switch; min target 24px (44px on coarse pointers). Label names the setting, not the state. Optional .atlas-switch__state shows On/Off text.
 - **Do:** Use for instant settings
 - **Don't:** Use when a Save button is needed (checkbox)
-- **Notes:** The input is the track; no extra markup. Label the setting, not "On/Off".
+- **Notes:** The input is the track; no extra markup. Label the setting, not "On/Off". Choosing (How should they choose?): Does a setting apply the moment it changes? → Switch (<label class="atlas-switch"><input class="atlas-switch__input" type="checkbox" role="switch">).
 - **Related:** checkbox, toggle-button
 
 Canonical:
@@ -1967,7 +1188,7 @@ Input that turns entries into removable chips. Add with Enter or comma, remove w
 - **API:** attributes `data-atlas-tag-input`, `data-atlas-name`, `data-atlas-value`, `data-atlas-type`, `data-atlas-pattern`, `data-atlas-max`, `data-atlas-max-length`, `data-atlas-duplicates`, `data-atlas-suggestions`, `data-atlas-allow-custom`, `data-atlas-add-on-blur`, `data-atlas-delimiters`; properties `atlasTagInput.values`; methods `atlasTagInput.add(value)`, `atlasTagInput.remove(value)`, `atlasTagInput.clear()`
 - **Do:** Say in a hint which key adds a value; Reject duplicates and invalid values with a message
 - **Don't:** Use it for a fixed set of options (checkbox group or combobox); Hide the error: it is how the user knows a value was refused
-- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name.
+- **Notes:** Initial chips: data-atlas-value="a, b" or a comma list in the input value. Validate with data-atlas-type="email" or data-atlas-pattern. data-atlas-duplicates: reject (default), ignore, allow. One hidden input per chip is submitted under data-atlas-name. Choosing (How should they choose?): Free-form values such as recipients or keywords? → Tag input (<div class="atlas-tag-input" data-atlas-tag-input>).
 - **Related:** tag, combobox, text-field, field
 
 Canonical:
@@ -2347,7 +1568,7 @@ Inline message with a tone, icon and text. Static by default; add role only when
 - **API:** attributes `data-tone`, `data-atlas-dismiss (on the dismiss button)`
 - **Do:** Pair the tone with an icon and a text title; Say what to do next
 - **Don't:** Use for transient confirmations (toast); Stack more than two on a page
-- **Notes:** Tone via data-tone only. Add role=alert only if inserted after load. Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts.
+- **Notes:** Tone via data-tone only. Add role=alert only if inserted after load. Machine contract: data-tone names the tone and the title and text are real text; role=status or role=alert tells an agent whether the message interrupts. Choosing (How do I tell the user something?): Otherwise → Alert inside the page or section (<div class="atlas-alert" data-tone="info">).
 - **Related:** banner, toast
 
 Basic:
@@ -2380,7 +1601,7 @@ Modal alertdialog for confirmations. Focus starts on the least destructive actio
 - **API:** attributes `data-tone`, `data-atlas-escape`, `data-atlas-initial-focus`; cssHooks `--atlas-alert-dialog-max-inline-size`
 - **Do:** Name the object and the consequence in the title; Label buttons with verbs ("Delete project"), not "OK"
 - **Don't:** Use for non-critical info; Focus the destructive action first
-- **Notes:** Always include aria-describedby text. Put the safe action first and mark data-atlas-initial-focus.
+- **Notes:** Always include aria-describedby text. Put the safe action first and mark data-atlas-initial-focus. Choosing (Which button?): Does it delete something or can it not be undone? → Danger button, confirmed with an alert dialog (data-variant="danger"). Choosing (How do I tell the user something?): Must they decide before anything else happens? → Alert dialog (<dialog class="atlas-alert-dialog">).
 - **Related:** dialog, toast
 
 Basic:
@@ -2414,7 +1635,7 @@ Persistent page-level notice across the width of a page or section. Optional dis
 - **API:** attributes `data-tone`, `data-atlas-dismiss`
 - **Do:** Give the section an aria-label naming the notice; Link to detail instead of long text
 - **Don't:** Use role=banner; Show several at once
-- **Notes:** section with aria-label, not role=banner. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about.
+- **Notes:** section with aria-label, not role=banner. Machine contract: data-tone names the tone, the message is real text inside the labelled region, and aria-label says what the banner is about. Choosing (How do I tell the user something?): Does it affect the whole product or session? → Banner (<section class="atlas-banner">).
 - **Related:** alert, toast
 
 Basic:
@@ -2444,7 +1665,7 @@ Bottom navigation bar of 3 to 5 top-level destinations for small screens: active
 - **API:** attributes `data-position="fixed"`, `data-contain`, `data-hide-at="sm\|md\|lg"`, `data-atlas-current="auto"`, `data-atlas-select="off"`, `data-atlas-value (item)`; cssHooks `--atlas-bottom-nav-offset (set on :root while a fixed bar is visible; fab reads it)`
 - **Do:** Use 3 to 5 top-level destinations of equal importance; Keep every label visible and short; Set aria-current="page" on the current destination
 - **Don't:** Use it for actions (use a FAB or toolbar); Put more than 5 items in it (use a sidenav or More page); Use a badge with no text alternative
-- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed"; hide on desktop: data-hide-at="md".
+- **Notes:** <nav class="atlas-bottom-nav" aria-label="Primary"> with ul.atlas-bottom-nav__list. Item: a.atlas-bottom-nav__item > .__icon (svg) + .__label. Current: aria-current="page" on the item. Pin to the screen: data-position="fixed"; hide on desktop: data-hide-at="md". Choosing (Which navigation?): Main navigation on a phone, 3 to 5 places? → Bottom navigation (<nav class="atlas-bottom-nav">).
 - **Related:** navbar, sidenav, tabs, fab
 
 Four destinations (contained preview):
@@ -2516,7 +1737,7 @@ Location trail in a nav landmark. Last item is the current page. Separators are 
 - **API:** attributes `role="list" (ol)`, `aria-label (nav, names the trail)`, `aria-current="page" (last item)`
 - **Do:** Mirror the real hierarchy; Mark the current page with aria-current
 - **Don't:** Use as primary navigation; Add separator characters in HTML
-- **Notes:** Separators come from CSS.
+- **Notes:** Separators come from CSS. Choosing (Which navigation?): Do they need to see where they are in a deep hierarchy? → Breadcrumb (<nav class="atlas-breadcrumb">).
 - **Related:** link, pagination
 
 Basic:
@@ -2625,7 +1846,7 @@ Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to 
 - **API:** attributes `data-size`, `closedby`, `data-atlas-close`, `data-atlas-initial-focus`; methods `openDialog(dialog, opener)`, `closeDialog(dialog, reason)`, `requestClose(dialog, reason)`; cssHooks `--atlas-dialog-max-inline-size`
 - **Do:** Give every dialog a visible title wired with aria-labelledby; Keep one primary action in the footer; Use form method=dialog for footer buttons
 - **Don't:** Nest dialogs more than one level; Use it for status messages (use toast or alert); Remove the close button on long forms
-- **Notes:** Open with command="show-modal" commandfor=id; JS falls back automatically. Native Esc handling: do not add a keydown handler. Light dismiss only with closedby="any".
+- **Notes:** Open with command="show-modal" commandfor=id; JS falls back automatically. Native Esc handling: do not add a keydown handler. Light dismiss only with closedby="any". Choosing (Which overlay?): Is it a task the user must finish or cancel? → Dialog (<dialog class="atlas-dialog">). data-backdrop="blur" on the dialog blurs the page behind it; it turns off when the user prefers reduced transparency.
 - **Related:** alert-dialog, drawer, popover
 
 Basic:
@@ -2691,7 +1912,7 @@ Side or bottom panel. Modal variant is a <dialog>; non-modal variant is a popove
 - **API:** attributes `data-side`, `data-size`; cssHooks `--atlas-drawer-inline-size`
 - **Do:** Use data-side="start|end" so  mirrors; Use the dialog form when the page behind must be inert
 - **Don't:** Use a non-modal drawer over the content users still need to tab through; Add a drag handle without buttons (2.5.7)
-- **Notes:** Modal: <dialog class="atlas-drawer">. Non-modal: <aside popover class="atlas-drawer">. Never write left/right, use data-side.
+- **Notes:** Modal: <dialog class="atlas-drawer">. Non-modal: <aside popover class="atlas-drawer">. Never write left/right, use data-side. Choosing (Which overlay?): Is it a side task that should keep the page in view, such as filters or details? → Drawer (bottom sheet on phones) (<dialog class="atlas-drawer">).
 - **Related:** dialog, popover
 
 Basic:
@@ -2809,7 +2030,7 @@ Text link with a retained underline, hover and visited options, subtle and inver
 - **API:** attributes `data-variant`, `data-visited`
 - **Do:** Use descriptive text ("View statement"); Warn about new tabs
 - **Don't:** Use "click here"; Remove the underline; Use a link for an action
-- **Notes:** Apply class only where global a styling is not enough.
+- **Notes:** Apply class only where global a styling is not enough. Choosing (Which button?): Does it go to another page or location? → Link (<a class="atlas-link" href="...">).
 - **Related:** button, breadcrumb
 
 Basic:
@@ -2835,7 +2056,7 @@ Action menu (menu button) on popover with roving focus, typeahead, submenus and 
 - **API:** attributes `data-atlas-value (item)`, `data-atlas-keep-open (item)`, `data-atlas-placement`; cssHooks `--atlas-menu-min-inline-size`, `--atlas-menu-max-inline-size`
 - **Do:** Use for commands that act on something; Use verbs for labels; Nest submenus inside their parent menu element
 - **Don't:** Use for navigation (use navbar disclosure); Put form fields inside; Nest more than two levels
-- **Notes:** Trigger: aria-haspopup=menu aria-controls=id popovertarget=id. Items: <button role=menuitem class=atlas-menu__item>. Listen for atlas:select.
+- **Notes:** Trigger: aria-haspopup=menu aria-controls=id popovertarget=id. Items: <button role=menuitem class=atlas-menu__item>. Listen for atlas:select. Choosing (Which overlay?): Is it a short list of actions on one object? → Menu (<div class="atlas-menu" role="menu" popover="auto">).
 - **Related:** popover, toolbar, navbar
 
 Basic:
@@ -2943,7 +2164,7 @@ Site header with links, per-item disclosure submenus, a megamenu panel and a mob
 - **API:** attributes `data-sticky`; cssHooks `--atlas-layout-sticky-offset (set by JS on <html>; the CSS turns it into scroll-padding-block-start)`
 - **Do:** Mark the current page with aria-current; Keep the Help slot in the same place on every page
 - **Don't:** Use role=menu or menubar; Nest submenus deeper than one level
-- **Notes:** Sub-lists use button aria-expanded + aria-controls. Nav links are <a href>. Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id. Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls.
+- **Notes:** Sub-lists use button aria-expanded + aria-controls. Nav links are <a href>. Megamenu trigger: button.atlas-navbar__link with aria-expanded and aria-controls pointing at the megamenu panel id. Mobile drawer: toggle aria-controls points at the drawer id; nested groups use button.atlas-navbar__drawer-trigger with aria-controls. Choosing (Which navigation?): Otherwise → Navbar, for a few top-level sections (<header class="atlas-navbar">).
 - **Related:** sidenav, skip-link, menu
 
 Basic:
@@ -3022,7 +2243,7 @@ Page navigation of links or buttons with aria-current on the current page. Optio
 - **API:** attributes `data-atlas-page (button)`, `data-atlas-total (root)`, `data-atlas-nav (prev/next buttons)`
 - **Do:** Use real links for server paging; Label prev and next
 - **Don't:** Use infinite scroll as the only option; Show every page number of a long set
-- **Notes:** aria-current=page on current. Machine contract: the current page carries aria-current="page", every page control has a name ("Page 2"), and data-atlas-total gives the page count when the component pages client-side.
+- **Notes:** aria-current=page on current. Machine contract: the current page carries aria-current="page", every page control has a name ("Page 2"), and data-atlas-total gives the page count when the component pages client-side. Choosing (Which navigation?): Are they paging through results? → Pagination (<nav class="atlas-pagination">).
 - **Related:** breadcrumb, link
 
 Basic:
@@ -3057,7 +2278,7 @@ Anchored panel on native popover: Esc and light dismiss for free, JS positioner 
 - **API:** attributes `data-atlas-placement`, `data-atlas-align`, `data-atlas-match-width`, `data-atlas-focus="first"`, `data-atlas-positioning`, `data-atlas-close`; cssHooks `--atlas-popover-max-inline-size`, `--atlas-popover-padding`
 - **Do:** Put interactive content here (links, buttons, small forms); Keep it short
 - **Don't:** Use for hover-only hints (tooltip); Use for blocking decisions (dialog)
-- **Notes:** Needs an id and a trigger with popovertarget. Do not set position/top/left yourself.
+- **Notes:** Needs an id and a trigger with popovertarget. Do not set position/top/left yourself. Choosing (Which overlay?): Does it hold interactive content anchored to a control? → Popover (<div class="atlas-popover" popover="auto">).
 - **Related:** tooltip, toggletip, menu, dialog
 
 Basic:
@@ -3088,7 +2309,7 @@ Progress bar: native <progress> when determinate, role=progressbar div when inde
 - **API:** attributes `data-size`, `data-tone`; cssHooks `--atlas-progress-value (div form)`
 - **Do:** Always show a text label; Use determinate when you know the percentage
 - **Don't:** Rely on colour to show state; Announce every percent change
-- **Notes:** Use native <progress> for determinate. Indeterminate uses the div form. Machine contract: native <progress> or role=progressbar with aria-valuenow (omitted when indeterminate); the percentage is also text.
+- **Notes:** Use native <progress> for determinate. Indeterminate uses the div form. Machine contract: native <progress> or role=progressbar with aria-valuenow (omitted when indeterminate); the percentage is also text. Choosing (How do I tell the user something?): Is something loading or running? → Skeleton for known layout, spinner for short waits, progress for long ones (<div class="atlas-progress">).
 - **Related:** spinner, skeleton
 
 Basic:
@@ -3147,7 +2368,7 @@ Vertical navigation of links with collapsible groups and an optional icon rail. 
 - **API:** attributes `data-state`, `data-sticky`; cssHooks `--atlas-sidenav-inline-size`
 - **Do:** Keep labels short; Use one level of grouping
 - **Don't:** Hide labels without a tooltip or accessible text; Use role=menu
-- **Notes:** Wrap label text in .atlas-sidenav__label so the rail can hide it.
+- **Notes:** Wrap label text in .atlas-sidenav__label so the rail can hide it. Choosing (Which navigation?): Main navigation in an app with many sections? → Side navigation (<nav class="atlas-sidenav">).
 - **Related:** navbar, tabs, tree-view
 
 Basic:
@@ -3272,7 +2493,7 @@ Wizard progress as an ordered list. State uses marker shape and text, not colour
 - **API:** attributes `data-orientation`, `data-state`, `data-variant`, `data-atlas-value (step button)`, `aria-current`, `aria-controls`; properties `atlasStepper.step`; methods `atlasStepper.goTo(indexOrValue)`; cssHooks `--atlas-stepper-bg`
 - **Do:** Prefill data from earlier steps; Let users go back to completed steps; Use a button in each step with aria-controls pointing at its panel, and hidden on the others
 - **Don't:** Use colour as the only state cue; Use for tab-like content; Put role="tablist" or role="tab" on the stepper; Use a stepper for peer views (use tabs)
-- **Notes:** aria-current="step" on the active li; data-state is complete, current or upcoming. Wizard variant: data-variant="wizard" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones. The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step.
+- **Notes:** aria-current="step" on the active li; data-state is complete, current or upcoming. Wizard variant: data-variant="wizard" on the ol, buttons with class atlas-stepper__link, id and aria-controls; panels are .atlas-stepper__panel with hidden on inactive ones. The JS enhancer switches panels on click and arrow keys, updates aria-current and data-state, and announces the step. Choosing (Which navigation?): Are they moving through steps in order? → Stepper (<ol class="atlas-stepper">).
 - **Related:** tabs, breadcrumb
 
 Basic:
@@ -3301,7 +2522,7 @@ Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertica
 - **API:** attributes `data-atlas-activation`, `data-atlas-value (tab)`, `data-atlas-closable (tab)`
 - **Do:** Keep labels short and unique; Use for peer views of the same object
 - **Don't:** Use for step flows (stepper); Use for site navigation (links)
-- **Notes:** Tablist needs aria-label. Hide inactive panels with the hidden attribute.
+- **Notes:** Tablist needs aria-label. Hide inactive panels with the hidden attribute. Choosing (Which navigation?): Are they switching panels on the same page? → Tabs (<div class="atlas-tabs">).
 - **Related:** accordion, stepper, sidenav
 
 Basic:
@@ -3335,7 +2556,7 @@ Transient status message. Announced via live regions, pauses on hover and focus,
 - **API:** attributes `data-position`, `data-atlas-label-dismiss`, `data-atlas-label-toast-region`; methods `toast(message, {tone, title, duration, action, dismissible, id}) -> {el, dismiss}`; cssHooks `--atlas-toast-max-inline-size`
 - **Do:** Use for confirmation of something the user just did; Keep messages under two lines
 - **Don't:** Use for errors users must fix (alert or error-summary); Put the only copy of an action in a toast
-- **Notes:** Call toast(message, {tone}); do not build markup by hand. Messages are text only (no HTML).
+- **Notes:** Call toast(message, {tone}); do not build markup by hand. Messages are text only (no HTML). Choosing (How do I tell the user something?): Is it a short confirmation that needs no action? → Toast (Atlas.toast('Saved.', { tone: 'success' })).
 - **Related:** alert, banner
 
 Basic:
@@ -3402,7 +2623,7 @@ Info button that opens a short status message. Works for touch, keyboard and scr
 - **API:** attributes `data-atlas-placement`; cssHooks `--atlas-toggletip-max-inline-size`
 - **Do:** Keep to one or two sentences; Label the trigger with its subject
 - **Don't:** Put forms or long content inside (popover); Use for hover-only hints (tooltip)
-- **Notes:** Trigger needs a descriptive aria-label. Content is plain text only.
+- **Notes:** Trigger needs a descriptive aria-label. Content is plain text only. Choosing (Which overlay?): Is it help text that must also work on touch? → Toggletip (<span class="atlas-toggletip">).
 - **Related:** tooltip, popover
 
 Basic:
@@ -3460,7 +2681,7 @@ Short text description for a control on hover and keyboard focus. Dismissible, h
 - **API:** attributes `data-atlas-placement`, `data-atlas-align`, `data-atlas-tooltip (alternative to aria-describedby)`; cssHooks `--atlas-tooltip-max-inline-size`
 - **Do:** Keep to a short phrase or one sentence; Make the same text available elsewhere if it is essential
 - **Don't:** Put links or buttons inside; Rely on it for essential instructions
-- **Notes:** Trigger gets aria-describedby=tooltip id. Tooltip needs role=tooltip and popover="manual".
+- **Notes:** Trigger gets aria-describedby=tooltip id. Tooltip needs role=tooltip and popover="manual". Choosing (Which overlay?): Otherwise → Tooltip, for a hint on an icon button or truncated text only (<div class="atlas-tooltip" role="tooltip" popover="manual">).
 - **Related:** toggletip, popover
 
 Basic:
@@ -3866,7 +3087,7 @@ Surface that groups related content with at most one primary action. The title l
 - **Accessibility:** Article with heading; stretched link; roles article; min target 24px: the title link's hit area is the whole card; controls in __actions keep their own. Only the title link stretches (single tab stop) Other controls go in __actions (positioned above the link) Link focus ring is drawn on the card Exposed to machines: <time datetime> in the meta row, and the title heading names the card.
 - **Do:** Put the meta row in the header for a date, author or read time; Set data-interactive only when the whole card opens one destination through one link or button; Keep any second control in __actions so it stays separately clickable above the stretched target; Use data-variant="inverse" for one featured card on a light page, and pair its actions with data-variant="inverse" buttons
 - **Don't:** Make the whole card an <a> or add role=link or a click handler to the article; Nest several competing links or put role=tablist anywhere on a card; Use inverse on every card in a grid; use a section with data-surface="inverse" for a whole dark band
-- **Notes:** Title link carries the primary action; add data-interactive when the whole surface should open it. Without data-interactive a card is a static surface and a title link stays a normal inline link. data-interactive with no title control stretches the only link or button in __actions. The meta row sits inside the header above or below the title: date, author, read time. Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme. Machine contract: dates in the meta row sit in <time datetime>, and the title is a real heading so an agent reads the card as a titled block.
+- **Notes:** Title link carries the primary action; add data-interactive when the whole surface should open it. Without data-interactive a card is a static surface and a title link stays a normal inline link. data-interactive with no title control stretches the only link or button in __actions. The meta row sits inside the header above or below the title: date, author, read time. Inverse is the emphasis variant on a dark surface in a light page; text and focus tokens flip with the theme. Machine contract: dates in the meta row sit in <time datetime>, and the title is a real heading so an agent reads the card as a titled block. Choosing (How do I show records?): Are items visual, with images or rich summaries? → Cards in a grid (<div class="atlas-grid" data-cols="3">).
 - **Related:** list, stat
 
 Outlined, raised and filled variants:
@@ -4020,7 +3241,7 @@ Interactive grid: roving focus, sort, selection, inline edit and keyboard-access
 - **API:** attributes `selectable=none\|single\|multiple`, `page-size`, `resizable`, `resize-step`, `sort=manual`, `data-atlas-sortable`, `data-atlas-editable`, `data-atlas-resizable`, `data-atlas-key`, `data-atlas-width`, `data-atlas-id`; properties `selectable`, `pageSize`, `selectedRows`; methods `focusCell(row,col)`, `sort(key,direction)`, `refresh()`; cssHooks `--atlas-data-grid-max-block-size`, `--atlas-data-grid-min-col`
 - **Do:** Start from a valid <table> with caption or aria-label; Give row checkboxes their own labels
 - **Don't:** Use for read-only data (use table); Stack grid cells into cards on mobile
-- **Notes:** Register with Atlas.define() or initDataGrid(). th[data-atlas-sortable] sorts; sort=manual for server-side. td[data-atlas-editable] enables inline edit. Machine contract: cells hold their text, sortable columns carry data-atlas-key with aria-sort on the sorted header, and dates use <time datetime>.
+- **Notes:** Register with Atlas.define() or initDataGrid(). th[data-atlas-sortable] sorts; sort=manual for server-side. td[data-atlas-editable] enables inline edit. Machine contract: cells hold their text, sortable columns carry data-atlas-key with aria-sort on the sorted header, and dates use <time datetime>. Choosing (How do I show records?): Do people edit cells or move through them like a spreadsheet? → Data grid (<atlas-data-grid>).
 - **Related:** table, checkbox
 
 Selectable, sortable, editable and resizable (rows from datasets/team.json):
@@ -4082,7 +3303,7 @@ Term and description pairs. Side by side when the container is wide, stacked whe
 - **Accessibility:** Description list; min target exempt when inline in text: a link inside a description is text; the list adds no target. Groups are <div> wrappers inside <dl> Mark LTR values (Account, phone) with dir=ltr Exposed to machines: term and definition pairs from dt and dd, and <time datetime> for dates.
 - **Do:** Wrap each dt/dd in a div group
 - **Don't:** Use for form layout
-- **Notes:** Container query switches layout at 30rem. data-layout=stacked forces stacking. Machine contract: every label is a <dt> and its value the <dd> after it, and dates are <time datetime>.
+- **Notes:** Container query switches layout at 30rem. data-layout=stacked forces stacking. Machine contract: every label is a <dt> and its value the <dd> after it, and dates are <time datetime>. Choosing (How do I show records?): Is it the details of one record? → Description list (<dl class="atlas-description-list">).
 - **Related:** list, stat
 
 Details that sit side by side when there is room and stack when there is not:
@@ -4141,7 +3362,7 @@ Heading, short reason and one primary action for a blank area. [See it live](../
 - **Accessibility:** Labelled section; min target 24px on the action link (min-block-size); a button action keeps its own 24px (44px coarse). Illustration is decorative (alt="" / aria-hidden) aria-labelledby title
 - **Do:** Explain why it is empty and what to do
 - **Don't:** Offer more than one primary action
-- **Notes:** Heading level fits the page outline. One primary action only.
+- **Notes:** Heading level fits the page outline. One primary action only. Choosing (How do I tell the user something?): Is a list empty or a search without results? → Empty state (<section class="atlas-empty-state">).
 - **Related:** card, table
 
 Default: icon, heading, reason and one primary action:
@@ -4169,7 +3390,7 @@ Figure with figcaption and fixed aspect ratio. Alt text is required. [See it liv
 - **Accessibility:** figure/figcaption; roles figure; min target n/a, not interactive. alt required; alt="" only when decorative Videos need captions
 - **Do:** Write meaningful alt text
 - **Don't:** Put text in images
-- **Notes:** Set --atlas-figure-ratio or data-ratio.
+- **Notes:** Set --atlas-figure-ratio or data-ratio. atlas-image-crisp on the image keeps QR codes and barcodes sharp when scaled.
 - **Related:** card
 
 Aspect ratios: 16:9, 4:3, 1:1 and 3:4:
@@ -4226,7 +3447,7 @@ Plain, divided or bordered list. Interactive rows are links or buttons that fill
 - **Accessibility:** List of items / links; roles list; min target 24px (44px on coarse pointers). role=list restores semantics in Safari aria-current on selected row
 - **Do:** Add role=list on ul; Use a link or button as the row target
 - **Don't:** Put several buttons in the link; Use for tabular data
-- **Notes:** ul needs role="list". Row link class: atlas-list__link.
+- **Notes:** ul needs role="list". Row link class: atlas-list__link. Choosing (How do I show records?): Otherwise → List (<ul class="atlas-list" role="list">).
 - **Related:** table, description-list
 
 Plain list:
@@ -4495,7 +3716,7 @@ Semantic <table> with caption, scope headers, optional sort, sticky header and r
 - **API:** attributes `data-atlas-sort="manual"`, `data-atlas-sort-value (td)`, `data-atlas-key (th)`; cssHooks `--atlas-table-max-block-size`
 - **Do:** Give every table a caption; Use th[scope] for headers
 - **Don't:** Layout with tables; Put sort state on the button instead of th
-- **Notes:** aria-sort goes on th, button inside. data-atlas-sort-value makes sorting locale-safe. data-align=end on numeric cells. Machine contract: dates sit in <time datetime> with an ISO 8601 value, sortable headers carry aria-sort, and every number keeps its currency or unit in the header or the cell text.
+- **Notes:** aria-sort goes on th, button inside. data-atlas-sort-value makes sorting locale-safe. data-align=end on numeric cells. Machine contract: dates sit in <time datetime> with an ISO 8601 value, sortable headers carry aria-sort, and every number keeps its currency or unit in the header or the cell text. Choosing (How do I show records?): Do they compare many records across columns? → Table (<table class="atlas-table">).
 - **Related:** data-grid, list, pagination
 
 Sortable columns, numbers end-aligned:
@@ -4559,7 +3780,7 @@ Chronological ordered list with decorative markers and <time> values. [See it li
 - **Accessibility:** Ordered list; roles list; min target n/a, not interactive. Marker is aria-hidden; state must also be in text aria-current=step Exposed to machines: <time datetime> per event and the status word as text.
 - **Do:** Keep DOM in chronological order; Use <time datetime>
 - **Don't:** Convey state by marker colour only
-- **Notes:** aria-current="step" marks the current item. Machine contract: each event carries <time datetime> for its date and its status word as text; the tone attribute names the meaning.
+- **Notes:** aria-current="step" marks the current item. Machine contract: each event carries <time datetime> for its date and its status word as text; the tone attribute names the meaning. Choosing (How do I show records?): Is it events over time? → Timeline (<ol class="atlas-timeline" role="list">).
 - **Related:** list, stepper
 
 Order history with tones and a current step (events from datasets/events.json):
@@ -5430,11 +4651,11 @@ The empty views: everything read, a type with nothing this month, and an account
 
 ---
 
-# Atlas Design 1.45.0: Tokens
+# Atlas Design 1.46.0: Tokens
 
 Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
-[Start here](start.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [AI agents](ai.md) · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
+[Overview](overview.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Primitive colours
@@ -5670,9 +4891,39 @@ Light and dark values are shown with the primitive each one points at in bracket
 | `--atlas-color-code-variable` | `#a92e21` | `#ee8f7f` | Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. | Beta |
 | `--atlas-color-code-constant` | `#625146` | `#948277` | Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. | Beta |
 
+### Classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-color-primary, atlas-color-secondary, atlas-color-tertiary, atlas-color-disabled, atlas-color-inverse, atlas-color-link, atlas-color-brand, atlas-color-accent, atlas-color-success, atlas-color-warning, atlas-color-danger, atlas-color-info` |  | Text colour roles: primary, secondary, tertiary, disabled, inverse, link, brand, accent, success, warning, danger, info. |
+| `atlas-bg-canvas, atlas-bg-surface, atlas-bg-raised, atlas-bg-sunken, atlas-bg-inverse, atlas-bg-brand-subtle, atlas-bg-accent-subtle, atlas-bg-selected` |  | Surface background roles for page, card, raised, sunken, inverse, brand, accent and selected surfaces. |
+| `atlas-border, atlas-border-subtle` |  | Hairline border in the default or subtle border colour token. |
+
 ## Typography
 
-ABeeZee, weight 400 only, regular and italic; Use `atlas-type-<style>` classes in markup; the value tokens (`--atlas-font-size-<px>`, `--atlas-leading-<px>`, `--atlas-tracking-<em>`, `--atlas-font-family-sans|mono`) carry no role names. Display is fluid and is for one hero headline per page at most.
+ABeeZee, weight 400 only. Use `atlas-type-<style>` classes in markup; the value tokens carry no role names. Display is fluid, for one hero headline per page.
+
+### Examples
+
+Each one is live on the Typography page of `index.html`.
+
+Type and colour utilities:
+
+```html
+<div class="atlas-stack" data-gap="2">
+  <p class="atlas-type-overline atlas-color-tertiary">atlas-type-overline</p>
+  <p class="atlas-type-h3">atlas-type-h3</p>
+  <p class="atlas-type-body-lg">atlas-type-body-lg</p>
+  <p class="atlas-type-body-sm atlas-color-secondary">atlas-type-body-sm with atlas-color-secondary</p>
+  <div class="atlas-cluster" data-gap="4"><span class="atlas-color-success">atlas-color-success</span><span class="atlas-color-warning">atlas-color-warning</span><span class="atlas-color-danger">atlas-color-danger</span><span class="atlas-color-brand">atlas-color-brand</span></div>
+  <div class="atlas-cluster" data-gap="3">
+    <button type="button" class="atlas-icon-button" data-variant="secondary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg><span class="atlas-sr-only">Delete invoice</span></button>
+    <span class="atlas-type-body-sm atlas-color-secondary">This button's name, "Delete invoice", is text hidden with <code>atlas-sr-only</code>: screen readers read it, sighted users see the icon.</span>
+  </div>
+</div>
+```
+
+### Tokens
 
 The fonts are self-hosted in `_core/assets/fonts/` under the SIL Open Font License 1.1.
 
@@ -5733,6 +4984,16 @@ Class `atlas-type-<style>` in markup composes the value tokens below. Tokens are
 | `--atlas-tracking-0-02` | `0.02em` | Slightly open tracking (0.02em) for small labels, buttons, h6 and badges. |  |
 | `--atlas-tracking-0-08` | `0.08em` | Wide tracking (0.08em) for uppercase overline labels only. |  |
 
+### Type and text classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-type-display, atlas-type-h1, atlas-type-h2, atlas-type-h3, atlas-type-h4, atlas-type-h5, atlas-type-h6, atlas-type-body, atlas-type-body-lg, atlas-type-body-sm, atlas-type-label, atlas-type-label-lg, atlas-type-caption, atlas-type-overline, atlas-type-code, atlas-type-code-lg, atlas-type-button, atlas-type-button-sm, atlas-type-input, atlas-type-helper, atlas-type-link, atlas-type-tab, atlas-type-tooltip, atlas-type-badge, atlas-type-stat, atlas-type-quote, atlas-type-legal` |  | Text size, line height and tracking: display, h1–h6, body, body-lg, body-sm, label, label-lg, caption, overline, code, code-lg, button, button-sm, input, helper, link, tab, tooltip, badge, stat, quote, legal. |
+| `atlas-balance, atlas-pretty, atlas-break-word, atlas-small-caps` |  | Line wrapping and letterforms. |
+| `atlas-writing-vertical, atlas-text-upright` |  | Vertical text for East Asian copy or narrow headers. |
+| `atlas-hidden, atlas-truncate, atlas-clamp-2, atlas-clamp-3, atlas-nowrap, atlas-tabular, atlas-text-start, atlas-text-center, atlas-text-end` |  | Visibility, truncation, tabular numbers and text alignment helpers. |
+| `atlas-select-none, atlas-select-all` |  | Text selection behaviour. |
+
 ## Spacing
 
 A 4px grid: `--atlas-space-1` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number.
@@ -5762,7 +5023,7 @@ A 4px grid: `--atlas-space-1` is 4px; half steps use `-5`. In markup, `data-gap`
 
 ## Density
 
-Set `data-density` on `<html>` or any container. Every component follows it: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25 spacious); type and colour stay the same. Compact suits tables and back-office screens, spacious touch-first flows. Tokens are ordered by value, duplicates merged.
+Set `data-density` on `<html>` or any container: control heights, paddings, margins and gaps scale together (0.75 compact, 1 comfortable, 1.25 spacious); type and colour stay the same.
 
 In your own CSS use `--atlas-density-space-*` for padding, margin and gap, so your screens follow density too. Components never use `--atlas-space-*` for those; they use `--atlas-density-space-*`, the same steps multiplied by `--atlas-density-scale`.
 
@@ -5826,6 +5087,12 @@ Corner size steps only, one token per value; each Use cell names the components 
 | `--atlas-radius-xl` | `16px` |  | Dialogs, drawers and sheets, command palette, the square FAB. |  |
 | `--atlas-radius-2xl` | `24px` |  | Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet. | Beta |
 | `--atlas-radius-full` | `999px` |  | Badges, switches, avatars, pills and round buttons. |  |
+
+### Classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-radius-none, atlas-radius-xs, atlas-radius-sm, atlas-radius-md, atlas-radius-lg, atlas-radius-xl, atlas-radius-2xl, atlas-radius-full` |  | Corner radius helpers matching the radius tokens. |
 
 ## Borders and focus
 
@@ -5899,6 +5166,12 @@ Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 high
 | `--atlas-elevation-4` | `0 12px 24px -6px rgb(27 30 34 / 0.18), 0 4px 8px -4px rgb(27 30 34 / 0.10)` | `0 12px 24px -6px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5)` | Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour. |  |
 | `--atlas-elevation-5` | `0 24px 48px -12px rgb(27 30 34 / 0.30)` | `0 24px 48px -12px rgb(0 0 0 / 0.8)` | Highest layer: modal dialogs, alert dialogs, drawers and the command palette. Used by alert-dialog, bottom-sheet, command-palette, dialog and drawer. |  |
 
+### Classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-elevation-0, atlas-elevation-1, atlas-elevation-2, atlas-elevation-3, atlas-elevation-4, atlas-elevation-5` |  | Shadow helpers matching the elevation tokens. |
+
 ## Layers
 
 One stacking token per level (`--atlas-z-10` to `--atlas-z-1400`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.
@@ -5954,9 +5227,7 @@ Why popovers sit above dialogs: open the menu inside the dialog:
 
 ## Motion
 
-Motion follows the operating system: when it asks for reduced motion, durations drop to near zero and looping animations stop. Durations are named by value in milliseconds; easing curves are primitives. Animate opacity, translate and scale only.
-
-The motion layer adds opt-in classes built only from these tokens: `atlas-animate-fade`, `atlas-animate-rise`, `atlas-animate-scale`, `atlas-animate-stagger`, `atlas-animate-enter`, `atlas-reveal` (scroll-driven, visible where the browser has no `animation-timeline`), `atlas-lift` and `atlas-press` micro-interactions, and `atlas-vt` with `--atlas-vt-name` for named view transitions. Each degrades to stillness under reduced motion; content is never hidden waiting for motion. `atlas-motion-scope` adds container-query polish: in a narrow scope a stagger fades and a lift stays still.
+Motion follows the operating system: reduced motion drops durations to near zero and stops loops. Durations are named by value in milliseconds; easing curves are primitives; animate opacity, translate and scale only. The opt-in classes (`atlas-animate-fade`, `atlas-animate-rise`, `atlas-animate-scale`, `atlas-animate-stagger`, `atlas-animate-enter`, `atlas-reveal`, `atlas-lift`, `atlas-press`, `atlas-vt`) build only from these tokens, and content is never hidden waiting for motion.
 
 ### Examples
 
@@ -6126,6 +5397,12 @@ Reduced motion on this device:
 | `--atlas-easing-linear` | `linear` | Linear curve for progress bars, spinners and looping loading animations only. Used by button, combobox, field, file-upload, icon-button, listbox, progress-circle, search-field, skeleton and spinner. |  |
 | `--atlas-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Standard curve for things moving or resizing on screen, and the default for state transitions. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, card, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, meter, navbar, navigation-rail, output, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view. |  |
 
+### Classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope` | inline --atlas-animate-delay, --atlas-vt-name | Motion helpers built from the motion tokens: entrance animations, scroll-driven reveal, hover lift and press feedback, named view transitions and a container-query scope; all stop under reduced motion. |
+
 ## Layout and breakpoints
 
 Container widths and breakpoints share the value-named size tokens (`--atlas-size-640` to `--atlas-size-1536`; prose `68ch`). Breakpoints are reference values: hard-code them in `@media` and read the tokens in JavaScript.
@@ -6170,6 +5447,32 @@ Breakpoints: resize the window:
 </script>
 ```
 
+A page section built only from layout primitives:
+
+```html
+<div class="atlas-container" data-size="lg">
+  <div class="atlas-stack" data-gap="6">
+    <div class="atlas-cluster" data-justify="between" data-gap="3">
+      <h2 class="atlas-type-h4">Accounts</h2>
+      <div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="secondary">Export</button><button type="button" class="atlas-button" data-variant="primary">Open account</button></div>
+    </div>
+    <div class="atlas-grid" data-cols="3" data-gap="4">
+      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Current</p><p class="atlas-type-h5">48,200 USD</p></div></div>
+      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Savings</p><p class="atlas-type-h5">120,560 USD</p></div></div>
+      <div class="atlas-card"><div class="atlas-card__body"><p class="atlas-type-caption atlas-color-secondary">Business</p><p class="atlas-type-h5">9,875 USD</p></div></div>
+    </div>
+  </div>
+</div>
+```
+
+Balanced columns for a long list:
+
+```html
+<ul class="atlas-columns" data-count="3" data-rule role="list">
+  <li>Cork</li><li>Ajman</li><li>Al Ain</li><li>Dublin</li><li>Fujairah</li><li>Ras Al Khaimah</li><li>Sharjah</li><li>Umm Al Quwain</li><li>Doha</li><li>Riyadh</li><li>Jeddah</li><li>Muscat</li><li>Manama</li><li>Greece City</li><li>Dammam</li>
+</ul>
+```
+
 ### Tokens
 
 | Token | Value | Use | Status |
@@ -6182,6 +5485,25 @@ Breakpoints: resize the window:
 | `--atlas-size-1280` | `80rem` | 80rem (1280px): page container width and wide breakpoint reference. Used by cta-band, hero, layout primitives, navbar and utility-bar. |  |
 | `--atlas-size-1536` | `96rem` | 96rem (1536px): widest container width and ultrawide breakpoint reference. Used by layout primitives. |  |
 | `--atlas-size-68ch` | `68ch` | 68ch: prose reading width. Used by base elements, cta-band, empty-state, hero, layout primitives, media, page-header and passkey-button. |  |
+
+### Classes
+
+| Class | Attributes | What it does |
+|---|---|---|
+| `atlas-container` | data-size sm, md, lg, xl, 2xl, prose | Centred page width with responsive side padding. |
+| `atlas-stack` | data-gap, data-align start, center, end | Vertical flow with consistent gaps. |
+| `atlas-cluster` | data-gap, data-justify start, center, end, between; data-align | A row that wraps. |
+| `atlas-grid` | data-cols 1, 2, 3, 4, 6, 8, 12; data-gap | Responsive grid: auto-fit columns, or fixed columns from 1 to 12. |
+| `atlas-sidebar-layout, atlas-switcher, atlas-center, atlas-cover, atlas-frame, atlas-box` | data-gap, data-pad | Further layout primitives. |
+| `atlas-columns` | data-count 2, 3, 4; data-rule; data-gap | Long lists flow into balanced columns; headings and data-span="all" cross all columns. |
+| `atlas-grid children` | data-span 2–12, full; data-row-span 2; grid data-flow="dense", data-rows="equal" | Span columns or rows and pack small items into gaps; a span wider than the row folds to full width. |
+| `atlas-isolate` |  | Keeps z-index values inside the element. |
+| `atlas-object-cover, atlas-object-contain, atlas-object-top, atlas-object-bottom` |  | How an image or video fills a fixed box. |
+| `atlas-scroll-fade` | data-axis="block" | Fades the edges of a scrolling row or column. |
+| `atlas-scroll-contain, atlas-snap-inline, atlas-snap-block, atlas-snap-start` |  | Scroll containment and snap points. |
+| `atlas-grow, atlas-shrink-0, atlas-w-full, atlas-min-w-0` |  | Flex and sizing helpers for rows and columns. |
+
+Spacing attributes (`data-gap`, `data-pad`) take 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16 (4px steps). The Layout page shows them live.
 
 ## Sizes and opacity
 
@@ -6238,11 +5560,11 @@ Opacity:
 
 ---
 
-# Atlas Design 1.45.0: Accessibility
+# Atlas Design 1.46.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
-[Start here](start.md) · [Components](components.md) · [Tokens](tokens.md) · Accessibility · [AI agents](ai.md) · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
+[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · Accessibility · [Live browser](../../index.html)
 
 ## Accessibility
 
@@ -6255,6 +5577,7 @@ Built to WCAG 2.2 AA. These are the rules every component follows; each componen
 - **Native first.** Atlas starts from native elements (button, dialog, details, progress, input). ARIA is added only where HTML has no element for the pattern.
 - **Motion.** Motion follows the operating system. With reduced motion, durations drop to near zero and looping animations stop.
 - **Status is never colour alone.** Pair every tone with a word or an icon, and announce changes with `Atlas.announce()` or a live region.
+- **Visually hidden text.** `atlas-sr-only` and `atlas-visually-hidden` hide content visually while screen readers still read it. The element becomes visible on keyboard focus, so the same class serves skip links.
 
 ### Contrast, measured by the build
 
@@ -6503,258 +5826,3 @@ Built to WCAG 2.2 AA. These are the rules every component follows; each componen
 | [template-auth-password](../../index.html#c/template-auth-password) | Tab: Label to control, the show and hide button, the helper, then the next field; the rule list is not a tab stop; Enter, Space: Toggle the password visibility on its button; submit the form from the primary action; ArrowLeft / ArrowRight: Move between the Email and Mobile number tabs once the tablist has focus, and select the tab that takes focus; Home, End: Jump to the first or last tab of the reset method; Enter: Move from the helper or the error link into the field it belongs to when the form is submitted with errors |
 | [template-otp](../../index.html#c/template-otp) | Tab: Into the code field as one stop, then Verify, Send a new code, and the two links under them; 0 to 9: Type a digit; the field keeps six and ignores the rest; ArrowLeft / ArrowRight, Backspace: Move between the split digits and go back to clear one; Ctrl+V or Cmd+V: Paste a 6-digit code: all six cells fill at once; Enter: Submits the code from the field |
 | [template-notifications](../../index.html#c/template-notifications) | Tab: The type pills, Mark all read, each notification row as one link, then the detail actions; Space, Enter: Presses the focused filter pill; follows the focused notification link; Enter: Follows the link in the detail card or activates the focused button |
-
----
-
-# Atlas Design 1.45.0: AI agents
-
-The machine-readable contract: structured data, data attributes, accessible names, ARIA state, a parseable price card and a checklist.
-
-[Start here](start.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · AI agents · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
-
-## AI agents
-
-The rules for machine-readable interfaces: how a page hands an agent the same facts it shows a person, with structured data, explicit data attributes, accessible names, ARIA state and a checklist.
-
-A page a person can read is not automatically one an agent can read. An agent sees the DOM, the accessible tree and structured data, not the layout, so what a person gets from spacing, colour and position has to exist as text, elements and attributes too. This page is the contract for building pages that serve both readers: the structured data to publish, the attributes to put on the data components, the names and states an agent navigates by, and a checklist to run before shipping. Atlas itself follows it: this site publishes `llms.txt`, `llms-full.txt`, `robots.txt` and `sitemap.xml`, structured data on every page, and data attributes on every component that shows money, dates or status.
-
-### Generating components with a local LLM
-
-The Canvas can ask a model on your own computer to build a section from a plain-English prompt. **Generate with AI** sends the rules on this page, the full class list and a summary of every component to a local Ollama or OpenAI-compatible model, then cleans the reply so generated components inherit only from Atlas Design: style, link and script tags are stripped, and non-Atlas or invented classes are rejected against the stylesheet class set. Setup, endpoint, privacy and model suggestions are in [Bring your own LLM](llm.md).
-
-### Principles
-
-1. **Same facts, two readers.** Every value a person can see has a machine-readable twin in the DOM: a number in a data attribute, a date in datetime, a status word in text. Never one instead of the other.
-2. **Native first.** Use the element that already means the thing: `<time datetime>` for a date, `<data value>` or a data attribute for a number, `<table>` with `<th scope>` for a table, `<button>` for an action, `<meter>` and `<progress>` or `role=progressbar` for a level. ARIA only where no native element exists.
-3. **The accessible name is the machine label.** An agent reads a control by its accessible name. A button called “Buy” is one an agent cannot tell apart from three other Buy buttons; “Buy Atlas Pro annual plan” is one it can. Label every control as you would for a screen reader and the agent gets the same name.
-4. **State in ARIA, not only in colour.** `aria-current`, `aria-expanded`, `aria-pressed`, `aria-selected`, `aria-invalid` and `aria-busy` tell an agent what changed. A colour is never the only carrier of a state: pair it with an attribute and a word.
-5. **Predictable paths and names.** One URL per thing (`/accounts/business`, `/products/atlas-pro`) and stable form field names (`email`, `card-number`, `quantity`). An agent that learns the pattern once can use the next page.
-
-### Structured data
-
-| Type | Use it on | What an agent reads |
-|---|---|---|
-| Product + Offer + PriceSpecification | A product or pricing page that shows a price, a currency and availability. | name, sku, description, brand; offers.price, offers.priceCurrency (ISO 4217), offers.availability; priceSpecification for tax and unit details |
-| FAQPage | A block of questions and answers about the product. | mainEntity: Question (name) with acceptedAnswer: Answer (text) |
-| BreadcrumbList | Every page: the path from the home page to this one. | itemListElement: ListItem (position, name, item) |
-| WebSite + Organization | The home page: what the site is and who publishes it. | name, url, description, sameAs |
-
-### The data contract
-
-| What | Markup | What a machine reads |
-|---|---|---|
-| Amount | `<data value="2400.00" data-currency="USD">2,400.00 USD</data>` | The data element keeps the plain decimal with no grouping and the ISO 4217 code in its own attribute; the formatted text stays for people. |
-| Date | `<time datetime="2026-12-15">15/Dec/2026</time>` | datetime is an ISO 8601 date or date-time; the local wording stays as the text. |
-| Status | `<span class="atlas-badge" data-tone="success">Posted</span>` | The status word is text; data-tone names the meaning (success, warning, danger, info, neutral) so the state is never colour alone. |
-| Identifier | `<tr data-atlas-id="INV-2041">` | A stable id for the row or form; ids are text, never generated from position. |
-| Control name | `<button aria-label="Buy Atlas Pro annual plan, 2,400.00 USD">Buy plan</button>` | The accessible name (label for, aria-label or aria-labelledby) is the only name an agent has. |
-| Control state | `aria-expanded, aria-pressed, aria-current, aria-selected, aria-invalid, aria-busy` | The state as an attribute on the control, kept current by the script. |
-
-### A price card an agent can parse, and one it cannot
-
-Both cards look the same to a person. The first gives an agent a product name, a SKU, a numeric price with its currency, availability as a word, a date in datetime and a labelled action. The second has the same facts as loose text, a bare colour and a button called “Buy”, so an agent can only guess.
-
-Do:
-
-```html
-<article class="atlas-card" data-variant="outlined" data-sku="ATL-PRO-01">
-  <div class="atlas-card__body">
-    <div class="atlas-stack" data-gap="3">
-      <p class="atlas-card__meta"><span class="atlas-badge" data-tone="success">In stock</span></p>
-      <h3 class="atlas-card__title">Atlas Pro annual plan</h3>
-      <p>Every Atlas component, template and token for one team for twelve months.</p>
-      <p class="atlas-type-h3"><data value="2400.00" data-currency="USD">2,400.00 USD</data></p>
-      <p class="atlas-type-body-sm atlas-color-secondary">Billed yearly, VAT included. Price held until <time datetime="2026-12-31">31/Dec/2026</time>.</p>
-      <div class="atlas-cluster" data-gap="3">
-        <button type="button" class="atlas-button" data-variant="primary" aria-label="Buy Atlas Pro annual plan, 2,400.00 USD">Buy plan</button>
-      </div>
-    </div>
-  </div>
-</article>
-```
-
-Don’t:
-
-```html
-<div class="atlas-card">
-  <div class="atlas-card__body">
-    <p style="color: green">●</p>
-    <p>Atlas Pro</p>
-    <p><span>USD</span> <span>2,400</span></p>
-    <p>ends December</p>
-    <button type="button" class="atlas-button">Buy</button>
-  </div>
-</div>
-```
-
-### Example JSON-LD for a price page
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Atlas Pro annual plan",
-  "sku": "ATL-PRO-01",
-  "description": "Every Atlas component, template and token for one team for twelve months.",
-  "brand": {
-    "@type": "Brand",
-    "name": "Atlas Design"
-  },
-  "offers": {
-    "@type": "Offer",
-    "url": "https://example.com/plans/atlas-pro",
-    "price": "2400.00",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock",
-    "priceSpecification": {
-      "@type": "PriceSpecification",
-      "price": "2400.00",
-      "priceCurrency": "USD",
-      "valueAddedTaxIncluded": true
-    }
-  }
-}
-```
-
-### llms.txt for your own product site
-
-Your own product site gets the same discovery files as this one. `llms.txt` at the root is a short Markdown index an agent reads first: one H1 with the product name, a blockquote summary, then lists of links to the pages and files that matter, in the order a person would explain them. `llms-full.txt` carries the same content in full for an agent that cannot fetch page by page. `robots.txt` allows AI crawlers and names the sitemap; `sitemap.xml` lists the routes.
-
-```text
-# Acme Studio  > A design and engineering studio. Products, services and field notes.  ## Products - [Studio plan](https://example.com [[personal-link-6fjd7np46x2d-X8VR]]): features and pricing - [Field notes](https://example.com [[personal-link-q7pejxbylgwv-3T3G]]): articles and releases  ## Docs
-- [llms-full.txt](https://acmebank.example/llms-full.txt): the same pages in full
-- [Sitemap](https://acmebank.example/sitemap.xml): every route
-```
-
-### Checklist
-
-- One h1 per page, and every region (header, nav, main, footer) is a real landmark with an accessible name.
-- Every control has an accessible name that says what it does and to which item (“Pay invoice INV-2041”, not “Pay”).
-- Every amount has data-value and its ISO 4217 code in data-currency on the same element; the digits stay formatted for people.
-- Every date is a <time datetime> with an ISO 8601 value.
-- Every status is a word in the text and, where tone matters, a data-tone attribute; colour is never the only signal.
-- Every state (open, selected, current, invalid, busy) is in ARIA on the control.
-- Structured data (Product and Offer, FinancialProduct, FAQPage, BreadcrumbList) is valid JSON and matches what the page shows.
-- URLs are readable and stable; form fields keep stable name attributes.
-- llms.txt, llms-full.txt, robots.txt and sitemap.xml exist at the site root.
-- Run the agent test: load every route, parse every JSON-LD block, check one h1, landmarks, names, time datetime and amount attributes.
-
-### Rules
-
-1. A page is done only when its markup reads the same way to a person, a screen reader and an agent.
-2. Put the machine value and the human formatting on the same element: data-value beside the formatted digits, datetime beside the local date.
-3. Keep the currency as an ISO 4217 code in its own attribute; never parse it out of a symbol or a sentence.
-4. Name every control for the thing it acts on, and put its state in ARIA.
-5. Publish structured data for the facts an agent would say aloud: a price, a rate, an FAQ answer, the breadcrumb.
-6. Serve llms.txt, llms-full.txt, robots.txt and sitemap.xml from the site root.
-
----
-
-# Atlas Design 1.45.0: Bring your own LLM
-
-How the Canvas generates Atlas blocks with a local LLM: endpoint, system prompt, sanitising, privacy, offline use and model suggestions.
-
-[Start here](start.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [AI agents](ai.md) · Bring your own LLM · [Heuristic evaluation](heuristic.md) · [Branding](branding.md) · [Live browser](../../index.html)
-
-## Bring your own LLM
-
-Point the Canvas at an LLM running on your own computer and generate Atlas blocks from a plain-English prompt. Any Ollama or OpenAI-compatible local server works, and nothing leaves the machine.
-
-The Canvas can generate a page section from a plain-English prompt using an LLM that runs on your own computer. No account, no API key and no cloud: the prompt goes to the local address you set and nowhere else.
-
-### Quick start with Ollama
-
-1. Install Ollama from [ollama.com/download](https://ollama.com/download) (macOS, Windows or Linux) or run its install script. On macOS the app starts the server on port 11434.
-2. Pull a small model: `ollama pull qwen2.5-coder:3b` (about 1.9 GB) or `ollama pull llama3.2:3b` (about 2.0 GB).
-3. If the server is not already running, start it with `ollama serve`.
-4. Open the [Canvas](../../index.html#canvas), click **Generate with AI**, click **Find models**, pick the model, describe what to build (for example "a sign-in card with email, password and a Sign in button") and click **Generate**.
-
-The answer is added to the page as editable blocks at the end of the page, or inside the layout block you selected. Undo (Ctrl or Cmd Z) brings the previous page back. With no LLM installed, the panel says how to install one: install Ollama, pull a model, then start `ollama serve`.
-
-### The endpoint
-
-| Address | What it talks to |
-|---|---|
-| `http://localhost:11434` (default) | Ollama's native API: models from `/api/tags`, chat from `/api/chat`; `/v1/chat/completions` answers too. |
-| `http://localhost:1234/v1` | Any OpenAI-compatible local server, such as LM Studio: models from `/v1/models`, chat from `/v1/chat/completions`. |
-| `http://localhost:8080/v1` | A local llama.cpp server, vLLM or another OpenAI-compatible runner. |
-
-The endpoint and chosen model are kept in this browser's localStorage (`atlas-canvas-ai`), so the panel reconnects next time. Only addresses on this computer (`localhost`, `127.0.0.1`, `::1`) are accepted: a remote address is refused before any request is made. If a browser blocks the local request, start Ollama with `OLLAMA_ORIGINS=*` so the page's origin is allowed.
-
-### Privacy and offline use
-
-- The prompt, the Atlas rules, the class list and the component summaries are sent only to the local address above. Nothing is sent to Atlas, to any cloud service or anywhere else.
-- The panel is offline-first: it uses no CDN and no server of its own, so it works when `index.html` is opened straight from the folder or the kit.
-- The prompt reaches the model exactly as you typed it; do not paste passwords, keys or customer data into it.
-
-### The system prompt
-
-Every Generate request sends a strict system prompt built from the design system itself:
-
-- the Atlas rules, the same list as the Rules page and the import pack;
-- every `atlas-*` class that exists in the stylesheet, so the model can only choose real names;
-- a one-line summary of every component: what it is, its variants and its sizes;
-- the three asset links in the page skeleton, in order: `_core/atlas.css`, `_custom/custom.css`, `_core/atlas.js`.
-
-```text
-You write HTML for Atlas Design, a CSS-first design system. Return only an HTML fragment...
-<link rel="stylesheet" href="_core/atlas.css">
-<link rel="stylesheet" href="_custom/custom.css">
-<script src="_core/atlas.js"></script>
-Hard rule: every generated component inherits only from Atlas Design...
-```
-
-### Sanitising the answer
-
-The reply is cleaned before anything reaches the canvas, so a generated component inherits only from Atlas Design:
-
-- `<script>`, `<style>`, `<link>`, `<meta>`, `<iframe>`, `<object>`, `<embed>`, `<noscript>` and `<template>` are stripped;
-- inline `style` attributes and `on*` event handlers are removed, and remote `http(s)` image sources are dropped so the page stays offline;
-- any class that is not `atlas-*`, or that is an `atlas-*` name absent from the stylesheet class set, is rejected and removed;
-- only Atlas markup is left; the status line reports how many blocks were added and what was removed.
-
-### Model suggestions
-
-| Model | Download | Notes |
-|---|---|---|
-| `qwen2.5-coder:3b` | about 1.9 GB | Trained on code, a good default for HTML that follows the class list; fits an 8 GB machine. |
-| `llama3.2:3b` | about 2.0 GB | General purpose and quick, good for short sections. |
-| `qwen2.5-coder:1.5b` | about 1 GB | Smallest useful download; weaker at layout. |
-| `llama3.2:1b` | about 1.3 GB | Fastest on a slow CPU; simplest pages only. |
-
-The model needs room for the system prompt; the panel asks Ollama for a 16,384-token context. A CPU-only machine can take a few minutes; a GPU is much faster. Any OpenAI-compatible local server works too.
-
----
-
-# Atlas Design 1.45.0: Branding
-
-Character, palette, writing, icons and how to add a brand.
-
-[Start here](start.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [AI agents](ai.md) · [Bring your own LLM](llm.md) · [Heuristic evaluation](heuristic.md) · Branding · [Live browser](../../index.html)
-
-## Brand
-
-Calm, precise product UI for finance and business software. Light surfaces, or near-black in dark mode; one confident blue for actions; a deep navy for navigation; quiet grey borders; generous whitespace.
-
-**Brand palettes.** One brand ships, the default: Brand is its primary colour palette (actions, links, focus) and Accent its secondary (structure and navigation, headers, dark brand surfaces). Neutral is the grey for text, surfaces and borders; error, success, warning and info are the status colours; chart colours use the data-visualisation roles: eleven categorical series, a seven-step sequential scale, a seven-step diverging scale, and grid, axis, neutral, positive and negative roles. A brand of your own is a name, a primary colour and optionally a secondary one, stored as JSON in _custom/brands.json.
-
-**Writing.**
-- Sentence case everywhere: "Save changes", not "Save Changes".
-- Speak to the user as "you": "Your session ends in five minutes."
-- Say what happened, then what to do: "Could not save. Check the details and try again."
-- Buttons name the result ("Add item"); danger actions say what they remove ("Delete item").
-- Explain a disabled control next to it ("Available after you verify your email") and link it with `aria-describedby`.
-- Toasts and alerts are full sentences ending in a period. Digits for numbers. No emoji, no exclamation marks, no jargon.
-
-**Iconography.** No icon font. Inline SVGs on a 20 or 24 unit box, `stroke="currentColor"`, 1.5 to 2 unit strokes, round caps and joins, no fill. Sizes: `--atlas-size-16` (16px beside text), `--atlas-size-20` (20px in controls), `--atlas-size-24` (24px), `--atlas-size-32` (32px in empty states). Status never relies on colour alone: pair it with a word or an icon.
-
-**Logo.** Not supplied yet. Set the name "Atlas Design" in ABeeZee as plain text.
-
-**Brands.** A palette is a brand scale (50 to 950) and optionally an accent scale, stored in _custom/brands.json as `{...}` references or #rrggbb values, with a name. One ships: the default brand, built on the shipped primitives. Add another with `node _core/brand.mjs add <name> --name "Acme" --brand #rrggbb [--accent #rrggbb]`, which builds both ramps and writes the entry; change any single step by editing its hex in brands.json; remove one with `node _core/brand.mjs remove <name>`. After either, `node _core/build.mjs` writes the `[data-brand]` block into _custom/custom.css, adds the brand to the switcher in index.html and fails if a text or focus pair loses contrast. Set data-brand on the same element as data-theme. Brands now: default.
-
-```json
-"acme": {
-  "$description": "Acme: teal actions, default navy structure.",
-  "color": { "brand": { "50": { "$value": "#e6f4f1" }, "...": {}, "950": { "$value": "#06202b" } } }
-}
-```

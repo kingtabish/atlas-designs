@@ -431,29 +431,36 @@ for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundat
   for (const e of exported) if (!documented.includes(e)) fail(`_core/atlas.js exports Atlas.${e}, but guides.api does not document it.`);
   for (const d of documented) if (!exported.includes(d)) fail(`guides.api documents Atlas.${d}, but _core/atlas.js does not export it.`);
 }
-for (const u of G.utilities || []) for (const k of u.classes.match(/atlas-[\w-]+/g) || []) if (!/-$/.test(k) && !classes.has(k)) fail(`_core/atlas.data.js guides.utilities: class ${k} is not defined in _core/atlas.css.`);
+for (const rows of Object.values(G.foundationClasses || {})) for (const u of rows) for (const k of u.classes.match(/atlas-[\w-]+/g) || []) if (!/-$/.test(k) && !classes.has(k)) fail(`_core/atlas.data.js guides.foundationClasses: class ${k} is not defined in _core/atlas.css.`);
+for (const id of Object.keys(G.foundationClasses || {})) if (!((G.pages || {}).foundations || []).some((p) => p.id === id)) fail(`_core/atlas.data.js guides.foundationClasses: ${id} is not a foundation page.`);
 const linkCheck = (where, name) => { if (name && !specNames.has(name)) fail(`_core/atlas.data.js guides ${where}: "${name}" is not a spec.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) linkCheck(`decision "${tree.id}"`, step.spec);
 for (const pair of G.codeDoDont || []) linkCheck(`do and don't "${pair.title}"`, pair.spec);
 for (const g of (G.html && G.html.groups) || []) for (const r of g.rows || []) for (const n of r.specs || []) linkCheck(`html coverage "${g.title}"`, n);
+// HTML coverage list: every element whose row names covering specs must appear in those specs' examples.
 {
-  const H = G.heuristics || {};
-  if (!H.intro) fail('_core/atlas.data.js guides.heuristics: intro is missing.');
-  const seenIds = new Set();
-  const checkFinding = (where, f) => {
-    if (!f.id || !f.where || !f.finding || !f.fix) fail(`_core/atlas.data.js guides.heuristics ${where}: every finding needs id, where, finding, severity, status and fix.`);
-    if (seenIds.has(f.id)) fail(`_core/atlas.data.js guides.heuristics: duplicate finding id ${f.id}.`);
-    seenIds.add(f.id);
-    if (!Number.isInteger(f.severity) || f.severity < 0 || f.severity > 4) fail(`_core/atlas.data.js guides.heuristics ${f.id}: severity must be an integer 0 to 4.`);
-    if (!['Fixed', 'Left', 'Verified'].includes(f.status)) fail(`_core/atlas.data.js guides.heuristics ${f.id}: status must be Fixed, Left or Verified.`);
-  };
-  for (const h of H.heuristics || []) {
-    if (!h.name || !h.verdict) fail(`_core/atlas.data.js guides.heuristics: every heuristic needs a name and a verdict (${h.n ?? '?'}).`);
-    for (const f of h.findings || []) checkFinding(h.name, f);
+  const H = G.html || { groups: [] };
+  const byName = new Map(specs.map((s) => [s.name, s]));
+  const tagOf = (e) => { const m = String(e).trim().toLowerCase().match(/^([a-z][a-z0-9]*)/); return m ? m[1] : null; };
+  const tagsIn = (html) => new Set([...String(html || '').matchAll(/<([a-zA-Z][a-zA-Z0-9-]*)(?=[\s/>])/g)].map((m) => m[1].toLowerCase()));
+  const pageHtml = read('index.html');
+  let rowsChecked = 0, tagsChecked = 0, notComponents = 0; const gaps = [];
+  for (const g of H.groups || []) for (const r of g.rows || []) {
+    const specList = r.specs || [];
+    const tags = String(r.elements || '').split(',').map(tagOf).filter(Boolean);
+    if (!specList.length) { notComponents += tags.length; continue; }
+    const union = new Set();
+    for (const sn of specList) for (const ex of (byName.get(sn).examples || [])) for (const t of tagsIn(ex.html)) union.add(t);
+    for (const tg of tags) {
+      tagsChecked += 1;
+      if (union.has(tg)) continue;
+      if (tg === 'main' && /<main[\s>]/.test(pageHtml)) continue;
+      gaps.push(tg + ' (' + g.title + ': ' + r.elements + ' -> ' + specList.join(', ') + ')');
+    }
+    rowsChecked += 1;
   }
-  for (const f of H.visual || []) checkFinding('visual design', f);
-  if (!H.proof) fail('_core/atlas.data.js guides.heuristics: proof is missing.');
-  warnings.push(`heuristic evaluation findings checked: ${seenIds.size}`);
+  if (gaps.length) fail('guides.html: elements not covered by the examples of their specs: ' + gaps.join('; '));
+  warnings.push('HTML coverage checked: ' + rowsChecked + ' rows, ' + tagsChecked + ' tags found in component examples; ' + notComponents + ' tags listed as not components');
 }
 const classCheck = (where, html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const k of m[1].split(/\s+/)) if (/^atlas-/.test(k) && !classes.has(k) && !jsClasses.has(k)) fail(`_core/atlas.data.js guides ${where}: class ${k} is not defined in _core/atlas.css.`); };
 for (const tree of G.decisions || []) for (const step of tree.steps || []) classCheck(`decision "${tree.id}"`, step.code);
@@ -840,13 +847,6 @@ function checkMachineContract(out) {
     };
     for (const sp of specs) for (const ex of sp.examples || []) checkMachine(`spec ${sp.name} / ${ex.title}`, ex.html);
     for (const pg of [...G.pages.guides, ...G.pages.foundations]) for (const ex of pg.examples || []) checkMachine(`page ${pg.id} / ${ex.title}`, ex.html);
-    const A = G.ai || {};
-    if (!A.intro || !(A.principles || []).length || !(A.structuredData || []).length || !(A.contract || []).length) fail('_core/atlas.data.js guides.ai: the AI agents page is incomplete.');
-    if (!A.priceCard || !A.priceCard.do || !A.priceCard.dont) fail('_core/atlas.data.js guides.ai: the do and don\u2019t price card is missing.');
-    else { classCheck('AI agents price card (do)', A.priceCard.do); classCheck('AI agents price card (dont)', A.priceCard.dont); }
-    if (A.jsonLd) { try { const o = JSON.parse(A.jsonLd); if (o['@type'] !== 'Product' || !o.offers || !o.offers.price) fail('_core/atlas.data.js guides.ai jsonLd: expected a Product with offers.price.'); } catch (e) { fail(`_core/atlas.data.js guides.ai jsonLd does not parse: ${e.message}`); } }
-    else fail('_core/atlas.data.js guides.ai: jsonLd example is missing.');
-    if (!(A.checklist || []).length) fail('_core/atlas.data.js guides.ai: checklist is missing.');
     for (const f of ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']) if (!Object.prototype.hasOwnProperty.call(out, f)) fail(`the build does not generate ${f}.`);
     if (out['robots.txt'] && !out['robots.txt'].includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail('robots.txt: the Sitemap line is missing.');
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
@@ -858,7 +858,7 @@ function checkMachineContract(out) {
       if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
     }
     if (out['llms.txt']) {
-      for (const ref of ['llms-full.txt', '_core/docs/start.md', '_core/atlas.md', '#ai']) if (!out['llms.txt'].includes(ref)) fail(`llms.txt: no reference to ${ref}.`);
+      for (const ref of ['llms-full.txt', '_core/docs/overview.md', '_core/atlas.md']) if (!out['llms.txt'].includes(ref)) fail(`llms.txt: no reference to ${ref}.`);
       if (!out['llms.txt'].startsWith('# Atlas Design\n\n> ')) fail('llms.txt: expected an H1 and a blockquote summary.');
     }
     warnings.push(`machine contract checked: ${timesChecked} time elements, ${blocks.length} JSON-LD blocks in index.html`);
@@ -954,57 +954,6 @@ ${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g 
 ${G.folder.map((f) => `| ${f.path.split(', ').map((x) => `\`${x}\``).join(', ')} | ${cell(f.what)} | ${f.app ? 'Yes' : 'No'} |`).join('\n')}
 `;
 
-  S.architecture = (L) => {
-    const A = G.architecture;
-    const n = (k) => (k ? c[k] : '');
-    const nodes = A.layers.map((l, i) => `  L${i}["${mer(l.name)}${l.count ? `<br/>${n(l.count)}` : ''}<br/>${mer(l.source)}"]`).join('\n');
-    return `\`\`\`mermaid
-flowchart LR
-${nodes}
-  ${A.layers.map((_, i) => `L${i}`).join(' --> ')}
-  M(["Modes: theme, density, motion"]) -.-> L1
-  B(["Brands: _custom/brands.json"]) -.-> L0
-\`\`\`
-
-| Layer | Lives in | How many | What it is | Rule |
-|---|---|---|---|---|
-${A.layers.map((l) => `| ${l.name} | ${l.source.split(' and ').map((x) => (x.includes('/') ? `\`${x}\`` : x)).join(' and ')} | ${n(l.count)} | ${cell(l.what)} | ${cell(l.rule)} |`).join('\n')}
-
-One value, followed through every layer:
-
-| Layer | Code | What happens |
-|---|---|---|
-${A.trace.map((t) => `| ${t.layer} | \`${cell(t.code)}\` | ${cell(t.note)} |`).join('\n')}
-
-Modes change semantic tokens only, so components never need to know about them:
-
-| Mode | Set with | Default | Changes |
-|---|---|---|---|
-${A.modes.map((m) => `| ${m.name} | ${cell(m.how)} | ${cell(m.default)} | ${cell(m.changes)} |`).join('\n')}
-
-### The build
-
-${A.build.intro}
-
-\`\`\`mermaid
-flowchart LR
-  subgraph edit["You edit"]
-${A.build.edit.map((x, i) => `    E${i}["${mer(x)}"]`).join('\n')}
-  end
-  X[["node _core/build.mjs"]]
-  subgraph out["It writes"]
-${A.build.writes.map((x, i) => `    W${i}["${mer(x)}"]`).join('\n')}
-  end
-${A.build.edit.map((_, i) => `  E${i} --> X`).join('\n')}
-${A.build.writes.map((_, i) => `  X --> W${i}`).join('\n')}
-\`\`\`
-
-It fails with a clear message unless:
-
-${A.build.checks.map((x) => `- ${x}`).join('\n')}
-
-${A.build.versions}`;
-  };
 
   S.rules = () => `${G.rules.map((r) => `- ${r}`).join('\n')}
 - Browser floor: ${Object.entries(G.browsers.floors).map(([k, v]) => `${k} ${v}`).join(', ')}.
@@ -1026,7 +975,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 - **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens across light, dark, density and motion.
 - **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\` and a versioned pack with the rules, tokens and markup in one file.
-- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup, with a local LLM if you want one.
+- **The canvas.** Build a page from Atlas blocks on a device frame and export clean markup.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
@@ -1036,72 +985,8 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 2. **Compose with Atlas.** Open the Canvas or a template, then copy only Atlas classes and \`data-*\` variants.
 
 See every component live in [index.html](${L.index}) (double-click it).`;
-  S.start = (L) => `### Your first page in 30 minutes
 
-${G.start.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
 
-See every component live in [index.html](${L.index}) (double-click it).
-
-### Load Atlas
-
-${S.load(L)}`;
-  S.choosing = (L) => `${G.decisions.map((t) => {
-    const steps = t.steps;
-    const flow = ['flowchart TD'];
-    steps.forEach((s, i) => {
-      if (s.q) {
-        flow.push(`  q${i}{"${mer(s.q)}"} -- Yes --> a${i}["${mer(s.a)}"]`);
-        if (i + 1 < steps.length) flow.push(`  q${i} -- No --> ${steps[i + 1].q ? `q${i + 1}` : `a${i + 1}["${mer(steps[i + 1].a)}"]`}`);
-      }
-    });
-    return `### ${t.title}
-
-\`\`\`mermaid
-${flow.join('\n')}
-\`\`\`
-
-| If | Use | Markup |
-|---|---|---|
-${steps.map((s) => `| ${cell(s.q || 'Otherwise')} | [${cell(s.a)}](${L.index}#c/${s.spec}) | \`${cell(s.code)}\` |`).join('\n')}`;
-  }).join('\n\n')}`;
-
-  S.dodont = (L) => G.codeDoDont.map((p) => `### ${p.title}
-
-${p.why} See [${p.spec}](${L.index}#c/${p.spec}).
-
-Do:
-
-\`\`\`${p.lang}
-${p.do}
-\`\`\`
-
-Don't:
-
-\`\`\`${p.lang}
-${p.dont}
-\`\`\``).join('\n\n');
-
-  S.authentication = () => {
-    const A = G.authentication;
-    const links = (s) => [s.carries, ...(s.with || [])].map((n) => `\`${n}\``).join(', ');
-    return `${A.intro}
-
-${A.steps.map((s) => `### ${s.title}
-
-${s.what}
-
-- **Carried by:** ${links(s)}
-- **What the server must do:** ${s.server}
-- **Why:** ${s.why}`).join('\n\n')}
-
-### Rules
-
-${A.rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
-
-### Never
-
-${A.avoid.map((r) => `- ${r}`).join('\n')}`;
-  };
 
   S.accessibility = (L) => {
     const fmt = (r) => `${r.toFixed(2)}:1`;
@@ -1132,27 +1017,17 @@ ${crit.map((w) => `| ${w} | ${wcag.get(w).length > 12 ? `${wcag.get(w).length} c
 ${kb.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${cell(s.keyboard.map((k) => `${k.keys}: ${k.action}`).join('; '))} |`).join('\n')}`;
   };
 
-  S.brand = () => {
-    const B = G.brand;
-    return `**Brand palettes.** ${B.palette}
 
-**Writing.**
-${B.writing.map((w) => `- ${w}`).join('\n')}
+  const classRowsMd = (rows) => `| Class | Attributes | What it does |
+|---|---|---|
+${rows.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}`;
+  const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `
 
-**Iconography.** ${B.iconography} Status never relies on colour alone: pair it with a word or an icon.
+### ${label}
 
-**Logo.** ${B.logo}
+${classRowsMd(rows)}${id === 'layout' && G.foundationNote ? `
 
-**Brands.** ${B.brands} Brands now: ${D.brands.join(', ')}.
-
-\`\`\`json
-"acme": {
-  "$description": "Acme: teal actions, default navy structure.",
-  "color": { "brand": { "50": { "$value": "#e6f4f1" }, "...": {}, "950": { "$value": "#06202b" } } }
-}
-\`\`\``;
-  };
-
+${G.foundationNote}` : ''}` : ''; };
   const semColor = tokens.filter((t) => t.type === 'color' && t.layer === 'semantic');
   const primColor = tokens.filter((t) => t.type === 'color' && t.layer === 'primitive');
   S.scales = () => {
@@ -1174,7 +1049,7 @@ ${B.writing.map((w) => `- ${w}`).join('\n')}
     const groups = [...new Set(semColor.map((t) => t.cssVar.split('-')[4]))];
     return `Light and dark values are shown with the primitive each one points at in brackets. Chart and code colours have fixed values. Rows marked Beta in the Status column are documented roles not yet inherited by a component. The build checks every text and UI pair in light and dark (see Accessibility).
 
-${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}`;
+${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}${classBlock('colors')}`;
   };
   S.type = () => {
     const styleRows = (D.typeStyles || []).map((g) => {
@@ -1200,7 +1075,7 @@ ${simpleTable(pick(/^--atlas-font-family-/), false)}
 
 ### Type primitives
 
-${simpleTable(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/), false)}`;
+${simpleTable(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
   };
   S.space = () => simpleTable(pick(/^--atlas-space-/), false);
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
@@ -1217,23 +1092,18 @@ ${modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:co
 Density spacing steps (\`--atlas-density-space-*\`):
 
 ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
-  S.radius = () => simpleTable(pick(/^--atlas-radius-/));
+  S.radius = () => simpleTable(pick(/^--atlas-radius-/)) + classBlock('radius');
   S.borders = () => simpleTable([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
-  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']);
+  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + classBlock('elevation');
   S.layers = () => simpleTable(pick(/^--atlas-z-/));
   S.motion = () => `${modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}
 
 ### Easing primitives
 
-${simpleTable(pick(/^--atlas-easing-/), false)}`;
+${simpleTable(pick(/^--atlas-easing-/), false)}${classBlock('motion')}`;
   const layoutSizeRe = /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/;
-  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false);
+  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false) + classBlock('layout');
   S.other = () => simpleTable([...pick(/^--atlas-size-/).filter((t) => !layoutSizeRe.test(t.cssVar)), ...pick(/^--atlas-opacity-/)]);
-  S.utilities = () => `| Class | Attributes | What it does |
-|---|---|---|
-${G.utilities.map((u) => `| \`${cell(u.classes)}\` | ${cell(u.attributes)} | ${cell(u.what)} |`).join('\n')}
-
-${G.utilitiesNote}`;
   S.canvas = (L) => [
     "The Canvas page (`#canvas`) builds a page from Atlas blocks on a device frame and exports clean markup.",
     "",
@@ -1244,170 +1114,10 @@ ${G.utilitiesNote}`;
     "- Layout: three independently scrolling columns on wide desktops; below 1200px the Blocks and Inspector buttons open a second column; on phones they open as bottom sheets and the stage scales to fit the width.",
     "- Load template seeds any of the ${nType('template')} templates' examples as editable blocks; Clear resets to one empty Stack; Undo or Ctrl/Cmd Z restores the last change.",
     "- Code opens a drawer with the full page using the pack's skeleton (doctype, html with lang, data-theme, data-brand and data-density, then atlas.css, custom.css and atlas.js) and checks every atlas class against the stylesheet.",
-    "- Generate with AI (in the toolbar) opens a prompt panel for a local LLM (Ollama or any OpenAI-compatible server on this computer). Connect, pick a model and describe a section; the reply is checked against the stylesheet class set and added as editable blocks, and nothing is sent off the machine. See [Bring your own LLM](" + L.index + "#byollm).",
   ].join("\n");
-  S.byollm = (L) => `The Canvas can generate a page section from a plain-English prompt using an LLM that runs on your own computer. No account, no API key and no cloud: the prompt goes to the local address you set and nowhere else.
 
-### Quick start with Ollama
 
-1. Install Ollama from [ollama.com/download](https://ollama.com/download) (macOS, Windows or Linux) or run its install script. On macOS the app starts the server on port 11434.
-2. Pull a small model: \`ollama pull qwen2.5-coder:3b\` (about 1.9 GB) or \`ollama pull llama3.2:3b\` (about 2.0 GB).
-3. If the server is not already running, start it with \`ollama serve\`.
-4. Open the [Canvas](${L.index}#canvas), click **Generate with AI**, click **Find models**, pick the model, describe what to build (for example "a sign-in card with email, password and a Sign in button") and click **Generate**.
 
-The answer is added to the page as editable blocks at the end of the page, or inside the layout block you selected. Undo (Ctrl or Cmd Z) brings the previous page back. With no LLM installed, the panel says how to install one: install Ollama, pull a model, then start \`ollama serve\`.
-
-### The endpoint
-
-| Address | What it talks to |
-|---|---|
-| \`http://localhost:11434\` (default) | Ollama's native API: models from \`/api/tags\`, chat from \`/api/chat\`; \`/v1/chat/completions\` answers too. |
-| \`http://localhost:1234/v1\` | Any OpenAI-compatible local server, such as LM Studio: models from \`/v1/models\`, chat from \`/v1/chat/completions\`. |
-| \`http://localhost:8080/v1\` | A local llama.cpp server, vLLM or another OpenAI-compatible runner. |
-
-The endpoint and chosen model are kept in this browser's localStorage (\`atlas-canvas-ai\`), so the panel reconnects next time. Only addresses on this computer (\`localhost\`, \`127.0.0.1\`, \`::1\`) are accepted: a remote address is refused before any request is made. If a browser blocks the local request, start Ollama with \`OLLAMA_ORIGINS=*\` so the page's origin is allowed.
-
-### Privacy and offline use
-
-- The prompt, the Atlas rules, the class list and the component summaries are sent only to the local address above. Nothing is sent to Atlas, to any cloud service or anywhere else.
-- The panel is offline-first: it uses no CDN and no server of its own, so it works when \`index.html\` is opened straight from the folder or the kit.
-- The prompt reaches the model exactly as you typed it; do not paste passwords, keys or customer data into it.
-
-### The system prompt
-
-Every Generate request sends a strict system prompt built from the design system itself:
-
-- the Atlas rules, the same list as the Rules page and the import pack;
-- every \`atlas-*\` class that exists in the stylesheet, so the model can only choose real names;
-- a one-line summary of every component: what it is, its variants and its sizes;
-- the three asset links in the page skeleton, in order: \`_core/atlas.css\`, \`_custom/custom.css\`, \`_core/atlas.js\`.
-
-\`\`\`text
-You write HTML for Atlas Design, a CSS-first design system. Return only an HTML fragment...
-<link rel="stylesheet" href="_core/atlas.css">
-<link rel="stylesheet" href="_custom/custom.css">
-<script src="_core/atlas.js"></script>
-Hard rule: every generated component inherits only from Atlas Design...
-\`\`\`
-
-### Sanitising the answer
-
-The reply is cleaned before anything reaches the canvas, so a generated component inherits only from Atlas Design:
-
-- \`<script>\`, \`<style>\`, \`<link>\`, \`<meta>\`, \`<iframe>\`, \`<object>\`, \`<embed>\`, \`<noscript>\` and \`<template>\` are stripped;
-- inline \`style\` attributes and \`on*\` event handlers are removed, and remote \`http(s)\` image sources are dropped so the page stays offline;
-- any class that is not \`atlas-*\`, or that is an \`atlas-*\` name absent from the stylesheet class set, is rejected and removed;
-- only Atlas markup is left; the status line reports how many blocks were added and what was removed.
-
-### Model suggestions
-
-| Model | Download | Notes |
-|---|---|---|
-| \`qwen2.5-coder:3b\` | about 1.9 GB | Trained on code, a good default for HTML that follows the class list; fits an 8 GB machine. |
-| \`llama3.2:3b\` | about 2.0 GB | General purpose and quick, good for short sections. |
-| \`qwen2.5-coder:1.5b\` | about 1 GB | Smallest useful download; weaker at layout. |
-| \`llama3.2:1b\` | about 1.3 GB | Fastest on a slow CPU; simplest pages only. |
-
-The model needs room for the system prompt; the panel asks Ollama for a 16,384-token context. A CPU-only machine can take a few minutes; a GPU is much faster. Any OpenAI-compatible local server works too.
-`;
-
-  S.html = () => {
-    const H = G.html || { intro: '', groups: [] };
-    return `${H.intro}
-
-${H.groups.map((g) => `### ${g.title}
-
-| Element | Atlas coverage | Spec | Notes |
-|---|---|---|---|
-${g.rows.map((r) => `| ${String(r.elements).split(', ').map((e) => `\`${e}\``).join(' ')} | ${cell(r.coverage)} | ${(r.specs || []).map((s) => `\`${s}\``).join(', ') || 'None'} | ${cell(r.note || '')} |`).join('\n')}`).join('\n\n')}`;
-  };
-
-  S.heuristic = () => {
-    const H = G.heuristics || { intro: '', heuristics: [], visual: [], proof: '' };
-    const all = [...H.heuristics.flatMap((h) => h.findings || []), ...(H.visual || [])];
-    const count = (st) => all.filter((f) => f.status === st).length;
-    const head = '| Id | Where | Finding | Severity | Status | Fix or reason |\n|---|---|---|---|---|---|';
-    const rows = (list) => (list || []).map((f) => `| \`${f.id}\` | ${cell(f.where)} | ${cell(f.finding)} | ${f.severity} | ${f.status} | ${cell(f.fix)} |`).join('\n');
-    return `${H.intro}
-
-**${all.length} findings: ${count('Fixed')} fixed, ${count('Left')} left open, ${count('Verified')} verified with no change.** Severity runs 0 (none) to 4 (catastrophic).
-
-${H.heuristics.map((h) => `### ${h.n}. ${h.name}
-
-${h.verdict}
-
-${(h.findings || []).length ? `${head}\n${rows(h.findings)}` : 'No findings.'}`).join('\n\n')}
-
-### Visual design review
-
-${head}
-${rows(H.visual)}
-
-### Proof
-
-${H.proof}`;
-  };
-
-  S.ai = () => {
-    const A = G.ai || {};
-    const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows].join('\n');
-    return `${A.intro}
-
-### Generating components with a local LLM
-
-The Canvas can ask a model on your own computer to build a section from a plain-English prompt. **Generate with AI** sends the rules on this page, the full class list and a summary of every component to a local Ollama or OpenAI-compatible model, then cleans the reply so generated components inherit only from Atlas Design: style, link and script tags are stripped, and non-Atlas or invented classes are rejected against the stylesheet class set. Setup, endpoint, privacy and model suggestions are in [Bring your own LLM](llm.md).
-
-### Principles
-
-${(A.principles || []).map((p, i) => `${i + 1}. **${p.title}.** ${p.text}`).join('\n')}
-
-### Structured data
-
-${table(['Type', 'Use it on', 'What an agent reads'], (A.structuredData || []).map((r) => `| ${cell(r.type)} | ${cell(r.when)} | ${cell(r.fields)} |`))}
-
-### The data contract
-
-${table(['What', 'Markup', 'What a machine reads'], (A.contract || []).map((r) => `| ${cell(r.what)} | \`${cell(r.markup)}\` | ${cell(r.reads)} |`))}
-
-### ${A.priceCard ? A.priceCard.title : 'Do and don\u2019t'}
-
-${A.priceCard ? A.priceCard.why : ''}
-
-Do:
-
-\`\`\`html
-${A.priceCard ? A.priceCard.do : ''}
-\`\`\`
-
-Don\u2019t:
-
-\`\`\`html
-${A.priceCard ? A.priceCard.dont : ''}
-\`\`\`
-
-### Example JSON-LD for a price page
-
-\`\`\`json
-${A.jsonLd || ''}
-\`\`\`
-
-### llms.txt for your own product site
-
-${A.llms || ''}
-
-\`\`\`text
-${A.llmsExample || ''}
-\`\`\`
-
-### Checklist
-
-${(A.checklist || []).map((c) => `- ${c}`).join('\n')}
-
-### Rules
-
-${(A.rules || []).map((r, i) => `${i + 1}. ${r}`).join('\n')}
-`;
-  };
 
 
   S.components = (L) => {
@@ -1452,34 +1162,6 @@ Screens, not elements: each one is components arranged with the layout primitive
 ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
   };
 
-  S.templates = (L) => {
-    const T = G.templates;
-    const list = specs.filter((s) => s.type === 'template');
-    return `${T.intro}
-
-${T.atoms}
-
-### A template, a component and a page
-
-| Kind | What it is | Who owns it | Example |
-|---|---|---|---|
-${T.difference.map((d) => `| ${d.kind} | ${cell(d.what)} | ${cell(d.who)} | ${cell(d.example)} |`).join('\n')}
-
-### Rules
-
-${T.rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
-
-### Notes
-
-${T.notes.map((n) => `- ${n}`).join('\n')}
-
-### The templates in this release (${list.length})
-
-| Template | Components it composes | Examples | Since |
-|---|---|---|---|
-${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `\`${u}\``).join(', ')} | ${s.examples.length} | ${s.since} |`).join('\n')}
-`;
-  };
 
   // ---------------------------------------------------------------- assemble
   const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _custom/brands.json. Edit those, not this file. -->`;
@@ -1489,7 +1171,7 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
   // Sections follow the pages of index.html (atlas.data.js guides.pages), so the browser and the documents share one structure.
   const page = (id) => [...G.pages.guides, ...G.pages.foundations].find((x) => x.id === id);
   // A page with examples that also has its own token (or class) table, which every foundation page does.
-  const pageTokens = (id) => ((G.pages.foundations || []).some((x) => x.id === id) ? `\n\n### ${id === 'utilities' ? 'Classes' : 'Tokens'}\n\n` : '');
+  const pageTokens = (id) => ((G.pages.foundations || []).some((x) => x.id === id) ? '\n\n### Tokens\n\n' : '');
   const pageEx = (id) => ((page(id).examples || []).length ? `### Examples\n\nEach one is live on the ${page(id).title} page of \`index.html\`.\n\n${page(id).examples.map((e) => `${e.title}:\n\n\`\`\`html\n${e.html.trim()}\n\`\`\``).join('\n\n')}${pageTokens(id)}` : '');
   const sec = (id) => [page(id).title, (L) => `${page(id).lead}\n\n${pageEx(id)}${S[id](L)}`];
   const comps = [`Components and foundations (${c.total})`, S.components];
@@ -1584,6 +1266,10 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
       '',
       rules.join('\n'),
       '',
+      '### System rules',
+      '',
+      S.rules(),
+      '',
       '## Tokens',
       '',
       `\`semantic\` are the only tokens a screen or custom CSS uses. \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it.`,
@@ -1630,16 +1316,12 @@ ${list.map((s) => `| [${s.name}](${L.index}#c/${s.name}) | ${s.uses.map((u) => `
 
   // the same, split for people
   const L2 = { index: '../../index.html' };
-  const fids = G.pages.foundations.map((x) => x.id).filter((x) => x !== 'utilities');
+  const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
-    ['start', 'Start here', 'What Atlas is, how it is built, the rules, and your first page in 30 minutes.', ['overview', 'start', 'architecture', 'rules', 'html'].map(sec)],
-    ['components', 'Components', 'Which component to use, what a template is and where it sits beside components and pages, the authentication patterns a product needs, and every component and template with its markup.', [...['choosing', 'templates', 'dodont', 'authentication', 'utilities'].map(sec), comps]],
+    ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Load Atlas, API and folder', S.load]]],
+    ['components', 'Components', 'The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.', [['Rules', S.rules], comps]],
     ['tokens', 'Tokens', 'Every primitive and semantic token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', fids.map(sec)],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
-    ['ai', 'AI agents', 'The machine-readable contract: structured data, data attributes, accessible names, ARIA state, a parseable price card and a checklist.', [sec('ai')]],
-    ['llm', 'Bring your own LLM', 'How the Canvas generates Atlas blocks with a local LLM: endpoint, system prompt, sanitising, privacy, offline use and model suggestions.', [sec('byollm')]],
-    ['heuristic', 'Heuristic evaluation', 'A Nielsen heuristic evaluation of the documentation browser: every finding, its severity, what was fixed in 1.38.0 and what was left open with the reason.', [sec('heuristic')]],
-    ['branding', 'Branding', 'Character, palette, writing, icons and how to add a brand.', [sec('brand')]],
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
@@ -1805,17 +1487,14 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
-      'Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Start here page.',
+      'Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.',
       '',
       '## Docs',
-      `- [Start here](${doc('start')}): what Atlas is, how it is built, the rules, and a first page in 30 minutes.`,
+      `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
       `- [Components](${doc('components')}): every component and template with its markup, anatomy and notes.`,
       `- [Tokens](${doc('tokens')}): every primitive and semantic token with its value in each mode.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
-      `- [AI agents](${doc('ai')}): the machine-readable contract: structured data, data attributes, accessible names, ARIA state and a checklist.`,
-      `- [Bring your own LLM](${doc('llm')}): the Canvas Generate with AI panel, the local endpoint, the system prompt, sanitising, privacy and model suggestions.`,
-      `- [Branding](${doc('branding')}): character, palette, writing and icons.`,
-      `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
+            `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
       '',
       '## Files',
       `- [Pack](${SITE}/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.`,
@@ -1838,7 +1517,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       groupLines,
       '',
     ].join('\n');
-    const FULL = ['start', 'components', 'tokens', 'accessibility', 'ai', 'llm', 'branding'];
+    const FULL = ['overview', 'components', 'tokens', 'accessibility'];
     out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (out[`_core/docs/${f}.md`] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
     out['robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',

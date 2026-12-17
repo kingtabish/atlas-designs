@@ -1,20 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://atlas-designs-iota.vercel.app/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#start</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#architecture</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#rules</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#heuristic</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#ai</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#choosing</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#templates</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#canvas</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#byollm</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#dodont</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#accessibility</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#authentication</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#brand</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#scales</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#colors</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#type</loc><lastmod>2026-12-17</lastmod></url>
@@ -27,7 +15,6 @@
   <url><loc>https://atlas-designs-iota.vercel.app/#motion</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#layout</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#other</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://atlas-designs-iota.vercel.app/#utilities</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/show-more</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/load-more</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://atlas-designs-iota.vercel.app/#c/datetime</loc><lastmod>2026-12-17</lastmod></url>

@@ -5,9 +5,6 @@
  * switch device, edit the inspector and undo, seed a template example, delete and clear selection,
  * read and check the exported markup, reload and confirm persistence, drag at non-100% zoom,
  * and the responsive layout at 320, 390, 768 and 1280 (no sideways overflow, panels collapse).
- * Generate with AI is proved against local mock Ollama and OpenAI-compatible servers (endpoint, model
- * picker, system prompt, sanitising, editable blocks, Undo, remote refusal, localStorage); when Ollama
- * answers on http://127.0.0.1:11434, one real generation runs and must contain only Atlas classes.
  * Any console error or page error fails the engine.
  *
  *   node _core/canvas-proof.mjs                 (chromium, firefox and webkit)
@@ -37,54 +34,6 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
-// Local mock LLMs for the Generate with AI flow: one speaks Ollama's native API, the other only
-// OpenAI's. They record what the canvas sends so the whole flow is proved without a real model.
-const mockRequests = [];
-const sendJson = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify(obj)); };
-const cors = (req, res) => {
-  if (req.method !== 'OPTIONS') return false;
-  res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS' }); res.end(); return true;
-};
-const mockCanned = '```html\n<style>.cv-x { color: red; }</style>\n<section class="atlas-section" data-surface="subtle">\n  <h2 class="atlas-type-h3">Mock generated heading</h2>\n  <p class="atlas-type-body">Built by the local mock model.</p>\n  <div class="atlas-alert" data-tone="info"><p class="atlas-alert__title">Local only</p></div>\n  <button type="button" class="atlas-button bogus-class atlas-not-a-real-class" data-variant="primary" style="color:red" onclick="window.__cvPwned = true">Continue</button>\n  <img src="https://example.com/tracker.png" alt="">\n  <script>window.__cvPwned = true;</script>\n</section>\n```';
-const mockLlm = http.createServer((req, res) => {
-  const u = new URL(req.url, 'http://127.0.0.1');
-  let body = '';
-  req.on('data', (c) => { body += c; });
-  req.on('end', () => {
-    if (cors(req, res)) return;
-    if (req.method === 'GET' && u.pathname === '/api/tags') { sendJson(res, 200, { models: [{ name: 'atlas-mock:latest', model: 'atlas-mock:latest', size: 0 }] }); return; }
-    if (req.method === 'GET' && u.pathname === '/v1/models') { sendJson(res, 200, { object: 'list', data: [{ id: 'atlas-mock:latest', object: 'model' }] }); return; }
-    if (req.method === 'POST' && (u.pathname === '/api/chat' || u.pathname === '/v1/chat/completions')) {
-      let parsed = {}; try { parsed = JSON.parse(body || '{}'); } catch (e) { parsed = {}; }
-      mockRequests.push({ path: u.pathname, body: parsed });
-      if (u.pathname === '/api/chat') sendJson(res, 200, { model: 'atlas-mock:latest', message: { role: 'assistant', content: mockCanned }, done: true });
-      else sendJson(res, 200, { id: 'mock', object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: mockCanned }, finish_reason: 'stop' }] });
-      return;
-    }
-    sendJson(res, 404, { error: 'not found' });
-  });
-});
-await new Promise((r) => mockLlm.listen(0, '127.0.0.1', r));
-const mockBase = `http://127.0.0.1:${mockLlm.address().port}`;
-const mockOpenai = http.createServer((req, res) => {
-  const u = new URL(req.url, 'http://127.0.0.1');
-  let body = '';
-  req.on('data', (c) => { body += c; });
-  req.on('end', () => {
-    if (cors(req, res)) return;
-    if (req.method === 'GET' && u.pathname === '/v1/models') { sendJson(res, 200, { object: 'list', data: [{ id: 'atlas-openai-mock', object: 'model' }] }); return; }
-    if (req.method === 'POST' && u.pathname === '/v1/chat/completions') {
-      let parsed = {}; try { parsed = JSON.parse(body || '{}'); } catch (e) { parsed = {}; }
-      mockRequests.push({ path: u.pathname, body: parsed });
-      sendJson(res, 200, { choices: [{ index: 0, message: { role: 'assistant', content: '<div class="atlas-card"><h2 class="atlas-type-h3">OpenAI mock card</h2><button type="button" class="atlas-button" data-variant="secondary">Go</button></div>' }, finish_reason: 'stop' }] });
-      return;
-    }
-    sendJson(res, 404, { error: 'not found' });
-  });
-});
-await new Promise((r) => mockOpenai.listen(0, '127.0.0.1', r));
-const mockOpenaiBase = `http://127.0.0.1:${mockOpenai.address().port}/v1`;
-
 // The same class universe the build checks examples against.
 const cssText = fs.readFileSync(path.join(root, '_core/atlas.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const jsText = fs.readFileSync(path.join(root, '_core/atlas.js'), 'utf8');
@@ -92,7 +41,6 @@ const atlasClasses = new Set([...cssText.matchAll(/\.(atlas-[\w-]+)/g)].map((m) 
 for (const m of jsText.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)) atlasClasses.add(m[1]);
 
 const argEngine = (() => { const i = process.argv.indexOf('--browser'); return i > -1 ? process.argv[i + 1] : null; })();
-const argNoReal = process.argv.includes('--no-real');
 const engines = argEngine ? [argEngine] : ['chromium', 'firefox', 'webkit'];
 
 const check = (cond, msg, fails) => { if (!cond) fails.push(msg); };
@@ -140,8 +88,6 @@ for (const engine of engines) {
     const text = m.text();
     if (engine === 'firefox' && /Skipped ViewTransition due to document being hidden/.test(text)) return;
     const loc = (typeof m.location === 'function' && m.location()) || {};
-    // the dead-endpoint test deliberately fetches 127.0.0.1:59999; browsers log the refusal
-    if (/127\.0\.0\.1:59999/.test((loc.url || '') + ' ' + text) && /Failed to load resource|Cross-Origin Request Blocked/.test(text)) return;
     errors.push('console: ' + text);
   });
   page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));
@@ -740,104 +686,6 @@ for (const engine of engines) {
   check(!!gRoomy141 && !!gTight141 && gRoomy141.attr === '8' && gTight141.attr === '2' && gRoomy141.gap > gTight141.gap + 4, `Spacing choice did not change the gap between blocks (roomy ${gRoomy141 && Math.round(gRoomy141.gap)}, tight ${gTight141 && Math.round(gTight141.gap)})`, fails);
   check(/<div class="atlas-stack" data-gap="2"/.test(m), 'Spacing tight is not in the exported markup', fails);
 
-  // 16. 1.42.0: Generate with AI. The local mock proves the whole flow: the panel sits behind the
-  // Generate with AI button, lists models from /api/tags, sends the strict Atlas system prompt,
-  // sanitises the canned answer, adds editable blocks, refuses remote addresses and keeps settings.
-  await page.goto(base + '#canvas', { waitUntil: 'load' });
-  await page.waitForSelector('#cv-blocks');
-  await sleep(220);
-  await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
-  await page.reload({ waitUntil: 'load' });
-  await page.waitForSelector('#cv-blocks');
-  await sleep(220);
-  await page.click('#cv-clear');
-  await sleep(80);
-  check(await page.evaluate(() => { const b = document.getElementById('cv-ai-btn'); return !!b && /generate with ai/i.test(b.textContent) && b.getAttribute('aria-expanded') === 'false'; }), 'Generate with AI button missing or mislabelled', fails);
-  await page.click('#cv-ai-btn');
-  await sleep(150);
-  check(await page.evaluate(() => !document.getElementById('cv-ai-panel').hidden && document.getElementById('cv-ai-btn').getAttribute('aria-expanded') === 'true'), 'Generate with AI panel did not open', fails);
-  check(await page.evaluate(() => /ollama/i.test(document.getElementById('cv-ai-fallback').textContent) && /install/i.test(document.getElementById('cv-ai-fallback').textContent) && /privacy|local address|internet/i.test(document.getElementById('cv-ai-privacy').textContent)), 'no-LLM fallback or privacy line missing', fails);
-  // a dead local port answers with the plain install message
-  await page.fill('#cv-ai-endpoint', 'http://127.0.0.1:59999');
-  await page.click('#cv-ai-connect');
-  await page.waitForFunction(() => /No answer|only talks to/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 12000 });
-  const aiDown = await page.evaluate(() => ({ text: document.getElementById('cv-ai-status').textContent, tone: document.getElementById('cv-ai-status').getAttribute('data-tone') }));
-  check(aiDown.tone === 'error' && /No answer at http:\/\/127\.0\.0\.1:59999/.test(aiDown.text) && /ollama\.com\/download/.test(aiDown.text) && /ollama pull/.test(aiDown.text), `dead endpoint message unclear: ${aiDown.text}`, fails);
-  // connect to the Ollama-style mock: the picker lists installed models from /api/tags
-  await page.fill('#cv-ai-endpoint', mockBase);
-  await page.click('#cv-ai-connect');
-  await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
-  const aiConn = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, models: [...document.querySelectorAll('#cv-ai-model option')].map((o) => o.value), model: document.getElementById('cv-ai-model').value, stored: JSON.parse(localStorage.getItem('atlas-canvas-ai') || '{}') }));
-  check(/^Connected\. 1 model found; using atlas-mock:latest\.$/.test(aiConn.status) && aiConn.models.join(',') === 'atlas-mock:latest' && aiConn.model === 'atlas-mock:latest', `model picker did not use /api/tags: ${aiConn.status} / ${aiConn.models.join(',')}`, fails);
-  check(aiConn.stored.endpoint === mockBase && aiConn.stored.model === 'atlas-mock:latest' && aiConn.stored.kind === 'ollama', `endpoint or model not stored in localStorage: ${JSON.stringify(aiConn.stored)}`, fails);
-  // remote addresses are refused before any request is sent
-  const beforeRemote = mockRequests.length;
-  await page.fill('#cv-ai-endpoint', 'https://api.example.com/v1');
-  await page.click('#cv-ai-connect');
-  await sleep(150);
-  const aiRemote = await page.evaluate(() => document.getElementById('cv-ai-status').textContent);
-  check(/only talks to an LLM on this computer/i.test(aiRemote) && mockRequests.length === beforeRemote, `remote endpoint not refused: ${aiRemote}`, fails);
-  await page.fill('#cv-ai-endpoint', mockBase);
-  await page.click('#cv-ai-connect');
-  await page.waitForFunction(() => /^Connected/.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
-  // generate against the mock: system prompt, sanitising, editable blocks
-  const beforeMock = mockRequests.length;
-  await page.fill('#cv-ai-prompt', 'Make a small notice section');
-  await page.click('#cv-ai-generate');
-  await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 15000 });
-  const aiGen = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, tone: document.getElementById('cv-ai-status').getAttribute('data-tone'), pwned: typeof window.__cvPwned !== 'undefined' }));
-  check(aiGen.tone === 'ok' && /^Added 1 block from atlas-mock:latest\./.test(aiGen.status), `generate status unexpected: ${aiGen.status}`, fails);
-  check(/Rejected 2 classes not in Atlas \(bogus-class, atlas-not-a-real-class\)/.test(aiGen.status), `rejected classes not reported: ${aiGen.status}`, fails);
-  check(/Stripped style, script\./.test(aiGen.status) && /Removed 3 unsafe attributes\./.test(aiGen.status), `stripped tags or attributes not reported: ${aiGen.status}`, fails);
-  check(!aiGen.pwned, 'a generated script ran on the page', fails);
-  m = await markup();
-  check(m.includes('Mock generated heading') && m.includes('atlas-section') && m.includes('atlas-alert') && m.includes('Continue'), 'generated Atlas blocks were not added to the canvas', fails);
-  check(!/bogus-class|atlas-not-a-real-class|style=|<script|onclick|example\.com/.test(m.replace(/<script src="_core\/atlas\.js"><\/script>/, '')), 'sanitizer let a non-Atlas class, style, script, handler or remote image into the canvas', fails);
-  const genUnknown = [];
-  for (const x of m.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c && (!c.startsWith('atlas-') || !atlasClasses.has(c))) genUnknown.push(c);
-  check(genUnknown.length === 0, `generated markup has classes outside the stylesheet: ${[...new Set(genUnknown)].slice(0, 5).join(', ')}`, fails);
-  const genRows = await page.evaluate(() => ({ names: [...document.querySelectorAll('#cv-tree .ds-cv-tname')].map((x) => x.textContent), nodes: document.querySelectorAll('#cv-blocks [data-cv-id]').length }));
-  check(genRows.names.includes('Section') && genRows.nodes >= 1, `generated blocks are not editable in the outline and stage: ${genRows.names.join('|')}`, fails);
-  check(mockRequests.length === beforeMock + 1, `expected one mock request, got ${mockRequests.length - beforeMock}`, fails);
-  const req0 = mockRequests[beforeMock] || {};
-  const msgs0 = (req0.body && req0.body.messages) || [];
-  const sys0 = (msgs0.find((x) => x.role === 'system') || {}).content || '';
-  const user0 = (msgs0.find((x) => x.role === 'user') || {}).content || '';
-  check(req0.path === '/api/chat' && req0.body.model === 'atlas-mock:latest' && /Make a small notice section/.test(user0), 'the mock request is not an Ollama chat call with the prompt', fails);
-  check(sys0.includes('_core/atlas.css') && sys0.includes('_custom/custom.css') && sys0.includes('_core/atlas.js'), 'system prompt does not link the three Atlas assets', fails);
-  check(sys0.includes('Hard rule: every generated component inherits only from Atlas Design') && sys0.includes('Atlas rules:') && sys0.includes('Every atlas-* class that exists') && sys0.includes('atlas-button') && sys0.includes('Component summaries'), 'system prompt is missing the hard rule, rules, class list or component summaries', fails);
-  check(!sys0.includes('atlas-not-a-real-class') && !sys0.includes('bogus-class'), 'system prompt contains a class that does not exist', fails);
-  // Undo removes the generated blocks
-  await page.click('#cv-undo');
-  await sleep(120);
-  check(!(await markup()).includes('Mock generated heading'), 'Undo did not remove the generated blocks', fails);
-  // OpenAI-compatible base URL: listing falls back to /v1/models and Generate uses /v1/chat/completions
-  await page.fill('#cv-ai-endpoint', mockOpenaiBase);
-  await page.click('#cv-ai-connect');
-  await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 10000 });
-  const aiOpen = await page.evaluate(() => ({ status: document.getElementById('cv-ai-status').textContent, model: document.getElementById('cv-ai-model').value, stored: JSON.parse(localStorage.getItem('atlas-canvas-ai') || '{}') }));
-  check(/^Connected\. 1 model found; using atlas-openai-mock\.$/.test(aiOpen.status) && aiOpen.model === 'atlas-openai-mock' && aiOpen.stored.kind === 'openai', `OpenAI-compatible listing failed: ${aiOpen.status}`, fails);
-  const beforeOpenai = mockRequests.length;
-  await page.fill('#cv-ai-prompt', 'Make a card with a button');
-  await page.click('#cv-ai-generate');
-  await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 15000 });
-  m = await markup();
-  check(/^Added 1 block from atlas-openai-mock\./.test(await page.evaluate(() => document.getElementById('cv-ai-status').textContent)) && m.includes('OpenAI mock card') && m.includes('atlas-card'), 'OpenAI-compatible generation did not add the card', fails);
-  check((mockRequests[beforeOpenai] || {}).path === '/v1/chat/completions', 'OpenAI-compatible generate did not call /v1/chat/completions', fails);
-  // settings survive a reload; the panel closes from its button
-  await page.reload({ waitUntil: 'load' });
-  await page.waitForSelector('#cv-blocks');
-  await sleep(220);
-  const aiReload = await page.evaluate(() => ({ ep: document.getElementById('cv-ai-endpoint').value, model: document.getElementById('cv-ai-model').value, hidden: document.getElementById('cv-ai-panel').hidden }));
-  check(aiReload.ep === mockOpenaiBase && aiReload.model === 'atlas-openai-mock' && aiReload.hidden, `Generate with AI settings did not survive a reload: ${JSON.stringify(aiReload)}`, fails);
-  await page.click('#cv-ai-btn');
-  await sleep(150);
-  check(await page.evaluate(() => !document.getElementById('cv-ai-panel').hidden), 'Generate with AI panel did not reopen after reload', fails);
-  await page.click('#cv-ai-close');
-  await sleep(80);
-  check(await page.evaluate(() => document.getElementById('cv-ai-panel').hidden && document.getElementById('cv-ai-btn').getAttribute('aria-expanded') === 'false'), 'Close did not close the Generate with AI panel', fails);
-  await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
-
   check(errors.length === 0, `console/page errors: ${errors.slice(0, 3).join(' | ')}`, fails);
 
   await browser.close();
@@ -849,55 +697,5 @@ for (const engine of engines) {
     console.log(`ok ${engine}: canvas flow passed, 0 console errors, ${exportedClasses.size} atlas classes in the export`);
   }
 }
-// Real local LLM check: only when Ollama answers on this machine. One real generation must land
-// with only Atlas classes in the output; no model server means the check is skipped and said so.
-if (!argNoReal) {
-  let models = null;
-  try {
-    const r = await fetch('http://127.0.0.1:11434/api/tags');
-    if (r.ok) models = ((await r.json()).models || []).map((m) => m.name).filter(Boolean);
-  } catch (e) { /* Ollama not running */ }
-  if (models && models.length) {
-    const model = models.find((n) => /qwen2\.5-coder:3b/.test(n)) || models.find((n) => /llama3\.2:3b/.test(n)) || models[0];
-    const browser = await playwright.chromium.launch();
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    const errors = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-    page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));
-    await page.goto(base + '#canvas', { waitUntil: 'load' });
-    await page.waitForSelector('#cv-blocks');
-    await page.evaluate(() => { try { localStorage.removeItem('atlas-canvas-ai'); } catch (e) {} });
-    await page.reload({ waitUntil: 'load' });
-    await page.waitForSelector('#cv-blocks');
-    await sleep(220);
-    await page.click('#cv-clear');
-    await page.click('#cv-ai-btn');
-    await sleep(200);
-    await page.fill('#cv-ai-endpoint', 'http://127.0.0.1:11434');
-    await page.click('#cv-ai-connect');
-    await page.waitForFunction(() => /Connected|No answer/i.test(document.getElementById('cv-ai-status').textContent), null, { timeout: 15000 });
-    const listed = await page.evaluate(() => [...document.querySelectorAll('#cv-ai-model option')].map((o) => o.value));
-    if (listed.includes(model)) await page.selectOption('#cv-ai-model', model);
-    await page.fill('#cv-ai-prompt', 'Create a small sign-in card with an email field, a password field and a Sign in button.');
-    await page.click('#cv-ai-generate');
-    await page.waitForFunction(() => { const s = document.getElementById('cv-ai-status'); return /^Added /.test(s.textContent) || s.getAttribute('data-tone') === 'error'; }, null, { timeout: 900000 });
-    const status = await page.evaluate(() => document.getElementById('cv-ai-status').textContent);
-    const pageMarkup = await page.evaluate(() => document.getElementById('cv-code').textContent);
-    const bad = [];
-    for (const x of pageMarkup.matchAll(/class="([^"]*)"/g)) for (const c of x[1].split(/\s+/)) if (c && (!c.startsWith('atlas-') || !atlasClasses.has(c))) bad.push(c);
-    const safe = !/<script|<style/i.test(pageMarkup.replace(/<script src="_core\/atlas\.js"><\/script>/, ''));
-    if (/^Added /.test(status) && bad.length === 0 && safe && errors.length === 0) {
-      console.log(`ok real generation with ${model}: ${status}`);
-    } else {
-      allOk = false;
-      console.log(`FAIL real generation with ${model}: ${status} | bad classes: ${[...new Set(bad)].slice(0, 6).join(', ') || 'none'} | safe: ${safe} | errors: ${errors.slice(0, 2).join(' | ') || 'none'}`);
-    }
-    await browser.close();
-  } else {
-    console.log('skipped real generation: no Ollama server answered on http://127.0.0.1:11434');
-  }
-} else console.log('skipped real generation: --no-real');
-mockLlm.close();
-mockOpenai.close();
 server.close();
 process.exit(allOk ? 0 : 1);

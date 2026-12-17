@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.45.0">
+<meta name="atlas-version" content="1.46.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.45.0",
+  "version": "1.46.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.45.0"
+  "version": "1.46.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -325,22 +325,6 @@
   #cv-code-status[data-ok="false"] { color: var(--atlas-color-status-danger-text); }
   .ds-cv-code-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2); }
   #cv-code { margin: 0; flex: 1 1 auto; min-block-size: 0; overflow: auto; }
-  /* 1.42.0: Generate with AI panel. Talks only to a local LLM address on this computer; chrome only, never exported. */
-  .ds-cv-ai { position: absolute; inset-block: 0; inset-inline-end: 0; z-index: 6; pointer-events: auto; inline-size: min(38rem, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--atlas-space-3); padding: var(--atlas-space-3); background: var(--atlas-color-bg-surface-raised); border-inline-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); box-shadow: var(--atlas-elevation-4); overflow: auto; }
-  .ds-cv-ai[hidden] { display: none; visibility: hidden; pointer-events: none; }
-  .ds-cv-ai .ds-cv-panel-close { display: inline-flex; }
-  .ds-cv-ai-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--atlas-space-3); }
-  @media (max-width: 560px) { .ds-cv-ai-grid { grid-template-columns: minmax(0, 1fr); } }
-  .ds-cv-ai .atlas-field { display: grid; gap: var(--atlas-space-1); }
-  .ds-cv-ai .atlas-field__hint { margin: 0; }
-  .ds-cv-ai-row { display: flex; gap: var(--atlas-space-2); align-items: stretch; }
-  .ds-cv-ai-row .atlas-select-wrap { flex: 1 1 auto; min-inline-size: 0; }
-  .ds-cv-ai-row .atlas-select { inline-size: 100%; min-inline-size: 0; }
-  .ds-cv-ai .atlas-text-field, .ds-cv-ai .atlas-textarea { inline-size: 100%; box-sizing: border-box; }
-  .ds-cv-ai-status { margin: 0; }
-  .ds-cv-ai-status[data-tone="error"] { color: var(--atlas-color-status-danger-text); }
-  .ds-cv-ai-status[data-tone="ok"] { color: var(--atlas-color-status-success-text); }
-  .ds-cv-ai-fallback { margin: 0; padding-block-start: var(--atlas-space-2); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
 
   .ds-cv-ghost { position: fixed; z-index: var(--atlas-z-1400); pointer-events: none; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-sm); background: var(--atlas-color-bg-inverse); color: var(--atlas-color-text-inverse); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); box-shadow: var(--atlas-elevation-2); max-inline-size: 16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ds-cv-ghost[hidden] { display: none; }
@@ -489,11 +473,6 @@
   .ds-linkbtn:hover { color: var(--atlas-color-text-link-hover); }
   .ds-empty { padding: var(--atlas-space-2) 0; }
   .ds-empty p { margin: 0; }
-  .ds-help { margin-block-start: var(--atlas-space-4); padding-block-start: var(--atlas-space-3); border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-secondary); }
-  .ds-help summary { cursor: pointer; color: var(--atlas-color-text-link); }
-  .ds-help summary:hover { color: var(--atlas-color-text-link-hover); }
-  .ds-help ul { margin: var(--atlas-space-2) 0 0; padding-inline-start: var(--atlas-space-4); display: grid; gap: var(--atlas-space-1); list-style: disc; }
-  .ds-help li { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
   .ds-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--atlas-space-2) var(--atlas-space-4); margin: 0 0 var(--atlas-space-6); padding: var(--atlas-space-3) var(--atlas-space-4); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
   .ds-toc-label { font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); }
   .ds-toc-list { display: flex; flex-wrap: wrap; gap: var(--atlas-space-1) var(--atlas-space-4); margin: 0; padding: 0; list-style: none; }
@@ -616,6 +595,11 @@
   /* Tables: the same wrap, radius, border and row rhythm on every page. */
   .ds-main .atlas-table-wrap { margin-block-end: var(--atlas-space-6); border-color: var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-lg); }
   .ds-main .atlas-table tbody tr:hover { background: var(--atlas-color-bg-hover); }
+  /* Foundation reference tables: the same layout and column widths as the Radius table. */
+  .ds-main .atlas-table[data-foundation] { table-layout: fixed; inline-size: 100%; }
+  .ds-main .atlas-table[data-foundation] th, .ds-main .atlas-table[data-foundation] td { vertical-align: middle; }
+  .ds-main .atlas-table[data-foundation] th:first-child, .ds-main .atlas-table[data-foundation] td:first-child { inline-size: 20%; }
+  .ds-main .atlas-table[data-foundation] th:not(:first-child):not(:last-child), .ds-main .atlas-table[data-foundation] td:not(:first-child):not(:last-child) { inline-size: 9%; }
 
   /* Code: raw pre blocks and copyable blocks share one radius, border and spacing. */
   .ds-main > pre.atlas-code { margin-block: var(--atlas-space-4); border-radius: var(--atlas-radius-lg); }
@@ -699,15 +683,6 @@
       <button type="button" class="ds-linkbtn" id="ds-filter-clear" data-clear-filter hidden>Clear filter</button>
       <p class="ds-filter-hint" aria-hidden="true"><kbd class="atlas-kbd">/</kbd> to filter, <kbd class="atlas-kbd">Esc</kbd> to clear</p>
       <div id="ds-nav"></div>
-      <details class="ds-help">
-        <summary>How to use this browser</summary>
-        <ul>
-          <li>Every component page shows live examples; open <strong>Code</strong> under an example to read or copy its markup, or use <strong>Copy markup</strong>.</li>
-          <li>The top bar switches theme, density and brand; density rescales controls.</li>
-          <li>Press <kbd class="atlas-kbd">/</kbd> to filter pages and components, and <kbd class="atlas-kbd">Esc</kbd> to clear the filter.</li>
-          <li>The <a href="#canvas">Canvas</a> builds a page from Atlas blocks and exports clean markup; Delete removes a block, Esc clears the selection and Ctrl or &#8984; Z undoes.</li>
-        </ul>
-      </details>
     </div>
   </nav>
   <main class="ds-main" id="ds-main" tabindex="-1"></main>
@@ -762,7 +737,7 @@
   const betaTag = (t) => (t && t.s === 'beta' ? ' <span class="atlas-tag" data-variant="warning" data-size="sm"><span class="atlas-tag__label">Beta</span></span>' : '');
   const tokB = (v) => tok(v) + (byVar[v] ? betaTag(byVar[v]) : '');
   const valCell = (t, k) => { const [v, a] = mv(t, k); return `<code>${esc(v)}</code>${a ? `<br><span class="atlas-type-caption atlas-color-tertiary">${esc(a)}</span>` : ''}`; };
-  const table = (head, rows, cap2) => `<div class="atlas-table-wrap ds-scroll" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const table = (head, rows, cap2, opts) => `<div class="atlas-table-wrap ds-scroll" role="region" tabindex="0"${cap2 ? ` aria-label="${esc(cap2)}"` : ''}><table class="atlas-table" data-size="sm"${opts && opts.foundation ? ' data-foundation' : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const pick = (re) => T.filter((t) => re.test(t.v));
   const G = D.guides;
   const md = (x) => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -884,8 +859,8 @@
   const semColor = T.filter((t) => t.t === 'color' && t.l === 'semantic');
   const CT = { bg: 'Surfaces', text: 'Text', border: 'Borders', action: 'Actions', accent: 'Accent', status: 'Status', dataviz: 'Data visualisation', icon: 'Icons', code: 'Code and syntax', shadow: 'Shadow colours' };
   const swPair = (v) => `<span class="ds-pair"><span data-theme="light"><span class="ds-sw" style="background:var(${v})" title="Light"></span></span><span data-theme="dark"><span class="ds-sw" style="background:var(${v})" title="Dark"></span></span></span>`;
-  const simple = (list) => table(['Token', 'Value', 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'base')}</td><td>${esc(t.d)}</td></tr>`));
-  const modeTable = (list, modes, labels) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`));
+  const simple = (list, opts) => table(['Token', 'Value', 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'base')}</td><td>${esc(t.d)}</td></tr>`), undefined, opts);
+  const modeTable = (list, modes, labels, opts) => table(['Token', ...labels, 'Use'], list.map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td>${modes.map((m) => `<td>${valCell(t, m)}</td>`).join('')}<td>${esc(t.d)}</td></tr>`), undefined, opts);
 
   const P = {};
   const ovTplLabel = { 'auth-password': 'Password screens', otp: 'One-time code', error: 'Error page', notifications: 'Notifications' };
@@ -913,7 +888,7 @@
       ['General and neutral', 'Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.'],
       ['Tokens, one value each', prim + ' primitive and ' + sem + ' semantic tokens across light, dark, density and motion, contrast-checked by the build.'],
       ['Readable by AI agents', 'llms.txt, llms-full.txt and a versioned pack with the rules, tokens and markup in one file.'],
-      ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame, generate with a local LLM, and export clean markup.'],
+      ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame and export clean markup.'],
       ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy two folders, or hand over the versioned pack.']
     ];
@@ -923,7 +898,7 @@
       <p class="ds-lead">${md(PAGES[0].lead)}</p>
       <div class="ds-hero-actions ds-ov-actions">
         <a class="atlas-button" data-variant="primary" data-size="lg" href="#canvas">Open the canvas</a>
-        <a class="atlas-button" data-variant="secondary" data-size="lg" href="#start">Start here</a>
+        <a class="atlas-button" data-variant="secondary" data-size="lg" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Get the kit</a>
       </div>
       <div class="ds-ov-install">
         <div class="ds-codeblock ds-ov-snippet"><pre class="atlas-code" tabindex="0" role="region" aria-label="Asset snippet"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css"><script src="_core/atlas.js"><\/script>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
@@ -934,6 +909,9 @@
     <h2 class="atlas-type-h3">Why Atlas</h2>
     <p class="ds-ov-sub atlas-type-body">Everything a product page needs, in one folder.</p>
     <div class="ds-ov-grid">${features.map(([h, t]) => `<div class="ds-card ds-ov-card"><h3 class="atlas-type-h6">${esc(h)}</h3><p class="atlas-type-body-sm atlas-color-secondary">${esc(t)}</p></div>`).join('')}</div>
+    <h2 class="atlas-type-h3">How it is built</h2>
+    <p class="ds-ov-sub atlas-type-body">Each layer uses only the one before it, from raw values to your pages.</p>
+    <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${(G.layers || []).map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count === 'primitiveTokens' ? prim : l.count === 'semanticTokens' ? sem : l.count === 'component' ? n('component') : l.count === 'template' ? n('template') : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${esc(l.source)}</p><p class="atlas-type-body-sm atlas-color-secondary">${esc(l.what)}</p></div>`).join(arrow)}</div>
     <h2 class="atlas-type-h3">See it live</h2>
     <p class="ds-ov-sub atlas-type-body">Real Atlas markup in light and dark.</p>
     <div class="atlas-tabs ds-ov-tabs">
@@ -963,36 +941,14 @@
         <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Use Atlas markup"><code dir="ltr">${esc('<button class="atlas-button" data-variant="primary">Continue</button>')}</code></pre></div>
       </li>
     </ol>
-    <p class="ds-ov-more atlas-type-body-sm">Full guide, JavaScript API and folder reference: <a class="atlas-link" href="#start">Start here</a>. Rules: <a class="atlas-link" href="#rules">Rules</a>. Template guide: <a class="atlas-link" href="#templates">Templates</a>. Machine-readable contract: <a class="atlas-link" href="#ai">AI agents</a>.</p>`;
+    <p class="ds-ov-more atlas-type-body-sm">Kit files and quick start: <code>README.md</code> inside the kit.</p>`;
   };
-  P.start = () => {
-    const prim = T.filter((t) => t.l === 'primitive').length, sem = T.filter((t) => t.l === 'semantic').length;
-    const n = (k) => S.filter((s) => s.type === k).length;
-    return `${head('start')}
-      <h2 class="atlas-type-h3">Your first page in 30 minutes</h2>
-      <ol>${G.start.map((x) => `<li><span class="atlas-type-h6">${esc(x.title)}.</span> ${md(x.text)}</li>`).join('')}</ol>
-      <h2 class="atlas-type-h3">Downloads and versions</h2>
-      <div class="ds-hero-actions">
-        <a class="atlas-button" data-variant="primary" href="_core/atlas-${esc(D.version)}.md" download="atlas-design-${esc(D.version)}.md">Download the pack</a>
-        <a class="atlas-button" data-variant="secondary" href="dist/atlas-design-${esc(D.version)}.zip" download="atlas-design-${esc(D.version)}.zip">Components kit (.zip)</a>
-      </div>
-      <p class="atlas-type-body-sm atlas-color-secondary">Version ${esc(D.version)}, regenerated by every build. The pack downloads from <code>_core/atlas-${esc(D.version)}.md</code> and the kit from <code>dist/atlas-design-${esc(D.version)}.zip</code>, so every browser saves them as <code>atlas-design-${esc(D.version)}.md</code> and <code>atlas-design-${esc(D.version)}.zip</code>; the stable copies at <code>_core/atlas.md</code> and <code>dist/atlas-design.zip</code> stay as fallbacks. Hand it to Stitch, Claude Code or Figma to start from the whole system. The kit is the offline copy: <code>components.html</code> renders every component in numbered order, with the stylesheet, script and token files beside it.</p>
-      <p class="atlas-type-body-sm atlas-color-secondary">${S.length} specifications = ${n('component')} components + ${n('foundation')} foundations (text and layout) + ${n('template')} templates. Every component has its own section in <code>_core/atlas.css</code>; the foundations live in its Base and Layout primitives sections; a template owns no section, because it is composed from both.</p>
-      <h2 class="atlas-type-h3">Quick start</h2>
-      <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Quick start"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_custom/custom.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre><button type="button" class="atlas-button ds-codeblock-copy" data-variant="secondary" data-size="sm" data-copyblock>Copy</button></div>
-      <h2 class="atlas-type-h3">Groups</h2>
-      ${table(['Group', 'Components', 'Foundations', 'Templates'], D.groups.map(([g, l]) => { const c = (k) => S.filter((s) => s.group === g && s.type === k).length; const first = S.find((s) => s.group === g && s.type === 'component') || S.find((s) => s.group === g); return `<tr><td><a href="#c/${first ? first.name : ''}">${esc(l)}</a></td><td>${c('component')}</td><td>${c('foundation')}</td><td>${c('template')}</td></tr>`; }))}
-      <h2 class="atlas-type-h3">JavaScript API</h2><p><code>window.Atlas</code>, set by <code>_core/atlas.js</code>.</p>
-      ${table(['Name', 'Use', 'What it does'], G.api.map((a) => `<tr><td><code>${esc(a.name)}</code></td><td><code>${esc(a.use)}</code></td><td>${md(a.text.replace('X.Y.Z', D.version))}</td></tr>`))}
-      <h2 class="atlas-type-h3">The folder</h2>
-      ${table(['Path', 'What it is', 'An app needs it'], G.folder.map((f) => `<tr><td>${f.path.split(', ').map((x) => `<code>${esc(x)}</code>`).join(' ')}</td><td>${md(f.what)}</td><td>${f.app ? 'Yes' : 'No'}</td></tr>`))}
-      <h2 class="atlas-type-h3">Browse</h2>
-      <div class="ds-links">${[...GUIDE.slice(1), ...FOUND].map(([id, l]) => `<a href="#${id}"><div class="ds-card"><p class="atlas-type-h6">${l}</p></div></a>`).join('')}${D.groups.map(([g, l]) => { const first = S.find((s) => s.group === g && s.type === 'component') || S.find((s) => s.group === g); return `<a href="#c/${first ? first.name : ''}"><div class="ds-card"><p class="atlas-type-h6">${esc(l)}</p><p class="atlas-type-body-sm atlas-color-secondary">${S.filter((s) => s.group === g).length} specifications</p></div></a>`; }).join('')}</div>`;
-  };
+  const classTable = (rows) => table(['Class', 'Attributes', 'What it does'], rows.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`));
+  const classBlock = (id, label = 'Classes') => { const rows = (G.foundationClasses || {})[id]; return rows && rows.length ? `<h2 class="atlas-type-h4">${label}</h2>` + classTable(rows) + (id === 'layout' && G.foundationNote ? `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.foundationNote)}</p>` : '') : ''; };
   P.colors = () => {
     const groups = [...new Set(semColor.map((t) => t.v.split('-')[4]))];
     return `${head('colors')}` +
-      groups.map((g) => `<h2 class="atlas-type-h4">${CT[g] || cap(g)}</h2>` + table(['Light · Dark', 'Token', 'Light', 'Dark', 'Use'], semColor.filter((t) => t.v.split('-')[4] === g).map((t) => `<tr><td>${swPair(t.v)}</td><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'theme:light')}</td><td>${valCell(t, 'theme:dark')}</td><td>${esc(t.d)}</td></tr>`))).join('');
+      groups.map((g) => `<h2 class="atlas-type-h4">${CT[g] || cap(g)}</h2>` + table(['Light · Dark', 'Token', 'Light', 'Dark', 'Use'], semColor.filter((t) => t.v.split('-')[4] === g).map((t) => `<tr><td>${swPair(t.v)}</td><td>${tok(t.v)}${betaTag(t)}</td><td>${valCell(t, 'theme:light')}</td><td>${valCell(t, 'theme:dark')}</td><td>${esc(t.d)}</td></tr>`))).join('') + classBlock('colors');
   };
   P.scales = () => {
     const prim = T.filter((t) => t.t === 'color' && t.l === 'primitive');
@@ -1011,89 +967,27 @@
       })) +
       `<p class="atlas-type-body-sm atlas-color-secondary">Tokens are named by value: <code>--atlas-font-size-&lt;px&gt;</code>, <code>--atlas-leading-&lt;px&gt;</code>, <code>--atlas-tracking-&lt;em&gt;</code> (em value, <code>neg-0-01</code> for negative), <code>--atlas-font-weight-400</code>, <code>--atlas-font-family-sans|mono</code>. The fluid display size is <code>--atlas-font-size-fluid-32-40</code>: 32px up to a 500px viewport, 40px from 1000px. Each <code>atlas-type-&lt;style&gt;</code> class composes these value tokens.</p>` +
       `<h2 class="atlas-type-h4">Families</h2>` + simple(pick(/^--atlas-font-family-/)) +
-      `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/));
+      `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/)) + classBlock('type', 'Type and text classes');
   };  P.space = () => `${head('space')}` +
     table(['Token', 'Value', 'Scale'], pick(/^--atlas-space-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td><div class="ds-bar" style="inline-size:var(${t.v})"></div></td></tr>`));
   P.density = () => `${head('density')}
     <div class="ds-cols">${['compact', 'comfortable', 'spacious'].map((d) => `<div class="ds-card" data-density="${d}"><div class="atlas-stack" data-gap="3"><p class="atlas-type-h6">${cap(d)}</p><div class="atlas-field"><label class="atlas-field__label" for="dn-${d}">Account name</label><input class="atlas-text-field" id="dn-${d}" value="Operating account"></div><div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Save changes</button><button type="button" class="atlas-button" data-variant="secondary">Cancel</button></div></div></div>`).join('')}</div>
     <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
   P.radius = () => `${head('radius')}` +
-    table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`));
-  P.borders = () => `${head('borders')}` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
+    table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`), undefined, { foundation: true }) + classBlock('radius');
+  P.borders = () => `${head('borders')}` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)], { foundation: true });
   P.elevation = () => `${head('elevation')}
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
-    modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']);
-  P.layers = () => `${head('layers')}` + simple(pick(/^--atlas-z-/));
+    modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark'], { foundation: true }) + classBlock('elevation');
+  P.layers = () => `${head('layers')}` + simple(pick(/^--atlas-z-/), { foundation: true });
   P.motion = () => `${head('motion')}` +
-    modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced']) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/));
-  P.layout = () => `${head('layout')}` + simple([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)]);
-  P.other = () => `${head('other')}` + simple([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)]);
-  P.utilities = () => `${head('utilities')}` +
-    table(['Class', 'Attributes', 'What it does'], G.utilities.map((u) => `<tr><td><code>${esc(u.classes)}</code></td><td>${esc(u.attributes)}</td><td>${esc(u.what)}</td></tr>`)) +
-    `<p class="atlas-type-body-sm atlas-color-secondary">${md(G.utilitiesNote)}</p>`;
+    modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'], { foundation: true }) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/), { foundation: true }) + classBlock('motion');
+  P.layout = () => `${head('layout')}` + simple([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], { foundation: true }) + classBlock('layout');
+  P.other = () => `${head('other')}` + simple([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)], { foundation: true });
 
   // ---------------------------------------------------------------- guide pages (content from D.guides)
   const varOf = (id) => '--atlas-' + id.replace(/\./g, '-');
-  const counts = { primitiveTokens: T.filter((t) => t.l === 'primitive').length, semanticTokens: T.filter((t) => t.l === 'semantic').length, component: S.filter((s) => s.type === 'component').length, template: S.filter((s) => s.type === 'template').length };
   const arrow = '<span class="ds-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
-  P.architecture = () => {
-    const A = G.architecture, B = A.build;
-    return `${head('architecture')}
-      <div class="ds-flow" role="list" aria-label="Layers, from raw values to pages">${A.layers.map((l) => `<div class="ds-card" role="listitem"><p class="atlas-type-overline atlas-color-tertiary">${esc(l.name)}</p><p class="ds-big">${l.count ? counts[l.count] : 'Yours'}</p><p class="atlas-type-caption atlas-color-secondary">${esc(l.source)}</p></div>`).join(arrow)}</div>
-      ${table(['Layer', 'What it is', 'Rule'], A.layers.map((l) => `<tr><td>${esc(l.name)}</td><td>${md(l.what)}</td><td>${md(l.rule)}</td></tr>`))}
-      <h2 class="atlas-type-h3">One value through every layer</h2><p>Switch theme, brand or density at the top of the page and watch the button follow.</p>
-      ${table(['Layer', 'Code', 'Live', 'What happens'], A.trace.map((t, i) => `<tr><td>${esc(t.layer)}</td><td><code>${esc(t.code)}</code></td><td>${i < 3 ? `<span class="ds-sw" style="background:var(${t.code})"></span>` : i === 3 ? '<button type="button" class="atlas-button" data-variant="primary">Save</button>' : ''}</td><td>${esc(t.note)}</td></tr>`))}
-      <h2 class="atlas-type-h3">Modes</h2><p>Modes change semantic tokens only, so components never need to know about them.</p>
-      ${table(['Mode', 'Set with', 'Default', 'Changes'], A.modes.map((m) => `<tr><td>${esc(m.name)}</td><td><code>${esc(m.how)}</code></td><td><code>${esc(m.default)}</code></td><td>${esc(m.changes)}</td></tr>`))}
-      <h2 class="atlas-type-h3">The build</h2><p>${md(B.intro)}</p>
-      <div class="ds-flow"><div class="ds-card"><p class="atlas-type-h6">You edit</p><ul class="atlas-list">${B.edit.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>${arrow}<div class="ds-card"><p class="atlas-type-h6"><code>node _core/build.mjs</code></p><p class="atlas-type-body-sm atlas-color-secondary">Generates, then checks.</p></div>${arrow}<div class="ds-card"><p class="atlas-type-h6">It writes</p><ul class="atlas-list">${B.writes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-      <h3 class="atlas-type-h5">It stops with a clear message unless</h3><ul class="atlas-list">${B.checks.map((x) => `<li>${md(x)}</li>`).join('')}</ul>
-      <p>${md(B.versions)}</p>`;
-  };
-  P.rules = () => `${head('rules')}<ol>${G.rules.map((r) => `<li>${md(r)}</li>`).join('')}<li>Browser floor: ${Object.entries(G.browsers.floors).map(([k, v]) => `${esc(k)} ${v}`).join(', ')}.</li></ol>
-    <h2 class="atlas-type-h3">CSS browser support policy</h2><p>${md(G.browsers.policy)}</p>
-    ${table(['Tier', 'Rule', 'Examples'], G.browsers.tiers.map((x) => `<tr><td>${esc(x.tier)}</td><td>${md(x.rule)}</td><td>${md(x.examples)}</td></tr>`))}
-    <ul class="atlas-list">${G.browsers.notes.map((x) => `<li>${md(x)}</li>`).join('')}</ul>`;
-  P.choosing = () => `${head('choosing')}` +
-    G.decisions.map((t) => `<h2 class="atlas-type-h4">${esc(t.title)}</h2><ol class="ds-tree">${t.steps.map((st) => `<li${st.q ? '' : ' class="ds-else"'}><div class="ds-q">${st.q ? esc(st.q) : 'Otherwise'}</div><span class="ds-yes">${st.q ? 'Yes' : ''}</span><a class="ds-a" href="#c/${esc(st.spec)}">${esc(st.a)}<code>${esc(st.code)}</code></a></li>`).join('')}</ol>`).join('');
-  P.html = () => {
-    const H = G.html || { intro: '', groups: [] };
-    const specLink = (n) => (S.find((x) => x.name === n) ? `<a href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
-    return `${head('html')}<p>${md(H.intro)}</p>` + H.groups.map((g) => `<h2 class="atlas-type-h4">${esc(g.title)}</h2>` + table(['Element', 'Atlas coverage', 'Spec', 'Notes'], g.rows.map((r) => `<tr><td>${String(r.elements).split(', ').map((e) => `<code>${esc(e)}</code>`).join(' ')}</td><td>${esc(r.coverage)}</td><td>${(r.specs || []).length ? r.specs.map(specLink).join(', ') : '—'}</td><td>${md(r.note || '')}</td></tr>`))).join('');
-  };
-  P.templates = () => {
-    const TE = G.templates;
-    const list = S.filter((s) => s.type === 'template');
-    return `${head('templates')}
-      <p>${md(TE.intro)}</p>
-      <p>${md(TE.atoms)}</p>
-      <h2 class="atlas-type-h3">A template, a component and a page</h2>
-      ${table(['Kind', 'What it is', 'Who owns it', 'Example'], TE.difference.map((d) => `<tr><td>${esc(d.kind)}</td><td>${md(d.what)}</td><td>${md(d.who)}</td><td>${md(d.example)}</td></tr>`))}
-      <h2 class="atlas-type-h3">The templates in this release</h2>
-      <div class="ds-links">${list.map((s) => `<a href="#c/${esc(s.name)}"><div class="ds-card"><p class="atlas-type-h6">${esc(title(s.name))}</p><p class="atlas-type-body-sm atlas-color-secondary">${s.uses.length} specs it composes · ${s.examples.length} examples · since ${esc(s.since)}</p></div></a>`).join('')}</div>
-      <h2 class="atlas-type-h3">What each template composes</h2>
-      <p class="atlas-type-body-sm atlas-color-secondary">Read from each template's <code>uses</code> array, which the build checks against the real specs, so this list cannot go stale.</p>
-      ${table(['Template', 'Components it composes'], list.map((s) => `<tr><td><a class="atlas-link" href="#c/${esc(s.name)}">${esc(title(s.name))}</a></td><td>${s.uses.map((u) => `<a class="atlas-link" href="#c/${esc(u)}">${esc(title(u))}</a>`).join(', ')}</td></tr>`))}
-      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${TE.rules.map((r) => `<li>${md(r)}</li>`).join('')}</ol>
-      <h2 class="atlas-type-h3">Notes</h2><ul class="atlas-list">${TE.notes.map((r) => `<li>${md(r)}</li>`).join('')}</ul>`;
-  };
-  P.authentication = () => {
-    const A = G.authentication;
-    const link = (n) => (S.find((x) => x.name === n) ? `<a class="atlas-link" href="#c/${esc(n)}">${esc(title(n))}</a>` : esc(n));
-    return `${head('authentication')}
-      <p>${md(A.intro)}</p>
-      <div class="atlas-stack" data-gap="6">${A.steps.map((s) => `<div class="ds-card"><div class="atlas-stack" data-gap="2">
-        <p class="atlas-type-h6">${esc(s.title)}</p>
-        <p>${md(s.what)}</p>
-        <p class="atlas-type-body-sm"><span class="atlas-type-label">Carried by</span> ${[s.carries, ...(s.with || [])].map(link).join(', ')}</p>
-        <p class="atlas-type-body-sm"><span class="atlas-type-label">What the server must do</span> ${md(s.server)}</p>
-        <p class="atlas-type-body-sm atlas-color-secondary">${md(s.why)}</p>
-      </div></div>`).join('')}</div>
-      <h2 class="atlas-type-h3">Rules</h2><ol class="atlas-list">${A.rules.map((r) => `<li>${md(r)}</li>`).join('')}</ol>
-      <h2 class="atlas-type-h3">Never</h2><ul class="atlas-list">${A.avoid.map((r) => `<li>${md(r)}</li>`).join('')}</ul>`;
-  };
-  P.dodont = () => `${head('dodont')}` +
-    G.codeDoDont.map((x) => `<h2 class="atlas-type-h4">${esc(x.title)}</h2><p>${esc(x.why)} <a class="atlas-link" href="#c/${esc(x.spec)}">${esc(title(x.spec))}</a></p><div class="ds-dd">${[['do', 'Do', x.do], ['dont', 'Don\'t', x.dont]].map(([k, l, code]) => `<div data-kind="${k}"><p class="ds-dd-head atlas-type-label">${l}</p>${x.lang === 'html' ? `<div class="ds-dd-prev">${code}</div>` : ''}<pre class="atlas-code" tabindex="0" role="region" aria-label="${l}: ${esc(x.title)}"><code dir="ltr">${esc(code)}</code></pre></div>`).join('')}</div>`).join('');
   const rgb = (v) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = '#000'; c.fillStyle = v; const h = c.fillStyle; if (h[0] === '#') return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const m = h.match(/[\d.]+/g); return m && (m[3] === undefined || +m[3] === 1) ? m.slice(0, 3).map(Number) : null; };
   const lum = (c) => c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => { if (!a || !b) return null; const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -1111,69 +1005,8 @@
       <h2 class="atlas-type-h3">Keyboard</h2>
       ${table(['Component', 'Keys'], S.filter((s) => s.keyboard && s.keyboard.length).map((s) => `<tr><td><a href="#c/${s.name}">${esc(title(s.name))}</a></td><td>${s.keyboard.map((k) => `<kbd class="atlas-kbd">${esc(k.keys)}</kbd> ${esc(k.action)}`).join('<br>')}</td></tr>`))}`;
   };
-  P.brand = () => {
-    const B = G.brand;
-    return `${head('brand')}
-      <h2 class="atlas-type-h4">Brand palettes</h2><p>${esc(B.palette)} <a class="atlas-link" href="#scales">Primitive colours</a></p>
-      <h2 class="atlas-type-h4">Writing</h2><ul class="atlas-list">${B.writing.map((w) => `<li>${md(w)}</li>`).join('')}</ul>
-      <h2 class="atlas-type-h4">Iconography</h2><p>${md(B.iconography)}</p>
-      <h2 class="atlas-type-h4">Logo</h2><p>${md(B.logo)}</p>
-      <h2 class="atlas-type-h4">Brands</h2><p>${md(B.brands)}</p><p>Brands now: ${brands.map((b) => `<code>${esc(b)}</code>`).join(' ')}</p>`;
-  };
 
-  // ---------------------------------------------------------------- heuristic evaluation report
-  P.heuristic = () => {
-    const H = G.heuristics || { intro: '', heuristics: [], visual: [], proof: '' };
-    const all = [...H.heuristics.flatMap((h) => h.findings || []), ...(H.visual || [])];
-    const count = (st) => all.filter((f) => f.status === st).length;
-    const sevName = ['none', 'cosmetic', 'minor', 'major', 'catastrophic'];
-    const sev = (s) => `<span class="atlas-badge"${s >= 3 ? ' data-tone="danger"' : s === 2 ? ' data-tone="warning"' : s === 1 ? ' data-tone="info"' : ''}>${s} ${esc(sevName[s] || '')}</span>`;
-    const status = (st) => `<span class="atlas-badge"${st === 'Fixed' ? ' data-tone="success"' : st === 'Left' ? ' data-tone="warning"' : ' data-tone="info"'}>${esc(st)}</span>`;
-    const rows = (list, withId) => (list || []).map((f) => `<tr><td>${withId ? `<code>${esc(f.id)}</code><br>` : ''}<span class="atlas-type-caption atlas-color-tertiary">${esc(f.where)}</span></td><td>${md(f.finding)}</td><td>${sev(f.severity)}</td><td>${status(f.status)}</td><td>${md(f.fix)}</td></tr>`).join('');
-    const tableH = `<div class="atlas-table-wrap ds-scroll" role="region" aria-label="Findings" tabindex="0"><table class="atlas-table" data-size="sm"><thead><tr><th scope="col">Where</th><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Fix or reason</th></tr></thead><tbody>`;
-    return `${head('heuristic')}
-      <p class="ds-summary-line"><span class="atlas-badge" data-tone="info">${all.length} findings</span><span class="atlas-badge" data-tone="success">${count('Fixed')} fixed</span>${count('Left') ? `<span class="atlas-badge" data-tone="warning">${count('Left')} left open</span>` : ''}${count('Verified') ? `<span class="atlas-badge">${count('Verified')} verified</span>` : ''}</p>
-      <p>${md(H.intro)}</p>
-      ${H.heuristics.map((h) => `<h2 class="atlas-type-h3">${h.n}. ${esc(h.name)}</h2><p>${md(h.verdict || '')}</p>${(h.findings || []).length ? tableH + rows(h.findings, true) + '</tbody></table></div>' : '<p class="atlas-type-body-sm atlas-color-secondary">No findings.</p>'}`).join('')}
-      <h2 class="atlas-type-h3">Visual design review</h2>
-      <p>Layout, header, side navigation, content width, section rhythm, type scale, code panels, example previews and mobile behaviour, measured at 1280, 768, 390 and 320.</p>
-      ${tableH}${rows(H.visual, false)}</tbody></table></div>
-      <h2 class="atlas-type-h3">Proof</h2><p>${md(H.proof || '')}</p>`;
-  };
 
-  // ---------------------------------------------------------------- AI agents
-  P.ai = () => {
-    const A = G.ai || { intro: '', principles: [], structuredData: [], contract: [], checklist: [], rules: [] };
-    const PC = A.priceCard || { title: '', why: '', do: '', dont: '' };
-    return `${head('ai')}
-      <p>${md(A.intro)}</p>
-      <h2 class="atlas-type-h3">Generating components with a local LLM</h2>
-      <p>The Canvas can ask a model on your own computer to build a section from a plain-English prompt. <strong>Generate with AI</strong> sends the rules on this page, the full class list and a summary of every component to a local Ollama or OpenAI-compatible model, and cleans the reply so generated components inherit only from Atlas Design: style, link and script tags are stripped, and non-Atlas or invented classes are rejected against the stylesheet class set. The endpoint, privacy, offline use and model suggestions are in <a class="atlas-link" href="#byollm">Bring your own LLM</a>.</p>
-      <h2 class="atlas-type-h3">Principles</h2>
-      <div class="ds-cols">${(A.principles || []).map((p, i) => `<div class="ds-card"><p class="atlas-type-h6">${i + 1}. ${esc(p.title)}</p><p class="atlas-type-body-sm">${md(p.text)}</p></div>`).join('')}</div>
-      <h2 class="atlas-type-h3">Structured data</h2>
-      <p>Facts an agent should be able to say aloud belong in JSON-LD beside the visible text, not instead of it. The types most product pages need:</p>
-      ${table(['Type', 'Use it on', 'What an agent reads'], (A.structuredData || []).map((r) => `<tr><td>${esc(r.type)}</td><td>${md(r.when)}</td><td>${md(r.fields)}</td></tr>`))}
-      <h2 class="atlas-type-h3">The data contract</h2>
-      <p>Put the machine value and the human formatting on the same element. These are the attributes Atlas components already carry:</p>
-      ${table(['What', 'Markup', 'What a machine reads'], (A.contract || []).map((r) => `<tr><td>${esc(r.what)}</td><td><code dir="ltr">${esc(r.markup)}</code></td><td>${md(r.reads)}</td></tr>`))}
-      <h2 class="atlas-type-h3">${esc(PC.title)}</h2>
-      <p>${md(PC.why)}</p>
-      <div class="ds-cols">
-        <div class="ds-card"><p class="atlas-type-h6 atlas-color-success">Do</p><div class="ds-preview ds-ai-do">${PC.do}</div><pre class="atlas-code" tabindex="0" role="region" aria-label="Do: parseable price card"><code dir="ltr">${esc(PC.do)}</code></pre></div>
-        <div class="ds-card"><p class="atlas-type-h6 atlas-color-danger">Don't</p><pre class="atlas-code" tabindex="0" role="region" aria-label="Don't: price card an agent cannot parse"><code dir="ltr">${esc(PC.dont)}</code></pre></div>
-      </div>
-      <h2 class="atlas-type-h3">Example JSON-LD for a price page</h2>
-      <p>The same price card as structured data. Price and currency are numbers and ISO 4217 codes, not display text; the price is repeated in a priceSpecification with the tax treatment.</p>
-      <pre class="atlas-code" tabindex="0" role="region" aria-label="Product JSON-LD example for a price page"><code dir="ltr">${esc(A.jsonLd)}</code></pre>
-      <h2 class="atlas-type-h3">llms.txt for your own product site</h2>
-      <p>${md(A.llms)}</p>
-      <pre class="atlas-code" tabindex="0" role="region" aria-label="llms.txt example"><code dir="ltr">${esc(A.llmsExample)}</code></pre>
-      <h2 class="atlas-type-h3">Checklist</h2>
-      <ul class="atlas-list">${(A.checklist || []).map((c) => `<li>${md(c)}</li>`).join('')}</ul>
-      <h2 class="atlas-type-h3">Rules</h2>
-      <ol class="atlas-list">${(A.rules || []).map((r) => `<li>${md(r)}</li>`).join('')}</ol>`;
-  };
 
   // ---------------------------------------------------------------- canvas
   // The Canvas builds a page from Atlas markup. Blocks live in one tree kept in localStorage; the
@@ -2107,298 +1940,6 @@
     }
   }
 
-  // ---- 1.42.0: Generate with AI (bring your own local LLM). Everything runs in this browser and talks
-  // only to an LLM address on this computer: no server, no account, nothing sent anywhere else.
-  const CV_AI_KEY = 'atlas-canvas-ai';
-  const CV_AI_DEFAULT = 'http://localhost:11434';
-  const cvAi = { st: null };
-  let cvAiBusy = false;
-  function cvAiState() {
-    if (cvAi.st) return cvAi.st;
-    const st = { endpoint: CV_AI_DEFAULT, model: '', kind: '' };
-    try {
-      const raw = JSON.parse(localStorage.getItem(CV_AI_KEY) || 'null');
-      if (raw && typeof raw === 'object') {
-        if (typeof raw.endpoint === 'string' && raw.endpoint.trim()) st.endpoint = raw.endpoint.trim();
-        if (typeof raw.model === 'string') st.model = raw.model;
-        if (raw.kind === 'ollama' || raw.kind === 'openai') st.kind = raw.kind;
-      }
-    } catch (e) { /* unreadable storage: start from the defaults */ }
-    cvAi.st = st;
-    return st;
-  }
-  function cvAiSaveState() { if (cvAi.st) { try { localStorage.setItem(CV_AI_KEY, JSON.stringify(cvAi.st)); } catch (e) { /* storage blocked: works for this visit */ } } }
-  function cvAiLocalUrl(raw) {
-    const text = String(raw || '').trim();
-    if (!text) return { ok: false, error: 'Enter the address of a local LLM, like ' + CV_AI_DEFAULT + '.' };
-    let u;
-    try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : 'http://' + text); } catch (e) { return { ok: false, error: 'That address is not a valid URL. Use something like ' + CV_AI_DEFAULT + '.' }; }
-    if (!/^https?:$/.test(u.protocol)) return { ok: false, error: 'Use an http:// address on this computer, like ' + CV_AI_DEFAULT + '.' };
-    const h = u.hostname.toLowerCase();
-    const local = h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || h === '0.0.0.0' || /^127\.\d+\.\d+\.\d+$/.test(h);
-    if (!local) return { ok: false, error: 'This canvas only talks to an LLM on this computer (localhost or 127.0.0.1), so nothing leaves the machine.' };
-    return { ok: true, url: u };
-  }
-  function cvAiEndpoints(u) {
-    const origin = u.origin;
-    const p2 = u.pathname.replace(/\/+$/, '');
-    const base = p2 && p2 !== '/api' ? origin + p2 : '';
-    return {
-      bare: !base,
-      tags: origin + '/api/tags',
-      models: base ? base + '/models' : origin + '/v1/models',
-      ollamaChat: origin + '/api/chat',
-      openaiChat: base ? base + '/chat/completions' : origin + '/v1/chat/completions',
-    };
-  }
-  function cvAiSetStatus(text, tone) {
-    const el = document.getElementById('cv-ai-status');
-    if (!el) return;
-    el.textContent = text;
-    if (tone) el.setAttribute('data-tone', tone); else el.removeAttribute('data-tone');
-  }
-  function cvAiFetch(url, opts, ms) {
-    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = ctl && ms ? setTimeout(() => ctl.abort(), ms) : null;
-    const opt = Object.assign({}, opts || {});
-    if (ctl) opt.signal = ctl.signal;
-    return fetch(url, opt).finally(() => { if (timer) clearTimeout(timer); });
-  }
-  function cvAiModelNames(data, kind) {
-    const out = [];
-    const list = kind === 'ollama' ? ((data && (data.models || data.data)) || []) : ((data && data.data) || []);
-    for (const m of list) {
-      const n = kind === 'ollama' ? (m && (m.name || m.model || m.id)) : (m && (m.id || m.name));
-      if (n && !out.includes(n)) out.push(n);
-    }
-    return out;
-  }
-  function cvAiFillModels(models, selected) {
-    const sel = document.getElementById('cv-ai-model');
-    if (!sel) return;
-    const list = models && models.length ? models.slice() : [];
-    const cur = selected || (cvAiState().model || '');
-    if (cur && !list.includes(cur)) list.push(cur);
-    sel.innerHTML = list.length ? list.map((m) => `<option value="${esc(m)}"${m === cur ? ' selected' : ''}>${esc(m)}</option>`).join('') : '<option value="">No model found</option>';
-    if (cur && list.includes(cur)) sel.value = cur;
-  }
-  function cvAiInit() {
-    cvAi.st = null;
-    const st = cvAiState();
-    const ep = document.getElementById('cv-ai-endpoint');
-    if (ep) ep.value = st.endpoint;
-    const panel = document.getElementById('cv-ai-panel');
-    if (panel) panel.hidden = true;
-    const btn = document.getElementById('cv-ai-btn');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-    cvAiFillModels(null, st.model);
-  }
-  async function cvAiDiscover(report) {
-    const st = cvAiState();
-    const ep = document.getElementById('cv-ai-endpoint');
-    if (ep) st.endpoint = ep.value.trim() || CV_AI_DEFAULT;
-    const v = cvAiLocalUrl(st.endpoint);
-    if (!v.ok) { cvAiSetStatus(v.error, 'error'); return false; }
-    st.endpoint = v.url.href.replace(/\/+$/, '');
-    if (ep) ep.value = st.endpoint;
-    const E = cvAiEndpoints(v.url);
-    if (report) cvAiSetStatus('Looking for models at ' + st.endpoint + '...');
-    let models = null, kind = '';
-    const pth = v.url.pathname.replace(/\/+$/, '');
-    const openaiStyle = pth.slice(-3) === '/v1';
-    if (!openaiStyle) {
-      try {
-        const r = await cvAiFetch(E.tags, null, 8000);
-        if (r.ok) { models = cvAiModelNames(await r.json(), 'ollama'); kind = 'ollama'; }
-      } catch (e) { /* not Ollama's native API: try the OpenAI-compatible listing next */ }
-    }
-    if (!models) {
-      try {
-        const r2 = await cvAiFetch(E.models, null, 8000);
-        if (r2.ok) { models = cvAiModelNames(await r2.json(), 'openai'); kind = 'openai'; }
-      } catch (e) { /* no answer either way */ }
-    }
-    if (!models) {
-      if (report) cvAiSetStatus('No answer at ' + st.endpoint + '. Is the local LLM running? Install Ollama from ollama.com/download, run "ollama pull qwen2.5-coder:3b", then start it with "ollama serve".', 'error');
-      return false;
-    }
-    st.kind = kind;
-    cvAiSaveState();
-    if (!models.length) {
-      cvAiFillModels([], st.model);
-      if (report) cvAiSetStatus('Connected to ' + st.endpoint + ', but no model is installed yet. Run "ollama pull qwen2.5-coder:3b" (or "llama3.2:3b"), then click Find models again.', 'error');
-      return false;
-    }
-    if (!st.model || !models.includes(st.model)) st.model = models[0];
-    cvAiSaveState();
-    cvAiFillModels(models, st.model);
-    if (report) cvAiSetStatus('Connected. ' + models.length + ' model' + (models.length === 1 ? '' : 's') + ' found; using ' + st.model + '.', 'ok');
-    return true;
-  }
-  function cvAiKnownClasses() {
-    if (cvClassSet && cvClassSet.size) return cvClassSet;
-    if (Array.isArray(D.classes) && D.classes.length) return new Set(D.classes);
-    const set = new Set(CV_JS_ONLY);
-    for (const sp of S) {
-      for (const e of (sp.examples || [])) for (const m of String(e.html || '').matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith('atlas-')) set.add(c);
-      for (const a of (sp.anatomy || [])) for (const m of String(a.selector || '').matchAll(/\.(atlas-[\w-]+)/g)) set.add(m[1]);
-    }
-    for (const b of Object.values(CV_LAYOUT)) for (const c of String(b.cls || '').split(/\s+/)) if (c) set.add(c);
-    return set;
-  }
-  function cvAiSystemPrompt() {
-    const rules = ((D.guides && D.guides.rules) || []).map((r, i) => (i + 1) + '. ' + r).join('\n');
-    const known = [...cvAiKnownClasses()].sort();
-    const comps = S.filter((sp) => sp.type === 'component').map((sp) => {
-      const desc = String(sp.description || '').replace(/\s+/g, ' ').trim();
-      const cut = desc.length > 90 ? desc.slice(0, 90).replace(/\s+\S*$/, '') + '...' : desc;
-      const v = Object.entries(sp.variants || {}).map(([a, vals]) => a + '=' + (vals || []).join('|')).join('; ');
-      return '- ' + sp.name + ': ' + cut + (v ? ' [' + v + ']' : '');
-    }).join('\n');
-    return [
-      'You write HTML for Atlas Design, a CSS-first design system. Return only an HTML fragment for the inside of the body element: no html, head, style, link, script or form tags, no markdown fences and no explanation.',
-      'The page that renders the fragment links the three Atlas assets in this order:',
-      '<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_custom/custom.css">\n<script src="_core/atlas.js"><' + '/script>',
-      'Hard rule: every generated component inherits only from Atlas Design. Use only atlas-* classes and data-* attributes that exist here. Never write your own CSS, an inline style, a style block, a script, a link, a non-atlas class or an invented class name. Variants and sizes are data-* attributes (data-variant, data-size, data-tone), never modifier classes.',
-      'Atlas rules:\n' + rules,
-      'Every atlas-* class that exists (use only these):\n' + known.join(' '),
-      'Component summaries (name: what it is [attributes and values]):\n' + comps,
-      'Use the Atlas layout primitives (atlas-stack, atlas-cluster, atlas-grid, atlas-box, atlas-section) to arrange blocks. Return a complete fragment. Check every class against the list above before you answer.',
-    ].join('\n\n');
-  }
-  const CV_AI_DROP = ['script', 'style', 'link', 'meta', 'iframe', 'object', 'embed', 'base', 'noscript', 'template'];
-  function cvAiExtract(text) {
-    let s = String(text || '');
-    const fence = s.match(/```(?:html)?\s*([\s\S]*?)```/i);
-    if (fence) s = fence[1];
-    const body = s.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-    if (body) s = body[1];
-    const first = s.indexOf('<'), last = s.lastIndexOf('>');
-    if (first > -1 && last > first) s = s.slice(first, last + 1);
-    return s.trim();
-  }
-  function cvAiSanitize(html) {
-    const report = { strippedEls: [], removedClasses: [], removedAttrs: 0 };
-    const known = cvAiKnownClasses();
-    const tpl = document.createElement('template');
-    tpl.innerHTML = html;
-    const walk = (parent) => {
-      for (const el of [...parent.children]) {
-        const tag = el.tagName.toLowerCase();
-        if (CV_AI_DROP.includes(tag)) { report.strippedEls.push(tag); el.remove(); continue; }
-        for (const attr of [...el.attributes]) {
-          const n = attr.name.toLowerCase();
-          if (n === 'style') { report.removedAttrs += 1; el.removeAttribute(attr.name); continue; }
-          if (n.startsWith('on')) { report.removedAttrs += 1; el.removeAttribute(attr.name); continue; }
-          if (n === 'src' || n === 'poster' || n === 'srcset') {
-            const val = attr.value.trim();
-            if (/^(https?:)?\/\//i.test(val) || /^javascript:/i.test(val)) { report.removedAttrs += 1; el.removeAttribute(attr.name); }
-            continue;
-          }
-          if ((n === 'href' || n === 'action' || n === 'formaction') && /^\s*javascript:/i.test(attr.value)) { report.removedAttrs += 1; el.removeAttribute(attr.name); continue; }
-          if (n === 'class') {
-            const kept = [];
-            for (const c of attr.value.split(/\s+/).filter(Boolean)) {
-              if (!c.startsWith('atlas-') || (known && known.size && !known.has(c))) { report.removedClasses.push(c); continue; }
-              kept.push(c);
-            }
-            if (kept.length) el.setAttribute('class', kept.join(' ')); else el.removeAttribute('class');
-          }
-        }
-        walk(el);
-      }
-    };
-    walk(tpl.content);
-    const clean = cvCleanHtml(tpl.innerHTML.trim());
-    return { html: clean, report };
-  }
-  async function cvAiGenerate() {
-    if (cvAiBusy || !CV) return;
-    const st = cvAiState();
-    const ep = document.getElementById('cv-ai-endpoint');
-    const modelSel = document.getElementById('cv-ai-model');
-    const promptEl = document.getElementById('cv-ai-prompt');
-    if (ep) st.endpoint = ep.value.trim() || CV_AI_DEFAULT;
-    if (modelSel && modelSel.value) st.model = modelSel.value;
-    const prompt = (promptEl && promptEl.value || '').trim();
-    if (!prompt) { cvAiSetStatus('Describe what you want to build first, for example: a sign-in card with email and password.', 'error'); if (promptEl) promptEl.focus(); return; }
-    if (!st.model) { cvAiSetStatus('Pick a model first with Find models. If none are listed, install one with "ollama pull qwen2.5-coder:3b".', 'error'); return; }
-    const v = cvAiLocalUrl(st.endpoint);
-    if (!v.ok) { cvAiSetStatus(v.error, 'error'); return; }
-    st.endpoint = v.url.href.replace(/\/+$/, '');
-    if (ep) ep.value = st.endpoint;
-    cvAiSaveState();
-    const E = cvAiEndpoints(v.url);
-    const messages = [
-      { role: 'system', content: cvAiSystemPrompt() },
-      { role: 'user', content: prompt + '\n\nReturn only the HTML fragment.' },
-    ];
-    cvAiBusy = true;
-    const btn = document.getElementById('cv-ai-generate');
-    if (btn) btn.disabled = true;
-    cvAiSetStatus('Asking ' + st.model + ' on this computer...');
-    try {
-      let text = '', lastErr = '';
-      const order = st.kind === 'openai' ? [['openai', E.openaiChat], ['ollama', E.ollamaChat]] : [['ollama', E.ollamaChat], ['openai', E.openaiChat]];
-      for (const [kind, url] of order) {
-        let res;
-        try {
-          if (kind === 'ollama') {
-            res = await cvAiFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: st.model, stream: false, messages, options: { temperature: 0.2, num_ctx: 16384, num_predict: 1200 } }) }, 600000);
-          } else {
-            res = await cvAiFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: st.model, stream: false, temperature: 0.2, messages }) }, 600000);
-          }
-        } catch (err) {
-          lastErr = err && err.name === 'AbortError' ? 'The model took too long to answer (10 minutes).' : 'No answer at ' + st.endpoint + '. Is the local LLM running? Install Ollama from ollama.com/download, run "ollama pull qwen2.5-coder:3b", then start it with "ollama serve".';
-          break;
-        }
-        if (!res.ok) { lastErr = 'The model server answered HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : '') + '.'; continue; }
-        let data = null;
-        try { data = await res.json(); } catch (err) { lastErr = 'The model server returned something that is not JSON.'; continue; }
-        if (kind === 'ollama') text = (data && data.message && data.message.content) || (data && data.response) || '';
-        else text = (data && data.choices && data.choices[0] && ((data.choices[0].message && data.choices[0].message.content) || data.choices[0].text)) || '';
-        if (text) break;
-        lastErr = 'The model returned an empty answer.';
-      }
-      if (!text) { cvAiSetStatus(lastErr || 'The model returned no answer.', 'error'); return; }
-      const frag = cvAiExtract(text);
-      const { html, report } = cvAiSanitize(frag);
-      const blocks = cvParseHtml(html);
-      if (!blocks.length) { cvAiSetStatus('The model answered, but no usable Atlas markup was left after cleaning. Try a clearer prompt or another model.', 'error'); return; }
-      cvPushUndo();
-      let dest = CV.root;
-      if (cvSel) { const hit = cvFind(cvSel); if (hit && hit.block.k === 'layout') dest = hit.block.kids; }
-      if (dest === CV.root && CV.root.length === 1 && CV.root[0].k === 'layout' && !CV.root[0].kids.length && !cvSel) CV.root = blocks;
-      else dest.push(...blocks);
-      cvSel = blocks[0].id;
-      cvRender();
-      const bits = ['Added ' + blocks.length + ' block' + (blocks.length === 1 ? '' : 's') + ' from ' + st.model + '.'];
-      if (report.removedClasses.length) bits.push('Rejected ' + report.removedClasses.length + ' class' + (report.removedClasses.length === 1 ? '' : 'es') + ' not in Atlas (' + [...new Set(report.removedClasses)].slice(0, 4).join(', ') + ').');
-      if (report.strippedEls.length) bits.push('Stripped ' + [...new Set(report.strippedEls)].join(', ') + '.');
-      if (report.removedAttrs) bits.push('Removed ' + report.removedAttrs + ' unsafe attribute' + (report.removedAttrs === 1 ? '' : 's') + '.');
-      cvAiSetStatus(bits.join(' '), 'ok');
-    } finally {
-      cvAiBusy = false;
-      if (btn) btn.disabled = false;
-    }
-  }
-  function cvToggleAi(open) {
-    const panel = document.getElementById('cv-ai-panel'), btn = document.getElementById('cv-ai-btn');
-    if (!panel) return;
-    const show = open === undefined ? panel.hidden : !!open;
-    panel.hidden = !show;
-    if (btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
-    if (!show) return;
-    if (cvPanel !== 'none') cvSetPanel('none');
-    cvToggleCode(false);
-    const st = cvAiState();
-    const ep = document.getElementById('cv-ai-endpoint');
-    if (ep && !ep.value) ep.value = st.endpoint;
-    cvAiSetStatus('Looking for a local LLM at ' + st.endpoint + '...');
-    cvAiDiscover(true);
-    const promptEl = document.getElementById('cv-ai-prompt');
-    if (promptEl && !promptEl.value) promptEl.focus(); else if (ep) ep.focus();
-  }
 
   // ---- drag and drop (pointer events, so one code path runs in Chromium, Firefox and WebKit).
   // Coordinates are client coordinates throughout; the insertion maths converts the container's
@@ -2695,7 +2236,6 @@
     if (show) {
       cvMenuClose();
       cvToggleCode(false);
-      cvToggleAi(false);
       cvRenderPreview();
       requestAnimationFrame(cvRenderPreview);
       const back = document.getElementById('cv-preview-exit');
@@ -2719,7 +2259,7 @@
     const show = open === undefined ? panel.hidden : open;
     panel.hidden = !show;
     if (btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
-    if (show) { cvToggleAi(false); if (cvPanel !== 'none') cvSetPanel('none'); cvUpdateCode(); }
+    if (show) { if (cvPanel !== 'none') cvSetPanel('none'); cvUpdateCode(); }
   }
 
   function mountCanvas() {
@@ -2740,7 +2280,6 @@
     cvRenderPalette('');
     cvToggleCode(false);
     cvLoadClasses();
-    cvAiInit();
     let howtoSeen = false;
     try { howtoSeen = localStorage.getItem(CV_HOWTO_KEY) === '1'; } catch (e) { /* storage blocked: show the strip */ }
     cvHowtoSet(!howtoSeen);
@@ -2855,10 +2394,6 @@
     if (t.closest('#cv-insp-btn')) { cvSetPanel('side'); return; }
     if (t.closest('[data-cv-panel-close]')) { cvSetPanel('none'); return; }
     if (t.closest('#cv-code-close')) { cvToggleCode(false); return; }
-    if (t.closest('#cv-ai-btn')) { cvToggleAi(); return; }
-    if (t.closest('#cv-ai-close')) { cvToggleAi(false); return; }
-    if (t.closest('#cv-ai-connect')) { cvAiDiscover(true); return; }
-    if (t.closest('#cv-ai-generate')) { cvAiGenerate(); return; }
     const act = t.closest('[data-cv-act]');
     if (act) { cvAct(act.getAttribute('data-cv-act')); return; }
     if (t.closest('[data-cv-bg-add]')) {
@@ -2886,8 +2421,6 @@
   document.addEventListener('change', (e) => {
     if (!document.getElementById('cv-app') || !CV) return;
     const t = e.target; if (!t || !t.getAttribute) return;
-    if (t.id === 'cv-ai-endpoint') { const st = cvAiState(); st.endpoint = t.value.trim() || CV_AI_DEFAULT; cvAiSaveState(); return; }
-    if (t.id === 'cv-ai-model') { const st = cvAiState(); st.model = t.value; cvAiSaveState(); return; }
     if (t.id === 'cv-tpl') { cvFillExamples(); return; }
     const textMain = t.getAttribute('data-cv-text');
     if (textMain !== null) { cvSetMainText(t.value); return; }
@@ -2984,8 +2517,6 @@
     if (e.key === 'Escape') {
       if (cvSel) { e.preventDefault(); cvSelect(null); return; }
       if (cvPanel !== 'none') { e.preventDefault(); cvSetPanel('none'); return; }
-      const ap = document.getElementById('cv-ai-panel');
-      if (ap && !ap.hidden) { e.preventDefault(); cvToggleAi(false); return; }
       const cp = document.getElementById('cv-code-panel');
       if (cp && !cp.hidden) { e.preventDefault(); cvToggleCode(false); }
       return;
@@ -3001,66 +2532,6 @@
     }
   });
 
-  P.byollm = () => `${head('byollm')}
-    <p>The Canvas can generate a page section from a plain-English prompt using an LLM that runs on your own computer. No account, no API key and no cloud: the prompt goes to the local address you set and nowhere else.</p>
-    <h2 class="atlas-type-h3">Quick start with Ollama</h2>
-    <ol class="atlas-list">
-      <li>Install Ollama from <a class="atlas-link" href="https://ollama.com/download">ollama.com/download</a> (macOS, Windows or Linux) or run its install script. On macOS the app starts the server on port 11434.</li>
-      <li>Pull a small model: <code>ollama pull qwen2.5-coder:3b</code> (about 1.9 GB) or <code>ollama pull llama3.2:3b</code> (about 2.0 GB).</li>
-      <li>If the server is not already running, start it with <code>ollama serve</code>.</li>
-      <li>Open the <a class="atlas-link" href="#canvas">Canvas</a>, click <strong>Generate with AI</strong>, click <strong>Find models</strong>, pick the model, describe what to build (for example &ldquo;a sign-in card with email, password and a Sign in button&rdquo;) and click <strong>Generate</strong>.</li>
-    </ol>
-    <p>The answer is added to the page as editable blocks at the end of the page, or inside the layout block you selected. Undo (Ctrl or &#8984; Z) brings the previous page back. With no LLM installed, the panel says how to install one: install Ollama, pull a model, then start <code>ollama serve</code>.</p>
-    <h2 class="atlas-type-h3">The endpoint</h2>
-    ${table(['Address', 'What it talks to'], [
-      '<tr><td><code>http://localhost:11434</code> (default)</td><td>Ollama&rsquo;s native API: models from <code>/api/tags</code>, chat from <code>/api/chat</code>; <code>/v1/chat/completions</code> answers too.</td></tr>',
-      '<tr><td><code>http://localhost:1234/v1</code></td><td>Any OpenAI-compatible local server, such as LM Studio: models from <code>/v1/models</code>, chat from <code>/v1/chat/completions</code>.</td></tr>',
-      '<tr><td><code>http://localhost:8080/v1</code></td><td>A local llama.cpp server, vLLM or another OpenAI-compatible runner.</td></tr>',
-    ])}
-    <p>The endpoint and chosen model are kept in this browser&rsquo;s localStorage (<code>atlas-canvas-ai</code>), so the panel reconnects next time. Only addresses on this computer (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>) are accepted: a remote address is refused before any request is made. If a browser blocks the local request, start Ollama with <code>OLLAMA_ORIGINS=*</code> so the page&rsquo;s origin is allowed.</p>
-    <h2 class="atlas-type-h3">Privacy and offline use</h2>
-    <ul class="atlas-list">
-      <li>The prompt, the Atlas rules, the class list and the component summaries are sent only to the local address above. Nothing is sent to Atlas, to any cloud service or anywhere else.</li>
-      <li>The panel is offline-first: it uses no CDN and no server of its own, so it works when <code>index.html</code> is opened straight from the folder or the kit.</li>
-      <li>The prompt reaches the model exactly as you typed it; do not paste passwords, keys or customer data into it.</li>
-    </ul>
-    <h2 class="atlas-type-h3">The system prompt</h2>
-    <p>Every Generate request sends a strict system prompt built from the design system itself:</p>
-    <ul class="atlas-list">
-      <li>the Atlas rules, the same list as the <a class="atlas-link" href="#rules">Rules</a> page and the import pack;</li>
-      <li>every <code>atlas-*</code> class that exists in the stylesheet, so the model can only choose real names;</li>
-      <li>a one-line summary of every component: what it is, its variants and its sizes;</li>
-      <li>the three asset links in the page skeleton, in order: <code>_core/atlas.css</code>, <code>_custom/custom.css</code>, <code>_core/atlas.js</code>.</li>
-    </ul>
-    <pre class="atlas-code" tabindex="0" role="region" aria-label="System prompt excerpt"><code dir="ltr">You write HTML for Atlas Design, a CSS-first design system. Return only an HTML fragment...
-&lt;link rel="stylesheet" href="_core/atlas.css"&gt;
-&lt;link rel="stylesheet" href="_custom/custom.css"&gt;
-&lt;script src="_core/atlas.js"&gt;&lt;/script&gt;
-Hard rule: every generated component inherits only from Atlas Design...</code></pre>
-    <h2 class="atlas-type-h3">Sanitising the answer</h2>
-    <p>The reply is cleaned before anything reaches the canvas, so a generated component inherits only from Atlas Design:</p>
-    <ul class="atlas-list">
-      <li><code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;noscript&gt;</code> and <code>&lt;template&gt;</code> are stripped;</li>
-      <li>inline <code>style</code> attributes and <code>on*</code> event handlers are removed, and remote <code>http(s)</code> image sources are dropped so the page stays offline;</li>
-      <li>any class that is not <code>atlas-*</code>, or that is an <code>atlas-*</code> name absent from the stylesheet class set, is rejected and removed;</li>
-      <li>only Atlas markup is left; the status line reports how many blocks were added and what was removed.</li>
-    </ul>
-    <h2 class="atlas-type-h3">Model suggestions</h2>
-    ${table(['Model', 'Download', 'Notes'], [
-      '<tr><td><code>qwen2.5-coder:3b</code></td><td>about 1.9 GB</td><td>Trained on code, a good default for HTML that follows the class list; fits an 8 GB machine.</td></tr>',
-      '<tr><td><code>llama3.2:3b</code></td><td>about 2.0 GB</td><td>General purpose and quick, good for short sections.</td></tr>',
-      '<tr><td><code>qwen2.5-coder:1.5b</code></td><td>about 1 GB</td><td>Smallest useful download; weaker at layout.</td></tr>',
-      '<tr><td><code>llama3.2:1b</code></td><td>about 1.3 GB</td><td>Fastest on a slow CPU; simplest pages only.</td></tr>',
-    ])}
-    <p>The model needs room for the system prompt; the panel asks Ollama for a 16,384-token context. A CPU-only machine can take a few minutes; a GPU is much faster. Any OpenAI-compatible local server works too.</p>
-    <h2 class="atlas-type-h3">Troubleshooting</h2>
-    ${table(['What the panel says', 'What to do'], [
-      '<tr><td>No answer at http://localhost:11434</td><td>Start the server with <code>ollama serve</code> (or open the Ollama app), or check the port in the address.</td></tr>',
-      '<tr><td>Connected, but no model is installed yet</td><td>Run <code>ollama pull qwen2.5-coder:3b</code>, then click Find models again.</td></tr>',
-      '<tr><td>This canvas only talks to an LLM on this computer</td><td>Use a localhost or 127.0.0.1 address; remote addresses are refused so nothing leaves the machine.</td></tr>',
-      '<tr><td>The model server answered HTTP 404</td><td>Check the address: <code>http://localhost:11434</code> for Ollama, or the full OpenAI-compatible base such as <code>http://localhost:1234/v1</code>.</td></tr>',
-      '<tr><td>No usable Atlas markup was left after cleaning</td><td>Try a simpler prompt or a larger model; the status line names the classes that were rejected.</td></tr>',
-    ])}`;
 
   P.canvas = () => `${head('canvas')}
     <div class="ds-cv ds-cv-app" id="cv-app" data-panel="none">
@@ -3084,7 +2555,6 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
           <button type="button" class="atlas-button ds-cv-panel-toggle" data-size="sm" data-variant="secondary" id="cv-pal-btn" aria-expanded="false" aria-controls="cv-palette-panel">Blocks</button>
           <button type="button" class="atlas-button ds-cv-panel-toggle" data-size="sm" data-variant="secondary" id="cv-insp-btn" aria-expanded="false" aria-controls="cv-side-panel">Inspector</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-undo" aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last change (Ctrl or &#8984; Z)" disabled>Undo</button>
-          <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-ai-btn" aria-expanded="false" aria-controls="cv-ai-panel" title="Describe a section and a local LLM builds it with Atlas blocks; nothing leaves this computer">Generate with AI</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-preview-btn" aria-pressed="false" title="See the page on the chosen device with no editor controls">Preview</button>
           <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-code-btn" aria-expanded="false" aria-controls="cv-code-panel">Code</button>
         </div>
@@ -3165,37 +2635,6 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
             <div id="cv-inspector"></div>
           </div>
         </aside>
-        <div class="ds-cv-ai" id="cv-ai-panel" hidden role="region" aria-label="Generate with AI">
-          <div class="ds-cv-code-head">
-            <h2 class="atlas-type-h6 ds-cv-code-title">Generate with AI</h2>
-            <button type="button" class="ds-cv-panel-close" id="cv-ai-close" aria-label="Close Generate with AI">&times;</button>
-          </div>
-          <p class="atlas-type-body-sm atlas-color-secondary" id="cv-ai-privacy">Runs on this computer: your prompt goes only to the local address below, never to the internet.</p>
-          <div class="ds-cv-ai-grid">
-            <div class="atlas-field">
-              <label class="atlas-field__label" for="cv-ai-endpoint">Local LLM address</label>
-              <input class="atlas-text-field" data-size="sm" id="cv-ai-endpoint" type="url" inputmode="url" spellcheck="false" autocomplete="off" value="http://localhost:11434">
-              <p class="atlas-field__hint">Ollama uses http://localhost:11434. Any OpenAI-compatible address on this computer works, such as http://localhost:1234/v1.</p>
-            </div>
-            <div class="atlas-field">
-              <label class="atlas-field__label" for="cv-ai-model">Model</label>
-              <div class="ds-cv-ai-row">
-                <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" id="cv-ai-model"></select></span>
-                <button type="button" class="atlas-button" data-size="sm" data-variant="secondary" id="cv-ai-connect">Find models</button>
-              </div>
-            </div>
-          </div>
-          <div class="atlas-field">
-            <label class="atlas-field__label" for="cv-ai-prompt">What should it build?</label>
-            <textarea class="atlas-textarea" id="cv-ai-prompt" rows="4" placeholder="For example: a sign-in card with email, password and a Sign in button"></textarea>
-          </div>
-          <div class="ds-cv-code-bar">
-            <button type="button" class="atlas-button" data-size="sm" data-variant="primary" id="cv-ai-generate">Generate</button>
-            <span class="atlas-type-body-sm atlas-color-secondary">Builds with Atlas Design blocks only, then adds them to the page as editable blocks.</span>
-          </div>
-          <p class="atlas-type-body-sm ds-cv-ai-status" id="cv-ai-status" role="status" aria-live="polite">Click Find models to connect to a local LLM.</p>
-          <p class="atlas-type-body-sm atlas-color-secondary ds-cv-ai-fallback" id="cv-ai-fallback">No local LLM yet? Install Ollama from ollama.com/download, then run <code>ollama pull qwen2.5-coder:3b</code> (or <code>llama3.2:3b</code>) and start it with <code>ollama serve</code>. It listens on http://localhost:11434 and needs no account.</p>
-        </div>
       </div>
     </div>
     <div class="ds-cv-preview" id="cv-preview" hidden role="dialog" aria-modal="true" aria-label="Page preview">
@@ -3216,7 +2655,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
     <div class="ds-cv-menu" id="cv-menu" role="menu" aria-label="Block actions" hidden></div>
     <section class="ds-cv-guide">
       <h2 class="atlas-type-h4">What the canvas does</h2>
-      <p>It builds a page out of Atlas blocks on a device frame and writes the markup back out. Every block on the stage is live Atlas markup rendered by the same stylesheet and script as the rest of this browser; the canvas only wraps it for selection and dragging.</p>
+      <p>It builds a page out of Atlas blocks on a device frame and writes the markup back out. Every block is live Atlas markup from the same stylesheet and script; the canvas only wraps it for selection and dragging.</p>
       <h2 class="atlas-type-h4">Start in three steps</h2>
       <ul class="atlas-list">
         <li>Pick a starter page: Login page, Dashboard, Contact form and Empty page open as large cards at the top of the Blocks panel, so a page takes shape in one click.</li>
@@ -3225,8 +2664,8 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
       </ul>
       <h2 class="atlas-type-h4">Words for beginners</h2>
       <ul class="atlas-list">
-        <li>Each block shows a plain everyday name first with the technical name beside it, and every block carries a one-line hint: in the palette, on hover, and under the block name in the inspector. The technical vocabulary stays where it belongs, in the Code panel and on the component pages.</li>
-        <li>The inspector shows only the common choices first: the text, the variant or tone and the size for a component; the main setting for a layout block. Everything else waits under More options, so gap, columns, padding, surface, align and the button-group editor stay one click away.</li>
+        <li>Each block shows a plain everyday name first with the technical name beside it, and a one-line hint in the palette, on hover and in the inspector. The technical vocabulary stays in the Code panel and on the component pages.</li>
+        <li>The inspector shows the common choices first: text, variant or tone and size for a component; the main setting for a layout block. Everything else sits under More options.</li>
         <li>Right-click a block on the stage or in the outline (or press Shift+F10 or the ContextMenu key) for Move up, Move down, Duplicate and Delete. Alt with Up or Down moves the selected block, Ctrl or &#8984; D duplicates it, Delete removes it and Escape clears the selection (then closes a panel or the code drawer).</li>
         <li>The outline lists the page tree; click a row to select that block, or drag the row to move it. A selected layout block shows what it is for and its controls, with the fuller help in the inspector. The outline keeps a bounded scroll list so long pages stay responsive.</li>
         <li>Double-click any text on the stage (a button, heading, label or paragraph) to edit it in place; Enter saves the text into the block and the export, and Escape cancels. Enter on a selected block starts editing its first text. The inspector Text field edits the same text without reaching for the stage.</li>
@@ -3234,7 +2673,6 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
         <li>Calendar blocks render the Atlas calendar window on the stage: the calendar markup becomes an <code>atlas-calendar</code> element and Atlas.init builds the month grid, never the browser's native date picker.</li>
         <li>The top toolbar keeps the everyday tools: device buttons, the template list and Load template, Undo, Preview and Code, with Blocks and Inspector toggles at narrow widths. The Advanced bar below it holds the zoom controls (the &minus; and + buttons, the percentage to reset to 100%, and Fit width), Grid lines, Clear and the block count. Ctrl or &#8984; with + or &minus; zooms, and Ctrl or &#8984; 0 fits to width; dragging still lands on the right block at every zoom level.</li>
         <li>Preview hides the editor chrome and shows the page as a visitor sees it on the chosen device, scaled to fit the window; Back to editor or Escape returns to the editor.</li>
-        <li>Generate with AI (in the toolbar) opens a prompt panel for a model running on your own computer (Ollama or any OpenAI-compatible server). Connect, pick a model and describe a section; the reply is checked against the stylesheet class set and added as editable blocks, and nothing leaves the machine. See <a href="#byollm">Bring your own LLM</a>.</li>
         <li>On the first visit a short How to build a page strip shows the three steps; Got it dismisses it for this browser.</li>
         <li>At wide widths the palette, stage and inspector sit in three columns, each scrolling on its own. Below 1200px the palette and inspector open from the Blocks and Inspector buttons, and on phones they open as sheets over the stage.</li>
         <li>Undo (the toolbar button or Ctrl or &#8984; Z) restores the last change; Clear can be undone too, and the toolbar reads &ldquo;Saved in this browser&rdquo; as you edit. Load template puts any of the ${S.filter((s) => s.type === 'template').length} templates on the canvas as editable blocks; the second list picks which of its examples. Clear resets the page to one empty Stack.</li>
@@ -3316,7 +2754,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
     const pg = PAGES.find((x) => x.id === id);
     if (!pg || !pg.examples || !pg.examples.length) { if (window.Atlas && Atlas.init) Atlas.init($main); return; }
     // Only a foundation page follows its examples with its own token (or class) table.
-    const tokens = FOUND.some(([fid]) => fid === id) ? `<h2 class="atlas-type-h3">${id === 'utilities' ? 'Classes' : 'Tokens'}</h2>` : '';
+    const tokens = FOUND.some(([fid]) => fid === id) ? '<h2 class="atlas-type-h3">Tokens</h2>' : '';
     ($main.querySelector('.ds-page-head') || $main.querySelector('.ds-lead')).insertAdjacentHTML('afterend', `<h2 class="atlas-type-h3">Examples</h2>${exHtml(pg.examples)}${tokens}`);
     fillEx(pg.examples);
   };
@@ -3365,6 +2803,7 @@ Hard rule: every generated component inherits only from Atlas Design...</code></
   function route() {
     runProgress();
     let h = decodeURIComponent(location.hash.slice(1)) || 'overview';
+    if (h === 'start') { h = 'overview'; try { history.replaceState(null, '', '#overview'); } catch (e) {} }
     if (h === 'ds-main') h = 'overview';
     document.documentElement.classList.toggle('ds-canvas-on', h === 'canvas');
     let comp = null, shown = 'overview', navHref = '#overview', pageTitle = 'Overview';

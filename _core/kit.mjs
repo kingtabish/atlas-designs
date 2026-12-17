@@ -88,13 +88,93 @@ const index = `<!doctype html>
 </head>
 <body>
 <h1>Atlas Design, v${version}</h1>
-<p>The portable kit: the stylesheet, the script, the specs and the tokens, with every component rendered in <a href="components.html">components.html</a> in numbered order. Open it directly, no server needed.</p>
+<p>Start with <a href="README.md">README.md</a>: what each file is, the asset links, the class rules, tokens and quick examples. The portable kit carries the stylesheet, the script, the specs and the tokens, with every component rendered in <a href="components.html">components.html</a> in numbered order. Open it directly, no server needed.</p>
 <p>For an AI agent: <code>llms.txt</code> is a short index of the system and <code>llms-full.txt</code> carries the documentation in full. <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></p>
 <h2>${flat.length} components</h2>
 <ol>${flat.map(({ n, p }) => `<li><a href="components.html#c${n}">${p.name}</a></li>`).join('')}</ol>
 </body>
 </html>
 `;
+
+const readme = `# Atlas Design ${version}: components kit
+
+The offline copy of Atlas Design: the stylesheet, the script, the data and the tokens, with every component rendered. Open it directly; no server, no build step, no network.
+
+## Open the kit
+
+- \`index.html\`: the index of all ${flat.length} components in numbered order. Double-click it.
+- \`components.html\`: every component rendered live in that order from the shipping \`_core/atlas.css\` and \`_core/atlas.js\`.
+
+## What is inside
+
+- \`index.html\`: the kit index.
+- \`components.html\`: all ${flat.length} components rendered with their first example, numbered and linked as \`#c1\` to \`#c${flat.length}\`.
+- \`_core/atlas.css\`: the whole stylesheet: tokens for light, dark, density and motion, base HTML styles, layout primitives and every component.
+- \`_core/atlas.js\`: the only script; enhances components that need behaviour and sets \`window.Atlas\` (\`Atlas.version\`, \`Atlas.prefs\`, \`Atlas.init()\`, \`Atlas.toast\`, \`Atlas.openDialog\` and the rest of the JavaScript API in \`llms-full.txt\`).
+- \`_core/atlas.data.js\`: the component specs, examples and guides as JSON in \`window.ATLAS_DATA\`; \`index.html\` and \`components.html\` read it. A page you build with Atlas does not load it.
+- \`_core/primitives.json\` and \`_core/semantics.json\`: the tokens in W3C Design Tokens (DTCG) format, for Figma variables or other tools. Semantics hold the roles a page uses; primitives hold the raw palette and scales they point at. Other modes (dark, compact, spacious, reduced motion) sit in \`$extensions.atlas.modes\`.
+- \`llms.txt\`: a short index of the documentation for an AI assistant.
+- \`llms-full.txt\`: the full documentation in one file: rules, tokens, every component and template, accessibility, the AI contract, the local LLM panel and branding.
+- \`_core/assets/fonts/\`: ABeeZee weight 400 with its SIL Open Font License.
+
+## Use Atlas on a page
+
+Copy \`_core\` beside your page (or link these files where they are), then load the assets in this order in \`<head>\`:
+
+\`\`\`html
+<link rel="stylesheet" href="_core/atlas.css">
+<link rel="stylesheet" href="_custom/custom.css">
+<script src="_core/atlas.js"></script>
+\`\`\`
+
+\`atlas.js\` goes in the head without \`defer\`, so a saved theme, density or brand applies before first paint. \`_custom/custom.css\` is your project's override file, loaded after Atlas so it wins; this kit does not include it. Create it for project CSS, or leave that line out when you have none.
+
+Set the modes on \`<html>\`: \`data-theme\` (\`light\`, \`dark\` or \`auto\`), \`data-density\` (\`compact\`, \`comfortable\` or \`spacious\`), and \`data-brand\` when you add a brand. Any container can override theme or density for its own subtree.
+
+A minimal page:
+
+\`\`\`html
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page title</title>
+  <link rel="stylesheet" href="_core/atlas.css">
+  <link rel="stylesheet" href="_custom/custom.css">
+  <script src="_core/atlas.js"></script>
+</head>
+<body>
+  <a class="atlas-skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1" class="atlas-container atlas-stack" data-gap="4">
+    <h1 class="atlas-type-h2">Page title</h1>
+    <p class="atlas-type-body">Body text.</p>
+    <div class="atlas-cluster" data-gap="2">
+      <button type="button" class="atlas-button" data-variant="primary">Continue</button>
+      <button type="button" class="atlas-button" data-variant="secondary">Cancel</button>
+    </div>
+  </main>
+</body>
+</html>
+\`\`\`
+
+## The rules
+
+- Use only Atlas classes, \`data-*\` attributes and \`--atlas-*\` tokens that exist in \`_core/atlas.css\`. Never invent a class or add another framework (Tailwind, Bootstrap, or any other CSS or UI library).
+- Variants and sizes are \`data-*\` attributes (\`data-variant\`, \`data-size\`, \`data-tone\`). State is ARIA or native: \`aria-pressed\`, \`aria-expanded\`, \`aria-invalid="true"\`, \`disabled\`.
+- Copy a component's canonical markup from \`components.html\` or \`llms-full.txt\` and change only text, values, ids and links.
+- Style with semantic tokens only; never hard-code a colour, space, radius, shadow or font, and never add an inline \`style\` or \`!important\`.
+- Project CSS belongs in \`_custom/custom.css\` inside \`@layer atlas.overrides\`, using semantic tokens only, and never restyles a component class.
+- Every page has one \`h1\`, \`header\`, \`main\` and \`footer\` landmarks, a skip link, a label on every field, and headings in order.
+
+The full rules, and the checks to run before returning markup, are in \`llms-full.txt\`.
+
+## Tokens
+
+\`_core/atlas.css\` carries every token as a CSS variable (\`--atlas-...\`). For a page or custom CSS, use the semantic tokens in \`_core/semantics.json\` (colour, space, radius, type, motion and the rest); \`_core/primitives.json\` holds the raw palette and scales they point to and is reference only. Both files are W3C Design Tokens (DTCG) JSON: \`$value\`, \`$type\`, \`$description\`, and \`$extensions.atlas.cssVar\` naming the CSS variable.
+
+## Going further
+
+\`llms-full.txt\` is the full documentation in one file and \`llms.txt\` is the short index that links to it, to the documents and to the live site.`;
 
 function walk(dir) {
   const out = [];
@@ -108,6 +188,7 @@ function walk(dir) {
 const fontFiles = walk(path.join(core, 'assets', 'fonts')).sort().map((f) => [f, fs.readFileSync(path.join(root, f))]);
 
 const files = [
+  ['README.md', readme],
   ['index.html', index],
   ['components.html', gallery],
   ['_core/atlas.css', fs.readFileSync(path.join(core, 'atlas.css'), 'utf8')],
@@ -125,6 +206,11 @@ const files = [
 {
   const problems = [];
   const map = new Map(files.map(([n, c]) => [n, c]));
+  if (!map.has('README.md')) problems.push('README.md is missing from the kit');
+  else {
+    const rd = String(map.get('README.md'));
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+  }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');
   for (const [name, content] of files) {
