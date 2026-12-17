@@ -82,7 +82,13 @@ for (const engine of engines) {
   const browser = await playwright[engine].launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  // Firefox headless skips the optional cross-document view transition on reload and logs it as a console error
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const text = m.text();
+    if (engine === 'firefox' && /Skipped ViewTransition due to document being hidden/.test(text)) return;
+    errors.push('console: ' + text);
+  });
   page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.message) || e)));
   const markup = () => page.evaluate(() => document.getElementById('cv-code').textContent);
 
@@ -164,13 +170,13 @@ for (const engine of engines) {
   await page.click('#cv-palette [data-pal="spec:page-header"]');
   await sleep(80);
   await page.evaluate(() => { const s = document.getElementById('cv-stage'); s.scrollTop = 0; s.scrollLeft = 0; });
-  const titleEl = page.locator('#cv-blocks .atlas-page-header__title');
-  await titleEl.scrollIntoViewIfNeeded();
+  const hdrRow = page.locator('#cv-tree [data-cv-tree]', { hasText: 'Page header' }).first();
+  await hdrRow.scrollIntoViewIfNeeded();
   const saveBtn = page.locator('#cv-blocks button.atlas-button', { hasText: 'Save changes' });
   await saveBtn.scrollIntoViewIfNeeded();
   await page.evaluate(() => { const vp = document.querySelector('.ds-cv-vp'); vp.scrollLeft = 0; vp.scrollTop = 0; const s = document.getElementById('cv-stage'); s.scrollTop = 0; s.scrollLeft = 0; });
   const bb = await saveBtn.boundingBox();
-  const ind2 = await dragPoint(page, titleEl, bb.x + bb.width / 2, bb.y + 4, true);
+  const ind2 = await dragPoint(page, hdrRow, bb.x + bb.width / 2, bb.y + 4, true);
   check(ind2, 'no drop indicator shown while reordering', fails);
   m = await markup();
   const orderRows = await page.evaluate(() => [...document.querySelectorAll('#cv-tree .ds-cv-tname')].map((x) => x.textContent));
@@ -234,10 +240,10 @@ for (const engine of engines) {
   await sleep(60);
   check(await page.evaluate(() => document.querySelectorAll('#cv-tree .is-sel').length === 0), 'Escape did not clear the selection', fails);
   // plus the inspector actions: duplicate then Move up
-  await page.click('#cv-tree [data-cv-tree] >> nth=0');
+  await page.click('#cv-tree [data-cv-tree] >> nth=0', { button: 'right' });
   await sleep(60);
   const rowsBeforeDup = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
-  await page.click('#cv-inspector [data-cv-act="dup"]');
+  await page.click('#cv-menu [data-cv-menu="dup"]');
   await sleep(80);
   const rowsAfterDup = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
   check(rowsAfterDup === rowsBeforeDup + 2, `duplicate added ${rowsAfterDup - rowsBeforeDup} rows, expected 2 (the stack and its child)`, fails);
@@ -262,12 +268,12 @@ for (const engine of engines) {
   m = await markup();
   check(m.includes('Check the transfer'), 'template example 1 was not seeded', fails);
 
-  // delete one block of the seeded template via the outline and the inspector button
+  // delete one block of the seeded template via the outline context menu
   const tplRows2 = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
   const lastRow = page.locator('#cv-tree [data-cv-tree]').last();
-  await lastRow.click();
+  await lastRow.click({ button: 'right' });
   await sleep(60);
-  await page.click('#cv-inspector [data-cv-act="del"]');
+  await page.click('#cv-menu [data-cv-menu="del"]');
   await sleep(100);
   const tplRows3 = await page.evaluate(() => document.querySelectorAll('#cv-tree [data-cv-tree]').length);
   check(tplRows3 < tplRows2, 'inspector delete did not remove a block', fails);
