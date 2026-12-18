@@ -3,9 +3,9 @@
 // ==========================================================================
 (function () {
   var d = document.documentElement, p = {};
-  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
-  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'] };
-  var def = { theme: 'light', brand: 'default', density: 'comfortable' };
+  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
+  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'], font: ['abeezee', 'inter'] };
+  var def = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
   function ok(k, v) {
     if (k === 'brand') return typeof v === 'string' && /^[a-z0-9-]+$/i.test(v);
     return opt[k].indexOf(v) > -1;

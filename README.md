@@ -4,7 +4,7 @@ A general, industry-agnostic design system: one stylesheet (`_core/atlas.css`), 
 
 ## Docs browser
 
-`index.html` has one sticky top bar: the brand and version, a Menu button, the Canvas link and the theme, density and brand pickers. The Menu button opens a click-open mega panel holding Guides, every foundation and all 116 components grouped by Forms, Overlays and Data display, with a search box that filters everything; Escape or a click outside closes it and returns focus to the button, and on small screens it is a full-height sheet. There is no left sidebar: every page runs full width.
+`index.html` has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand and version, six visible links (Overview, Canvas, Foundations, Components, Motion gallery and Accessibility, with the current section marked), an inline search across every page, foundation and component, and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. Search works from the keyboard: `/` focuses it, arrow keys move through the results, Enter opens the first match and Escape closes the list. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome between ABeeZee (the default on the site) and Inter, stored with the other preferences in `atlas:prefs` and applied before paint as `data-font` on `<html>`; the override covers the docs chrome only, the exported token default stays Inter, and Canvas and prepared pages keep it. There is no left sidebar: every page runs full width.
 
 ## Machine-readable surface
 
@@ -53,7 +53,7 @@ The build also generates the platform token exports, the 464 native component co
 
 ## Modes
 
-Set on `<html>` (or any container subtree): `data-theme` (`light`, `dark`, `auto`), `data-contrast` (`high`; `standard` pins standard against the OS `prefers-contrast: more` setting, which otherwise enables high automatically), `data-density` (`compact`, `comfortable`, `spacious`) and `data-brand`. Motion follows the OS `prefers-reduced-motion`.
+Set on `<html>` (or any container subtree): `data-theme` (`light`, `dark`, `auto`), `data-contrast` (`high`; `standard` pins standard against the OS `prefers-contrast: more` setting, which otherwise enables high automatically), `data-density` (`compact`, `comfortable`, `spacious`) and `data-brand`. Motion follows the OS `prefers-reduced-motion`. `data-font` (`abeezee`, `inter`) lets a host page such as the docs chrome switch its body and UI typography role families; product pages default to `inter`, the exported token default.
 
 ## Telemetry
 

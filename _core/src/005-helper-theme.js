@@ -1,7 +1,7 @@
 // ==========================================================================
 // Helper: theme
 // ==========================================================================
-// Preferences: theme, brand and density. Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
+// Preferences: theme, brand, density and font (the site-chrome font family; the token default stays Inter). Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
 
 const KEY = 'atlas:prefs';
 const root = () => document.documentElement;
@@ -9,10 +9,11 @@ const root = () => document.documentElement;
 const options = {
   theme: ['light', 'dark', 'auto'],
   density: ['compact', 'comfortable', 'spacious'],
+  font: ['abeezee', 'inter'],
 };
 
-const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
-const fallback = { theme: 'light', brand: 'default', density: 'comfortable' };
+const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
+const fallback = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
 
 // Storage: one key, localStorage inside try/catch, with an in-memory copy when storage is blocked.
 let memory = {};
@@ -73,7 +74,7 @@ function reset() {
   try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   memory = {};
   const el = root();
-  for (const k of ['theme', 'brand', 'density']) el.removeAttribute(attr[k]);
+  for (const k of ['theme', 'brand', 'density', 'font']) el.removeAttribute(attr[k]);
   emit(document, 'prefschange', { changed: {}, prefs: get(), reset: true });
   syncControls();
 }

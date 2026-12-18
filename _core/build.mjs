@@ -1778,6 +1778,8 @@ function checkMachineContract(out) {
     if (!mv || mv[1] !== version) fail(`index.html: <meta name="atlas-version"> is ${mv ? mv[1] : 'missing'}, expected ${version}.`);
     if (!/getElementById\('ds-route-ld'\)/.test(html)) fail('index.html: the dynamic BreadcrumbList script (ds-route-ld) is missing.');
     if (!/<footer\b/.test(html)) fail('index.html: the footer landmark is missing.');
+    if (!/data-font="abeezee"/.test(html)) fail('index.html: the default docs chrome font (data-font="abeezee") is missing.');
+    for (const id of ['overview', 'canvas', 'foundations', 'components', 'motion-gallery', 'accessibility']) if (!html.includes(`class="ds-nav-link" href="#${id}"`)) fail(`index.html: the header link #${id} is missing.`);
     if (!/name="description"/.test(html)) fail('index.html: the meta description is missing.');
     let timesChecked = 0;
     const checkMachine = (where, text) => {
@@ -1795,9 +1797,10 @@ function checkMachineContract(out) {
     for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot']) if (out['robots.txt'] && !out['robots.txt'].includes(`User-agent: ${bot}\nAllow: /`)) fail(`robots.txt: ${bot} is not allowed.`);
     if (out['sitemap.xml']) {
       const locs = [...out['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length;
+      const expectedCount = 1 + G.pages.guides.length - 1 + G.pages.foundations.length + specs.length + 2;
       if (locs.length !== expectedCount) fail(`sitemap.xml lists ${locs.length} routes, expected ${expectedCount}.`);
       for (const s of specs) if (!locs.includes(`${SITE_URL}/#c/${s.name}`)) fail(`sitemap.xml is missing #c/${s.name}.`);
+      for (const id of ['foundations', 'components']) if (!locs.includes(`${SITE_URL}/#${id}`)) fail(`sitemap.xml is missing #${id}.`);
       if (!out['sitemap.xml'].startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail('sitemap.xml: XML declaration missing.');
     }
     if (out['llms.txt']) {
@@ -1931,7 +1934,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 See every component live in [index.html](${L.index}) (double-click it).
 
-The docs browser has one top bar: the Menu button opens a click-open mega panel with search across Guides, every foundation and every component grouped by Forms, Overlays and Data display, closing on Escape or a click outside and returning focus to its button; a full-height sheet on small screens. Every page runs full width.`;
+The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, six visible links (Overview, Canvas, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (\`/\` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through \`data-font\` on \`<html>\`; the exported token default stays Inter for product code and Canvas previews keep it.`;
 
 
 
@@ -2024,7 +2027,7 @@ ${G.foundationNote}` : ''}` : ''; };
 
 ### Typography strategy
 
-Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with \`font-synthesis-weight: none\` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; \`strong\`, \`b\`, \`th\` and \`legend\` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles.
+Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with \`font-synthesis-weight: none\` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; \`strong\`, \`b\`, \`th\` and \`legend\` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles. The docs browser's Font switch changes its own body and UI role families between ABeeZee and Inter through \`data-font\` on \`<html>\`; the exported token default for body and UI stays Inter.
 
 ### Type styles
 
@@ -2671,7 +2674,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
     ].join('\n');
     const route = (u) => `  <url><loc>${xml(u)}</loc><lastmod>${latest.date}</lastmod></url>`;
-    const urls = [SITE + '/', ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
+    const urls = [SITE + '/', ...['foundations', 'components'].map((id) => `${SITE}/#${id}`), ...G.pages.guides.filter((p) => p.id !== 'overview').map((p) => `${SITE}/#${p.id}`), ...G.pages.foundations.map((p) => `${SITE}/#${p.id}`), ...specs.map((s) => `${SITE}/#c/${s.name}`)];
     out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route).join('\n')}\n</urlset>\n`;
   }
 

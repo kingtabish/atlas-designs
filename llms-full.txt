@@ -1,6 +1,6 @@
-# Atlas Design 1.61.0, full documentation
+# Atlas Design 1.62.0, full documentation
 
-# Atlas Design 1.61.0: Overview
+# Atlas Design 1.62.0: Overview
 
 What Atlas is and how it is built.
 
@@ -34,7 +34,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 See every component live in [index.html](../../index.html) (double-click it).
 
-The docs browser has one top bar: the Menu button opens a click-open mega panel with search across Guides, every foundation and every component grouped by Forms, Overlays and Data display, closing on Escape or a click outside and returning focus to its button; a full-height sheet on small screens. Every page runs full width.
+The docs browser has a header blended into the page canvas: no sticky bar, no separate surface colour, no border or shadow band. The brand, six visible links (Overview, Canvas, Foundations, Components, Motion gallery, Accessibility, with the current section marked), an inline search whose results list works from the keyboard (`/` focuses it, arrow keys move, Enter opens the first match, Escape closes) and the theme, density, brand and Font pickers sit up front; at narrow widths the same links wrap in place. New Foundations and Components index pages list every foundation and every component by group. The Font picker switches the docs chrome's body and UI family between ABeeZee (default on this site) and Inter through `data-font` on `<html>`; the exported token default stays Inter for product code and Canvas previews keep it.
 
 ## Machine interface, agent patterns and telemetry
 
@@ -112,10 +112,10 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.61.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.62.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
-| `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
+| `prefs` | `Atlas.prefs.set({ theme, brand, density, font })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
 | `brand` | `Atlas.brand.set(name)` | Shortcut for `data-brand`. Brand names come from `_canvas/brands.json`. |
 | `density` | `Atlas.density.set('compact' \| 'comfortable' \| 'spacious')` | Shortcut for `data-density`. |
@@ -173,7 +173,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.61.0: Components
+# Atlas Design 1.62.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -4053,7 +4053,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.61.0: Tokens
+# Atlas Design 1.62.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -4377,7 +4377,7 @@ The fonts are self-hosted in `_core/assets/fonts/` under the SIL Open Font Licen
 
 ### Typography strategy
 
-Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with `font-synthesis-weight: none` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; `strong`, `b`, `th` and `legend` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles.
+Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with `font-synthesis-weight: none` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; `strong`, `b`, `th` and `legend` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles. The docs browser's Font switch changes its own body and UI role families between ABeeZee and Inter through `data-font` on `<html>`; the exported token default for body and UI stays Inter.
 
 ### Type styles
 
@@ -6601,7 +6601,7 @@ Computed by the build across the stylesheet, atlas.js, index.html, the example d
 
 ---
 
-# Atlas Design 1.61.0: Accessibility
+# Atlas Design 1.62.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6920,7 +6920,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.61.0: Governance
+# Atlas Design 1.62.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -6928,7 +6928,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.61.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.62.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -6996,7 +6996,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.61.0: Platforms
+# Atlas Design 1.62.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -7004,7 +7004,7 @@ The platform matrix, the generated token exports and the native contracts and pr
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.61.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.62.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

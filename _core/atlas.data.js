@@ -10293,7 +10293,7 @@ window.ATLAS_DATA = {
    },
    {
     "name": "prefs",
-    "use": "Atlas.prefs.set({ theme, brand, density })",
+    "use": "Atlas.prefs.set({ theme, brand, density, font })",
     "text": "The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`."
    },
    {
@@ -36082,6 +36082,11 @@ window.ATLAS_DATA = {
    "version": "1.61.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.61.0: enforced token architecture, primitive taxonomy, semantic layer completion and colour audit. The build now enforces the three-tier architecture: primitive tokens live in the --atlas-p-* namespace and any direct primitive reference outside the Tokens section and component-token aliases fails the build; the allowlist is empty and the count is 0, down from 2,419 direct references counted in the 1.60.0 audit. Primitive taxonomy split dimension.icon.*, dimension.target.*, dimension.container.*, breakpoint.*, offset.* and measure.* out of the overloaded size.* scale; color.error.* became the deprecated alias of color.danger.* and the old z.* steps became deprecated aliases of the renumbered scale. Semantic layers for motion, state, shadows and stacking (layer.base through layer.tooltip) were completed, the 6-series dataviz palette rebuilt on dedicated primitive palettes with syntax and scrim palettes, and every token carries stable, experimental or deprecated status (318 primitives: 2 experimental, 31 deprecated; 395 semantic including 10 feedback cues: 6 experimental, 5 deprecated). Expanded contrast coverage matrix added to the build: 260 generated pairs across 8 categories (core, icons, status, interactive, disabled, inverse/nav, focus, dataviz) checked in light, dark, high and high-dark for the default brand and a sample brand override, 2,080 checks in all, on top of the 452 documented pair checks. Lowest text/UI ratios: light 4.69:1 / 3.35:1, dark 4.94:1 / 3.23:1, high 7.12:1 / 3.56:1, high-dark 7.27:1 / 3.91:1. Dataviz separation in OKLab under normal, protan and deutan simulation (Machado) has a measured minimum of 0.126 against the 0.08 target. Fixed along the way: added color.border.focus-on-nav and moved navbar, bottom navigation and lightbox focus rings to it, added high-contrast nav surfaces and text, accent fill, dark highlight wash and dark high-polarity danger action fills (74 high-contrast overrides). primitive-audit.md and semantic-audit.md rewritten to 1.61.0 with the taxonomy and status vocabulary, tokens.md carries a deprecated aliases table, README and GOVERNANCE updated, 441 component tokens, 116 contracts and 118 specifications. 086-entry.js bumps to 1.61.0."
+  },
+  {
+   "version": "1.62.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.62.0: ABeeZee site font with a font switch and a blended upfront header. The docs browser returns to ABeeZee for its own body and UI text: a Font picker in the site chrome offers ABeeZee and Inter, stored with the other preferences in atlas:prefs and applied before paint through data-font on <html>; the override covers the docs chrome only and exports leave the token default at Inter, which Canvas, prepared pages and the typography and primitive examples keep. The sticky, separately coloured top bar is replaced by a header that sits on the page canvas with no surface fill, border or shadow: Overview, Canvas, Foundations, Components, Motion gallery and Accessibility are visible links with an aria-current page mark, the search is inline with a keyboard-friendly results list, and the theme, density, brand and Font pickers sit alongside it; at narrow widths the same links wrap in place instead of a menu or drawer. New Foundations and Components index pages list every foundation and component by group. The click-open mega menu, its scrim, focus trap and styles are removed. Docs, README and llms updated, visual baselines refreshed, 086-entry.js bumps to 1.62.0."
   }
  ],
  "colorPalettes": {

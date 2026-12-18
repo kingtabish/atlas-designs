@@ -29,8 +29,8 @@ const verbose = process.argv.includes('--verbose');
 
 const specNames = new Set(D.specs.map((s) => s.name));
 const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview' && id !== 'canvas');
-const routes = ['overview', 'canvas', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
-const hashFor = (r) => (r === 'overview' || r === 'canvas' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
+const routes = ['overview', 'canvas', 'foundations', 'components', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
+const hashFor = (r) => (r === 'overview' || r === 'canvas' || r === 'foundations' || r === 'components' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -111,13 +111,13 @@ for (const route of list) {
   tally(route, await runAxe());
 }
 
-// 1.52.0: the top-bar mega menu is hidden until the Menu button opens it, so run the same rules on it open.
+// 1.62.0: the inline search results open while typing, so run the same rules on them open.
 if (!only || only === 'overview') {
   await page.goto(`${base}#overview`, { waitUntil: 'load' });
   await page.waitForTimeout(150);
-  await page.click('#ds-menu-toggle');
+  await page.fill('#ds-filter', 'calendar');
   await page.waitForTimeout(150);
-  tally('menu (open)', await runAxe());
+  tally('search (open)', await runAxe());
   await page.keyboard.press('Escape');
 }
 

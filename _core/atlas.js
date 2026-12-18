@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.61.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.62.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -105,9 +105,9 @@
 // ==========================================================================
 (function () {
   var d = document.documentElement, p = {};
-  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
-  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'] };
-  var def = { theme: 'light', brand: 'default', density: 'comfortable' };
+  var attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
+  var opt = { theme: ['light', 'dark', 'auto'], density: ['compact', 'comfortable', 'spacious'], font: ['abeezee', 'inter'] };
+  var def = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
   function ok(k, v) {
     if (k === 'brand') return typeof v === 'string' && /^[a-z0-9-]+$/i.test(v);
     return opt[k].indexOf(v) > -1;
@@ -180,7 +180,7 @@ function announce(message, { politeness = 'polite' } = {}) {
 // ==========================================================================
 // Helper: theme
 // ==========================================================================
-// Preferences: theme, brand and density. Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
+// Preferences: theme, brand, density and font (the site-chrome font family; the token default stays Inter). Motion follows the operating system setting. Persisted per browser, applied as attributes on <html>.
 
 const KEY = 'atlas:prefs';
 const root = () => document.documentElement;
@@ -188,10 +188,11 @@ const root = () => document.documentElement;
 const options = {
   theme: ['light', 'dark', 'auto'],
   density: ['compact', 'comfortable', 'spacious'],
+  font: ['abeezee', 'inter'],
 };
 
-const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density' };
-const fallback = { theme: 'light', brand: 'default', density: 'comfortable' };
+const attr = { theme: 'data-theme', brand: 'data-brand', density: 'data-density', font: 'data-font' };
+const fallback = { theme: 'light', brand: 'default', density: 'comfortable', font: 'inter' };
 
 // Storage: one key, localStorage inside try/catch, with an in-memory copy when storage is blocked.
 let memory = {};
@@ -252,7 +253,7 @@ function reset() {
   try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   memory = {};
   const el = root();
-  for (const k of ['theme', 'brand', 'density']) el.removeAttribute(attr[k]);
+  for (const k of ['theme', 'brand', 'density', 'font']) el.removeAttribute(attr[k]);
   emit(document, 'prefschange', { changed: {}, prefs: get(), reset: true });
   syncControls();
 }
@@ -10540,7 +10541,7 @@ function initMotion(root = document) {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.61.0';
+const version = '1.62.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
