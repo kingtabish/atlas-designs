@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skeleton",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Placeholder blocks that hold layout while content loads. Container is aria-busy; blocks are hidden from AT; no shimmer under reduced motion.",
   "root": {
@@ -84,6 +84,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-skeleton-block-bg",
+    "--atlas-component-skeleton-block-bg-skeleton-shimmer",
+    "--atlas-component-skeleton-root-gap"
+  ],
   "ai": {
     "usageHints": [
       "Blocks are aria-hidden spans"

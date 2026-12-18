@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.48.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.49.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -999,6 +999,312 @@
     --atlas-component-field-error-text: var(--atlas-color-status-danger-text);
     --atlas-component-field-error-bg: var(--atlas-color-status-danger-solid-bg);
     --atlas-component-field-error-on: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-show-more-excerpt-text: var(--atlas-color-text-primary);
+    --atlas-component-show-more-label-text: var(--atlas-color-text-link);
+    --atlas-component-show-more-label-text-plain: var(--atlas-color-text-secondary);
+    --atlas-component-load-more-status-text: var(--atlas-color-text-secondary);
+    --atlas-component-load-more-status-text-loading: var(--atlas-color-text-primary);
+    --atlas-component-load-more-root-gap: var(--atlas-density-space-2);
+    --atlas-component-datetime-label-text: var(--atlas-color-text-primary);
+    --atlas-component-datetime-zone-text: var(--atlas-color-text-secondary);
+    --atlas-component-datetime-root-gap: var(--atlas-density-space-1);
+    --atlas-component-count-root-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-count-root-text: var(--atlas-color-status-danger-solid-text);
+    --atlas-component-count-root-bg-neutral: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-footer-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-footer-root-border: var(--atlas-color-border-subtle);
+    --atlas-component-footer-links-text: var(--atlas-color-text-link);
+    --atlas-component-coachmark-root-bg: var(--atlas-color-bg-inverse);
+    --atlas-component-coachmark-root-text: var(--atlas-color-text-inverse);
+    --atlas-component-coachmark-root-elevation: var(--atlas-elevation-3);
+    --atlas-component-captcha-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-captcha-root-border: var(--atlas-color-border-default);
+    --atlas-component-captcha-challenge-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-affix-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-affix-root-border: var(--atlas-color-border-input);
+    --atlas-component-affix-item-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-button-group-root-gap: var(--atlas-density-gap-control);
+    --atlas-component-calendar-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-calendar-root-text: var(--atlas-color-text-primary);
+    --atlas-component-calendar-root-border: var(--atlas-color-border-default);
+    --atlas-component-color-picker-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-color-picker-root-text: var(--atlas-color-text-primary);
+    --atlas-component-color-picker-root-border: var(--atlas-color-border-default);
+    --atlas-component-combobox-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-combobox-chip-bg: var(--atlas-color-bg-selected);
+    --atlas-component-combobox-listbox-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-copy-button-root-bg: var(--atlas-color-status-success-bg);
+    --atlas-component-copy-button-root-bg-error: var(--atlas-color-status-danger-bg);
+    --atlas-component-copy-button-root-text: var(--atlas-color-status-success-text);
+    --atlas-component-date-picker-control-bg: var(--atlas-color-bg-surface);
+    --atlas-component-date-picker-control-text: var(--atlas-color-text-primary);
+    --atlas-component-date-picker-popup-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-date-range-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-date-range-root-text: var(--atlas-color-text-primary);
+    --atlas-component-date-range-root-border: var(--atlas-color-border-default);
+    --atlas-component-error-summary-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-error-summary-root-text: var(--atlas-color-text-primary);
+    --atlas-component-error-summary-root-border: var(--atlas-color-action-danger-bg);
+    --atlas-component-fab-root-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-fab-root-text: var(--atlas-color-action-primary-text);
+    --atlas-component-fab-root-bg-hover: var(--atlas-color-action-primary-bg-hover);
+    --atlas-component-file-upload-zone-bg: var(--atlas-color-bg-surface);
+    --atlas-component-file-upload-zone-text: var(--atlas-color-text-primary);
+    --atlas-component-file-upload-instructions-text: var(--atlas-color-text-secondary);
+    --atlas-component-filter-bar-add-bg: var(--atlas-color-action-secondary-bg);
+    --atlas-component-filter-bar-add-text: var(--atlas-color-action-secondary-text);
+    --atlas-component-filter-bar-empty-text: var(--atlas-color-text-secondary);
+    --atlas-component-icon-button-root-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-icon-button-root-bg-hover: var(--atlas-color-action-ghost-bg-hover);
+    --atlas-component-icon-button-root-bg-active: var(--atlas-color-action-ghost-bg-active);
+    --atlas-component-inline-edit-root-text: var(--atlas-color-text-primary);
+    --atlas-component-inline-edit-input-bg: var(--atlas-color-bg-surface);
+    --atlas-component-inline-edit-label-text: var(--atlas-color-text-secondary);
+    --atlas-component-listbox-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-listbox-root-text: var(--atlas-color-text-primary);
+    --atlas-component-listbox-root-border: var(--atlas-color-border-input);
+    --atlas-component-number-field-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-number-field-root-border: var(--atlas-color-border-input);
+    --atlas-component-number-field-input-text: var(--atlas-color-text-primary);
+    --atlas-component-password-field-input-bg: var(--atlas-color-bg-surface);
+    --atlas-component-password-field-input-text: var(--atlas-color-text-primary);
+    --atlas-component-password-field-toggle-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-pin-input-cell-bg: var(--atlas-color-bg-surface);
+    --atlas-component-pin-input-cell-border: var(--atlas-color-border-input);
+    --atlas-component-pin-input-input-text: var(--atlas-color-text-primary);
+    --atlas-component-passkey-button-status-text: var(--atlas-color-text-secondary);
+    --atlas-component-passkey-button-status-text-pending: var(--atlas-color-text-primary);
+    --atlas-component-passkey-button-status-text-verified: var(--atlas-color-status-success-text);
+    --atlas-component-radio-group-input-bg: var(--atlas-color-bg-surface);
+    --atlas-component-radio-group-input-text: var(--atlas-color-action-primary-bg);
+    --atlas-component-radio-group-legend-text: var(--atlas-color-text-primary);
+    --atlas-component-range-slider-root-fill: var(--atlas-color-action-primary-bg);
+    --atlas-component-range-slider-root-rail: var(--atlas-color-border-input);
+    --atlas-component-range-slider-label-text: var(--atlas-color-text-primary);
+    --atlas-component-rating-root-empty: var(--atlas-color-border-strong);
+    --atlas-component-rating-root-full: var(--atlas-color-action-primary-bg);
+    --atlas-component-rating-item-outline: var(--atlas-color-border-focus);
+    --atlas-component-search-field-input-bg: var(--atlas-color-bg-surface);
+    --atlas-component-search-field-input-text: var(--atlas-color-text-primary);
+    --atlas-component-search-field-clear-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-segmented-control-segmented-bg: var(--atlas-color-bg-surface);
+    --atlas-component-segmented-control-segmented-border: var(--atlas-color-border-input);
+    --atlas-component-segmented-control-label-text: var(--atlas-color-text-primary);
+    --atlas-component-slider-label-text: var(--atlas-color-text-primary);
+    --atlas-component-slider-output-text: var(--atlas-color-text-secondary);
+    --atlas-component-slider-input-bg: var(--atlas-color-action-primary-bg);
+    --atlas-component-split-button-root-border: var(--atlas-color-border-subtle);
+    --atlas-component-split-button-toggle-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-split-button-toggle-padding: var(--atlas-density-space-2);
+    --atlas-component-tag-input-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-tag-input-root-text: var(--atlas-color-text-primary);
+    --atlas-component-tag-input-root-border: var(--atlas-color-border-input);
+    --atlas-component-textarea-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-textarea-root-text: var(--atlas-color-text-primary);
+    --atlas-component-textarea-root-border: var(--atlas-color-border-input);
+    --atlas-component-time-picker-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-time-picker-root-text: var(--atlas-color-text-primary);
+    --atlas-component-time-picker-root-border: var(--atlas-color-border-input);
+    --atlas-component-toggle-button-root-bg: var(--atlas-color-action-secondary-bg);
+    --atlas-component-toggle-button-root-text: var(--atlas-color-action-secondary-text);
+    --atlas-component-toggle-button-root-border: var(--atlas-color-action-secondary-border);
+    --atlas-component-transfer-list-root-text: var(--atlas-color-text-primary);
+    --atlas-component-transfer-list-list-bg: var(--atlas-color-bg-surface);
+    --atlas-component-transfer-list-count-text: var(--atlas-color-text-secondary);
+    --atlas-component-accordion-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-accordion-root-text: var(--atlas-color-text-primary);
+    --atlas-component-accordion-root-border: var(--atlas-color-border-default);
+    --atlas-component-alert-dialog-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-alert-dialog-root-text: var(--atlas-color-text-primary);
+    --atlas-component-alert-dialog-root-border: var(--atlas-color-border-default);
+    --atlas-component-banner-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-banner-root-text: var(--atlas-color-text-primary);
+    --atlas-component-banner-root-border: var(--atlas-color-border-default);
+    --atlas-component-bottom-navigation-bottom-nav-bg: var(--atlas-color-bg-surface);
+    --atlas-component-bottom-navigation-bottom-nav-text: var(--atlas-color-text-secondary);
+    --atlas-component-bottom-navigation-badge-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-bottom-sheet-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-bottom-sheet-root-text: var(--atlas-color-text-primary);
+    --atlas-component-bottom-sheet-root-border: var(--atlas-color-border-default);
+    --atlas-component-breadcrumb-link-text: var(--atlas-color-text-link);
+    --atlas-component-breadcrumb-link-text-primary: var(--atlas-color-text-primary);
+    --atlas-component-breadcrumb-item-border: var(--atlas-color-text-secondary);
+    --atlas-component-command-palette-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-command-palette-root-text: var(--atlas-color-text-primary);
+    --atlas-component-command-palette-root-border: var(--atlas-color-border-default);
+    --atlas-component-context-menu-context-region-bg: var(--atlas-color-bg-surface);
+    --atlas-component-context-menu-context-region-text: var(--atlas-color-text-primary);
+    --atlas-component-context-menu-hint-text: var(--atlas-color-text-secondary);
+    --atlas-component-disclosure-root-text: var(--atlas-color-text-primary);
+    --atlas-component-disclosure-summary-text: var(--atlas-color-text-link);
+    --atlas-component-disclosure-content-text: var(--atlas-color-text-secondary);
+    --atlas-component-drawer-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-drawer-root-text: var(--atlas-color-text-primary);
+    --atlas-component-drawer-root-border: var(--atlas-color-border-default);
+    --atlas-component-hover-card-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-hover-card-root-text: var(--atlas-color-text-primary);
+    --atlas-component-hover-card-root-border: var(--atlas-color-border-default);
+    --atlas-component-lightbox-root-bg: var(--atlas-color-bg-nav);
+    --atlas-component-lightbox-root-text: var(--atlas-color-text-on-nav);
+    --atlas-component-lightbox-thumb-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-link-root-text: var(--atlas-color-text-link);
+    --atlas-component-link-root-text-hover: var(--atlas-color-text-link-hover);
+    --atlas-component-link-root-text-subtle: var(--atlas-color-text-secondary);
+    --atlas-component-menu-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-menu-root-text: var(--atlas-color-text-primary);
+    --atlas-component-menu-root-border: var(--atlas-color-border-default);
+    --atlas-component-menubar-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-menubar-root-text: var(--atlas-color-text-primary);
+    --atlas-component-menubar-root-border: var(--atlas-color-border-default);
+    --atlas-component-meter-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-meter-root-track: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-meter-root-good: var(--atlas-color-status-success-icon);
+    --atlas-component-navbar-root-bg: var(--atlas-color-bg-nav);
+    --atlas-component-navbar-root-text: var(--atlas-color-text-on-nav);
+    --atlas-component-navbar-submenu-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-navigation-rail-nav-rail-bg: var(--atlas-color-bg-surface);
+    --atlas-component-navigation-rail-nav-rail-text: var(--atlas-color-text-secondary);
+    --atlas-component-navigation-rail-badge-bg: var(--atlas-color-status-danger-solid-bg);
+    --atlas-component-pagination-link-text: var(--atlas-color-text-primary);
+    --atlas-component-pagination-link-bg: var(--atlas-color-bg-hover);
+    --atlas-component-pagination-ellipsis-text: var(--atlas-color-text-secondary);
+    --atlas-component-popover-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-popover-root-text: var(--atlas-color-text-primary);
+    --atlas-component-popover-root-border: var(--atlas-color-border-default);
+    --atlas-component-progress-root-fill: var(--atlas-color-action-primary-bg);
+    --atlas-component-progress-root-track: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-progress-header-text: var(--atlas-color-text-secondary);
+    --atlas-component-progress-circle-root-text: var(--atlas-color-text-primary);
+    --atlas-component-progress-circle-root-fill: var(--atlas-color-action-primary-bg);
+    --atlas-component-progress-circle-root-track: var(--atlas-color-border-default);
+    --atlas-component-sidenav-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-sidenav-root-text: var(--atlas-color-text-primary);
+    --atlas-component-sidenav-root-border: var(--atlas-color-border-default);
+    --atlas-component-skeleton-block-bg: var(--atlas-color-bg-skeleton);
+    --atlas-component-skeleton-block-bg-skeleton-shimmer: var(--atlas-color-bg-skeleton-shimmer);
+    --atlas-component-skeleton-root-gap: var(--atlas-density-space-2);
+    --atlas-component-skip-link-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-skip-link-root-text: var(--atlas-color-text-link);
+    --atlas-component-skip-link-root-border: var(--atlas-color-border-focus);
+    --atlas-component-spinner-root-border: var(--atlas-color-border-subtle);
+    --atlas-component-spinner-root-color: var(--atlas-color-action-primary-bg);
+    --atlas-component-spinner-root-duration: var(--atlas-motion-duration-1200);
+    --atlas-component-stepper-link-bg: var(--atlas-color-bg-canvas);
+    --atlas-component-stepper-link-text: var(--atlas-color-text-secondary);
+    --atlas-component-stepper-link-text-link: var(--atlas-color-text-link);
+    --atlas-component-toast-root-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-toast-root-text: var(--atlas-color-status-info-text);
+    --atlas-component-toast-root-text-primary: var(--atlas-color-text-primary);
+    --atlas-component-toc-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-toc-list-border: var(--atlas-color-border-default);
+    --atlas-component-toc-title-text: var(--atlas-color-text-primary);
+    --atlas-component-toggletip-content-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-toggletip-content-text: var(--atlas-color-text-primary);
+    --atlas-component-toggletip-trigger-text: var(--atlas-color-action-ghost-text);
+    --atlas-component-toolbar-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-toolbar-root-text: var(--atlas-color-text-primary);
+    --atlas-component-toolbar-root-border: var(--atlas-color-border-default);
+    --atlas-component-tour-card-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-tour-card-text: var(--atlas-color-text-primary);
+    --atlas-component-tour-body-text: var(--atlas-color-text-secondary);
+    --atlas-component-tree-view-tree-text: var(--atlas-color-text-primary);
+    --atlas-component-tree-view-icon-text: var(--atlas-color-text-secondary);
+    --atlas-component-tree-view-row-bg: var(--atlas-color-bg-hover);
+    --atlas-component-avatar-root-bg: var(--atlas-color-bg-brand-subtle);
+    --atlas-component-avatar-root-text: var(--atlas-color-text-primary);
+    --atlas-component-avatar-root-border: var(--atlas-color-border-strong);
+    --atlas-component-avatar-group-root-margin: var(--atlas-density-space-1);
+    --atlas-component-carousel-button-bg: var(--atlas-color-action-secondary-bg);
+    --atlas-component-carousel-button-text: var(--atlas-color-action-secondary-text);
+    --atlas-component-carousel-status-text: var(--atlas-color-text-secondary);
+    --atlas-component-chart-frame-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-chart-frame-root-text: var(--atlas-color-text-primary);
+    --atlas-component-chart-frame-root-border: var(--atlas-color-border-default);
+    --atlas-component-code-block-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-code-block-root-text: var(--atlas-color-text-primary);
+    --atlas-component-code-block-root-border: var(--atlas-color-border-default);
+    --atlas-component-data-grid-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-data-grid-editor-bg: var(--atlas-color-bg-surface);
+    --atlas-component-data-grid-resize-buttons-bg: var(--atlas-color-bg-surface-raised);
+    --atlas-component-description-list-term-text: var(--atlas-color-text-secondary);
+    --atlas-component-description-list-desc-text: var(--atlas-color-text-primary);
+    --atlas-component-description-list-group-border: var(--atlas-color-border-subtle);
+    --atlas-component-divider-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-divider-root-color: var(--atlas-color-border-default);
+    --atlas-component-divider-root-color-subtle: var(--atlas-color-border-subtle);
+    --atlas-component-empty-state-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-empty-state-icon-text: var(--atlas-color-text-tertiary);
+    --atlas-component-empty-state-title-text: var(--atlas-color-text-primary);
+    --atlas-component-figure-media-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-figure-media-border: var(--atlas-color-border-default);
+    --atlas-component-figure-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-kbd-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-kbd-root-text: var(--atlas-color-text-primary);
+    --atlas-component-kbd-root-border: var(--atlas-color-border-strong);
+    --atlas-component-list-root-text: var(--atlas-color-text-primary);
+    --atlas-component-list-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-list-meta-text: var(--atlas-color-text-secondary);
+    --atlas-component-media-frame-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-media-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-media-transcript-text: var(--atlas-color-text-link);
+    --atlas-component-page-header-root-border: var(--atlas-color-border-subtle);
+    --atlas-component-page-header-breadcrumb-text: var(--atlas-color-text-secondary);
+    --atlas-component-page-header-eyebrow-text: var(--atlas-color-text-brand);
+    --atlas-component-prose-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-prose-root-text: var(--atlas-color-text-secondary);
+    --atlas-component-prose-root-border: var(--atlas-color-border-subtle);
+    --atlas-component-quote-text-text: var(--atlas-color-text-primary);
+    --atlas-component-quote-text-border: var(--atlas-color-border-brand);
+    --atlas-component-quote-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-sparkline-root-text: var(--atlas-color-text-primary);
+    --atlas-component-sparkline-root-color: var(--atlas-color-dataviz-1);
+    --atlas-component-sparkline-caption-text: var(--atlas-color-text-secondary);
+    --atlas-component-split-pane-root-line: var(--atlas-color-border-strong);
+    --atlas-component-split-pane-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-split-pane-separator-bg: var(--atlas-color-bg-hover);
+    --atlas-component-stat-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-stat-root-border: var(--atlas-color-border-default);
+    --atlas-component-stat-label-text: var(--atlas-color-text-secondary);
+    --atlas-component-table-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-table-root-text: var(--atlas-color-text-primary);
+    --atlas-component-table-root-text-secondary: var(--atlas-color-text-secondary);
+    --atlas-component-tag-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-tag-root-text: var(--atlas-color-text-primary);
+    --atlas-component-tag-root-border: var(--atlas-color-border-strong);
+    --atlas-component-timeline-marker-bg: var(--atlas-color-bg-surface);
+    --atlas-component-timeline-time-text: var(--atlas-color-text-secondary);
+    --atlas-component-timeline-title-text: var(--atlas-color-text-primary);
+    --atlas-component-notification-row-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-notification-row-root-text: var(--atlas-color-text-primary);
+    --atlas-component-notification-row-root-border: var(--atlas-color-border-default);
+    --atlas-component-export-menu-format-text: var(--atlas-color-text-secondary);
+    --atlas-component-export-menu-trigger-gap: var(--atlas-density-space-1-5);
+    --atlas-component-export-menu-item-gap: var(--atlas-density-space-2-5);
+    --atlas-component-row-actions-trigger-text: var(--atlas-color-icon-secondary);
+    --atlas-component-row-actions-trigger-text-hover: var(--atlas-color-icon-primary);
+    --atlas-component-row-actions-menu-bg: var(--atlas-color-action-danger-ghost-bg-hover);
+    --atlas-component-utility-bar-root-bg: var(--atlas-color-bg-inverse);
+    --atlas-component-utility-bar-root-text: var(--atlas-color-text-inverse);
+    --atlas-component-utility-bar-note-text: var(--atlas-color-text-inverse-secondary);
+    --atlas-component-cta-band-root-bg: var(--atlas-color-bg-inverse);
+    --atlas-component-cta-band-root-text: var(--atlas-color-text-inverse);
+    --atlas-component-cta-band-text-text: var(--atlas-color-text-inverse-secondary);
+    --atlas-component-hero-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-hero-root-text: var(--atlas-color-text-primary);
+    --atlas-component-hero-overline-text: var(--atlas-color-text-brand);
+    --atlas-component-filter-pills-filter-pill-bg: var(--atlas-color-bg-surface);
+    --atlas-component-filter-pills-filter-pill-text: var(--atlas-color-text-primary);
+    --atlas-component-filter-pills-filter-pill-border: var(--atlas-color-border-input);
+    --atlas-component-choice-card-root-bg: var(--atlas-color-bg-surface);
+    --atlas-component-choice-card-root-text: var(--atlas-color-text-primary);
+    --atlas-component-choice-card-root-border: var(--atlas-color-border-input);
+    --atlas-component-output-label-text: var(--atlas-color-text-secondary);
+    --atlas-component-output-value-text: var(--atlas-color-text-primary);
+    --atlas-component-output-root-gap: var(--atlas-density-space-1);
+    --atlas-component-copy-value-root-bg: var(--atlas-color-bg-surface-sunken);
+    --atlas-component-copy-value-root-text: var(--atlas-color-text-primary);
+    --atlas-component-copy-value-root-border: var(--atlas-color-border-default);
+    --atlas-component-masked-input-control-text: var(--atlas-color-text-primary);
   }
 
   /* Contrast: high. Text, borders, focus, actions, status and surfaces move to AAA text contrast (7:1) and raised UI contrast. */
@@ -2506,9 +2812,9 @@
   .atlas-icon-button {
     --_h: var(--atlas-density-control-height-md);
     --_bg: transparent;
-    --_bg-hover: var(--atlas-color-action-ghost-bg-hover);
-    --_bg-active: var(--atlas-color-action-ghost-bg-active);
-    --_fg: var(--atlas-color-action-ghost-text);
+    --_bg-hover: var(--atlas-component-icon-button-root-bg-hover);
+    --_bg-active: var(--atlas-component-icon-button-root-bg-active);
+    --_fg: var(--atlas-component-icon-button-root-text);
     --_bd: transparent;
     position: relative;
     display: inline-flex;
@@ -2627,7 +2933,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--atlas-density-gap-control);
+    gap: var(--atlas-component-button-group-root-gap);
   }
   .atlas-button-group[data-block] { display: flex; }
   .atlas-button-group[data-block] > * { flex: 1 1 0; }
@@ -2684,10 +2990,10 @@
     min-block-size: var(--_h);
     padding-block: 0;
     padding-inline: var(--atlas-density-control-padding-x);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-action-secondary-border);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-toggle-button-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-action-secondary-bg);
-    color: var(--atlas-color-action-secondary-text);
+    background: var(--atlas-component-toggle-button-root-bg);
+    color: var(--atlas-component-toggle-button-root-text);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
     font-weight: var(--atlas-font-weight-400);
@@ -3048,8 +3354,8 @@
     padding-inline-end: calc(max(var(--_h), var(--atlas-size-24)) + var(--atlas-density-space-2));
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-password-field-input-bg);
+    color: var(--atlas-component-password-field-input-text);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
     font-weight: var(--atlas-font-weight-400);
@@ -3089,7 +3395,7 @@
     border-start-end-radius: var(--atlas-radius-md);
     border-end-end-radius: var(--atlas-radius-md);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-password-field-toggle-text);
     font: inherit;
     cursor: pointer;
   }
@@ -3129,10 +3435,10 @@
     margin: 0;
     padding-block: var(--atlas-density-space-1);
     padding-inline: var(--atlas-density-control-padding-x);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-textarea-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-textarea-root-bg);
+    color: var(--atlas-component-textarea-root-text);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
     font-weight: var(--atlas-font-weight-400);
@@ -3216,8 +3522,8 @@
     padding-inline-end: calc(var(--atlas-size-24) + var(--atlas-density-space-2));
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-search-field-input-bg);
+    color: var(--atlas-component-search-field-input-text);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
     font-weight: var(--atlas-font-weight-400);
@@ -3255,7 +3561,7 @@
     border: var(--atlas-border-width-none);
     border-radius: var(--atlas-radius-sm);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-search-field-clear-text);
     cursor: pointer;
   }
   .atlas-search-field__clear:hover { background: var(--atlas-color-action-ghost-bg-hover); }
@@ -3301,9 +3607,9 @@
     align-items: stretch;
     inline-size: 100%;
     min-inline-size: 0;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-number-field-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-number-field-root-bg);
   }
   .atlas-number-field[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); }
   .atlas-number-field[data-size="lg"] { --_h: var(--atlas-density-control-height-lg); }
@@ -3337,7 +3643,7 @@
     padding-inline: var(--atlas-density-control-padding-x);
     border: var(--atlas-border-width-none);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-number-field-input-text);
     font-family: inherit;
     font-size: var(--atlas-font-size-14);
     font-weight: var(--atlas-font-weight-400);
@@ -3548,7 +3854,7 @@
     padding-inline: var(--atlas-density-control-padding-x) max(var(--atlas-density-space-1), calc(var(--atlas-density-control-padding-x) - var(--atlas-border-width-thin) - (var(--atlas-size-24) - var(--atlas-size-16)) / 2 - var(--atlas-size-16) / 4));
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-combobox-control-bg);
     color: var(--atlas-color-text-primary);
   }
   atlas-combobox[multiple] .atlas-combobox__control { padding-block: var(--atlas-density-space-1); }
@@ -3641,7 +3947,7 @@
     padding-inline: var(--atlas-density-space-2) var(--atlas-density-space-0-5);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-selected);
+    background: var(--atlas-component-combobox-chip-bg);
     color: var(--atlas-color-text-primary);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
@@ -3682,7 +3988,7 @@
     overscroll-behavior: contain;
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-raised);
+    background: var(--atlas-component-combobox-listbox-bg);
     color: var(--atlas-color-text-primary);
     box-shadow: var(--atlas-elevation-3);
     font-size: var(--atlas-font-size-14);
@@ -3755,10 +4061,10 @@
     padding: var(--atlas-density-space-1);
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-listbox-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-listbox-root-bg);
+    color: var(--atlas-component-listbox-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     list-style: none;
@@ -3925,7 +4231,7 @@
   .atlas-radio-group__legend {
     padding: 0;
     margin-block-end: var(--atlas-density-space-1);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-radio-group-legend-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0-02);
@@ -3953,8 +4259,8 @@
     margin: calc((var(--atlas-leading-22) - var(--atlas-size-16)) / 2) 0 0;
     border: var(--atlas-border-width-medium) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-action-primary-bg);
+    background: var(--atlas-component-radio-group-input-bg);
+    color: var(--atlas-component-radio-group-input-text);
     cursor: inherit;
   }
   .atlas-radio-group__item:hover .atlas-radio-group__input:not(:disabled) { border-color: var(--atlas-color-border-strong); }
@@ -4082,8 +4388,8 @@
     min-inline-size: 0;
   }
   .atlas-slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--atlas-density-space-3); }
-  .atlas-slider__label { color: var(--atlas-color-text-primary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); letter-spacing: var(--atlas-tracking-0-02); }
-  .atlas-slider__output { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); font-variant-numeric: tabular-nums; }
+  .atlas-slider__label { color: var(--atlas-component-slider-label-text); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); letter-spacing: var(--atlas-tracking-0-02); }
+  .atlas-slider__output { color: var(--atlas-component-slider-output-text); font-size: var(--atlas-font-size-12); font-variant-numeric: tabular-nums; }
 
   .atlas-slider__control { position: relative; min-block-size: var(--atlas-size-24); display: grid; align-items: center; }
 
@@ -4105,7 +4411,7 @@
   .atlas-slider__input::-webkit-slider-runnable-track {
     block-size: var(--_track);
     border-radius: var(--atlas-radius-full);
-    background: linear-gradient(to right, var(--atlas-color-action-primary-bg) var(--_fill), var(--atlas-color-border-input) var(--_fill));
+    background: linear-gradient(to right, var(--atlas-component-slider-input-bg) var(--_fill), var(--atlas-color-border-input) var(--_fill));
   }
   .atlas-slider__input::-moz-range-track {
     block-size: var(--_track);
@@ -4196,9 +4502,9 @@
     margin: 0;
     padding: var(--atlas-density-space-0-5);
     gap: var(--atlas-density-space-0-5);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-segmented-control-segmented-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-segmented-control-segmented-bg);
   }
   .atlas-segmented[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); }
   .atlas-segmented[data-size="sm"] .atlas-segmented__label { font-size: var(--atlas-font-size-12); line-height: var(--atlas-space-4); }
@@ -4236,7 +4542,7 @@
     border: var(--atlas-border-width-thin) solid transparent;
     border-radius: var(--atlas-radius-sm);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-segmented-control-label-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-18);
     text-align: center;
@@ -4285,8 +4591,8 @@
     padding-inline: var(--atlas-density-control-padding-x) var(--atlas-density-space-1);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-date-picker-control-bg);
+    color: var(--atlas-component-date-picker-control-text);
   }
   atlas-date-picker[data-size="sm"] .atlas-date-picker__control { --_h: var(--atlas-density-control-height-sm); }
   atlas-date-picker[data-size="sm"] .atlas-date-picker__input { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
@@ -4365,7 +4671,7 @@
     padding: var(--atlas-density-space-3);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
+    background: var(--atlas-component-date-picker-popup-bg);
     color: var(--atlas-color-text-primary);
     box-shadow: var(--atlas-elevation-3);
     font-size: var(--atlas-font-size-14);
@@ -4475,8 +4781,8 @@
     padding: var(--atlas-density-space-6) var(--atlas-density-space-4);
     border: var(--atlas-border-width-medium) dashed var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-file-upload-zone-bg);
+    color: var(--atlas-component-file-upload-zone-text);
     text-align: center;
   }
   .atlas-file-upload__zone[data-state="dragover"] {
@@ -4505,7 +4811,7 @@
   .atlas-file-upload[aria-invalid="true"] .atlas-file-upload__zone { border-color: var(--atlas-color-action-danger-bg); }
 
   .atlas-file-upload__icon { inline-size: var(--atlas-size-32); block-size: var(--atlas-size-32); fill: none; stroke: currentColor; }
-  .atlas-file-upload__instructions { margin: 0; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
+  .atlas-file-upload__instructions { margin: 0; color: var(--atlas-component-file-upload-instructions-text); font-size: var(--atlas-font-size-12); }
   .atlas-file-upload__zone[data-state="dragover"] .atlas-file-upload__instructions { color: var(--atlas-color-text-primary); }
 
   /* The native input is the real control: styled as a button via ::file-selector-button, never display:none. */
@@ -4651,7 +4957,7 @@
     padding: 0;
     border: var(--atlas-border-width-none);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-pin-input-input-text);
     font-family: var(--atlas-font-family-mono);
     font-size: var(--atlas-font-size-18);
     font-weight: var(--atlas-font-weight-400);
@@ -4669,9 +4975,9 @@
   .atlas-pin-input__cell {
     flex: 1 1 0;
     box-sizing: border-box;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-pin-input-cell-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-pin-input-cell-bg);
   }
   .atlas-pin-input:focus-within .atlas-pin-input__cell { border-color: var(--atlas-color-border-strong); }
   .atlas-pin-input:has(.atlas-pin-input__input[aria-invalid="true"]) .atlas-pin-input__cell { border-color: var(--atlas-color-action-danger-bg); border-width: var(--atlas-border-width-thick); }
@@ -4737,14 +5043,14 @@
   .atlas-passkey-button__icon > svg { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; }
 
   .atlas-passkey-button__status {
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-passkey-button-status-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
   /* A live region with nothing to say takes no room, and says nothing on load. */
   .atlas-passkey-button__status:empty { display: none; }
-  atlas-passkey-button[data-atlas-state="pending"] .atlas-passkey-button__status { color: var(--atlas-color-text-primary); }
-  atlas-passkey-button[data-atlas-state="verified"] .atlas-passkey-button__status { color: var(--atlas-color-status-success-text); }
+  atlas-passkey-button[data-atlas-state="pending"] .atlas-passkey-button__status { color: var(--atlas-component-passkey-button-status-text-pending); }
+  atlas-passkey-button[data-atlas-state="verified"] .atlas-passkey-button__status { color: var(--atlas-component-passkey-button-status-text-verified); }
   atlas-passkey-button[data-atlas-state="failed"] .atlas-passkey-button__status { color: var(--atlas-color-action-danger-text); }
 
   .atlas-passkey-button__fallback {
@@ -4769,10 +5075,10 @@
     padding: var(--atlas-density-space-4);
     /* A neutral panel with a strong danger edge. The colour sits on the accent bar, icon and title, not on a tinted fill. */
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    border-inline-start: var(--atlas-border-width-thick) solid var(--atlas-color-action-danger-bg);
+    border-inline-start: var(--atlas-border-width-thick) solid var(--atlas-component-error-summary-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-error-summary-root-bg);
+    color: var(--atlas-component-error-summary-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     /* Programmatic focus on the heading must not be clipped by sticky headers (2.4.11). */
@@ -4993,10 +5299,10 @@
     margin: auto;
     padding: 0;
     overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-alert-dialog-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-alert-dialog-root-bg);
+    color: var(--atlas-component-alert-dialog-root-text);
     box-shadow: var(--atlas-elevation-5);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -5104,11 +5410,11 @@
     block-size: 100dvh;
     max-block-size: 100dvh;
     overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-drawer-root-border);
     border-radius: var(--atlas-radius-none);
     border-inline-end-width: 0;
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-drawer-root-bg);
+    color: var(--atlas-component-drawer-root-text);
     box-shadow: var(--atlas-elevation-5);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -5277,10 +5583,10 @@
     max-block-size: var(--_max-block, 100dvh);
     overflow: auto;
     overscroll-behavior: contain;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-popover-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-popover-root-bg);
+    color: var(--atlas-component-popover-root-text);
     box-shadow: var(--atlas-elevation-3);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -5417,7 +5723,7 @@
     border: var(--atlas-border-width-thin) solid transparent;
     border-radius: var(--atlas-radius-full);
     background: transparent;
-    color: var(--atlas-color-action-ghost-text);
+    color: var(--atlas-component-toggletip-trigger-text);
     cursor: pointer;
     transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
@@ -5443,8 +5749,8 @@
     max-block-size: var(--_max-block, 100dvh);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-toggletip-content-bg);
+    color: var(--atlas-component-toggletip-content-text);
     box-shadow: var(--atlas-elevation-3);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
@@ -5494,10 +5800,10 @@
     max-block-size: var(--_max-block, 100dvh);
     overflow: auto;
     overscroll-behavior: contain;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-menu-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-menu-root-bg);
+    color: var(--atlas-component-menu-root-text);
     box-shadow: var(--atlas-elevation-3);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -5658,7 +5964,7 @@
     /* Neutral raised surface, tone edge bar, solid icon disc and tone coloured title: the same pattern as alert and field errors. */
     --_tone: var(--atlas-color-status-info-solid-bg);
     --_on: var(--atlas-color-status-info-solid-text);
-    --_text: var(--atlas-color-status-info-text);
+    --_text: var(--atlas-component-toast-root-text);
     --_disc: var(--atlas-size-24);
     box-sizing: border-box;
     display: flex;
@@ -5669,8 +5975,8 @@
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-inline-start: var(--atlas-border-width-thick) solid var(--_tone);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-toast-root-bg);
+    color: var(--atlas-component-toast-root-text-primary);
     box-shadow: var(--atlas-elevation-4);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -5840,10 +6146,10 @@
     gap: var(--atlas-density-space-3);
     padding-block: var(--atlas-density-space-2-5);
     padding-inline: var(--atlas-density-space-4);
-    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-component-banner-root-border);
     border-inline-start: var(--atlas-border-width-thick) solid var(--_tone);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-banner-root-bg);
+    color: var(--atlas-component-banner-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -5910,8 +6216,8 @@
    Native indeterminate <progress> renders as static stripes (no motion needed). */
 @layer atlas.components {
   .atlas-progress {
-    --_track: var(--atlas-color-bg-surface-sunken);
-    --_fill: var(--atlas-color-action-primary-bg);
+    --_track: var(--atlas-component-progress-root-track);
+    --_fill: var(--atlas-component-progress-root-fill);
     --_height: var(--atlas-space-2);
     display: grid;
     gap: var(--atlas-density-space-1-5);
@@ -5927,7 +6233,7 @@
     gap: var(--atlas-density-space-3);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-progress-header-text);
   }
   .atlas-progress__label {
     font-size: var(--atlas-font-size-12);
@@ -5997,17 +6303,17 @@
 @layer atlas.components {
   .atlas-spinner {
     --_size: var(--atlas-size-24);
-    --_color: var(--atlas-color-action-primary-bg);
+    --_color: var(--atlas-component-spinner-root-color);
     display: inline-block;
     flex: none;
     box-sizing: border-box;
     inline-size: var(--_size);
     block-size: var(--_size);
-    border: var(--atlas-border-width-medium) solid var(--atlas-color-border-subtle);
+    border: var(--atlas-border-width-medium) solid var(--atlas-component-spinner-root-border);
     border-block-start-color: var(--_color);
     border-radius: var(--atlas-radius-full);
     vertical-align: middle;
-    animation: atlas-spinner-rotate var(--atlas-motion-duration-1200) var(--atlas-easing-linear) infinite;
+    animation: atlas-spinner-rotate var(--atlas-component-spinner-root-duration) var(--atlas-easing-linear) infinite;
   }
 
   .atlas-spinner[data-size="sm"] { --_size: var(--atlas-size-16); }
@@ -6029,7 +6335,7 @@
 @layer atlas.components {
   .atlas-skeleton {
     display: grid;
-    gap: var(--atlas-density-space-2);
+    gap: var(--atlas-component-skeleton-root-gap);
   }
 
   .atlas-skeleton__block {
@@ -6040,7 +6346,7 @@
     block-size: 1em;
     min-block-size: var(--atlas-space-3);
     border-radius: var(--atlas-radius-sm);
-    background: var(--atlas-color-bg-skeleton);
+    background: var(--atlas-component-skeleton-block-bg);
   }
 
   .atlas-skeleton__block[data-shape="circle"] { inline-size: var(--atlas-size-40); block-size: var(--atlas-size-40); border-radius: var(--atlas-radius-full); }
@@ -6051,7 +6357,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .atlas-skeleton__block {
-      background: linear-gradient(90deg, var(--atlas-color-bg-skeleton) 30%, var(--atlas-color-bg-skeleton-shimmer) 50%, var(--atlas-color-bg-skeleton) 70%);
+      background: linear-gradient(90deg, var(--atlas-color-bg-skeleton) 30%, var(--atlas-component-skeleton-block-bg-skeleton-shimmer) 50%, var(--atlas-color-bg-skeleton) 70%);
       background-size: 300% 100%;
       animation: atlas-skeleton-shimmer var(--atlas-motion-duration-1200) var(--atlas-easing-linear) infinite;
     }
@@ -6163,10 +6469,10 @@
 @layer atlas.components {
   .atlas-accordion {
     display: block;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-accordion-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-accordion-root-bg);
+    color: var(--atlas-component-accordion-root-text);
     overflow: clip;
   }
 
@@ -6233,7 +6539,7 @@
 
 /* Atlas disclosure: <details class="atlas-disclosure"> or a button with aria-expanded controlling a region. */
 @layer atlas.components {
-  .atlas-disclosure { display: block; color: var(--atlas-color-text-primary); }
+  .atlas-disclosure { display: block; color: var(--atlas-component-disclosure-root-text); }
 
   .atlas-disclosure__summary,
   .atlas-disclosure__trigger {
@@ -6248,7 +6554,7 @@
     border: var(--atlas-border-width-none);
     border-radius: var(--atlas-radius-md);
     background: transparent;
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-disclosure-summary-text);
     font: inherit;
     list-style: none;
     cursor: pointer;
@@ -6276,7 +6582,7 @@
   .atlas-disclosure__content {
     padding-block: var(--atlas-density-space-2);
     padding-inline-start: var(--atlas-density-space-5);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-disclosure-content-text);
   }
 
   @media (pointer: coarse) {
@@ -6311,7 +6617,7 @@
     inline-size: var(--atlas-size-8);
     block-size: var(--atlas-size-8);
     margin-inline-end: var(--atlas-density-space-1);
-    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-text-secondary);
+    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-component-breadcrumb-item-border);
     border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-text-secondary);
     rotate: calc(-45deg + (1 - var(--_dir)) * 90deg);
   }
@@ -6322,12 +6628,12 @@
     min-block-size: var(--atlas-size-24);
     padding-inline: var(--atlas-density-space-1);
     border-radius: var(--atlas-radius-sm);
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-breadcrumb-link-text);
     overflow-wrap: anywhere;
   }
 
   .atlas-breadcrumb__link[aria-current="page"] {
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-breadcrumb-link-text-primary);
     text-decoration: none;
     pointer-events: none;
   }
@@ -6368,14 +6674,14 @@
     border: var(--atlas-border-width-thin) solid transparent;
     border-radius: var(--atlas-radius-md);
     background: transparent;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-pagination-link-text);
     font: inherit;
     font-variant-numeric: tabular-nums;
     text-decoration: none;
     cursor: pointer;
   }
 
-  .atlas-pagination__link:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); text-decoration: none; }
+  .atlas-pagination__link:hover { background: var(--atlas-component-pagination-link-bg); color: var(--atlas-color-text-primary); text-decoration: none; }
   .atlas-pagination__link[aria-current="page"] {
     border-color: var(--atlas-color-action-primary-bg);
     background: var(--atlas-color-bg-selected);
@@ -6390,7 +6696,7 @@
     justify-content: center;
     min-inline-size: var(--atlas-size-24);
     min-block-size: var(--atlas-density-control-height-md);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-pagination-ellipsis-text);
   }
 
   @media (pointer: coarse) {
@@ -6410,8 +6716,8 @@
   .atlas-navbar {
     --_dir: 1;
     box-sizing: border-box;
-    background: var(--atlas-color-bg-nav);
-    color: var(--atlas-color-text-on-nav);
+    background: var(--atlas-component-navbar-root-bg);
+    color: var(--atlas-component-navbar-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -6493,7 +6799,7 @@
     list-style: none;
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
+    background: var(--atlas-component-navbar-submenu-bg);
     color: var(--atlas-color-text-primary);
     box-shadow: var(--atlas-elevation-3);
   }
@@ -6710,9 +7016,9 @@
     inline-size: var(--atlas-sidenav-inline-size, 16rem);
     max-inline-size: 100%;
     padding: var(--atlas-density-space-2);
-    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-component-sidenav-root-border);
+    background: var(--atlas-component-sidenav-root-bg);
+    color: var(--atlas-component-sidenav-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -6801,7 +7107,7 @@
 /* Atlas link. Underline is always kept (1.4.1). Use for navigation; an action that is not navigation is a button. */
 @layer atlas.components {
   .atlas-link {
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-link-root-text);
     text-decoration: underline;
     text-decoration-thickness: var(--atlas-border-width-thin);
     text-underline-offset: 0.2em;
@@ -6811,9 +7117,9 @@
     transition: color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
 
-  .atlas-link:hover { color: var(--atlas-color-text-link-hover); text-decoration-thickness: var(--atlas-border-width-medium); }
+  .atlas-link:hover { color: var(--atlas-component-link-root-text-hover); text-decoration-thickness: var(--atlas-border-width-medium); }
 
-  .atlas-link[data-variant="subtle"] { color: var(--atlas-color-text-secondary); }
+  .atlas-link[data-variant="subtle"] { color: var(--atlas-component-link-root-text-subtle); }
   .atlas-link:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
   .atlas-link[data-variant="subtle"]:hover { color: var(--atlas-color-text-primary); }
   .atlas-link[data-variant="inverse"] { color: var(--atlas-color-text-inverse); }
@@ -6848,10 +7154,10 @@
     align-items: center;
     min-block-size: var(--atlas-size-44);
     padding-inline: var(--atlas-density-space-4);
-    border: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus);
+    border: var(--atlas-border-width-medium) solid var(--atlas-component-skip-link-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-link);
+    background: var(--atlas-component-skip-link-root-bg);
+    color: var(--atlas-component-skip-link-root-text);
     box-shadow: var(--atlas-elevation-3);
     text-decoration: underline;
     translate: 0 -200%;
@@ -6905,14 +7211,14 @@
     align-items: flex-start;
     gap: var(--atlas-density-space-2);
     min-block-size: var(--atlas-size-24);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-stepper-link-text);
     text-decoration: none;
-    background: var(--atlas-stepper-bg, var(--atlas-color-bg-canvas));
+    background: var(--atlas-stepper-bg, var(--atlas-component-stepper-link-bg));
     padding-inline-end: var(--atlas-density-space-2);
     inline-size: max-content;
     max-inline-size: 100%;
   }
-  a.atlas-stepper__link { color: var(--atlas-color-text-link); }
+  a.atlas-stepper__link { color: var(--atlas-component-stepper-link-text-link); }
   a.atlas-stepper__link:hover { text-decoration: underline; }
   button.atlas-stepper__link {
     appearance: none;
@@ -6994,10 +7300,10 @@
     align-items: center;
     gap: var(--atlas-density-space-1);
     padding: var(--atlas-density-space-1);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-toolbar-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-toolbar-root-bg);
+    color: var(--atlas-component-toolbar-root-text);
   }
   .atlas-toolbar[aria-orientation="vertical"] { flex-direction: column; align-items: stretch; inline-size: max-content; }
   /* Sticky at the block end: an action bar that stays in view while a long form scrolls under it, which is what a
@@ -7072,7 +7378,7 @@
 
   .atlas-tree {
     --_dir: 1;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-tree-view-tree-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -7089,7 +7395,7 @@
     overflow-wrap: anywhere;
   }
 
-  .atlas-tree__row:hover { background: var(--atlas-color-bg-hover); }
+  .atlas-tree__row:hover { background: var(--atlas-component-tree-view-row-bg); }
   .atlas-tree [role="treeitem"][aria-selected="true"] > .atlas-tree__row { background: var(--atlas-color-bg-selected); }
 
   .atlas-tree [role="treeitem"]:focus-visible { outline: var(--atlas-border-width-medium) solid transparent; }
@@ -7119,7 +7425,7 @@
   /* Leaves keep the same inline footprint so labels align. */
   .atlas-tree [role="treeitem"]:not([aria-expanded]) > .atlas-tree__row > .atlas-tree__toggle::before { display: none; }
 
-  .atlas-tree__icon { flex: none; inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); color: var(--atlas-color-text-secondary); }
+  .atlas-tree__icon { flex: none; inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); color: var(--atlas-component-tree-view-icon-text); }
   .atlas-tree__label { flex: 1 1 auto; min-inline-size: 0; }
 
   .atlas-tree [role="treeitem"][aria-expanded="false"] > [role="group"] { display: none; }
@@ -7198,9 +7504,9 @@
     list-style: none;
   }
   .atlas-tag {
-    --_bg: var(--atlas-color-bg-surface-sunken);
-    --_fg: var(--atlas-color-text-primary);
-    --_bd: var(--atlas-color-border-strong);
+    --_bg: var(--atlas-component-tag-root-bg);
+    --_fg: var(--atlas-component-tag-root-text);
+    --_bd: var(--atlas-component-tag-root-border);
     display: inline-flex;
     align-items: center;
     gap: var(--atlas-density-space-1);
@@ -7267,9 +7573,9 @@
     block-size: var(--_size);
     overflow: hidden;
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-brand-subtle);
-    color: var(--atlas-color-text-primary);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong);
+    background: var(--atlas-component-avatar-root-bg);
+    color: var(--atlas-component-avatar-root-text);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-avatar-root-border);
     /* Initials scale with the avatar but never drop below the small body size, so they stay legible at size sm. */
     font-size: max(calc(var(--_size) * 0.4), var(--atlas-font-size-12));
     line-height: 1;
@@ -7463,7 +7769,7 @@
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-table-root-text);
     font-variant-numeric: tabular-nums;
   }
   .atlas-table__caption, .atlas-table > caption {
@@ -7485,8 +7791,8 @@
     overflow-wrap: break-word;
   }
   .atlas-table thead th {
-    background: var(--atlas-color-bg-surface-sunken);
-    color: var(--atlas-color-text-secondary);
+    background: var(--atlas-component-table-root-bg);
+    color: var(--atlas-component-table-root-text-secondary);
     border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
@@ -7629,7 +7935,7 @@
     position: sticky;
     inset-block-start: 0;
     z-index: var(--atlas-z-10);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-data-grid-root-bg);
     color: var(--atlas-color-text-secondary);
     border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong);
     font-size: var(--atlas-font-size-10);
@@ -7705,7 +8011,7 @@
     padding-inline: var(--atlas-density-space-2);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-sm);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-data-grid-editor-bg);
     color: var(--atlas-color-text-primary);
     font: inherit;
   }
@@ -7726,7 +8032,7 @@
 
   /* Visible non-drag alternative (2.5.7): Narrower / Wider buttons while the header is hovered or holds focus.
      They are focus-targets only for pointer and touch (tabindex -1): keyboard users have + / - / 0 and Ctrl+Shift+Arrow. */
-  .atlas-data-grid__resize-buttons { position: absolute; inset-block: 0; inset-inline-end: var(--atlas-size-24); display: none; align-items: center; gap: var(--atlas-density-space-0-5); padding-inline: var(--atlas-density-space-1); background: var(--atlas-color-bg-surface-raised); z-index: var(--atlas-z-10); }
+  .atlas-data-grid__resize-buttons { position: absolute; inset-block: 0; inset-inline-end: var(--atlas-size-24); display: none; align-items: center; gap: var(--atlas-density-space-0-5); padding-inline: var(--atlas-density-space-1); background: var(--atlas-component-data-grid-resize-buttons-bg); z-index: var(--atlas-z-10); }
   atlas-data-grid th:is(:hover, :focus-visible, :focus-within) .atlas-data-grid__resize-buttons { display: inline-flex; }
   .atlas-data-grid__resize-btn { inline-size: var(--atlas-size-24); block-size: var(--atlas-size-24); padding: 0; display: inline-grid; place-items: center; border: var(--atlas-border-width-thin) solid var(--atlas-color-action-secondary-border); border-radius: var(--atlas-radius-sm); background: var(--atlas-color-action-secondary-bg); color: var(--atlas-color-action-secondary-text); font: inherit; line-height: 1; cursor: pointer; }
   .atlas-data-grid__resize-btn:hover { background: var(--atlas-color-action-secondary-bg-hover); }
@@ -7744,7 +8050,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-list-root-text);
   }
   .atlas-list__item {
     display: flex;
@@ -7755,13 +8061,13 @@
     padding-inline: var(--atlas-density-control-padding-x);
   }
   .atlas-list[data-variant="divided"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
-  .atlas-list[data-variant="bordered"] { border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface); overflow: hidden; }
+  .atlas-list[data-variant="bordered"] { border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); background: var(--atlas-component-list-root-bg); overflow: hidden; }
   .atlas-list[data-variant="bordered"] > .atlas-list__item + .atlas-list__item { border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
   .atlas-list[data-variant="plain"] > .atlas-list__item { padding-inline: 0; }
 
   .atlas-list__main { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; }
   .atlas-list__title { color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  .atlas-list__meta { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
+  .atlas-list__meta { font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); color: var(--atlas-component-list-meta-text); overflow-wrap: anywhere; }
   .atlas-list__end { flex: none; display: flex; align-items: center; gap: var(--atlas-density-space-2); color: var(--atlas-color-text-secondary); font-variant-numeric: tabular-nums; }
 
   /* Interactive row: the link/button fills the row so the full row is the target (>= row height, >= 24px). */
@@ -7810,13 +8116,13 @@
   }
   .atlas-description-list__group { display: flex; flex-direction: column; gap: var(--atlas-density-space-0-5); min-inline-size: 0; }
   .atlas-description-list__term {
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-description-list-term-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0);
   }
-  .atlas-description-list__desc { margin: 0; color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  .atlas-description-list[data-divided] > .atlas-description-list__group { padding-block-end: var(--atlas-density-space-3); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
+  .atlas-description-list__desc { margin: 0; color: var(--atlas-component-description-list-desc-text); overflow-wrap: anywhere; }
+  .atlas-description-list[data-divided] > .atlas-description-list__group { padding-block-end: var(--atlas-density-space-3); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-component-description-list-group-border); }
 
   /* Wide container: term and description side by side (term column keeps a stable width). */
   @container atlas-dl (inline-size >= 30rem) {
@@ -7838,14 +8144,14 @@
     display: flex;
     flex-direction: column;
     gap: var(--atlas-density-space-1);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-stat-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-stat-root-bg);
     min-inline-size: 0;
   }
   .atlas-stat[data-variant="plain"] { border-color: transparent; background: transparent; padding: 0; }
   /* Visual order: label, value, delta. Source order is dt, dd (value), dd (delta). */
-  .atlas-stat__label { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
+  .atlas-stat__label { color: var(--atlas-component-stat-label-text); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
   .atlas-stat__value {
     margin: 0;
     color: var(--atlas-color-text-primary);
@@ -7890,14 +8196,14 @@
     gap: var(--atlas-density-space-3);
     padding: var(--_pad) var(--atlas-density-space-4);
     text-align: center;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-empty-state-root-text);
   }
   .atlas-empty-state[data-variant="bordered"] { border: var(--atlas-border-width-thin) dashed var(--atlas-color-border-strong); border-radius: var(--atlas-radius-lg); background: var(--atlas-color-bg-surface); }
   .atlas-empty-state[data-size="sm"] { --_pad: var(--atlas-density-space-4); }
   .atlas-empty-state[data-size="lg"] { --_pad: var(--atlas-density-space-16); }
-  .atlas-empty-state__icon { color: var(--atlas-color-text-tertiary); inline-size: var(--atlas-size-40); block-size: var(--atlas-size-40); fill: none; stroke: currentColor; }
+  .atlas-empty-state__icon { color: var(--atlas-component-empty-state-icon-text); inline-size: var(--atlas-size-40); block-size: var(--atlas-size-40); fill: none; stroke: currentColor; }
   .atlas-empty-state__illustration { max-inline-size: min(100%, var(--atlas-size-640)); block-size: auto; }
-  .atlas-empty-state__title { color: var(--atlas-color-text-primary); font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
+  .atlas-empty-state__title { color: var(--atlas-component-empty-state-title-text); font-size: var(--atlas-font-size-18); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); }
   .atlas-empty-state__description { max-inline-size: var(--atlas-size-68ch); text-wrap: balance; }
   .atlas-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--atlas-density-gap-control); margin-block-start: var(--atlas-density-space-2); }
   .atlas-empty-state__actions > a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
@@ -7910,16 +8216,16 @@
 /* Atlas divider. Decorative = <hr class="atlas-divider">. Labelled/vertical = role="separator" (+ aria-orientation="vertical"). */
 @layer atlas.components {
   .atlas-divider {
-    --_color: var(--atlas-color-border-default);
+    --_color: var(--atlas-component-divider-root-color);
     display: block;
     block-size: 0;
     margin-block: var(--atlas-density-space-4);
     margin-inline: 0;
     border: var(--atlas-border-width-none);
     border-block-start: var(--atlas-border-width-thin) solid var(--_color);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-divider-root-text);
   }
-  .atlas-divider[data-strength="subtle"] { --_color: var(--atlas-color-border-subtle); }
+  .atlas-divider[data-strength="subtle"] { --_color: var(--atlas-component-divider-root-color-subtle); }
   .atlas-divider[data-strength="strong"] { --_color: var(--atlas-color-border-strong); }
   .atlas-divider[data-inset] { margin-inline-start: var(--atlas-density-control-padding-x); }
 
@@ -7960,7 +8266,7 @@
     overflow: hidden;
     aspect-ratio: var(--atlas-figure-ratio, auto);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-figure-media-bg);
   }
   .atlas-figure__media > :is(img, video, svg, iframe) { inline-size: 100%; block-size: 100%; object-fit: cover; border: var(--atlas-border-width-none); }
   .atlas-figure[data-ratio="16-9"] { --atlas-figure-ratio: 16 / 9; }
@@ -7968,8 +8274,8 @@
   .atlas-figure[data-ratio="1-1"] { --atlas-figure-ratio: 1 / 1; }
   .atlas-figure[data-ratio="3-4"] { --atlas-figure-ratio: 3 / 4; }
   .atlas-figure[data-fit="contain"] .atlas-figure__media > :is(img, video) { object-fit: contain; }
-  .atlas-figure[data-bordered] .atlas-figure__media { border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); }
-  .atlas-figure__caption { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-02); }
+  .atlas-figure[data-bordered] .atlas-figure__media { border: var(--atlas-border-width-thin) solid var(--atlas-component-figure-media-border); }
+  .atlas-figure__caption { color: var(--atlas-component-figure-caption-text); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-02); }
 }
 
 /* ==========================================================================
@@ -8007,7 +8313,7 @@
 
   .atlas-carousel:not([data-atlas-ready]) .atlas-carousel__buttons { display: none; } /* native scroll + focusable viewport still work without JS */
   .atlas-carousel__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-3); }
-  .atlas-carousel__status { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); font-variant-numeric: tabular-nums; }
+  .atlas-carousel__status { color: var(--atlas-component-carousel-status-text); font-size: var(--atlas-font-size-12); font-variant-numeric: tabular-nums; }
   .atlas-carousel__buttons { display: flex; gap: var(--atlas-density-space-2); }
   .atlas-carousel__button {
     display: inline-grid;
@@ -8017,8 +8323,8 @@
     min-inline-size: var(--atlas-size-24);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-action-secondary-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-action-secondary-bg);
-    color: var(--atlas-color-action-secondary-text);
+    background: var(--atlas-component-carousel-button-bg);
+    color: var(--atlas-component-carousel-button-text);
     cursor: pointer;
   }
   .atlas-carousel__button:hover { background: var(--atlas-color-action-secondary-bg-hover); }
@@ -8064,7 +8370,7 @@
     block-size: var(--_marker);
     border-radius: var(--atlas-radius-full);
     border: var(--atlas-border-width-medium) solid var(--atlas-color-border-strong);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-timeline-marker-bg);
     margin-block-start: var(--atlas-density-space-0-5);
   }
   .atlas-timeline__item[data-tone="brand"] .atlas-timeline__marker { background: var(--atlas-color-action-primary-bg); border-color: var(--atlas-color-action-primary-bg); }
@@ -8073,8 +8379,8 @@
   .atlas-timeline__item[data-tone="danger"] .atlas-timeline__marker { background: var(--atlas-color-status-danger-solid-bg); border-color: var(--atlas-color-status-danger-solid-bg); }
   .atlas-timeline__item[aria-current="step"] .atlas-timeline__marker, .atlas-timeline__item[data-current] .atlas-timeline__marker { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-strong); outline-offset: var(--atlas-space-0-5); }
   .atlas-timeline__content { display: flex; flex-direction: column; gap: var(--atlas-density-space-0-5); min-inline-size: 0; }
-  .atlas-timeline__time { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); font-variant-numeric: tabular-nums; }
-  .atlas-timeline__title { color: var(--atlas-color-text-primary); }
+  .atlas-timeline__time { color: var(--atlas-component-timeline-time-text); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); font-variant-numeric: tabular-nums; }
+  .atlas-timeline__title { color: var(--atlas-component-timeline-title-text); }
   .atlas-timeline__body { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
 
   /* Dates and times stay in one piece. */
@@ -8090,10 +8396,10 @@
   .atlas-code-block {
     margin: 0;
     min-inline-size: 0;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-code-block-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-sunken);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-code-block-root-bg);
+    color: var(--atlas-component-code-block-root-text);
     overflow: hidden;
   }
   .atlas-code-block__header {
@@ -8169,10 +8475,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-chart-frame-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-chart-frame-root-bg);
+    color: var(--atlas-component-chart-frame-root-text);
     min-inline-size: 0;
   }
   .atlas-chart-frame__header { display: flex; flex-direction: column; gap: var(--atlas-density-space-0-5); }
@@ -8255,16 +8561,16 @@
     gap: var(--atlas-density-space-1) var(--atlas-density-space-4);
     grid-template-columns: minmax(0, 1fr);
     padding-block-end: var(--atlas-density-space-4);
-    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle);
+    border-block-end: var(--atlas-border-width-thin) solid var(--atlas-component-page-header-root-border);
     margin-block-end: var(--atlas-density-gap-section);
   }
   .atlas-page-header[data-borderless] { border-block-end: 0; padding-block-end: 0; }
   .atlas-page-header[data-size="display"] { padding-block: var(--atlas-density-gap-section); }
-  .atlas-page-header__breadcrumb { grid-column: 1 / -1; color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
+  .atlas-page-header__breadcrumb { grid-column: 1 / -1; color: var(--atlas-component-page-header-breadcrumb-text); font-size: var(--atlas-font-size-12); }
   .atlas-page-header__eyebrow {
     grid-column: 1 / -1;
     margin: 0;
-    color: var(--atlas-color-text-brand);
+    color: var(--atlas-component-page-header-eyebrow-text);
     font-family: var(--atlas-font-family-sans);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
@@ -8300,17 +8606,17 @@
   .atlas-prose > :is(header, footer) { color: var(--atlas-color-text-secondary); }
   .atlas-prose > footer {
     padding-block-start: var(--atlas-density-space-4);
-    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle);
+    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-component-prose-root-border);
     font-size: var(--atlas-font-size-12);
   }
   .atlas-prose aside {
     padding: var(--atlas-density-space-4);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-prose-root-bg);
     border-radius: var(--atlas-radius-md);
   }
   .atlas-prose aside > * + * { margin-block-start: var(--atlas-density-space-2); }
   .atlas-prose section > * + * { margin-block-start: var(--atlas-density-space-4); }
-  .atlas-prose address { color: var(--atlas-color-text-secondary); }
+  .atlas-prose address { color: var(--atlas-component-prose-root-text); }
   .atlas-prose a { overflow-wrap: anywhere; }
 }
 
@@ -8330,8 +8636,8 @@
   .atlas-quote__text {
     margin: 0;
     padding-inline-start: var(--atlas-density-space-4);
-    border-inline-start: var(--atlas-border-width-thick) solid var(--atlas-color-border-brand);
-    color: var(--atlas-color-text-primary);
+    border-inline-start: var(--atlas-border-width-thick) solid var(--atlas-component-quote-text-border);
+    color: var(--atlas-component-quote-text-text);
     font-family: var(--atlas-font-family-sans);
     font-size: var(--atlas-font-size-18);
     line-height: var(--atlas-leading-24);
@@ -8340,7 +8646,7 @@
   .atlas-quote__text > * + * { margin-block-start: var(--atlas-density-space-3); }
   .atlas-quote__caption {
     padding-inline-start: calc(var(--atlas-density-space-4) + var(--atlas-border-width-thick));
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-quote-caption-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -8382,7 +8688,7 @@
     aspect-ratio: var(--atlas-media-ratio, 16 / 9);
     border-radius: var(--atlas-radius-md);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-media-frame-bg);
   }
   .atlas-media__frame > :is(video, iframe, object, embed, img, canvas) {
     display: block;
@@ -8397,7 +8703,7 @@
   .atlas-media[data-ratio="a4"] { --atlas-media-ratio: 1 / 1.414; }
   .atlas-media > audio { display: block; inline-size: 100%; }
   .atlas-media__caption {
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-media-caption-text);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
     letter-spacing: var(--atlas-tracking-0-02);
@@ -8408,7 +8714,7 @@
   }
   .atlas-media__transcript > summary {
     cursor: pointer;
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-media-transcript-text);
     font-size: var(--atlas-font-size-12);
     min-block-size: var(--atlas-size-24);
     display: inline-flex;
@@ -8436,10 +8742,10 @@
     max-inline-size: 20rem;
     min-inline-size: 0;
     padding: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-calendar-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-calendar-root-bg);
+    color: var(--atlas-component-calendar-root-text);
     font-size: var(--_fs);
     line-height: var(--atlas-leading-22);
   }
@@ -8575,10 +8881,10 @@
     max-inline-size: 100%;
     min-inline-size: 0;
     padding: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-date-range-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-date-range-root-bg);
+    color: var(--atlas-component-date-range-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -8655,10 +8961,10 @@
     min-block-size: var(--_h);
     padding-block: var(--atlas-density-space-0-5);
     padding-inline: var(--atlas-density-control-padding-x) var(--atlas-density-space-1);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-time-picker-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-time-picker-root-bg);
+    color: var(--atlas-component-time-picker-root-text);
     transition: border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
   }
   .atlas-time-picker[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); }
@@ -8768,9 +9074,9 @@
    Symbols (command, option, arrows) always carry a visually hidden full name so screen readers say a word, not a glyph. */
 @layer atlas.components {
   .atlas-kbd {
-    --_bg: var(--atlas-color-bg-surface-sunken);
-    --_fg: var(--atlas-color-text-primary);
-    --_bd: var(--atlas-color-border-strong);
+    --_bg: var(--atlas-component-kbd-root-bg);
+    --_fg: var(--atlas-component-kbd-root-text);
+    --_bd: var(--atlas-component-kbd-root-border);
     --_min: var(--atlas-size-24);
     box-sizing: border-box;
     display: inline-flex;
@@ -8851,10 +9157,10 @@
 @layer atlas.components {
   .atlas-fab {
     --_s: calc(var(--atlas-space-12) + var(--atlas-space-2));
-    --_bg: var(--atlas-color-action-primary-bg);
-    --_bg-hover: var(--atlas-color-action-primary-bg-hover);
+    --_bg: var(--atlas-component-fab-root-bg);
+    --_bg-hover: var(--atlas-component-fab-root-bg-hover);
     --_bg-active: var(--atlas-color-action-primary-bg-active);
-    --_fg: var(--atlas-color-action-primary-text);
+    --_fg: var(--atlas-component-fab-root-text);
     --_bd: var(--atlas-color-action-primary-bg);
     --_shadow: var(--atlas-elevation-3);
     --_icon: var(--atlas-size-20);
@@ -8987,8 +9293,8 @@
 @layer atlas.components {
   .atlas-bottom-nav {
     --_h: var(--atlas-space-16);
-    --_bg: var(--atlas-color-bg-surface);
-    --_fg: var(--atlas-color-text-secondary);
+    --_bg: var(--atlas-component-bottom-navigation-bottom-nav-bg);
+    --_fg: var(--atlas-component-bottom-navigation-bottom-nav-text);
     --_fg-active: var(--atlas-color-text-primary);
     --_bd: var(--atlas-color-border-default);
     --_bar: var(--atlas-color-action-primary-bg);
@@ -9129,7 +9435,7 @@
     padding-inline: var(--atlas-density-space-1);
     border: var(--atlas-border-width-medium) solid var(--_bg);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-status-danger-solid-bg);
+    background: var(--atlas-component-bottom-navigation-badge-bg);
     color: var(--atlas-color-status-danger-solid-text);
     font-size: var(--atlas-font-size-10);
     line-height: 1;
@@ -9168,10 +9474,10 @@
     gap: var(--atlas-density-space-0-5);
     margin: 0;
     padding: var(--atlas-density-space-1);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-menubar-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-menubar-root-bg);
+    color: var(--atlas-component-menubar-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -9267,10 +9573,10 @@
     max-block-size: var(--_max-block, 100dvh);
     overflow: auto;
     overscroll-behavior: contain;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-hover-card-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-hover-card-root-bg);
+    color: var(--atlas-component-hover-card-root-text);
     box-shadow: var(--atlas-elevation-4);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -9371,10 +9677,10 @@
     margin-inline: auto;
     padding: 0;
     overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-command-palette-root-border);
     border-radius: var(--atlas-radius-xl);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-command-palette-root-bg);
+    color: var(--atlas-component-command-palette-root-text);
     box-shadow: var(--atlas-elevation-5);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -9595,10 +9901,10 @@
     min-block-size: var(--_h);
     padding-block: var(--atlas-density-space-0-5);
     padding-inline: var(--atlas-density-space-1);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-tag-input-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-tag-input-root-bg);
+    color: var(--atlas-component-tag-input-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     cursor: text;
@@ -9726,8 +10032,8 @@
   .atlas-rating {
     --_star: var(--atlas-size-24);
     --_cell: max(var(--_star), var(--atlas-size-24));
-    --_empty: var(--atlas-color-border-strong);
-    --_full: var(--atlas-color-action-primary-bg);
+    --_empty: var(--atlas-component-rating-root-empty);
+    --_full: var(--atlas-component-rating-root-full);
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
@@ -9794,7 +10100,7 @@
     .atlas-rating:not([data-readonly]):has(.atlas-rating__label:hover) .atlas-rating__item:has(.atlas-rating__label[data-half]:hover) { --_fill: 0.5; }
   }
 
-  .atlas-rating__item:has(.atlas-rating__input:focus-visible) .atlas-rating__glyph { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-sm); }
+  .atlas-rating__item:has(.atlas-rating__input:focus-visible) .atlas-rating__glyph { outline: var(--atlas-border-width-medium) solid var(--atlas-component-rating-item-outline); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-sm); }
   /* Half variant: the ring sits on the half that is focused. */
   .atlas-rating__item:has(.atlas-rating__input[data-half]:focus-visible) .atlas-rating__glyph { outline-offset: 0; }
 
@@ -9843,7 +10149,7 @@
   }
   .atlas-split-button__toggle {
     flex: none;
-    padding-inline: var(--atlas-density-space-2);
+    padding-inline: var(--atlas-component-split-button-toggle-padding);
     min-inline-size: max(var(--_h), var(--atlas-size-24));
     border-start-end-radius: var(--atlas-radius-md);
     border-end-end-radius: var(--atlas-radius-md);
@@ -9853,9 +10159,9 @@
   .atlas-split-button__toggle > svg { inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); fill: none; stroke: currentColor; pointer-events: none; transition: transform var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
   .atlas-split-button__toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
   .atlas-split-button__toggle[aria-expanded="true"] { background: var(--_bg-active); }
-  .atlas-split-button > .atlas-button:is(:disabled, [aria-disabled="true"]) { border-inline-start-color: var(--atlas-color-border-subtle); }
+  .atlas-split-button > .atlas-button:is(:disabled, [aria-disabled="true"]) { border-inline-start-color: var(--atlas-component-split-button-root-border); }
   .atlas-split-button > .atlas-button:is(:hover, :focus-visible, [aria-expanded="true"]) { z-index: var(--atlas-z-10); }
-  .atlas-split-button[data-variant="secondary"] > .atlas-split-button__toggle { border-inline-start-color: var(--atlas-color-action-secondary-border); }
+  .atlas-split-button[data-variant="secondary"] > .atlas-split-button__toggle { border-inline-start-color: var(--atlas-component-split-button-toggle-border); }
   .atlas-split-button[data-variant="secondary"] > .atlas-split-button__action { border-inline-end-width: 0; }
   @media (prefers-reduced-motion: reduce) { .atlas-split-button__toggle > svg { transition: none; } }
 }
@@ -9872,7 +10178,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     max-inline-size: var(--atlas-toc-max-inline-size, 18rem);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-toc-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -9900,7 +10206,7 @@
   .atlas-toc__title,
   .atlas-toc__summary {
     margin: 0 0 var(--atlas-density-space-2);
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-toc-title-text);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
     letter-spacing: var(--atlas-tracking-0-08);
@@ -9913,7 +10219,7 @@
 
   /* The rail: a hairline down the inline-start edge of the whole list; the current link draws a thick bar over it. */
   .atlas-toc > .atlas-toc__list,
-  .atlas-toc__details > .atlas-toc__list { border-inline-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); }
+  .atlas-toc__details > .atlas-toc__list { border-inline-start: var(--atlas-border-width-thin) solid var(--atlas-component-toc-list-border); }
 
   .atlas-toc__link {
     display: block;
@@ -10000,7 +10306,7 @@
   .atlas-avatar-group[data-size="xl"] .atlas-avatar-group__more { font-size: var(--atlas-font-size-16); }
 
   /* Overlap: a share of the avatar size, so the stack scales with data-size. Default keeps the small overlap from the avatar section. */
-  .atlas-avatar-group[data-overlap="none"] > li + li { margin-inline-start: var(--atlas-density-space-1); }
+  .atlas-avatar-group[data-overlap="none"] > li + li { margin-inline-start: var(--atlas-component-avatar-group-root-margin); }
   .atlas-avatar-group[data-overlap="lg"] > li + li { margin-inline-start: calc(var(--_more-size) * -0.2); }
 
   /* Overflow: hidden extras leave the layout and the accessibility tree; the count stands in for them. */
@@ -10020,12 +10326,12 @@
    Div form: <div class="atlas-meter__bar" role="meter" aria-valuemin aria-valuemax aria-valuenow aria-valuetext aria-labelledby data-tone=".." style="--atlas-meter-ratio:0.72"> (fill is the 0..1 ratio). */
 @layer atlas.components {
   .atlas-meter {
-    --_track: var(--atlas-color-bg-surface-sunken);
-    --_good: var(--atlas-color-status-success-icon);
+    --_track: var(--atlas-component-meter-root-track);
+    --_good: var(--atlas-component-meter-root-good);
     --_warn: var(--atlas-color-status-warning-icon);
     --_bad: var(--atlas-color-status-danger-icon);
     --_fill: var(--_good);
-    --_text: var(--atlas-color-text-secondary);
+    --_text: var(--atlas-component-meter-root-text);
     --_height: var(--atlas-space-2);
     display: grid;
     gap: var(--atlas-density-space-1-5);
@@ -10148,8 +10454,8 @@
   .atlas-progress-circle {
     --_size: var(--atlas-space-16);
     --_stroke: 3;
-    --_track: var(--atlas-color-border-default);
-    --_fill: var(--atlas-color-action-primary-bg);
+    --_track: var(--atlas-component-progress-circle-root-track);
+    --_fill: var(--atlas-component-progress-circle-root-fill);
     --_start: -90deg;
     --_flip: 1;
     position: relative;
@@ -10159,7 +10465,7 @@
     inline-size: var(--_size);
     block-size: var(--_size);
     vertical-align: middle;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-progress-circle-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -10240,8 +10546,8 @@
     padding-block: var(--atlas-density-space-2);
     padding-inline: var(--atlas-density-space-1);
     border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-secondary);
+    background: var(--atlas-component-navigation-rail-nav-rail-bg);
+    color: var(--atlas-component-navigation-rail-nav-rail-text);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
     transition: inline-size var(--atlas-motion-duration-100) var(--atlas-easing-standard);
@@ -10330,7 +10636,7 @@
     padding-inline: var(--atlas-density-space-1);
     border: var(--atlas-border-width-medium) solid var(--atlas-color-bg-surface);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-status-danger-solid-bg);
+    background: var(--atlas-component-navigation-rail-badge-bg);
     color: var(--atlas-color-status-danger-solid-text);
     font-size: var(--atlas-font-size-10);
     line-height: 1;
@@ -10393,8 +10699,8 @@
     padding: var(--atlas-density-space-4);
     border: var(--atlas-border-width-thin) dashed var(--atlas-color-border-strong);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-context-menu-context-region-bg);
+    color: var(--atlas-component-context-menu-context-region-text);
   }
   .atlas-context-region[data-state="open"] { border-style: solid; border-color: var(--atlas-color-action-primary-bg); }
   /* Suppress the touch callout and text selection that fight a long press, only on the region surface. */
@@ -10405,7 +10711,7 @@
   .atlas-context-menu { z-index: var(--atlas-z-1400); }
 
   .atlas-context-menu[data-atlas-ready]:popover-open:not([data-placed]) { visibility: hidden; }
-  .atlas-context-menu__hint { margin: 0; padding-block: var(--atlas-density-space-1-5); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
+  .atlas-context-menu__hint { margin: 0; padding-block: var(--atlas-density-space-1-5); padding-inline: var(--atlas-density-control-padding-x); color: var(--atlas-component-context-menu-hint-text); font-size: var(--atlas-font-size-12); }
 }
 
 /* ==========================================================================
@@ -10420,7 +10726,7 @@
   .atlas-sparkline {
     --_w: var(--atlas-space-24);
     --_h: var(--atlas-space-8);
-    --_color: var(--atlas-color-dataviz-1);
+    --_color: var(--atlas-component-sparkline-root-color);
     position: relative;
     display: inline-flex;
     flex-direction: column;
@@ -10430,7 +10736,7 @@
     align-self: start;
     justify-self: start;
     max-inline-size: 100%;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-sparkline-root-text);
   }
   .atlas-sparkline[data-size="sm"] { --_w: var(--atlas-space-16); --_h: var(--atlas-size-24); }
   .atlas-sparkline[data-size="lg"] { --_w: var(--atlas-space-32); --_h: var(--atlas-space-12); }
@@ -10470,7 +10776,7 @@
   /* End marker: a zero length round-capped stroke, so it stays a circle however the plot is stretched. */
   .atlas-sparkline__end { fill: none; stroke: var(--_color); stroke-width: var(--atlas-space-2); stroke-linecap: round; }
 
-  .atlas-sparkline__caption { font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-secondary); }
+  .atlas-sparkline__caption { font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-component-sparkline-caption-text); }
 
   .atlas-sparkline__table {
     border-collapse: collapse;
@@ -10538,14 +10844,14 @@
   .atlas-filter-bar__chip { min-block-size: max(var(--_h), var(--atlas-size-24)); max-inline-size: 100%; }
   .atlas-filter-bar__chip .atlas-tag__remove { align-self: center; }
 
-  .atlas-filter-bar__empty { margin: 0; color: var(--atlas-color-text-secondary); }
+  .atlas-filter-bar__empty { margin: 0; color: var(--atlas-component-filter-bar-empty-text); }
 
   .atlas-filter-bar > .atlas-button { --_h: inherit; min-block-size: max(var(--_h), var(--atlas-size-24)); font-size: inherit; }
   .atlas-filter-bar__add {
-    --_bg: var(--atlas-color-action-secondary-bg);
+    --_bg: var(--atlas-component-filter-bar-add-bg);
     --_bg-hover: var(--atlas-color-action-secondary-bg-hover);
     --_bg-active: var(--atlas-color-action-secondary-bg-active);
-    --_fg: var(--atlas-color-action-secondary-text);
+    --_fg: var(--atlas-component-filter-bar-add-text);
     --_bd: var(--atlas-color-action-secondary-border);
   }
   .atlas-filter-bar__add[aria-expanded="true"] { background: var(--_bg-active); }
@@ -10572,7 +10878,7 @@
   .atlas-split-pane {
     --_sep: var(--atlas-size-24);
     --_size: 50;
-    --_line: var(--atlas-color-border-strong);
+    --_line: var(--atlas-component-split-pane-root-line);
     --_primary: calc((100% - var(--_sep)) * var(--_size) / 100);
     display: grid;
     box-sizing: border-box;
@@ -10587,7 +10893,7 @@
   .atlas-split-pane[data-variant="bordered"] {
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-split-pane-root-bg);
     overflow: clip;
   }
 
@@ -10640,7 +10946,7 @@
   .atlas-split-pane[data-dragging] > .atlas-split-pane__separator::before { inline-size: var(--atlas-border-width-thick); }
   .atlas-split-pane[data-orientation="vertical"] > .atlas-split-pane__separator:hover::before,
   .atlas-split-pane[data-orientation="vertical"][data-dragging] > .atlas-split-pane__separator::before { inline-size: 100%; block-size: var(--atlas-border-width-thick); }
-  .atlas-split-pane__separator:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-medium) * -1); background: var(--atlas-color-bg-hover); }
+  .atlas-split-pane__separator:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-medium) * -1); background: var(--atlas-component-split-pane-separator-bg); }
   .atlas-split-pane__separator[aria-disabled="true"] { cursor: default; --_line: var(--atlas-color-border-default); }
   .atlas-split-pane__separator[aria-disabled="true"]::after { display: none; }
   .atlas-split-pane[data-dragging] { user-select: none; }
@@ -10666,7 +10972,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     min-inline-size: 0;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-transfer-list-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
@@ -10677,7 +10983,7 @@
   .atlas-transfer-list__panel { display: flex; flex-direction: column; gap: var(--atlas-density-space-1); min-inline-size: 0; align-self: start; }
   .atlas-transfer-list__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--atlas-density-space-3); }
   .atlas-transfer-list__title { color: var(--atlas-color-text-primary); }
-  .atlas-transfer-list__count { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
+  .atlas-transfer-list__count { color: var(--atlas-component-transfer-list-count-text); font-size: var(--atlas-font-size-12); }
 
   .atlas-transfer-list__list {
     position: relative; /* offsetParent for scrolling the active option into view */
@@ -10694,7 +11000,7 @@
     list-style: none;
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-transfer-list-list-bg);
     color: var(--atlas-color-text-primary);
   }
   .atlas-transfer-list__list:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); }
@@ -10784,13 +11090,13 @@
     box-sizing: border-box;
     min-inline-size: 0;
     max-inline-size: 100%;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-inline-edit-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
   }
   .atlas-inline-edit[data-size="sm"] { --_h: var(--atlas-density-control-height-sm); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
   .atlas-inline-edit[data-size="lg"] { --_h: var(--atlas-density-control-height-lg); font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); }
-  .atlas-inline-edit__label { display: block; margin-block-end: var(--atlas-density-space-1); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); }
+  .atlas-inline-edit__label { display: block; margin-block-end: var(--atlas-density-space-1); color: var(--atlas-component-inline-edit-label-text); font-size: var(--atlas-font-size-12); }
 
   /* Input (also the no-JS field) */
   .atlas-inline-edit__input {
@@ -10804,7 +11110,7 @@
     padding-inline: var(--atlas-density-space-2);
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-inline-edit-input-bg);
     color: inherit;
     font: inherit;
     text-align: start;
@@ -10902,14 +11208,14 @@
 
   /* Confirmation colours: a success (or danger) tint that holds 4.5:1 text contrast on every variant. */
   :is(.atlas-button, .atlas-icon-button).atlas-copy-button[data-state="copied"] {
-    --_bg: var(--atlas-color-status-success-bg);
+    --_bg: var(--atlas-component-copy-button-root-bg);
     --_bg-hover: var(--atlas-color-status-success-bg);
     --_bg-active: var(--atlas-color-status-success-bg);
-    --_fg: var(--atlas-color-status-success-text);
+    --_fg: var(--atlas-component-copy-button-root-text);
     --_bd: var(--atlas-color-status-success-border);
   }
   :is(.atlas-button, .atlas-icon-button).atlas-copy-button[data-state="error"] {
-    --_bg: var(--atlas-color-status-danger-bg);
+    --_bg: var(--atlas-component-copy-button-root-bg-error);
     --_bg-hover: var(--atlas-color-status-danger-bg);
     --_bg-active: var(--atlas-color-status-danger-bg);
     --_fg: var(--atlas-color-status-danger-text);
@@ -10952,14 +11258,14 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-bottom-sheet-root-border);
     border-block-end-width: 0;
     border-start-start-radius: var(--atlas-radius-xl);
     border-start-end-radius: var(--atlas-radius-xl);
     border-end-start-radius: 0;
     border-end-end-radius: 0;
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-bottom-sheet-root-bg);
+    color: var(--atlas-component-bottom-sheet-root-text);
     box-shadow: var(--atlas-elevation-5);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -11132,8 +11438,8 @@
   .atlas-range-slider {
     --_thumb: var(--atlas-space-7);
     --_track: var(--atlas-space-1-5);
-    --_fill: var(--atlas-color-action-primary-bg);
-    --_rail: var(--atlas-color-border-input);
+    --_fill: var(--atlas-component-range-slider-root-fill);
+    --_rail: var(--atlas-component-range-slider-root-rail);
     --_knob: var(--atlas-color-action-primary-bg);
     display: grid;
     gap: var(--atlas-density-space-1);
@@ -11144,7 +11450,7 @@
   .atlas-range-slider[data-size="lg"] { --_thumb: var(--atlas-space-8); --_track: var(--atlas-space-2); }
 
   .atlas-range-slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--atlas-density-space-3); }
-  .atlas-range-slider__label { color: var(--atlas-color-text-primary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); letter-spacing: var(--atlas-tracking-0-02); }
+  .atlas-range-slider__label { color: var(--atlas-component-range-slider-label-text); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); letter-spacing: var(--atlas-tracking-0-02); }
   .atlas-range-slider__output { color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .atlas-range-slider__control { position: relative; box-sizing: border-box; min-block-size: max(var(--_thumb), var(--atlas-density-control-height-sm)); touch-action: pan-y; }
@@ -11253,10 +11559,10 @@
     max-inline-size: calc(var(--atlas-space-32) * 2.5);
     min-inline-size: 0;
     padding: var(--atlas-density-gap-field);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-color-picker-root-border);
     border-radius: var(--atlas-radius-lg);
-    background-color: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background-color: var(--atlas-component-color-picker-root-bg);
+    color: var(--atlas-component-color-picker-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -11389,6 +11695,7 @@
    Formatted values (phone, card, date) stay left to right and sit at the inline end. */
 @layer atlas.components {
   .atlas-masked-input {
+    color: var(--atlas-component-masked-input-control-text);
     direction: ltr;
     text-align: start;
     font-variant-numeric: tabular-nums;
@@ -11411,7 +11718,7 @@
     overflow: hidden;
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-lightbox-thumb-bg);
     line-height: 0;
   }
   .atlas-lightbox__thumb img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -11429,8 +11736,8 @@
     overflow: hidden;
     border: var(--atlas-border-width-none);
     border-radius: 0;
-    background: var(--atlas-color-bg-nav);
-    color: var(--atlas-color-text-on-nav);
+    background: var(--atlas-component-lightbox-root-bg);
+    color: var(--atlas-component-lightbox-root-text);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
     overscroll-behavior: contain;
@@ -11596,8 +11903,8 @@
     border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
     border-block-start: var(--atlas-border-width-thick) solid var(--atlas-color-action-primary-bg);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface-raised);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-tour-card-bg);
+    color: var(--atlas-component-tour-card-text);
     box-shadow: var(--atlas-elevation-4);
     font-size: var(--atlas-font-size-14);
     line-height: var(--atlas-leading-22);
@@ -11609,7 +11916,7 @@
   .atlas-tour__card[data-centered] { inset: 0; margin: auto; block-size: fit-content; }
 
   .atlas-tour__title { margin: 0 0 var(--atlas-density-space-2); font-size: var(--atlas-font-size-16); line-height: var(--atlas-leading-24); letter-spacing: var(--atlas-tracking-0); font-weight: var(--atlas-font-weight-400); color: var(--atlas-color-text-primary); overflow-wrap: anywhere; }
-  .atlas-tour__body { margin: 0; color: var(--atlas-color-text-secondary); overflow-wrap: anywhere; }
+  .atlas-tour__body { margin: 0; color: var(--atlas-component-tour-body-text); overflow-wrap: anywhere; }
   .atlas-tour__body > * + * { margin-block-start: var(--atlas-density-space-2); }
 
   .atlas-tour__progress { display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-density-space-3); margin-block-start: var(--atlas-density-space-3); }
@@ -11652,8 +11959,8 @@
   .atlas-footer {
     margin-block-start: var(--atlas-density-space-8);
     padding-block: var(--atlas-density-space-5);
-    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle);
-    color: var(--atlas-color-text-secondary);
+    border-block-start: var(--atlas-border-width-thin) solid var(--atlas-component-footer-root-border);
+    color: var(--atlas-component-footer-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -11677,7 +11984,7 @@
     display: inline-flex;
     align-items: center;
     min-block-size: var(--atlas-size-24);
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-footer-links-text);
     text-decoration: underline;
     text-underline-offset: .2em;
   }
@@ -11699,15 +12006,15 @@
 /* Atlas coachmark. An anchored bubble that points at one control: a step, a title, a body and two actions. */
 @layer atlas.components {
   .atlas-coachmark {
-    --_bg: var(--atlas-color-bg-inverse);
-    --_ink: var(--atlas-color-text-inverse);
+    --_bg: var(--atlas-component-coachmark-root-bg);
+    --_ink: var(--atlas-component-coachmark-root-text);
     position: relative;
     max-inline-size: 20rem;
     padding: var(--atlas-density-space-4);
     border-radius: var(--atlas-radius-lg);
     background: var(--_bg);
     color: var(--_ink);
-    box-shadow: var(--atlas-elevation-3);
+    box-shadow: var(--atlas-component-coachmark-root-elevation);
   }
   .atlas-coachmark__step {
     margin: 0 0 var(--atlas-density-space-1);
@@ -11745,9 +12052,9 @@
     inline-size: fit-content;
     max-inline-size: 100%;
     padding: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-captcha-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-captcha-root-bg);
   }
   .atlas-captcha__row { display: flex; align-items: center; gap: var(--atlas-density-space-3); }
   .atlas-captcha__challenge {
@@ -11758,7 +12065,7 @@
     min-block-size: var(--atlas-size-24);
     padding-inline: var(--atlas-density-space-2);
     border-radius: var(--atlas-radius-2xs);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-captcha-challenge-bg);
     color: var(--atlas-color-text-primary);
     font-variant-numeric: tabular-nums;
     letter-spacing: .12em;
@@ -11806,9 +12113,9 @@
     align-items: stretch;
     inline-size: 100%;
     min-block-size: var(--atlas-density-control-height-md);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-affix-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
+    background: var(--atlas-component-affix-root-bg);
     overflow: hidden;
   }
   .atlas-affix:focus-within {
@@ -11822,7 +12129,7 @@
     flex: none;
     padding-inline: var(--atlas-density-space-3);
     border: var(--atlas-border-width-none);
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-affix-item-bg);
     color: var(--atlas-color-text-secondary);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
@@ -11863,12 +12170,12 @@
     outline-offset: var(--atlas-focus-ring-offset);
     border-radius: var(--atlas-radius-2xs);
   }
-  .atlas-show-more__excerpt { display: block; color: var(--atlas-color-text-primary); }
+  .atlas-show-more__excerpt { display: block; color: var(--atlas-component-show-more-excerpt-text); }
   .atlas-show-more__label {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--atlas-size-24);
-    color: var(--atlas-color-text-link);
+    color: var(--atlas-component-show-more-label-text);
     text-decoration: underline;
     text-underline-offset: .2em;
   }
@@ -11876,7 +12183,7 @@
   .atlas-show-more[open] .atlas-show-more__label-closed { display: none; }
   .atlas-show-more[open] .atlas-show-more__label-open { display: inline; }
   .atlas-show-more__more { margin-block-start: var(--atlas-density-space-2); color: var(--atlas-color-text-primary); }
-  .atlas-show-more[data-variant="plain"] .atlas-show-more__label { color: var(--atlas-color-text-secondary); text-decoration: none; }
+  .atlas-show-more[data-variant="plain"] .atlas-show-more__label { color: var(--atlas-component-show-more-label-text-plain); text-decoration: none; }
 }
 
 /* ==========================================================================
@@ -11889,17 +12196,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--atlas-density-space-2);
+    gap: var(--atlas-component-load-more-root-gap);
     padding-block: var(--atlas-density-space-4);
   }
   .atlas-load-more__status {
     margin: 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-load-more-status-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
   .atlas-load-more[data-align="start"] { align-items: flex-start; }
-  .atlas-load-more[data-state="loading"] .atlas-load-more__status { color: var(--atlas-color-text-primary); }
+  .atlas-load-more[data-state="loading"] .atlas-load-more__status { color: var(--atlas-component-load-more-status-text-loading); }
 }
 
 /* ==========================================================================
@@ -11908,9 +12215,9 @@
 
 /* Atlas datetime. A date field and a time field as one labelled group, with the zone named in words. */
 @layer atlas.components {
-  .atlas-datetime { display: grid; gap: var(--atlas-density-space-1); }
+  .atlas-datetime { display: grid; gap: var(--atlas-component-datetime-root-gap); }
   .atlas-datetime__label {
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-datetime-label-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -11918,7 +12225,7 @@
   .atlas-datetime__field { flex: 1 1 9rem; min-inline-size: 0; }
   .atlas-datetime__zone {
     margin: 0;
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-datetime-zone-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -11940,14 +12247,14 @@
     min-block-size: 1.25rem;
     padding-inline: var(--atlas-density-space-1);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-status-danger-solid-bg);
-    color: var(--atlas-color-status-danger-solid-text);
+    background: var(--atlas-component-count-root-bg);
+    color: var(--atlas-component-count-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .atlas-count[data-tone="neutral"] {
-    background: var(--atlas-color-bg-surface-sunken);
+    background: var(--atlas-component-count-root-bg-neutral);
     color: var(--atlas-color-text-primary);
     box-shadow: inset 0 0 0 var(--atlas-border-width-thin) var(--atlas-color-border-subtle);
   }
@@ -12002,10 +12309,10 @@
     gap: var(--atlas-density-space-1) var(--atlas-density-space-3);
     box-sizing: border-box;
     padding: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-notification-row-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-notification-row-root-bg);
+    color: var(--atlas-component-notification-row-root-text);
   }
   .atlas-notification-row[data-unread="true"] {
     border-color: var(--atlas-color-border-strong);
@@ -12086,7 +12393,7 @@
    what each format is for and what happens after it is chosen. The browser never builds the file. */
 @layer atlas.components {
   .atlas-export-menu { display: inline-block; max-inline-size: 100%; }
-  .atlas-export-menu__trigger { gap: var(--atlas-density-space-1-5); }
+  .atlas-export-menu__trigger { gap: var(--atlas-component-export-menu-trigger-gap); }
   .atlas-export-menu__caret { flex: none; inline-size: var(--atlas-size-8); block-size: var(--atlas-size-8); fill: currentColor; }
   /* Wider than a plain action menu: every item carries a name and a sentence. */
   .atlas-export-menu__menu {
@@ -12095,7 +12402,7 @@
   }
   .atlas-export-menu__item {
     align-items: flex-start;
-    gap: var(--atlas-density-space-2-5);
+    gap: var(--atlas-component-export-menu-item-gap);
     padding-block: var(--atlas-density-space-2);
   }
   .atlas-export-menu__format {
@@ -12103,7 +12410,7 @@
     box-sizing: border-box;
     min-inline-size: var(--atlas-space-10);
     padding-block-start: var(--atlas-density-space-0-5);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-export-menu-format-text);
     font-family: var(--atlas-font-family-sans);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
@@ -12127,13 +12434,13 @@
    is the menu component; this only styles the trigger in its cell and the destructive item in the list. */
 @layer atlas.components {
   .atlas-row-actions { inline-size: 1%; white-space: nowrap; }
-  .atlas-row-actions__trigger { color: var(--atlas-color-icon-secondary); }
-  .atlas-row-actions__trigger:hover { color: var(--atlas-color-icon-primary); }
+  .atlas-row-actions__trigger { color: var(--atlas-component-row-actions-trigger-text); }
+  .atlas-row-actions__trigger:hover { color: var(--atlas-component-row-actions-trigger-text-hover); }
   .atlas-row-actions__menu { --atlas-menu-min-inline-size: 12rem; }
   /* The last item takes things away: its ink, its hover surface and the separator above it all say so. */
   .atlas-row-actions__menu .atlas-menu__item[data-variant="danger"] { color: var(--atlas-color-action-danger-ghost-text); }
   .atlas-row-actions__menu .atlas-menu__item[data-variant="danger"]:is(:hover, :focus-visible) {
-    background: var(--atlas-color-action-danger-ghost-bg-hover);
+    background: var(--atlas-component-row-actions-menu-bg);
     color: var(--atlas-color-action-danger-ghost-text);
   }
 }
@@ -12146,8 +12453,8 @@
 @layer atlas.components {
   .atlas-utility-bar {
     box-sizing: border-box;
-    background: var(--atlas-color-bg-inverse);
-    color: var(--atlas-color-text-inverse);
+    background: var(--atlas-component-utility-bar-root-bg);
+    color: var(--atlas-component-utility-bar-root-text);
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
   }
@@ -12163,7 +12470,7 @@
     padding-block: var(--atlas-density-space-1);
     padding-inline: var(--atlas-density-space-4);
   }
-  .atlas-utility-bar__note { margin: 0; color: var(--atlas-color-text-inverse-secondary); }
+  .atlas-utility-bar__note { margin: 0; color: var(--atlas-component-utility-bar-note-text); }
   .atlas-utility-bar__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-density-space-1) var(--atlas-density-space-4); }
   .atlas-utility-bar__link {
     display: inline-flex;
@@ -12187,8 +12494,8 @@
   .atlas-cta-band {
     box-sizing: border-box;
     padding-block: var(--atlas-density-space-12);
-    background: var(--atlas-color-bg-inverse);
-    color: var(--atlas-color-text-inverse);
+    background: var(--atlas-component-cta-band-root-bg);
+    color: var(--atlas-component-cta-band-root-text);
   }
   .atlas-cta-band :focus-visible { outline-color: var(--atlas-color-border-focus-on-inverse); }
   .atlas-cta-band__inner {
@@ -12217,7 +12524,7 @@
   }
   .atlas-cta-band__text {
     margin: 0;
-    color: var(--atlas-color-text-inverse-secondary);
+    color: var(--atlas-component-cta-band-text-text);
     font-size: var(--atlas-font-size-16);
     line-height: var(--atlas-leading-24);
   }
@@ -12233,8 +12540,8 @@
   .atlas-hero {
     box-sizing: border-box;
     padding-block: var(--atlas-density-space-12);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-hero-root-bg);
+    color: var(--atlas-component-hero-root-text);
   }
   .atlas-hero[data-surface="inverse"] {
     background: var(--atlas-color-bg-inverse);
@@ -12260,7 +12567,7 @@
   }
   .atlas-hero__overline {
     margin: 0;
-    color: var(--atlas-color-text-brand);
+    color: var(--atlas-component-hero-overline-text);
     font-family: var(--atlas-font-family-sans);
     font-size: var(--atlas-font-size-10);
     line-height: var(--atlas-leading-14);
@@ -12344,10 +12651,10 @@
     max-inline-size: 100%;
     padding-block: 0;
     padding-inline: var(--atlas-density-control-padding-x);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-filter-pills-filter-pill-border);
     border-radius: var(--atlas-radius-full);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-filter-pills-filter-pill-bg);
+    color: var(--atlas-component-filter-pills-filter-pill-text);
     font: inherit;
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
@@ -12406,10 +12713,10 @@
     box-sizing: border-box;
     min-block-size: var(--atlas-size-24);
     padding: var(--atlas-density-space-4);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-input);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-choice-card-root-border);
     border-radius: var(--atlas-radius-lg);
-    background: var(--atlas-color-bg-surface);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-choice-card-root-bg);
+    color: var(--atlas-component-choice-card-root-text);
     cursor: pointer;
     transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard),
       border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
@@ -12503,10 +12810,10 @@
     max-inline-size: 100%;
     padding-block: var(--atlas-density-space-1);
     padding-inline: var(--atlas-density-space-3);
-    border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default);
+    border: var(--atlas-border-width-thin) solid var(--atlas-component-copy-value-root-border);
     border-radius: var(--atlas-radius-md);
-    background: var(--atlas-color-bg-surface-sunken);
-    color: var(--atlas-color-text-primary);
+    background: var(--atlas-component-copy-value-root-bg);
+    color: var(--atlas-component-copy-value-root-text);
   }
   .atlas-copy-value__value {
     flex: 1 1 auto;
@@ -12536,7 +12843,7 @@
   .atlas-output {
     display: inline-flex;
     flex-direction: column;
-    gap: var(--atlas-density-space-1);
+    gap: var(--atlas-component-output-root-gap);
     min-inline-size: 0;
   }
 
@@ -12544,7 +12851,7 @@
     font-size: var(--atlas-font-size-12);
     line-height: var(--atlas-leading-18);
     letter-spacing: var(--atlas-tracking-0-02);
-    color: var(--atlas-color-text-secondary);
+    color: var(--atlas-component-output-label-text);
   }
 
   .atlas-output__value {
@@ -12558,7 +12865,7 @@
     line-height: var(--atlas-leading-24);
     letter-spacing: var(--atlas-tracking-0);
     font-variant-numeric: tabular-nums;
-    color: var(--atlas-color-text-primary);
+    color: var(--atlas-component-output-value-text);
     overflow-wrap: anywhere;
     transition: color var(--atlas-motion-duration-200) var(--atlas-easing-standard);
   }

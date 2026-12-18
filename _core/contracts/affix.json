@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "affix",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "A text control with a fixed start or end part: a currency code, a unit, a domain. The input keeps .atlas-text-field; the parts are spans.",
   "root": {
@@ -71,6 +71,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-affix-root-bg",
+    "--atlas-component-affix-root-border",
+    "--atlas-component-affix-item-bg"
+  ],
   "ai": {
     "usageHints": [
       "Wrap the input in .atlas-affix and give the spans .atlas-affix__item"

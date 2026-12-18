@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "count",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "A number in a pill: on its own, or pinned to the corner of a control to show how many items are waiting.",
   "root": {
@@ -77,6 +77,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-count-root-bg",
+    "--atlas-component-count-root-text",
+    "--atlas-component-count-root-bg-neutral"
+  ],
   "ai": {
     "usageHints": [
       "Add data-overlay inside a positioned control"

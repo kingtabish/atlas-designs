@@ -47,7 +47,7 @@
      "value": 1.2,
      "unit": "s"
     },
-    "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field, skeleton and spinner."
+    "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton."
    }
   }
  }

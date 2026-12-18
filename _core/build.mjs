@@ -942,15 +942,32 @@ const contractExampleDocs = [];
   if (physical.length) warn(`_core/atlas.css: ${physical.length} physical properties (use logical ones instead).`);
 }
 {
-  {
+  const bsCT = cssBanners(css);
+  const secOf = (name) => { const bi = bsCT.findIndex((b) => b.title.startsWith(`Component: ${name} (`)); if (bi < 0) return null; return css.slice(bsCT[bi].end, bi + 1 < bsCT.length ? bsCT[bi + 1].at : css.length).replace(/\/\*[\s\S]*?\*\//g, ''); };
+  const compSpecs = specs.filter((s) => s.type === 'component');
   let used = 0;
   for (const t of componentTokens) {
-    if (!css.includes('var(' + t.cssVar + ')')) fail(`_core/component-tokens.json ${t.id}: ${t.cssVar} is not wired into any component CSS rule.`);
+    const body = secOf(t.component);
+    if (body === null) fail(`_core/component-tokens.json ${t.id}: component "${t.component}" has no CSS section.`);
+    else if (!body.includes('var(' + t.cssVar + ')')) fail(`_core/component-tokens.json ${t.id}: ${t.cssVar} is not wired into the ${t.component} component CSS rules.`);
     else used += 1;
   }
-  warnings.push(`component tokens wired into component CSS: ${used} of ${componentTokens.length}`);
+  for (const s of compSpecs) {
+    const own = componentTokens.filter((t) => t.component === s.name);
+    if (!own.length) fail(`_core/component-tokens.json: component "${s.name}" has no tier-3 component token; every component spec needs at least one.`);
+    const seen = new Map();
+    for (const t of own) {
+      const p = String(t.value);
+      if (seen.has(p)) fail(`_core/component-tokens.json: ${t.id} repeats the value ${p} already used by ${seen.get(p)} in the same component; keep one token per value.`);
+      else seen.set(p, t.id);
+    }
+  }
+  const knownComp = new Set(compSpecs.map((s) => s.name));
+  for (const t of componentTokens) if (!knownComp.has(t.component)) fail(`_core/component-tokens.json ${t.id}: "${t.component}" is not a component spec.`);
+  warnings.push(`component tokens wired into component CSS: ${used} of ${componentTokens.length} across ${new Set(componentTokens.map((t) => t.component)).size} components`);
 }
 // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
+{
   const bs = cssBanners(css);
   const mi = bs.findIndex((b) => b.title === 'Motion and interaction');
   if (mi < 0) fail('_core/atlas.css: the "Motion and interaction" section is missing.');
@@ -1554,7 +1571,7 @@ ${simpleTable(pick(/^--atlas-easing-/), false)}${classBlock('motion')}`;
     }).join('\n');
     const samples = {};
     for (const t of componentTokens) samples[t.component] = `--atlas-component-${t.component}-*`;
-    return `Tier 3 component tokens are scoped override points. Every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into that component's CSS. Naming is \`component.<component>.<part>.<property>[.<state>]\` to \`--atlas-component-<component>-<part>-<property>[-<state>]\`, generated into the token layer of \`_core/atlas.css\` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. ${componentTokens.length} tokens across ${comps.length} components.
+    return `Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is \`component.<component>.<part>.<property>[.<state>]\` to \`--atlas-component-<component>-<part>-<property>[-<state>]\`, generated into the token layer of \`_core/atlas.css\` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. ${componentTokens.length} tokens across ${comps.length} components.
 
 ${comps.map((comp) => `### ${comp}
 
@@ -1597,7 +1614,7 @@ ${rows}`;
 | \`_core/contracts/<name>.json\` | One contract per component (${Object.keys(contracts).length} generated from the specs): root selector and elements, data-* and ARIA props with allowed values, slots and anatomy, states, accessibility roles, keyboard map and WCAG criteria, events, component tokens, AI hints and minimal markup. Example: ${contractList}. |
 | \`_core/contracts/index.json\` | The contract index: name, version, status, root and file for every component. |
 | \`_core/contracts/schema.json\` | JSON Schema 2020-12 for \`atlas.component/1\`. |
-| \`_core/component-tokens.json\` | Tier-3 DTCG component tokens for ${new Set(componentTokens.map((t) => t.component)).size} core components. |
+| \`_core/component-tokens.json\` | Tier-3 DTCG component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs. |
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
@@ -2017,7 +2034,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     out['llms.txt'] = [
       '# Atlas Design',
       '',
-      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive and ${c.semanticTokens} semantic tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
+      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',

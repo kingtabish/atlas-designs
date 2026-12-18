@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+/**
+ * Atlas accessibility regression check.
+ *
+ * Loads every route in Chromium (specs as #c/<name>, plus #overview and #canvas), injects
+ * axe-core and runs the WCAG 2.0/2.1/2.2 A and AA rule sets on the rendered page. Fails on any
+ * serious or critical violation; moderate and minor findings are reported as counts for follow-up.
+ *
+ *   npm i -D axe-core && npx playwright install chromium
+ *   node _core/a11y.mjs
+ *   node _core/a11y.mjs --browser chromium|firefox|webkit
+ *   node _core/a11y.mjs --route button --verbose
+ *
+ * Exit codes: 0 clean, 1 serious/critical violations found, 2 axe-core or Playwright missing.
+ */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
+const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
+
+const arg = (name, def) => { const i = process.argv.indexOf(name); return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def; };
+const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 'chromium')) ? arg('--browser', 'chromium') : 'chromium';
+const only = arg('--route', null);
+const verbose = process.argv.includes('--verbose');
+
+const routes = ['overview', 'canvas', ...D.specs.map((s) => s.name)];
+const hashFor = (r) => (r === 'overview' || r === 'canvas' ? `#${r}` : `#c/${r}`);
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+};
+const server = http.createServer((req, res) => {
+  const rel = decodeURIComponent((req.url || '/').split('?')[0]);
+  const file = path.join(root, rel === '/' ? 'index.html' : rel);
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    res.writeHead(404, { 'content-type': 'text/plain' }); res.end('not found'); return;
+  }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}/index.html`;
+
+const axePath = path.join(root, 'node_modules/axe-core/axe.min.js');
+if (!fs.existsSync(axePath)) {
+  console.error('axe-core is not installed. Run: npm i -D axe-core');
+  server.close();
+  process.exit(2);
+}
+const axeSource = fs.readFileSync(axePath, 'utf8');
+const playwright = await import('playwright').catch(() => null);
+if (!playwright) {
+  console.error(`Playwright is not installed. Run: npm i -D playwright && npx playwright install ${browserName}`);
+  server.close();
+  process.exit(2);
+}
+
+const browser = await playwright[browserName].launch();
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+const page = await context.newPage();
+
+const totals = { serious: 0, critical: 0, moderate: 0, minor: 0, routesWithFindings: 0 };
+const byRule = new Map();
+const failedRoutes = [];
+const list = only ? routes.filter((r) => r === only) : routes;
+if (!list.length) { console.error(`No route named ${only}`); await browser.close(); server.close(); process.exit(1); }
+
+for (const route of list) {
+  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
+  await page.waitForTimeout(150);
+  const result = await page.evaluate(async (source) => {
+    // eslint-disable-next-line no-eval
+    (0, eval)(source);
+    const r = await window.axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+      resultTypes: ['violations'],
+    });
+    return r.violations.map((v) => ({
+      id: v.id, impact: v.impact || 'minor', help: v.help, helpUrl: v.helpUrl,
+      nodes: v.nodes.slice(0, 8).map((n) => ({ target: n.target.join(' '), summary: String(n.failureSummary || '').replace(/\s*\n\s*/g, ' | ').slice(0, 500), html: String(n.html || '').slice(0, 220) })),
+      count: v.nodes.length,
+    }));
+  }, axeSource);
+  if (result.length) totals.routesWithFindings += 1;
+  let seriousHere = false;
+  for (const v of result) {
+    const impact = ['critical', 'serious', 'moderate', 'minor'].includes(v.impact) ? v.impact : 'minor';
+    totals[impact] += v.count;
+    const prev = byRule.get(v.id) || { impact, count: 0, routes: new Set(), help: v.help };
+    prev.count += v.count; prev.routes.add(route); byRule.set(v.id, prev);
+    if (impact === 'serious' || impact === 'critical') seriousHere = true;
+    if (verbose || impact === 'serious' || impact === 'critical') {
+      console.log(`${route}: [${impact}] ${v.id} x${v.count} — ${v.help}`);
+      for (const n of v.nodes) console.log(`   ${n.target} :: ${n.summary} :: ${n.html}`);
+    }
+  }
+  if (seriousHere) failedRoutes.push(route);
+  if (verbose && !result.length) console.log(`${route}: 0 violations`);
+}
+
+await browser.close();
+server.close();
+
+console.log(`\naxe-core WCAG A/AA across ${list.length} routes in ${browserName}: serious ${totals.serious}, critical ${totals.critical}, moderate ${totals.moderate}, minor ${totals.minor}.`);
+if (byRule.size) {
+  console.log('Violations by rule:');
+  for (const [id, v] of [...byRule.entries()].sort((a, b) => b[1].count - a[1].count)) console.log(`  ${id} (${v.impact}) x${v.count} on ${v.routes.size} route(s): ${v.help}`);
+}
+if (failedRoutes.length) {
+  console.log(`FAIL: serious or critical violations on ${failedRoutes.length} route(s): ${failedRoutes.join(', ')}`);
+  process.exit(1);
+}
+console.log('PASS: no serious or critical violations.');

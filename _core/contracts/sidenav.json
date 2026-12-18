@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "sidenav",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Vertical navigation of links with collapsible groups and an optional icon rail. Collapse state is exposed through an event.",
   "root": {
@@ -128,6 +128,11 @@
       "name": "atlas:toggle",
       "detail": "{open, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-sidenav-root-bg",
+    "--atlas-component-sidenav-root-text",
+    "--atlas-component-sidenav-root-border"
   ],
   "ai": {
     "usageHints": [

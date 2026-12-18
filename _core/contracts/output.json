@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "output",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "A calculated or result value in the native <output> element, with an optional label and unit. Changes announce themselves, because <output> carries the status role.",
   "root": {
@@ -87,6 +87,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-output-label-text",
+    "--atlas-component-output-value-text",
+    "--atlas-component-output-root-gap"
+  ],
   "ai": {
     "usageHints": [
       "Wrap in .atlas-output; the label's for points at the output id",

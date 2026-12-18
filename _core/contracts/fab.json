@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "fab",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Floating action button: the one primary action of a screen. Sizes, extended with label, position helper with safe areas, tooltip for icon-only.",
   "root": {
@@ -140,6 +140,11 @@
       "name": "atlas:collapse",
       "detail": "{collapsed}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-fab-root-bg",
+    "--atlas-component-fab-root-text",
+    "--atlas-component-fab-root-bg-hover"
   ],
   "ai": {
     "usageHints": [

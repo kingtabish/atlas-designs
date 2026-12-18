@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "cta-band",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Full-width call-to-action band with a heading, one line of text and two actions on the inverse surface.",
   "root": {
@@ -99,6 +99,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-cta-band-root-bg",
+    "--atlas-component-cta-band-root-text",
+    "--atlas-component-cta-band-text-text"
+  ],
   "ai": {
     "usageHints": [
       "Place cta-band near the end of a marketing page",

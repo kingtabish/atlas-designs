@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "notification-row",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "One thing that happened: icon, title, body, when, unread state and a link, in a list that carries its own unread count.",
   "root": {
@@ -150,6 +150,11 @@
       "name": "atlas:change",
       "detail": "{unread, total}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-notification-row-root-bg",
+    "--atlas-component-notification-row-root-text",
+    "--atlas-component-notification-row-root-border"
   ],
   "ai": {
     "usageHints": [

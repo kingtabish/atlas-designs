@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "accordion",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Stack of expandable sections on native <details>. Exclusive groups with the name attribute. Height animation where supported.",
   "root": {
@@ -100,6 +100,11 @@
       "name": "atlas:toggle",
       "detail": "{open, source} on the item"
     }
+  ],
+  "tokens": [
+    "--atlas-component-accordion-root-bg",
+    "--atlas-component-accordion-root-text",
+    "--atlas-component-accordion-root-border"
   ],
   "ai": {
     "usageHints": [

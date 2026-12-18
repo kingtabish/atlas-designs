@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "figure",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Figure with figcaption and fixed aspect ratio. Alt text is required.",
   "root": {
@@ -79,6 +79,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-figure-media-bg",
+    "--atlas-component-figure-media-border",
+    "--atlas-component-figure-caption-text"
+  ],
   "ai": {
     "usageHints": [
       "Set --atlas-figure-ratio or data-ratio",

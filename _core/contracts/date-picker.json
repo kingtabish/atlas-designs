@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "date-picker",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Date field with typed entry and a calendar dialog. Range, min/max, locale and calendar system.",
   "root": {
@@ -170,6 +170,11 @@
       "name": "atlas:change",
       "detail": "{value}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-date-picker-control-bg",
+    "--atlas-component-date-picker-control-text",
+    "--atlas-component-date-picker-popup-bg"
   ],
   "ai": {
     "usageHints": [

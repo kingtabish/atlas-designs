@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "transfer-list",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Two multi-select listboxes with buttons that move items between them. Select with Space or click, move with Enter, Alt+Arrow or the buttons.",
   "root": {
@@ -202,6 +202,11 @@
       "name": "atlas:change",
       "detail": "{values, available, moved, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-transfer-list-root-text",
+    "--atlas-component-transfer-list-list-bg",
+    "--atlas-component-transfer-list-count-text"
   ],
   "ai": {
     "usageHints": [

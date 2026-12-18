@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "context-menu",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Menu opened at the pointer by right-click, at the focused element by Shift+F10 or the Menu key, and by long press on touch. Reuses the menu surface.",
   "root": {
@@ -154,6 +154,11 @@
       "name": "atlas:close",
       "detail": "{reason: \"escape\" | \"outside\" | \"action\" | \"tab\" | \"scroll\" | \"resize\" | \"programmatic\", source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-context-menu-context-region-bg",
+    "--atlas-component-context-menu-context-region-text",
+    "--atlas-component-context-menu-hint-text"
   ],
   "ai": {
     "usageHints": [

@@ -113,11 +113,13 @@ The offline copy of Atlas Design: the stylesheet, the script, the data and the t
 - \`_core/atlas.js\`: the only script; enhances components that need behaviour and sets \`window.Atlas\` (\`Atlas.version\`, \`Atlas.prefs\`, \`Atlas.init()\`, \`Atlas.toast\`, \`Atlas.openDialog\` and the rest of the JavaScript API in \`llms-full.txt\`).
 - \`_core/atlas.data.js\`: the component specs, examples and guides as JSON in \`window.ATLAS_DATA\`; \`index.html\` and \`components.html\` read it. A page you build with Atlas does not load it.
 - \`_core/primitives.json\` and \`_core/semantics.json\`: the tokens in W3C Design Tokens (DTCG) format, for Figma variables or other tools. Semantics hold the roles a page uses; primitives hold the raw palette and scales they point at. Other modes (dark, compact, spacious, reduced motion) sit in \`$extensions.atlas.modes\`.
-- \`_core/component-tokens.json\`: tier-3 component tokens: scoped aliases to semantic tokens for core components (the CSS carries them as \`--atlas-component-*\`). Override one on a selector to restyle one component.
+- \`_core/component-tokens.json\`: tier-3 component tokens for all ${flat.length} components: scoped aliases to semantic tokens, one token per value, wired into the component CSS (carried as \`--atlas-component-*\`). Override one on a selector to restyle one component.
 - \`_core/contrast-high.json\`: high-contrast semantic overrides used by \`data-contrast="high"\` in light and dark.
 - \`_core/contracts/index.json\` and \`_core/contracts/<name>.json\`: one machine-readable contract per component (root, props, slots, states, accessibility, keyboard, events, tokens, AI hints and minimal markup), plus \`schema.json\`. The contracts are generated from the specs and validated by the build.
 - \`_core/agent-interaction.json\`: agent interaction pattern set (\`atlas.agent/1\`) for generating, streaming, human-in-the-loop confirmation, provenance, and empty, loading and error states.
 - \`_core/validate.mjs\`: zero-dependency validator for markup against the contracts. \`node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css <file.html>\` (add \`--json\` for structured errors). Exits 1 on any error.
+- \`_core/a11y.mjs\`: axe-core WCAG A/AA accessibility check across every route (needs \`npm i -D playwright axe-core\` and the Chromium browser; not needed to use Atlas).
+- \`_core/visual.mjs\`: Playwright screenshot check of key routes against a visual-baselines folder (run with \`--update\` to create or refresh baselines; not needed to use Atlas).
 - \`llms.txt\`: a short index of the documentation for an AI assistant.
 - \`llms-full.txt\`: the full documentation in one file: rules, tokens, every component and template, accessibility, the AI contract, the local LLM panel and branding.
 - \`_core/assets/fonts/\`: ABeeZee weight 400 with its SIL Open Font License.
@@ -209,6 +211,8 @@ const files = [
   ['_core/contrast-high.json', fs.readFileSync(path.join(core, 'contrast-high.json'), 'utf8')],
   ['_core/agent-interaction.json', fs.readFileSync(path.join(core, 'agent-interaction.json'), 'utf8')],
   ['_core/validate.mjs', fs.readFileSync(path.join(core, 'validate.mjs'), 'utf8')],
+  ['_core/a11y.mjs', fs.readFileSync(path.join(core, 'a11y.mjs'), 'utf8')],
+  ['_core/visual.mjs', fs.readFileSync(path.join(core, 'visual.mjs'), 'utf8')],
   ...contractFiles,
   ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
   ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
@@ -223,7 +227,7 @@ const files = [
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
   else {
     const rd = String(map.get('README.md'));
-    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/contracts/index.json', '_core/validate.mjs']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
   }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');

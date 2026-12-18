@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "hero",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Page hero with an overline, an h1, a lead paragraph, two actions and an optional metrics slot.",
   "root": {
@@ -143,6 +143,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-hero-root-bg",
+    "--atlas-component-hero-root-text",
+    "--atlas-component-hero-overline-text"
+  ],
   "ai": {
     "usageHints": [
       "The hero title is the page h1",

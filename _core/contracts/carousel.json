@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "carousel",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Scroll-snap carousel with required Prev/Next buttons. No auto-rotation.",
   "root": {
@@ -121,6 +121,11 @@
       "name": "atlas:change",
       "detail": "{index}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-carousel-button-bg",
+    "--atlas-component-carousel-button-text",
+    "--atlas-component-carousel-status-text"
   ],
   "ai": {
     "usageHints": [

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag-input",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Input that turns entries into removable chips. Add with Enter or comma, remove with Backspace, Delete or the button; duplicate, limit and suggestion rules.",
   "root": {
@@ -211,6 +211,11 @@
       "name": "atlas:close",
       "detail": "{reason}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-tag-input-root-bg",
+    "--atlas-component-tag-input-root-text",
+    "--atlas-component-tag-input-root-border"
   ],
   "ai": {
     "usageHints": [

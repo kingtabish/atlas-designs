@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "show-more",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "A details element whose summary carries the excerpt and the toggle, so long text opens and closes with no script.",
   "root": {
@@ -82,6 +82,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-show-more-excerpt-text",
+    "--atlas-component-show-more-label-text",
+    "--atlas-component-show-more-label-text-plain"
+  ],
   "ai": {
     "usageHints": [
       "Wrap the text in .atlas-show-more__more; the summary carries the visible start"

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "alert-dialog",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Modal alertdialog for confirmations. Focus starts on the least destructive action; description is required.",
   "root": {
@@ -128,6 +128,11 @@
       "name": "atlas:close",
       "detail": "{reason, returnValue, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-alert-dialog-root-bg",
+    "--atlas-component-alert-dialog-root-text",
+    "--atlas-component-alert-dialog-root-border"
   ],
   "ai": {
     "usageHints": [

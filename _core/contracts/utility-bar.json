@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "utility-bar",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Slim top strip above the navbar for a phone or email and a short note, on the inverse surface.",
   "root": {
@@ -90,6 +90,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-utility-bar-root-bg",
+    "--atlas-component-utility-bar-root-text",
+    "--atlas-component-utility-bar-note-text"
+  ],
   "ai": {
     "usageHints": [
       "Place the utility-bar directly above the navbar",

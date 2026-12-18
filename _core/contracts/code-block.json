@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "code-block",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Preformatted code with a language label and a copy button.",
   "root": {
@@ -96,6 +96,11 @@
       "name": "atlas:copy",
       "detail": "{length, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-code-block-root-bg",
+    "--atlas-component-code-block-root-text",
+    "--atlas-component-code-block-root-border"
   ],
   "ai": {
     "usageHints": [

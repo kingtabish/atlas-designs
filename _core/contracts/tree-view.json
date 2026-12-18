@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tree-view",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Hierarchical tree (APG): roving focus, expand/collapse with -aware arrows, typeahead, single selection.",
   "root": {
@@ -138,6 +138,11 @@
       "name": "atlas:toggle",
       "detail": "{open} on the item (no source in the detail)"
     }
+  ],
+  "tokens": [
+    "--atlas-component-tree-view-tree-text",
+    "--atlas-component-tree-view-icon-text",
+    "--atlas-component-tree-view-row-bg"
   ],
   "ai": {
     "usageHints": [

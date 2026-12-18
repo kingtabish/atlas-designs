@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "textarea",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Multi-line text input with optional auto-grow and a threshold-announced counter.",
   "root": {
@@ -110,6 +110,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-textarea-root-bg",
+    "--atlas-component-textarea-root-text",
+    "--atlas-component-textarea-root-border"
+  ],
   "ai": {
     "usageHints": [
       "data-resize=\"auto\" uses field-sizing: content",

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "listbox",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Always-visible listbox, single or multiple, with one tab stop and aria-activedescendant.",
   "root": {
@@ -158,6 +158,11 @@
       "name": "atlas:change",
       "detail": "{value}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-listbox-root-bg",
+    "--atlas-component-listbox-root-text",
+    "--atlas-component-listbox-root-border"
   ],
   "ai": {
     "usageHints": [

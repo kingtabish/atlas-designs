@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "row-actions",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "The contextual actions of one table row behind one compact trigger, with the destructive item last.",
   "root": {
@@ -109,6 +109,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-row-actions-trigger-text",
+    "--atlas-component-row-actions-trigger-text-hover",
+    "--atlas-component-row-actions-menu-bg"
+  ],
   "ai": {
     "usageHints": [
       "The cell is the last one in the row and takes 1% of the width, so the trigger hugs the end",

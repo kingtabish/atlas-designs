@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "meter",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Scalar measurement in a known range on native meter, with low, high and optimum tones from status tokens, a text value and a status word. Not task progress.",
   "root": {
@@ -156,6 +156,11 @@
       "name": "atlas:change",
       "detail": "{value, status, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-meter-root-text",
+    "--atlas-component-meter-root-track",
+    "--atlas-component-meter-root-good"
   ],
   "ai": {
     "usageHints": [

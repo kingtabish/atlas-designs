@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "search-field",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Search form with glass icon, input and a clear button. Escape clears.",
   "root": {
@@ -109,6 +109,11 @@
       "name": "atlas:change",
       "detail": "{value, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-search-field-input-bg",
+    "--atlas-component-search-field-input-text",
+    "--atlas-component-search-field-clear-text"
   ],
   "ai": {
     "usageHints": [

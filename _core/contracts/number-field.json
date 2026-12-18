@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "number-field",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Numeric input with optional pointer-only steppers, Page Up/Down big step and tabular digits.",
   "root": {
@@ -98,6 +98,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-number-field-root-bg",
+    "--atlas-component-number-field-root-border",
+    "--atlas-component-number-field-input-text"
+  ],
   "ai": {
     "usageHints": [
       "data-atlas-steppers adds buttons",

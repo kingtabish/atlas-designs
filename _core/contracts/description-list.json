@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "description-list",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Term and description pairs. Side by side when the container is wide, stacked when narrow.",
   "root": {
@@ -76,6 +76,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-description-list-term-text",
+    "--atlas-component-description-list-desc-text",
+    "--atlas-component-description-list-group-border"
+  ],
   "ai": {
     "usageHints": [
       "Container query switches layout at 30rem",

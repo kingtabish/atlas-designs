@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "stat",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "KPI with label, value and an optional delta that is always written out in words.",
   "root": {
@@ -97,6 +97,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-stat-root-bg",
+    "--atlas-component-stat-root-border",
+    "--atlas-component-stat-label-text"
+  ],
   "ai": {
     "usageHints": [
       "Source order: dt, dd value, dd delta",

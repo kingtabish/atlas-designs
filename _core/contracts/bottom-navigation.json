@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "bottom-navigation",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Bottom navigation bar of 3 to 5 top-level destinations for small screens: active state, badges, safe-area inset, optional hide on large screens.",
   "root": {
@@ -145,6 +145,11 @@
       "name": "atlas:select",
       "detail": "{value, item, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-bottom-navigation-bottom-nav-bg",
+    "--atlas-component-bottom-navigation-bottom-nav-text",
+    "--atlas-component-bottom-navigation-badge-bg"
   ],
   "ai": {
     "usageHints": [

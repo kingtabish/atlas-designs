@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "spinner",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Loading indicator with visually hidden text. Becomes a static pulse under reduced motion.",
   "root": {
@@ -69,6 +69,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-spinner-root-border",
+    "--atlas-component-spinner-root-color",
+    "--atlas-component-spinner-root-duration"
+  ],
   "ai": {
     "usageHints": [
       "Always include sr-only text"

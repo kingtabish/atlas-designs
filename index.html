@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.48.0">
+<meta name="atlas-version" content="1.49.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components, templates and rules for pages that people and AI agents can read.",
-  "version": "1.48.0",
+  "version": "1.49.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens, components and templates for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.48.0"
+  "version": "1.49.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -2181,7 +2181,7 @@
     }
   };
   const fillEx = (list) => {
-    $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; demotePreviewHeadings(el); runScripts(el, src); });
+    $main.querySelectorAll('[data-ex]').forEach((el) => { const src = list[+el.dataset.ex].html; el.innerHTML = src; demotePreviewHeadings(el); runScripts(el, src); if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) el.setAttribute('tabindex', '0'); });
     if (window.Atlas && Atlas.init) Atlas.init($main);
     $main.querySelectorAll('[data-copyex]').forEach((b) => b.addEventListener('click', () => copy(list[+b.dataset.copyex].html.trim(), b)));
   };

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "sparkline",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Tiny inline chart of one series as line, bar or area SVG with a text summary, an optional data table and dataviz series colours.",
   "root": {
@@ -180,6 +180,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-sparkline-root-text",
+    "--atlas-component-sparkline-root-color",
+    "--atlas-component-sparkline-caption-text"
+  ],
   "ai": {
     "usageHints": [
       "Set data-atlas-values (comma list) and data-atlas-label; labels per point go in data-atlas-labels",

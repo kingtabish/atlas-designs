@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "table",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll.",
   "root": {
@@ -144,6 +144,11 @@
       "name": "atlas:sort",
       "detail": "{key, direction}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-table-root-bg",
+    "--atlas-component-table-root-text",
+    "--atlas-component-table-root-text-secondary"
   ],
   "ai": {
     "usageHints": [

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "export-menu",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "One control that asks the server for a file in one of a few formats, each with a line on what it is for.",
   "root": {
@@ -134,6 +134,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-export-menu-format-text",
+    "--atlas-component-export-menu-trigger-gap",
+    "--atlas-component-export-menu-item-gap"
+  ],
   "ai": {
     "usageHints": [
       "The menu is the menu component: the trigger carries popovertarget, aria-haspopup=\"menu\" and aria-controls, and the panel is .atlas-menu with role=\"menu\"",

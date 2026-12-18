@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "menu",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Action menu (menu button) on popover with roving focus, typeahead, submenus and -aware arrows. Not for site navigation.",
   "root": {
@@ -170,6 +170,11 @@
       "name": "atlas:select",
       "detail": "{value, item, checked, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-menu-root-bg",
+    "--atlas-component-menu-root-text",
+    "--atlas-component-menu-root-border"
   ],
   "ai": {
     "usageHints": [

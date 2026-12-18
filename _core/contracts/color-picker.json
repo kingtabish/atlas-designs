@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "color-picker",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Colour picker with a saturation and brightness area, hue and opacity sliders, hex field and preset swatches. Fully keyboard operable.",
   "root": {
@@ -213,6 +213,11 @@
       "name": "atlas:change",
       "detail": "{value, rgb, hsv, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-color-picker-root-bg",
+    "--atlas-component-color-picker-root-text",
+    "--atlas-component-color-picker-root-border"
   ],
   "ai": {
     "usageHints": [

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Chip for a keyword or filter. Removable tags carry a labelled remove button.",
   "root": {
@@ -107,6 +107,11 @@
       "name": "atlas:dismiss",
       "detail": "{value, item, source} (same element as beforedismiss, fired before removal)"
     }
+  ],
+  "tokens": [
+    "--atlas-component-tag-root-bg",
+    "--atlas-component-tag-root-text",
+    "--atlas-component-tag-root-border"
   ],
   "ai": {
     "usageHints": [

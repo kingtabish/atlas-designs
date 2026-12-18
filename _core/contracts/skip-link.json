@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "skip-link",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "First element on the page; hidden until focused, then jumps past repeated navigation to the main content.",
   "root": {
@@ -53,6 +53,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-skip-link-root-bg",
+    "--atlas-component-skip-link-root-text",
+    "--atlas-component-skip-link-root-border"
+  ],
   "ai": {
     "usageHints": [
       "First child of body"

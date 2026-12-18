@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "datetime",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "A date field and a time field presented as one labelled group, with the time zone named in words rather than assumed.",
   "root": {
@@ -80,6 +80,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-datetime-label-text",
+    "--atlas-component-datetime-zone-text",
+    "--atlas-component-datetime-root-gap"
+  ],
   "ai": {
     "usageHints": [
       "Both inputs carry .atlas-text-field and .atlas-datetime__field"

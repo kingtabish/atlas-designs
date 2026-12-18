@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "prose",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Long-form content (articles, help pages, policies, release notes) written in plain semantic HTML inside one container.",
   "root": {
@@ -84,6 +84,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-prose-root-bg",
+    "--atlas-component-prose-root-text",
+    "--atlas-component-prose-root-border"
+  ],
   "ai": {
     "usageHints": [
       "One class on the container; everything inside is plain HTML",

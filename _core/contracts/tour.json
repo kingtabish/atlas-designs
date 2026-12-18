@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tour",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Product tour of coachmarks: one step popover at a time, anchored to a target over a spotlight scrim. Next, Back, Skip, progress dots, focus management, Escape.",
   "root": {
@@ -207,6 +207,11 @@
       "name": "atlas:close",
       "detail": "{reason: \"finish\" | \"skip\" | \"escape\" | \"programmatic\", index, total}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-tour-card-bg",
+    "--atlas-component-tour-card-text",
+    "--atlas-component-tour-body-text"
   ],
   "ai": {
     "usageHints": [

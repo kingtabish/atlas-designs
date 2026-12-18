@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "toast",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus.",
   "root": {
@@ -137,6 +137,11 @@
       "name": "atlas:dismiss",
       "detail": "{id, source} (user initiated)"
     }
+  ],
+  "tokens": [
+    "--atlas-component-toast-root-bg",
+    "--atlas-component-toast-root-text",
+    "--atlas-component-toast-root-text-primary"
   ],
   "ai": {
     "usageHints": [

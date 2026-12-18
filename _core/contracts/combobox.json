@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "combobox",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Editable combobox with filtered listbox, select-only variant, async options and chips for multiple.",
   "root": {
@@ -192,6 +192,11 @@
       "name": "atlas:change",
       "detail": "{value}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-combobox-control-bg",
+    "--atlas-component-combobox-chip-bg",
+    "--atlas-component-combobox-listbox-bg"
   ],
   "ai": {
     "usageHints": [

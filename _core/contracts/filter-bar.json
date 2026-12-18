@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "filter-bar",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Row of applied filter chips with remove buttons, an Add filter menu and Clear all. Announces changes, keeps focus, wraps in narrow containers.",
   "root": {
@@ -155,6 +155,11 @@
       "name": "atlas:change",
       "detail": "{action: \"add\" | \"remove\" | \"clear\", filters: [{field, value, label}], field, value, source}"
     }
+  ],
+  "tokens": [
+    "--atlas-component-filter-bar-add-bg",
+    "--atlas-component-filter-bar-add-text",
+    "--atlas-component-filter-bar-empty-text"
   ],
   "ai": {
     "usageHints": [

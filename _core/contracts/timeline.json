@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "timeline",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Chronological ordered list with decorative markers and <time> values.",
   "root": {
@@ -88,6 +88,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-timeline-marker-bg",
+    "--atlas-component-timeline-time-text",
+    "--atlas-component-timeline-title-text"
+  ],
   "ai": {
     "usageHints": [
       "aria-current=\"step\" marks the current item",

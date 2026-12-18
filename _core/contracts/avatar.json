@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "avatar",
   "version": "1.0.0",
-  "atlas": "1.48.0",
+  "atlas": "1.49.0",
   "status": "stable",
   "description": "Person or entity image or initials. Initials are hidden; the adjacent name is the text.",
   "root": {
@@ -91,6 +91,11 @@
     ]
   },
   "events": [],
+  "tokens": [
+    "--atlas-component-avatar-root-bg",
+    "--atlas-component-avatar-root-text",
+    "--atlas-component-avatar-root-border"
+  ],
   "ai": {
     "usageHints": [
       "data-size sm|md|lg; xl also exists",
