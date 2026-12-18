@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.56.0">
+<meta name="atlas-version" content="1.57.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.56.0",
+  "version": "1.57.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -1035,6 +1035,8 @@
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
     modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark'], { foundation: true }) + classBlock('elevation');
   P.layers = () => `${head('layers')}` + simple(pick(/^--atlas-z-/), { foundation: true });
+  P['motion-gallery'] = () => `${head('motion-gallery')}` +
+    `<p class="atlas-type-body-sm atlas-color-secondary">Durations, easing tokens and the class table live on the <a class="atlas-link" href="#motion">Motion</a> foundation page.</p>`;
   P.motion = () => `${head('motion')}` +
     modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'], { foundation: true }) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/), { foundation: true }) + classBlock('motion');
   P.feedback = () => `${head('feedback')}` + `<h2 class="atlas-type-h4">Haptic patterns</h2>` + simple(T.filter((t) => /^--atlas-haptic-/.test(t.v)), { foundation: true }) + `<h2 class="atlas-type-h4">Audio cues (opt-in)</h2>` + simple(T.filter((t) => /^--atlas-audio-/.test(t.v)), { foundation: true });
@@ -1055,7 +1057,7 @@
     return `${head('accessibility')}
       <div class="ds-cols">${G.accessibility.map((a) => `<div class="ds-card"><p class="atlas-type-h6">${esc(a.title)}</p><p class="atlas-type-body-sm">${md(a.text)}</p></div>`).join('')}</div>
       <h2 class="atlas-type-h3">Contrast, measured live</h2><p>Read from the stylesheet as it is now, including the brand you picked. The build runs the same check and fails below the minimum.</p>
-      ${table(['Foreground', 'Background', 'Sample', 'Light', 'Dark', 'Needs'], G.contrast.map((p) => `<tr><td>${tok(varOf(p.fg))}</td><td>${tok(varOf(p.bg))}</td><td><span data-theme="light"><span style="display:inline-block;padding:0 var(--atlas-space-2);border-radius:var(--atlas-radius-xs);background:var(${varOf(p.bg)});color:var(${varOf(p.fg)})">Aa</span></span></td><td>${cellR(ratio(rgb(val(p.fg, 'theme:light')), rgb(val(p.bg, 'theme:light'))), p.min)}</td><td>${cellR(ratio(rgb(val(p.fg, 'theme:dark')), rgb(val(p.bg, 'theme:dark'))), p.min)}</td><td>${p.min}:1</td></tr>`))}
+      ${table(['Foreground', 'Background', 'Sample', 'Light', 'Dark', 'Needs'], G.contrast.map((p) => `<tr><td>${tok(varOf(p.fg))}</td><td>${tok(varOf(p.bg))}</td><td><span data-theme="light">${p.min >= 4.5 ? `<span style="display:inline-block;padding:0 var(--atlas-space-2);border-radius:var(--atlas-radius-xs);background:var(${varOf(p.bg)});color:var(${varOf(p.fg)})">Aa</span>` : `<span aria-hidden="true" style="display:inline-block;inline-size:var(--atlas-size-16);block-size:var(--atlas-size-12);border-radius:var(--atlas-radius-xs);background:var(${varOf(p.bg)});border:var(--atlas-border-width-medium) solid var(${varOf(p.fg)})"></span>`}</span></td><td>${cellR(ratio(rgb(val(p.fg, 'theme:light')), rgb(val(p.bg, 'theme:light'))), p.min)}</td><td>${cellR(ratio(rgb(val(p.fg, 'theme:dark')), rgb(val(p.bg, 'theme:dark'))), p.min)}</td><td>${p.min}:1</td></tr>`))}
       <h2 class="atlas-type-h3">WCAG 2.2 criteria by component</h2>
       ${table(['Criterion', 'Components'], crit.map((w) => `<tr><td>${esc(w)}</td><td>${wc[w].map((n) => `<a href="#c/${n}">${esc(title(n))}</a>`).join(', ')}</td></tr>`))}
       <h2 class="atlas-type-h3">Keyboard</h2>

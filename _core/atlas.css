@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.56.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.57.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -2618,6 +2618,11 @@
   from { opacity: 0; translate: 0 var(--atlas-space-4); }
 }
 
+@keyframes atlas-motion-ripple {
+  from { scale: 0.1; opacity: 0.3; }
+  to { scale: 1; opacity: 0; }
+}
+
 /* The focus ring eases in on native elements that carry no component transition of their own. */
 @layer atlas.base {
   @media (prefers-reduced-motion: no-preference) {
@@ -2712,6 +2717,49 @@
     .atlas-press:active {
       --_atlas-press: 0.98;
     }
+
+    /* Press ripple: a soft currentColor wash that spreads from the centre while a surface is pressed. */
+    .atlas-ripple {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .atlas-ripple::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: 250%;
+      aspect-ratio: 1;
+      border-radius: var(--atlas-radius-full);
+      background: currentColor;
+      opacity: 0;
+      translate: -50% -50%;
+      scale: 0;
+      pointer-events: none;
+    }
+    .atlas-ripple:active::after {
+      animation: atlas-motion-ripple var(--atlas-motion-duration-500) var(--atlas-easing-decelerate);
+    }
+
+    /* Hover tilt: leans 1.5 degrees and rises a step on hover or focus; keep it off surfaces that already lift. */
+    .atlas-tilt {
+      rotate: 0deg;
+      translate: 0 0;
+      transition: rotate var(--atlas-motion-duration-200) var(--atlas-easing-decelerate),
+        translate var(--atlas-motion-duration-200) var(--atlas-easing-decelerate),
+        box-shadow var(--atlas-motion-duration-200) var(--atlas-easing-standard),
+        border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard);
+    }
+    .atlas-tilt:is(:hover, :focus-visible, :has(:focus-visible)) {
+      rotate: 1.5deg;
+      translate: 0 calc(var(--atlas-space-1) * -1);
+      box-shadow: var(--atlas-elevation-3);
+    }
+    .atlas-tilt:active { rotate: 0deg; translate: 0 0; }
+
+    /* Count-up: the number is animated from zero to data-count-to by the script when it scrolls into view; tabular figures keep its width steady. */
+    .atlas-animate-count { font-variant-numeric: tabular-nums; }
 
     /* A scope for container-query polish: in a narrow scope a stagger fades instead of rising and a lift stays still. */
     .atlas-motion-scope {

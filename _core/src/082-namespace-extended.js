@@ -39,6 +39,7 @@ const inits = {
   'masked-input': init$4,
   'notification-row': initNotificationList,
   'filter-pills': initFilterPills,
+  motion: initMotion,
 };
 const defines = [];
 

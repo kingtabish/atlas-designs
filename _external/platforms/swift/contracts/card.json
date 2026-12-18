@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "card",
- "atlas": "1.56.0",
+ "atlas": "1.57.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-card",
@@ -19,7 +19,9 @@
    "native": "native control role plus .accessibilityLabel and .accessibilityValue"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-busy": ".accessibilityValue(\"Loading\")"
+ },
  "variants": {
   "data-variant": [
    "outlined",
@@ -58,6 +60,10 @@
     "6",
     "8"
    ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
   },
   "data-interactive": {
    "attr": "data-interactive",

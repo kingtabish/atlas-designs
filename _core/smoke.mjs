@@ -22,7 +22,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The specifications, read from the same data the browser reads: no second list to keep in step.
 const data = fs.readFileSync(path.join(root, '_core/atlas.data.js'), 'utf8');
 const D = JSON.parse(data.slice(data.indexOf('window.ATLAS_DATA = ') + 19, data.lastIndexOf(';')));
-const routes = D.specs.map((s) => s.name);
+const specNames = new Set(D.specs.map((s) => s.name));
+const pageRoutes = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview' && id !== 'canvas' && !specNames.has(id));
+const routes = [...D.specs.map((s) => s.name), ...pageRoutes];
+const hashFor = (r) => (specNames.has(r) ? `#c/${r}` : `#${r}`);
 
 const browserName = (() => {
   const i = process.argv.indexOf('--browser');
@@ -96,7 +99,7 @@ for (const route of routes) {
   notes.length = 0;
   // The docs browser routes a component page as #c/<name>. A bare #<name> silently falls back to
   // Overview, which would make every route pass without testing anything.
-  await page.goto(`${base}#c/${route}`, { waitUntil: 'load' });
+  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
   // The browser renders the route after load; give it a frame to settle before reading.
   await page.waitForTimeout(120);
   const rendered = await page.evaluate(() => {
@@ -112,7 +115,7 @@ for (const route of routes) {
   if (/^overview\b/i.test(rendered.title) && route !== 'overview') {
     notes.push({ kind: 'fallback', text: `the route opened Overview instead of the ${route} specification` });
   }
-  if (rendered.hash !== `#c/${route}`) notes.push({ kind: 'route', text: `landed on ${rendered.hash || '(no hash)'}` });
+  if (rendered.hash !== hashFor(route)) notes.push({ kind: 'route', text: `landed on ${rendered.hash || '(no hash)'}` });
   // The content area only: the documentation page's own sidebar is not an Atlas component.
   const fit = await page.evaluate(() => {
     const main = document.querySelector('main') || document.body;

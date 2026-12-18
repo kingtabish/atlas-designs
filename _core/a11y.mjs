@@ -27,8 +27,10 @@ const browserName = ['chromium', 'firefox', 'webkit'].includes(arg('--browser', 
 const only = arg('--route', null);
 const verbose = process.argv.includes('--verbose');
 
-const routes = ['overview', 'canvas', ...D.specs.map((s) => s.name)];
-const hashFor = (r) => (r === 'overview' || r === 'canvas' ? `#${r}` : `#c/${r}`);
+const specNames = new Set(D.specs.map((s) => s.name));
+const pageNames = [...((D.guides && D.guides.pages && D.guides.pages.guides) || []), ...((D.guides && D.guides.pages && D.guides.pages.foundations) || [])].map((p) => p.id).filter((id) => id !== 'overview' && id !== 'canvas');
+const routes = ['overview', 'canvas', ...pageNames.filter((id) => !specNames.has(id)).map((id) => 'page:' + id), ...D.specs.map((s) => s.name)];
+const hashFor = (r) => (r === 'overview' || r === 'canvas' ? `#${r}` : r.startsWith('page:') ? `#${r.slice(5)}` : `#c/${r}`);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -69,7 +71,7 @@ const page = await context.newPage();
 const totals = { serious: 0, critical: 0, moderate: 0, minor: 0, routesWithFindings: 0 };
 const byRule = new Map();
 const failedRoutes = [];
-const list = only ? routes.filter((r) => r === only) : routes;
+const list = only ? routes.filter((r) => r === only || r === 'page:' + only) : routes;
 if (!list.length) { console.error(`No route named ${only}`); await browser.close(); server.close(); process.exit(1); }
 
 const runAxe = () => page.evaluate(async (source) => {

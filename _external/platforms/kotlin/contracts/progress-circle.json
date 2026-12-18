@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "progress-circle",
- "atlas": "1.56.0",
+ "atlas": "1.57.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-progress-circle",
@@ -109,6 +109,7 @@
    "type": "enum",
    "values": [
     "100",
+    "20",
     "65"
    ]
   },
@@ -118,6 +119,10 @@
   },
   "data-atlas-progress-circle": {
    "attr": "data-atlas-progress-circle",
+   "type": "boolean"
+  },
+  "data-pc-ring": {
+   "attr": "data-pc-ring",
    "type": "boolean"
   }
  },

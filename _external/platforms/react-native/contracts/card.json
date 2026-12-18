@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "card",
- "atlas": "1.56.0",
+ "atlas": "1.57.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-card",
@@ -19,7 +19,9 @@
    "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
   }
  ],
- "aria": {},
+ "aria": {
+  "aria-busy": "accessibilityState={{ busy: true }}"
+ },
  "variants": {
   "data-variant": [
    "outlined",
@@ -58,6 +60,10 @@
     "6",
     "8"
    ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
   },
   "data-interactive": {
    "attr": "data-interactive",
