@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Design high-contrast semantic overrides for data-contrast=\"high\" (and the OS prefers-contrast: more setting unless data-contrast=\"standard\"). Paths match _core/semantics.json; every $value references an existing primitive token. Light values sit on $value; dark values sit in $extensions.atlas.modes.dark. Text pairs target AAA (7:1); UI borders and focus keep at least 3:1 (most reach 7:1).",
+ "$description": "Atlas Design high-contrast semantic overrides for data-contrast=\"high\" (and the OS prefers-contrast: more setting unless data-contrast=\"standard\"). Paths match _core/semantics.json; every $value is a standard DTCG alias to an existing primitive token (DTCG 2025.10 alias form). Light values sit on $value; dark values sit in $extensions.atlas.modes.dark. Text pairs target AAA (7:1); UI borders and focus keep at least 3:1 (most reach 7:1).",
  "color": {
   "bg": {
    "canvas": {

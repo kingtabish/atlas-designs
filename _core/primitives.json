@@ -1,10 +1,13 @@
 {
- "$description": "Atlas Design primitive tokens: the raw palette and scales. W3C Design Tokens (DTCG) format. Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
+ "$description": "Atlas Design primitive tokens: the raw palette and scales in DTCG 2025.10 typed values (colors {colorSpace, components, alpha?}, dimensions {value, unit}, durations {value, unit}, numbers as JSON numbers). The build validates the pure export against the vendored official DTCG 2025.10 schema (_core/schemas/dtcg-2025.10.json). Source of truth: edit here, then run node _core/build.mjs, which writes section 3 of _core/atlas.css and the token list in _core/atlas.data.js. Product code uses semantic tokens, not these.",
  "border": {
   "width": {
    "none": {
     "$type": "dimension",
-    "$value": "0px",
+    "$value": {
+     "value": 0,
+     "unit": "px"
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-border-width-none"
@@ -14,7 +17,10 @@
    },
    "thin": {
     "$type": "dimension",
-    "$value": "1px",
+    "$value": {
+     "value": 1,
+     "unit": "px"
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-border-width-thin"
@@ -24,7 +30,10 @@
    },
    "medium": {
     "$type": "dimension",
-    "$value": "2px",
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
     "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px.",
     "$extensions": {
      "atlas": {
@@ -34,7 +43,10 @@
    },
    "thick": {
     "$type": "dimension",
-    "$value": "3px",
+    "$value": {
+     "value": 3,
+     "unit": "px"
+    },
     "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars.",
     "$extensions": {
      "atlas": {
@@ -47,7 +59,14 @@
  "color": {
   "white": {
    "$type": "color",
-   "$value": "#ffffff",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "$description": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills.",
    "$extensions": {
     "atlas": {
@@ -57,7 +76,14 @@
   },
   "black": {
    "$type": "color",
-   "$value": "#000000",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0,
+     0,
+     0
+    ]
+   },
    "$description": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
    "$extensions": {
     "atlas": {
@@ -68,7 +94,14 @@
   "brand": {
    "50": {
     "$type": "color",
-    "$value": "#f0f8ff",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.941176,
+      0.972549,
+      1.0
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-50"
@@ -78,7 +111,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#dff0ff",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.87451,
+      0.941176,
+      1.0
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-100"
@@ -88,7 +128,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#bee0fe",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.745098,
+      0.878431,
+      0.996078
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-200"
@@ -98,7 +145,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#84c7ff",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.517647,
+      0.780392,
+      1.0
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-300"
@@ -108,7 +162,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#4da7ee",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.301961,
+      0.654902,
+      0.933333
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-400"
@@ -118,7 +179,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#108ad7",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.062745,
+      0.541176,
+      0.843137
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-500"
@@ -128,7 +196,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#066fb0",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.023529,
+      0.435294,
+      0.690196
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-600"
@@ -138,7 +213,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#05588c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.019608,
+      0.345098,
+      0.54902
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-700"
@@ -148,7 +230,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#00446e",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.266667,
+      0.431373
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-800"
@@ -158,7 +247,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#013151",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.003922,
+      0.192157,
+      0.317647
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-900"
@@ -168,7 +264,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#031f35",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.011765,
+      0.121569,
+      0.207843
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-brand-950"
@@ -182,7 +285,14 @@
   "accent": {
    "50": {
     "$type": "color",
-    "$value": "#f9f5ff",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.976471,
+      0.960784,
+      1.0
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-50"
@@ -192,7 +302,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#efebfb",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.937255,
+      0.921569,
+      0.984314
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-100"
@@ -202,7 +319,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#e1d6fb",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.882353,
+      0.839216,
+      0.984314
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-200"
@@ -212,7 +336,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#c9b6ef",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.788235,
+      0.713725,
+      0.937255
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-300"
@@ -222,7 +353,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#ad94da",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.678431,
+      0.580392,
+      0.854902
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-400"
@@ -232,7 +370,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#9473cc",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.580392,
+      0.45098,
+      0.8
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-500"
@@ -242,7 +387,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#7a59ae",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.478431,
+      0.34902,
+      0.682353
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-600"
@@ -252,7 +404,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#61458d",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.380392,
+      0.270588,
+      0.552941
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-700"
@@ -262,7 +421,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#4b366c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.294118,
+      0.211765,
+      0.423529
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-800"
@@ -272,7 +438,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#35274c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.207843,
+      0.152941,
+      0.298039
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-900"
@@ -282,7 +455,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#1e1d20",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.117647,
+      0.113725,
+      0.12549
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-950"
@@ -296,7 +476,14 @@
   "neutral": {
    "50": {
     "$type": "color",
-    "$value": "#f7f8f8",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.968627,
+      0.972549,
+      0.972549
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-50"
@@ -306,7 +493,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#f0f1f2",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.941176,
+      0.945098,
+      0.94902
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-100"
@@ -316,7 +510,14 @@
    },
    "150": {
     "$type": "color",
-    "$value": "#e6e8ea",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.901961,
+      0.909804,
+      0.917647
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-150"
@@ -326,7 +527,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#d7d9dc",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.843137,
+      0.85098,
+      0.862745
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-200"
@@ -336,7 +544,14 @@
    },
    "250": {
     "$type": "color",
-    "$value": "#bec1c5",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.745098,
+      0.756863,
+      0.772549
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-250"
@@ -346,7 +561,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#a6aaae",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.65098,
+      0.666667,
+      0.682353
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-300"
@@ -356,18 +578,31 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#888d92",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.533333,
+      0.552941,
+      0.572549
+     ]
+    },
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-p-color-neutral-400",
-      "status": "experimental"
+      "cssVar": "--atlas-p-color-neutral-400"
      }
     },
-    "$description": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role."
+    "$description": "Neutral ramp mid-grey: skeleton placeholder blocks, the neutral dataviz series and high-contrast dark borders."
    },
    "500": {
     "$type": "color",
-    "$value": "#72767c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.447059,
+      0.462745,
+      0.486275
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-500"
@@ -377,7 +612,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#5a6065",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.352941,
+      0.376471,
+      0.396078
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-600"
@@ -387,7 +629,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#43484e",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.262745,
+      0.282353,
+      0.305882
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-700"
@@ -397,7 +646,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#2e3237",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.180392,
+      0.196078,
+      0.215686
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-800"
@@ -407,7 +663,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#1b1e22",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-900"
@@ -417,7 +680,14 @@
    },
    "925": {
     "$type": "color",
-    "$value": "#151719",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.082353,
+      0.090196,
+      0.098039
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-925"
@@ -427,7 +697,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#0a0b0c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.039216,
+      0.043137,
+      0.047059
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-neutral-950"
@@ -441,6 +718,7 @@
    "100": {
     "$type": "color",
     "$value": "{color.danger.100}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-100",
@@ -452,6 +730,7 @@
    "200": {
     "$type": "color",
     "$value": "{color.danger.200}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-200",
@@ -463,6 +742,7 @@
    "300": {
     "$type": "color",
     "$value": "{color.danger.300}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-300",
@@ -474,6 +754,7 @@
    "400": {
     "$type": "color",
     "$value": "{color.danger.400}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-400",
@@ -485,6 +766,7 @@
    "500": {
     "$type": "color",
     "$value": "{color.danger.500}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-500",
@@ -496,6 +778,7 @@
    "600": {
     "$type": "color",
     "$value": "{color.danger.600}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-600",
@@ -507,6 +790,7 @@
    "700": {
     "$type": "color",
     "$value": "{color.danger.700}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-700",
@@ -518,6 +802,7 @@
    "800": {
     "$type": "color",
     "$value": "{color.danger.800}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-800",
@@ -529,6 +814,7 @@
    "900": {
     "$type": "color",
     "$value": "{color.danger.900}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-error-900",
@@ -542,7 +828,14 @@
   "success": {
    "50": {
     "$type": "color",
-    "$value": "#ecfaef",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.92549,
+      0.980392,
+      0.937255
+     ]
+    },
     "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
     "$extensions": {
      "atlas": {
@@ -552,7 +845,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#d5eeda",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.835294,
+      0.933333,
+      0.854902
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-100"
@@ -562,7 +862,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#aad8b5",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.666667,
+      0.847059,
+      0.709804
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-200"
@@ -572,7 +879,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#77c08b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.466667,
+      0.752941,
+      0.545098
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-300"
@@ -582,7 +896,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#46a968",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.27451,
+      0.662745,
+      0.407843
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-400"
@@ -592,7 +913,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#059149",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.019608,
+      0.568627,
+      0.286275
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-500"
@@ -602,7 +930,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#08743a",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.031373,
+      0.454902,
+      0.227451
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-600"
@@ -612,7 +947,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#06582b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.023529,
+      0.345098,
+      0.168627
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-700"
@@ -622,7 +964,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#003d1b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.239216,
+      0.105882
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-800"
@@ -632,7 +981,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#01230e",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.003922,
+      0.137255,
+      0.054902
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-900"
@@ -642,7 +998,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#06140a",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.023529,
+      0.078431,
+      0.039216
+     ]
+    },
     "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
     "$extensions": {
      "atlas": {
@@ -655,7 +1018,14 @@
   "warning": {
    "50": {
     "$type": "color",
-    "$value": "#fff4e8",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.956863,
+      0.909804
+     ]
+    },
     "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
     "$extensions": {
      "atlas": {
@@ -665,7 +1035,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#ffebd6",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.921569,
+      0.839216
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-100"
@@ -675,7 +1052,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#ffd6ab",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.839216,
+      0.670588
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-200"
@@ -685,7 +1069,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#fec07b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.996078,
+      0.752941,
+      0.482353
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-300"
@@ -695,7 +1086,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#faaa4a",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.980392,
+      0.666667,
+      0.290196
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-400"
@@ -705,7 +1103,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#f29b1d",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.94902,
+      0.607843,
+      0.113725
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-500"
@@ -715,7 +1120,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#c97f13",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.788235,
+      0.498039,
+      0.07451
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-600"
@@ -725,7 +1137,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#975d04",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.592157,
+      0.364706,
+      0.015686
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-700"
@@ -735,7 +1154,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#693f02",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.411765,
+      0.247059,
+      0.007843
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-800"
@@ -745,7 +1171,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#3c2201",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.235294,
+      0.133333,
+      0.003922
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-900"
@@ -755,7 +1188,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#190e03",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.098039,
+      0.054902,
+      0.011765
+     ]
+    },
     "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
     "$extensions": {
      "atlas": {
@@ -768,7 +1208,14 @@
   "info": {
    "50": {
     "$type": "color",
-    "$value": "#e7fafa",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.905882,
+      0.980392,
+      0.980392
+     ]
+    },
     "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
     "$extensions": {
      "atlas": {
@@ -778,7 +1225,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#d7ebea",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.843137,
+      0.921569,
+      0.917647
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-100"
@@ -788,7 +1242,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#a1d6d6",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.631373,
+      0.839216,
+      0.839216
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-200"
@@ -798,7 +1259,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#7fb9b9",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.498039,
+      0.72549,
+      0.72549
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-300"
@@ -808,7 +1276,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#54a2a2",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.329412,
+      0.635294,
+      0.635294
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-400"
@@ -818,7 +1293,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#308888",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.188235,
+      0.533333,
+      0.533333
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-500"
@@ -828,7 +1310,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#0d6e6f",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.05098,
+      0.431373,
+      0.435294
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-600"
@@ -838,7 +1327,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#005455",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.329412,
+      0.333333
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-700"
@@ -848,7 +1344,14 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#003a3b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.227451,
+      0.231373
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-800"
@@ -858,7 +1361,14 @@
    },
    "900": {
     "$type": "color",
-    "$value": "#191d1d",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.098039,
+      0.113725,
+      0.113725
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-900"
@@ -868,7 +1378,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#001415",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.078431,
+      0.082353
+     ]
+    },
     "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
     "$extensions": {
      "atlas": {
@@ -881,7 +1398,14 @@
   "danger": {
    "50": {
     "$type": "color",
-    "$value": "#fff1ef",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.945098,
+      0.937255
+     ]
+    },
     "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
     "$extensions": {
      "atlas": {
@@ -891,7 +1415,14 @@
    },
    "100": {
     "$type": "color",
-    "$value": "#ffddd9",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.866667,
+      0.85098
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-100"
@@ -901,7 +1432,14 @@
    },
    "200": {
     "$type": "color",
-    "$value": "#feb5ac",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.996078,
+      0.709804,
+      0.67451
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-200"
@@ -911,7 +1449,14 @@
    },
    "300": {
     "$type": "color",
-    "$value": "#f8877b",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.972549,
+      0.529412,
+      0.482353
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-300"
@@ -921,7 +1466,14 @@
    },
    "400": {
     "$type": "color",
-    "$value": "#ec5c52",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.92549,
+      0.360784,
+      0.321569
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-400"
@@ -931,7 +1483,14 @@
    },
    "500": {
     "$type": "color",
-    "$value": "#d5322f",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.835294,
+      0.196078,
+      0.184314
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-500"
@@ -941,7 +1500,14 @@
    },
    "600": {
     "$type": "color",
-    "$value": "#b31319",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.701961,
+      0.07451,
+      0.098039
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-600"
@@ -951,7 +1517,14 @@
    },
    "700": {
     "$type": "color",
-    "$value": "#8a0e11",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.541176,
+      0.054902,
+      0.066667
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-700"
@@ -961,18 +1534,31 @@
    },
    "800": {
     "$type": "color",
-    "$value": "#5f0c0c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.372549,
+      0.047059,
+      0.047059
+     ]
+    },
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-p-color-danger-800",
-      "status": "experimental"
+      "cssVar": "--atlas-p-color-danger-800"
      }
     },
-    "$description": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role."
+    "$description": "Deep danger shade: dark-mode danger hover fill, dark negative dataviz fill and high-contrast danger text, borders, icons and action fill."
    },
    "900": {
     "$type": "color",
-    "$value": "#380706",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.219608,
+      0.027451,
+      0.023529
+     ]
+    },
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-900"
@@ -982,7 +1568,14 @@
    },
    "950": {
     "$type": "color",
-    "$value": "#1c0b09",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.109804,
+      0.043137,
+      0.035294
+     ]
+    },
     "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
     "$extensions": {
      "atlas": {
@@ -997,7 +1590,14 @@
    "light": {
     "1": {
      "$type": "color",
-     "$value": "#752870",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.458824,
+       0.156863,
+       0.439216
+      ]
+     },
      "$description": "Categorical chart series 1 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1007,7 +1607,14 @@
     },
     "2": {
      "$type": "color",
-     "$value": "#c27600",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.760784,
+       0.462745,
+       0
+      ]
+     },
      "$description": "Categorical chart series 2 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1017,7 +1624,14 @@
     },
     "3": {
      "$type": "color",
-     "$value": "#5f80f5",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.372549,
+       0.501961,
+       0.960784
+      ]
+     },
      "$description": "Categorical chart series 3 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1027,7 +1641,14 @@
     },
     "4": {
      "$type": "color",
-     "$value": "#924200",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.572549,
+       0.258824,
+       0
+      ]
+     },
      "$description": "Categorical chart series 4 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1037,7 +1658,14 @@
     },
     "5": {
      "$type": "color",
-     "$value": "#cd509f",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.803922,
+       0.313725,
+       0.623529
+      ]
+     },
      "$description": "Categorical chart series 5 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1047,7 +1675,14 @@
     },
     "6": {
      "$type": "color",
-     "$value": "#611300",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.380392,
+       0.07451,
+       0
+      ]
+     },
      "$description": "Categorical chart series 6 of 6 (light), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1060,7 +1695,14 @@
    "dark": {
     "1": {
      "$type": "color",
-     "$value": "#e7566b",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.905882,
+       0.337255,
+       0.419608
+      ]
+     },
      "$description": "Categorical chart series 1 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1070,7 +1712,14 @@
     },
     "2": {
      "$type": "color",
-     "$value": "#00f0f2",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0,
+       0.941176,
+       0.94902
+      ]
+     },
      "$description": "Categorical chart series 2 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1080,7 +1729,14 @@
     },
     "3": {
      "$type": "color",
-     "$value": "#6684fb",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.4,
+       0.517647,
+       0.984314
+      ]
+     },
      "$description": "Categorical chart series 3 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1090,7 +1746,14 @@
     },
     "4": {
      "$type": "color",
-     "$value": "#ffba00",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.729412,
+       0
+      ]
+     },
      "$description": "Categorical chart series 4 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1100,7 +1763,14 @@
     },
     "5": {
      "$type": "color",
-     "$value": "#00b5ce",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0,
+       0.709804,
+       0.807843
+      ]
+     },
      "$description": "Categorical chart series 5 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1110,7 +1780,14 @@
     },
     "6": {
      "$type": "color",
-     "$value": "#b53989",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.709804,
+       0.223529,
+       0.537255
+      ]
+     },
      "$description": "Categorical chart series 6 of 6 (dark), used in order with a label, marker or pattern.",
      "$extensions": {
       "atlas": {
@@ -1127,7 +1804,14 @@
     "$description": "Syntax colours on light code surfaces.",
     "comment": {
      "$type": "color",
-     "$value": "#5a6066",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.352941,
+       0.376471,
+       0.4
+      ]
+     },
      "$description": "Syntax comment on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1137,7 +1821,14 @@
     },
     "punctuation": {
      "$type": "color",
-     "$value": "#43484e",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.262745,
+       0.282353,
+       0.305882
+      ]
+     },
      "$description": "Syntax punctuation on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1147,7 +1838,14 @@
     },
     "keyword": {
      "$type": "color",
-     "$value": "#0665a0",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.023529,
+       0.396078,
+       0.627451
+      ]
+     },
      "$description": "Syntax keyword on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1157,7 +1855,14 @@
     },
     "string": {
      "$type": "color",
-     "$value": "#51412b",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.317647,
+       0.254902,
+       0.168627
+      ]
+     },
      "$description": "Syntax string on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1167,7 +1872,14 @@
     },
     "number": {
      "$type": "color",
-     "$value": "#6b3c03",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.419608,
+       0.235294,
+       0.011765
+      ]
+     },
      "$description": "Syntax number on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1177,7 +1889,14 @@
     },
     "function": {
      "$type": "color",
-     "$value": "#3f68b5",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.247059,
+       0.407843,
+       0.709804
+      ]
+     },
      "$description": "Syntax function on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1187,7 +1906,14 @@
     },
     "type": {
      "$type": "color",
-     "$value": "#373a3d",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.215686,
+       0.227451,
+       0.239216
+      ]
+     },
      "$description": "Syntax type on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1197,7 +1923,14 @@
     },
     "variable": {
      "$type": "color",
-     "$value": "#a92e21",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.662745,
+       0.180392,
+       0.129412
+      ]
+     },
      "$description": "Syntax variable on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1207,7 +1940,14 @@
     },
     "constant": {
      "$type": "color",
-     "$value": "#625146",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.384314,
+       0.317647,
+       0.27451
+      ]
+     },
      "$description": "Syntax constant on light surfaces.",
      "$extensions": {
       "atlas": {
@@ -1220,7 +1960,14 @@
     "$description": "Syntax colours on dark code surfaces.",
     "comment": {
      "$type": "color",
-     "$value": "#9aa1a8",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.603922,
+       0.631373,
+       0.658824
+      ]
+     },
      "$description": "Syntax comment on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1230,7 +1977,14 @@
     },
     "punctuation": {
      "$type": "color",
-     "$value": "#c3c8cd",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.764706,
+       0.784314,
+       0.803922
+      ]
+     },
      "$description": "Syntax punctuation on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1240,7 +1994,14 @@
     },
     "keyword": {
      "$type": "color",
-     "$value": "#58a9e6",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.345098,
+       0.662745,
+       0.901961
+      ]
+     },
      "$description": "Syntax keyword on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1250,7 +2011,14 @@
     },
     "string": {
      "$type": "color",
-     "$value": "#d6bfa0",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.839216,
+       0.74902,
+       0.627451
+      ]
+     },
      "$description": "Syntax string on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1260,7 +2028,14 @@
     },
     "number": {
      "$type": "color",
-     "$value": "#e3a75a",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.890196,
+       0.654902,
+       0.352941
+      ]
+     },
      "$description": "Syntax number on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1270,7 +2045,14 @@
     },
     "function": {
      "$type": "color",
-     "$value": "#8fb0e8",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.560784,
+       0.690196,
+       0.909804
+      ]
+     },
      "$description": "Syntax function on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1280,7 +2062,14 @@
     },
     "type": {
      "$type": "color",
-     "$value": "#b9c0c6",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.72549,
+       0.752941,
+       0.776471
+      ]
+     },
      "$description": "Syntax type on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1290,7 +2079,14 @@
     },
     "variable": {
      "$type": "color",
-     "$value": "#f08d7e",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.941176,
+       0.552941,
+       0.494118
+      ]
+     },
      "$description": "Syntax variable on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1300,7 +2096,14 @@
     },
     "constant": {
      "$type": "color",
-     "$value": "#b9a89a",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.72549,
+       0.658824,
+       0.603922
+      ]
+     },
      "$description": "Syntax constant on dark surfaces.",
      "$extensions": {
       "atlas": {
@@ -1314,7 +2117,15 @@
    "$description": "Scrim and overlay colours behind dialogs, drawers and sheets.",
    "light": {
     "$type": "color",
-    "$value": "#1b1e228c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.54902
+    },
     "$description": "Modal backdrop scrim on light themes (ink at 55% alpha).",
     "$extensions": {
      "atlas": {
@@ -1324,7 +2135,15 @@
    },
    "dark": {
     "$type": "color",
-    "$value": "#000000b3",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.701961
+    },
     "$description": "Modal backdrop scrim on dark themes (black at 70% alpha).",
     "$extensions": {
      "atlas": {
@@ -1474,7 +2293,10 @@
   "size": {
    "10": {
     "$type": "dimension",
-    "$value": "0.625rem",
+    "$value": {
+     "value": 0.625,
+     "unit": "rem"
+    },
     "$description": "10px micro text: badges, captions, overlines, legal notes and dense counters.",
     "$extensions": {
      "atlas": {
@@ -1484,7 +2306,10 @@
    },
    "12": {
     "$type": "dimension",
-    "$value": "0.75rem",
+    "$value": {
+     "value": 0.75,
+     "unit": "rem"
+    },
     "$description": "12px caption and control text: helper text, labels, tags, table meta and small buttons.",
     "$extensions": {
      "atlas": {
@@ -1494,7 +2319,10 @@
    },
    "14": {
     "$type": "dimension",
-    "$value": "0.875rem",
+    "$value": {
+     "value": 0.875,
+     "unit": "rem"
+    },
     "$description": "14px default UI text: body copy, fields, buttons, tabs and links.",
     "$extensions": {
      "atlas": {
@@ -1504,7 +2332,10 @@
    },
    "16": {
     "$type": "dimension",
-    "$value": "1rem",
+    "$value": {
+     "value": 1,
+     "unit": "rem"
+    },
     "$description": "16px body-large text and larger controls; h5 and dialog body.",
     "$extensions": {
      "atlas": {
@@ -1514,7 +2345,10 @@
    },
    "18": {
     "$type": "dimension",
-    "$value": "1.125rem",
+    "$value": {
+     "value": 1.125,
+     "unit": "rem"
+    },
     "$description": "18px subheadings, quotes and larger dialog titles; h4.",
     "$extensions": {
      "atlas": {
@@ -1524,7 +2358,10 @@
    },
    "20": {
     "$type": "dimension",
-    "$value": "1.25rem",
+    "$value": {
+     "value": 1.25,
+     "unit": "rem"
+    },
     "$description": "20px lead paragraph and large UI text.",
     "$extensions": {
      "atlas": {
@@ -1534,7 +2371,10 @@
    },
    "22": {
     "$type": "dimension",
-    "$value": "1.375rem",
+    "$value": {
+     "value": 1.375,
+     "unit": "rem"
+    },
     "$description": "22px section headings and large amounts; h3.",
     "$extensions": {
      "atlas": {
@@ -1544,7 +2384,10 @@
    },
    "24": {
     "$type": "dimension",
-    "$value": "1.5rem",
+    "$value": {
+     "value": 1.5,
+     "unit": "rem"
+    },
     "$description": "24px subheading and large figure text.",
     "$extensions": {
      "atlas": {
@@ -1554,7 +2397,10 @@
    },
    "28": {
     "$type": "dimension",
-    "$value": "1.75rem",
+    "$value": {
+     "value": 1.75,
+     "unit": "rem"
+    },
     "$description": "28px page titles, stat values and prominent figures; h2.",
     "$extensions": {
      "atlas": {
@@ -1564,7 +2410,10 @@
    },
    "32": {
     "$type": "dimension",
-    "$value": "2rem",
+    "$value": {
+     "value": 2,
+     "unit": "rem"
+    },
     "$description": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40.",
     "$extensions": {
      "atlas": {
@@ -1574,7 +2423,10 @@
    },
    "36": {
     "$type": "dimension",
-    "$value": "2.25rem",
+    "$value": {
+     "value": 2.25,
+     "unit": "rem"
+    },
     "$description": "36px display and section title step.",
     "$extensions": {
      "atlas": {
@@ -1584,7 +2436,10 @@
    },
    "48": {
     "$type": "dimension",
-    "$value": "3rem",
+    "$value": {
+     "value": 3,
+     "unit": "rem"
+    },
     "$description": "48px large display heading step above the fluid 32-40 display size.",
     "$extensions": {
      "atlas": {
@@ -1594,7 +2449,10 @@
    },
    "64": {
     "$type": "dimension",
-    "$value": "4rem",
+    "$value": {
+     "value": 4,
+     "unit": "rem"
+    },
     "$description": "64px extra-large display heading step.",
     "$extensions": {
      "atlas": {
@@ -1604,11 +2462,18 @@
    },
    "fluid-32-40": {
     "$type": "dimension",
-    "$value": "2.5rem",
-    "$description": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit).",
+    "$value": {
+     "value": 2.5,
+     "unit": "rem"
+    },
+    "$description": "Fluid display heading: 32px up to a 500px viewport, growing to 40px from 1000px; use for hero and page-header display text. DTCG fallback 2.5rem, with the CSS clamp in $extensions.atlas.expression.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-p-font-size-fluid-32-40"
+      "cssVar": "--atlas-p-font-size-fluid-32-40",
+      "expression": {
+       "type": "clamp",
+       "formula": "clamp(2rem, 1.5rem + 1.6vw, 2.5rem)"
+      }
      }
     }
    }
@@ -1616,7 +2481,7 @@
   "weight": {
    "400": {
     "$type": "fontWeight",
-    "$value": "400",
+    "$value": 400,
     "$description": "Regular weight 400: default body and UI text in Inter, and the only weight in ABeeZee display headings (synthetic bold is disabled).",
     "$extensions": {
      "atlas": {
@@ -1626,7 +2491,7 @@
    },
    "500": {
     "$type": "fontWeight",
-    "$value": "500",
+    "$value": 500,
     "$description": "Medium weight 500: compact labels and buttons where Inter needs a light emphasis step.",
     "$extensions": {
      "atlas": {
@@ -1636,7 +2501,7 @@
    },
    "600": {
     "$type": "fontWeight",
-    "$value": "600",
+    "$value": 600,
     "$description": "Semibold weight 600: strong text, table headers, legends and large labels in Inter.",
     "$extensions": {
      "atlas": {
@@ -1646,7 +2511,7 @@
    },
    "700": {
     "$type": "fontWeight",
-    "$value": "700",
+    "$value": 700,
     "$description": "Bold weight 700: uppercase overline labels in Inter; never used with ABeeZee, which has no bold face.",
     "$extensions": {
      "atlas": {
@@ -1659,17 +2524,27 @@
  "leading": {
   "1": {
    "$type": "dimension",
-   "$value": "1em",
+   "$value": {
+    "value": 16,
+    "unit": "px"
+   },
    "$description": "Unitless line-height 1 for icon-only controls, avatars, badges and single-line chips.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-p-leading-1"
+     "cssVar": "--atlas-p-leading-1",
+     "expression": {
+      "type": "em",
+      "formula": "1em"
+     }
     }
    }
   },
   "14": {
    "$type": "dimension",
-   "$value": "0.875rem",
+   "$value": {
+    "value": 0.875,
+    "unit": "rem"
+   },
    "$description": "14px line height paired with 10px caption, badge and overline text.",
    "$extensions": {
     "atlas": {
@@ -1679,7 +2554,10 @@
   },
   "18": {
    "$type": "dimension",
-   "$value": "1.125rem",
+   "$value": {
+    "value": 1.125,
+    "unit": "rem"
+   },
    "$description": "18px line height paired with 12px helper, label, tag and small-button text.",
    "$extensions": {
     "atlas": {
@@ -1689,7 +2567,10 @@
   },
   "22": {
    "$type": "dimension",
-   "$value": "1.375rem",
+   "$value": {
+    "value": 1.375,
+    "unit": "rem"
+   },
    "$description": "22px line height paired with 14px body, field, button and tab text.",
    "$extensions": {
     "atlas": {
@@ -1699,7 +2580,10 @@
   },
   "24": {
    "$type": "dimension",
-   "$value": "1.5rem",
+   "$value": {
+    "value": 1.5,
+    "unit": "rem"
+   },
    "$description": "24px line height paired with 16px body-large and 18px subhead or quote text.",
    "$extensions": {
     "atlas": {
@@ -1709,7 +2593,10 @@
   },
   "28": {
    "$type": "dimension",
-   "$value": "1.75rem",
+   "$value": {
+    "value": 1.75,
+    "unit": "rem"
+   },
    "$description": "28px line height paired with 20px lead text.",
    "$extensions": {
     "atlas": {
@@ -1719,7 +2606,10 @@
   },
   "30": {
    "$type": "dimension",
-   "$value": "1.875rem",
+   "$value": {
+    "value": 1.875,
+    "unit": "rem"
+   },
    "$description": "30px line height paired with 22px section headings and amounts.",
    "$extensions": {
     "atlas": {
@@ -1729,7 +2619,10 @@
   },
   "32": {
    "$type": "dimension",
-   "$value": "2rem",
+   "$value": {
+    "value": 2,
+    "unit": "rem"
+   },
    "$description": "32px line height paired with 24px subheadings.",
    "$extensions": {
     "atlas": {
@@ -1739,7 +2632,10 @@
   },
   "36": {
    "$type": "dimension",
-   "$value": "2.25rem",
+   "$value": {
+    "value": 2.25,
+    "unit": "rem"
+   },
    "$description": "36px line height paired with 28px headings, stat values and 32px h1 text.",
    "$extensions": {
     "atlas": {
@@ -1749,7 +2645,10 @@
   },
   "44": {
    "$type": "dimension",
-   "$value": "2.75rem",
+   "$value": {
+    "value": 2.75,
+    "unit": "rem"
+   },
    "$description": "44px line height paired with 36px display and heading text.",
    "$extensions": {
     "atlas": {
@@ -1759,7 +2658,10 @@
   },
   "48": {
    "$type": "dimension",
-   "$value": "3rem",
+   "$value": {
+    "value": 3,
+    "unit": "rem"
+   },
    "$description": "48px line height paired with the fluid display heading at 32 to 40px.",
    "$extensions": {
     "atlas": {
@@ -1769,7 +2671,10 @@
   },
   "56": {
    "$type": "dimension",
-   "$value": "3.5rem",
+   "$value": {
+    "value": 3.5,
+    "unit": "rem"
+   },
    "$description": "56px line height paired with 48px display text.",
    "$extensions": {
     "atlas": {
@@ -1779,7 +2684,10 @@
   },
   "72": {
    "$type": "dimension",
-   "$value": "4.5rem",
+   "$value": {
+    "value": 4.5,
+    "unit": "rem"
+   },
    "$description": "72px line height paired with 64px display text.",
    "$extensions": {
     "atlas": {
@@ -1791,7 +2699,7 @@
  "opacity": {
   "disabled": {
    "$type": "number",
-   "$value": "0.5",
+   "$value": 0.5,
    "$description": "Whole-element opacity when a control is disabled; used by the switch.",
    "$extensions": {
     "atlas": {
@@ -1801,7 +2709,7 @@
   },
   "hover": {
    "$type": "number",
-   "$value": "0.08",
+   "$value": 0.08,
    "$description": "Hover state overlay strength (8%) used by state.hover and color-mix in oklab.",
    "$extensions": {
     "atlas": {
@@ -1811,7 +2719,7 @@
   },
   "pressed": {
    "$type": "number",
-   "$value": "0.14",
+   "$value": 0.14,
    "$description": "Pressed state overlay strength (14%) used by state.pressed.",
    "$extensions": {
     "atlas": {
@@ -1821,7 +2729,7 @@
   },
   "focus": {
    "$type": "number",
-   "$value": "0.16",
+   "$value": 0.16,
    "$description": "Focus state strength (16%) used by state.focus.",
    "$extensions": {
     "atlas": {
@@ -1831,7 +2739,7 @@
   },
   "overlay": {
    "$type": "number",
-   "$value": "0.6",
+   "$value": 0.6,
    "$description": "Overlay and scrim opacity strength for elements that dim content.",
    "$extensions": {
     "atlas": {
@@ -1843,7 +2751,10 @@
  "radius": {
   "none": {
    "$type": "dimension",
-   "$value": "0px",
+   "$value": {
+    "value": 0,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-none"
@@ -1853,7 +2764,10 @@
   },
   "2xs": {
    "$type": "dimension",
-   "$value": "2px",
+   "$value": {
+    "value": 2,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-2xs"
@@ -1863,7 +2777,10 @@
   },
   "xs": {
    "$type": "dimension",
-   "$value": "4px",
+   "$value": {
+    "value": 4,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-xs"
@@ -1873,7 +2790,10 @@
   },
   "sm": {
    "$type": "dimension",
-   "$value": "6px",
+   "$value": {
+    "value": 6,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-sm"
@@ -1883,7 +2803,10 @@
   },
   "md": {
    "$type": "dimension",
-   "$value": "8px",
+   "$value": {
+    "value": 8,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-md"
@@ -1893,7 +2816,10 @@
   },
   "lg": {
    "$type": "dimension",
-   "$value": "12px",
+   "$value": {
+    "value": 12,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-lg"
@@ -1903,7 +2829,10 @@
   },
   "xl": {
    "$type": "dimension",
-   "$value": "16px",
+   "$value": {
+    "value": 16,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-xl"
@@ -1913,7 +2842,10 @@
   },
   "2xl": {
    "$type": "dimension",
-   "$value": "24px",
+   "$value": {
+    "value": 24,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-2xl"
@@ -1923,7 +2855,10 @@
   },
   "full": {
    "$type": "dimension",
-   "$value": "9999px",
+   "$value": {
+    "value": 9999,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-radius-full"
@@ -1937,6 +2872,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.2xs}",
    "$description": "Deprecated alias of dimension.icon.2xs.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-8",
@@ -1948,6 +2884,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.xs}",
    "$description": "Deprecated alias of dimension.icon.xs.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-12",
@@ -1959,6 +2896,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.sm}",
    "$description": "Deprecated alias of dimension.icon.sm.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-16",
@@ -1970,6 +2908,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.md}",
    "$description": "Deprecated alias of dimension.icon.md.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-20",
@@ -1981,6 +2920,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.lg}",
    "$description": "Deprecated alias of dimension.icon.lg.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-24",
@@ -1992,6 +2932,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.xl}",
    "$description": "Deprecated alias of dimension.icon.xl.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-32",
@@ -2003,6 +2944,7 @@
    "$type": "dimension",
    "$value": "{dimension.icon.2xl}",
    "$description": "Deprecated alias of dimension.icon.2xl.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-40",
@@ -2014,6 +2956,7 @@
    "$type": "dimension",
    "$value": "{dimension.target.comfortable}",
    "$description": "Deprecated alias of dimension.target.comfortable.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-44",
@@ -2025,6 +2968,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.sm}",
    "$description": "Deprecated alias of dimension.container.sm.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-480",
@@ -2036,6 +2980,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.md}",
    "$description": "Deprecated alias of dimension.container.md.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-640",
@@ -2047,6 +2992,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.lg}",
    "$description": "Deprecated alias of dimension.container.lg.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-768",
@@ -2058,6 +3004,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.xl}",
    "$description": "Deprecated alias of dimension.container.xl.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-1024",
@@ -2069,6 +3016,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.2xl}",
    "$description": "Deprecated alias of dimension.container.2xl.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-1280",
@@ -2080,6 +3028,7 @@
    "$type": "dimension",
    "$value": "{dimension.container.3xl}",
    "$description": "Deprecated alias of dimension.container.3xl.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-1536",
@@ -2092,6 +3041,7 @@
    "$type": "dimension",
    "$value": "{offset.neg-3}",
    "$description": "Deprecated alias of offset.neg-3.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-neg-3",
@@ -2103,6 +3053,7 @@
    "$type": "dimension",
    "$value": "{measure.prose}",
    "$description": "Deprecated alias of measure.prose.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-size-68ch",
@@ -2114,7 +3065,10 @@
  "space": {
   "0": {
    "$type": "dimension",
-   "$value": "0px",
+   "$value": {
+    "value": 0,
+    "unit": "px"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-0"
@@ -2124,7 +3078,10 @@
   },
   "1": {
    "$type": "dimension",
-   "$value": "0.25rem",
+   "$value": {
+    "value": 0.25,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-1"
@@ -2134,7 +3091,10 @@
   },
   "2": {
    "$type": "dimension",
-   "$value": "0.5rem",
+   "$value": {
+    "value": 0.5,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-2"
@@ -2144,7 +3104,10 @@
   },
   "3": {
    "$type": "dimension",
-   "$value": "0.75rem",
+   "$value": {
+    "value": 0.75,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-3"
@@ -2154,7 +3117,10 @@
   },
   "4": {
    "$type": "dimension",
-   "$value": "1rem",
+   "$value": {
+    "value": 1,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-4"
@@ -2164,7 +3130,10 @@
   },
   "5": {
    "$type": "dimension",
-   "$value": "1.25rem",
+   "$value": {
+    "value": 1.25,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-5"
@@ -2174,7 +3143,10 @@
   },
   "6": {
    "$type": "dimension",
-   "$value": "1.5rem",
+   "$value": {
+    "value": 1.5,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-6"
@@ -2184,7 +3156,10 @@
   },
   "7": {
    "$type": "dimension",
-   "$value": "1.75rem",
+   "$value": {
+    "value": 1.75,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-7"
@@ -2194,7 +3169,10 @@
   },
   "8": {
    "$type": "dimension",
-   "$value": "2rem",
+   "$value": {
+    "value": 2,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-8"
@@ -2204,7 +3182,10 @@
   },
   "9": {
    "$type": "dimension",
-   "$value": "2.25rem",
+   "$value": {
+    "value": 2.25,
+    "unit": "rem"
+   },
    "$description": "36px step: fills the gap between 8 and 10.",
    "$extensions": {
     "atlas": {
@@ -2214,7 +3195,10 @@
   },
   "10": {
    "$type": "dimension",
-   "$value": "2.5rem",
+   "$value": {
+    "value": 2.5,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-10"
@@ -2224,7 +3208,10 @@
   },
   "11": {
    "$type": "dimension",
-   "$value": "2.75rem",
+   "$value": {
+    "value": 2.75,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-11"
@@ -2234,7 +3221,10 @@
   },
   "12": {
    "$type": "dimension",
-   "$value": "3rem",
+   "$value": {
+    "value": 3,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-12"
@@ -2244,7 +3234,10 @@
   },
   "13": {
    "$type": "dimension",
-   "$value": "3.25rem",
+   "$value": {
+    "value": 3.25,
+    "unit": "rem"
+   },
    "$description": "52px step: fills the gap between 12 and 14.",
    "$extensions": {
     "atlas": {
@@ -2254,7 +3247,10 @@
   },
   "14": {
    "$type": "dimension",
-   "$value": "3.5rem",
+   "$value": {
+    "value": 3.5,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-14"
@@ -2264,7 +3260,10 @@
   },
   "16": {
    "$type": "dimension",
-   "$value": "4rem",
+   "$value": {
+    "value": 4,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-16"
@@ -2274,7 +3273,10 @@
   },
   "18": {
    "$type": "dimension",
-   "$value": "4.5rem",
+   "$value": {
+    "value": 4.5,
+    "unit": "rem"
+   },
    "$description": "72px step: fills the gap between 16 and 20.",
    "$extensions": {
     "atlas": {
@@ -2284,7 +3286,10 @@
   },
   "20": {
    "$type": "dimension",
-   "$value": "5rem",
+   "$value": {
+    "value": 5,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-20"
@@ -2294,7 +3299,10 @@
   },
   "22": {
    "$type": "dimension",
-   "$value": "5.5rem",
+   "$value": {
+    "value": 5.5,
+    "unit": "rem"
+   },
    "$description": "88px step: fills the gap between 20 and 24.",
    "$extensions": {
     "atlas": {
@@ -2304,7 +3312,10 @@
   },
   "24": {
    "$type": "dimension",
-   "$value": "6rem",
+   "$value": {
+    "value": 6,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-24"
@@ -2314,7 +3325,10 @@
   },
   "28": {
    "$type": "dimension",
-   "$value": "7rem",
+   "$value": {
+    "value": 7,
+    "unit": "rem"
+   },
    "$description": "112px step: fills the gap between 24 and 32.",
    "$extensions": {
     "atlas": {
@@ -2324,7 +3338,10 @@
   },
   "32": {
    "$type": "dimension",
-   "$value": "8rem",
+   "$value": {
+    "value": 8,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-32"
@@ -2334,7 +3351,10 @@
   },
   "0-5": {
    "$type": "dimension",
-   "$value": "0.125rem",
+   "$value": {
+    "value": 0.125,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-0-5"
@@ -2344,7 +3364,10 @@
   },
   "1-5": {
    "$type": "dimension",
-   "$value": "0.375rem",
+   "$value": {
+    "value": 0.375,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-1-5"
@@ -2354,7 +3377,10 @@
   },
   "2-5": {
    "$type": "dimension",
-   "$value": "0.625rem",
+   "$value": {
+    "value": 0.625,
+    "unit": "rem"
+   },
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-2-5"
@@ -2366,41 +3392,69 @@
  "tracking": {
   "0": {
    "$type": "dimension",
-   "$value": "0em",
+   "$value": {
+    "value": 0,
+    "unit": "px"
+   },
    "$description": "Normal tracking for body, inputs, links, code and most components.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-p-tracking-0"
+     "cssVar": "--atlas-p-tracking-0",
+     "expression": {
+      "type": "em",
+      "formula": "0em"
+     }
     }
    }
   },
   "neg-0-01": {
    "$type": "dimension",
-   "$value": "-0.01em",
+   "$value": {
+    "value": -0.16,
+    "unit": "px"
+   },
    "$description": "Tight tracking (-0.01em) for large headings, stats and display type so big text does not loosen.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-p-tracking-neg-0-01"
+     "cssVar": "--atlas-p-tracking-neg-0-01",
+     "expression": {
+      "type": "em",
+      "formula": "-0.01em"
+     }
     }
    }
   },
   "0-02": {
    "$type": "dimension",
-   "$value": "0.02em",
+   "$value": {
+    "value": 0.32,
+    "unit": "px"
+   },
    "$description": "Slightly open tracking (0.02em) for small labels, buttons, h6 and badges.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-p-tracking-0-02"
+     "cssVar": "--atlas-p-tracking-0-02",
+     "expression": {
+      "type": "em",
+      "formula": "0.02em"
+     }
     }
    }
   },
   "0-08": {
    "$type": "dimension",
-   "$value": "0.08em",
+   "$value": {
+    "value": 1.28,
+    "unit": "px"
+   },
    "$description": "Wide tracking (0.08em) for uppercase overline labels only.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-p-tracking-0-08"
+     "cssVar": "--atlas-p-tracking-0-08",
+     "expression": {
+      "type": "em",
+      "formula": "0.08em"
+     }
     }
    }
   }
@@ -2408,7 +3462,7 @@
  "z": {
   "0": {
    "$type": "number",
-   "$value": "0",
+   "$value": 0,
    "$description": "Stacking step 0; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2420,6 +3474,7 @@
    "$type": "number",
    "$value": "{z.0}",
    "$description": "Deprecated alias of z.0. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-10",
@@ -2429,7 +3484,7 @@
   },
   "100": {
    "$type": "number",
-   "$value": "100",
+   "$value": 100,
    "$description": "Stacking step 100; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2439,7 +3494,7 @@
   },
   "200": {
    "$type": "number",
-   "$value": "200",
+   "$value": 200,
    "$description": "Stacking step 200; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2449,7 +3504,7 @@
   },
   "300": {
    "$type": "number",
-   "$value": "300",
+   "$value": 300,
    "$description": "Stacking step 300; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2459,7 +3514,7 @@
   },
   "400": {
    "$type": "number",
-   "$value": "400",
+   "$value": 400,
    "$description": "Stacking step 400; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2469,7 +3524,7 @@
   },
   "500": {
    "$type": "number",
-   "$value": "500",
+   "$value": 500,
    "$description": "Stacking step 500; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2479,7 +3534,7 @@
   },
   "600": {
    "$type": "number",
-   "$value": "600",
+   "$value": 600,
    "$description": "Stacking step 600; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2489,7 +3544,7 @@
   },
   "700": {
    "$type": "number",
-   "$value": "700",
+   "$value": 700,
    "$description": "Stacking step 700; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
@@ -2501,6 +3556,7 @@
    "$type": "number",
    "$value": "{z.100}",
    "$description": "Deprecated alias of z.100. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-1000",
@@ -2512,6 +3568,7 @@
    "$type": "number",
    "$value": "{z.200}",
    "$description": "Deprecated alias of z.200. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-1100",
@@ -2523,6 +3580,7 @@
    "$type": "number",
    "$value": "{z.300}",
    "$description": "Deprecated alias of z.300. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-1150",
@@ -2534,6 +3592,7 @@
    "$type": "number",
    "$value": "{z.500}",
    "$description": "Deprecated alias of z.500. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-1300",
@@ -2545,6 +3604,7 @@
    "$type": "number",
    "$value": "{z.600}",
    "$description": "Deprecated alias of z.600. Use the semantic layer.* role instead.",
+   "$deprecated": true,
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-z-1400",
@@ -2557,7 +3617,10 @@
  "duration": {
   "0": {
    "$type": "duration",
-   "$value": "0ms",
+   "$value": {
+    "value": 0,
+    "unit": "ms"
+   },
    "$description": "Duration step 0ms (0).",
    "$extensions": {
     "atlas": {
@@ -2567,7 +3630,10 @@
   },
   "100": {
    "$type": "duration",
-   "$value": "100ms",
+   "$value": {
+    "value": 100,
+    "unit": "ms"
+   },
    "$description": "Duration step 100ms (100).",
    "$extensions": {
     "atlas": {
@@ -2577,7 +3643,10 @@
   },
   "200": {
    "$type": "duration",
-   "$value": "200ms",
+   "$value": {
+    "value": 200,
+    "unit": "ms"
+   },
    "$description": "Duration step 200ms (200).",
    "$extensions": {
     "atlas": {
@@ -2587,7 +3656,10 @@
   },
   "300": {
    "$type": "duration",
-   "$value": "300ms",
+   "$value": {
+    "value": 300,
+    "unit": "ms"
+   },
    "$description": "Duration step 300ms (300).",
    "$extensions": {
     "atlas": {
@@ -2597,7 +3669,10 @@
   },
   "400": {
    "$type": "duration",
-   "$value": "400ms",
+   "$value": {
+    "value": 400,
+    "unit": "ms"
+   },
    "$description": "Duration step 400ms (400).",
    "$extensions": {
     "atlas": {
@@ -2607,7 +3682,10 @@
   },
   "500": {
    "$type": "duration",
-   "$value": "500ms",
+   "$value": {
+    "value": 500,
+    "unit": "ms"
+   },
    "$description": "Duration step 500ms (500).",
    "$extensions": {
     "atlas": {
@@ -2617,7 +3695,10 @@
   },
   "1200": {
    "$type": "duration",
-   "$value": "1200ms",
+   "$value": {
+    "value": 1200,
+    "unit": "ms"
+   },
    "$description": "Duration step 1200ms (1200).",
    "$extensions": {
     "atlas": {
@@ -2628,7 +3709,10 @@
   "$description": "Duration primitives in milliseconds; semantic motion durations alias these and switch off under reduced motion.",
   "reduced": {
    "$type": "duration",
-   "$value": "0.01ms",
+   "$value": {
+    "value": 0.01,
+    "unit": "ms"
+   },
    "$description": "Duration step 0.01ms (reduced).",
    "$extensions": {
     "atlas": {
@@ -2643,7 +3727,10 @@
    "$description": "Icon and glyph sizes.",
    "2xs": {
     "$type": "dimension",
-    "$value": "0.5rem",
+    "$value": {
+     "value": 0.5,
+     "unit": "rem"
+    },
     "$description": "8px glyph and indicator size.",
     "$extensions": {
      "atlas": {
@@ -2653,7 +3740,10 @@
    },
    "xs": {
     "$type": "dimension",
-    "$value": "0.75rem",
+    "$value": {
+     "value": 0.75,
+     "unit": "rem"
+    },
     "$description": "12px small icon and indicator size.",
     "$extensions": {
      "atlas": {
@@ -2663,7 +3753,10 @@
    },
    "sm": {
     "$type": "dimension",
-    "$value": "1rem",
+    "$value": {
+     "value": 1,
+     "unit": "rem"
+    },
     "$description": "16px icon beside text.",
     "$extensions": {
      "atlas": {
@@ -2673,7 +3766,10 @@
    },
    "md": {
     "$type": "dimension",
-    "$value": "1.25rem",
+    "$value": {
+     "value": 1.25,
+     "unit": "rem"
+    },
     "$description": "20px icon inside a control.",
     "$extensions": {
      "atlas": {
@@ -2683,7 +3779,10 @@
    },
    "lg": {
     "$type": "dimension",
-    "$value": "1.5rem",
+    "$value": {
+     "value": 1.5,
+     "unit": "rem"
+    },
     "$description": "24px navigation icon and minimum pointer target.",
     "$extensions": {
      "atlas": {
@@ -2693,7 +3792,10 @@
    },
    "xl": {
     "$type": "dimension",
-    "$value": "2rem",
+    "$value": {
+     "value": 2,
+     "unit": "rem"
+    },
     "$description": "32px large icon or compact avatar.",
     "$extensions": {
      "atlas": {
@@ -2703,7 +3805,10 @@
    },
    "2xl": {
     "$type": "dimension",
-    "$value": "2.5rem",
+    "$value": {
+     "value": 2.5,
+     "unit": "rem"
+    },
     "$description": "40px extra-large icon.",
     "$extensions": {
      "atlas": {
@@ -2716,7 +3821,10 @@
    "$description": "Pointer and touch target sizes (24px absolute minimum, 44px comfortable).",
    "min": {
     "$type": "dimension",
-    "$value": "1.5rem",
+    "$value": {
+     "value": 1.5,
+     "unit": "rem"
+    },
     "$description": "24px absolute minimum target size (WCAG 2.2 target size minimum).",
     "$extensions": {
      "atlas": {
@@ -2726,7 +3834,10 @@
    },
    "default": {
     "$type": "dimension",
-    "$value": "2.5rem",
+    "$value": {
+     "value": 2.5,
+     "unit": "rem"
+    },
     "$description": "40px default comfortable target.",
     "$extensions": {
      "atlas": {
@@ -2736,7 +3847,10 @@
    },
    "comfortable": {
     "$type": "dimension",
-    "$value": "2.75rem",
+    "$value": {
+     "value": 2.75,
+     "unit": "rem"
+    },
     "$description": "44px comfortable touch target for coarse pointers.",
     "$extensions": {
      "atlas": {
@@ -2749,7 +3863,10 @@
    "$description": "Avatar sizes.",
    "sm": {
     "$type": "dimension",
-    "$value": "1.5rem",
+    "$value": {
+     "value": 1.5,
+     "unit": "rem"
+    },
     "$description": "24px avatar.",
     "$extensions": {
      "atlas": {
@@ -2759,7 +3876,10 @@
    },
    "md": {
     "$type": "dimension",
-    "$value": "2rem",
+    "$value": {
+     "value": 2,
+     "unit": "rem"
+    },
     "$description": "32px avatar.",
     "$extensions": {
      "atlas": {
@@ -2769,7 +3889,10 @@
    },
    "lg": {
     "$type": "dimension",
-    "$value": "2.5rem",
+    "$value": {
+     "value": 2.5,
+     "unit": "rem"
+    },
     "$description": "40px avatar.",
     "$extensions": {
      "atlas": {
@@ -2779,7 +3902,10 @@
    },
    "xl": {
     "$type": "dimension",
-    "$value": "4rem",
+    "$value": {
+     "value": 4,
+     "unit": "rem"
+    },
     "$description": "64px avatar.",
     "$extensions": {
      "atlas": {
@@ -2792,7 +3918,10 @@
    "$description": "Container width steps.",
    "sm": {
     "$type": "dimension",
-    "$value": "30rem",
+    "$value": {
+     "value": 30,
+     "unit": "rem"
+    },
     "$description": "480px narrow container.",
     "$extensions": {
      "atlas": {
@@ -2802,7 +3931,10 @@
    },
    "md": {
     "$type": "dimension",
-    "$value": "40rem",
+    "$value": {
+     "value": 40,
+     "unit": "rem"
+    },
     "$description": "640px container.",
     "$extensions": {
      "atlas": {
@@ -2812,7 +3944,10 @@
    },
    "lg": {
     "$type": "dimension",
-    "$value": "48rem",
+    "$value": {
+     "value": 48,
+     "unit": "rem"
+    },
     "$description": "768px container.",
     "$extensions": {
      "atlas": {
@@ -2822,7 +3957,10 @@
    },
    "xl": {
     "$type": "dimension",
-    "$value": "64rem",
+    "$value": {
+     "value": 64,
+     "unit": "rem"
+    },
     "$description": "1024px container.",
     "$extensions": {
      "atlas": {
@@ -2832,7 +3970,10 @@
    },
    "2xl": {
     "$type": "dimension",
-    "$value": "80rem",
+    "$value": {
+     "value": 80,
+     "unit": "rem"
+    },
     "$description": "1280px container.",
     "$extensions": {
      "atlas": {
@@ -2842,7 +3983,10 @@
    },
    "3xl": {
     "$type": "dimension",
-    "$value": "96rem",
+    "$value": {
+     "value": 96,
+     "unit": "rem"
+    },
     "$description": "1536px container.",
     "$extensions": {
      "atlas": {
@@ -2856,7 +4000,10 @@
   "$description": "Breakpoint width primitives for responsive rules and container queries.",
   "sm": {
    "$type": "dimension",
-   "$value": "40rem",
+   "$value": {
+    "value": 40,
+    "unit": "rem"
+   },
    "$description": "640px breakpoint.",
    "$extensions": {
     "atlas": {
@@ -2866,7 +4013,10 @@
   },
   "md": {
    "$type": "dimension",
-   "$value": "48rem",
+   "$value": {
+    "value": 48,
+    "unit": "rem"
+   },
    "$description": "768px breakpoint.",
    "$extensions": {
     "atlas": {
@@ -2876,7 +4026,10 @@
   },
   "lg": {
    "$type": "dimension",
-   "$value": "64rem",
+   "$value": {
+    "value": 64,
+    "unit": "rem"
+   },
    "$description": "1024px breakpoint.",
    "$extensions": {
     "atlas": {
@@ -2886,7 +4039,10 @@
   },
   "xl": {
    "$type": "dimension",
-   "$value": "80rem",
+   "$value": {
+    "value": 80,
+    "unit": "rem"
+   },
    "$description": "1280px breakpoint.",
    "$extensions": {
     "atlas": {
@@ -2896,7 +4052,10 @@
   },
   "2xl": {
    "$type": "dimension",
-   "$value": "96rem",
+   "$value": {
+    "value": 96,
+    "unit": "rem"
+   },
    "$description": "1536px breakpoint.",
    "$extensions": {
     "atlas": {
@@ -2908,7 +4067,10 @@
  "offset": {
   "0": {
    "$type": "dimension",
-   "$value": "0px",
+   "$value": {
+    "value": 0,
+    "unit": "px"
+   },
    "$description": "Zero offset.",
    "$extensions": {
     "atlas": {
@@ -2919,7 +4081,10 @@
   "$description": "Optical offset primitives.",
   "neg-3": {
    "$type": "dimension",
-   "$value": "-0.1875rem",
+   "$value": {
+    "value": -0.1875,
+    "unit": "rem"
+   },
    "$description": "-3px optical nudge.",
    "$extensions": {
     "atlas": {
@@ -2932,7 +4097,10 @@
   "$description": "Reading measure primitives.",
   "prose": {
    "$type": "dimension",
-   "$value": "40rem",
+   "$value": {
+    "value": 40,
+    "unit": "rem"
+   },
    "$description": "40rem reading measure, about 68 characters at body size (replaces the invalid 68ch dimension and keeps DTCG dimension units valid).",
    "$extensions": {
     "atlas": {
@@ -2946,7 +4114,10 @@
   "offset": {
    "0": {
     "$type": "dimension",
-    "$value": "0px",
+    "$value": {
+     "value": 0,
+     "unit": "px"
+    },
     "$description": "Shadow offset 0px.",
     "$extensions": {
      "atlas": {
@@ -2956,7 +4127,10 @@
    },
    "1": {
     "$type": "dimension",
-    "$value": "1px",
+    "$value": {
+     "value": 1,
+     "unit": "px"
+    },
     "$description": "Shadow offset 1px.",
     "$extensions": {
      "atlas": {
@@ -2966,7 +4140,10 @@
    },
    "2": {
     "$type": "dimension",
-    "$value": "2px",
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
     "$description": "Shadow offset 2px.",
     "$extensions": {
      "atlas": {
@@ -2976,7 +4153,10 @@
    },
    "4": {
     "$type": "dimension",
-    "$value": "4px",
+    "$value": {
+     "value": 4,
+     "unit": "px"
+    },
     "$description": "Shadow offset 4px.",
     "$extensions": {
      "atlas": {
@@ -2986,7 +4166,10 @@
    },
    "12": {
     "$type": "dimension",
-    "$value": "12px",
+    "$value": {
+     "value": 12,
+     "unit": "px"
+    },
     "$description": "Shadow offset 12px.",
     "$extensions": {
      "atlas": {
@@ -2996,7 +4179,10 @@
    },
    "24": {
     "$type": "dimension",
-    "$value": "24px",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
     "$description": "Shadow offset 24px.",
     "$extensions": {
      "atlas": {
@@ -3007,7 +4193,10 @@
    "$description": "Shadow offsets.",
    "neg-1": {
     "$type": "dimension",
-    "$value": "-1px",
+    "$value": {
+     "value": -1,
+     "unit": "px"
+    },
     "$description": "Shadow offset -1px.",
     "$extensions": {
      "atlas": {
@@ -3017,7 +4206,10 @@
    },
    "neg-2": {
     "$type": "dimension",
-    "$value": "-2px",
+    "$value": {
+     "value": -2,
+     "unit": "px"
+    },
     "$description": "Shadow offset -2px.",
     "$extensions": {
      "atlas": {
@@ -3027,7 +4219,10 @@
    },
    "neg-4": {
     "$type": "dimension",
-    "$value": "-4px",
+    "$value": {
+     "value": -4,
+     "unit": "px"
+    },
     "$description": "Shadow offset -4px.",
     "$extensions": {
      "atlas": {
@@ -3037,7 +4232,10 @@
    },
    "neg-6": {
     "$type": "dimension",
-    "$value": "-6px",
+    "$value": {
+     "value": -6,
+     "unit": "px"
+    },
     "$description": "Shadow offset -6px.",
     "$extensions": {
      "atlas": {
@@ -3047,7 +4245,10 @@
    },
    "neg-12": {
     "$type": "dimension",
-    "$value": "-12px",
+    "$value": {
+     "value": -12,
+     "unit": "px"
+    },
     "$description": "Shadow offset -12px.",
     "$extensions": {
      "atlas": {
@@ -3059,7 +4260,10 @@
   "blur": {
    "2": {
     "$type": "dimension",
-    "$value": "2px",
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
     "$description": "Shadow blur 2px.",
     "$extensions": {
      "atlas": {
@@ -3069,7 +4273,10 @@
    },
    "3": {
     "$type": "dimension",
-    "$value": "3px",
+    "$value": {
+     "value": 3,
+     "unit": "px"
+    },
     "$description": "Shadow blur 3px.",
     "$extensions": {
      "atlas": {
@@ -3079,7 +4286,10 @@
    },
    "4": {
     "$type": "dimension",
-    "$value": "4px",
+    "$value": {
+     "value": 4,
+     "unit": "px"
+    },
     "$description": "Shadow blur 4px.",
     "$extensions": {
      "atlas": {
@@ -3089,7 +4299,10 @@
    },
    "6": {
     "$type": "dimension",
-    "$value": "6px",
+    "$value": {
+     "value": 6,
+     "unit": "px"
+    },
     "$description": "Shadow blur 6px.",
     "$extensions": {
      "atlas": {
@@ -3099,7 +4312,10 @@
    },
    "8": {
     "$type": "dimension",
-    "$value": "8px",
+    "$value": {
+     "value": 8,
+     "unit": "px"
+    },
     "$description": "Shadow blur 8px.",
     "$extensions": {
      "atlas": {
@@ -3109,7 +4325,10 @@
    },
    "24": {
     "$type": "dimension",
-    "$value": "24px",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
     "$description": "Shadow blur 24px.",
     "$extensions": {
      "atlas": {
@@ -3119,7 +4338,10 @@
    },
    "48": {
     "$type": "dimension",
-    "$value": "48px",
+    "$value": {
+     "value": 48,
+     "unit": "px"
+    },
     "$description": "Shadow blur 48px.",
     "$extensions": {
      "atlas": {
@@ -3132,7 +4354,7 @@
   "alpha": {
    "10": {
     "$type": "number",
-    "$value": "0.10",
+    "$value": 0.1,
     "$description": "Shadow alpha 0.10.",
     "$extensions": {
      "atlas": {
@@ -3142,7 +4364,7 @@
    },
    "12": {
     "$type": "number",
-    "$value": "0.12",
+    "$value": 0.12,
     "$description": "Shadow alpha 0.12.",
     "$extensions": {
      "atlas": {
@@ -3152,7 +4374,7 @@
    },
    "18": {
     "$type": "number",
-    "$value": "0.18",
+    "$value": 0.18,
     "$description": "Shadow alpha 0.18.",
     "$extensions": {
      "atlas": {
@@ -3162,7 +4384,7 @@
    },
    "30": {
     "$type": "number",
-    "$value": "0.30",
+    "$value": 0.3,
     "$description": "Shadow alpha 0.30.",
     "$extensions": {
      "atlas": {
@@ -3172,7 +4394,7 @@
    },
    "45": {
     "$type": "number",
-    "$value": "0.45",
+    "$value": 0.45,
     "$description": "Shadow alpha 0.45.",
     "$extensions": {
      "atlas": {
@@ -3182,7 +4404,7 @@
    },
    "50": {
     "$type": "number",
-    "$value": "0.50",
+    "$value": 0.5,
     "$description": "Shadow alpha 0.50.",
     "$extensions": {
      "atlas": {
@@ -3192,7 +4414,7 @@
    },
    "55": {
     "$type": "number",
-    "$value": "0.55",
+    "$value": 0.55,
     "$description": "Shadow alpha 0.55.",
     "$extensions": {
      "atlas": {
@@ -3202,7 +4424,7 @@
    },
    "60": {
     "$type": "number",
-    "$value": "0.60",
+    "$value": 0.6,
     "$description": "Shadow alpha 0.60.",
     "$extensions": {
      "atlas": {
@@ -3212,7 +4434,7 @@
    },
    "70": {
     "$type": "number",
-    "$value": "0.70",
+    "$value": 0.7,
     "$description": "Shadow alpha 0.70.",
     "$extensions": {
      "atlas": {
@@ -3222,7 +4444,7 @@
    },
    "80": {
     "$type": "number",
-    "$value": "0.80",
+    "$value": 0.8,
     "$description": "Shadow alpha 0.80.",
     "$extensions": {
      "atlas": {
@@ -3233,7 +4455,7 @@
    "$description": "Shadow alpha values used in the shadow colour primitives.",
    "08": {
     "$type": "number",
-    "$value": "0.08",
+    "$value": 0.08,
     "$description": "Shadow alpha 0.08.",
     "$extensions": {
      "atlas": {
@@ -3246,7 +4468,14 @@
    "$description": "Shadow colours: ink and black at the alpha steps above, ready for shadow composition.",
    "ink": {
     "$type": "color",
-    "$value": "#1b1e22",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ]
+    },
     "$description": "Shadow ink base colour.",
     "$extensions": {
      "atlas": {
@@ -3256,7 +4485,14 @@
    },
    "black": {
     "$type": "color",
-    "$value": "#000000",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ]
+    },
     "$description": "Shadow black base colour.",
     "$extensions": {
      "atlas": {
@@ -3266,7 +4502,15 @@
    },
    "clear": {
     "$type": "color",
-    "$value": "#00000000",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0
+    },
     "$description": "Transparent shadow colour for elevation 0.",
     "$extensions": {
      "atlas": {
@@ -3276,7 +4520,15 @@
    },
    "ink-10": {
     "$type": "color",
-    "$value": "#1b1e221a",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.101961
+    },
     "$description": "Shadow ink at alpha 0.10 (uses shadow.alpha.10).",
     "$extensions": {
      "atlas": {
@@ -3286,7 +4538,15 @@
    },
    "ink-12": {
     "$type": "color",
-    "$value": "#1b1e221f",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.121569
+    },
     "$description": "Shadow ink at alpha 0.12 (uses shadow.alpha.12).",
     "$extensions": {
      "atlas": {
@@ -3296,7 +4556,15 @@
    },
    "ink-18": {
     "$type": "color",
-    "$value": "#1b1e222e",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.180392
+    },
     "$description": "Shadow ink at alpha 0.18 (uses shadow.alpha.18).",
     "$extensions": {
      "atlas": {
@@ -3306,7 +4574,15 @@
    },
    "ink-30": {
     "$type": "color",
-    "$value": "#1b1e224d",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.301961
+    },
     "$description": "Shadow ink at alpha 0.30 (uses shadow.alpha.30).",
     "$extensions": {
      "atlas": {
@@ -3316,7 +4592,15 @@
    },
    "ink-08": {
     "$type": "color",
-    "$value": "#1b1e2214",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.078431
+    },
     "$description": "Shadow ink at alpha 0.08 (uses shadow.alpha.08).",
     "$extensions": {
      "atlas": {
@@ -3326,7 +4610,15 @@
    },
    "black-45": {
     "$type": "color",
-    "$value": "#00000073",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.45098
+    },
     "$description": "Shadow black at alpha 0.45 (uses shadow.alpha.45).",
     "$extensions": {
      "atlas": {
@@ -3336,7 +4628,15 @@
    },
    "black-50": {
     "$type": "color",
-    "$value": "#00000080",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.501961
+    },
     "$description": "Shadow black at alpha 0.50 (uses shadow.alpha.50).",
     "$extensions": {
      "atlas": {
@@ -3346,7 +4646,15 @@
    },
    "black-55": {
     "$type": "color",
-    "$value": "#0000008c",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.54902
+    },
     "$description": "Shadow black at alpha 0.55 (uses shadow.alpha.55).",
     "$extensions": {
      "atlas": {
@@ -3356,7 +4664,15 @@
    },
    "black-60": {
     "$type": "color",
-    "$value": "#00000099",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.6
+    },
     "$description": "Shadow black at alpha 0.60 (uses shadow.alpha.60).",
     "$extensions": {
      "atlas": {
@@ -3366,7 +4682,15 @@
    },
    "black-70": {
     "$type": "color",
-    "$value": "#000000b3",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.701961
+    },
     "$description": "Shadow black at alpha 0.70 (uses shadow.alpha.70).",
     "$extensions": {
      "atlas": {
@@ -3376,7 +4700,15 @@
    },
    "black-80": {
     "$type": "color",
-    "$value": "#000000cc",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.8
+    },
     "$description": "Shadow black at alpha 0.80 (uses shadow.alpha.80).",
     "$extensions": {
      "atlas": {

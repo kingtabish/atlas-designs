@@ -6,7 +6,7 @@
 //   node _core/build.mjs --check   change nothing; exit 1 if a generated part is stale or a check fails
 //
 // Sources you edit (one place for each fact):
-//   _core/primitives.json, _core/semantics.json   every token (W3C DTCG format)
+//   _core/primitives.json, _core/semantics.json   every token (DTCG 2025.10 typed values)
 //   _core/component-tokens.json                    tier-3 component tokens (aliases to semantic tokens)
 //   _core/contrast-high.json                       high-contrast semantic overrides (data-contrast="high")
 //   _core/agent-interaction.json                   agent interaction pattern set (atlas.agent/1)
@@ -32,7 +32,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { validateHtml } from './validate.mjs';
+import { validateDTCG, SCHEMA_SHA256 } from './dtcg-schema.mjs';
+import { checkLifecycle } from './lifecycle.mjs';
 import { buildCanvasPages } from './canvas-pages.mjs';
 import { buildPlatforms } from './platforms.mjs';
 import { buildNativePlatforms } from './platforms-native.mjs';
@@ -106,13 +109,74 @@ const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
 
 // ---------------------------------------------------------------- 2. tokens
-const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow', 'string']);
+const TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'number', 'duration', 'cubicBezier', 'shadow']);
 const MODES = { dark: 'theme', compact: 'density', spacious: 'density', reduced: 'motion' };
 const REF = /\{([^{}]+)\}/g;
 const tokens = []; // in file order: primitives first
 const byPath = new Map();
 const groupDesc = new Map();
 const deTilde = (x) => Array.isArray(x) ? x.map(deTilde) : (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [K(k), deTilde(v)])) : x);
+const isAlias = (v) => typeof v === 'string' && /^\{[^{}]+\}$/.test(v.trim());
+const hexByte = (x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0');
+const badKeys = (o, allowed) => (!o || typeof o !== 'object' || Array.isArray(o)) ? ['not an object'] : Object.keys(o).filter((k) => !allowed.includes(k));
+// Accept only DTCG 2025.10 typed $value structures or a standard {alias} string; return the CSS value string/array/object.
+function typedToCss(type, raw, where) {
+  if (isAlias(raw)) return raw;
+  if (type === 'color') {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { fail(`${where}: a color $value must be a typed DTCG 2025.10 value {colorSpace, components, alpha?} or a {alias} string.`); return null; }
+    const extra = badKeys(raw, ['colorSpace', 'components', 'alpha', 'hex']);
+    if (extra.length) fail(`${where}: color $value has unexpected ${extra.join(', ')}.`);
+    if (raw.colorSpace !== 'srgb') fail(`${where}: color $value.colorSpace must be "srgb" (got ${JSON.stringify(raw.colorSpace)}).`);
+    if (!Array.isArray(raw.components) || raw.components.length !== 3 || !raw.components.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1)) fail(`${where}: color $value.components must be three numbers from 0 to 1.`);
+    if (raw.alpha !== undefined && !(typeof raw.alpha === 'number' && Number.isFinite(raw.alpha) && raw.alpha >= 0 && raw.alpha <= 1)) fail(`${where}: color $value.alpha must be between 0 and 1.`);
+    if (raw.hex !== undefined && !/^#[0-9a-fA-F]{6}$/.test(raw.hex)) fail(`${where}: color $value.hex must be a 6-digit hex string.`);
+    if (extra.length || raw.colorSpace !== 'srgb' || !Array.isArray(raw.components) || raw.components.length !== 3 || !raw.components.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1)) return null;
+    const base = raw.hex ? raw.hex.toLowerCase() : `#${raw.components.map(hexByte).join('')}`;
+    return raw.alpha !== undefined && raw.alpha < 1 ? `${base}${hexByte(raw.alpha)}` : base;
+  }
+  if (type === 'dimension' || type === 'duration') {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { fail(`${where}: a ${type} $value must be a typed DTCG 2025.10 object {value, unit} or a {alias} string.`); return null; }
+    const extra = badKeys(raw, ['value', 'unit']);
+    if (extra.length) fail(`${where}: ${type} $value has unexpected ${extra.join(', ')}.`);
+    const units = type === 'dimension' ? ['px', 'rem'] : ['ms', 's'];
+    if (!(typeof raw.value === 'number' && Number.isFinite(raw.value))) fail(`${where}: ${type} $value.value must be a JSON number.`);
+    if (!units.includes(raw.unit)) fail(`${where}: ${type} $value.unit must be one of ${units.join(', ')} (got ${JSON.stringify(raw.unit)}).`);
+    if (extra.length || typeof raw.value !== 'number' || !Number.isFinite(raw.value) || !units.includes(raw.unit)) return null;
+    return `${raw.value}${raw.unit}`;
+  }
+  if (type === 'number' || type === 'fontWeight') {
+    const ok = typeof raw === 'number' && Number.isFinite(raw) && (type !== 'fontWeight' || (raw >= 1 && raw <= 1000));
+    if (!ok) { fail(`${where}: ${type} $value must be a JSON number${type === 'fontWeight' ? ' from 1 to 1000' : ''} or a {alias} string.`); return null; }
+    return String(raw);
+  }
+  if (type === 'cubicBezier') {
+    if (!(Array.isArray(raw) && raw.length === 4 && raw.every((n) => typeof n === 'number' && Number.isFinite(n)))) { fail(`${where}: cubicBezier $value must be an array of four numbers or a {alias} string.`); return null; }
+    return raw;
+  }
+  if (type === 'fontFamily') {
+    const ok = (typeof raw === 'string' && raw.trim()) || (Array.isArray(raw) && raw.length > 0 && raw.every((x) => typeof x === 'string' && x.trim()));
+    if (!ok) { fail(`${where}: fontFamily $value must be a font name or an array of font names.`); return null; }
+    return raw;
+  }
+  if (type === 'shadow') {
+    const one = (o) => {
+      if (!o || typeof o !== 'object' || Array.isArray(o)) { fail(`${where}: shadow $value must be an object or an array of shadow objects.`); return null; }
+      const extra = badKeys(o, ['color', 'offsetX', 'offsetY', 'blur', 'spread', 'inset']);
+      if (extra.length) fail(`${where}: shadow object has unexpected ${extra.join(', ')}.`);
+      const out = {};
+      for (const f of ['color', 'offsetX', 'offsetY', 'blur', 'spread']) {
+        if (!(f in o)) { fail(`${where}: shadow object is missing ${f}.`); return null; }
+        out[f] = f === 'color' ? typedToCss('color', o[f], `${where}.color`) : typedToCss('dimension', o[f], `${where}.${f}`);
+      }
+      if (o.inset !== undefined) { if (typeof o.inset !== 'boolean') fail(`${where}: shadow inset must be a boolean.`); else if (o.inset) out.inset = true; }
+      return out;
+    };
+    if (Array.isArray(raw)) return raw.map(one);
+    return one(raw);
+  }
+  fail(`${where}: unsupported $type "${type}".`);
+  return null;
+}
 function collect(node, trail, layer, file) {
   for (const [key, v] of Object.entries(node)) {
     const k = K(key);
@@ -121,21 +185,33 @@ function collect(node, trail, layer, file) {
     if (!('~$value' in v)) { if (v['~$description']) groupDesc.set(p.join('.'), v['~$description']); collect(v, p, layer, file); continue; }
     const id = p.join('.');
     const ext = (v['~$extensions'] && v['~$extensions']['~atlas']) || {};
-    const modes = Object.fromEntries(Object.entries(ext['~modes'] || {}).map(([m, x]) => [K(m), x]));
-    const exp = ext['~expression'] ? { type: ext['~expression']['~type'], formula: ext['~expression']['~formula'] } : null;
-    const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes, status: ext['~status'] || '', expression: exp };
-    t.value = deTilde(t.value);
-    for (const m of Object.keys(t.modes)) t.modes[m] = deTilde(t.modes[m]);
+    const rawModes = Object.fromEntries(Object.entries(ext['~modes'] || {}).map(([m, x]) => [K(m), deTilde(x)]));
+    const expInfo = ext['~expression'] ? deTilde(ext['~expression']) : null;
+    const exp = expInfo ? { type: expInfo.type, formula: expInfo.formula } : null;
     const where = `${file} ${id}`;
-    if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
-    if (t.status && !['experimental','deprecated'].includes(t.status)) fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "experimental", "deprecated" or omit for stable.`);
-    if (!String(t.description).trim()) fail(`${where}: $description is required; say when a designer should use this token, not only its value.`);
-    const shOk = (x) => x && typeof x === 'object' && !Array.isArray(x) && ['color','offsetX','offsetY','blur','spread'].every((f) => typeof x[f] === 'string');
-    const typedOk = t.type === 'cubicBezier' ? (Array.isArray(t.value) && t.value.length === 4 && t.value.every((n) => typeof n === 'number' && Number.isFinite(n)))
-      : t.type === 'fontFamily' ? (Array.isArray(t.value) && t.value.length > 0 && t.value.every((s) => typeof s === 'string'))
-      : t.type === 'shadow' ? (shOk(t.value) || (Array.isArray(t.value) && t.value.length > 0 && t.value.every(shOk)))
-      : false;
-    if (typeof t.value !== 'string' && !typedOk) fail(`${where}: $value must be a string or a valid DTCG ${t.type} value (cubicBezier 4 numbers, fontFamily string array, shadow object or array).`);
+    const type = v['~$type'];
+    if (!TYPES.has(type)) fail(`${where}: unknown $type "${type}". DTCG 2025.10 allows color, dimension, fontFamily, fontWeight, number, duration, cubicBezier and shadow here.`);
+    const status = ext['~status'] || '';
+    if (status && !['experimental','deprecated'].includes(status)) fail(`${where}: unknown $extensions.atlas.status "${status}". Use "experimental", "deprecated" or omit for stable.`);
+    if (!String(v['~$description'] || '').trim()) fail(`${where}: $description is required; say when a designer should use this token, not only its value.`);
+    const rawVal = deTilde(v['~$value']);
+    const fallback = typedToCss(type, rawVal, `${where} $value`);
+    const modes = {};
+    const typedModes = {};
+    for (const [m, mv] of Object.entries(rawModes)) {
+      modes[m] = typedToCss(type, mv, `${where} mode ${m}`);
+      typedModes[m] = mv;
+    }
+    if (exp) {
+      if (!['calc', 'clamp', 'em'].includes(exp.type)) fail(`${where}: $extensions.atlas.expression.type must be calc, clamp or em (got ${JSON.stringify(exp.type)}).`);
+      if (typeof exp.formula !== 'string' || !exp.formula.trim()) fail(`${where}: $extensions.atlas.expression.formula must be a non-empty string.`);
+      if (exp.type === 'calc' && !/^\{[^{}]+\}\s*\*\s*\{[^{}]+\}$/.test(String(exp.formula))) fail(`${where}: a calc expression formula must be A * B with two {references}.`);
+      if (exp.type === 'clamp' && !/^clamp\([^;{}]+\)$/.test(String(exp.formula))) fail(`${where}: a clamp expression formula must be clamp(...).`);
+      if (exp.type === 'em' && !/^-?[\d.]+em$/.test(String(exp.formula))) fail(`${where}: an em expression formula must be a single em value.`);
+    }
+    const t = { id, layer, file, type, value: exp ? exp.formula : fallback, fallback, typed: rawVal, modes, typedModes, description: v['~$description'] || '', cssVar: ext['~cssVar'], status, expression: exp, deprecated: v['~$deprecated'] === true };
+    if (status === 'deprecated' && v['~$deprecated'] !== true) fail(`${where}: deprecated status requires "$deprecated": true.`);
+    if (status !== 'deprecated' && v['~$deprecated'] !== undefined) fail(`${where}: "$deprecated" is set but $extensions.atlas.status is not "deprecated".`);
     const expectVar = layer === 'primitive' ? `--atlas-p-${p.join('-')}` : `--atlas-${p.join('-')}`;
     if (t.cssVar !== expectVar) fail(`${where}: $extensions.atlas.cssVar must be ${expectVar}.`);
     for (const m of Object.keys(t.modes)) if (!MODES[m]) fail(`${where}: unknown mode "${m}". Use ${Object.keys(MODES).join(', ')}.`);
@@ -157,7 +233,8 @@ const cueTokens = [];
 {
   let FB;
   try { FB = JSON.parse(read('_core/feedback.json')); } catch (e) { fail(`_core/feedback.json: invalid JSON. ${e.message}`); FB = {}; }
-  if (FB.$pattern !== 'atlas.feedback/1') fail('_core/feedback.json: $pattern must be "atlas.feedback/1".');
+  const fbPat = FB.$extensions && FB.$extensions.atlas && FB.$extensions.atlas.pattern;
+  if (fbPat !== 'atlas.feedback/1') fail('_core/feedback.json: $extensions.atlas.pattern must be "atlas.feedback/1".');
   for (const [g, names] of Object.entries(CUE_GROUPS)) {
     const grp = FB[g];
     if (!grp || typeof grp !== 'object' || Array.isArray(grp)) { fail(`_core/feedback.json: group "${g}" is missing.`); continue; }
@@ -169,13 +246,15 @@ const cueTokens = [];
       const where = `_core/feedback.json ${g}.${n}`;
       if (!raw || typeof raw !== 'object') { fail(`${where}: token is missing.`); continue; }
       const ext = raw.$extensions && raw.$extensions.atlas;
-      if (raw.$type !== 'string') fail(`${where}: $type must be "string".`);
-      if (typeof raw.$value !== 'string' || !raw.$value.trim()) fail(`${where}: $value must be a non-empty string.`);
+      if (raw.$type !== 'duration') fail(`${where}: $type must be "duration" (DTCG 2025.10 typed duration value).`);
+      const dv = raw.$value;
+      if (!dv || typeof dv !== 'object' || dv.unit !== 'ms' || typeof dv.value !== 'number' || !Number.isFinite(dv.value) || dv.value <= 0) fail(`${where}: $value must be a typed duration {value, unit: "ms"}.`);
       if (!String(raw.$description || '').trim()) fail(`${where}: $description is required.`);
       if (!ext || typeof ext !== 'object') { fail(`${where}: $extensions.atlas is required.`); continue; }
       const cssVar = `--atlas-${g}-${n}`;
       if (ext.cssVar !== cssVar) fail(`${where}: $extensions.atlas.cssVar must be ${cssVar}.`);
       if (!(Number.isFinite(ext.durationMs) && ext.durationMs > 0 && ext.durationMs <= 1000)) fail(`${where}: durationMs must be a number of milliseconds above 0 and at most 1000.`);
+      if (dv && dv.unit === 'ms' && dv.value !== ext.durationMs) fail(`${where}: $value.value (${dv.value}) must equal $extensions.atlas.durationMs (${ext.durationMs}).`);
       if (ext.status && !['experimental','deprecated'].includes(ext.status)) fail(`${where}: unknown $extensions.atlas.status "${ext.status}". Use "experimental", "deprecated" or omit for stable.`);
       if (g === 'haptic') {
         if (!(Number.isFinite(ext.intensity) && ext.intensity > 0 && ext.intensity <= 1)) fail(`${where}: intensity must be a number above 0 and at most 1.`);
@@ -183,8 +262,10 @@ const cueTokens = [];
         if (typeof ext.tone !== 'string' || !ext.tone.trim()) fail(`${where}: tone must describe the sound.`);
         if (ext.optIn !== true) fail(`${where}: audio cues must set $extensions.atlas.optIn to true; audio is never on by default.`);
       }
+      if (typeof ext.label !== 'string' || !ext.label.trim()) fail(`${where}: $extensions.atlas.label must carry the cue description shown in CSS and docs.`);
       if (byPath.has(`${g}.${n}`)) fail(`${where}: defined twice.`);
-      const t = { id: `${g}.${n}`, layer: 'semantic', file: '_core/feedback.json', type: 'string', value: raw.$value, description: raw.$description, cssVar, modes: {}, status: ext.status || '', set: 'base', cue: g, durationMs: ext.durationMs, intensity: ext.intensity, tone: ext.tone, optIn: ext.optIn === true };
+      const label = typeof ext.label === 'string' && ext.label.trim() ? ext.label : `${dv.value}${dv.unit}`;
+      const t = { id: `${g}.${n}`, layer: 'semantic', file: '_core/feedback.json', type: 'duration', value: label, fallback: label, typed: dv, modes: {}, typedModes: {}, description: raw.$description, cssVar, status: ext.status || '', set: 'base', cue: g, durationMs: ext.durationMs, intensity: ext.intensity, tone: ext.tone, optIn: ext.optIn === true };
       byPath.set(t.id, t);
       tokens.push(t);
       cueTokens.push(t);
@@ -229,6 +310,7 @@ function parseDim(v) {
 }
 function evalExpressionAt(tk, mode) {
   if (!tk.expression) return resolve(tk, mode);
+  if (tk.expression.type === 'clamp' || tk.expression.type === 'em') return tk.expression.formula;
   const m = String(tk.expression.formula).match(/^\{([^{}]+)\}\s*\*\s*\{([^{}]+)\}$/);
   if (!m) { fail(`expression ${tk.id}: only A * B calc expressions are supported (got ${tk.expression.formula}).`); return ''; }
   const a = byPath.get(m[1]), b = byPath.get(m[2]);
@@ -239,25 +321,34 @@ function evalExpressionAt(tk, mode) {
   return String(+(da[0] * bn).toFixed(5)) + da[1];
 }
 
-// DTCG alias versus Atlas expression qualification. A plain single reference is a standard DTCG alias;
-// any value that combines references with math must carry $extensions.atlas.expression and is an Atlas extension.
-const isExprValue = (v) => { if (typeof v !== 'string') return false; const s = String(v); return refsOf(s).length > 0 && !/^{[^{}]+}$/.test(s.trim()) && /[*+/-]/.test(s.replace(REF, 'R')); };
+// DTCG 2025.10 typed values are valid in $value; Atlas expressions live only in $extensions.atlas.expression,
+// documented against a typed fallback in $value, and checked so the CSS expression matches the fallback.
 let exprTokens = 0;
 for (const tk of tokens) {
+  if (!tk.expression) continue;
+  exprTokens += 1;
   const where = `${tk.file} ${tk.id}`;
-  const vals = [[tk.value, 'value'], ...Object.entries(tk.modes).map(([m, v]) => [v, 'mode ' + m])];
-  for (const [val, what] of vals) {
-    const ex = isExprValue(val);
-    if (ex) {
-      if (!tk.expression) fail(`${where}: ${what} "${val}" is an expression and must declare $extensions.atlas.expression {type: calc, formula}; add it to semantics.json, never pass it off as a plain DTCG alias.`);
-      else if (tk.expression.type !== 'calc' || tk.expression.formula !== String(val)) fail(`${where}: $extensions.atlas.expression must be {type: calc, formula: "${val}"} so it matches $value.`);
-    } else if (tk.expression && what === 'value') {
-      fail(`${where}: declares $extensions.atlas.expression but $value "${val}" is not an expression.`);
-    } else if (tk.expression && what.startsWith('mode') && tk.expression.formula === String(val)) {
-      fail(`${where}: expression extension belongs on $value, not on ${what}.`);
-    }
+  const ex = tk.expression;
+  if (ex.type === 'calc') {
+    const m = String(ex.formula).match(/^\{([^{}]+)\}\s*\*\s*\{([^{}]+)\}$/);
+    if (m && (!byPath.has(m[1]) || !byPath.has(m[2]))) fail(`${where}: calc expression references must exist.`);
+    const atDefault = evalExpressionAt(tk, null);
+    if (atDefault && tk.fallback && atDefault !== tk.fallback) fail(`${where}: calc expression resolves to ${atDefault} at default mode but the typed $value fallback is ${tk.fallback}.`);
+  } else if (ex.type === 'clamp') {
+    const last = String(ex.formula).match(/,\s*([^,()]+)\)$/);
+    if (!last || last[1].trim() !== tk.fallback) fail(`${where}: clamp expression upper bound ${last ? last[1].trim() : '?'} must match the typed $value fallback ${tk.fallback}.`);
+    if (tk.type !== 'dimension') fail(`${where}: a clamp expression is only valid on a dimension token.`);
+  } else if (ex.type === 'em') {
+    const em = parseFloat(String(ex.formula).replace('em', ''));
+    const fb = parseDim(tk.fallback);
+    if (!fb || fb[1] !== 'px' || Math.abs(fb[0] - em * 16) > 0.0001) fail(`${where}: em expression ${ex.formula} needs a px fallback at 16px base (got ${tk.fallback}).`);
   }
-  if (tk.expression) exprTokens += 1;
+}
+for (const tk of tokens) {
+  if (!tk.expression) continue;
+  for (const [m, mv] of Object.entries(tk.modes)) {
+    if (typeof mv === 'string' && !isAlias(mv) && mv === tk.expression.formula) fail(`${tk.file} ${tk.id}: expression belongs in $extensions.atlas.expression, not on mode ${m}.`);
+  }
 }
 const requireRole = (id, types, desc) => {
   const tk = byPath.get(id);
@@ -290,7 +381,7 @@ for (const [role, parts] of tyGroups) {
     if (String(rawIn(tk, null)).match(/[{}]/)) { /* refs are allowed and resolve above */ }
   }
 }
-warnings.push(`tokens classified: ${exprTokens} Atlas calc expressions marked in $extensions.atlas.expression, ${tokens.length - exprTokens} plain DTCG aliases or literals; ${tyGroups.size} semantic typography roles complete`);
+warnings.push(`tokens classified: ${exprTokens} Atlas expressions marked in $extensions.atlas.expression with typed DTCG 2025.10 fallbacks, ${tokens.length - exprTokens} plain DTCG aliases or typed literals; ${tyGroups.size} semantic typography roles complete`);
 
 // ---------------------------------------------------------------- 2b. tier 3 component tokens
 const componentTokens = [];
@@ -301,8 +392,9 @@ const componentTokens = [];
       if ('$value' in v) {
         const id = ['component', ...trail, key].join('.');
         const cssVar = `--atlas-${id.replace(/\./g, '-')}`;
-        const t = { id, layer: 'component', component: trail[0], file: '_core/component-tokens.json', type: v.$type, value: v.$value, description: v.$description || '', cssVar: v.$extensions?.atlas?.cssVar };
+        const t = { id, layer: 'component', component: trail[0], file: '_core/component-tokens.json', type: v.$type, value: v.$value, fallback: v.$value, typed: v.$value, modes: {}, typedModes: {}, description: v.$description || '', cssVar: v.$extensions?.atlas?.cssVar };
         const where = `${t.file} ${id}`;
+        if (v.$deprecated !== undefined && !(v.$extensions?.atlas?.status === 'deprecated')) fail(`${where}: "$deprecated" is set but $extensions.atlas.status is not "deprecated".`);
         if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
         if (!String(t.description).trim()) fail(`${where}: $description is required; say what the component override changes.`);
         if (t.cssVar !== cssVar) fail(`${where}: $extensions.atlas.cssVar must be ${cssVar}.`);
@@ -373,13 +465,33 @@ const highOverrides = new Map();
 }
 
 // ---------------------------------------------------------------- 2e. platform exports
-const PLAT = buildPlatforms({ version, tokens, byPath, resolve, rawIn, highOverrides });
+const PLAT = buildPlatforms({ version, tokens: tokens.filter((t) => !t.cue), byPath, resolve, rawIn, highOverrides });
 PLAT.line = `Generated in this build: Swift (${PLAT.counts.colors} semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS and value table, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.`;
 for (const e of PLAT.errors) fail(e);
 for (const w of PLAT.warnings) warnings.push(w);
 {
-  // Pure-DTCG interop export: every token with any Atlas calc expression is pre-resolved to a literal
-  // standard DTCG value; no $extensions.atlas.expression is carried. Plain aliases and modes stay as aliases/literals.
+  // Pure-DTCG 2025.10 interop export: typed values only, every Atlas expression pre-resolved to a standard
+  // typed DTCG value (calc density spaces computed, clamp/em typed fallbacks used); no expression extension.
+  const schemaPath = '_core/schemas/dtcg-2025.10.json';
+  if (!exists(schemaPath)) fail(`${schemaPath} is missing; vendor the official DTCG 2025.10 schema.`);
+  else {
+    const sha = createHash('sha256').update(fs.readFileSync(path.join(ROOT, schemaPath))).digest('hex');
+    if (sha !== SCHEMA_SHA256) fail(`${schemaPath}: SHA-256 ${sha} does not match the vendored schema hash (${SCHEMA_SHA256}).`);
+    if (exists('_core/schemas/README.md') && !read('_core/schemas/README.md').includes(sha)) fail('_core/schemas/README.md does not record the schema SHA-256.');
+  }
+  const exportTyped = (tk, mode) => {
+    if (tk.expression) {
+      if (tk.expression.type === 'calc') {
+        const v = evalExpressionAt(tk, mode);
+        const m = String(v).trim().match(/^(-?[\d.]+)(px|rem)$/);
+        return m ? { value: Number(m[1]), unit: m[2] } : tk.typed;
+      }
+      if (mode && tk.typedModes && tk.typedModes[mode] !== undefined) return tk.typedModes[mode];
+      return tk.typed;
+    }
+    if (mode && tk.typedModes && tk.typedModes[mode] !== undefined) return tk.typedModes[mode];
+    return tk.typed;
+  };
   const tree = {};
   const paths = new Set();
   const all = [...tokens, ...componentTokens];
@@ -393,48 +505,61 @@ for (const w of PLAT.warnings) warnings.push(w);
   };
   for (const tk of all) {
     const node = { $type: tk.type };
+    const base = exportTyped(tk, null);
+    node.$value = base;
+    const modesOut = {};
     if (tk.expression) {
-      node.$value = evalExpressionAt(tk, null);
-      const compact = evalExpressionAt(tk, 'compact'), spacious = evalExpressionAt(tk, 'spacious');
-      const modes = {};
-      if (compact !== node.$value) modes.compact = compact;
-      if (spacious !== node.$value) modes.spacious = spacious;
-      node.$description = tk.description;
-      node.$extensions = { atlas: { cssVar: tk.cssVar } };
-      if (Object.keys(modes).length) node.$extensions.atlas.modes = modes;
+      for (const m of ['compact', 'spacious']) {
+        const mv = exportTyped(tk, m);
+        if (JSON.stringify(mv) !== JSON.stringify(base)) modesOut[m] = mv;
+      }
     } else {
-      node.$value = tk.value;
-      if (tk.modes && Object.keys(tk.modes).length) node.$extensions = { atlas: { cssVar: tk.cssVar, modes: { ...tk.modes } } };
-      else node.$extensions = { atlas: { cssVar: tk.cssVar } };
-      node.$description = tk.description;
+      for (const m of Object.keys(tk.modes || {})) modesOut[m] = exportTyped(tk, m);
     }
+    if (tk.status === 'deprecated') node.$deprecated = true;
+    node.$description = tk.description;
+    node.$extensions = { atlas: { cssVar: tk.cssVar } };
+    if (Object.keys(modesOut).length) node.$extensions.atlas.modes = modesOut;
     put(tk.id, node);
   }
   const dtcgText = JSON.stringify(tree, null, 1) + '\n';
   PLAT.files['_external/tokens/atlas-tokens.dtcg.json'] = dtcgText;
-  // Validate the pure export: no custom expressions, every alias resolves, count matches.
+  // Validate the pure export: no custom expressions, every alias resolves, count matches, official schema accepts it.
   let checked = 0, aliases = 0;
+  const checkVal = (val, label) => {
+    if (typeof val === 'string') {
+      if (/calc\(|\*/.test(val) || (refsOf(val).length && !/^\{[^{}]+\}$/.test(val.trim()))) fail(`dtcg export: ${label} carries an unresolved expression "${val}".`);
+      for (const r of refsOf(val)) { aliases += 1; if (!paths.has(r)) fail(`dtcg export: ${label} aliases {${r}}, which is not in the pure export.`); }
+    } else if (Array.isArray(val)) {
+      for (const x of val) checkVal(x, label);
+    } else if (val && typeof val === 'object') {
+      for (const [k, x] of Object.entries(val)) checkVal(x, `${label}.${k}`);
+    }
+  };
   const walk = (node, trail) => {
     for (const [k, v] of Object.entries(node)) {
       if (k.startsWith('$') || !v || typeof v !== 'object') continue;
       if (v.$value !== undefined) {
         checked += 1;
-        if (v.$extensions && v.$extensions.atlas && v.$extensions.atlas.expression) fail(`dtcg export: ${[...trail, k].join('.')} still carries $extensions.atlas.expression.`);
-        const vals = [v.$value, ...Object.values((v.$extensions && v.$extensions.atlas && v.$extensions.atlas.modes) || {})];
-        for (const val of vals) {
-          if (typeof val !== 'string') continue;
-          if (/calc\(|\*/.test(val) || (refsOf(val).length && !/^\{[^{}]+\}$/.test(val.trim()))) fail(`dtcg export: ${[...trail, k].join('.')} carries an unresolved expression "${val}".`);
-          for (const r of refsOf(val)) {
-            aliases += 1;
-            if (!paths.has(r)) fail(`dtcg export: ${[...trail, k].join('.')} aliases {${r}}, which is not in the pure export.`);
-          }
-        }
+        const label = [...trail, k].join('.');
+        if (v.$extensions && v.$extensions.atlas && v.$extensions.atlas.expression) fail(`dtcg export: ${label} still carries $extensions.atlas.expression.`);
+        checkVal(v.$value, label);
+        const modes = (v.$extensions && v.$extensions.atlas && v.$extensions.atlas.modes) || {};
+        for (const [m, mv] of Object.entries(modes)) checkVal(mv, `${label} mode ${m}`);
       } else walk(v, [...trail, k]);
     }
   };
   walk(tree, []);
   if (checked !== all.length) fail(`dtcg export: contains ${checked} tokens, expected ${all.length}.`);
-  warnings.push(`pure DTCG export: ${checked} tokens, ${aliases} standard aliases, 0 expressions (Atlas calc expressions pre-resolved)`);
+  let schemaOk = false;
+  if (exists(schemaPath)) {
+    const schemaRes = validateDTCG(tree, JSON.parse(read(schemaPath)));
+    if (!schemaRes.valid) {
+      for (const e of schemaRes.errors.slice(0, 20)) fail(`dtcg export schema (DTCG 2025.10): ${e}`);
+      if (schemaRes.errors.length > 20) fail(`dtcg export schema (DTCG 2025.10): ${schemaRes.errors.length - 20} more errors.`);
+    } else schemaOk = true;
+  }
+  warnings.push(`pure DTCG 2025.10 export: ${checked} tokens, ${aliases} standard aliases, 0 expressions (pre-resolved); official schema ${schemaOk ? 'valid' : 'FAILED'}`);
 }
 
 // ---------------------------------------------------------------- 3. CSS section 3 (tokens)
@@ -648,6 +773,14 @@ for (const name of brandNames) {
     next = customCss.slice(0, lineStart >= 0 ? lineStart : a) + block + customCss.slice(z).replace(/^\n/, '');
   } else next = customCss.replace(/\s*$/, '\n\n') + block;
   write('_canvas/custom.css', next);
+}
+
+// ---------------------------------------------------------------- 4b. lifecycle enforcement
+{
+  const lifecycleErrors = checkLifecycle({ tokens, componentTokens, highOverrides, brandOverrides });
+  for (const e of lifecycleErrors.slice(0, 25)) fail(`lifecycle: ${e}`);
+  if (lifecycleErrors.length > 25) fail(`lifecycle: ${lifecycleErrors.length} lifecycle violations in total.`);
+  warnings.push(`lifecycle enforcement: ${lifecycleErrors.length} violations (stable semantic and component tokens checked against experimental/deprecated primitives in default, dark, compact, spacious, reduced, contrast-high and brand contexts)`);
 }
 
 // ---------------------------------------------------------------- 5. atlas.data.js (tokens, scale descriptions, brands, counts)
@@ -1505,6 +1638,24 @@ const unusedReport = { semantic: [], primitive: [] };
   scanData(D, '');
   for (const h of hits.slice(0, 25)) fail(`primitive enforcement: ${h} is a direct primitive reference; use a semantic or component token (or add a documented exception to PRIMITIVE_ALLOWLIST).`);
   if (hits.length > 25) fail(`primitive enforcement: ${hits.length} direct primitive references in total.`);
+  // Audit documents must name the current release version and current token counts.
+  {
+    const primTok = tokens.filter((t) => t.layer === 'primitive');
+    const semTok = tokens.filter((t) => t.layer === 'semantic');
+    const countsOf = (list) => ({ total: list.length, stable: list.filter((t) => !t.status).length, experimental: list.filter((t) => t.status === 'experimental').length, deprecated: list.filter((t) => t.status === 'deprecated').length });
+    for (const [f, label, list] of [['_core/docs/primitive-audit.md', 'primitive', primTok], ['_core/docs/semantic-audit.md', 'semantic', semTok]]) {
+      if (!exists(f)) { fail(`${f}: audit document is missing.`); continue; }
+      const txt = read(f);
+      const vm = txt.match(/for Atlas Design (\d+\.\d+\.\d+)/);
+      if (!vm) fail(`${f}: header must say "for Atlas Design ${version}".`);
+      else if (vm[1] !== version) fail(`${f}: audit header is for Atlas Design ${vm[1]}, but this build is ${version}; update the header and counts.`);
+      const want = countsOf(list);
+      const cm = txt.match(/\*\*Counts:\*\*\s*(\d+)\s+audited\s*=\s*\*\*(\d+)\s+stable\*\*\s*\+\s*\*\*(\d+)\s+experimental\*\*\s*\+\s*\*\*(\d+)\s+deprecated\*\*/);
+      if (!cm) fail(`${f}: **Counts:** line not found (expected "**Counts:** ${want.total} audited = **${want.stable} stable** + **${want.experimental} experimental** + **${want.deprecated} deprecated**").`);
+      else if (+cm[1] !== want.total || +cm[2] !== want.stable || +cm[3] !== want.experimental || +cm[4] !== want.deprecated) fail(`${f}: audit counts are ${cm[1]} audited = ${cm[2]} stable + ${cm[3]} experimental + ${cm[4]} deprecated, but the tokens are ${want.total} audited = ${want.stable} stable + ${want.experimental} experimental + ${want.deprecated} deprecated.`);
+    }
+    warnings.push(`audit version check: primitive-audit.md and semantic-audit.md headers and counts match ${version}`);
+  }
   warnings.push(`primitive enforcement: ${hits.length} direct primitive references outside Tokens and component tokens; allowlist ${Object.keys(PRIMITIVE_ALLOWLIST).length}; 1.60.0 audit counted 2,419 before the refactor`);
   // computed unused report
   const refs = new Set();
@@ -1519,8 +1670,17 @@ const unusedReport = { semantic: [], primitive: [] };
     else if (node && typeof node === 'object') for (const k of Object.keys(node)) { if (path === '' && k === 'tokens') continue; dataWalk(node[k], path + '.' + k); }
   };
   dataWalk(D, '');
-  for (const ct of componentTokens) for (const r of refsOf(ct.value)) { const t = byPath.get(r); if (t) refs.add(t.cssVar); }
-  for (const t of tokens) for (const r of refsOf(t.value)) { const u = byPath.get(r); if (u) refs.add(u.cssVar); }
+  const markRefs = (value) => { for (const r of refsOf(value)) { const u = byPath.get(r); if (u) refs.add(u.cssVar); } };
+  for (const ct of componentTokens) markRefs(ct.value);
+  for (const t of tokens) {
+    markRefs(t.value);
+    if (t.expression) markRefs(t.expression.formula);
+    for (const mv of Object.values(t.modes || {})) markRefs(mv);
+    for (const mv of Object.values(t.typedModes || {})) markRefs(mv);
+    if (t.typed !== undefined) markRefs(t.typed);
+  }
+  for (const h of highOverrides.values()) { markRefs(h.light); markRefs(h.dark); }
+  for (const name of brandNames) for (const raw of brandOverrides[name].values()) markRefs(raw);
   for (const t of tokens) { if (t.status === 'deprecated') continue; if (!refs.has(t.cssVar)) (t.layer === 'semantic' ? unusedReport.semantic : unusedReport.primitive).push(t.cssVar); }
   warnings.push(`unused token report: ${unusedReport.semantic.length} semantic and ${unusedReport.primitive.length} primitive tokens have no consumer (listed in _core/docs/tokens.md)`);
 }
@@ -2081,7 +2241,7 @@ ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
     const hap = tokens.filter((t) => t.cue === 'haptic');
     const aud = tokens.filter((t) => t.cue === 'audio');
     const table = (rows, cols, cells) => `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n${rows.map((t) => `| \`${t.cssVar}\` | ${cells(t).join(' | ')} |`).join('\n')}`;
-    return `Feedback cues live in \`_core/feedback.json\` as DTCG tokens (\`atlas.feedback/1\`), are declared as \`--atlas-*\` custom properties and are checked by the build: every haptic pattern has a duration in milliseconds and an intensity from 0 to 1, every audio cue has a duration and a tone and is opt-in. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API, audio stays off until the product turns it on, and both respect the device's reduced-motion, haptics and sound settings.
+    return `Feedback cues live in \`_core/feedback.json\` as DTCG 2025.10 typed duration tokens (\`atlas.feedback/1\`, pattern recorded in \`$extensions.atlas.pattern\`), are declared as \`--atlas-*\` custom properties and are checked by the build: every haptic pattern has a duration in milliseconds and an intensity from 0 to 1, every audio cue has a duration and a tone and is opt-in. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API, audio stays off until the product turns it on, and both respect the device's reduced-motion, haptics and sound settings.
 
 ### Haptic patterns
 
@@ -2093,15 +2253,17 @@ ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\
   };
   S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/), ...pick(/^--atlas-offset-/)])}\n\n### Breakpoint, container and measure primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-container-/), ...pick(/^--atlas-p-breakpoint-/), ...pick(/^--atlas-p-measure-/), ...pick(/^--atlas-p-offset-/)], false)}` + classBlock('layout');
   S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
-  S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens. Tokens marked Deprecated are excluded; the allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
+  S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens, following references in default and mode-specific values, composite shadow and expression values, contrast-high overrides and brand overrides. Tokens marked Deprecated are excluded; the allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
 
 - Semantic tokens with no consumer: ${unusedReport.semantic.length ? unusedReport.semantic.map((v) => `\`${v}\``).join(', ') : 'none'}.
 - Primitive tokens with no consumer: ${unusedReport.primitive.length ? unusedReport.primitive.map((v) => `\`${v}\``).join(', ') : 'none'}.
 `;
   S.expressions = () => {
     const ex = tokens.filter((t) => t.expression);
-    return `A plain single reference such as \`{space.4}\` is a standard DTCG alias and stays in \`$value\`. A density math token such as \`{space.4} * {density.scale}\` is not a standard DTCG alias: it is an Atlas extension, declared with \`$extensions.atlas.expression { type: "calc", formula: "{space.4} * {density.scale}" }\` and rendered as CSS \`calc()\`. The build classifies every token and fails if an expression is passed off as a plain alias or claims the extension without matching the formula. Mode values under \`$extensions.atlas.modes\` are also an Atlas extension: standard DTCG has no modes.
-\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): the full token tree in pure DTCG with every expression pre-resolved to a standard value (for example \`0.75rem\` in compact mode) and no custom expression extension; aliases stay aliases. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas calc expression.`;
+    const calcN = tokens.filter((t) => t.expression && t.expression.type === 'calc').length;
+    const clampN = tokens.filter((t) => t.expression && t.expression.type === 'clamp').length;
+    const emN = tokens.filter((t) => t.expression && t.expression.type === 'em').length;
+    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.4}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.4} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on \`leading.1\` and the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
   };
   S.deprecatedAliases = () => {
     const dep = tokens.filter((t) => t.status === 'deprecated');
@@ -2168,8 +2330,9 @@ ${rows}`;
 | \`_core/contracts/<name>.json\` | One contract per component (${Object.keys(contracts).length} generated from the specs): root selector and elements, data-* and ARIA props with allowed values, slots and anatomy, states, accessibility roles, keyboard map and WCAG criteria, events, component tokens, AI hints and minimal markup. Example: ${contractList}. |
 | \`_core/contracts/index.json\` | The contract index: name, version, status, root and file for every component. |
 | \`_core/contracts/schema.json\` | JSON Schema 2020-12 for \`atlas.component/1\`. |
-| \`_core/component-tokens.json\` | Tier-3 component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs: plain single-reference DTCG aliases to semantic tokens. |
-| \`_external/tokens/atlas-tokens.dtcg.json\` | Pure-DTCG interop export of every token: all Atlas calc expressions pre-resolved to standard DTCG values, no custom expression extension, aliases preserved. |
+| \`_core/component-tokens.json\` | Tier-3 component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs: plain single-reference DTCG 2025.10 aliases to semantic tokens. |
+| \`_core/schemas/dtcg-2025.10.json\`, \`_core/dtcg-schema.mjs\` | Vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in \`_core/schemas/README.md\`) and the zero-dependency validator: \`node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json\`. The build and CI validate the export and the good and bad fixtures. |
+| \`_external/tokens/atlas-tokens.dtcg.json\` | Pure DTCG 2025.10 interop export of every token: typed values, all Atlas expressions pre-resolved, no expression extension, standard aliases preserved, \`$deprecated: true\` on deprecated tokens; validated against the official schema in build and CI. |
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
@@ -2391,7 +2554,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '',
       '## Tokens',
       '',
-      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it. Values in this pack are resolved literals per mode. In \`_core/semantics.json\`, a plain single reference is a standard DTCG alias, while a math token is marked \`$extensions.atlas.expression {type: calc, formula}\` as an Atlas extension, never passed off as a plain alias. The pure-DTCG interop artifact with every expression pre-resolved is \`_external/tokens/atlas-tokens.dtcg.json\`.`,
+      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it. Values in this pack are resolved literals per mode. Tokens use typed DTCG 2025.10 values pinned to version 2025.10. In \`_core/semantics.json\`, a plain single reference is a standard DTCG alias, while an expression is marked \`$extensions.atlas.expression {type, formula}\` against a typed fallback as an Atlas extension, never passed off as a plain alias. The pure-DTCG 2025.10 interop artifact with every expression pre-resolved is \`_external/tokens/atlas-tokens.dtcg.json\`; the build validates it against the vendored official schema (\`_core/schemas/dtcg-2025.10.json\`) with \`_core/dtcg-schema.mjs\` and fails on any error.`,
       '',
       '```json',
       JSON.stringify(tok),
@@ -2412,11 +2575,12 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '## Machine files',
       '',
       '- `_core/contracts/index.json`: index of the generated component contracts; one contract per component at `_core/contracts/<name>.json` and the schema at `_core/contracts/schema.json`.',
-      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG format (plain semantic aliases).',
-      '- `_external/tokens/atlas-tokens.dtcg.json`: pure-DTCG export of every token, expressions pre-resolved, no custom expression extension (the interop-safe artifact).',
+      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG 2025.10 alias form (plain semantic aliases).',
+      '- `_core/schemas/dtcg-2025.10.json` and `_core/dtcg-schema.mjs`: vendored official DTCG 2025.10 JSON Schema (source and SHA-256 in `_core/schemas/README.md`) and its zero-dependency validator; the export and the good and bad fixtures are checked in build and CI.',
+      '- `_external/tokens/atlas-tokens.dtcg.json`: pure DTCG 2025.10 export of every token, typed values with expressions pre-resolved, no expression extension, standard aliases preserved, `$deprecated: true` on deprecated tokens; validated against the official schema.',
       '- `_core/contrast-high.json`: high-contrast semantic overrides for `data-contrast="high"` in light and dark.',
       '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
-      '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG format (`atlas.feedback/1`).',
+      '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG 2025.10 typed duration values (`atlas.feedback/1`, pattern in `$extensions.atlas.pattern`).',
       '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
       '- `Atlas.headless` in `_core/atlas.js`: behaviour-only controllers for plain semantic HTML (focusTrap, dialog, menu, tabs, listbox, combobox, toggle, tooltip): state, ARIA and keyboard with no styling.',
       '- `_external/platforms/`: Swift, Kotlin, Dart and React Native token exports with a compact native contract for every component (`atlas.native-component/1`, with schema, index and six starter primitives per platform), plus desktop guidance, embedded notes, voice patterns, email values and the resolved JSON. `MANIFEST.json` (`atlas.platforms/1`) lists every file.',
@@ -2450,7 +2614,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
-    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
+    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG 2025.10 typed tokens, aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
     ['platforms', 'Platforms', 'The platform matrix, the generated token exports and the native contracts and primitives each surface receives.', [['Matrix and exports', S.platforms]]],
@@ -2620,6 +2784,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
       'Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.',
+      'Tokens use DTCG 2025.10 typed values pinned to version 2025.10. The pure export `_external/tokens/atlas-tokens.dtcg.json` is validated against the vendored official DTCG 2025.10 schema (`_core/schemas/dtcg-2025.10.json`) by the zero-dependency validator `_core/dtcg-schema.mjs` in the build and CI; the build also enforces that no stable semantic or component token depends on an experimental or deprecated primitive in any mode, contrast-high or brand context.',
       '',
       '## Docs',
       `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
@@ -2637,7 +2802,8 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Data](${SITE}/_core/atlas.data.js)`,
       `- [Component contracts index](${SITE}/_core/contracts/index.json): one machine-readable contract per component (${Object.keys(contracts).length}), with schema at _core/contracts/schema.json.`,
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
-      `- [Pure DTCG tokens](${SITE}/_external/tokens/atlas-tokens.dtcg.json): interop-safe DTCG export with every expression pre-resolved.`,
+      `- [Pure DTCG 2025.10 tokens](${SITE}/_external/tokens/atlas-tokens.dtcg.json): interop-safe typed DTCG 2025.10 export, expressions pre-resolved, validated against the official schema in build and CI.`,
+      `- [DTCG 2025.10 schema](${SITE}/_core/schemas/dtcg-2025.10.json) and [validator](${SITE}/_core/dtcg-schema.mjs): the vendored official schema and zero-dependency validator.`,
       `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,

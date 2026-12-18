@@ -15,6 +15,17 @@ jobs:
           node-version: 22
       - name: Build is up to date and every build check passes
         run: node _core/build.mjs --check
+      - name: DTCG 2025.10 schema validation (good fixture, pure export, bad fixture fails)
+        run: |
+          node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-good.json
+          node _core/dtcg-schema.mjs _external/tokens/atlas-tokens.dtcg.json
+          set +e
+          node _core/dtcg-schema.mjs _core/schemas/fixtures/dtcg-bad.json > /tmp/dtcg-bad.log 2>&1
+          code=$?
+          cat /tmp/dtcg-bad.log
+          test "$code" -eq 1
+      - name: Lifecycle enforcement proof
+        run: node _core/lifecycle-proof.mjs
       - name: Syntax check
         run: |
           for f in _core/*.mjs; do node --check "$f"; done

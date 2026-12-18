@@ -1,5 +1,5 @@
 {
-  "$description": "Atlas Design component tokens (tier 3). Scoped aliases only: every $value references a tier-2 semantic token by DTCG path, never a literal and never a tier-1 reference. A component token exists only where a component needs a named override point. Naming: component.<component>.<part>.<property>[.<state>] maps to --atlas-component-<component>-<part>-<property>[-<state>].",
+  "$description": "Atlas Design component tokens (tier 3) in DTCG 2025.10 alias form. Scoped aliases only: every $value references a tier-2 semantic token by DTCG path, never a literal and never a tier-1 reference. A component token exists only where a component needs a named override point. Naming: component.<component>.<part>.<property>[.<state>] maps to --atlas-component-<component>-<part>-<property>[-<state>].",
   "button": {
     "primary": {
       "bg": {

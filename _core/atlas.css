@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.62.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.63.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -366,7 +366,7 @@
     --atlas-p-font-size-36: 2.25rem;
     --atlas-p-font-size-48: 3rem;
     --atlas-p-font-size-64: 4rem;
-    --atlas-p-font-size-fluid-32-40: 2.5rem;
+    --atlas-p-font-size-fluid-32-40: clamp(2rem, 1.5rem + 1.6vw, 2.5rem);
     --atlas-p-font-weight-400: 400;
     --atlas-p-font-weight-500: 500;
     --atlas-p-font-weight-600: 600;
@@ -511,16 +511,16 @@
     --atlas-p-shadow-blur-8: 8px;
     --atlas-p-shadow-blur-24: 24px;
     --atlas-p-shadow-blur-48: 48px;
-    --atlas-p-shadow-alpha-10: 0.10;
+    --atlas-p-shadow-alpha-10: 0.1;
     --atlas-p-shadow-alpha-12: 0.12;
     --atlas-p-shadow-alpha-18: 0.18;
-    --atlas-p-shadow-alpha-30: 0.30;
+    --atlas-p-shadow-alpha-30: 0.3;
     --atlas-p-shadow-alpha-45: 0.45;
-    --atlas-p-shadow-alpha-50: 0.50;
+    --atlas-p-shadow-alpha-50: 0.5;
     --atlas-p-shadow-alpha-55: 0.55;
-    --atlas-p-shadow-alpha-60: 0.60;
-    --atlas-p-shadow-alpha-70: 0.70;
-    --atlas-p-shadow-alpha-80: 0.80;
+    --atlas-p-shadow-alpha-60: 0.6;
+    --atlas-p-shadow-alpha-70: 0.7;
+    --atlas-p-shadow-alpha-80: 0.8;
     --atlas-p-shadow-alpha-08: 0.08;
     --atlas-p-shadow-color-ink: #1b1e22;
     --atlas-p-shadow-color-black: #000000;

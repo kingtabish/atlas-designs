@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Design semantic tokens: meaning-based roles that point at primitives with {group.name} references. $value is the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) are in $extensions.atlas.modes. A plain single reference such as {space.4} is a standard DTCG alias. A math expression such as {space.4} * {density.scale} is an Atlas extension, marked $extensions.atlas.expression {type: calc, formula}; the pure-DTCG export _external/tokens/atlas-tokens.dtcg.json carries every expression pre-resolved. Source of truth: edit here, then run node _core/build.mjs.",
+ "$description": "Atlas Design semantic tokens in DTCG 2025.10 typed values: meaning-based roles that point at primitives with {group.name} aliases or carry typed values. $value is the typed fallback for the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) live in $extensions.atlas.modes. A plain single reference such as {space.4} is a standard DTCG alias. A math expression such as {space.4} * {density.scale} is an Atlas extension declared in $extensions.atlas.expression {type: calc, formula} with its typed DTCG fallback in $value; the pure-DTCG export _external/tokens/atlas-tokens.dtcg.json resolves every expression and is validated against the official DTCG 2025.10 schema. Source of truth: edit here, then run node _core/build.mjs.",
  "focus": {
   "ring-offset": {
    "$type": "dimension",
@@ -1477,6 +1477,7 @@
    "7": {
     "$type": "color",
     "$value": "{color.dataviz.light.1}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-7",
@@ -1491,6 +1492,7 @@
    "8": {
     "$type": "color",
     "$value": "{color.dataviz.light.2}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-8",
@@ -1505,6 +1507,7 @@
    "9": {
     "$type": "color",
     "$value": "{color.dataviz.light.3}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-9",
@@ -1519,6 +1522,7 @@
    "10": {
     "$type": "color",
     "$value": "{color.dataviz.light.4}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-10",
@@ -1533,6 +1537,7 @@
    "11": {
     "$type": "color",
     "$value": "{color.dataviz.light.5}",
+    "$deprecated": true,
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-dataviz-11",
@@ -2244,14 +2249,14 @@
  "density": {
   "scale": {
    "$type": "number",
-   "$value": "1",
+   "$value": 1,
    "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-density-scale",
      "modes": {
-      "compact": "0.75",
-      "spacious": "1.25"
+      "compact": 0.75,
+      "spacious": 1.25
      }
     }
    }
@@ -2373,7 +2378,10 @@
   "space": {
    "0": {
     "$type": "dimension",
-    "$value": "{space.0} * {density.scale}",
+    "$value": {
+     "value": 0,
+     "unit": "px"
+    },
     "$description": "0 spacing step scaled by density: Zero spacing step: no padding, margin or gap.",
     "$extensions": {
      "atlas": {
@@ -2387,7 +2395,10 @@
    },
    "1": {
     "$type": "dimension",
-    "$value": "{space.1} * {density.scale}",
+    "$value": {
+     "value": 0.25,
+     "unit": "rem"
+    },
     "$description": "0.25rem spacing step scaled by density: Tight inline gaps and small inner padding.",
     "$extensions": {
      "atlas": {
@@ -2401,7 +2412,10 @@
    },
    "2": {
     "$type": "dimension",
-    "$value": "{space.2} * {density.scale}",
+    "$value": {
+     "value": 0.5,
+     "unit": "rem"
+    },
     "$description": "0.5rem spacing step scaled by density: Standard small gaps and control padding.",
     "$extensions": {
      "atlas": {
@@ -2415,7 +2429,10 @@
    },
    "3": {
     "$type": "dimension",
-    "$value": "{space.3} * {density.scale}",
+    "$value": {
+     "value": 0.75,
+     "unit": "rem"
+    },
     "$description": "0.75rem spacing step scaled by density: Medium gaps inside panels and forms.",
     "$extensions": {
      "atlas": {
@@ -2429,7 +2446,10 @@
    },
    "4": {
     "$type": "dimension",
-    "$value": "{space.4} * {density.scale}",
+    "$value": {
+     "value": 1,
+     "unit": "rem"
+    },
     "$description": "1rem spacing step scaled by density: Default padding and block gaps.",
     "$extensions": {
      "atlas": {
@@ -2443,7 +2463,10 @@
    },
    "5": {
     "$type": "dimension",
-    "$value": "{space.5} * {density.scale}",
+    "$value": {
+     "value": 1.25,
+     "unit": "rem"
+    },
     "$description": "1.25rem spacing step scaled by density: Roomy panel padding and gaps.",
     "$extensions": {
      "atlas": {
@@ -2457,7 +2480,10 @@
    },
    "6": {
     "$type": "dimension",
-    "$value": "{space.6} * {density.scale}",
+    "$value": {
+     "value": 1.5,
+     "unit": "rem"
+    },
     "$description": "1.5rem spacing step scaled by density: Large padding and section gaps.",
     "$extensions": {
      "atlas": {
@@ -2471,7 +2497,10 @@
    },
    "7": {
     "$type": "dimension",
-    "$value": "{space.7} * {density.scale}",
+    "$value": {
+     "value": 1.75,
+     "unit": "rem"
+    },
     "$description": "1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
     "$extensions": {
      "atlas": {
@@ -2486,7 +2515,10 @@
    },
    "8": {
     "$type": "dimension",
-    "$value": "{space.8} * {density.scale}",
+    "$value": {
+     "value": 2,
+     "unit": "rem"
+    },
     "$description": "2rem spacing step scaled by density: Large layout gaps and section spacing.",
     "$extensions": {
      "atlas": {
@@ -2500,7 +2532,10 @@
    },
    "10": {
     "$type": "dimension",
-    "$value": "{space.10} * {density.scale}",
+    "$value": {
+     "value": 2.5,
+     "unit": "rem"
+    },
     "$description": "2.5rem spacing step scaled by density: Layout shell padding and large gaps.",
     "$extensions": {
      "atlas": {
@@ -2514,7 +2549,10 @@
    },
    "11": {
     "$type": "dimension",
-    "$value": "{space.11} * {density.scale}",
+    "$value": {
+     "value": 2.75,
+     "unit": "rem"
+    },
     "$description": "2.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
     "$extensions": {
      "atlas": {
@@ -2529,7 +2567,10 @@
    },
    "12": {
     "$type": "dimension",
-    "$value": "{space.12} * {density.scale}",
+    "$value": {
+     "value": 3,
+     "unit": "rem"
+    },
     "$description": "3rem spacing step scaled by density: Section and banner spacing.",
     "$extensions": {
      "atlas": {
@@ -2543,7 +2584,10 @@
    },
    "14": {
     "$type": "dimension",
-    "$value": "{space.14} * {density.scale}",
+    "$value": {
+     "value": 3.5,
+     "unit": "rem"
+    },
     "$description": "3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
     "$extensions": {
      "atlas": {
@@ -2558,7 +2602,10 @@
    },
    "16": {
     "$type": "dimension",
-    "$value": "{space.16} * {density.scale}",
+    "$value": {
+     "value": 4,
+     "unit": "rem"
+    },
     "$description": "4rem spacing step scaled by density: Large layout spacing and empty-state padding.",
     "$extensions": {
      "atlas": {
@@ -2572,7 +2619,10 @@
    },
    "20": {
     "$type": "dimension",
-    "$value": "{space.20} * {density.scale}",
+    "$value": {
+     "value": 5,
+     "unit": "rem"
+    },
     "$description": "5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
     "$extensions": {
      "atlas": {
@@ -2587,7 +2637,10 @@
    },
    "24": {
     "$type": "dimension",
-    "$value": "{space.24} * {density.scale}",
+    "$value": {
+     "value": 6,
+     "unit": "rem"
+    },
     "$description": "6rem spacing step scaled by density: Floating action button clearance.",
     "$extensions": {
      "atlas": {
@@ -2601,7 +2654,10 @@
    },
    "32": {
     "$type": "dimension",
-    "$value": "{space.32} * {density.scale}",
+    "$value": {
+     "value": 8,
+     "unit": "rem"
+    },
     "$description": "8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
     "$extensions": {
      "atlas": {
@@ -2616,7 +2672,10 @@
    },
    "0-5": {
     "$type": "dimension",
-    "$value": "{space.0-5} * {density.scale}",
+    "$value": {
+     "value": 0.125,
+     "unit": "rem"
+    },
     "$description": "0.125rem spacing step scaled by density: Hairline gaps and field inner offsets.",
     "$extensions": {
      "atlas": {
@@ -2630,7 +2689,10 @@
    },
    "1-5": {
     "$type": "dimension",
-    "$value": "{space.1-5} * {density.scale}",
+    "$value": {
+     "value": 0.375,
+     "unit": "rem"
+    },
     "$description": "0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding.",
     "$extensions": {
      "atlas": {
@@ -2644,7 +2706,10 @@
    },
    "2-5": {
     "$type": "dimension",
-    "$value": "{space.2-5} * {density.scale}",
+    "$value": {
+     "value": 0.625,
+     "unit": "rem"
+    },
     "$description": "0.625rem spacing step scaled by density: Compact badges and menu item padding.",
     "$extensions": {
      "atlas": {

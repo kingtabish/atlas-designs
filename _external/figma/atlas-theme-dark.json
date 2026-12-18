@@ -513,7 +513,7 @@
      "alpha": 1,
      "hex": "#888d92"
     },
-    "$description": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role."
+    "$description": "Neutral ramp mid-grey: skeleton placeholder blocks, the neutral dataviz series and high-contrast dark borders."
    },
    "500": {
     "$type": "color",
@@ -1254,7 +1254,7 @@
      "alpha": 1,
      "hex": "#5f0c0c"
     },
-    "$description": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role."
+    "$description": "Deep danger shade: dark-mode danger hover fill, dark negative dataviz fill and high-contrast danger text, borders, icons and action fill."
    },
    "900": {
     "$type": "color",
@@ -2651,14 +2651,6 @@
      "unit": "px"
     },
     "$description": "64px extra-large display heading step."
-   },
-   "fluid-32-40": {
-    "$type": "dimension",
-    "$value": {
-     "value": 40,
-     "unit": "px"
-    },
-    "$description": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit)."
    }
   }
  },

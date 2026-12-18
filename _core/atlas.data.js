@@ -415,14 +415,13 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-color-neutral-400",
    "l": "primitive",
    "t": "color",
-   "d": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role.",
+   "d": "Neutral ramp mid-grey: skeleton placeholder blocks, the neutral dataviz series and high-contrast dark borders.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "experimental"
+   }
   },
   {
    "v": "--atlas-p-color-neutral-500",
@@ -1121,14 +1120,13 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-color-danger-800",
    "l": "primitive",
    "t": "color",
-   "d": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role.",
+   "d": "Deep danger shade: dark-mode danger hover fill, dark negative dataviz fill and high-contrast danger text, borders, icons and action fill.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "experimental"
+   }
   },
   {
    "v": "--atlas-p-color-danger-900",
@@ -1794,7 +1792,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-font-size-fluid-32-40",
    "l": "primitive",
    "t": "dimension",
-   "d": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit).",
+   "d": "Fluid display heading: 32px up to a 500px viewport, growing to 40px from 1000px; use for hero and page-header display text. DTCG fallback 2.5rem, with the CSS clamp in $extensions.atlas.expression.",
    "m": {
     "base": [
      "",
@@ -9222,7 +9220,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-light",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "A short, soft tap: selection changes, toggles and stepper ticks.",
    "m": {
     "base": [
@@ -9234,7 +9232,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-medium",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "A standard tap: a primary button press or a step change.",
    "m": {
     "base": [
@@ -9246,7 +9244,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-heavy",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "A firm thump: a destructive or irreversible action that has completed.",
    "m": {
     "base": [
@@ -9258,7 +9256,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-success",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "A confirmation pulse after a save or submission succeeds.",
    "m": {
     "base": [
@@ -9270,7 +9268,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-warning",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "An attention pulse: a caution, a limit near, or something that needs review.",
    "m": {
     "base": [
@@ -9282,7 +9280,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-haptic-error",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "A strong pulse when an action fails or is rejected.",
    "m": {
     "base": [
@@ -9294,7 +9292,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-audio-success",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "Sound for a completed action: saved, sent or paid.",
    "m": {
     "base": [
@@ -9306,7 +9304,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-audio-error",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "Sound for a failed or rejected action.",
    "m": {
     "base": [
@@ -9318,7 +9316,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-audio-warning",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "Sound for a caution or something that needs attention before continuing.",
    "m": {
     "base": [
@@ -9330,7 +9328,7 @@ window.ATLAS_DATA = {
   {
    "v": "--atlas-audio-notification",
    "l": "semantic",
-   "t": "string",
+   "t": "duration",
    "d": "Sound for a new message or status notice that is not an error.",
    "m": {
     "base": [
@@ -35695,7 +35693,7 @@ window.ATLAS_DATA = {
    "cssSections": 116,
    "jsEnhancers": 71,
    "primitiveTokens": 318,
-   "experimentalPrimitiveTokens": 2,
+   "experimentalPrimitiveTokens": 0,
    "deprecatedPrimitiveTokens": 31,
    "semanticTokens": 395,
    "experimentalSemanticTokens": 6,
@@ -36087,6 +36085,11 @@ window.ATLAS_DATA = {
    "version": "1.62.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.62.0: ABeeZee site font with a font switch and a blended upfront header. The docs browser returns to ABeeZee for its own body and UI text: a Font picker in the site chrome offers ABeeZee and Inter, stored with the other preferences in atlas:prefs and applied before paint through data-font on <html>; the override covers the docs chrome only and exports leave the token default at Inter, which Canvas, prepared pages and the typography and primitive examples keep. The sticky, separately coloured top bar is replaced by a header that sits on the page canvas with no surface fill, border or shadow: Overview, Canvas, Foundations, Components, Motion gallery and Accessibility are visible links with an aria-current page mark, the search is inline with a keyboard-friendly results list, and the theme, density, brand and Font pickers sit alongside it; at narrow widths the same links wrap in place instead of a menu or drawer. New Foundations and Components index pages list every foundation and component by group. The click-open mega menu, its scrim, focus trap and styles are removed. Docs, README and llms updated, visual baselines refreshed, 086-entry.js bumps to 1.62.0."
+  },
+  {
+   "version": "1.63.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.63.0: DTCG 2025.10 typed tokens validated against the official schema; lifecycle dependency enforcement; fluid display restored. Every $value across primitives, semantics, component tokens, contrast-high overrides and feedback cues is a typed DTCG 2025.10 structure (colours as srgb colorSpace with 0-1 components and optional alpha, dimensions and durations as value/unit objects, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, shadow objects), with aliases unchanged as standard {path} strings, Atlas metadata under $extensions.atlas and standard $deprecated: true beside deprecated status. The official DTCG 2025.10 schema is vendored in _core/schemas/ with its source URL and SHA-256, a zero-dependency validator _core/dtcg-schema.mjs validates the pure export _external/tokens/atlas-tokens.dtcg.json in the build and CI, and the export carries no expressions (pre-resolved), correct types and $deprecated flags. The fluid display regression is fixed: font.size.fluid-32-40 keeps its typed 2.5rem fallback with clamp(2rem, 1.5rem + 1.6vw, 2.5rem) in $extensions.atlas.expression, the stylesheet emits the clamp again so typography.display.large is fluid, and em-based leading.1 and tracking primitives keep px fallbacks with their em formulas. Lifecycle enforcement fails the build if a stable semantic or component token depends on an experimental or deprecated primitive in any context (default, dark, compact, spacious, reduced motion, contrast-high overrides or brand overrides), proven by _core/lifecycle-proof.mjs and fixtures for every category; color.neutral.400 and color.danger.800 are promoted to stable with corrected descriptions. The unused-token graph now includes mode-specific, composite, expression, contrast-high and brand references, and the build fails if the primitive and semantic audit headers or counts do not match the current release. Docs, README, kit and llms updated; 086-entry.js bumps to 1.63.0."
   }
  ],
  "colorPalettes": {
