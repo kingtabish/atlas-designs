@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "lightbox",
- "atlas": "1.60.0",
+ "atlas": "1.61.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-lightbox",
@@ -13,20 +13,8 @@
  },
  "role": [
   {
-   "source": "dialog",
-   "native": "showDialog with Semantics(scopesRoute: true, namesRoute: true)"
-  },
-  {
-   "source": "group",
+   "source": "generic",
    "native": "Semantics(label: ..., value: ...) on the native widget"
-  },
-  {
-   "source": "status",
-   "native": "Semantics(liveRegion: true, label: ...)"
-  },
-  {
-   "source": "img",
-   "native": "Semantics(image: true, label: ...)"
   }
  ],
  "aria": {
@@ -157,12 +145,7 @@
   }
  },
  "a11y": {
-  "role": [
-   "dialog",
-   "group",
-   "status",
-   "img"
-  ],
+  "role": "generic",
   "name": {
    "from": [
     "text"
@@ -191,28 +174,9 @@
     "action": "Close the viewer, focus returns to the current thumbnail"
    }
   ],
-  "wcag": [
-   "1.1.1",
-   "1.4.4",
-   "1.4.10",
-   "2.1.1",
-   "2.1.2",
-   "2.4.3",
-   "2.4.7",
-   "2.5.1",
-   "2.5.8",
-   "4.1.2",
-   "4.1.3"
-  ],
-  "minTarget": "controls 44px",
-  "notes": [
-   "Thumbnails are links to the full image, so the gallery works without JavaScript and the image opens in the browser",
-   "The viewer is a modal <dialog>: focus is trapped, the page is inert, Escape closes it and focus goes back to the thumbnail of the image last shown",
-   "Every image needs alt text: it comes from the thumbnail alt (or data-atlas-alt). The caption is data-atlas-caption",
-   "\"Image n of total\" and the caption are announced through a polite status region when the image changes",
-   "Swipe is optional (touch, not zoomed); every swipe has a button and an arrow key. Zoom has buttons, + - 0 keys and double click, and the zoomed image scrolls with the keyboard when the stage is focused",
-   "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-on-inverse) in both themes"
-  ]
+  "wcag": [],
+  "minTarget": "",
+  "notes": []
  },
  "tokens": [
   {

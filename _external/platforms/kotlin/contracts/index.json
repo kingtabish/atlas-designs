@@ -1,7 +1,7 @@
 {
  "$contract": "atlas.native-contract-index/1",
  "platform": "kotlin",
- "atlas": "1.60.0",
+ "atlas": "1.61.0",
  "count": 116,
  "tokens": "_external/platforms/kotlin/AtlasTokens.kt",
  "schema": "_external/platforms/kotlin/contracts/schema.json",
@@ -365,7 +365,7 @@
   {
    "name": "lightbox",
    "root": ".atlas-lightbox",
-   "role": "dialog | group | status | img",
+   "role": "generic",
    "file": "_external/platforms/kotlin/contracts/lightbox.json"
   },
   {

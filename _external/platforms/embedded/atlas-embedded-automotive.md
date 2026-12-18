@@ -1,4 +1,4 @@
-# Embedded and automotive: Atlas Design 1.60.0 palette and guidance
+# Embedded and automotive: Atlas Design 1.61.0 palette and guidance
 
 The machine-readable palette is `_external/platforms/embedded/atlas-embedded-palette.json` (`atlas.embedded/1`). It is generated from the same semantic tokens as every other export, plus the high-contrast overrides, so a vehicle or embedded screen shows the same meaning as the web, email and voice surfaces. This page says how to use it.
 
@@ -27,15 +27,15 @@ The machine-readable palette is `_external/platforms/embedded/atlas-embedded-pal
 | Secondary action fill | `color.action.secondary.bg` | `#dff0ff` | `#013151` | `#ffffff` | `#2e3237` |
 | Text on the secondary action | `color.action.secondary.text` | `#00446e` | `#f0f8ff` | `#0a0b0c` | `#ffffff` |
 | Border of the secondary action | `color.action.secondary.border` | `#066fb0` | `#4da7ee` | `#0a0b0c` | `#ffffff` |
-| Destructive action fill | `color.action.danger.bg` | `#d5322f` | `#f8877b` | `#5f0c0c` | `#5f0c0c` |
-| Text on the destructive action | `color.action.danger.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#ffffff` |
+| Destructive action fill | `color.action.danger.bg` | `#d5322f` | `#f8877b` | `#5f0c0c` | `#feb5ac` |
+| Text on the destructive action | `color.action.danger.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Success solid fill | `color.status.success.solid-bg` | `#08743a` | `#46a968` | `#01230e` | `#aad8b5` |
 | Text on success solid fill | `color.status.success.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Warning solid fill | `color.status.warning.solid-bg` | `#c97f13` | `#faaa4a` | `#3c2201` | `#ffd6ab` |
 | Text on warning solid fill | `color.status.warning.solid-text` | `#1b1e22` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Danger solid fill | `color.status.danger.solid-bg` | `#d5322f` | `#ec5c52` | `#380706` | `#feb5ac` |
 | Text on danger solid fill | `color.status.danger.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
-| Info solid fill | `color.status.info.solid-bg` | `#00535e` | `#20a4b7` | `#002126` | `#a2d5de` |
+| Info solid fill | `color.status.info.solid-bg` | `#005455` | `#54a2a2` | `#191d1d` | `#a1d6d6` |
 | Text on info solid fill | `color.status.info.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 
 ## Measured contrast
@@ -49,11 +49,11 @@ The build measures every pair below in all four palettes and fails if one misses
 | secondary text on surface | 4.5:1 | 9.23:1 | 12.71:1 | 19.7:1 | 21:1 |
 | inverse text on inverse | 4.5:1 | 16.73:1 | 17.42:1 | 16.73:1 | 17.42:1 |
 | primary action text on its fill | 4.5:1 | 7.55:1 | 10.88:1 | 13.47:1 | 10.88:1 |
-| destructive action text on its fill | 4.5:1 | 4.85:1 | 8.2:1 | 13.6:1 | 13.6:1 |
+| destructive action text on its fill | 4.5:1 | 4.85:1 | 8.2:1 | 13.6:1 | 11.65:1 |
 | success solid text on its fill | 4.5:1 | 5.88:1 | 6.69:1 | 16.83:1 | 12.38:1 |
 | warning solid text on its fill | 4.5:1 | 5.2:1 | 10.24:1 | 14.77:1 | 14.5:1 |
 | danger solid text on its fill | 4.5:1 | 4.85:1 | 5.83:1 | 17.48:1 | 11.65:1 |
-| info solid text on its fill | 4.5:1 | 8.75:1 | 6.62:1 | 16.86:1 | 12.3:1 |
+| info solid text on its fill | 4.5:1 | 8.75:1 | 6.63:1 | 17.01:1 | 12.29:1 |
 | focus ring on canvas | 3:1 | 7.1:1 | 10.88:1 | 19.7:1 | 21:1 |
 
 ## Guidance

@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.embedded/1",
- "version": "1.60.0",
+ "version": "1.61.0",
  "surfaces": [
   "embedded",
   "automotive",
@@ -48,7 +48,7 @@
    "colorStatusWarningSolidText": "#1b1e22",
    "colorStatusDangerSolidBg": "#d5322f",
    "colorStatusDangerSolidText": "#ffffff",
-   "colorStatusInfoSolidBg": "#00535e",
+   "colorStatusInfoSolidBg": "#005455",
    "colorStatusInfoSolidText": "#ffffff"
   },
   "night": {
@@ -81,7 +81,7 @@
    "colorStatusWarningSolidText": "#0a0b0c",
    "colorStatusDangerSolidBg": "#ec5c52",
    "colorStatusDangerSolidText": "#0a0b0c",
-   "colorStatusInfoSolidBg": "#20a4b7",
+   "colorStatusInfoSolidBg": "#54a2a2",
    "colorStatusInfoSolidText": "#0a0b0c"
   },
   "highDay": {
@@ -114,7 +114,7 @@
    "colorStatusWarningSolidText": "#ffffff",
    "colorStatusDangerSolidBg": "#380706",
    "colorStatusDangerSolidText": "#ffffff",
-   "colorStatusInfoSolidBg": "#002126",
+   "colorStatusInfoSolidBg": "#191d1d",
    "colorStatusInfoSolidText": "#ffffff"
   },
   "highNight": {
@@ -139,15 +139,15 @@
    "colorActionSecondaryBg": "#2e3237",
    "colorActionSecondaryText": "#ffffff",
    "colorActionSecondaryBorder": "#ffffff",
-   "colorActionDangerBg": "#5f0c0c",
-   "colorActionDangerText": "#ffffff",
+   "colorActionDangerBg": "#feb5ac",
+   "colorActionDangerText": "#0a0b0c",
    "colorStatusSuccessSolidBg": "#aad8b5",
    "colorStatusSuccessSolidText": "#0a0b0c",
    "colorStatusWarningSolidBg": "#ffd6ab",
    "colorStatusWarningSolidText": "#0a0b0c",
    "colorStatusDangerSolidBg": "#feb5ac",
    "colorStatusDangerSolidText": "#0a0b0c",
-   "colorStatusInfoSolidBg": "#a2d5de",
+   "colorStatusInfoSolidBg": "#a1d6d6",
    "colorStatusInfoSolidText": "#0a0b0c"
   }
  },
@@ -367,7 +367,7 @@
    "day": 4.85,
    "night": 8.2,
    "highDay": 13.6,
-   "highNight": 13.6
+   "highNight": 11.65
   },
   {
    "foreground": "colorStatusSuccessSolidText",
@@ -405,9 +405,9 @@
    "label": "info solid text on its fill",
    "min": 4.5,
    "day": 8.75,
-   "night": 6.62,
-   "highDay": 16.86,
-   "highNight": 12.3
+   "night": 6.63,
+   "highDay": 17.01,
+   "highNight": 12.29
   },
   {
    "foreground": "colorBorderFocus",

@@ -4,10 +4,10 @@
 window.ATLAS_DATA = {
  "tokens": [
   {
-   "v": "--atlas-border-width-none",
+   "v": "--atlas-p-border-width-none",
    "l": "primitive",
    "t": "dimension",
-   "d": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, text-field, time-picker, toast, toolbar and tour.",
+   "d": "No border (0): explicitly clears an edge or resets a border on a component part.",
    "m": {
     "base": [
      "",
@@ -16,7 +16,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-border-width-thin",
+   "v": "--atlas-p-border-width-thin",
    "l": "primitive",
    "t": "dimension",
    "d": "1px borders: fields, buttons, cards, dividers and rules.",
@@ -28,7 +28,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-border-width-medium",
+   "v": "--atlas-p-border-width-medium",
    "l": "primitive",
    "t": "dimension",
    "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px.",
@@ -40,10 +40,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-border-width-thick",
+   "v": "--atlas-p-border-width-thick",
    "l": "primitive",
    "t": "dimension",
-   "d": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list.",
+   "d": "3px borders: selection indicators, checkbox and switch edges, emphasis bars.",
    "m": {
     "base": [
      "",
@@ -52,7 +52,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-white",
+   "v": "--atlas-p-color-white",
    "l": "primitive",
    "t": "color",
    "d": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills.",
@@ -64,7 +64,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-black",
+   "v": "--atlas-p-color-black",
    "l": "primitive",
    "t": "color",
    "d": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
@@ -76,7 +76,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-50",
+   "v": "--atlas-p-color-brand-50",
    "l": "primitive",
    "t": "color",
    "d": "Lightest brand tint: brand-muted wash, ghost-button hover and secondary text on tonal fills.",
@@ -88,7 +88,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-100",
+   "v": "--atlas-p-color-brand-100",
    "l": "primitive",
    "t": "color",
    "d": "Light brand tint: selected row, brand-subtle wash, secondary button fill and ghost active state.",
@@ -100,7 +100,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-200",
+   "v": "--atlas-p-color-brand-200",
    "l": "primitive",
    "t": "color",
    "d": "Soft brand shade: secondary button hover, selected hover, link hover and dark-mode primary active.",
@@ -112,7 +112,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-300",
+   "v": "--atlas-p-color-brand-300",
    "l": "primitive",
    "t": "color",
    "d": "Bright brand shade: brand borders, focus on inverse, links and brand text on dark, and primary fill in dark.",
@@ -124,7 +124,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-400",
+   "v": "--atlas-p-color-brand-400",
    "l": "primitive",
    "t": "color",
    "d": "Mid brand blue: primary button hover in dark mode.",
@@ -136,7 +136,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-500",
+   "v": "--atlas-p-color-brand-500",
    "l": "primitive",
    "t": "color",
    "d": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces.",
@@ -148,7 +148,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-600",
+   "v": "--atlas-p-color-brand-600",
    "l": "primitive",
    "t": "color",
    "d": "Brand ramp mid-dark step (600): links the core brand step to the dark brand shades and completes the 11-step brand ramp.",
@@ -160,7 +160,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-700",
+   "v": "--atlas-p-color-brand-700",
    "l": "primitive",
    "t": "color",
    "d": "Core brand shade: primary button fill, brand solid fills, focus ring and brand/selected borders.",
@@ -172,7 +172,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-800",
+   "v": "--atlas-p-color-brand-800",
    "l": "primitive",
    "t": "color",
    "d": "Dark brand shade: primary hover, secondary text, ghost text, links and brand text on surfaces.",
@@ -184,7 +184,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-900",
+   "v": "--atlas-p-color-brand-900",
    "l": "primitive",
    "t": "color",
    "d": "Deep action shade: primary active, secondary fill, selected background and link hover.",
@@ -196,7 +196,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-brand-950",
+   "v": "--atlas-p-color-brand-950",
    "l": "primitive",
    "t": "color",
    "d": "Ink brand shade: brand-subtle and brand-muted washes and ghost hover in dark mode.",
@@ -208,46 +208,43 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-50",
+   "v": "--atlas-p-color-accent-50",
    "l": "primitive",
    "t": "color",
-   "d": "Lightest accent wash. Beta: consumed only by the utility-only bg.accent-subtle role; no component inherits it yet.",
+   "d": "Lightest accent wash.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-accent-100",
+   "v": "--atlas-p-color-accent-100",
    "l": "primitive",
    "t": "color",
-   "d": "Accent ramp light tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
+   "d": "Accent ramp light tint.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-accent-200",
+   "v": "--atlas-p-color-accent-200",
    "l": "primitive",
    "t": "color",
-   "d": "Accent active tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
+   "d": "Accent active tint.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-accent-300",
+   "v": "--atlas-p-color-accent-300",
    "l": "primitive",
    "t": "color",
    "d": "Light accent shade: accent text and emphasis on dark navigation and inverse surfaces.",
@@ -259,7 +256,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-400",
+   "v": "--atlas-p-color-accent-400",
    "l": "primitive",
    "t": "color",
    "d": "Mid accent shade: solid accent fill in dark mode.",
@@ -271,20 +268,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-500",
+   "v": "--atlas-p-color-accent-500",
    "l": "primitive",
    "t": "color",
-   "d": "Mid accent fill. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
+   "d": "Mid accent fill.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-accent-600",
+   "v": "--atlas-p-color-accent-600",
    "l": "primitive",
    "t": "color",
    "d": "Accent action shade: solid accent fill and accent text or icons on light surfaces.",
@@ -296,7 +292,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-700",
+   "v": "--atlas-p-color-accent-700",
    "l": "primitive",
    "t": "color",
    "d": "Deep accent shade: selected item on dark navigation and accent hover.",
@@ -308,7 +304,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-800",
+   "v": "--atlas-p-color-accent-800",
    "l": "primitive",
    "t": "color",
    "d": "Dark accent shade: hover on the dark navigation bar and accent active state.",
@@ -320,7 +316,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-900",
+   "v": "--atlas-p-color-accent-900",
    "l": "primitive",
    "t": "color",
    "d": "Darkest accent surface: navigation bar background and accent-subtle wash.",
@@ -332,20 +328,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-accent-950",
+   "v": "--atlas-p-color-accent-950",
    "l": "primitive",
    "t": "color",
-   "d": "Accent ramp darkest shade. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet.",
+   "d": "Accent ramp darkest shade.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-neutral-25",
+   "v": "--atlas-p-color-neutral-50",
    "l": "primitive",
    "t": "color",
    "d": "Page canvas background in light theme.",
@@ -357,7 +352,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-50",
+   "v": "--atlas-p-color-neutral-100",
    "l": "primitive",
    "t": "color",
    "d": "Light surface shade: sunken wells, hover wash, readonly inputs and dark inverse background.",
@@ -369,7 +364,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-100",
+   "v": "--atlas-p-color-neutral-150",
    "l": "primitive",
    "t": "color",
    "d": "Subtle grey: hairline borders, active/disabled washes, skeleton and secondary inverse hover.",
@@ -381,7 +376,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-200",
+   "v": "--atlas-p-color-neutral-200",
    "l": "primitive",
    "t": "color",
    "d": "Default border shade, secondary text in dark and inverse secondary text; disabled inverse fills.",
@@ -393,7 +388,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-300",
+   "v": "--atlas-p-color-neutral-250",
    "l": "primitive",
    "t": "color",
    "d": "Tertiary text and secondary icons; subtle neutral status borders.",
@@ -405,7 +400,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-400",
+   "v": "--atlas-p-color-neutral-300",
    "l": "primitive",
    "t": "color",
    "d": "Placeholder text, disabled text and strong/input borders; inverse muted borders in dark.",
@@ -417,20 +412,20 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-500",
+   "v": "--atlas-p-color-neutral-400",
    "l": "primitive",
    "t": "color",
-   "d": "Neutral ramp mid-grey. Beta: referenced only by the beta color.dataviz.neutral role.",
+   "d": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role.",
    "m": {
     "base": [
      "",
      ""
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
-   "v": "--atlas-color-neutral-600",
+   "v": "--atlas-p-color-neutral-500",
    "l": "primitive",
    "t": "color",
    "d": "Mid grey: input borders, disabled text and secondary icons; crossed with inverse muted borders.",
@@ -442,7 +437,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-700",
+   "v": "--atlas-p-color-neutral-600",
    "l": "primitive",
    "t": "color",
    "d": "Tertiary text, placeholders, strong/default borders and dark hover surfaces.",
@@ -454,7 +449,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-800",
+   "v": "--atlas-p-color-neutral-700",
    "l": "primitive",
    "t": "color",
    "d": "Secondary text, subtle borders, light hover/disabled surfaces in dark mode.",
@@ -466,7 +461,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-900",
+   "v": "--atlas-p-color-neutral-800",
    "l": "primitive",
    "t": "color",
    "d": "Dark raised and inverse-subtle surfaces, readonly inputs and code line surfaces.",
@@ -478,7 +473,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-950",
+   "v": "--atlas-p-color-neutral-900",
    "l": "primitive",
    "t": "color",
    "d": "Primary text and icons; inverse surfaces, dark warning text and shadow hue.",
@@ -490,7 +485,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-1000",
+   "v": "--atlas-p-color-neutral-925",
    "l": "primitive",
    "t": "color",
    "d": "Deep near-black surface: dark-theme card/input background and solid inverse or neutral button fill.",
@@ -502,7 +497,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-neutral-1050",
+   "v": "--atlas-p-color-neutral-950",
    "l": "primitive",
    "t": "color",
    "d": "Ink black: text on solid brand and status fills, inverse text/border in light theme and dark canvas.",
@@ -514,107 +509,127 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-error-100",
+   "v": "--atlas-p-color-error-100",
    "l": "primitive",
    "t": "color",
-   "d": "Lightest error tint: danger alert background and subtle danger hover/active washes.",
+   "d": "Deprecated alias of color.danger.100. Use color.danger.100.",
    "m": {
     "base": [
      "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-200",
-   "l": "primitive",
-   "t": "color",
-   "d": "Soft error shade: danger text on subtle backgrounds and danger hover in dark mode.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-300",
-   "l": "primitive",
-   "t": "color",
-   "d": "Error border and subtle accent: invalid outlines, danger status border and danger ghost text.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-400",
-   "l": "primitive",
-   "t": "color",
-   "d": "Error icon and solid danger fill in dark mode.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Core destructive red: destructive button fill, invalid field outline and solid danger fill.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-600",
-   "l": "primitive",
-   "t": "color",
-   "d": "Destructive button hover, danger icon and required-field marker.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-700",
-   "l": "primitive",
-   "t": "color",
-   "d": "Error text and active destructive fill: danger alert text, border and ghost destructive text.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-error-800",
-   "l": "primitive",
-   "t": "color",
-   "d": "Deep error shade. Beta: referenced only by the beta dataviz diverging role.",
-   "m": {
-    "base": [
-     "",
-     ""
+     "color.danger.100"
     ]
    },
-   "s": "beta"
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-color-error-900",
+   "v": "--atlas-p-color-error-200",
    "l": "primitive",
    "t": "color",
-   "d": "Dark error wash: danger alert background in dark theme and subtle danger hover.",
+   "d": "Deprecated alias of color.danger.200. Use color.danger.200.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.200"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.300. Use color.danger.300.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.300"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.400. Use color.danger.400.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.400"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.500. Use color.danger.500.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.500"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.600. Use color.danger.600.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.600"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.700. Use color.danger.700.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.700"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.800. Use color.danger.800.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.800"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-error-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deprecated alias of color.danger.900. Use color.danger.900.",
+   "m": {
+    "base": [
+     "",
+     "color.danger.900"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-color-success-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
    "m": {
     "base": [
      "",
@@ -623,7 +638,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-100",
+   "v": "--atlas-p-color-success-100",
    "l": "primitive",
    "t": "color",
    "d": "Success alert background in light theme.",
@@ -635,7 +650,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-200",
+   "v": "--atlas-p-color-success-200",
    "l": "primitive",
    "t": "color",
    "d": "Success text on subtle status backgrounds in dark theme.",
@@ -647,7 +662,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-300",
+   "v": "--atlas-p-color-success-300",
    "l": "primitive",
    "t": "color",
    "d": "Success alert border.",
@@ -659,7 +674,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-400",
+   "v": "--atlas-p-color-success-400",
    "l": "primitive",
    "t": "color",
    "d": "Success icon and solid fill in dark mode.",
@@ -671,20 +686,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-500",
+   "v": "--atlas-p-color-success-500",
    "l": "primitive",
    "t": "color",
-   "d": "Status green mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
+   "d": "Status green mid-step.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-success-600",
+   "v": "--atlas-p-color-success-600",
    "l": "primitive",
    "t": "color",
    "d": "Success icon and solid badge or banner fill in light theme.",
@@ -696,7 +710,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-700",
+   "v": "--atlas-p-color-success-700",
    "l": "primitive",
    "t": "color",
    "d": "Success text and border on subtle green surfaces.",
@@ -708,20 +722,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-success-800",
+   "v": "--atlas-p-color-success-800",
    "l": "primitive",
    "t": "color",
-   "d": "Deep green step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
+   "d": "Deep green step.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-success-900",
+   "v": "--atlas-p-color-success-900",
    "l": "primitive",
    "t": "color",
    "d": "Dark success wash: success alert background in dark theme.",
@@ -733,7 +746,31 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-100",
+   "v": "--atlas-p-color-success-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-warning-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-warning-100",
    "l": "primitive",
    "t": "color",
    "d": "Warning alert background and code line highlight in light theme.",
@@ -745,7 +782,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-200",
+   "v": "--atlas-p-color-warning-200",
    "l": "primitive",
    "t": "color",
    "d": "Search highlight background and warning text on subtle amber in dark theme.",
@@ -757,20 +794,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-300",
+   "v": "--atlas-p-color-warning-300",
    "l": "primitive",
    "t": "color",
-   "d": "Warning border shade. Beta: referenced only by the beta color.status.warning.border role.",
+   "d": "Warning border shade.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-warning-400",
+   "v": "--atlas-p-color-warning-400",
    "l": "primitive",
    "t": "color",
    "d": "Active search highlight, warning icon and warning solid fill in dark mode.",
@@ -782,20 +818,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-500",
+   "v": "--atlas-p-color-warning-500",
    "l": "primitive",
    "t": "color",
-   "d": "Status amber mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet.",
+   "d": "Status amber mid-step.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-warning-600",
+   "v": "--atlas-p-color-warning-600",
    "l": "primitive",
    "t": "color",
    "d": "Solid warning badge or banner fill in light theme.",
@@ -807,7 +842,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-700",
+   "v": "--atlas-p-color-warning-700",
    "l": "primitive",
    "t": "color",
    "d": "Warning icon, border and active highlight on dark surfaces.",
@@ -819,7 +854,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-800",
+   "v": "--atlas-p-color-warning-800",
    "l": "primitive",
    "t": "color",
    "d": "Warning text on subtle amber surfaces.",
@@ -831,7 +866,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-warning-900",
+   "v": "--atlas-p-color-warning-900",
    "l": "primitive",
    "t": "color",
    "d": "Dark warning wash: warning alert background in dark theme.",
@@ -843,7 +878,31 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-100",
+   "v": "--atlas-p-color-warning-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-info-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-info-100",
    "l": "primitive",
    "t": "color",
    "d": "Info alert background in light theme.",
@@ -855,7 +914,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-200",
+   "v": "--atlas-p-color-info-200",
    "l": "primitive",
    "t": "color",
    "d": "Info text on subtle cyan backgrounds in dark theme.",
@@ -867,20 +926,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-300",
+   "v": "--atlas-p-color-info-300",
    "l": "primitive",
    "t": "color",
-   "d": "Info border and dataviz mid-step. Beta: referenced only by beta status.info.border and dataviz roles.",
+   "d": "Info border and dataviz mid-step.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-info-400",
+   "v": "--atlas-p-color-info-400",
    "l": "primitive",
    "t": "color",
    "d": "Info icon and solid info fill in dark mode.",
@@ -892,20 +950,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-500",
+   "v": "--atlas-p-color-info-500",
    "l": "primitive",
    "t": "color",
-   "d": "Info mid-step. Beta: referenced only by the beta dataviz diverging and sequential roles.",
+   "d": "Info mid-step.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-info-600",
+   "v": "--atlas-p-color-info-600",
    "l": "primitive",
    "t": "color",
    "d": "Info icon in light theme.",
@@ -917,7 +974,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-700",
+   "v": "--atlas-p-color-info-700",
    "l": "primitive",
    "t": "color",
    "d": "Info solid badge or banner fill and info text on subtle cyan surfaces.",
@@ -929,20 +986,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-color-info-800",
+   "v": "--atlas-p-color-info-800",
    "l": "primitive",
    "t": "color",
-   "d": "Deep info shade. Beta: referenced only by the beta dataviz diverging and sequential roles.",
+   "d": "Deep info shade.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
-   "v": "--atlas-color-info-900",
+   "v": "--atlas-p-color-info-900",
    "l": "primitive",
    "t": "color",
    "d": "Dark info wash: info alert background in dark theme.",
@@ -954,10 +1010,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-easing-decelerate",
+   "v": "--atlas-p-color-info-950",
    "l": "primitive",
-   "t": "cubicBezier",
-   "d": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals. Used by alert-dialog, bottom-sheet, card, checkbox, command-palette, dialog, drawer, field, radio-group, select and toast.",
+   "t": "color",
+   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
    "m": {
     "base": [
      "",
@@ -966,10 +1022,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-easing-linear",
+   "v": "--atlas-p-color-danger-50",
    "l": "primitive",
-   "t": "cubicBezier",
-   "d": "Linear curve for progress bars, spinners and looping loading animations only. Used by button, combobox, field, file-upload, icon-button, listbox, progress-circle, search-field, skeleton and spinner.",
+   "t": "color",
+   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
    "m": {
     "base": [
      "",
@@ -978,10 +1034,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-easing-standard",
+   "v": "--atlas-p-color-danger-100",
    "l": "primitive",
-   "t": "cubicBezier",
-   "d": "Standard curve for things moving or resizing on screen, and the default for state transitions. Used by accordion, alert-dialog, base elements, bottom-sheet, button, calendar, card, checkbox, choice-card, combobox, command-palette, copy-button, dialog, disclosure, drawer, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, meter, navbar, navigation-rail, output, popover, progress, progress-circle, segmented-control, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, tooltip, tour and tree-view.",
+   "t": "color",
+   "d": "Lightest danger tint: danger alert background and subtle danger hover/active washes.",
    "m": {
     "base": [
      "",
@@ -990,7 +1046,560 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-family-display",
+   "v": "--atlas-p-color-danger-200",
+   "l": "primitive",
+   "t": "color",
+   "d": "Soft danger shade: danger text on subtle backgrounds and danger hover in dark mode.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-300",
+   "l": "primitive",
+   "t": "color",
+   "d": "danger border and subtle accent: invalid outlines, danger status border and danger ghost text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-400",
+   "l": "primitive",
+   "t": "color",
+   "d": "danger icon and solid danger fill in dark mode.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-500",
+   "l": "primitive",
+   "t": "color",
+   "d": "Core destructive red: destructive button fill, invalid field outline and solid danger fill.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-600",
+   "l": "primitive",
+   "t": "color",
+   "d": "Destructive button hover, danger icon and required-field marker.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-700",
+   "l": "primitive",
+   "t": "color",
+   "d": "danger text and active destructive fill: danger alert text, border and ghost destructive text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-800",
+   "l": "primitive",
+   "t": "color",
+   "d": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   },
+   "s": "experimental"
+  },
+  {
+   "v": "--atlas-p-color-danger-900",
+   "l": "primitive",
+   "t": "color",
+   "d": "Dark danger wash: danger alert background in dark theme and subtle danger hover.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-danger-950",
+   "l": "primitive",
+   "t": "color",
+   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-1",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 1 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-2",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 2 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-3",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 3 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-4",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 4 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-5",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 5 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-light-6",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 6 of 6 (light), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-1",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 1 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-2",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 2 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-3",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 3 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-4",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 4 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-5",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 5 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-dataviz-dark-6",
+   "l": "primitive",
+   "t": "color",
+   "d": "Categorical chart series 6 of 6 (dark), used in order with a label, marker or pattern.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-comment",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax comment on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-punctuation",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax punctuation on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-keyword",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax keyword on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-string",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax string on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-number",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax number on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-function",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax function on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-type",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax type on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-variable",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax variable on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-light-constant",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax constant on light surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-comment",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax comment on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-punctuation",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax punctuation on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-keyword",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax keyword on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-string",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax string on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-number",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax number on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-function",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax function on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-type",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax type on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-variable",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax variable on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-syntax-dark-constant",
+   "l": "primitive",
+   "t": "color",
+   "d": "Syntax constant on dark surfaces.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-scrim-light",
+   "l": "primitive",
+   "t": "color",
+   "d": "Modal backdrop scrim on light themes (ink at 55% alpha).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-color-scrim-dark",
+   "l": "primitive",
+   "t": "color",
+   "d": "Modal backdrop scrim on dark themes (black at 70% alpha).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-decelerate",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-linear",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Linear curve for progress bars, spinners and looping loading animations only.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-standard",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Standard curve for things moving or resizing on screen, and the default for state transitions.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-accelerate",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Accelerating curve for things leaving the screen: starts slow and exits fast.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-easing-emphasized",
+   "l": "primitive",
+   "t": "cubicBezier",
+   "d": "Emphasised curve for large or expressive moves such as drawers and page transitions.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-font-family-display",
    "l": "primitive",
    "t": "fontFamily",
    "d": "Display family for headings, display titles and hero text: ABeeZee, then system sans fallbacks. ABeeZee ships weight 400 only.",
@@ -1002,7 +1611,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-family-sans",
+   "v": "--atlas-p-font-family-sans",
    "l": "primitive",
    "t": "fontFamily",
    "d": "Body and UI family: Inter variable weight 100-900, self-hosted, then system sans fallbacks. Used by body, label, caption, overline, stat, quote and legal roles.",
@@ -1014,7 +1623,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-family-mono",
+   "v": "--atlas-p-font-family-mono",
    "l": "primitive",
    "t": "fontFamily",
    "d": "Monospaced family for code blocks, kbd, copy-value strings and technical numeric fields.",
@@ -1026,7 +1635,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-10",
+   "v": "--atlas-p-font-size-10",
    "l": "primitive",
    "t": "dimension",
    "d": "10px micro text: badges, captions, overlines, legal notes and dense counters.",
@@ -1038,7 +1647,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-12",
+   "v": "--atlas-p-font-size-12",
    "l": "primitive",
    "t": "dimension",
    "d": "12px caption and control text: helper text, labels, tags, table meta and small buttons.",
@@ -1050,7 +1659,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-14",
+   "v": "--atlas-p-font-size-14",
    "l": "primitive",
    "t": "dimension",
    "d": "14px default UI text: body copy, fields, buttons, tabs and links.",
@@ -1062,7 +1671,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-16",
+   "v": "--atlas-p-font-size-16",
    "l": "primitive",
    "t": "dimension",
    "d": "16px body-large text and larger controls; h5 and dialog body.",
@@ -1074,7 +1683,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-18",
+   "v": "--atlas-p-font-size-18",
    "l": "primitive",
    "t": "dimension",
    "d": "18px subheadings, quotes and larger dialog titles; h4.",
@@ -1086,7 +1695,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-20",
+   "v": "--atlas-p-font-size-20",
    "l": "primitive",
    "t": "dimension",
    "d": "20px lead paragraph and large UI text.",
@@ -1098,7 +1707,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-22",
+   "v": "--atlas-p-font-size-22",
    "l": "primitive",
    "t": "dimension",
    "d": "22px section headings and large amounts; h3.",
@@ -1110,7 +1719,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-24",
+   "v": "--atlas-p-font-size-24",
    "l": "primitive",
    "t": "dimension",
    "d": "24px subheading and large figure text.",
@@ -1122,7 +1731,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-28",
+   "v": "--atlas-p-font-size-28",
    "l": "primitive",
    "t": "dimension",
    "d": "28px page titles, stat values and prominent figures; h2.",
@@ -1134,7 +1743,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-32",
+   "v": "--atlas-p-font-size-32",
    "l": "primitive",
    "t": "dimension",
    "d": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40.",
@@ -1146,7 +1755,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-36",
+   "v": "--atlas-p-font-size-36",
    "l": "primitive",
    "t": "dimension",
    "d": "36px display and section title step.",
@@ -1158,7 +1767,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-48",
+   "v": "--atlas-p-font-size-48",
    "l": "primitive",
    "t": "dimension",
    "d": "48px large display heading step above the fluid 32-40 display size.",
@@ -1170,7 +1779,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-64",
+   "v": "--atlas-p-font-size-64",
    "l": "primitive",
    "t": "dimension",
    "d": "64px extra-large display heading step.",
@@ -1182,10 +1791,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-size-fluid-32-40",
+   "v": "--atlas-p-font-size-fluid-32-40",
    "l": "primitive",
    "t": "dimension",
-   "d": "Fluid display heading: 32px up to a 500px viewport, growing to 40px from 1000px; use for hero and page-header display text.",
+   "d": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit).",
    "m": {
     "base": [
      "",
@@ -1194,7 +1803,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-weight-400",
+   "v": "--atlas-p-font-weight-400",
    "l": "primitive",
    "t": "fontWeight",
    "d": "Regular weight 400: default body and UI text in Inter, and the only weight in ABeeZee display headings (synthetic bold is disabled).",
@@ -1206,7 +1815,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-weight-500",
+   "v": "--atlas-p-font-weight-500",
    "l": "primitive",
    "t": "fontWeight",
    "d": "Medium weight 500: compact labels and buttons where Inter needs a light emphasis step.",
@@ -1218,7 +1827,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-weight-600",
+   "v": "--atlas-p-font-weight-600",
    "l": "primitive",
    "t": "fontWeight",
    "d": "Semibold weight 600: strong text, table headers, legends and large labels in Inter.",
@@ -1230,7 +1839,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-font-weight-700",
+   "v": "--atlas-p-font-weight-700",
    "l": "primitive",
    "t": "fontWeight",
    "d": "Bold weight 700: uppercase overline labels in Inter; never used with ABeeZee, which has no bold face.",
@@ -1242,7 +1851,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-1",
+   "v": "--atlas-p-leading-1",
    "l": "primitive",
    "t": "dimension",
    "d": "Unitless line-height 1 for icon-only controls, avatars, badges and single-line chips.",
@@ -1254,7 +1863,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-14",
+   "v": "--atlas-p-leading-14",
    "l": "primitive",
    "t": "dimension",
    "d": "14px line height paired with 10px caption, badge and overline text.",
@@ -1266,7 +1875,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-18",
+   "v": "--atlas-p-leading-18",
    "l": "primitive",
    "t": "dimension",
    "d": "18px line height paired with 12px helper, label, tag and small-button text.",
@@ -1278,7 +1887,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-22",
+   "v": "--atlas-p-leading-22",
    "l": "primitive",
    "t": "dimension",
    "d": "22px line height paired with 14px body, field, button and tab text.",
@@ -1290,7 +1899,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-24",
+   "v": "--atlas-p-leading-24",
    "l": "primitive",
    "t": "dimension",
    "d": "24px line height paired with 16px body-large and 18px subhead or quote text.",
@@ -1302,7 +1911,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-28",
+   "v": "--atlas-p-leading-28",
    "l": "primitive",
    "t": "dimension",
    "d": "28px line height paired with 20px lead text.",
@@ -1314,7 +1923,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-30",
+   "v": "--atlas-p-leading-30",
    "l": "primitive",
    "t": "dimension",
    "d": "30px line height paired with 22px section headings and amounts.",
@@ -1326,7 +1935,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-32",
+   "v": "--atlas-p-leading-32",
    "l": "primitive",
    "t": "dimension",
    "d": "32px line height paired with 24px subheadings.",
@@ -1338,7 +1947,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-36",
+   "v": "--atlas-p-leading-36",
    "l": "primitive",
    "t": "dimension",
    "d": "36px line height paired with 28px headings, stat values and 32px h1 text.",
@@ -1350,7 +1959,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-44",
+   "v": "--atlas-p-leading-44",
    "l": "primitive",
    "t": "dimension",
    "d": "44px line height paired with 36px display and heading text.",
@@ -1362,7 +1971,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-48",
+   "v": "--atlas-p-leading-48",
    "l": "primitive",
    "t": "dimension",
    "d": "48px line height paired with the fluid display heading at 32 to 40px.",
@@ -1374,7 +1983,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-56",
+   "v": "--atlas-p-leading-56",
    "l": "primitive",
    "t": "dimension",
    "d": "56px line height paired with 48px display text.",
@@ -1386,7 +1995,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-leading-72",
+   "v": "--atlas-p-leading-72",
    "l": "primitive",
    "t": "dimension",
    "d": "72px line height paired with 64px display text.",
@@ -1398,10 +2007,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-opacity-disabled",
+   "v": "--atlas-p-opacity-disabled",
    "l": "primitive",
    "t": "number",
-   "d": "Whole-element opacity when a control is disabled; used by the switch. Used by switch.",
+   "d": "Whole-element opacity when a control is disabled; used by the switch.",
    "m": {
     "base": [
      "",
@@ -1410,7 +2019,55 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-none",
+   "v": "--atlas-p-opacity-hover",
+   "l": "primitive",
+   "t": "number",
+   "d": "Hover state overlay strength (8%) used by state.hover and color-mix in oklab.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-opacity-pressed",
+   "l": "primitive",
+   "t": "number",
+   "d": "Pressed state overlay strength (14%) used by state.pressed.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-opacity-focus",
+   "l": "primitive",
+   "t": "number",
+   "d": "Focus state strength (16%) used by state.focus.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-opacity-overlay",
+   "l": "primitive",
+   "t": "number",
+   "d": "Overlay and scrim opacity strength for elements that dim content.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-radius-none",
    "l": "primitive",
    "t": "dimension",
    "d": "No rounding: edges that meet another part, drawer edges and square utility blocks.",
@@ -1422,7 +2079,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-2xs",
+   "v": "--atlas-p-radius-2xs",
    "l": "primitive",
    "t": "dimension",
    "d": "2px corners: chart bars, captcha, footer badges, show-more toggle.",
@@ -1434,7 +2091,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-xs",
+   "v": "--atlas-p-radius-xs",
    "l": "primitive",
    "t": "dimension",
    "d": "Checkbox and small indicators, links.",
@@ -1446,7 +2103,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-sm",
+   "v": "--atlas-p-radius-sm",
    "l": "primitive",
    "t": "dimension",
    "d": "Inner corner inside a control (stepper in a number field), tags and chips, tooltips, compact fields.",
@@ -1458,7 +2115,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-md",
+   "v": "--atlas-p-radius-md",
    "l": "primitive",
    "t": "dimension",
    "d": "Buttons, fields, selects, segmented controls, menus and popovers.",
@@ -1470,7 +2127,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-lg",
+   "v": "--atlas-p-radius-lg",
    "l": "primitive",
    "t": "dimension",
    "d": "Cards and panels: overlays, date pickers, calendars, accordions.",
@@ -1482,7 +2139,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-xl",
+   "v": "--atlas-p-radius-xl",
    "l": "primitive",
    "t": "dimension",
    "d": "Dialogs, drawers and sheets, command palette, the square FAB.",
@@ -1494,225 +2151,239 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-radius-2xl",
+   "v": "--atlas-p-radius-2xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet.",
+   "d": "Largest corner radius (24px).",
    "m": {
     "base": [
      "",
      ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-radius-full",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Fully rounded pills, switches, avatars, badges and round buttons (9999px).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-size-8",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.icon.2xs.",
+   "m": {
+    "base": [
+     "",
+     "dimension.icon.2xs"
     ]
    },
-   "s": "beta"
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-radius-full",
+   "v": "--atlas-p-size-12",
    "l": "primitive",
    "t": "dimension",
-   "d": "Badges, switches, avatars, pills and round buttons.",
+   "d": "Deprecated alias of dimension.icon.xs.",
    "m": {
     "base": [
      "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-8",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "8px (0.5rem): caret square edge. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-12",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "12px (0.75rem): smallest icon. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-16",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "16px (1rem): icon beside text.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-20",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "20px (1.25rem): icon inside a control.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-24",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "24px (1.5rem): navigation icon and minimum pointer target.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-32",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-40",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "40px (2.5rem): largest icon. Used by avatar-group, empty-state, notification-row and skeleton.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-44",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "44px (2.75rem): touch target.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-size-480",
-   "l": "primitive",
-   "t": "dimension",
-   "d": "30rem (480px) phone breakpoint reference. Beta: media queries cannot read custom properties, so components write 30rem or 480px literally.",
-   "m": {
-    "base": [
-     "",
-     ""
+     "dimension.icon.xs"
     ]
    },
-   "s": "beta"
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-640",
+   "v": "--atlas-p-size-16",
    "l": "primitive",
    "t": "dimension",
-   "d": "40rem (640px): form container width.",
+   "d": "Deprecated alias of dimension.icon.sm.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.icon.sm"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-768",
+   "v": "--atlas-p-size-20",
    "l": "primitive",
    "t": "dimension",
-   "d": "48rem (768px): narrow container width and tablet breakpoint reference.",
+   "d": "Deprecated alias of dimension.icon.md.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.icon.md"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-1024",
+   "v": "--atlas-p-size-24",
    "l": "primitive",
    "t": "dimension",
-   "d": "64rem (1024px): content container width and desktop breakpoint reference.",
+   "d": "Deprecated alias of dimension.icon.lg.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.icon.lg"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-1280",
+   "v": "--atlas-p-size-32",
    "l": "primitive",
    "t": "dimension",
-   "d": "80rem (1280px): page container width and wide breakpoint reference.",
+   "d": "Deprecated alias of dimension.icon.xl.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.icon.xl"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-1536",
+   "v": "--atlas-p-size-40",
    "l": "primitive",
    "t": "dimension",
-   "d": "96rem (1536px): widest container width and ultrawide breakpoint reference.",
+   "d": "Deprecated alias of dimension.icon.2xl.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.icon.2xl"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-neg-3",
+   "v": "--atlas-p-size-44",
    "l": "primitive",
    "t": "dimension",
-   "d": "Caret optical offset: -3px (-0.1875rem). Used by accordion, navbar, select and toc.",
+   "d": "Deprecated alias of dimension.target.comfortable.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.target.comfortable"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-size-68ch",
+   "v": "--atlas-p-size-480",
    "l": "primitive",
    "t": "dimension",
-   "d": "68ch: prose reading width.",
+   "d": "Deprecated alias of dimension.container.sm.",
    "m": {
     "base": [
      "",
-     ""
+     "dimension.container.sm"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
-   "v": "--atlas-space-0",
+   "v": "--atlas-p-size-640",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.container.md.",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.md"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-768",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.container.lg.",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.lg"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-1024",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.container.xl.",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.xl"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-1280",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.container.2xl.",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.2xl"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-1536",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of dimension.container.3xl.",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.3xl"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-neg-3",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of offset.neg-3.",
+   "m": {
+    "base": [
+     "",
+     "offset.neg-3"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-size-68ch",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Deprecated alias of measure.prose.",
+   "m": {
+    "base": [
+     "",
+     "measure.prose"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-space-0",
    "l": "primitive",
    "t": "dimension",
    "d": "Zero spacing: resets padding, margin or a gap to none.",
@@ -1724,7 +2395,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-1",
+   "v": "--atlas-p-space-1",
    "l": "primitive",
    "t": "dimension",
    "d": "4px: tightest gap inside controls and between icon and text.",
@@ -1736,7 +2407,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-2",
+   "v": "--atlas-p-space-2",
    "l": "primitive",
    "t": "dimension",
    "d": "8px: base control gap and compact padding (density gap-control).",
@@ -1748,7 +2419,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-3",
+   "v": "--atlas-p-space-3",
    "l": "primitive",
    "t": "dimension",
    "d": "12px: default stack gap and control padding (density gap-stack and control-padding-x).",
@@ -1760,7 +2431,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-4",
+   "v": "--atlas-p-space-4",
    "l": "primitive",
    "t": "dimension",
    "d": "16px: field-group gap and card inset (density gap-field).",
@@ -1772,7 +2443,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-5",
+   "v": "--atlas-p-space-5",
    "l": "primitive",
    "t": "dimension",
    "d": "20px: roomier gap inside small clusters and tours.",
@@ -1784,7 +2455,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-6",
+   "v": "--atlas-p-space-6",
    "l": "primitive",
    "t": "dimension",
    "d": "24px: page-level gap between blocks (density gap-page).",
@@ -1796,7 +2467,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-7",
+   "v": "--atlas-p-space-7",
    "l": "primitive",
    "t": "dimension",
    "d": "28px: panel padding and navigation-rail spacing.",
@@ -1808,7 +2479,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-8",
+   "v": "--atlas-p-space-8",
    "l": "primitive",
    "t": "dimension",
    "d": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm).",
@@ -1820,7 +2491,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-10",
+   "v": "--atlas-p-space-9",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "36px step: fills the gap between 8 and 10.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-space-10",
    "l": "primitive",
    "t": "dimension",
    "d": "40px: medium control height and large block padding (density control-height-md).",
@@ -1832,7 +2515,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-11",
+   "v": "--atlas-p-space-11",
    "l": "primitive",
    "t": "dimension",
    "d": "44px: table and list row height (density row-height).",
@@ -1844,7 +2527,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-12",
+   "v": "--atlas-p-space-12",
    "l": "primitive",
    "t": "dimension",
    "d": "48px: large control height and section separation (density control-height-lg).",
@@ -1856,7 +2539,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-14",
+   "v": "--atlas-p-space-13",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "52px step: fills the gap between 12 and 14.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-space-14",
    "l": "primitive",
    "t": "dimension",
    "d": "56px: minimum large control height and generous row spacing (density control-height-lg).",
@@ -1868,7 +2563,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-16",
+   "v": "--atlas-p-space-16",
    "l": "primitive",
    "t": "dimension",
    "d": "64px: major section separation and large page rhythm.",
@@ -1880,7 +2575,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-20",
+   "v": "--atlas-p-space-18",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "72px step: fills the gap between 16 and 20.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-space-20",
    "l": "primitive",
    "t": "dimension",
    "d": "80px: large-screen section rhythm and navigation spacing.",
@@ -1892,7 +2599,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-24",
+   "v": "--atlas-p-space-22",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "88px step: fills the gap between 20 and 24.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-space-24",
    "l": "primitive",
    "t": "dimension",
    "d": "96px: hero and major layout spacing.",
@@ -1904,7 +2623,19 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-32",
+   "v": "--atlas-p-space-28",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "112px step: fills the gap between 24 and 32.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-space-32",
    "l": "primitive",
    "t": "dimension",
    "d": "128px: largest page rhythm step for wide layouts.",
@@ -1916,7 +2647,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-0-5",
+   "v": "--atlas-p-space-0-5",
    "l": "primitive",
    "t": "dimension",
    "d": "2px: focus-ring offset and tight inline gaps between icon and label.",
@@ -1928,7 +2659,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-1-5",
+   "v": "--atlas-p-space-1-5",
    "l": "primitive",
    "t": "dimension",
    "d": "6px: compact inline gap between metadata and controls (density gap-inline).",
@@ -1940,7 +2671,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-space-2-5",
+   "v": "--atlas-p-space-2-5",
    "l": "primitive",
    "t": "dimension",
    "d": "10px: horizontal padding for medium-density controls (density control-padding-x).",
@@ -1952,7 +2683,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-tracking-0",
+   "v": "--atlas-p-tracking-0",
    "l": "primitive",
    "t": "dimension",
    "d": "Normal tracking for body, inputs, links, code and most components.",
@@ -1964,7 +2695,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-tracking-neg-0-01",
+   "v": "--atlas-p-tracking-neg-0-01",
    "l": "primitive",
    "t": "dimension",
    "d": "Tight tracking (-0.01em) for large headings, stats and display type so big text does not loosen.",
@@ -1976,7 +2707,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-tracking-0-02",
+   "v": "--atlas-p-tracking-0-02",
    "l": "primitive",
    "t": "dimension",
    "d": "Slightly open tracking (0.02em) for small labels, buttons, h6 and badges.",
@@ -1988,7 +2719,7 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-tracking-0-08",
+   "v": "--atlas-p-tracking-0-08",
    "l": "primitive",
    "t": "dimension",
    "d": "Wide tracking (0.08em) for uppercase overline labels only.",
@@ -2000,10 +2731,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-10",
+   "v": "--atlas-p-z-0",
    "l": "primitive",
    "t": "number",
-   "d": "Content that overlaps its neighbours: sticky table columns, active tabs and focused controls. Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table.",
+   "d": "Stacking step 0; use the semantic layer.* role instead of this primitive.",
    "m": {
     "base": [
      "",
@@ -2012,10 +2743,23 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1000",
+   "v": "--atlas-p-z-10",
    "l": "primitive",
    "t": "number",
-   "d": "Open select, combobox and menu lists inside the page. Used by navbar.",
+   "d": "Deprecated alias of z.0. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.0"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-z-100",
+   "l": "primitive",
+   "t": "number",
+   "d": "Stacking step 100; use the semantic layer.* role instead of this primitive.",
    "m": {
     "base": [
      "",
@@ -2024,10 +2768,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1100",
+   "v": "--atlas-p-z-200",
    "l": "primitive",
    "t": "number",
-   "d": "Sticky headers, toolbars and fixed navigation bars. Used by bottom-navigation, fab, navbar, navigation-rail, toc and toolbar.",
+   "d": "Stacking step 200; use the semantic layer.* role instead of this primitive.",
    "m": {
     "base": [
      "",
@@ -2036,10 +2780,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1150",
+   "v": "--atlas-p-z-300",
    "l": "primitive",
    "t": "number",
-   "d": "Skip link, above every bar. Used by skip-link.",
+   "d": "Stacking step 300; use the semantic layer.* role instead of this primitive.",
    "m": {
     "base": [
      "",
@@ -2048,10 +2792,10 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1300",
+   "v": "--atlas-p-z-400",
    "l": "primitive",
    "t": "number",
-   "d": "Dialogs, drawers and bottom sheets. Used by bottom-sheet.",
+   "d": "Stacking step 400; use the semantic layer.* role instead of this primitive.",
    "m": {
     "base": [
      "",
@@ -2060,10 +2804,1047 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-z-1400",
+   "v": "--atlas-p-z-500",
    "l": "primitive",
    "t": "number",
-   "d": "Popovers and menus above dialogs so a menu inside a dialog is visible. Used by context-menu and tour.",
+   "d": "Stacking step 500; use the semantic layer.* role instead of this primitive.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-z-600",
+   "l": "primitive",
+   "t": "number",
+   "d": "Stacking step 600; use the semantic layer.* role instead of this primitive.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-z-700",
+   "l": "primitive",
+   "t": "number",
+   "d": "Stacking step 700; use the semantic layer.* role instead of this primitive.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-z-1000",
+   "l": "primitive",
+   "t": "number",
+   "d": "Deprecated alias of z.100. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.100"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-z-1100",
+   "l": "primitive",
+   "t": "number",
+   "d": "Deprecated alias of z.200. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.200"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-z-1150",
+   "l": "primitive",
+   "t": "number",
+   "d": "Deprecated alias of z.300. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.300"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-z-1300",
+   "l": "primitive",
+   "t": "number",
+   "d": "Deprecated alias of z.500. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.500"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-z-1400",
+   "l": "primitive",
+   "t": "number",
+   "d": "Deprecated alias of z.600. Use the semantic layer.* role instead.",
+   "m": {
+    "base": [
+     "",
+     "z.600"
+    ]
+   },
+   "s": "deprecated"
+  },
+  {
+   "v": "--atlas-p-duration-0",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 0ms (0).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-100",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 100ms (100).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-200",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 200ms (200).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-300",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 300ms (300).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-400",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 400ms (400).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-500",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 500ms (500).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-1200",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 1200ms (1200).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-duration-reduced",
+   "l": "primitive",
+   "t": "duration",
+   "d": "Duration step 0.01ms (reduced).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-2xs",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "8px glyph and indicator size.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-xs",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "12px small icon and indicator size.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-sm",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "16px icon beside text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-md",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "20px icon inside a control.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-lg",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "24px navigation icon and minimum pointer target.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "32px large icon or compact avatar.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-icon-2xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "40px extra-large icon.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-target-min",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "24px absolute minimum target size (WCAG 2.2 target size minimum).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-target-default",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "40px default comfortable target.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-target-comfortable",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "44px comfortable touch target for coarse pointers.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-avatar-sm",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "24px avatar.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-avatar-md",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "32px avatar.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-avatar-lg",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "40px avatar.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-avatar-xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "64px avatar.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-sm",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "480px narrow container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-md",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "640px container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-lg",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "768px container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1024px container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-2xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1280px container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-dimension-container-3xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1536px container.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-breakpoint-sm",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "640px breakpoint.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-breakpoint-md",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "768px breakpoint.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-breakpoint-lg",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1024px breakpoint.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-breakpoint-xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1280px breakpoint.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-breakpoint-2xl",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "1536px breakpoint.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-offset-0",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Zero offset.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-offset-neg-3",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "-3px optical nudge.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-measure-prose",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "40rem reading measure, about 68 characters at body size (replaces the invalid 68ch dimension and keeps DTCG dimension units valid).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-0",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 0px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-1",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 1px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-2",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 2px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-4",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 4px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-12",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 12px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-24",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset 24px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-neg-1",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset -1px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-neg-2",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset -2px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-neg-4",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset -4px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-neg-6",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset -6px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-offset-neg-12",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow offset -12px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-2",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 2px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-3",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 3px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-4",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 4px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-6",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 6px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-8",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 8px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-24",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 24px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-blur-48",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Shadow blur 48px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-10",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.10.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-12",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.12.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-18",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.18.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-30",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.30.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-45",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.45.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-50",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.50.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-55",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.55.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-60",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.60.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-70",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.70.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-80",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.80.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-alpha-08",
+   "l": "primitive",
+   "t": "number",
+   "d": "Shadow alpha 0.08.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink base colour.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black base colour.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-clear",
+   "l": "primitive",
+   "t": "color",
+   "d": "Transparent shadow colour for elevation 0.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink-10",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink at alpha 0.10 (uses shadow.alpha.10).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink-12",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink at alpha 0.12 (uses shadow.alpha.12).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink-18",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink at alpha 0.18 (uses shadow.alpha.18).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink-30",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink at alpha 0.30 (uses shadow.alpha.30).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-ink-08",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow ink at alpha 0.08 (uses shadow.alpha.08).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-45",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.45 (uses shadow.alpha.45).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-50",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.50 (uses shadow.alpha.50).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-55",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.55 (uses shadow.alpha.55).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-60",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.60 (uses shadow.alpha.60).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-70",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.70 (uses shadow.alpha.70).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-p-shadow-color-black-80",
+   "l": "primitive",
+   "t": "color",
+   "d": "Shadow black at alpha 0.80 (uses shadow.alpha.80).",
    "m": {
     "base": [
      "",
@@ -2084,6 +3865,18 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-focus-ring-width",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Focus ring outline width (2px); pair with focus.ring-offset and the border focus colour. Used by accordion, affix, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, data-grid, date-picker, filter-pills, footer, inline-edit, link, list, listbox, menu, navigation-rail, notification-row, number-field, range-slider, rating, segmented-control, select, show-more, split-pane, stepper, table, tabs, tag-input, time-picker, toc, tour, transfer-list and tree-view.",
+   "m": {
+    "base": [
+     "",
+     "border.width.medium"
+    ]
+   }
+  },
+  {
    "v": "--atlas-layout-sticky-offset",
    "l": "semantic",
    "t": "dimension",
@@ -2091,7 +3884,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     ""
+     "space.0"
     ]
    }
   },
@@ -2103,11 +3896,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.25"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -2123,7 +3916,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1000"
+     "color.neutral.925"
     ]
    }
   },
@@ -2139,7 +3932,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ]
    }
   },
@@ -2151,7 +3944,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.50"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
@@ -2167,11 +3960,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
-     "color.neutral.50"
+     "color.neutral.100"
     ]
    }
   },
@@ -2195,7 +3988,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-accent-subtle",
    "l": "semantic",
    "t": "color",
-   "d": "Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet.",
+   "d": "Soft accent wash for the atlas-bg-accent-subtle utility. Experimental: utility-only; no component inherits it yet.",
    "m": {
     "theme:light": [
      "",
@@ -2206,7 +3999,7 @@ window.ATLAS_DATA = {
      "color.accent.900"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
    "v": "--atlas-color-bg-nav",
@@ -2232,11 +4025,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.50"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ]
    }
   },
@@ -2248,11 +4041,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
    }
   },
@@ -2280,11 +4073,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.25"
+     "color.neutral.50"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
    }
   },
@@ -2292,15 +4085,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-bg-scrim",
    "l": "semantic",
    "t": "color",
-   "d": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind.",
+   "d": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; aliases the scrim primitive palette.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.scrim.light"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.scrim.dark"
     ]
    }
   },
@@ -2328,11 +4121,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ]
    }
   },
@@ -2376,11 +4169,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.50"
+     "color.neutral.100"
     ],
     "theme:dark": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ]
    }
   },
@@ -2392,11 +4185,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.500"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ]
    }
   },
@@ -2408,11 +4201,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ],
     "theme:dark": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ]
    }
   },
@@ -2440,7 +4233,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
@@ -2456,7 +4249,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
@@ -2472,11 +4265,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
-     "color.neutral.300"
+     "color.neutral.250"
     ]
    }
   },
@@ -2488,11 +4281,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.neutral.300"
+     "color.neutral.250"
     ]
    }
   },
@@ -2504,11 +4297,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ]
    }
   },
@@ -2524,7 +4317,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -2552,7 +4345,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
@@ -2632,7 +4425,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
@@ -2652,7 +4445,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
    }
   },
@@ -2680,11 +4473,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.600"
+     "color.danger.600"
     ],
     "theme:dark": [
      "",
-     "color.error.200"
+     "color.danger.200"
     ]
    }
   },
@@ -2696,11 +4489,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
    }
   },
@@ -2716,7 +4509,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ]
    }
   },
@@ -2728,11 +4521,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ]
    }
   },
@@ -2744,11 +4537,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ]
    }
   },
@@ -2785,6 +4578,18 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-color-border-focus-on-nav",
+   "l": "semantic",
+   "t": "color",
+   "d": "Focus ring on the dark navigation, bottom navigation and lightbox surfaces in both themes; meets 3:1.",
+   "m": {
+    "base": [
+     "",
+     "color.brand.300"
+    ]
+   }
+  },
+  {
    "v": "--atlas-color-border-danger",
    "l": "semantic",
    "t": "color",
@@ -2792,11 +4597,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ],
     "theme:dark": [
      "",
-     "color.error.300"
+     "color.danger.300"
     ]
    }
   },
@@ -2844,7 +4649,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -2856,11 +4661,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ],
     "theme:dark": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ]
    }
   },
@@ -2924,7 +4729,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3064,11 +4869,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ],
     "theme:dark": [
      "",
-     "color.error.300"
+     "color.danger.300"
     ]
    }
   },
@@ -3080,11 +4885,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.600"
+     "color.danger.600"
     ],
     "theme:dark": [
      "",
-     "color.error.200"
+     "color.danger.200"
     ]
    }
   },
@@ -3096,11 +4901,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.700"
+     "color.danger.700"
     ],
     "theme:dark": [
      "",
-     "color.error.100"
+     "color.danger.100"
     ]
    }
   },
@@ -3116,7 +4921,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3132,7 +4937,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1000"
+     "color.neutral.925"
     ]
    }
   },
@@ -3144,11 +4949,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
    }
   },
@@ -3164,7 +4969,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ]
    }
   },
@@ -3176,7 +4981,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
@@ -3196,7 +5001,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3208,11 +5013,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ]
    }
   },
@@ -3224,7 +5029,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ],
     "theme:dark": [
      "",
@@ -3240,7 +5045,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
@@ -3256,11 +5061,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ],
     "theme:dark": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ]
    }
   },
@@ -3272,11 +5077,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.700"
+     "color.danger.700"
     ],
     "theme:dark": [
      "",
-     "color.error.300"
+     "color.danger.300"
     ]
    }
   },
@@ -3288,11 +5093,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.100"
+     "color.danger.100"
     ],
     "theme:dark": [
      "",
-     "color.error.900"
+     "color.danger.900"
     ]
    }
   },
@@ -3324,7 +5129,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3420,7 +5225,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3444,7 +5249,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-warning-border",
    "l": "semantic",
    "t": "color",
-   "d": "Warning outline for warning state borders. Beta: status border role kept for warning; no component inherits it yet.",
+   "d": "Warning outline for warning state borders.",
    "m": {
     "theme:light": [
      "",
@@ -3454,8 +5259,7 @@ window.ATLAS_DATA = {
      "",
      "color.warning.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-status-warning-text",
@@ -3513,11 +5317,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3529,11 +5333,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.100"
+     "color.danger.100"
     ],
     "theme:dark": [
      "",
-     "color.error.900"
+     "color.danger.900"
     ]
    }
   },
@@ -3545,11 +5349,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.300"
+     "color.danger.300"
     ],
     "theme:dark": [
      "",
-     "color.error.700"
+     "color.danger.700"
     ]
    }
   },
@@ -3561,11 +5365,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.700"
+     "color.danger.700"
     ],
     "theme:dark": [
      "",
-     "color.error.200"
+     "color.danger.200"
     ]
    }
   },
@@ -3577,11 +5381,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.600"
+     "color.danger.600"
     ],
     "theme:dark": [
      "",
-     "color.error.400"
+     "color.danger.400"
     ]
    }
   },
@@ -3593,11 +5397,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ],
     "theme:dark": [
      "",
-     "color.error.400"
+     "color.danger.400"
     ]
    }
   },
@@ -3613,7 +5417,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3637,7 +5441,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-status-info-border",
    "l": "semantic",
    "t": "color",
-   "d": "Info outline for informational state borders. Beta: status border role kept for info; no component inherits it yet.",
+   "d": "Info outline for informational state borders.",
    "m": {
     "theme:light": [
      "",
@@ -3647,8 +5451,7 @@ window.ATLAS_DATA = {
      "",
      "color.info.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-status-info-text",
@@ -3710,7 +5513,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.1050"
+     "color.neutral.950"
     ]
    }
   },
@@ -3718,15 +5521,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-1",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 1 of 11 (start here); use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 1 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.1"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.1"
     ]
    }
   },
@@ -3734,15 +5537,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-2",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 2 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 2 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.2"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.2"
     ]
    }
   },
@@ -3750,15 +5553,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-3",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 3 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 3 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.3"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.3"
     ]
    }
   },
@@ -3766,15 +5569,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-4",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 4 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 4 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.4"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.4"
     ]
    }
   },
@@ -3782,15 +5585,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-5",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 5 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 5 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.5"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.5"
     ]
    }
   },
@@ -3798,15 +5601,15 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-6",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 6 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Categorical chart series 6 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.6"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.6"
     ]
    }
   },
@@ -3814,87 +5617,92 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-dataviz-7",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 7 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 1. Use direct labels, markers or patterns instead of more colours.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.1"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.1"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
    "v": "--atlas-color-dataviz-8",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 8 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 2. Use direct labels, markers or patterns instead of more colours.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.2"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.2"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
    "v": "--atlas-color-dataviz-9",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 9 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 3. Use direct labels, markers or patterns instead of more colours.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.3"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.3"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
    "v": "--atlas-color-dataviz-10",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 10 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 4. Use direct labels, markers or patterns instead of more colours.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.4"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.4"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
    "v": "--atlas-color-dataviz-11",
    "l": "semantic",
    "t": "color",
-   "d": "Categorical chart series 11 of 11; use series in order and pair each with a label or pattern, never colour alone.",
+   "d": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 5. Use direct labels, markers or patterns instead of more colours.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.dataviz.light.5"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.dataviz.dark.5"
     ]
-   }
+   },
+   "s": "deprecated"
   },
   {
    "v": "--atlas-color-dataviz-seq-1",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -3904,14 +5712,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.900"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-2",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -3921,14 +5728,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.800"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-3",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -3938,14 +5744,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-4",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -3955,14 +5760,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.600"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-5",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 5 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 5 of 7, low to high magnitude.",
    "m": {
     "theme:light": [
      "",
@@ -3972,14 +5776,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.500"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-6",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 6 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 6 of 7, low to high magnitude.",
    "m": {
     "theme:light": [
      "",
@@ -3989,14 +5792,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.400"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-seq-7",
    "l": "semantic",
    "t": "color",
-   "d": "Sequential chart scale step 7 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Sequential chart scale step 7 of 7, low to high magnitude.",
    "m": {
     "theme:light": [
      "",
@@ -4006,82 +5808,77 @@ window.ATLAS_DATA = {
      "",
      "color.info.200"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-1",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 1 of 7, strong negative (red). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 1 of 7, strong negative (red).",
    "m": {
     "theme:light": [
      "",
-     "color.error.700"
+     "color.danger.700"
     ],
     "theme:dark": [
      "",
-     "color.error.300"
+     "color.danger.300"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-2",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ],
     "theme:dark": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-3",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
-     "color.error.200"
+     "color.danger.200"
     ],
     "theme:dark": [
      "",
-     "color.error.800"
+     "color.danger.800"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-4",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 4 of 7, neutral midpoint. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 4 of 7, neutral midpoint.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-5",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -4091,14 +5888,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.800"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-6",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value).",
    "m": {
     "theme:light": [
      "",
@@ -4108,14 +5904,13 @@ window.ATLAS_DATA = {
      "",
      "color.info.500"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-div-7",
    "l": "semantic",
    "t": "color",
-   "d": "Diverging chart scale step 7 of 7, strong positive (blue). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet.",
+   "d": "Diverging chart scale step 7 of 7, strong positive (blue).",
    "m": {
     "theme:light": [
      "",
@@ -4125,65 +5920,61 @@ window.ATLAS_DATA = {
      "",
      "color.info.300"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-grid",
    "l": "semantic",
    "t": "color",
-   "d": "Chart gridline colour, decorative only. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
+   "d": "Chart gridline colour, decorative only.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-axis",
    "l": "semantic",
    "t": "color",
-   "d": "Chart axis lines and ticks, 3:1 on surfaces. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
+   "d": "Chart axis lines and ticks, 3:1 on surfaces.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-neutral",
    "l": "semantic",
    "t": "color",
-   "d": "De-emphasised, no-data or other chart series, 3:1. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
+   "d": "De-emphasised, no-data or other chart series, 3:1.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.500"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
-     "color.neutral.500"
+     "color.neutral.400"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-positive",
    "l": "semantic",
    "t": "color",
-   "d": "Chart gain colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
+   "d": "Chart gain colour; always pair with an arrow or sign, never colour alone.",
    "m": {
     "theme:light": [
      "",
@@ -4193,25 +5984,23 @@ window.ATLAS_DATA = {
      "",
      "color.success.400"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-dataviz-negative",
    "l": "semantic",
    "t": "color",
-   "d": "Chart loss colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet.",
+   "d": "Chart loss colour; always pair with an arrow or sign, never colour alone.",
    "m": {
     "theme:light": [
      "",
-     "color.error.500"
+     "color.danger.500"
     ],
     "theme:dark": [
      "",
-     "color.error.400"
+     "color.danger.400"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-icon-primary",
@@ -4221,7 +6010,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.950"
+     "color.neutral.900"
     ],
     "theme:dark": [
      "",
@@ -4237,11 +6026,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.600"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.neutral.300"
+     "color.neutral.250"
     ]
    }
   },
@@ -4249,24 +6038,23 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-code-inline-bg",
    "l": "semantic",
    "t": "color",
-   "d": "Inline code chip background. Beta: code palette kept for highlighted code; no component inherits it yet.",
+   "d": "Inline code chip background.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.150"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.700"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-line-highlight",
    "l": "semantic",
    "t": "color",
-   "d": "Highlighted line background inside a code block. Beta: code palette kept for highlighted code; no component renders it yet.",
+   "d": "Highlighted line background inside a code block.",
    "m": {
     "theme:light": [
      "",
@@ -4274,197 +6062,241 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.900"
+     "color.neutral.800"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-comment",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.700"
+     "color.syntax.light.comment"
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.syntax.dark.comment"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-punctuation",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     "color.neutral.800"
+     "color.syntax.light.punctuation"
     ],
     "theme:dark": [
      "",
-     "color.neutral.300"
+     "color.syntax.dark.punctuation"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-keyword",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.keyword"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.keyword"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-string",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.string"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.string"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-number",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.number"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.number"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-function",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.function"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.function"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-type",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.type"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.type"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-variable",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.variable"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.variable"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-code-constant",
    "l": "semantic",
    "t": "color",
-   "d": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet.",
+   "d": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "color.syntax.light.constant"
     ],
     "theme:dark": [
      "",
-     ""
+     "color.syntax.dark.constant"
     ]
-   },
-   "s": "beta"
+   }
+  },
+  {
+   "v": "--atlas-color-brand-role-base",
+   "l": "semantic",
+   "t": "color",
+   "d": "Base brand colour role (brand.500), stable and consumed by brand surfaces and charts.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.brand.500"
+    ],
+    "theme:dark": [
+     "",
+     "color.brand.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-brand-role-strong",
+   "l": "semantic",
+   "t": "color",
+   "d": "Strong brand action shade role (brand.600), stable.",
+   "m": {
+    "theme:light": [
+     "",
+     "color.brand.600"
+    ],
+    "theme:dark": [
+     "",
+     "color.brand.300"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-graphic-black",
+   "l": "semantic",
+   "t": "color",
+   "d": "Pure black for CSS mask luminance, gradient stops and dark edges over colour.",
+   "m": {
+    "base": [
+     "",
+     "color.black"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-color-graphic-white",
+   "l": "semantic",
+   "t": "color",
+   "d": "Pure white for gradients, mask highlights and knob borders over colour.",
+   "m": {
+    "base": [
+     "",
+     "color.white"
+    ]
+   }
   },
   {
    "v": "--atlas-elevation-0",
    "l": "semantic",
    "t": "shadow",
-   "d": "No shadow: use on flat surfaces and via the atlas-elevation-0 utility. Beta: utility-only; no component inherits it yet.",
+   "d": "No shadow: use on flat surfaces and via the atlas-elevation-0 utility.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.clear"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.clear"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-elevation-1",
    "l": "semantic",
    "t": "shadow",
-   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet. Used by tabs.",
+   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Used by tabs.",
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.ink-08"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.black-50"
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-elevation-2",
@@ -4474,11 +6306,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.ink-10"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.black-55"
     ]
    }
   },
@@ -4490,11 +6322,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.ink-12"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.black-60"
     ]
    }
   },
@@ -4506,11 +6338,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.ink-18"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.black-70"
     ]
    }
   },
@@ -4522,11 +6354,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     ""
+     "shadow.color.ink-30"
     ],
     "theme:dark": [
      "",
-     ""
+     "shadow.color.black-80"
     ]
    }
   },
@@ -4634,19 +6466,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of small controls such as compact buttons and fields.",
+   "d": "Alias of size.control-sm; density scales through that single source of truth.",
    "m": {
-    "density:comfortable": [
+    "base": [
      "",
-     "space.8"
-    ],
-    "density:compact": [
-     "",
-     "space.6"
-    ],
-    "density:spacious": [
-     "",
-     "space.10"
+     "size.control-sm"
     ]
    }
   },
@@ -4674,19 +6498,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "Default block size of buttons, fields and other controls.",
+   "d": "Alias of size.control-md; density scales through that single source of truth.",
    "m": {
-    "density:comfortable": [
+    "base": [
      "",
-     "space.10"
-    ],
-    "density:compact": [
-     "",
-     "space.8"
-    ],
-    "density:spacious": [
-     "",
-     "space.12"
+     "size.control-md"
     ]
    }
   },
@@ -4714,19 +6530,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of large controls and touch-first fields.",
+   "d": "Alias of size.control-lg; density scales through that single source of truth.",
    "m": {
-    "density:comfortable": [
+    "base": [
      "",
-     "space.12"
-    ],
-    "density:compact": [
-     "",
-     "space.10"
-    ],
-    "density:spacious": [
-     "",
-     "space.14"
+     "size.control-lg"
     ]
    }
   },
@@ -4743,18 +6551,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-density-space-0-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "0.125rem spacing step scaled by density: Hairline gaps and field inner offsets.",
-   "m": {
-    "base": [
-     "",
-     "space.0-5"
-    ]
-   }
-  },
-  {
    "v": "--atlas-density-space-1",
    "l": "semantic",
    "t": "dimension",
@@ -4767,18 +6563,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-density-space-1-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding.",
-   "m": {
-    "base": [
-     "",
-     "space.1-5"
-    ]
-   }
-  },
-  {
    "v": "--atlas-density-space-2",
    "l": "semantic",
    "t": "dimension",
@@ -4787,18 +6571,6 @@ window.ATLAS_DATA = {
     "base": [
      "",
      "space.2"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-density-space-2-5",
-   "l": "semantic",
-   "t": "dimension",
-   "d": "0.625rem spacing step scaled by density: Compact badges and menu item padding.",
-   "m": {
-    "base": [
-     "",
-     "space.2-5"
     ]
    }
   },
@@ -4854,14 +6626,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-7",
    "l": "semantic",
    "t": "dimension",
-   "d": "1.75rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
+   "d": "1.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.7"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
    "v": "--atlas-density-space-8",
@@ -4891,14 +6663,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-11",
    "l": "semantic",
    "t": "dimension",
-   "d": "2.75rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
+   "d": "2.75rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.11"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
    "v": "--atlas-density-space-12",
@@ -4916,14 +6688,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-14",
    "l": "semantic",
    "t": "dimension",
-   "d": "3.5rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
+   "d": "3.5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.14"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
    "v": "--atlas-density-space-16",
@@ -4941,14 +6713,14 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-20",
    "l": "semantic",
    "t": "dimension",
-   "d": "5rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
+   "d": "5rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.20"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
   },
   {
    "v": "--atlas-density-space-24",
@@ -4966,14 +6738,50 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-space-32",
    "l": "semantic",
    "t": "dimension",
-   "d": "8rem spacing step scaled by density: Large spacing step. Beta: scale step kept for density spacing; no component uses it yet.",
+   "d": "8rem spacing step scaled by density: Large spacing step. Experimental: scale step kept for density spacing; no component uses it yet.",
    "m": {
     "base": [
      "",
      "space.32"
     ]
    },
-   "s": "beta"
+   "s": "experimental"
+  },
+  {
+   "v": "--atlas-density-space-0-5",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "0.125rem spacing step scaled by density: Hairline gaps and field inner offsets.",
+   "m": {
+    "base": [
+     "",
+     "space.0-5"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-density-space-1-5",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding.",
+   "m": {
+    "base": [
+     "",
+     "space.1-5"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-density-space-2-5",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "0.625rem spacing step scaled by density: Compact badges and menu item padding.",
+   "m": {
+    "base": [
+     "",
+     "space.2-5"
+    ]
+   }
   },
   {
    "v": "--atlas-motion-duration-0",
@@ -4983,11 +6791,11 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.0"
     ],
     "motion:reduced": [
      "0.01ms",
-     ""
+     "duration.reduced"
     ]
    }
   },
@@ -4999,11 +6807,11 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.100"
     ],
     "motion:reduced": [
      "0.01ms",
-     ""
+     "duration.reduced"
     ]
    }
   },
@@ -5015,11 +6823,11 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.200"
     ],
     "motion:reduced": [
      "0.01ms",
-     ""
+     "duration.reduced"
     ]
    }
   },
@@ -5031,11 +6839,27 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.300"
     ],
     "motion:reduced": [
      "0.01ms",
-     ""
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-400",
+   "l": "semantic",
+   "t": "duration",
+   "d": "400ms: gentle slow transition for larger surfaces.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.400"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
     ]
    }
   },
@@ -5047,11 +6871,11 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.500"
     ],
     "motion:reduced": [
      "0.01ms",
-     ""
+     "duration.reduced"
     ]
    }
   },
@@ -5063,11 +6887,151 @@ window.ATLAS_DATA = {
    "m": {
     "motion:full": [
      "",
-     ""
+     "duration.1200"
     ],
     "motion:reduced": [
-     "1200ms",
-     ""
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-instant",
+   "l": "semantic",
+   "t": "duration",
+   "d": "Instant (0ms) state change.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.0"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-fast",
+   "l": "semantic",
+   "t": "duration",
+   "d": "Fast (100ms) hover, focus and colour transitions on controls.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.100"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-base",
+   "l": "semantic",
+   "t": "duration",
+   "d": "Base (200ms) open, close and progress transitions.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.200"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-slow",
+   "l": "semantic",
+   "t": "duration",
+   "d": "Slow (400ms) gentle transition for larger surfaces.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.400"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-duration-ambient",
+   "l": "semantic",
+   "t": "duration",
+   "d": "Ambient (1200ms) looping or ambient motion.",
+   "m": {
+    "motion:full": [
+     "",
+     "duration.1200"
+    ],
+    "motion:reduced": [
+     "0.01ms",
+     "duration.reduced"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-standard",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Standard curve for state changes and moving surfaces.",
+   "m": {
+    "base": [
+     "",
+     "easing.standard"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-decelerate",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Decelerating curve for entering menus, dialogs and reveals.",
+   "m": {
+    "base": [
+     "",
+     "easing.decelerate"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-accelerate",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Accelerating curve for exits and dismissing surfaces.",
+   "m": {
+    "base": [
+     "",
+     "easing.accelerate"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-emphasized",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Emphasised curve for large expressive movements.",
+   "m": {
+    "base": [
+     "",
+     "easing.emphasized"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-motion-easing-linear",
+   "l": "semantic",
+   "t": "cubicBezier",
+   "d": "Linear curve for spinners, progress and looping loading only.",
+   "m": {
+    "base": [
+     "",
+     "easing.linear"
     ]
    }
   },
@@ -6551,11 +8515,71 @@ window.ATLAS_DATA = {
    "v": "--atlas-radius-pill",
    "l": "semantic",
    "t": "dimension",
-   "d": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (999px).",
+   "d": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (9999px).",
    "m": {
     "base": [
      "",
      "radius.full"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-tiny",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "2px tight radius role for bars, chips and tiny toggles.",
+   "m": {
+    "base": [
+     "",
+     "radius.2xs"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-small",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "4px small radius role for checkboxes and small indicators.",
+   "m": {
+    "base": [
+     "",
+     "radius.xs"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-inner",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "6px radius role inside a control, tags and tooltips.",
+   "m": {
+    "base": [
+     "",
+     "radius.sm"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-large",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "24px large radius role for big sheets and feature surfaces.",
+   "m": {
+    "base": [
+     "",
+     "radius.2xl"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-zero",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "No rounding role for edges that meet another part.",
+   "m": {
+    "base": [
+     "",
+     "radius.none"
     ]
    }
   },
@@ -6604,6 +8628,30 @@ window.ATLAS_DATA = {
     "base": [
      "",
      "border.width.medium"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-none",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Zero border width role: explicitly removes a border or outline.",
+   "m": {
+    "base": [
+     "",
+     "border.width.none"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-heavy",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "3px heavy border role for emphasis bars, selections and strong dividers.",
+   "m": {
+    "base": [
+     "",
+     "border.width.thick"
     ]
    }
   },
@@ -6671,11 +8719,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Icon size role for a 16px icon beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
+   "d": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
    "m": {
     "base": [
      "",
-     "size.16"
+     "dimension.icon.sm"
     ]
    }
   },
@@ -6683,11 +8731,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "Icon size role for a 20px icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
+   "d": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
    "m": {
     "base": [
      "",
-     "size.20"
+     "dimension.icon.md"
     ]
    }
   },
@@ -6695,11 +8743,11 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-icon-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "Icon size role for a 24px navigation icon and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
-     "size.24"
+     "dimension.icon.lg"
     ]
    }
   },
@@ -6711,7 +8759,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.24"
+     "dimension.avatar.sm"
     ]
    }
   },
@@ -6723,7 +8771,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.32"
+     "dimension.avatar.md"
     ]
    }
   },
@@ -6735,7 +8783,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.40"
+     "dimension.avatar.lg"
     ]
    }
   },
@@ -6747,7 +8795,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "space.16"
+     "dimension.avatar.xl"
     ]
    }
   },
@@ -6755,11 +8803,71 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-tap-target",
    "l": "semantic",
    "t": "dimension",
-   "d": "Minimum comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "d": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
    "m": {
     "base": [
      "",
-     "size.44"
+     "dimension.target.comfortable"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-2xs",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "8px glyph and indicator size role. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view.",
+   "m": {
+    "base": [
+     "",
+     "dimension.icon.2xs"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-xs",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input.",
+   "m": {
+    "base": [
+     "",
+     "dimension.icon.xs"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-xl",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag.",
+   "m": {
+    "base": [
+     "",
+     "dimension.icon.xl"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-2xl",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton.",
+   "m": {
+    "base": [
+     "",
+     "dimension.icon.2xl"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-target-min",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "24px absolute minimum target size role (WCAG 2.2).",
+   "m": {
+    "base": [
+     "",
+     "dimension.target.min"
     ]
    }
   },
@@ -6867,7 +8975,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.640"
+     "dimension.container.md"
     ]
    }
   },
@@ -6879,7 +8987,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.768"
+     "dimension.container.lg"
     ]
    }
   },
@@ -6891,7 +8999,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.1024"
+     "dimension.container.xl"
     ]
    }
   },
@@ -6903,7 +9011,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.1280"
+     "dimension.container.2xl"
     ]
    }
   },
@@ -6915,7 +9023,7 @@ window.ATLAS_DATA = {
    "m": {
     "base": [
      "",
-     "size.1536"
+     "dimension.container.3xl"
     ]
    }
   },
@@ -6923,11 +9031,191 @@ window.ATLAS_DATA = {
    "v": "--atlas-container-prose",
    "l": "semantic",
    "t": "dimension",
-   "d": "Prose reading measure role (68ch).",
+   "d": "Prose reading measure role (40rem, about 68 characters at body size).",
    "m": {
     "base": [
      "",
-     "size.68ch"
+     "measure.prose"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-xs",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Extra-narrow container width role (480px).",
+   "m": {
+    "base": [
+     "",
+     "dimension.container.sm"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-base",
+   "l": "semantic",
+   "t": "number",
+   "d": "Base content layer.",
+   "m": {
+    "base": [
+     "",
+     "z.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-sticky",
+   "l": "semantic",
+   "t": "number",
+   "d": "Sticky headers and toolbars.",
+   "m": {
+    "base": [
+     "",
+     "z.100"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-dropdown",
+   "l": "semantic",
+   "t": "number",
+   "d": "Dropdowns, select lists and menus.",
+   "m": {
+    "base": [
+     "",
+     "z.200"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-popover",
+   "l": "semantic",
+   "t": "number",
+   "d": "Popovers, comboboxes and hover cards.",
+   "m": {
+    "base": [
+     "",
+     "z.300"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-overlay",
+   "l": "semantic",
+   "t": "number",
+   "d": "Scrim and backdrop layer behind modals.",
+   "m": {
+    "base": [
+     "",
+     "z.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-modal",
+   "l": "semantic",
+   "t": "number",
+   "d": "Dialogs, drawers and sheets.",
+   "m": {
+    "base": [
+     "",
+     "z.500"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-toast",
+   "l": "semantic",
+   "t": "number",
+   "d": "Toasts and floating notifications.",
+   "m": {
+    "base": [
+     "",
+     "z.600"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-layer-tooltip",
+   "l": "semantic",
+   "t": "number",
+   "d": "Tooltips and toggles above everything.",
+   "m": {
+    "base": [
+     "",
+     "z.700"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-state-hover",
+   "l": "semantic",
+   "t": "number",
+   "d": "Hover state strength (0.08), used as color-mix percentage.",
+   "m": {
+    "base": [
+     "",
+     "opacity.hover"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-state-pressed",
+   "l": "semantic",
+   "t": "number",
+   "d": "Pressed state strength (0.14).",
+   "m": {
+    "base": [
+     "",
+     "opacity.pressed"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-state-focus",
+   "l": "semantic",
+   "t": "number",
+   "d": "Focus state strength (0.16).",
+   "m": {
+    "base": [
+     "",
+     "opacity.focus"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-state-disabled",
+   "l": "semantic",
+   "t": "number",
+   "d": "Disabled control and text opacity.",
+   "m": {
+    "base": [
+     "",
+     "opacity.disabled"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-state-overlay",
+   "l": "semantic",
+   "t": "number",
+   "d": "Overlay and scrim opacity.",
+   "m": {
+    "base": [
+     "",
+     "opacity.overlay"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-offset-optical",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "-3px optical nudge for aligning glyphs and icons.",
+   "m": {
+    "base": [
+     "",
+     "offset.neg-3"
     ]
    }
   },
@@ -7057,11 +9345,15 @@ window.ATLAS_DATA = {
   "black": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
   "brand": "Primary colour palette of the default brand: the action colour, primary buttons, links and focus. Steps 50 to 950, base 700.",
   "accent": "Secondary colour palette of the default brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
-  "neutral": "Neutral. Grey for text, surfaces and borders. Steps 25 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces.",
-  "error": "Error palette: destructive actions, invalid fields and danger status, from 100 light washes to 900 dark washes.",
+  "neutral": "Neutral. Grey for text, surfaces and borders. Steps 50 to 950 for the darkest dark-theme surfaces.",
+  "error": "Deprecated alias of color.danger (1.61.0: one word per concept, danger everywhere). Use color.danger.*.",
   "success": "Success palette: positive alerts, badges and icons, from 100 light washes to 900 dark washes.",
   "warning": "Warning palette: caution alerts, highlights and pending state, from 100 light washes to 900 dark washes.",
-  "info": "Info palette: informational alerts, badges and icons, from 100 light washes to 900 dark washes."
+  "info": "Info palette: informational alerts, badges and icons, from 100 light washes to 900 dark washes.",
+  "danger": "Error palette: destructive actions, invalid fields and danger status, from 100 light washes to 900 dark washes.",
+  "dataviz": "Data visualisation roles; categorical series capped at 6 with pairwise CVD separation (OKLab distance >= 0.08 across normal, protan and deutan in light and dark) and 3:1 against surfaces. Beyond 6 series use direct labels, markers or patterns.",
+  "syntax": "Syntax highlighting palette for code blocks, light and dark values as separate primitive palettes; semantic code roles alias them.",
+  "scrim": "Scrim and overlay colours behind dialogs, drawers and sheets."
  },
  "groups": [
   [
@@ -7844,7 +10136,7 @@ window.ATLAS_DATA = {
     {
      "id": "space",
      "title": "Spacing",
-     "lead": "A 4px grid: `--atlas-space-1` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number."
+     "lead": "A 4px grid: `--atlas-density-space-1` is 4px; half steps use `-5`. In markup, `data-gap` and `data-pad` take the step number."
     },
     {
      "id": "density",
@@ -7863,15 +10155,15 @@ window.ATLAS_DATA = {
      "examples": [
       {
        "title": "Border widths",
-       "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-thin) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-md)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">thin · <code>--atlas-border-width-thin</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-md)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">medium · <code>--atlas-border-width-medium</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-thick) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-md)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">thick · <code>--atlas-border-width-thick</code></span></div>\n</div>"
+       "html": "<div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-default) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">thin · <code>--atlas-border-default</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">medium · <code>--atlas-border-emphasis</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-heavy) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">thick · <code>--atlas-border-heavy</code></span></div>\n</div>"
       },
       {
        "title": "Border colours by role",
-       "html": "<div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-subtle</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-default</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-strong</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-input</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-brand</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-danger); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-danger</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-focus</code></span></div>\n</div>"
+       "html": "<div class=\"atlas-grid\" data-cols=\"4\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-subtle</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-default</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-strong); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-strong</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-input); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-input</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-brand); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-brand</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-danger); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-danger</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div class=\"atlas-box\" data-pad=\"4\" style=\"border: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\"></div><span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-color-border-focus</code></span></div>\n</div>"
       },
       {
        "title": "Focus ring: click the sentence, then press Tab",
-       "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\">Click this sentence, then press Tab to move through the controls. Every one shows the same 2px ring with a 2px gap. The ring appears for keyboard focus, not for mouse clicks.</p>\n<div class=\"atlas-cluster\" data-gap=\"4\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Primary</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Secondary</button>\n  <a class=\"atlas-link\" href=\"#fx-focus\">A link</a>\n  <label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\"><span class=\"atlas-checkbox__label\">A checkbox</span></label>\n  <input class=\"atlas-text-field\" aria-label=\"A text field\" placeholder=\"A text field\">\n</div>\n<div class=\"atlas-stack\" data-gap=\"2\" data-align=\"start\" style=\"padding: var(--atlas-space-2)\">\n  <div class=\"atlas-box\" data-pad=\"4\" style=\"outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface)\">What the ring looks like</div>\n  <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-border-width-medium</code>, <code>--atlas-focus-ring-offset</code>, <code>--atlas-color-border-focus</code></span>\n</div>"
+       "html": "<p class=\"atlas-type-body-sm atlas-color-secondary\">Click this sentence, then press Tab to move through the controls. Every one shows the same 2px ring with a 2px gap. The ring appears for keyboard focus, not for mouse clicks.</p>\n<div class=\"atlas-cluster\" data-gap=\"4\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Primary</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Secondary</button>\n  <a class=\"atlas-link\" href=\"#fx-focus\">A link</a>\n  <label class=\"atlas-checkbox\"><input class=\"atlas-checkbox__input\" type=\"checkbox\"><span class=\"atlas-checkbox__label\">A checkbox</span></label>\n  <input class=\"atlas-text-field\" aria-label=\"A text field\" placeholder=\"A text field\">\n</div>\n<div class=\"atlas-stack\" data-gap=\"2\" data-align=\"start\" style=\"padding: var(--atlas-density-space-2)\">\n  <div class=\"atlas-box\" data-pad=\"4\" style=\"outline: var(--atlas-border-emphasis) solid var(--atlas-color-border-focus); outline-offset: var(--atlas-focus-ring-offset); border-radius: var(--atlas-radius-control); background: var(--atlas-color-bg-surface)\">What the ring looks like</div>\n  <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-border-emphasis</code>, <code>--atlas-focus-ring-offset</code>, <code>--atlas-color-border-focus</code></span>\n</div>"
       }
      ]
     },
@@ -7883,15 +10175,15 @@ window.ATLAS_DATA = {
     {
      "id": "layers",
      "title": "Layers",
-     "lead": "One stacking token per level (`--atlas-z-10` to `--atlas-z-1400`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.",
+     "lead": "One stacking token per level (`--atlas-layer-base` to `--atlas-layer-toast`), never raw z-index. Popovers sit above dialogs so a menu inside a dialog shows.",
      "examples": [
       {
        "title": "Stacking order, lowest to highest",
-       "html": "<div style=\"position: relative; min-block-size: 17rem; isolation: isolate\">\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 0rem; inset-inline-start: 0; inline-size: min(21rem, 100%); z-index: var(--atlas-z-10); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Content that overlaps</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-10</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 2.25rem; inset-inline-start: min(2rem, 8%); inline-size: min(21rem, calc(100% - min(2rem, 8%))); z-index: var(--atlas-z-1000); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Open select and menu lists</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-1000</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 4.5rem; inset-inline-start: min(4rem, 16%); inline-size: min(21rem, calc(100% - min(4rem, 16%))); z-index: var(--atlas-z-1100); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Sticky header and toolbars</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-1100</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 6.75rem; inset-inline-start: min(6rem, 24%); inline-size: min(21rem, calc(100% - min(6rem, 24%))); z-index: var(--atlas-z-1150); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Skip link</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-1150</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 9rem; inset-inline-start: min(8rem, 32%); inline-size: min(21rem, calc(100% - min(8rem, 32%))); z-index: var(--atlas-z-1300); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Dialog, drawer and bottom sheet</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-1300</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 11.25rem; inset-inline-start: min(10rem, 40%); inline-size: min(21rem, calc(100% - min(10rem, 40%))); z-index: var(--atlas-z-1400); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Popover and menu</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-z-1400</code></span></div>\n</div>"
+       "html": "<div style=\"position: relative; min-block-size: 17rem; isolation: isolate\">\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 0rem; inset-inline-start: 0; inline-size: min(21rem, 100%); z-index: var(--atlas-layer-base); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Content that overlaps</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-base</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 2.25rem; inset-inline-start: min(2rem, 8%); inline-size: min(21rem, calc(100% - min(2rem, 8%))); z-index: var(--atlas-layer-sticky); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Open select and menu lists</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-sticky</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 4.5rem; inset-inline-start: min(4rem, 16%); inline-size: min(21rem, calc(100% - min(4rem, 16%))); z-index: var(--atlas-layer-dropdown); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Sticky header and toolbars</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-dropdown</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 6.75rem; inset-inline-start: min(6rem, 24%); inline-size: min(21rem, calc(100% - min(6rem, 24%))); z-index: var(--atlas-layer-popover); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Skip link</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-popover</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 9rem; inset-inline-start: min(8rem, 32%); inline-size: min(21rem, calc(100% - min(8rem, 32%))); z-index: var(--atlas-layer-modal); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Dialog, drawer and bottom sheet</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-modal</code></span></div>\n  <div class=\"atlas-box\" data-pad=\"2\" style=\"position: absolute; inset-block-start: 11.25rem; inset-inline-start: min(10rem, 40%); inline-size: min(21rem, calc(100% - min(10rem, 40%))); z-index: var(--atlas-layer-toast); background: var(--atlas-color-bg-surface-raised); border: var(--atlas-border-default) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-control); box-shadow: var(--atlas-elevation-2)\"><span class=\"atlas-type-label\">Popover and menu</span> <span class=\"atlas-type-caption atlas-color-secondary\"><code>--atlas-layer-toast</code></span></div>\n</div>"
       },
       {
        "title": "Why popovers sit above dialogs: open the menu inside the dialog",
-       "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"fx-dlg\">Open dialog</button>\n<dialog id=\"fx-dlg\" class=\"atlas-dialog\" aria-labelledby=\"fx-dlg-title\">\n  <div class=\"atlas-dialog__header\">\n    <h2 id=\"fx-dlg-title\" class=\"atlas-dialog__title\">Invoice INV-2041</h2>\n    <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" command=\"close\" commandfor=\"fx-dlg\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-dialog__body\">\n    <p>The menu opens above the dialog because <code>--atlas-z-1400</code> is higher than <code>--atlas-z-1300</code>.</p>\n    <button type=\"button\" id=\"fx-mnu-t\" class=\"atlas-button\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"fx-mnu\" popovertarget=\"fx-mnu\">More actions</button>\n    <div id=\"fx-mnu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"fx-mnu-t\">\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Download PDF</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Send reminder</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-variant=\"danger\">Void invoice</button>\n    </div>\n  </div>\n</dialog>"
+       "html": "<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"fx-dlg\">Open dialog</button>\n<dialog id=\"fx-dlg\" class=\"atlas-dialog\" aria-labelledby=\"fx-dlg-title\">\n  <div class=\"atlas-dialog__header\">\n    <h2 id=\"fx-dlg-title\" class=\"atlas-dialog__title\">Invoice INV-2041</h2>\n    <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" command=\"close\" commandfor=\"fx-dlg\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-dialog__body\">\n    <p>The menu opens above the dialog because <code>--atlas-layer-toast</code> is higher than <code>--atlas-layer-modal</code>.</p>\n    <button type=\"button\" id=\"fx-mnu-t\" class=\"atlas-button\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"fx-mnu\" popovertarget=\"fx-mnu\">More actions</button>\n    <div id=\"fx-mnu\" class=\"atlas-menu\" role=\"menu\" popover=\"auto\" aria-labelledby=\"fx-mnu-t\">\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Download PDF</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\">Send reminder</button>\n      <button type=\"button\" class=\"atlas-menu__item\" role=\"menuitem\" data-variant=\"danger\">Void invoice</button>\n    </div>\n  </div>\n</dialog>"
       }
      ]
     },
@@ -7902,11 +10194,11 @@ window.ATLAS_DATA = {
      "examples": [
       {
        "title": "Durations: press Play",
-       "html": "<div class=\"atlas-stack\" data-gap=\"3\" data-fx-motion>\n<div><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-fx-play aria-pressed=\"false\">Play</button></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Instant · <code>--atlas-motion-duration-0</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-0) var(--atlas-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Quick · <code>--atlas-motion-duration-100</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-100) var(--atlas-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Normal · <code>--atlas-motion-duration-200</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-200) var(--atlas-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Gentle · <code>--atlas-motion-duration-300</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Expressive · <code>--atlas-motion-duration-500</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-500) var(--atlas-easing-standard)\"></span></div></div>\n</div>\n<script>\n  document.querySelectorAll(\"[data-fx-play]:not([data-fx-bound])\").forEach((b) => b.setAttribute(\"data-fx-bound\", \"\") || b.addEventListener(\"click\", () => {\n    const box = b.closest(\"[data-fx-motion]\"), on = b.getAttribute(\"aria-pressed\") !== \"true\";\n    b.setAttribute(\"aria-pressed\", String(on));\n    box.querySelectorAll(\"[data-fx-track]\").forEach((t) => {\n      const d = t.querySelector(\"[data-fx-dot]\"), far = t.clientWidth - d.offsetWidth;\n      d.style.translate = on ? far + \"px 0\" : \"0 0\";\n    });\n  }));\n</script>"
+       "html": "<div class=\"atlas-stack\" data-gap=\"3\" data-fx-motion>\n<div><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-fx-play aria-pressed=\"false\">Play</button></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Instant · <code>--atlas-motion-duration-0</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-0) var(--atlas-motion-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Quick · <code>--atlas-motion-duration-100</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-100) var(--atlas-motion-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Normal · <code>--atlas-motion-duration-200</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-200) var(--atlas-motion-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Gentle · <code>--atlas-motion-duration-300</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-motion-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Expressive · <code>--atlas-motion-duration-500</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-500) var(--atlas-motion-easing-standard)\"></span></div></div>\n</div>\n<script>\n  document.querySelectorAll(\"[data-fx-play]:not([data-fx-bound])\").forEach((b) => b.setAttribute(\"data-fx-bound\", \"\") || b.addEventListener(\"click\", () => {\n    const box = b.closest(\"[data-fx-motion]\"), on = b.getAttribute(\"aria-pressed\") !== \"true\";\n    b.setAttribute(\"aria-pressed\", String(on));\n    box.querySelectorAll(\"[data-fx-track]\").forEach((t) => {\n      const d = t.querySelector(\"[data-fx-dot]\"), far = t.clientWidth - d.offsetWidth;\n      d.style.translate = on ? far + \"px 0\" : \"0 0\";\n    });\n  }));\n</script>"
       },
       {
        "title": "Easing: the same duration, different curves",
-       "html": "<div class=\"atlas-stack\" data-gap=\"3\" data-fx-motion>\n<div><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-fx-play aria-pressed=\"false\">Play</button></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Enter: arrives fast, settles · <code>--atlas-easing-decelerate</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-easing-decelerate)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Move: on-screen changes · <code>--atlas-easing-standard</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Linear: progress only · <code>--atlas-easing-linear</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-space-6); block-size: var(--atlas-space-6); border-radius: var(--atlas-radius-full); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-easing-linear)\"></span></div></div>\n</div>\n<script>\n  document.querySelectorAll(\"[data-fx-play]:not([data-fx-bound])\").forEach((b) => b.setAttribute(\"data-fx-bound\", \"\") || b.addEventListener(\"click\", () => {\n    const box = b.closest(\"[data-fx-motion]\"), on = b.getAttribute(\"aria-pressed\") !== \"true\";\n    b.setAttribute(\"aria-pressed\", String(on));\n    box.querySelectorAll(\"[data-fx-track]\").forEach((t) => {\n      const d = t.querySelector(\"[data-fx-dot]\"), far = t.clientWidth - d.offsetWidth;\n      d.style.translate = on ? far + \"px 0\" : \"0 0\";\n    });\n  }));\n</script>"
+       "html": "<div class=\"atlas-stack\" data-gap=\"3\" data-fx-motion>\n<div><button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-fx-play aria-pressed=\"false\">Play</button></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Enter: arrives fast, settles · <code>--atlas-motion-easing-decelerate</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-motion-easing-decelerate)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Move: on-screen changes · <code>--atlas-motion-easing-standard</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-motion-easing-standard)\"></span></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Linear: progress only · <code>--atlas-motion-easing-linear</code></span><div data-fx-track style=\"position: relative; block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-bg-surface-sunken)\"><span data-fx-dot style=\"position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: var(--atlas-density-space-6); block-size: var(--atlas-density-space-6); border-radius: var(--atlas-radius-pill); background: var(--atlas-color-action-primary-bg); transition: translate var(--atlas-motion-duration-300) var(--atlas-motion-easing-linear)\"></span></div></div>\n</div>\n<script>\n  document.querySelectorAll(\"[data-fx-play]:not([data-fx-bound])\").forEach((b) => b.setAttribute(\"data-fx-bound\", \"\") || b.addEventListener(\"click\", () => {\n    const box = b.closest(\"[data-fx-motion]\"), on = b.getAttribute(\"aria-pressed\") !== \"true\";\n    b.setAttribute(\"aria-pressed\", String(on));\n    box.querySelectorAll(\"[data-fx-track]\").forEach((t) => {\n      const d = t.querySelector(\"[data-fx-dot]\"), far = t.clientWidth - d.offsetWidth;\n      d.style.translate = on ? far + \"px 0\" : \"0 0\";\n    });\n  }));\n</script>"
       },
       {
        "title": "Reduced motion",
@@ -7942,11 +10234,11 @@ window.ATLAS_DATA = {
     {
      "id": "layout",
      "title": "Layout and breakpoints",
-     "lead": "Container widths and breakpoints share the value-named size tokens (`--atlas-size-640` to `--atlas-size-1536`; prose `68ch`). Breakpoints are reference values: hard-code them in `@media` and read the tokens in JavaScript.",
+     "lead": "Container widths and breakpoints share the value-named size tokens (`--atlas-container-sm` to `--atlas-container-2xl`; prose `68ch`). Breakpoints are reference values: hard-code them in `@media` and read the tokens in JavaScript.",
      "examples": [
       {
        "title": "Container widths (wider ones are cut at this preview's edge)",
-       "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Prose · <code>--atlas-size-68ch</code></span><div style=\"inline-size: var(--atlas-size-68ch); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Narrow · <code>--atlas-size-768</code></span><div style=\"inline-size: var(--atlas-size-768); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Form · <code>--atlas-size-640</code></span><div style=\"inline-size: var(--atlas-size-640); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Content · <code>--atlas-size-1024</code></span><div style=\"inline-size: var(--atlas-size-1024); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Page · <code>--atlas-size-1280</code></span><div style=\"inline-size: var(--atlas-size-1280); max-inline-size: 100%; block-size: var(--atlas-space-3); border-radius: var(--atlas-radius-xs); background: var(--atlas-color-action-primary-bg)\"></div></div>\n</div>"
+       "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Prose · <code>--atlas-container-prose</code></span><div style=\"inline-size: var(--atlas-container-prose); max-inline-size: 100%; block-size: var(--atlas-density-space-3); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Narrow · <code>--atlas-container-md</code></span><div style=\"inline-size: var(--atlas-container-md); max-inline-size: 100%; block-size: var(--atlas-density-space-3); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Form · <code>--atlas-container-sm</code></span><div style=\"inline-size: var(--atlas-container-sm); max-inline-size: 100%; block-size: var(--atlas-density-space-3); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Content · <code>--atlas-container-lg</code></span><div style=\"inline-size: var(--atlas-container-lg); max-inline-size: 100%; block-size: var(--atlas-density-space-3); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)\"></div></div>\n  <div class=\"atlas-stack\" data-gap=\"1\"><span class=\"atlas-type-caption atlas-color-secondary\">Page · <code>--atlas-container-xl</code></span><div style=\"inline-size: var(--atlas-container-xl); max-inline-size: 100%; block-size: var(--atlas-density-space-3); border-radius: var(--atlas-radius-small); background: var(--atlas-color-action-primary-bg)\"></div></div>\n</div>"
       },
       {
        "title": "Breakpoints: resize the window",
@@ -7969,15 +10261,15 @@ window.ATLAS_DATA = {
      "examples": [
       {
        "title": "Icon sizes by role",
-       "html": "<div class=\"atlas-cluster\" data-gap=\"8\" data-align=\"end\">\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-16); block-size: var(--atlas-size-16); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>inline</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-20); block-size: var(--atlas-size-20); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>control</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-24); block-size: var(--atlas-size-24); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>nav</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-32); block-size: var(--atlas-size-32); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>feature</code></span></div>\n</div>"
+       "html": "<div class=\"atlas-cluster\" data-gap=\"8\" data-align=\"end\">\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-icon-sm); block-size: var(--atlas-size-icon-sm); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>inline</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-icon-md); block-size: var(--atlas-size-icon-md); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>control</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>nav</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\" data-align=\"center\"><span style=\"display: inline-block; inline-size: var(--atlas-size-icon-xl); block-size: var(--atlas-size-icon-xl); color: var(--atlas-color-icon-primary)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"inline-size: 100%; block-size: 100%\"><path d=\"M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg></span><span class=\"atlas-type-caption atlas-color-secondary\"><code>feature</code></span></div>\n</div>"
       },
       {
        "title": "Target sizes",
-       "html": "<div class=\"atlas-cluster\" data-gap=\"6\" data-align=\"end\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"inline-size: var(--atlas-size-24); block-size: var(--atlas-size-24); border: var(--atlas-border-width-medium) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-sm)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Minimum, 24px · <code>--atlas-size-24</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"inline-size: var(--atlas-size-44); block-size: var(--atlas-size-44); border: var(--atlas-border-width-medium) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-sm)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Touch, 44px · <code>--atlas-size-44</code></span></div>\n</div>\n<p class=\"atlas-type-body-sm atlas-color-secondary\">Every control is at least the minimum; on a touch screen, controls grow to the touch size.</p>"
+       "html": "<div class=\"atlas-cluster\" data-gap=\"6\" data-align=\"end\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"inline-size: var(--atlas-size-icon-lg); block-size: var(--atlas-size-icon-lg); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Minimum, 24px · <code>--atlas-size-icon-lg</code></span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"inline-size: var(--atlas-size-tap-target); block-size: var(--atlas-size-tap-target); border: var(--atlas-border-emphasis) dashed var(--atlas-color-border-brand); border-radius: var(--atlas-radius-inner)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Touch, 44px · <code>--atlas-size-tap-target</code></span></div>\n</div>\n<p class=\"atlas-type-body-sm atlas-color-secondary\">Every control is at least the minimum; on a touch screen, controls grow to the touch size.</p>"
       },
       {
        "title": "Opacity",
-       "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-space-12); border-radius: var(--atlas-radius-md); background: var(--atlas-color-action-primary-bg)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Full, for comparison</span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-space-12); border-radius: var(--atlas-radius-md); background: var(--atlas-color-action-primary-bg); opacity: var(--atlas-opacity-disabled)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">disabled · <code>--atlas-opacity-disabled</code></span></div>\n</div>"
+       "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-density-space-12); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">Full, for comparison</span></div>\n  <div class=\"atlas-stack\" data-gap=\"2\"><div style=\"block-size: var(--atlas-density-space-12); border-radius: var(--atlas-radius-control); background: var(--atlas-color-action-primary-bg); opacity: var(--atlas-state-disabled)\"></div><span class=\"atlas-type-caption atlas-color-secondary\">disabled · <code>--atlas-state-disabled</code></span></div>\n</div>"
       }
      ]
     }
@@ -9012,7 +11304,6 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-primary",
     "--atlas-component-show-more-excerpt-text",
@@ -9020,7 +11311,8 @@ window.ATLAS_DATA = {
     "--atlas-component-show-more-label-text-plain",
     "--atlas-density-space-2",
     "--atlas-focus-ring-offset",
-    "--atlas-radius-2xs",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-tiny",
     "--atlas-size-icon-lg"
    ],
    "group": "data",
@@ -9383,9 +11675,9 @@ window.ATLAS_DATA = {
     "--atlas-component-count-root-bg-neutral",
     "--atlas-component-count-root-text",
     "--atlas-density-space-1",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
-    "--atlas-radius-pill"
+    "--atlas-radius-pill",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading"
    ],
    "group": "data",
    "cssSection": "count",
@@ -9490,7 +11782,6 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-link-hover",
     "--atlas-component-footer-links-text",
@@ -9503,7 +11794,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-6",
     "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
-    "--atlas-radius-2xs",
+    "--atlas-focus-ring-width",
+    "--atlas-radius-tiny",
     "--atlas-size-icon-lg",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
@@ -9762,7 +12054,6 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface",
@@ -9782,8 +12073,9 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
-    "--atlas-radius-2xs",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
+    "--atlas-radius-tiny",
     "--atlas-size-icon-lg",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
@@ -9930,8 +12222,7 @@ window.ATLAS_DATA = {
    "js": "none",
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-subtle",
@@ -9942,6 +12233,7 @@ window.ATLAS_DATA = {
     "--atlas-component-affix-root-border",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-control-md",
     "--atlas-typography-body-small-leading",
@@ -10139,8 +12431,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
@@ -10215,24 +12506,28 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
-    "--atlas-easing-linear",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
+    "--atlas-state-focus",
+    "--atlas-state-hover",
+    "--atlas-state-pressed",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
@@ -10403,8 +12698,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-component-button-group-root-gap",
-    "--atlas-radius-control",
-    "--atlas-z-10"
+    "--atlas-layer-base",
+    "--atlas-radius-control"
    ],
    "a11y": {
     "pattern": "Group",
@@ -10716,8 +13011,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -10744,13 +13038,11 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-22",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-base",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
@@ -10759,13 +13051,13 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
+    "--atlas-typography-caption-size",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
-    "--atlas-z-10"
+    "--atlas-typography-quote-leading"
    ]
   },
   {
@@ -10839,8 +13131,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-strong",
@@ -10855,12 +13146,12 @@ window.ATLAS_DATA = {
     "--atlas-component-checkbox-control-invalid",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-leading-22",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
-    "--atlas-radius-xs",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
+    "--atlas-radius-small",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-icon-sm",
@@ -10868,7 +13159,8 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Native checkbox",
@@ -11240,33 +13532,38 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface",
-    "--atlas-color-black",
     "--atlas-color-border-danger",
     "--atlas-color-border-focus",
     "--atlas-color-border-input",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
+    "--atlas-color-graphic-black",
+    "--atlas-color-graphic-white",
     "--atlas-color-text-disabled",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
-    "--atlas-color-white",
     "--atlas-component-color-picker-root-bg",
     "--atlas-component-color-picker-root-border",
     "--atlas-component-color-picker-root-text",
     "--atlas-density-gap-control",
     "--atlas-density-gap-field",
     "--atlas-density-gap-stack",
+    "--atlas-density-space-10",
+    "--atlas-density-space-12",
     "--atlas-density-space-2",
+    "--atlas-density-space-3",
+    "--atlas-density-space-32",
     "--atlas-density-space-4",
+    "--atlas-density-space-7",
+    "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
-    "--atlas-font-family-mono",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
@@ -11274,16 +13571,9 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-10",
-    "--atlas-space-12",
-    "--atlas-space-2",
-    "--atlas-space-3",
-    "--atlas-space-32",
-    "--atlas-space-4",
-    "--atlas-space-7",
-    "--atlas-space-8",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-code-family",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
     "--atlas-typography-label-medium-tracking"
@@ -11388,9 +13678,8 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
@@ -11414,28 +13703,29 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-1-5",
     "--atlas-density-space-2",
+    "--atlas-density-space-24",
+    "--atlas-density-space-3",
+    "--atlas-density-space-32",
     "--atlas-density-space-8",
-    "--atlas-easing-linear",
-    "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-space-1-5",
-    "--atlas-space-24",
-    "--atlas-space-3",
-    "--atlas-space-32",
     "--atlas-space-inline-loose",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -11822,8 +14112,8 @@ window.ATLAS_DATA = {
     "--atlas-component-copy-button-root-bg",
     "--atlas-component-copy-button-root-bg-error",
     "--atlas-component-copy-button-root-text",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-size-icon-sm"
    ]
   },
@@ -11912,8 +14202,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -11937,13 +14226,19 @@ window.ATLAS_DATA = {
     "--atlas-component-date-picker-control-text",
     "--atlas-component-date-picker-popup-bg",
     "--atlas-density-control-padding-x",
+    "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-10",
     "--atlas-density-space-2",
+    "--atlas-density-space-20",
+    "--atlas-density-space-24",
     "--atlas-density-space-3",
+    "--atlas-density-space-4",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
+    "--atlas-radius-inner",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
@@ -11951,12 +14246,6 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
-    "--atlas-space-10",
-    "--atlas-space-2",
-    "--atlas-space-20",
-    "--atlas-space-24",
-    "--atlas-space-4",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-weight",
@@ -12355,7 +14644,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -12371,8 +14660,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
     "--atlas-radius-control",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
@@ -12382,6 +14669,7 @@ window.ATLAS_DATA = {
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
    ]
@@ -12431,7 +14719,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-border-default",
     "--atlas-color-status-danger-solid-bg",
     "--atlas-color-status-danger-solid-text",
@@ -12441,17 +14729,17 @@ window.ATLAS_DATA = {
     "--atlas-component-error-summary-root-border",
     "--atlas-component-error-summary-root-text",
     "--atlas-density-space-1",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-16",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h5-weight",
@@ -12649,34 +14937,33 @@ window.ATLAS_DATA = {
     "--atlas-component-fab-root-bg",
     "--atlas-component-fab-root-bg-hover",
     "--atlas-component-fab-root-text",
+    "--atlas-density-space-10",
+    "--atlas-density-space-12",
+    "--atlas-density-space-16",
+    "--atlas-density-space-2",
     "--atlas-density-space-2-5",
     "--atlas-density-space-24",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
     "--atlas-density-space-6",
     "--atlas-density-space-8",
-    "--atlas-easing-standard",
     "--atlas-elevation-2",
     "--atlas-elevation-3",
     "--atlas-elevation-4",
     "--atlas-fab-offset-block",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
+    "--atlas-layer-dropdown",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-overlay",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-10",
-    "--atlas-space-12",
-    "--atlas-space-16",
-    "--atlas-space-2",
-    "--atlas-space-4",
     "--atlas-space-stack-default",
-    "--atlas-typography-heading-h5-size",
-    "--atlas-z-1100"
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-caption-weight",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Native button",
@@ -12861,8 +15148,8 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-bg-surface",
     "--atlas-color-text-disabled",
     "--atlas-color-text-link",
@@ -12879,39 +15166,37 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-stack",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
+    "--atlas-density-space-32",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
     "--atlas-density-space-8",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-linear",
-    "--atlas-easing-standard",
     "--atlas-field-label-width",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
-    "--atlas-space-1",
-    "--atlas-space-2",
-    "--atlas-space-32",
+    "--atlas-size-icon-xs",
     "--atlas-space-inline-loose",
     "--atlas-space-inline-tight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
-    "--atlas-typography-label-medium-tracking"
+    "--atlas-typography-label-medium-tracking",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Form label and description",
@@ -13153,8 +15438,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -13187,25 +15472,25 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
-    "--atlas-easing-linear",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
-    "--atlas-leading-18",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
     "--atlas-radius-surface",
-    "--atlas-size-12",
-    "--atlas-size-32",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-icon-sm",
+    "--atlas-size-icon-xl",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
     "--atlas-typography-label-medium-tracking"
@@ -13649,7 +15934,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
@@ -13710,19 +15995,22 @@ window.ATLAS_DATA = {
     "--atlas-component-icon-button-solid-bg-active",
     "--atlas-component-icon-button-solid-bg-hover",
     "--atlas-component-icon-button-solid-text",
-    "--atlas-easing-linear",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
+    "--atlas-state-focus",
+    "--atlas-state-hover",
+    "--atlas-state-pressed",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -14080,7 +16368,6 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
@@ -14101,16 +16388,17 @@ window.ATLAS_DATA = {
     "--atlas-component-inline-edit-root-text",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-easing-standard",
+    "--atlas-density-space-32",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
-    "--atlas-space-32",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -14170,8 +16458,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
@@ -14188,20 +16475,21 @@ window.ATLAS_DATA = {
     "--atlas-component-listbox-root-text",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-1-5",
     "--atlas-density-space-2",
+    "--atlas-density-space-3",
+    "--atlas-density-space-32",
     "--atlas-density-space-8",
-    "--atlas-easing-linear",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
-    "--atlas-size-12",
     "--atlas-size-control-md",
     "--atlas-size-icon-lg",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-space-1-5",
-    "--atlas-space-3",
-    "--atlas-space-32",
     "--atlas-space-inline-loose",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
@@ -14503,7 +16791,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-component-masked-input-control-text",
-    "--atlas-font-family-mono"
+    "--atlas-typography-code-family"
    ]
   },
   {
@@ -14574,8 +16862,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -14596,6 +16883,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
@@ -14773,7 +17061,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -14984,8 +17272,8 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-disabled",
@@ -15000,16 +17288,16 @@ window.ATLAS_DATA = {
     "--atlas-component-pin-input-cell-border",
     "--atlas-component-pin-input-input-text",
     "--atlas-density-space-1",
+    "--atlas-density-space-10",
+    "--atlas-density-space-12",
     "--atlas-density-space-2",
-    "--atlas-font-family-mono",
-    "--atlas-font-size-18",
-    "--atlas-font-weight-400",
+    "--atlas-layer-base",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-tap-target",
-    "--atlas-space-10",
-    "--atlas-space-12",
-    "--atlas-z-10"
+    "--atlas-typography-caption-weight",
+    "--atlas-typography-code-family",
+    "--atlas-typography-quote-size"
    ],
    "a11y": {
     "pattern": "Native input(s)",
@@ -15381,7 +17669,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-disabled",
@@ -15395,22 +17683,22 @@ window.ATLAS_DATA = {
     "--atlas-component-radio-group-legend-text",
     "--atlas-density-gap-control",
     "--atlas-density-gap-stack",
+    "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-6",
-    "--atlas-easing-decelerate",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-decelerate",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
-    "--atlas-typography-label-medium-tracking"
+    "--atlas-typography-label-medium-tracking",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Native radio group",
@@ -15753,8 +18041,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-hover",
     "--atlas-color-action-primary-bg",
@@ -15771,25 +18058,25 @@ window.ATLAS_DATA = {
     "--atlas-component-range-slider-root-fill",
     "--atlas-component-range-slider-root-rail",
     "--atlas-density-space-1",
+    "--atlas-density-space-1-5",
+    "--atlas-density-space-2",
     "--atlas-density-space-3",
+    "--atlas-density-space-32",
+    "--atlas-density-space-6",
+    "--atlas-density-space-7",
+    "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-base",
     "--atlas-radius-pill",
     "--atlas-range-slider-length",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-1-5",
-    "--atlas-space-2",
-    "--atlas-space-32",
-    "--atlas-space-6",
-    "--atlas-space-7",
-    "--atlas-space-8",
     "--atlas-typography-body-small-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
-    "--atlas-typography-label-medium-tracking",
-    "--atlas-z-10"
+    "--atlas-typography-label-medium-tracking"
    ]
   },
   {
@@ -15997,7 +18284,6 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Precise numbers (number-field, slider) or yes/no (switch, radio-group)."
    },
    "tokens": [
-    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
@@ -16007,13 +18293,14 @@ window.ATLAS_DATA = {
     "--atlas-component-rating-root-full",
     "--atlas-density-space-0-5",
     "--atlas-focus-ring-offset",
-    "--atlas-radius-sm",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-base",
+    "--atlas-radius-inner",
     "--atlas-rating-value",
-    "--atlas-size-32",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
-    "--atlas-size-tap-target",
-    "--atlas-z-10"
+    "--atlas-size-icon-xl",
+    "--atlas-size-tap-target"
    ]
   },
   {
@@ -16082,7 +18369,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -16102,19 +18389,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-easing-linear",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-space-2",
     "--atlas-space-inline-tight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -16299,7 +18585,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
@@ -16315,21 +18600,20 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-control",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
-    "--atlas-easing-standard",
+    "--atlas-density-space-4",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-18",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
+    "--atlas-radius-inner",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-4"
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size"
    ],
    "a11y": {
     "pattern": "Native radio group",
@@ -16473,8 +18757,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-chevron-rotate",
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
@@ -16499,25 +18782,24 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
-    "--atlas-easing-decelerate",
     "--atlas-elevation-3",
-    "--atlas-font-weight-400",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-offset-optical",
     "--atlas-radius-control",
-    "--atlas-radius-none",
-    "--atlas-radius-sm",
-    "--atlas-size-8",
+    "--atlas-radius-inner",
+    "--atlas-radius-zero",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
-    "--atlas-size-neg-3",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
-    "--atlas-space-1",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-family",
@@ -16729,7 +19011,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
@@ -16745,13 +19027,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
+    "--atlas-density-space-24",
     "--atlas-density-space-3",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-24",
     "--atlas-typography-body-small-size",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
@@ -17030,12 +19311,12 @@ window.ATLAS_DATA = {
     "--atlas-component-split-button-root-border",
     "--atlas-component-split-button-toggle-border",
     "--atlas-component-split-button-toggle-padding",
-    "--atlas-easing-standard",
+    "--atlas-layer-base",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-size-icon-lg",
-    "--atlas-size-icon-sm",
-    "--atlas-z-10"
+    "--atlas-size-icon-sm"
    ]
   },
   {
@@ -17144,18 +19425,19 @@ window.ATLAS_DATA = {
     "--atlas-component-switch-success-bg",
     "--atlas-component-switch-success-thumb",
     "--atlas-density-space-0-5",
+    "--atlas-density-space-10",
+    "--atlas-density-space-12",
     "--atlas-density-space-3",
-    "--atlas-easing-standard",
+    "--atlas-density-space-5",
+    "--atlas-density-space-6",
+    "--atlas-density-space-8",
     "--atlas-motion-duration-100",
-    "--atlas-opacity-disabled",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-space-10",
-    "--atlas-space-12",
-    "--atlas-space-5",
-    "--atlas-space-6",
-    "--atlas-space-8",
+    "--atlas-state-disabled",
+    "--atlas-state-hover",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
@@ -17496,8 +19778,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
@@ -17519,27 +19800,27 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-easing-standard",
+    "--atlas-density-space-4",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
-    "--atlas-leading-22",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
-    "--atlas-size-12",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-4",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading"
    ]
   },
   {
@@ -17607,7 +19888,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-bg-input-readonly",
     "--atlas-color-border-default",
     "--atlas-color-border-input",
@@ -17624,10 +19905,10 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-radius-none",
+    "--atlas-radius-zero",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
@@ -17825,14 +20106,14 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-easing-standard",
+    "--atlas-density-space-32",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-32",
     "--atlas-typography-body-base-family",
     "--atlas-typography-body-base-leading",
     "--atlas-typography-body-base-size",
@@ -18157,8 +20438,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -18180,13 +20460,15 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
+    "--atlas-radius-inner",
     "--atlas-radius-surface",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
@@ -18194,8 +20476,6 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-2",
     "--atlas-time-picker-max-inline-size",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-size",
@@ -18257,7 +20537,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-chevron-rotate",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
@@ -18273,11 +20553,8 @@ window.ATLAS_DATA = {
     "--atlas-component-toggle-button-root-text",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
-    "--atlas-easing-standard",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
@@ -18285,6 +20562,9 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
@@ -18622,8 +20902,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
@@ -18643,21 +20922,19 @@ window.ATLAS_DATA = {
     "--atlas-component-transfer-list-root-text",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-1-5",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
+    "--atlas-radius-inner",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
-    "--atlas-space-1-5",
-    "--atlas-space-2",
-    "--atlas-space-3",
     "--atlas-space-inline-loose",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -18724,7 +21001,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
     "--atlas-color-bg-hover",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
@@ -18735,13 +21011,14 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
+    "--atlas-offset-optical",
     "--atlas-radius-surface",
-    "--atlas-size-8",
     "--atlas-size-control-lg",
-    "--atlas-size-neg-3",
+    "--atlas-size-icon-2xs",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h5-weight"
@@ -18903,7 +21180,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface-sunken",
@@ -18937,18 +21214,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
+    "--atlas-state-pressed",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h5-weight",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Status message",
@@ -19121,15 +21398,14 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
+    "--atlas-density-space-8",
     "--atlas-elevation-5",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
-    "--atlas-size-32",
-    "--atlas-space-4",
-    "--atlas-space-8",
+    "--atlas-size-icon-xl",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-quote-leading",
@@ -19302,7 +21578,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
     "--atlas-color-bg-brand-subtle",
@@ -19333,15 +21609,15 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2-5",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-leading-22",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-3",
+    "--atlas-state-pressed",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Region (labelled)",
@@ -19518,16 +21794,15 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-bottom-nav-offset",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-nav",
     "--atlas-color-bg-selected",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-border-focus-on-nav",
     "--atlas-color-status-danger-solid-text",
     "--atlas-color-status-info-solid-bg",
     "--atlas-color-status-info-solid-text",
@@ -19539,23 +21814,23 @@ window.ATLAS_DATA = {
     "--atlas-component-bottom-navigation-bottom-nav-text",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-12",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
-    "--atlas-leading-18",
+    "--atlas-density-space-3",
+    "--atlas-density-space-7",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-dropdown",
     "--atlas-radius-pill",
     "--atlas-size-icon-md",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
-    "--atlas-space-12",
-    "--atlas-space-16",
-    "--atlas-space-3",
-    "--atlas-space-7",
     "--atlas-space-page-gutter",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
-    "--atlas-z-1100"
+    "--atlas-typography-caption-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading"
    ],
    "a11y": {
     "pattern": "Navigation landmark with links (not a tablist)",
@@ -19742,8 +22017,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-bottom-sheet-max-inline-size",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -19759,15 +22033,20 @@ window.ATLAS_DATA = {
     "--atlas-container-md",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
+    "--atlas-density-space-10",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
+    "--atlas-density-space-8",
     "--atlas-elevation-4",
     "--atlas-elevation-5",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-modal",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-overlay",
     "--atlas-radius-pill",
@@ -19776,19 +22055,13 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-1",
-    "--atlas-space-10",
-    "--atlas-space-16",
-    "--atlas-space-4",
-    "--atlas-space-8",
     "--atlas-space-stack-default",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-quote-leading",
     "--atlas-typography-quote-size",
     "--atlas-typography-quote-tracking",
-    "--atlas-typography-quote-weight",
-    "--atlas-z-1300"
+    "--atlas-typography-quote-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (modal) / non-modal dialog",
@@ -19997,8 +22270,8 @@ window.ATLAS_DATA = {
     "--atlas-component-breadcrumb-link-text",
     "--atlas-component-breadcrumb-link-text-primary",
     "--atlas-density-space-1",
-    "--atlas-radius-sm",
-    "--atlas-size-8",
+    "--atlas-radius-inner",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-leading",
@@ -20225,8 +22498,8 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -20246,14 +22519,15 @@ window.ATLAS_DATA = {
     "--atlas-component-command-palette-root-text",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-8",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
     "--atlas-elevation-5",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-overlay",
     "--atlas-radius-pill",
@@ -20263,10 +22537,6 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-md",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-16",
-    "--atlas-space-2",
-    "--atlas-space-4",
-    "--atlas-space-8",
     "--atlas-space-inline-default",
     "--atlas-space-stack-tight",
     "--atlas-typography-body-small-leading",
@@ -20513,9 +22783,9 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1-5",
     "--atlas-density-space-4",
+    "--atlas-layer-toast",
     "--atlas-radius-surface",
-    "--atlas-typography-body-small-size",
-    "--atlas-z-1400"
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Menu (context menu) in a popover",
@@ -20762,7 +23032,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -20788,21 +23058,21 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
+    "--atlas-density-space-4",
     "--atlas-density-space-5",
+    "--atlas-density-space-8",
     "--atlas-dialog-max-inline-size",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
     "--atlas-motion-duration-300",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-surface",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
-    "--atlas-space-8",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-quote-leading",
@@ -20980,7 +23250,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-text-link-hover",
     "--atlas-component-disclosure-content-text",
     "--atlas-component-disclosure-root-text",
@@ -20988,10 +23258,10 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-5",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-size-8",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target"
    ],
@@ -21154,14 +23424,14 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-density-space-5",
     "--atlas-drawer-inline-size",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
     "--atlas-elevation-5",
     "--atlas-motion-duration-200",
     "--atlas-motion-duration-300",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-radius-none",
     "--atlas-radius-overlay",
+    "--atlas-radius-zero",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
@@ -21362,13 +23632,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
     "--atlas-elevation-4",
     "--atlas-hover-card-max-inline-size",
     "--atlas-hover-card-padding",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-surface",
-    "--atlas-space-4",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
@@ -21613,70 +23882,41 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-scrim",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-border-focus-on-nav",
     "--atlas-color-text-on-nav",
     "--atlas-color-text-on-nav-muted",
     "--atlas-component-lightbox-root-bg",
     "--atlas-component-lightbox-root-text",
     "--atlas-component-lightbox-thumb-bg",
     "--atlas-density-space-1",
+    "--atlas-density-space-10",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
+    "--atlas-layer-base",
     "--atlas-lightbox-thumb-size",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-10",
     "--atlas-space-inline-default",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-z-10"
+    "--atlas-typography-heading-h6-size"
    ],
-   "a11y": {
-    "pattern": "APG Dialog (modal)",
-    "roles": [
-     "dialog",
-     "group",
-     "status",
-     "img"
-    ],
-    "aria": [
-     "aria-label",
-     "aria-disabled",
-     "aria-hidden",
-     "aria-live"
-    ],
-    "wcag": [
-     "1.1.1",
-     "1.4.4",
-     "1.4.10",
-     "2.1.1",
-     "2.1.2",
-     "2.4.3",
-     "2.4.7",
-     "2.5.1",
-     "2.5.8",
-     "4.1.2",
-     "4.1.3"
-    ],
-    "minTarget": "controls 44px",
-    "notes": [
-     "Thumbnails are links to the full image, so the gallery works without JavaScript and the image opens in the browser",
-     "The viewer is a modal <dialog>: focus is trapped, the page is inert, Escape closes it and focus goes back to the thumbnail of the image last shown",
-     "Every image needs alt text: it comes from the thumbnail alt (or data-atlas-alt). The caption is data-atlas-caption",
-     "\"Image n of total\" and the caption are announced through a polite status region when the image changes",
-     "Swipe is optional (touch, not zoomed); every swipe has a button and an arrow key. Zoom has buttons, + - 0 keys and double click, and the zoomed image scrolls with the keyboard when the stage is focused",
-     "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-on-inverse) in both themes"
-    ]
-   },
+   "a11y": [
+    "pattern",
+    "roles",
+    "aria",
+    "wcag",
+    "minTarget",
+    "notes"
+   ],
    "keyboard": [
     {
      "keys": "Arrow toward inline-end / inline-start",
@@ -21851,7 +24091,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-accent",
     "--atlas-color-text-disabled",
@@ -21861,11 +24100,12 @@ window.ATLAS_DATA = {
     "--atlas-component-link-root-text-hover",
     "--atlas-component-link-root-text-subtle",
     "--atlas-density-space-0-5",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
-    "--atlas-radius-xs",
-    "--atlas-size-12"
+    "--atlas-motion-easing-standard",
+    "--atlas-radius-small",
+    "--atlas-size-icon-xs"
    ],
    "a11y": {
     "pattern": "Link",
@@ -22015,8 +24255,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
     "--atlas-color-border-subtle",
@@ -22031,18 +24270,19 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2-5",
-    "--atlas-easing-standard",
+    "--atlas-density-space-4",
     "--atlas-elevation-3",
+    "--atlas-focus-ring-width",
     "--atlas-menu-max-inline-size",
     "--atlas-menu-min-inline-size",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-surface",
-    "--atlas-size-8",
     "--atlas-size-control-md",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
@@ -22258,7 +24498,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -22630,7 +24870,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-surface",
     "--atlas-color-border-input",
@@ -22657,14 +24897,12 @@ window.ATLAS_DATA = {
     "--atlas-component-meter-root-track",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
+    "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-easing-standard",
     "--atlas-meter-ratio",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
-    "--atlas-space-1-5",
-    "--atlas-space-2",
-    "--atlas-space-3",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ]
@@ -22856,7 +25094,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-nav-hover",
     "--atlas-color-bg-nav-selected",
@@ -22864,7 +25102,7 @@ window.ATLAS_DATA = {
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
-    "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-border-focus-on-nav",
     "--atlas-color-border-subtle",
     "--atlas-color-text-brand",
     "--atlas-color-text-link",
@@ -22890,18 +25128,20 @@ window.ATLAS_DATA = {
     "--atlas-density-space-5",
     "--atlas-density-space-6",
     "--atlas-density-space-8",
-    "--atlas-easing-standard",
     "--atlas-elevation-3",
+    "--atlas-layer-dropdown",
+    "--atlas-layer-sticky",
     "--atlas-layout-sticky-offset",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-navbar-megamenu-width",
+    "--atlas-offset-optical",
     "--atlas-radius-control",
     "--atlas-radius-surface",
-    "--atlas-size-8",
     "--atlas-size-control-md",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
-    "--atlas-size-neg-3",
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -22909,9 +25149,7 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
-    "--atlas-typography-overline-tracking",
-    "--atlas-z-1000",
-    "--atlas-z-1100"
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "APG Disclosure Navigation",
@@ -23123,8 +25361,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -23142,13 +25379,18 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
+    "--atlas-density-space-12",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
+    "--atlas-density-space-20",
+    "--atlas-density-space-3",
+    "--atlas-density-space-7",
     "--atlas-density-space-8",
-    "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-dropdown",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-nav-rail-expanded-inline-size",
     "--atlas-nav-rail-inline-size",
     "--atlas-radius-control",
@@ -23156,23 +25398,18 @@ window.ATLAS_DATA = {
     "--atlas-size-icon-md",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-0-5",
-    "--atlas-space-12",
-    "--atlas-space-16",
-    "--atlas-space-20",
-    "--atlas-space-3",
-    "--atlas-space-7",
     "--atlas-space-inline-loose",
     "--atlas-space-inline-tight",
     "--atlas-space-stack-tight",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
-    "--atlas-typography-overline-tracking",
-    "--atlas-z-1100"
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Navigation landmark with links (disclosure toggle for expand)",
@@ -23542,13 +25779,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-popover-max-inline-size",
     "--atlas-popover-padding",
     "--atlas-radius-surface",
-    "--atlas-space-4",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-heading-h6-tracking",
@@ -23727,15 +25963,13 @@ window.ATLAS_DATA = {
     "--atlas-component-progress-root-fill",
     "--atlas-component-progress-root-track",
     "--atlas-density-space-1-5",
+    "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
     "--atlas-progress-value",
     "--atlas-radius-pill",
-    "--atlas-space-1-5",
-    "--atlas-space-2",
-    "--atlas-space-3",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ],
@@ -24025,16 +26259,16 @@ window.ATLAS_DATA = {
     "--atlas-component-progress-circle-root-fill",
     "--atlas-component-progress-circle-root-text",
     "--atlas-component-progress-circle-root-track",
-    "--atlas-easing-linear",
-    "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
+    "--atlas-density-space-12",
+    "--atlas-density-space-16",
+    "--atlas-density-space-24",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-linear",
+    "--atlas-motion-easing-standard",
     "--atlas-progress-value",
-    "--atlas-space-12",
-    "--atlas-space-16",
-    "--atlas-space-24",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-quote-size"
    ]
   },
@@ -24119,7 +26353,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -24134,15 +26368,14 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-sidenav-inline-size",
-    "--atlas-size-8",
     "--atlas-size-control-md",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-md",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size"
    ],
@@ -24282,13 +26515,13 @@ window.ATLAS_DATA = {
     "--atlas-component-skeleton-block-bg",
     "--atlas-component-skeleton-block-bg-skeleton-shimmer",
     "--atlas-component-skeleton-root-gap",
-    "--atlas-easing-linear",
+    "--atlas-density-space-3",
     "--atlas-motion-duration-1200",
+    "--atlas-motion-easing-linear",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
-    "--atlas-size-40",
-    "--atlas-space-3"
+    "--atlas-size-icon-2xl"
    ],
    "a11y": {
     "pattern": "Busy region",
@@ -24396,12 +26629,12 @@ window.ATLAS_DATA = {
     "--atlas-component-skip-link-root-text",
     "--atlas-density-space-4",
     "--atlas-elevation-3",
+    "--atlas-layer-popover",
     "--atlas-layout-sticky-offset",
     "--atlas-radius-control",
     "--atlas-size-tap-target",
     "--atlas-space-inline-default",
-    "--atlas-space-stack-tight",
-    "--atlas-z-1150"
+    "--atlas-space-stack-tight"
    ],
    "a11y": {
     "pattern": "Bypass blocks",
@@ -24500,11 +26733,11 @@ window.ATLAS_DATA = {
     "--atlas-component-spinner-root-border",
     "--atlas-component-spinner-root-color",
     "--atlas-component-spinner-root-duration",
-    "--atlas-easing-linear",
+    "--atlas-motion-easing-linear",
     "--atlas-radius-pill",
-    "--atlas-size-32",
     "--atlas-size-icon-lg",
-    "--atlas-size-icon-sm"
+    "--atlas-size-icon-sm",
+    "--atlas-size-icon-xl"
    ],
    "a11y": {
     "pattern": "Status",
@@ -24668,8 +26901,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
     "--atlas-color-bg-canvas",
@@ -24681,22 +26913,23 @@ window.ATLAS_DATA = {
     "--atlas-component-stepper-link-bg",
     "--atlas-component-stepper-link-text",
     "--atlas-component-stepper-link-text-link",
+    "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
+    "--atlas-focus-ring-width",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
-    "--atlas-space-1",
     "--atlas-space-inline-default",
     "--atlas-space-stack-default",
     "--atlas-stepper-bg",
     "--atlas-typography-body-small-leading",
-    "--atlas-typography-body-small-size"
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-display-large-leading"
    ],
    "a11y": {
     "pattern": "Ordered list with aria-current=step; wizard steps are buttons with aria-controls and a region panel",
@@ -24896,8 +27129,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-text-primary",
     "--atlas-component-tabs-list-border",
     "--atlas-component-tabs-pill-bg-hover",
@@ -24913,12 +27145,13 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
     "--atlas-elevation-1",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
     "--atlas-size-control-lg",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
@@ -25126,8 +27359,8 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-border-default",
@@ -25160,28 +27393,27 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
+    "--atlas-density-space-8",
     "--atlas-elevation-4",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
-    "--atlas-space-8",
     "--atlas-space-inline-default",
     "--atlas-space-stack-default",
     "--atlas-space-stack-tight",
+    "--atlas-state-pressed",
     "--atlas-toast-block-size",
     "--atlas-toast-max-inline-size",
     "--atlas-typography-heading-h5-leading",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size"
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading"
    ],
    "a11y": {
     "pattern": "Status message (4.1.3) + 2.2.1 timing",
@@ -25366,8 +27598,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -25382,24 +27613,25 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-font-weight-400",
+    "--atlas-density-space-4",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-dropdown",
+    "--atlas-offset-optical",
     "--atlas-radius-control",
     "--atlas-radius-surface",
-    "--atlas-size-8",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
-    "--atlas-size-neg-3",
-    "--atlas-space-4",
     "--atlas-space-stack-default",
     "--atlas-toc-max-inline-size",
     "--atlas-toc-offset",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-heading-h6-leading",
     "--atlas-typography-heading-h6-size",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
-    "--atlas-typography-overline-tracking",
-    "--atlas-z-1100"
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Navigation landmark with in-page links (disclosure on small screens)",
@@ -25580,15 +27812,15 @@ window.ATLAS_DATA = {
     "--atlas-component-toggletip-trigger-text",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-easing-standard",
+    "--atlas-density-space-4",
     "--atlas-elevation-3",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
     "--atlas-toggletip-max-inline-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
@@ -25741,7 +27973,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -25756,12 +27988,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-elevation-2",
+    "--atlas-layer-dropdown",
     "--atlas-radius-control",
     "--atlas-radius-surface",
     "--atlas-size-control-md",
     "--atlas-size-icon-md",
-    "--atlas-size-tap-target",
-    "--atlas-z-1100"
+    "--atlas-size-tap-target"
    ],
    "a11y": {
     "pattern": "APG Toolbar",
@@ -25901,10 +28133,10 @@ window.ATLAS_DATA = {
     "--atlas-component-tooltip-surface-text",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2-5",
-    "--atlas-easing-standard",
+    "--atlas-density-space-4",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-space-4",
     "--atlas-tooltip-max-inline-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -26109,9 +28341,8 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-scrim",
     "--atlas-color-border-default",
@@ -26126,19 +28357,19 @@ window.ATLAS_DATA = {
     "--atlas-density-gap-control",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
+    "--atlas-density-space-24",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-easing-standard",
+    "--atlas-density-space-5",
     "--atlas-elevation-4",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-toast",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
-    "--atlas-space-2",
-    "--atlas-space-24",
-    "--atlas-space-4",
-    "--atlas-space-5",
     "--atlas-tour-max-inline-size",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -26146,8 +28377,7 @@ window.ATLAS_DATA = {
     "--atlas-typography-heading-h5-tracking",
     "--atlas-typography-heading-h5-weight",
     "--atlas-typography-heading-h6-leading",
-    "--atlas-typography-heading-h6-size",
-    "--atlas-z-1400"
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Non-modal dialog (popover) with managed focus",
@@ -26374,7 +28604,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
     "--atlas-color-bg-selected",
     "--atlas-color-border-focus",
     "--atlas-component-tree-view-icon-text",
@@ -26383,11 +28612,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-5",
-    "--atlas-easing-standard",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-control",
-    "--atlas-size-8",
     "--atlas-size-control-md",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
@@ -26592,15 +28822,15 @@ window.ATLAS_DATA = {
     "--atlas-component-avatar-root-text",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
-    "--atlas-font-size-12",
-    "--atlas-font-weight-400",
-    "--atlas-leading-1",
     "--atlas-radius-control",
     "--atlas-radius-pill",
     "--atlas-size-avatar-lg",
     "--atlas-size-avatar-md",
     "--atlas-size-avatar-sm",
-    "--atlas-size-avatar-xl"
+    "--atlas-size-avatar-xl",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-caption-weight",
+    "--atlas-typography-display-large-leading"
    ],
    "a11y": {
     "pattern": "Decorative or labelled image",
@@ -26812,10 +29042,10 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-component-avatar-group-root-margin",
-    "--atlas-size-32",
-    "--atlas-size-40",
+    "--atlas-density-space-16",
+    "--atlas-size-icon-2xl",
     "--atlas-size-icon-lg",
-    "--atlas-space-16",
+    "--atlas-size-icon-xl",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-size",
     "--atlas-typography-heading-h6-size"
@@ -26934,12 +29164,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
-    "--atlas-font-weight-400",
     "--atlas-radius-pill",
-    "--atlas-size-12",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
+    "--atlas-size-icon-xs",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-label-medium-leading",
     "--atlas-typography-label-medium-size",
     "--atlas-typography-label-medium-tracking"
@@ -27110,8 +29340,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-card-media-ratio",
     "--atlas-color-bg-inverse-subtle",
     "--atlas-color-bg-surface-raised",
@@ -27133,19 +29362,20 @@ window.ATLAS_DATA = {
     "--atlas-component-card-surface-elevation",
     "--atlas-density-gap-control",
     "--atlas-density-space-0",
+    "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
+    "--atlas-density-space-24",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
     "--atlas-density-space-8",
-    "--atlas-easing-decelerate",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-decelerate",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-surface",
-    "--atlas-space-0-5",
-    "--atlas-space-24",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h5-leading",
@@ -27338,7 +29568,6 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-carousel-slide-size",
     "--atlas-color-action-secondary-bg-active",
     "--atlas-color-action-secondary-bg-hover",
@@ -27352,12 +29581,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-control-md",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
-    "--atlas-space-4",
     "--atlas-typography-body-small-size"
    ],
    "a11y": {
@@ -27571,8 +29800,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-chart-frame-max-inline-size",
     "--atlas-chart-frame-min-inline-size",
     "--atlas-color-bg-surface",
@@ -27600,12 +29828,13 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-radius-2xs",
+    "--atlas-focus-ring-width",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
-    "--atlas-size-12",
+    "--atlas-radius-tiny",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
+    "--atlas-size-icon-xs",
     "--atlas-typography-body-small-family",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -27792,8 +30021,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-action-secondary-bg",
     "--atlas-color-action-secondary-bg-active",
     "--atlas-color-action-secondary-bg-hover",
@@ -27810,19 +30038,20 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
-    "--atlas-size-12",
+    "--atlas-radius-inner",
     "--atlas-size-control-sm",
     "--atlas-size-icon-lg",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
-    "--atlas-tracking-0-08",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-code-family",
     "--atlas-typography-code-leading",
     "--atlas-typography-code-size",
-    "--atlas-typography-code-tracking"
+    "--atlas-typography-code-tracking",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Pre with copy button",
@@ -28055,8 +30284,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-secondary-bg",
     "--atlas-color-action-secondary-bg-hover",
@@ -28082,12 +30310,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-16",
     "--atlas-density-space-2",
-    "--atlas-font-weight-400",
-    "--atlas-leading-1",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-base",
     "--atlas-radius-control",
+    "--atlas-radius-inner",
     "--atlas-radius-pill",
-    "--atlas-radius-sm",
-    "--atlas-size-8",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-sm",
     "--atlas-size-tap-target",
@@ -28097,9 +30325,10 @@ window.ATLAS_DATA = {
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-tracking",
+    "--atlas-typography-caption-weight",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-overline-size",
-    "--atlas-typography-overline-tracking",
-    "--atlas-z-10"
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "APG Data Grid (light DOM, server-rendered table fallback)",
@@ -28382,7 +30611,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-hairline",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-border-strong",
     "--atlas-component-divider-root-color",
     "--atlas-component-divider-root-color-subtle",
@@ -28529,7 +30758,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-density-space-8",
     "--atlas-radius-surface",
-    "--atlas-size-40",
+    "--atlas-size-icon-2xl",
     "--atlas-size-icon-lg",
     "--atlas-typography-quote-leading",
     "--atlas-typography-quote-size",
@@ -28660,7 +30889,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-component-figure-caption-text",
     "--atlas-component-figure-media-bg",
     "--atlas-component-figure-media-border",
@@ -28794,17 +31023,17 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
-    "--atlas-font-size-12",
-    "--atlas-leading-1",
-    "--atlas-radius-sm",
+    "--atlas-density-space-8",
+    "--atlas-radius-inner",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
-    "--atlas-space-8",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-size",
     "--atlas-typography-code-family",
     "--atlas-typography-code-leading",
     "--atlas-typography-code-size",
     "--atlas-typography-code-weight",
+    "--atlas-typography-display-large-leading",
     "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
@@ -29080,18 +31309,18 @@ window.ATLAS_DATA = {
     "--atlas-color-text-secondary",
     "--atlas-density-gap-section",
     "--atlas-density-space-2",
-    "--atlas-size-1536",
-    "--atlas-size-1024",
-    "--atlas-size-768",
-    "--atlas-size-68ch",
-    "--atlas-size-640",
-    "--atlas-size-1280",
-    "--atlas-leading-24",
-    "--atlas-font-size-16",
-    "--atlas-font-family-sans",
-    "--atlas-leading-36",
-    "--atlas-font-size-28",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-container-2xl",
+    "--atlas-container-lg",
+    "--atlas-container-md",
+    "--atlas-container-prose",
+    "--atlas-container-sm",
+    "--atlas-container-xl",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-stat-leading",
+    "--atlas-typography-stat-size",
+    "--atlas-typography-stat-tracking"
    ],
    "a11y": {
     "pattern": "Presentational layout",
@@ -29348,9 +31577,8 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -29365,6 +31593,7 @@ window.ATLAS_DATA = {
     "--atlas-density-row-height",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-size-icon-lg",
     "--atlas-size-tap-target",
@@ -29515,7 +31744,7 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
     "--atlas-component-media-caption-text",
@@ -30004,8 +32233,8 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
@@ -30015,16 +32244,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
-    "--atlas-font-size-22",
-    "--atlas-leading-30",
     "--atlas-radius-surface",
-    "--atlas-tracking-0",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-size",
+    "--atlas-typography-code-tracking",
     "--atlas-typography-quote-family",
     "--atlas-typography-quote-leading",
     "--atlas-typography-quote-size",
-    "--atlas-typography-quote-tracking"
+    "--atlas-typography-quote-tracking",
+    "--atlas-typography-stat-leading"
    ],
    "a11y": {
     "pattern": "figure with blockquote and figcaption",
@@ -30297,14 +32526,13 @@ window.ATLAS_DATA = {
     "--atlas-component-sparkline-root-color",
     "--atlas-component-sparkline-root-text",
     "--atlas-density-space-1",
+    "--atlas-density-space-12",
+    "--atlas-density-space-16",
     "--atlas-density-space-2",
+    "--atlas-density-space-24",
+    "--atlas-density-space-32",
+    "--atlas-density-space-8",
     "--atlas-size-icon-lg",
-    "--atlas-space-12",
-    "--atlas-space-16",
-    "--atlas-space-2",
-    "--atlas-space-24",
-    "--atlas-space-32",
-    "--atlas-space-8",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ]
@@ -30510,8 +32738,7 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
@@ -30519,12 +32746,13 @@ window.ATLAS_DATA = {
     "--atlas-component-split-pane-root-bg",
     "--atlas-component-split-pane-root-line",
     "--atlas-component-split-pane-separator-bg",
+    "--atlas-density-space-2",
     "--atlas-density-space-4",
+    "--atlas-density-space-8",
+    "--atlas-focus-ring-width",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
     "--atlas-size-icon-lg",
-    "--atlas-space-2",
-    "--atlas-space-8",
     "--atlas-split-pane-block-size"
    ]
   },
@@ -30624,11 +32852,11 @@ window.ATLAS_DATA = {
     "--atlas-component-stat-root-border",
     "--atlas-density-space-1",
     "--atlas-density-space-4",
-    "--atlas-leading-18",
     "--atlas-radius-surface",
-    "--atlas-size-12",
+    "--atlas-size-icon-xs",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
+    "--atlas-typography-caption-leading",
     "--atlas-typography-heading-h2-leading",
     "--atlas-typography-heading-h2-size",
     "--atlas-typography-heading-h2-tracking",
@@ -30811,9 +33039,8 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
-    "--atlas-border-width-thick",
+    "--atlas-border-heavy",
+    "--atlas-border-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-brand-muted",
     "--atlas-color-bg-hover",
@@ -30839,23 +33066,23 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-8",
-    "--atlas-font-weight-400",
+    "--atlas-focus-ring-width",
+    "--atlas-layer-base",
     "--atlas-radius-control",
-    "--atlas-radius-sm",
-    "--atlas-size-8",
+    "--atlas-radius-inner",
     "--atlas-size-control-lg",
     "--atlas-size-control-sm",
+    "--atlas-size-icon-2xs",
     "--atlas-size-icon-lg",
-    "--atlas-space-16",
-    "--atlas-space-3",
+    "--atlas-state-focus",
     "--atlas-table-max-block-size",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-body-small-tracking",
+    "--atlas-typography-caption-weight",
     "--atlas-typography-overline-leading",
     "--atlas-typography-overline-size",
-    "--atlas-typography-overline-tracking",
-    "--atlas-z-10"
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Native table; scroll region",
@@ -31127,10 +33354,10 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2-5",
     "--atlas-density-space-3",
     "--atlas-radius-pill",
-    "--atlas-size-12",
-    "--atlas-size-32",
     "--atlas-size-icon-lg",
     "--atlas-size-icon-md",
+    "--atlas-size-icon-xl",
+    "--atlas-size-icon-xs",
     "--atlas-size-tap-target",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
@@ -31446,8 +33673,8 @@ window.ATLAS_DATA = {
     "--atlas-color-status-success-text",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
-    "--atlas-space-1",
-    "--atlas-font-size-10",
+    "--atlas-density-space-1",
+    "--atlas-typography-caption-size",
     "--atlas-color-bg-highlight",
     "--atlas-color-text-on-highlight"
    ],
@@ -31611,7 +33838,6 @@ window.ATLAS_DATA = {
     "--atlas-density-space-5",
     "--atlas-radius-pill",
     "--atlas-size-icon-sm",
-    "--atlas-space-0-5",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size"
    ],
@@ -31802,7 +34028,6 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-default",
     "--atlas-border-emphasis",
-    "--atlas-border-focus",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-brand-muted",
     "--atlas-color-bg-hover",
@@ -31831,11 +34056,11 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-radius-control",
     "--atlas-radius-pill",
-    "--atlas-size-40",
+    "--atlas-size-icon-2xl",
     "--atlas-size-icon-md",
-    "--atlas-space-1-5",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h6-leading",
@@ -32025,9 +34250,9 @@ window.ATLAS_DATA = {
     "--atlas-component-export-menu-item-gap",
     "--atlas-component-export-menu-trigger-gap",
     "--atlas-density-space-0-5",
+    "--atlas-density-space-10",
     "--atlas-density-space-2",
-    "--atlas-size-8",
-    "--atlas-space-10",
+    "--atlas-size-icon-2xs",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-overline-family",
@@ -32799,7 +35024,6 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-hover",
     "--atlas-color-action-primary-text",
@@ -32815,9 +35039,10 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
     "--atlas-size-control-md",
     "--atlas-size-control-sm",
@@ -33009,8 +35234,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-border-default",
-    "--atlas-border-focus",
-    "--atlas-border-width-none",
+    "--atlas-border-none",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
@@ -33032,9 +35256,10 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
-    "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
+    "--atlas-focus-ring-width",
     "--atlas-motion-duration-100",
+    "--atlas-motion-easing-standard",
     "--atlas-radius-pill",
     "--atlas-radius-surface",
     "--atlas-size-icon-lg",
@@ -33206,9 +35431,8 @@ window.ATLAS_DATA = {
     "--atlas-component-output-root-gap",
     "--atlas-component-output-value-text",
     "--atlas-density-space-1",
-    "--atlas-easing-standard",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
+    "--atlas-motion-easing-standard",
     "--atlas-typography-body-small-leading",
     "--atlas-typography-body-small-size",
     "--atlas-typography-heading-h2-leading",
@@ -33470,10 +35694,12 @@ window.ATLAS_DATA = {
    "total": 118,
    "cssSections": 116,
    "jsEnhancers": 71,
-   "primitiveTokens": 171,
-   "betaPrimitiveTokens": 16,
-   "semanticTokens": 351,
-   "betaSemanticTokens": 40,
+   "primitiveTokens": 318,
+   "experimentalPrimitiveTokens": 2,
+   "deprecatedPrimitiveTokens": 31,
+   "semanticTokens": 395,
+   "experimentalSemanticTokens": 6,
+   "deprecatedSemanticTokens": 5,
    "componentTokens": 441,
    "contracts": 116
   }
@@ -33655,7 +35881,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.23.1",
    "date": "2026-12-16",
-   "summary": "The Spacing page and the token list read in numeric order: --atlas-space-0, --atlas-space-px, --atlas-space-0-5, --atlas-space-1, --atlas-space-1-5, --atlas-space-2 and so on to --atlas-space-32."
+   "summary": "The Spacing page and the token list read in numeric order: --atlas-density-space-0, --atlas-space-px, --atlas-density-space-0-5, --atlas-density-space-1, --atlas-density-space-1-5, --atlas-density-space-2 and so on to --atlas-density-space-32."
   },
   {
    "version": "1.24.0",
@@ -33851,6 +36077,11 @@ window.ATLAS_DATA = {
    "version": "1.60.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.60.0: semantic typography system with Inter, semantic role layers, DTCG qualification and contrast fixes. Inter is vendored as a self-hosted variable woff2 (400 to 700) in _core/assets/fonts/inter with its SIL Open Font License, while ABeeZee stays the display and heading family at weight 400 with synthetic bold disabled. 24 semantic typography roles (display, heading h1-h6, body xlarge to small, label, caption, overline, code, stat, quote, legal) each carry family, size, weight, leading and tracking exported as --atlas-typography-*; base HTML, the 27 atlas-type-* classes and component CSS consume the semantic roles only and no text size sits below 12px. Semantic role layers were added for radius (control, surface, overlay, pill), border width (hairline, default, emphasis, focus), size (control, icon, avatar, tap-target), spacing (inline, stack, section, page-gutter) and container (sm to 2xl, prose), with computed values held identical. DTCG qualification: every math value in semantics.json carries $extensions.atlas.expression {type: calc, formula}; the build fails if an expression poses as a plain alias, and a pure-DTCG interop export at _external/tokens/atlas-tokens.dtcg.json carries every expression pre-resolved (963 tokens, 878 standard aliases, 0 expressions). High-contrast dark overrides were fixed so all 226 high-contrast pairs pass their targets: the lowest text pair is 7.51:1 against the 7:1 AAA target and the lowest UI pair is 3.35:1 against 3:1, with 66 of 144 semantic colour roles overridden and the rest inheriting standard values. 171 primitives (16 beta), 351 semantic tokens (40 beta), 441 component tokens, 452 contrast checks, 116 contracts and 118 specifications; primitive-audit.md and semantic-audit.md updated to 1.60.0; index.html typography and foundation tables render the semantic roles; README and kit README updated for Inter; visual baselines refreshed after the body moved to Inter. 086-entry.js bumps to 1.60.0."
+  },
+  {
+   "version": "1.61.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.61.0: enforced token architecture, primitive taxonomy, semantic layer completion and colour audit. The build now enforces the three-tier architecture: primitive tokens live in the --atlas-p-* namespace and any direct primitive reference outside the Tokens section and component-token aliases fails the build; the allowlist is empty and the count is 0, down from 2,419 direct references counted in the 1.60.0 audit. Primitive taxonomy split dimension.icon.*, dimension.target.*, dimension.container.*, breakpoint.*, offset.* and measure.* out of the overloaded size.* scale; color.error.* became the deprecated alias of color.danger.* and the old z.* steps became deprecated aliases of the renumbered scale. Semantic layers for motion, state, shadows and stacking (layer.base through layer.tooltip) were completed, the 6-series dataviz palette rebuilt on dedicated primitive palettes with syntax and scrim palettes, and every token carries stable, experimental or deprecated status (318 primitives: 2 experimental, 31 deprecated; 395 semantic including 10 feedback cues: 6 experimental, 5 deprecated). Expanded contrast coverage matrix added to the build: 260 generated pairs across 8 categories (core, icons, status, interactive, disabled, inverse/nav, focus, dataviz) checked in light, dark, high and high-dark for the default brand and a sample brand override, 2,080 checks in all, on top of the 452 documented pair checks. Lowest text/UI ratios: light 4.69:1 / 3.35:1, dark 4.94:1 / 3.23:1, high 7.12:1 / 3.56:1, high-dark 7.27:1 / 3.91:1. Dataviz separation in OKLab under normal, protan and deutan simulation (Machado) has a measured minimum of 0.126 against the 0.08 target. Fixed along the way: added color.border.focus-on-nav and moved navbar, bottom navigation and lightbox focus rings to it, added high-contrast nav surfaces and text, accent fill, dark highlight wash and dark high-polarity danger action fills (74 high-contrast overrides). primitive-audit.md and semantic-audit.md rewritten to 1.61.0 with the taxonomy and status vocabulary, tokens.md carries a deprecated aliases table, README and GOVERNANCE updated, 441 component tokens, 116 contracts and 118 specifications. 086-entry.js bumps to 1.61.0."
   }
  ],
  "colorPalettes": {

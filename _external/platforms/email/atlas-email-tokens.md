@@ -1,4 +1,4 @@
-# Atlas Design 1.60.0: email tokens
+# Atlas Design 1.61.0: email tokens
 
 Static values for HTML email. Email clients drop CSS custom properties, so every value here is literal: inline them on the element (`style="color: #151719"`) or use the generated classes in `_external/platforms/email/atlas-email.css`. The dark column applies through the class media query or a dark-mode inline override.
 
@@ -12,17 +12,17 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.bg.surface-sunken` | `--atlas-color-bg-surface-sunken` | `ae-bg-surface-sunken` | `#f0f1f2` | `#000000` | Recessed surface: wells, table headers, code blocks and skeleton placeholders. |
 | `color.bg.inverse` | `--atlas-color-bg-inverse` | `ae-bg-inverse` | `#1b1e22` | `#f0f1f2` | Inverse surface for tooltips, snackbars and inverse sections; text on it uses text.inverse. |
 | `color.bg.brand-subtle` | `--atlas-color-bg-brand-subtle` | `ae-bg-brand-subtle` | `#dff0ff` | `#031f35` | Soft brand wash for badges, tags, avatars and selected brand surfaces. |
-| `color.bg.accent-subtle` | `--atlas-color-bg-accent-subtle` | `ae-bg-accent-subtle` | `#f2f7ff` | `#1e2f47` | Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet. |
-| `color.bg.nav` | `--atlas-color-bg-nav` | `ae-bg-nav` | `#1e2f47` | `#1e2f47` | Navigation bar, tab bar and other dark brand surfaces; text on it uses text.on-nav. |
+| `color.bg.accent-subtle` | `--atlas-color-bg-accent-subtle` | `ae-bg-accent-subtle` | `#f9f5ff` | `#35274c` | Soft accent wash for the atlas-bg-accent-subtle utility. Experimental: utility-only; no component inherits it yet. |
+| `color.bg.nav` | `--atlas-color-bg-nav` | `ae-bg-nav` | `#35274c` | `#35274c` | Navigation bar, tab bar and other dark brand surfaces; text on it uses text.on-nav. |
 | `color.bg.hover` | `--atlas-color-bg-hover` | `ae-bg-hover` | `#f0f1f2` | `#2e3237` | Neutral hover wash for rows, list items and interactive surfaces. |
 | `color.bg.active` | `--atlas-color-bg-active` | `ae-bg-active` | `#e6e8ea` | `#43484e` | Neutral pressed wash for interactive surfaces while active. |
 | `color.bg.selected` | `--atlas-color-bg-selected` | `ae-bg-selected` | `#dff0ff` | `#013151` | Selected row, item or option background; pair with border.selected or a check mark so selection is not colour alone. |
 | `color.bg.disabled` | `--atlas-color-bg-disabled` | `ae-bg-disabled` | `#f7f8f8` | `#43484e` | Disabled control background; pair with text.disabled and a non-colour cue. |
-| `color.bg.scrim` | `--atlas-color-bg-scrim` | `ae-bg-scrim` | `#1b1e228c` | `#000000b3` | Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind. |
+| `color.bg.scrim` | `--atlas-color-bg-scrim` | `ae-bg-scrim` | `#1b1e228c` | `#000000b3` | Modal backdrop behind dialogs, drawers, sheets and lightboxes; aliases the scrim primitive palette. |
 | `color.bg.brand-muted` | `--atlas-color-bg-brand-muted` | `ae-bg-brand-muted` | `#f0f8ff` | `#031f35` | Quietest brand wash for emphasised table columns and notification rows. |
 | `color.bg.inverse-subtle` | `--atlas-color-bg-inverse-subtle` | `ae-bg-inverse-subtle` | `#2e3237` | `#e6e8ea` | Second inverse surface inside bg.inverse for hover or a raised region. |
-| `color.bg.nav-hover` | `--atlas-color-bg-nav-hover` | `ae-bg-nav-hover` | `#294164` | `#294164` | Hover background for an item on bg.nav. |
-| `color.bg.nav-selected` | `--atlas-color-bg-nav-selected` | `ae-bg-nav-selected` | `#355483` | `#355483` | Selected item background on bg.nav. |
+| `color.bg.nav-hover` | `--atlas-color-bg-nav-hover` | `ae-bg-nav-hover` | `#4b366c` | `#4b366c` | Hover background for an item on bg.nav. |
+| `color.bg.nav-selected` | `--atlas-color-bg-nav-selected` | `ae-bg-nav-selected` | `#61458d` | `#61458d` | Selected item background on bg.nav. |
 | `color.bg.input-readonly` | `--atlas-color-bg-input-readonly` | `ae-bg-input-readonly` | `#f0f1f2` | `#2e3237` | Read-only field background; use instead of bg.surface when a field cannot be edited. |
 | `color.bg.skeleton` | `--atlas-color-bg-skeleton` | `ae-bg-skeleton` | `#888d92` | `#72767c` | Skeleton placeholder base block while content loads; decorative and hidden from assistive technology. |
 | `color.bg.skeleton-shimmer` | `--atlas-color-bg-skeleton-shimmer` | `ae-bg-skeleton-shimmer` | `#a6aaae` | `#5a6065` | Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion. |
@@ -38,7 +38,7 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.text.link` | `--atlas-color-text-link` | `ae-text-link` | `#00446e` | `#84c7ff` | Inline links and link-styled buttons on surfaces; keep the underline so colour is not the only cue. |
 | `color.text.link-hover` | `--atlas-color-text-link-hover` | `ae-text-link-hover` | `#013151` | `#bee0fe` | Hover state of inline links. |
 | `color.text.brand` | `--atlas-color-text-brand` | `ae-text-brand` | `#00446e` | `#84c7ff` | Brand-coloured text on surfaces when it is not a link, such as a checked option mark. |
-| `color.text.accent` | `--atlas-color-text-accent` | `ae-text-accent` | `#355483` | `#a4c1ed` | Accent-coloured text on surfaces for accent emphasis. |
+| `color.text.accent` | `--atlas-color-text-accent` | `ae-text-accent` | `#61458d` | `#c9b6ef` | Accent-coloured text on surfaces for accent emphasis. |
 | `color.text.on-highlight` | `--atlas-color-text-on-highlight` | `ae-text-on-highlight` | `#1b1e22` | `#ffffff` | Text on bg.highlight and bg.highlight-active, keeping 4.5:1 contrast. |
 | `color.text.inverse-secondary` | `--atlas-color-text-inverse-secondary` | `ae-text-inverse-secondary` | `#d7d9dc` | `#43484e` | Supporting text on bg.inverse and inverse sections. |
 | `color.text.link-inverse` | `--atlas-color-text-link-inverse` | `ae-text-link-inverse` | `#84c7ff` | `#00446e` | Links on bg.inverse and inverse sections. |
@@ -49,6 +49,7 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.border.input` | `--atlas-color-border-input` | `ae-border-input` | `#72767c` | `#a6aaae` | Form control outline; meets 3:1 against surface, canvas, sunken and hover washes. |
 | `color.border.focus` | `--atlas-color-border-focus` | `ae-border-focus` | `#05588c` | `#84c7ff` | Focus ring colour for controls on light and dark surfaces; meets 3:1. |
 | `color.border.focus-on-inverse` | `--atlas-color-border-focus-on-inverse` | `ae-border-focus-on-inverse` | `#84c7ff` | `#00446e` | Focus ring on inverse surfaces in both themes; use on inverse buttons and links. |
+| `color.border.focus-on-nav` | `--atlas-color-border-focus-on-nav` | `ae-border-focus-on-nav` | `#84c7ff` | `#84c7ff` | Focus ring on the dark navigation, bottom navigation and lightbox surfaces in both themes; meets 3:1. |
 | `color.border.danger` | `--atlas-color-border-danger` | `ae-border-danger` | `#d5322f` | `#f8877b` | Invalid field or validation outline; pair with an error message, never colour alone. |
 | `color.border.brand` | `--atlas-color-border-brand` | `ae-border-brand` | `#05588c` | `#84c7ff` | Brand accent rule such as the quote marker bar; meets 3:1. |
 | `color.border.selected` | `--atlas-color-border-selected` | `ae-border-selected` | `#05588c` | `#84c7ff` | Selected card or option outline; pair with a check mark or selected surface. |
@@ -81,7 +82,7 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.action.inverse-disabled.text` | `--atlas-color-action-inverse-disabled-text` | `ae-action-inverse-disabled-text` | `#a6aaae` | `#72767c` | Disabled text and icons on inverse buttons and inverse ghost buttons. |
 | `color.action.danger-ghost.text` | `--atlas-color-action-danger-ghost-text` | `ae-action-danger-ghost-text` | `#8a0e11` | `#f8877b` | Destructive text action on a neutral surface, such as a danger menu item. |
 | `color.action.danger-ghost.bg-hover` | `--atlas-color-action-danger-ghost-bg-hover` | `ae-action-danger-ghost-bg-hover` | `#ffddd9` | `#380706` | Hover background of a destructive ghost action or danger menu item. |
-| `color.accent.bg` | `--atlas-color-accent-bg` | `ae-accent-bg` | `#456ba2` | `#7da2d8` | Solid accent fill for accent emphasis, currently the accent floating action button. |
+| `color.accent.bg` | `--atlas-color-accent-bg` | `ae-accent-bg` | `#7a59ae` | `#ad94da` | Solid accent fill for accent emphasis, currently the accent floating action button. |
 | `color.accent.on` | `--atlas-color-accent-on` | `ae-accent-on` | `#ffffff` | `#0a0b0c` | Text and icons on accent.bg; meets 4.5:1 in both themes. |
 | `color.status.success.bg` | `--atlas-color-status-success-bg` | `ae-status-success-bg` | `#d5eeda` | `#01230e` | Success background wash for a success alert, badge, tag or toast. |
 | `color.status.success.border` | `--atlas-color-status-success-border` | `ae-status-success-border` | `#77c08b` | `#06582b` | Success outline for completed or verified states and items. |
@@ -90,7 +91,7 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.status.success.solid-bg` | `--atlas-color-status-success-solid-bg` | `ae-status-success-solid-bg` | `#08743a` | `#46a968` | Solid success fill for solid badges, banner markers and alert icons; pair with status.success.solid-text. |
 | `color.status.success.solid-text` | `--atlas-color-status-success-solid-text` | `ae-status-success-solid-text` | `#ffffff` | `#0a0b0c` | Text and icons on status.success.solid-bg; meets 4.5:1. |
 | `color.status.warning.bg` | `--atlas-color-status-warning-bg` | `ae-status-warning-bg` | `#ffebd6` | `#3c2201` | Warning background wash for a warning alert, badge, tag or toast. |
-| `color.status.warning.border` | `--atlas-color-status-warning-border` | `ae-status-warning-border` | `#fec07b` | `#975d04` | Warning outline for warning state borders. Beta: status border role kept for warning; no component inherits it yet. |
+| `color.status.warning.border` | `--atlas-color-status-warning-border` | `ae-status-warning-border` | `#fec07b` | `#975d04` | Warning outline for warning state borders. |
 | `color.status.warning.text` | `--atlas-color-status-warning-text` | `ae-status-warning-text` | `#693f02` | `#ffd6ab` | Text on status.warning.bg and in warning messages; meets 4.5:1. |
 | `color.status.warning.icon` | `--atlas-color-status-warning-icon` | `ae-status-warning-icon` | `#975d04` | `#faaa4a` | Warning icon, meter fill and progress tone on surfaces and subtle warning backgrounds; meets 3:1. |
 | `color.status.warning.solid-bg` | `--atlas-color-status-warning-solid-bg` | `ae-status-warning-solid-bg` | `#c97f13` | `#faaa4a` | Solid warning fill for solid badges, banner markers and alert icons; pair with status.warning.solid-text. |
@@ -101,55 +102,59 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.status.danger.icon` | `--atlas-color-status-danger-icon` | `ae-status-danger-icon` | `#b31319` | `#ec5c52` | Danger icon, meter fill and progress tone on surfaces and subtle danger backgrounds; meets 3:1. |
 | `color.status.danger.solid-bg` | `--atlas-color-status-danger-solid-bg` | `ae-status-danger-solid-bg` | `#d5322f` | `#ec5c52` | Solid danger fill for solid badges, banner markers and alert icons; pair with status.danger.solid-text. |
 | `color.status.danger.solid-text` | `--atlas-color-status-danger-solid-text` | `ae-status-danger-solid-text` | `#ffffff` | `#0a0b0c` | Text and icons on status.danger.solid-bg; meets 4.5:1. |
-| `color.status.info.bg` | `--atlas-color-status-info-bg` | `ae-status-info-bg` | `#d0ecf1` | `#002126` | Info background wash for a info alert, badge, tag or toast. |
-| `color.status.info.border` | `--atlas-color-status-info-border` | `ae-status-info-border` | `#67bbca` | `#00535e` | Info outline for informational state borders. Beta: status border role kept for info; no component inherits it yet. |
-| `color.status.info.text` | `--atlas-color-status-info-text` | `ae-status-info-text` | `#00535e` | `#a2d5de` | Text on status.info.bg and in info messages; meets 4.5:1. |
-| `color.status.info.icon` | `--atlas-color-status-info-icon` | `ae-status-info-icon` | `#0b6d7a` | `#20a4b7` | Info icon, meter fill and progress tone on surfaces and subtle info backgrounds; meets 3:1. |
-| `color.status.info.solid-bg` | `--atlas-color-status-info-solid-bg` | `ae-status-info-solid-bg` | `#00535e` | `#20a4b7` | Solid info fill for solid badges, banner markers and alert icons; pair with status.info.solid-text. |
+| `color.status.info.bg` | `--atlas-color-status-info-bg` | `ae-status-info-bg` | `#d7ebea` | `#191d1d` | Info background wash for a info alert, badge, tag or toast. |
+| `color.status.info.border` | `--atlas-color-status-info-border` | `ae-status-info-border` | `#7fb9b9` | `#005455` | Info outline for informational state borders. |
+| `color.status.info.text` | `--atlas-color-status-info-text` | `ae-status-info-text` | `#005455` | `#a1d6d6` | Text on status.info.bg and in info messages; meets 4.5:1. |
+| `color.status.info.icon` | `--atlas-color-status-info-icon` | `ae-status-info-icon` | `#0d6e6f` | `#54a2a2` | Info icon, meter fill and progress tone on surfaces and subtle info backgrounds; meets 3:1. |
+| `color.status.info.solid-bg` | `--atlas-color-status-info-solid-bg` | `ae-status-info-solid-bg` | `#005455` | `#54a2a2` | Solid info fill for solid badges, banner markers and alert icons; pair with status.info.solid-text. |
 | `color.status.info.solid-text` | `--atlas-color-status-info-solid-text` | `ae-status-info-solid-text` | `#ffffff` | `#0a0b0c` | Text and icons on status.info.solid-bg; meets 4.5:1. |
-| `color.dataviz.1` | `--atlas-color-dataviz-1` | `ae-dataviz-1` | `#037fc7` | `#3d99df` | Categorical chart series 1 of 11 (start here); use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.2` | `--atlas-color-dataviz-2` | `ae-dataviz-2` | `#0a8f9b` | `#49a8b3` | Categorical chart series 2 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.3` | `--atlas-color-dataviz-3` | `ae-dataviz-3` | `#c94636` | `#e06857` | Categorical chart series 3 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.4` | `--atlas-color-dataviz-4` | `ae-dataviz-4` | `#3f68b5` | `#7e9dd6` | Categorical chart series 4 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.5` | `--atlas-color-dataviz-5` | `ae-dataviz-5` | `#af6300` | `#cc7d2a` | Categorical chart series 5 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.6` | `--atlas-color-dataviz-6` | `ae-dataviz-6` | `#89702e` | `#b7a479` | Categorical chart series 6 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.7` | `--atlas-color-dataviz-7` | `ae-dataviz-7` | `#646a6f` | `#969ca2` | Categorical chart series 7 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.8` | `--atlas-color-dataviz-8` | `ae-dataviz-8` | `#715e01` | `#c6a933` | Categorical chart series 8 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.9` | `--atlas-color-dataviz-9` | `ae-dataviz-9` | `#8d6161` | `#c19594` | Categorical chart series 9 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.10` | `--atlas-color-dataviz-10` | `ae-dataviz-10` | `#6e5839` | `#bfa37b` | Categorical chart series 10 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.11` | `--atlas-color-dataviz-11` | `ae-dataviz-11` | `#7c695d` | `#ab9d94` | Categorical chart series 11 of 11; use series in order and pair each with a label or pattern, never colour alone. |
-| `color.dataviz.seq.1` | `--atlas-color-dataviz-seq-1` | `ae-dataviz-seq-1` | `#d0ecf1` | `#002126` | Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.2` | `--atlas-color-dataviz-seq-2` | `ae-dataviz-seq-2` | `#a2d5de` | `#003941` | Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.3` | `--atlas-color-dataviz-seq-3` | `ae-dataviz-seq-3` | `#67bbca` | `#00535e` | Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.4` | `--atlas-color-dataviz-seq-4` | `ae-dataviz-seq-4` | `#20a4b7` | `#0b6d7a` | Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.5` | `--atlas-color-dataviz-seq-5` | `ae-dataviz-seq-5` | `#098899` | `#098899` | Sequential chart scale step 5 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.6` | `--atlas-color-dataviz-seq-6` | `ae-dataviz-seq-6` | `#00535e` | `#20a4b7` | Sequential chart scale step 6 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.seq.7` | `--atlas-color-dataviz-seq-7` | `ae-dataviz-seq-7` | `#002126` | `#a2d5de` | Sequential chart scale step 7 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.1` | `--atlas-color-dataviz-div-1` | `ae-dataviz-div-1` | `#8a0e11` | `#f8877b` | Diverging chart scale step 1 of 7, strong negative (red). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.2` | `--atlas-color-dataviz-div-2` | `ae-dataviz-div-2` | `#d5322f` | `#d5322f` | Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.3` | `--atlas-color-dataviz-div-3` | `ae-dataviz-div-3` | `#feb5ac` | `#5f0c0c` | Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.4` | `--atlas-color-dataviz-div-4` | `ae-dataviz-div-4` | `#e6e8ea` | `#43484e` | Diverging chart scale step 4 of 7, neutral midpoint. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.5` | `--atlas-color-dataviz-div-5` | `ae-dataviz-div-5` | `#a2d5de` | `#003941` | Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.6` | `--atlas-color-dataviz-div-6` | `ae-dataviz-div-6` | `#098899` | `#098899` | Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.div.7` | `--atlas-color-dataviz-div-7` | `ae-dataviz-div-7` | `#00535e` | `#67bbca` | Diverging chart scale step 7 of 7, strong positive (blue). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet. |
-| `color.dataviz.grid` | `--atlas-color-dataviz-grid` | `ae-dataviz-grid` | `#e6e8ea` | `#43484e` | Chart gridline colour, decorative only. Beta: chart role kept for hand-authored charts; no component inherits it yet. |
-| `color.dataviz.axis` | `--atlas-color-dataviz-axis` | `ae-dataviz-axis` | `#72767c` | `#a6aaae` | Chart axis lines and ticks, 3:1 on surfaces. Beta: chart role kept for hand-authored charts; no component inherits it yet. |
-| `color.dataviz.neutral` | `--atlas-color-dataviz-neutral` | `ae-dataviz-neutral` | `#888d92` | `#888d92` | De-emphasised, no-data or other chart series, 3:1. Beta: chart role kept for hand-authored charts; no component inherits it yet. |
-| `color.dataviz.positive` | `--atlas-color-dataviz-positive` | `ae-dataviz-positive` | `#08743a` | `#46a968` | Chart gain colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet. |
-| `color.dataviz.negative` | `--atlas-color-dataviz-negative` | `ae-dataviz-negative` | `#d5322f` | `#ec5c52` | Chart loss colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet. |
+| `color.dataviz.1` | `--atlas-color-dataviz-1` | `ae-dataviz-1` | `#752870` | `#e7566b` | Categorical chart series 1 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.2` | `--atlas-color-dataviz-2` | `ae-dataviz-2` | `#c27600` | `#00f0f2` | Categorical chart series 2 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.3` | `--atlas-color-dataviz-3` | `ae-dataviz-3` | `#5f80f5` | `#6684fb` | Categorical chart series 3 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.4` | `--atlas-color-dataviz-4` | `ae-dataviz-4` | `#924200` | `#ffba00` | Categorical chart series 4 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.5` | `--atlas-color-dataviz-5` | `ae-dataviz-5` | `#cd509f` | `#00b5ce` | Categorical chart series 5 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.6` | `--atlas-color-dataviz-6` | `ae-dataviz-6` | `#611300` | `#b53989` | Categorical chart series 6 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern. |
+| `color.dataviz.7` | `--atlas-color-dataviz-7` | `ae-dataviz-7` | `#752870` | `#e7566b` | Deprecated: the categorical palette is capped at 6 series; this token cycles to series 1. Use direct labels, markers or patterns instead of more colours. |
+| `color.dataviz.8` | `--atlas-color-dataviz-8` | `ae-dataviz-8` | `#c27600` | `#00f0f2` | Deprecated: the categorical palette is capped at 6 series; this token cycles to series 2. Use direct labels, markers or patterns instead of more colours. |
+| `color.dataviz.9` | `--atlas-color-dataviz-9` | `ae-dataviz-9` | `#5f80f5` | `#6684fb` | Deprecated: the categorical palette is capped at 6 series; this token cycles to series 3. Use direct labels, markers or patterns instead of more colours. |
+| `color.dataviz.10` | `--atlas-color-dataviz-10` | `ae-dataviz-10` | `#924200` | `#ffba00` | Deprecated: the categorical palette is capped at 6 series; this token cycles to series 4. Use direct labels, markers or patterns instead of more colours. |
+| `color.dataviz.11` | `--atlas-color-dataviz-11` | `ae-dataviz-11` | `#cd509f` | `#00b5ce` | Deprecated: the categorical palette is capped at 6 series; this token cycles to series 5. Use direct labels, markers or patterns instead of more colours. |
+| `color.dataviz.seq.1` | `--atlas-color-dataviz-seq-1` | `ae-dataviz-seq-1` | `#d7ebea` | `#191d1d` | Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.seq.2` | `--atlas-color-dataviz-seq-2` | `ae-dataviz-seq-2` | `#a1d6d6` | `#003a3b` | Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.seq.3` | `--atlas-color-dataviz-seq-3` | `ae-dataviz-seq-3` | `#7fb9b9` | `#005455` | Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.seq.4` | `--atlas-color-dataviz-seq-4` | `ae-dataviz-seq-4` | `#54a2a2` | `#0d6e6f` | Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.seq.5` | `--atlas-color-dataviz-seq-5` | `ae-dataviz-seq-5` | `#308888` | `#308888` | Sequential chart scale step 5 of 7, low to high magnitude. |
+| `color.dataviz.seq.6` | `--atlas-color-dataviz-seq-6` | `ae-dataviz-seq-6` | `#005455` | `#54a2a2` | Sequential chart scale step 6 of 7, low to high magnitude. |
+| `color.dataviz.seq.7` | `--atlas-color-dataviz-seq-7` | `ae-dataviz-seq-7` | `#191d1d` | `#a1d6d6` | Sequential chart scale step 7 of 7, low to high magnitude. |
+| `color.dataviz.div.1` | `--atlas-color-dataviz-div-1` | `ae-dataviz-div-1` | `#8a0e11` | `#f8877b` | Diverging chart scale step 1 of 7, strong negative (red). |
+| `color.dataviz.div.2` | `--atlas-color-dataviz-div-2` | `ae-dataviz-div-2` | `#d5322f` | `#d5322f` | Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.div.3` | `--atlas-color-dataviz-div-3` | `ae-dataviz-div-3` | `#feb5ac` | `#5f0c0c` | Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.div.4` | `--atlas-color-dataviz-div-4` | `ae-dataviz-div-4` | `#e6e8ea` | `#43484e` | Diverging chart scale step 4 of 7, neutral midpoint. |
+| `color.dataviz.div.5` | `--atlas-color-dataviz-div-5` | `ae-dataviz-div-5` | `#a1d6d6` | `#003a3b` | Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.div.6` | `--atlas-color-dataviz-div-6` | `ae-dataviz-div-6` | `#308888` | `#308888` | Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). |
+| `color.dataviz.div.7` | `--atlas-color-dataviz-div-7` | `ae-dataviz-div-7` | `#005455` | `#7fb9b9` | Diverging chart scale step 7 of 7, strong positive (blue). |
+| `color.dataviz.grid` | `--atlas-color-dataviz-grid` | `ae-dataviz-grid` | `#e6e8ea` | `#43484e` | Chart gridline colour, decorative only. |
+| `color.dataviz.axis` | `--atlas-color-dataviz-axis` | `ae-dataviz-axis` | `#72767c` | `#a6aaae` | Chart axis lines and ticks, 3:1 on surfaces. |
+| `color.dataviz.neutral` | `--atlas-color-dataviz-neutral` | `ae-dataviz-neutral` | `#888d92` | `#888d92` | De-emphasised, no-data or other chart series, 3:1. |
+| `color.dataviz.positive` | `--atlas-color-dataviz-positive` | `ae-dataviz-positive` | `#08743a` | `#46a968` | Chart gain colour; always pair with an arrow or sign, never colour alone. |
+| `color.dataviz.negative` | `--atlas-color-dataviz-negative` | `ae-dataviz-negative` | `#d5322f` | `#ec5c52` | Chart loss colour; always pair with an arrow or sign, never colour alone. |
 | `color.icon.primary` | `--atlas-color-icon-primary` | `ae-icon-primary` | `#1b1e22` | `#ffffff` | Default foreground icon on surfaces; shares the value of text.primary for consistency. |
 | `color.icon.secondary` | `--atlas-color-icon-secondary` | `ae-icon-secondary` | `#72767c` | `#bec1c5` | Supporting or muted icon on surfaces; meets 3:1. |
-| `color.code.inline-bg` | `--atlas-color-code-inline-bg` | `ae-code-inline-bg` | `#e6e8ea` | `#43484e` | Inline code chip background. Beta: code palette kept for highlighted code; no component inherits it yet. |
-| `color.code.line-highlight` | `--atlas-color-code-line-highlight` | `ae-code-line-highlight` | `#ffebd6` | `#2e3237` | Highlighted line background inside a code block. Beta: code palette kept for highlighted code; no component renders it yet. |
-| `color.code.comment` | `--atlas-color-code-comment` | `ae-code-comment` | `#5a6065` | `#a6aaae` | Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.punctuation` | `--atlas-color-code-punctuation` | `ae-code-punctuation` | `#43484e` | `#bec1c5` | Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.keyword` | `--atlas-color-code-keyword` | `ae-code-keyword` | `#0665a0` | `#3d99df` | Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.string` | `--atlas-color-code-string` | `ae-code-string` | `#51412b` | `#bfa37b` | Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.number` | `--atlas-color-code-number` | `ae-code-number` | `#6b3c03` | `#cc7d2a` | Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.function` | `--atlas-color-code-function` | `ae-code-function` | `#3f68b5` | `#7e9dd6` | Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.type` | `--atlas-color-code-type` | `ae-code-type` | `#373a3d` | `#969ca2` | Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.variable` | `--atlas-color-code-variable` | `ae-code-variable` | `#a92e21` | `#ee8f7f` | Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
-| `color.code.constant` | `--atlas-color-code-constant` | `ae-code-constant` | `#625146` | `#948277` | Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet. |
+| `color.code.inline-bg` | `--atlas-color-code-inline-bg` | `ae-code-inline-bg` | `#e6e8ea` | `#43484e` | Inline code chip background. |
+| `color.code.line-highlight` | `--atlas-color-code-line-highlight` | `ae-code-line-highlight` | `#ffebd6` | `#2e3237` | Highlighted line background inside a code block. |
+| `color.code.comment` | `--atlas-color-code-comment` | `ae-code-comment` | `#5a6066` | `#9aa1a8` | Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.punctuation` | `--atlas-color-code-punctuation` | `ae-code-punctuation` | `#43484e` | `#c3c8cd` | Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.keyword` | `--atlas-color-code-keyword` | `ae-code-keyword` | `#0665a0` | `#58a9e6` | Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.string` | `--atlas-color-code-string` | `ae-code-string` | `#51412b` | `#d6bfa0` | Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.number` | `--atlas-color-code-number` | `ae-code-number` | `#6b3c03` | `#e3a75a` | Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.function` | `--atlas-color-code-function` | `ae-code-function` | `#3f68b5` | `#8fb0e8` | Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.type` | `--atlas-color-code-type` | `ae-code-type` | `#373a3d` | `#b9c0c6` | Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.variable` | `--atlas-color-code-variable` | `ae-code-variable` | `#a92e21` | `#f08d7e` | Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. |
+| `color.code.constant` | `--atlas-color-code-constant` | `ae-code-constant` | `#625146` | `#b9a89a` | Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. |
+| `color.brand-role.base` | `--atlas-color-brand-role-base` | `ae-brand-role-base` | `#108ad7` | `#4da7ee` | Base brand colour role (brand.500), stable and consumed by brand surfaces and charts. |
+| `color.brand-role.strong` | `--atlas-color-brand-role-strong` | `ae-brand-role-strong` | `#066fb0` | `#84c7ff` | Strong brand action shade role (brand.600), stable. |
+| `color.graphic.black` | `--atlas-color-graphic-black` | `ae-graphic-black` | `#000000` | `#000000` | Pure black for CSS mask luminance, gradient stops and dark edges over colour. |
+| `color.graphic.white` | `--atlas-color-graphic-white` | `ae-graphic-white` | `#ffffff` | `#ffffff` | Pure white for gradients, mask highlights and knob borders over colour. |
 
 ## Type and spacing (px)
 
@@ -188,6 +193,6 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | Radius lg | `radius.lg` | 12 |
 | Radius xl | `radius.xl` | 16 |
 | Radius 2xl | `radius.2xl` | 24 |
-| Radius full | `radius.full` | 999 |
+| Radius full | `radius.full` | 9999 |
 
 Font stack: body and UI is `Inter` first, display and headings are `ABeeZee` first, then `Helvetica Neue, Arial, sans-serif`; mono is `SF Mono, Menlo, Consolas, monospace`. Most email clients load neither web font, so the fallback stack carries the message.

@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.60.0",
+ "version": "1.61.0",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",
@@ -9,14 +9,14 @@
   "_core/contrast-high.json"
  ],
  "counts": {
-  "colors": 144,
-  "dimensions": 167,
+  "colors": 149,
+  "dimensions": 224,
   "density": 29,
-  "tracking": 3,
-  "numbers": 7,
+  "tracking": 5,
+  "numbers": 30,
   "fontFamilies": 3,
-  "durations": 6,
-  "easings": 3,
+  "durations": 12,
+  "easings": 5,
   "shadows": 6
  },
  "platforms": [
@@ -164,7 +164,7 @@
  ],
  "native": {
   "$contract": "atlas.native/1",
-  "version": "1.60.0",
+  "version": "1.61.0",
   "components": 116,
   "contracts": 464,
   "primitives": 24,

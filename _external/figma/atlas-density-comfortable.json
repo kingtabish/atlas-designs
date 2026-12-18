@@ -25,30 +25,15 @@
    "$value": "{space/4}",
    "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker and field."
   },
-  "control-height-sm": {
-   "$type": "dimension",
-   "$value": "{space/8}",
-   "$description": "Block size of small controls such as compact buttons and fields."
-  },
   "gap-section": {
    "$type": "dimension",
    "$value": "{space/8}",
    "$description": "Gap between page sections and major regions. Used by layout primitives and page-header."
   },
-  "control-height-md": {
-   "$type": "dimension",
-   "$value": "{space/10}",
-   "$description": "Default block size of buttons, fields and other controls."
-  },
   "row-height": {
    "$type": "dimension",
    "$value": "{space/11}",
    "$description": "Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table."
-  },
-  "control-height-lg": {
-   "$type": "dimension",
-   "$value": "{space/12}",
-   "$description": "Block size of large controls and touch-first fields."
   }
  },
  "size": {

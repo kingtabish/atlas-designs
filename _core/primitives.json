@@ -4,10 +4,10 @@
   "width": {
    "none": {
     "$type": "dimension",
-    "$value": "0",
+    "$value": "0px",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-border-width-none"
+      "cssVar": "--atlas-p-border-width-none"
      }
     },
     "$description": "No border (0): explicitly clears an edge or resets a border on a component part."
@@ -17,7 +17,7 @@
     "$value": "1px",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-border-width-thin"
+      "cssVar": "--atlas-p-border-width-thin"
      }
     },
     "$description": "1px borders: fields, buttons, cards, dividers and rules."
@@ -28,7 +28,7 @@
     "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-border-width-medium"
+      "cssVar": "--atlas-p-border-width-medium"
      }
     }
    },
@@ -38,7 +38,7 @@
     "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-border-width-thick"
+      "cssVar": "--atlas-p-border-width-thick"
      }
     }
    }
@@ -51,7 +51,7 @@
    "$description": "Pure white: light-theme surface and input fill, and text, icons and borders on brand, nav, status and inverse fills.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-color-white"
+     "cssVar": "--atlas-p-color-white"
     }
    }
   },
@@ -61,7 +61,7 @@
    "$description": "Pure black: dark-theme code and sunken surfaces, and the opaque base for elevation shadows.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-color-black"
+     "cssVar": "--atlas-p-color-black"
     }
    }
   },
@@ -71,7 +71,7 @@
     "$value": "#f0f8ff",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-50"
+      "cssVar": "--atlas-p-color-brand-50"
      }
     },
     "$description": "Lightest brand tint: brand-muted wash, ghost-button hover and secondary text on tonal fills."
@@ -81,7 +81,7 @@
     "$value": "#dff0ff",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-100"
+      "cssVar": "--atlas-p-color-brand-100"
      }
     },
     "$description": "Light brand tint: selected row, brand-subtle wash, secondary button fill and ghost active state."
@@ -91,7 +91,7 @@
     "$value": "#bee0fe",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-200"
+      "cssVar": "--atlas-p-color-brand-200"
      }
     },
     "$description": "Soft brand shade: secondary button hover, selected hover, link hover and dark-mode primary active."
@@ -101,7 +101,7 @@
     "$value": "#84c7ff",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-300"
+      "cssVar": "--atlas-p-color-brand-300"
      }
     },
     "$description": "Bright brand shade: brand borders, focus on inverse, links and brand text on dark, and primary fill in dark."
@@ -111,7 +111,7 @@
     "$value": "#4da7ee",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-400"
+      "cssVar": "--atlas-p-color-brand-400"
      }
     },
     "$description": "Mid brand blue: primary button hover in dark mode."
@@ -121,7 +121,7 @@
     "$value": "#108ad7",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-500"
+      "cssVar": "--atlas-p-color-brand-500"
      }
     },
     "$description": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces."
@@ -131,7 +131,7 @@
     "$value": "#066fb0",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-600"
+      "cssVar": "--atlas-p-color-brand-600"
      }
     },
     "$description": "Brand ramp mid-dark step (600): links the core brand step to the dark brand shades and completes the 11-step brand ramp."
@@ -141,7 +141,7 @@
     "$value": "#05588c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-700"
+      "cssVar": "--atlas-p-color-brand-700"
      }
     },
     "$description": "Core brand shade: primary button fill, brand solid fills, focus ring and brand/selected borders."
@@ -151,7 +151,7 @@
     "$value": "#00446e",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-800"
+      "cssVar": "--atlas-p-color-brand-800"
      }
     },
     "$description": "Dark brand shade: primary hover, secondary text, ghost text, links and brand text on surfaces."
@@ -161,7 +161,7 @@
     "$value": "#013151",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-900"
+      "cssVar": "--atlas-p-color-brand-900"
      }
     },
     "$description": "Deep action shade: primary active, secondary fill, selected background and link hover."
@@ -171,7 +171,7 @@
     "$value": "#031f35",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-brand-950"
+      "cssVar": "--atlas-p-color-brand-950"
      }
     },
     "$description": "Ink brand shade: brand-subtle and brand-muted washes and ghost hover in dark mode."
@@ -182,149 +182,144 @@
   "accent": {
    "50": {
     "$type": "color",
-    "$value": "#f2f7ff",
+    "$value": "#f9f5ff",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-50",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-accent-50"
      }
     },
-    "$description": "Lightest accent wash. Beta: consumed only by the utility-only bg.accent-subtle role; no component inherits it yet."
+    "$description": "Lightest accent wash."
    },
    "100": {
     "$type": "color",
-    "$value": "#e3eeff",
+    "$value": "#efebfb",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-100",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-accent-100"
      }
     },
-    "$description": "Accent ramp light tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent ramp light tint."
    },
    "200": {
     "$type": "color",
-    "$value": "#c9ddfa",
+    "$value": "#e1d6fb",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-200",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-accent-200"
      }
     },
-    "$description": "Accent active tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent active tint."
    },
    "300": {
     "$type": "color",
-    "$value": "#a4c1ed",
+    "$value": "#c9b6ef",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-300"
+      "cssVar": "--atlas-p-color-accent-300"
      }
     },
     "$description": "Light accent shade: accent text and emphasis on dark navigation and inverse surfaces."
    },
    "400": {
     "$type": "color",
-    "$value": "#7da2d8",
+    "$value": "#ad94da",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-400"
+      "cssVar": "--atlas-p-color-accent-400"
      }
     },
     "$description": "Mid accent shade: solid accent fill in dark mode."
    },
    "500": {
     "$type": "color",
-    "$value": "#5d85bf",
+    "$value": "#9473cc",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-500",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-accent-500"
      }
     },
-    "$description": "Mid accent fill. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Mid accent fill."
    },
    "600": {
     "$type": "color",
-    "$value": "#456ba2",
+    "$value": "#7a59ae",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-600"
+      "cssVar": "--atlas-p-color-accent-600"
      }
     },
     "$description": "Accent action shade: solid accent fill and accent text or icons on light surfaces."
    },
    "700": {
     "$type": "color",
-    "$value": "#355483",
+    "$value": "#61458d",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-700"
+      "cssVar": "--atlas-p-color-accent-700"
      }
     },
     "$description": "Deep accent shade: selected item on dark navigation and accent hover."
    },
    "800": {
     "$type": "color",
-    "$value": "#294164",
+    "$value": "#4b366c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-800"
+      "cssVar": "--atlas-p-color-accent-800"
      }
     },
     "$description": "Dark accent shade: hover on the dark navigation bar and accent active state."
    },
    "900": {
     "$type": "color",
-    "$value": "#1e2f47",
+    "$value": "#35274c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-900"
+      "cssVar": "--atlas-p-color-accent-900"
      }
     },
     "$description": "Darkest accent surface: navigation bar background and accent-subtle wash."
    },
    "950": {
     "$type": "color",
-    "$value": "#131e2e",
+    "$value": "#1e1d20",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-accent-950",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-accent-950"
      }
     },
-    "$description": "Accent ramp darkest shade. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent ramp darkest shade."
    },
    "$description": "Secondary colour palette of the default brand: structure and navigation, headers and dark brand surfaces. Steps 50 to 950, base 900.",
    "$palette": "Atlas"
   },
   "neutral": {
-   "25": {
+   "50": {
     "$type": "color",
     "$value": "#f7f8f8",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-25"
+      "cssVar": "--atlas-p-color-neutral-50"
      }
     },
     "$description": "Page canvas background in light theme."
    },
-   "50": {
+   "100": {
     "$type": "color",
     "$value": "#f0f1f2",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-50"
+      "cssVar": "--atlas-p-color-neutral-100"
      }
     },
     "$description": "Light surface shade: sunken wells, hover wash, readonly inputs and dark inverse background."
    },
-   "100": {
+   "150": {
     "$type": "color",
     "$value": "#e6e8ea",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-100"
+      "cssVar": "--atlas-p-color-neutral-150"
      }
     },
     "$description": "Subtle grey: hairline borders, active/disabled washes, skeleton and secondary inverse hover."
@@ -334,215 +329,233 @@
     "$value": "#d7d9dc",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-200"
+      "cssVar": "--atlas-p-color-neutral-200"
      }
     },
     "$description": "Default border shade, secondary text in dark and inverse secondary text; disabled inverse fills."
    },
-   "300": {
+   "250": {
     "$type": "color",
     "$value": "#bec1c5",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-300"
+      "cssVar": "--atlas-p-color-neutral-250"
      }
     },
     "$description": "Tertiary text and secondary icons; subtle neutral status borders."
    },
-   "400": {
+   "300": {
     "$type": "color",
     "$value": "#a6aaae",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-400"
+      "cssVar": "--atlas-p-color-neutral-300"
      }
     },
     "$description": "Placeholder text, disabled text and strong/input borders; inverse muted borders in dark."
    },
-   "500": {
+   "400": {
     "$type": "color",
     "$value": "#888d92",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-500",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-neutral-400",
+      "status": "experimental"
      }
     },
-    "$description": "Neutral ramp mid-grey. Beta: referenced only by the beta color.dataviz.neutral role."
+    "$description": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role."
    },
-   "600": {
+   "500": {
     "$type": "color",
     "$value": "#72767c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-600"
+      "cssVar": "--atlas-p-color-neutral-500"
      }
     },
     "$description": "Mid grey: input borders, disabled text and secondary icons; crossed with inverse muted borders."
    },
-   "700": {
+   "600": {
     "$type": "color",
     "$value": "#5a6065",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-700"
+      "cssVar": "--atlas-p-color-neutral-600"
      }
     },
     "$description": "Tertiary text, placeholders, strong/default borders and dark hover surfaces."
    },
-   "800": {
+   "700": {
     "$type": "color",
     "$value": "#43484e",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-800"
+      "cssVar": "--atlas-p-color-neutral-700"
      }
     },
     "$description": "Secondary text, subtle borders, light hover/disabled surfaces in dark mode."
    },
-   "900": {
+   "800": {
     "$type": "color",
     "$value": "#2e3237",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-900"
+      "cssVar": "--atlas-p-color-neutral-800"
      }
     },
     "$description": "Dark raised and inverse-subtle surfaces, readonly inputs and code line surfaces."
    },
-   "950": {
+   "900": {
     "$type": "color",
     "$value": "#1b1e22",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-950"
+      "cssVar": "--atlas-p-color-neutral-900"
      }
     },
     "$description": "Primary text and icons; inverse surfaces, dark warning text and shadow hue."
    },
-   "1000": {
+   "925": {
     "$type": "color",
     "$value": "#151719",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-1000"
+      "cssVar": "--atlas-p-color-neutral-925"
      }
     },
     "$description": "Deep near-black surface: dark-theme card/input background and solid inverse or neutral button fill."
    },
-   "1050": {
+   "950": {
     "$type": "color",
     "$value": "#0a0b0c",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-neutral-1050"
+      "cssVar": "--atlas-p-color-neutral-950"
      }
     },
     "$description": "Ink black: text on solid brand and status fills, inverse text/border in light theme and dark canvas."
    },
-   "$description": "Neutral. Grey for text, surfaces and borders. Steps 25 to 950, plus 1000 and 1050 for the darkest dark-theme surfaces."
+   "$description": "Neutral. Grey for text, surfaces and borders. Steps 50 to 950 for the darkest dark-theme surfaces."
   },
   "error": {
    "100": {
     "$type": "color",
-    "$value": "#ffddd9",
+    "$value": "{color.danger.100}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-100"
+      "cssVar": "--atlas-p-color-error-100",
+      "status": "deprecated"
      }
     },
-    "$description": "Lightest error tint: danger alert background and subtle danger hover/active washes."
+    "$description": "Deprecated alias of color.danger.100. Use color.danger.100."
    },
    "200": {
     "$type": "color",
-    "$value": "#feb5ac",
+    "$value": "{color.danger.200}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-200"
+      "cssVar": "--atlas-p-color-error-200",
+      "status": "deprecated"
      }
     },
-    "$description": "Soft error shade: danger text on subtle backgrounds and danger hover in dark mode."
+    "$description": "Deprecated alias of color.danger.200. Use color.danger.200."
    },
    "300": {
     "$type": "color",
-    "$value": "#f8877b",
+    "$value": "{color.danger.300}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-300"
+      "cssVar": "--atlas-p-color-error-300",
+      "status": "deprecated"
      }
     },
-    "$description": "Error border and subtle accent: invalid outlines, danger status border and danger ghost text."
+    "$description": "Deprecated alias of color.danger.300. Use color.danger.300."
    },
    "400": {
     "$type": "color",
-    "$value": "#ec5c52",
+    "$value": "{color.danger.400}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-400"
+      "cssVar": "--atlas-p-color-error-400",
+      "status": "deprecated"
      }
     },
-    "$description": "Error icon and solid danger fill in dark mode."
+    "$description": "Deprecated alias of color.danger.400. Use color.danger.400."
    },
    "500": {
     "$type": "color",
-    "$value": "#d5322f",
+    "$value": "{color.danger.500}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-500"
+      "cssVar": "--atlas-p-color-error-500",
+      "status": "deprecated"
      }
     },
-    "$description": "Core destructive red: destructive button fill, invalid field outline and solid danger fill."
+    "$description": "Deprecated alias of color.danger.500. Use color.danger.500."
    },
    "600": {
     "$type": "color",
-    "$value": "#b31319",
+    "$value": "{color.danger.600}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-600"
+      "cssVar": "--atlas-p-color-error-600",
+      "status": "deprecated"
      }
     },
-    "$description": "Destructive button hover, danger icon and required-field marker."
+    "$description": "Deprecated alias of color.danger.600. Use color.danger.600."
    },
    "700": {
     "$type": "color",
-    "$value": "#8a0e11",
+    "$value": "{color.danger.700}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-700"
+      "cssVar": "--atlas-p-color-error-700",
+      "status": "deprecated"
      }
     },
-    "$description": "Error text and active destructive fill: danger alert text, border and ghost destructive text."
+    "$description": "Deprecated alias of color.danger.700. Use color.danger.700."
    },
    "800": {
     "$type": "color",
-    "$value": "#5f0c0c",
+    "$value": "{color.danger.800}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-800",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-error-800",
+      "status": "deprecated"
      }
     },
-    "$description": "Deep error shade. Beta: referenced only by the beta dataviz diverging role."
+    "$description": "Deprecated alias of color.danger.800. Use color.danger.800."
    },
    "900": {
     "$type": "color",
-    "$value": "#380706",
+    "$value": "{color.danger.900}",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-error-900"
+      "cssVar": "--atlas-p-color-error-900",
+      "status": "deprecated"
      }
     },
-    "$description": "Dark error wash: danger alert background in dark theme and subtle danger hover."
+    "$description": "Deprecated alias of color.danger.900. Use color.danger.900."
    },
-   "$description": "Error palette: destructive actions, invalid fields and danger status, from 100 light washes to 900 dark washes."
+   "$description": "Deprecated alias of color.danger (1.61.0: one word per concept, danger everywhere). Use color.danger.*."
   },
   "success": {
+   "50": {
+    "$type": "color",
+    "$value": "#ecfaef",
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-success-50"
+     }
+    }
+   },
    "100": {
     "$type": "color",
     "$value": "#d5eeda",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-100"
+      "cssVar": "--atlas-p-color-success-100"
      }
     },
     "$description": "Success alert background in light theme."
@@ -552,7 +565,7 @@
     "$value": "#aad8b5",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-200"
+      "cssVar": "--atlas-p-color-success-200"
      }
     },
     "$description": "Success text on subtle status backgrounds in dark theme."
@@ -562,7 +575,7 @@
     "$value": "#77c08b",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-300"
+      "cssVar": "--atlas-p-color-success-300"
      }
     },
     "$description": "Success alert border."
@@ -572,7 +585,7 @@
     "$value": "#46a968",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-400"
+      "cssVar": "--atlas-p-color-success-400"
      }
     },
     "$description": "Success icon and solid fill in dark mode."
@@ -582,18 +595,17 @@
     "$value": "#059149",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-500",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-success-500"
      }
     },
-    "$description": "Status green mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Status green mid-step."
    },
    "600": {
     "$type": "color",
     "$value": "#08743a",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-600"
+      "cssVar": "--atlas-p-color-success-600"
      }
     },
     "$description": "Success icon and solid badge or banner fill in light theme."
@@ -603,7 +615,7 @@
     "$value": "#06582b",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-700"
+      "cssVar": "--atlas-p-color-success-700"
      }
     },
     "$description": "Success text and border on subtle green surfaces."
@@ -613,31 +625,50 @@
     "$value": "#003d1b",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-800",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-success-800"
      }
     },
-    "$description": "Deep green step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Deep green step."
    },
    "900": {
     "$type": "color",
     "$value": "#01230e",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-success-900"
+      "cssVar": "--atlas-p-color-success-900"
      }
     },
     "$description": "Dark success wash: success alert background in dark theme."
    },
+   "950": {
+    "$type": "color",
+    "$value": "#06140a",
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-success-950"
+     }
+    }
+   },
    "$description": "Success palette: positive alerts, badges and icons, from 100 light washes to 900 dark washes."
   },
   "warning": {
+   "50": {
+    "$type": "color",
+    "$value": "#fff4e8",
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-warning-50"
+     }
+    }
+   },
    "100": {
     "$type": "color",
     "$value": "#ffebd6",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-100"
+      "cssVar": "--atlas-p-color-warning-100"
      }
     },
     "$description": "Warning alert background and code line highlight in light theme."
@@ -647,7 +678,7 @@
     "$value": "#ffd6ab",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-200"
+      "cssVar": "--atlas-p-color-warning-200"
      }
     },
     "$description": "Search highlight background and warning text on subtle amber in dark theme."
@@ -657,18 +688,17 @@
     "$value": "#fec07b",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-300",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-warning-300"
      }
     },
-    "$description": "Warning border shade. Beta: referenced only by the beta color.status.warning.border role."
+    "$description": "Warning border shade."
    },
    "400": {
     "$type": "color",
     "$value": "#faaa4a",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-400"
+      "cssVar": "--atlas-p-color-warning-400"
      }
     },
     "$description": "Active search highlight, warning icon and warning solid fill in dark mode."
@@ -678,18 +708,17 @@
     "$value": "#f29b1d",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-500",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-warning-500"
      }
     },
-    "$description": "Status amber mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Status amber mid-step."
    },
    "600": {
     "$type": "color",
     "$value": "#c97f13",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-600"
+      "cssVar": "--atlas-p-color-warning-600"
      }
     },
     "$description": "Solid warning badge or banner fill in light theme."
@@ -699,7 +728,7 @@
     "$value": "#975d04",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-700"
+      "cssVar": "--atlas-p-color-warning-700"
      }
     },
     "$description": "Warning icon, border and active highlight on dark surfaces."
@@ -709,7 +738,7 @@
     "$value": "#693f02",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-800"
+      "cssVar": "--atlas-p-color-warning-800"
      }
     },
     "$description": "Warning text on subtle amber surfaces."
@@ -719,170 +748,724 @@
     "$value": "#3c2201",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-warning-900"
+      "cssVar": "--atlas-p-color-warning-900"
      }
     },
     "$description": "Dark warning wash: warning alert background in dark theme."
    },
+   "950": {
+    "$type": "color",
+    "$value": "#190e03",
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-warning-950"
+     }
+    }
+   },
    "$description": "Warning palette: caution alerts, highlights and pending state, from 100 light washes to 900 dark washes."
   },
   "info": {
-   "100": {
+   "50": {
     "$type": "color",
-    "$value": "#d0ecf1",
+    "$value": "#e7fafa",
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-100"
+      "cssVar": "--atlas-p-color-info-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#d7ebea",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-info-100"
      }
     },
     "$description": "Info alert background in light theme."
    },
    "200": {
     "$type": "color",
-    "$value": "#a2d5de",
+    "$value": "#a1d6d6",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-200"
+      "cssVar": "--atlas-p-color-info-200"
      }
     },
     "$description": "Info text on subtle cyan backgrounds in dark theme."
    },
    "300": {
     "$type": "color",
-    "$value": "#67bbca",
+    "$value": "#7fb9b9",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-300",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-info-300"
      }
     },
-    "$description": "Info border and dataviz mid-step. Beta: referenced only by beta status.info.border and dataviz roles."
+    "$description": "Info border and dataviz mid-step."
    },
    "400": {
     "$type": "color",
-    "$value": "#20a4b7",
+    "$value": "#54a2a2",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-400"
+      "cssVar": "--atlas-p-color-info-400"
      }
     },
     "$description": "Info icon and solid info fill in dark mode."
    },
    "500": {
     "$type": "color",
-    "$value": "#098899",
+    "$value": "#308888",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-500",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-info-500"
      }
     },
-    "$description": "Info mid-step. Beta: referenced only by the beta dataviz diverging and sequential roles."
+    "$description": "Info mid-step."
    },
    "600": {
     "$type": "color",
-    "$value": "#0b6d7a",
+    "$value": "#0d6e6f",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-600"
+      "cssVar": "--atlas-p-color-info-600"
      }
     },
     "$description": "Info icon in light theme."
    },
    "700": {
     "$type": "color",
-    "$value": "#00535e",
+    "$value": "#005455",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-700"
+      "cssVar": "--atlas-p-color-info-700"
      }
     },
     "$description": "Info solid badge or banner fill and info text on subtle cyan surfaces."
    },
    "800": {
     "$type": "color",
-    "$value": "#003941",
+    "$value": "#003a3b",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-800",
-      "status": "beta"
+      "cssVar": "--atlas-p-color-info-800"
      }
     },
-    "$description": "Deep info shade. Beta: referenced only by the beta dataviz diverging and sequential roles."
+    "$description": "Deep info shade."
    },
    "900": {
     "$type": "color",
-    "$value": "#002126",
+    "$value": "#191d1d",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-color-info-900"
+      "cssVar": "--atlas-p-color-info-900"
      }
     },
     "$description": "Dark info wash: info alert background in dark theme."
    },
+   "950": {
+    "$type": "color",
+    "$value": "#001415",
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-info-950"
+     }
+    }
+   },
    "$description": "Info palette: informational alerts, badges and icons, from 100 light washes to 900 dark washes."
+  },
+  "danger": {
+   "50": {
+    "$type": "color",
+    "$value": "#fff1ef",
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-50"
+     }
+    }
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#ffddd9",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-100"
+     }
+    },
+    "$description": "Lightest danger tint: danger alert background and subtle danger hover/active washes."
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#feb5ac",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-200"
+     }
+    },
+    "$description": "Soft danger shade: danger text on subtle backgrounds and danger hover in dark mode."
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#f8877b",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-300"
+     }
+    },
+    "$description": "danger border and subtle accent: invalid outlines, danger status border and danger ghost text."
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#ec5c52",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-400"
+     }
+    },
+    "$description": "danger icon and solid danger fill in dark mode."
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#d5322f",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-500"
+     }
+    },
+    "$description": "Core destructive red: destructive button fill, invalid field outline and solid danger fill."
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#b31319",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-600"
+     }
+    },
+    "$description": "Destructive button hover, danger icon and required-field marker."
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#8a0e11",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-700"
+     }
+    },
+    "$description": "danger text and active destructive fill: danger alert text, border and ghost destructive text."
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#5f0c0c",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-800",
+      "status": "experimental"
+     }
+    },
+    "$description": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role."
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#380706",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-900"
+     }
+    },
+    "$description": "Dark danger wash: danger alert background in dark theme and subtle danger hover."
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#1c0b09",
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-danger-950"
+     }
+    }
+   },
+   "$description": "Error palette: destructive actions, invalid fields and danger status, from 100 light washes to 900 dark washes."
+  },
+  "dataviz": {
+   "$description": "Data-visualisation categorical palette, capped at 6 series. Every pair passes OKLab distance >= 0.08 under normal, protan and deutan simulation in light and dark, and each colour reaches 3:1 against its theme canvas and surface. Beyond 6 series use a second encoding: direct labels or patterns.",
+   "light": {
+    "1": {
+     "$type": "color",
+     "$value": "#752870",
+     "$description": "Categorical chart series 1 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-1"
+      }
+     }
+    },
+    "2": {
+     "$type": "color",
+     "$value": "#c27600",
+     "$description": "Categorical chart series 2 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-2"
+      }
+     }
+    },
+    "3": {
+     "$type": "color",
+     "$value": "#5f80f5",
+     "$description": "Categorical chart series 3 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-3"
+      }
+     }
+    },
+    "4": {
+     "$type": "color",
+     "$value": "#924200",
+     "$description": "Categorical chart series 4 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-4"
+      }
+     }
+    },
+    "5": {
+     "$type": "color",
+     "$value": "#cd509f",
+     "$description": "Categorical chart series 5 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-5"
+      }
+     }
+    },
+    "6": {
+     "$type": "color",
+     "$value": "#611300",
+     "$description": "Categorical chart series 6 of 6 (light), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-light-6"
+      }
+     }
+    },
+    "$description": "Categorical chart series for light surfaces."
+   },
+   "dark": {
+    "1": {
+     "$type": "color",
+     "$value": "#e7566b",
+     "$description": "Categorical chart series 1 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-1"
+      }
+     }
+    },
+    "2": {
+     "$type": "color",
+     "$value": "#00f0f2",
+     "$description": "Categorical chart series 2 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-2"
+      }
+     }
+    },
+    "3": {
+     "$type": "color",
+     "$value": "#6684fb",
+     "$description": "Categorical chart series 3 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-3"
+      }
+     }
+    },
+    "4": {
+     "$type": "color",
+     "$value": "#ffba00",
+     "$description": "Categorical chart series 4 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-4"
+      }
+     }
+    },
+    "5": {
+     "$type": "color",
+     "$value": "#00b5ce",
+     "$description": "Categorical chart series 5 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-5"
+      }
+     }
+    },
+    "6": {
+     "$type": "color",
+     "$value": "#b53989",
+     "$description": "Categorical chart series 6 of 6 (dark), used in order with a label, marker or pattern.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-dataviz-dark-6"
+      }
+     }
+    },
+    "$description": "Categorical chart series for dark surfaces."
+   }
+  },
+  "syntax": {
+   "$description": "Syntax highlighting palette for code blocks, light and dark values as separate primitive palettes; semantic code roles alias them.",
+   "light": {
+    "$description": "Syntax colours on light code surfaces.",
+    "comment": {
+     "$type": "color",
+     "$value": "#5a6066",
+     "$description": "Syntax comment on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-comment"
+      }
+     }
+    },
+    "punctuation": {
+     "$type": "color",
+     "$value": "#43484e",
+     "$description": "Syntax punctuation on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-punctuation"
+      }
+     }
+    },
+    "keyword": {
+     "$type": "color",
+     "$value": "#0665a0",
+     "$description": "Syntax keyword on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-keyword"
+      }
+     }
+    },
+    "string": {
+     "$type": "color",
+     "$value": "#51412b",
+     "$description": "Syntax string on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-string"
+      }
+     }
+    },
+    "number": {
+     "$type": "color",
+     "$value": "#6b3c03",
+     "$description": "Syntax number on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-number"
+      }
+     }
+    },
+    "function": {
+     "$type": "color",
+     "$value": "#3f68b5",
+     "$description": "Syntax function on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-function"
+      }
+     }
+    },
+    "type": {
+     "$type": "color",
+     "$value": "#373a3d",
+     "$description": "Syntax type on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-type"
+      }
+     }
+    },
+    "variable": {
+     "$type": "color",
+     "$value": "#a92e21",
+     "$description": "Syntax variable on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-variable"
+      }
+     }
+    },
+    "constant": {
+     "$type": "color",
+     "$value": "#625146",
+     "$description": "Syntax constant on light surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-light-constant"
+      }
+     }
+    }
+   },
+   "dark": {
+    "$description": "Syntax colours on dark code surfaces.",
+    "comment": {
+     "$type": "color",
+     "$value": "#9aa1a8",
+     "$description": "Syntax comment on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-comment"
+      }
+     }
+    },
+    "punctuation": {
+     "$type": "color",
+     "$value": "#c3c8cd",
+     "$description": "Syntax punctuation on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-punctuation"
+      }
+     }
+    },
+    "keyword": {
+     "$type": "color",
+     "$value": "#58a9e6",
+     "$description": "Syntax keyword on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-keyword"
+      }
+     }
+    },
+    "string": {
+     "$type": "color",
+     "$value": "#d6bfa0",
+     "$description": "Syntax string on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-string"
+      }
+     }
+    },
+    "number": {
+     "$type": "color",
+     "$value": "#e3a75a",
+     "$description": "Syntax number on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-number"
+      }
+     }
+    },
+    "function": {
+     "$type": "color",
+     "$value": "#8fb0e8",
+     "$description": "Syntax function on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-function"
+      }
+     }
+    },
+    "type": {
+     "$type": "color",
+     "$value": "#b9c0c6",
+     "$description": "Syntax type on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-type"
+      }
+     }
+    },
+    "variable": {
+     "$type": "color",
+     "$value": "#f08d7e",
+     "$description": "Syntax variable on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-variable"
+      }
+     }
+    },
+    "constant": {
+     "$type": "color",
+     "$value": "#b9a89a",
+     "$description": "Syntax constant on dark surfaces.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-p-color-syntax-dark-constant"
+      }
+     }
+    }
+   }
+  },
+  "scrim": {
+   "$description": "Scrim and overlay colours behind dialogs, drawers and sheets.",
+   "light": {
+    "$type": "color",
+    "$value": "#1b1e228c",
+    "$description": "Modal backdrop scrim on light themes (ink at 55% alpha).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-scrim-light"
+     }
+    }
+   },
+   "dark": {
+    "$type": "color",
+    "$value": "#000000b3",
+    "$description": "Modal backdrop scrim on dark themes (black at 70% alpha).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-color-scrim-dark"
+     }
+    }
+   }
   }
  },
  "easing": {
   "decelerate": {
    "$type": "cubicBezier",
-   "$value": "cubic-bezier(0, 0, 0, 1)",
+   "$value": [
+    0,
+    0,
+    0,
+    1
+   ],
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-easing-decelerate"
+     "cssVar": "--atlas-p-easing-decelerate"
     }
    },
    "$description": "Decelerating curve for things entering: arrives fast and settles. Use for menus, dialogs and reveals."
   },
   "linear": {
    "$type": "cubicBezier",
-   "$value": "linear",
+   "$value": [
+    0,
+    0,
+    1,
+    1
+   ],
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-easing-linear"
+     "cssVar": "--atlas-p-easing-linear"
     }
    },
    "$description": "Linear curve for progress bars, spinners and looping loading animations only."
   },
   "standard": {
    "$type": "cubicBezier",
-   "$value": "cubic-bezier(0.2, 0, 0, 1)",
+   "$value": [
+    0.2,
+    0,
+    0,
+    1
+   ],
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-easing-standard"
+     "cssVar": "--atlas-p-easing-standard"
     }
    },
    "$description": "Standard curve for things moving or resizing on screen, and the default for state transitions."
+  },
+  "accelerate": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.3,
+    0,
+    1,
+    1
+   ],
+   "$description": "Accelerating curve for things leaving the screen: starts slow and exits fast.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-easing-accelerate"
+    }
+   }
+  },
+  "emphasized": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.05,
+    0.7,
+    0.1,
+    1
+   ],
+   "$description": "Emphasised curve for large or expressive moves such as drawers and page transitions.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-easing-emphasized"
+    }
+   }
   }
  },
  "font": {
   "family": {
    "display": {
     "$type": "fontFamily",
-    "$value": "'ABeeZee', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif",
+    "$value": [
+     "ABeeZee",
+     "ui-sans-serif",
+     "system-ui",
+     "-apple-system",
+     "Segoe UI",
+     "Tahoma",
+     "Helvetica Neue",
+     "Arial",
+     "sans-serif"
+    ],
     "$description": "Display family for headings, display titles and hero text: ABeeZee, then system sans fallbacks. ABeeZee ships weight 400 only.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-family-display"
+      "cssVar": "--atlas-p-font-family-display"
      }
     }
    },
    "sans": {
     "$type": "fontFamily",
-    "$value": "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif",
+    "$value": [
+     "Inter",
+     "ui-sans-serif",
+     "system-ui",
+     "-apple-system",
+     "Segoe UI",
+     "Tahoma",
+     "Helvetica Neue",
+     "Arial",
+     "sans-serif"
+    ],
     "$description": "Body and UI family: Inter variable weight 100-900, self-hosted, then system sans fallbacks. Used by body, label, caption, overline, stat, quote and legal roles.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-family-sans"
+      "cssVar": "--atlas-p-font-family-sans"
      }
     }
    },
    "mono": {
     "$type": "fontFamily",
-    "$value": "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+    "$value": [
+     "ui-monospace",
+     "SF Mono",
+     "Menlo",
+     "Consolas",
+     "Liberation Mono",
+     "monospace"
+    ],
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-family-mono"
+      "cssVar": "--atlas-p-font-family-mono"
      }
     },
     "$description": "Monospaced family for code blocks, kbd, copy-value strings and technical numeric fields."
@@ -895,7 +1478,7 @@
     "$description": "10px micro text: badges, captions, overlines, legal notes and dense counters.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-10"
+      "cssVar": "--atlas-p-font-size-10"
      }
     }
    },
@@ -905,7 +1488,7 @@
     "$description": "12px caption and control text: helper text, labels, tags, table meta and small buttons.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-12"
+      "cssVar": "--atlas-p-font-size-12"
      }
     }
    },
@@ -915,7 +1498,7 @@
     "$description": "14px default UI text: body copy, fields, buttons, tabs and links.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-14"
+      "cssVar": "--atlas-p-font-size-14"
      }
     }
    },
@@ -925,7 +1508,7 @@
     "$description": "16px body-large text and larger controls; h5 and dialog body.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-16"
+      "cssVar": "--atlas-p-font-size-16"
      }
     }
    },
@@ -935,7 +1518,7 @@
     "$description": "18px subheadings, quotes and larger dialog titles; h4.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-18"
+      "cssVar": "--atlas-p-font-size-18"
      }
     }
    },
@@ -945,7 +1528,7 @@
     "$description": "20px lead paragraph and large UI text.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-20"
+      "cssVar": "--atlas-p-font-size-20"
      }
     }
    },
@@ -955,7 +1538,7 @@
     "$description": "22px section headings and large amounts; h3.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-22"
+      "cssVar": "--atlas-p-font-size-22"
      }
     }
    },
@@ -965,7 +1548,7 @@
     "$description": "24px subheading and large figure text.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-24"
+      "cssVar": "--atlas-p-font-size-24"
      }
     }
    },
@@ -975,7 +1558,7 @@
     "$description": "28px page titles, stat values and prominent figures; h2.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-28"
+      "cssVar": "--atlas-p-font-size-28"
      }
     }
    },
@@ -985,7 +1568,7 @@
     "$description": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-32"
+      "cssVar": "--atlas-p-font-size-32"
      }
     }
    },
@@ -995,7 +1578,7 @@
     "$description": "36px display and section title step.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-36"
+      "cssVar": "--atlas-p-font-size-36"
      }
     }
    },
@@ -1005,7 +1588,7 @@
     "$description": "48px large display heading step above the fluid 32-40 display size.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-48"
+      "cssVar": "--atlas-p-font-size-48"
      }
     }
    },
@@ -1015,17 +1598,17 @@
     "$description": "64px extra-large display heading step.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-64"
+      "cssVar": "--atlas-p-font-size-64"
      }
     }
    },
    "fluid-32-40": {
     "$type": "dimension",
-    "$value": "clamp(2rem, 1.5rem + 1.6vw, 2.5rem)",
-    "$description": "Fluid display heading: 32px up to a 500px viewport, growing to 40px from 1000px; use for hero and page-header display text.",
+    "$value": "2.5rem",
+    "$description": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit).",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-size-fluid-32-40"
+      "cssVar": "--atlas-p-font-size-fluid-32-40"
      }
     }
    }
@@ -1037,7 +1620,7 @@
     "$description": "Regular weight 400: default body and UI text in Inter, and the only weight in ABeeZee display headings (synthetic bold is disabled).",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-weight-400"
+      "cssVar": "--atlas-p-font-weight-400"
      }
     }
    },
@@ -1047,7 +1630,7 @@
     "$description": "Medium weight 500: compact labels and buttons where Inter needs a light emphasis step.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-weight-500"
+      "cssVar": "--atlas-p-font-weight-500"
      }
     }
    },
@@ -1057,7 +1640,7 @@
     "$description": "Semibold weight 600: strong text, table headers, legends and large labels in Inter.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-weight-600"
+      "cssVar": "--atlas-p-font-weight-600"
      }
     }
    },
@@ -1067,7 +1650,7 @@
     "$description": "Bold weight 700: uppercase overline labels in Inter; never used with ABeeZee, which has no bold face.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-font-weight-700"
+      "cssVar": "--atlas-p-font-weight-700"
      }
     }
    }
@@ -1076,11 +1659,11 @@
  "leading": {
   "1": {
    "$type": "dimension",
-   "$value": "1",
+   "$value": "1em",
    "$description": "Unitless line-height 1 for icon-only controls, avatars, badges and single-line chips.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-1"
+     "cssVar": "--atlas-p-leading-1"
     }
    }
   },
@@ -1090,7 +1673,7 @@
    "$description": "14px line height paired with 10px caption, badge and overline text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-14"
+     "cssVar": "--atlas-p-leading-14"
     }
    }
   },
@@ -1100,7 +1683,7 @@
    "$description": "18px line height paired with 12px helper, label, tag and small-button text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-18"
+     "cssVar": "--atlas-p-leading-18"
     }
    }
   },
@@ -1110,7 +1693,7 @@
    "$description": "22px line height paired with 14px body, field, button and tab text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-22"
+     "cssVar": "--atlas-p-leading-22"
     }
    }
   },
@@ -1120,7 +1703,7 @@
    "$description": "24px line height paired with 16px body-large and 18px subhead or quote text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-24"
+     "cssVar": "--atlas-p-leading-24"
     }
    }
   },
@@ -1130,7 +1713,7 @@
    "$description": "28px line height paired with 20px lead text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-28"
+     "cssVar": "--atlas-p-leading-28"
     }
    }
   },
@@ -1140,7 +1723,7 @@
    "$description": "30px line height paired with 22px section headings and amounts.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-30"
+     "cssVar": "--atlas-p-leading-30"
     }
    }
   },
@@ -1150,7 +1733,7 @@
    "$description": "32px line height paired with 24px subheadings.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-32"
+     "cssVar": "--atlas-p-leading-32"
     }
    }
   },
@@ -1160,7 +1743,7 @@
    "$description": "36px line height paired with 28px headings, stat values and 32px h1 text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-36"
+     "cssVar": "--atlas-p-leading-36"
     }
    }
   },
@@ -1170,7 +1753,7 @@
    "$description": "44px line height paired with 36px display and heading text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-44"
+     "cssVar": "--atlas-p-leading-44"
     }
    }
   },
@@ -1180,7 +1763,7 @@
    "$description": "48px line height paired with the fluid display heading at 32 to 40px.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-48"
+     "cssVar": "--atlas-p-leading-48"
     }
    }
   },
@@ -1190,7 +1773,7 @@
    "$description": "56px line height paired with 48px display text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-56"
+     "cssVar": "--atlas-p-leading-56"
     }
    }
   },
@@ -1200,7 +1783,7 @@
    "$description": "72px line height paired with 64px display text.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-leading-72"
+     "cssVar": "--atlas-p-leading-72"
     }
    }
   }
@@ -1212,7 +1795,47 @@
    "$description": "Whole-element opacity when a control is disabled; used by the switch.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-opacity-disabled"
+     "cssVar": "--atlas-p-opacity-disabled"
+    }
+   }
+  },
+  "hover": {
+   "$type": "number",
+   "$value": "0.08",
+   "$description": "Hover state overlay strength (8%) used by state.hover and color-mix in oklab.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-opacity-hover"
+    }
+   }
+  },
+  "pressed": {
+   "$type": "number",
+   "$value": "0.14",
+   "$description": "Pressed state overlay strength (14%) used by state.pressed.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-opacity-pressed"
+    }
+   }
+  },
+  "focus": {
+   "$type": "number",
+   "$value": "0.16",
+   "$description": "Focus state strength (16%) used by state.focus.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-opacity-focus"
+    }
+   }
+  },
+  "overlay": {
+   "$type": "number",
+   "$value": "0.6",
+   "$description": "Overlay and scrim opacity strength for elements that dim content.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-opacity-overlay"
     }
    }
   }
@@ -1220,10 +1843,10 @@
  "radius": {
   "none": {
    "$type": "dimension",
-   "$value": "0",
+   "$value": "0px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-none"
+     "cssVar": "--atlas-p-radius-none"
     }
    },
    "$description": "No rounding: edges that meet another part, drawer edges and square utility blocks."
@@ -1233,7 +1856,7 @@
    "$value": "2px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-2xs"
+     "cssVar": "--atlas-p-radius-2xs"
     }
    },
    "$description": "2px corners: chart bars, captcha, footer badges, show-more toggle."
@@ -1243,7 +1866,7 @@
    "$value": "4px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-xs"
+     "cssVar": "--atlas-p-radius-xs"
     }
    },
    "$description": "Checkbox and small indicators, links."
@@ -1253,7 +1876,7 @@
    "$value": "6px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-sm"
+     "cssVar": "--atlas-p-radius-sm"
     }
    },
    "$description": "Inner corner inside a control (stepper in a number field), tags and chips, tooltips, compact fields."
@@ -1263,7 +1886,7 @@
    "$value": "8px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-md"
+     "cssVar": "--atlas-p-radius-md"
     }
    },
    "$description": "Buttons, fields, selects, segmented controls, menus and popovers."
@@ -1273,7 +1896,7 @@
    "$value": "12px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-lg"
+     "cssVar": "--atlas-p-radius-lg"
     }
    },
    "$description": "Cards and panels: overlays, date pickers, calendars, accordions."
@@ -1283,7 +1906,7 @@
    "$value": "16px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-xl"
+     "cssVar": "--atlas-p-radius-xl"
     }
    },
    "$description": "Dialogs, drawers and sheets, command palette, the square FAB."
@@ -1293,182 +1916,197 @@
    "$value": "24px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-2xl",
-     "status": "beta"
+     "cssVar": "--atlas-p-radius-2xl"
     }
    },
-   "$description": "Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet."
+   "$description": "Largest corner radius (24px)."
   },
   "full": {
    "$type": "dimension",
-   "$value": "999px",
+   "$value": "9999px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-radius-full"
+     "cssVar": "--atlas-p-radius-full"
     }
    },
-   "$description": "Badges, switches, avatars, pills and round buttons."
+   "$description": "Fully rounded pills, switches, avatars, badges and round buttons (9999px)."
   }
  },
  "size": {
   "8": {
    "$type": "dimension",
-   "$value": "0.5rem",
-   "$description": "8px (0.5rem): caret square edge.",
+   "$value": "{dimension.icon.2xs}",
+   "$description": "Deprecated alias of dimension.icon.2xs.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-8"
+     "cssVar": "--atlas-p-size-8",
+     "status": "deprecated"
     }
    }
   },
   "12": {
    "$type": "dimension",
-   "$value": "0.75rem",
-   "$description": "12px (0.75rem): smallest icon.",
+   "$value": "{dimension.icon.xs}",
+   "$description": "Deprecated alias of dimension.icon.xs.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-12"
+     "cssVar": "--atlas-p-size-12",
+     "status": "deprecated"
     }
    }
   },
   "16": {
    "$type": "dimension",
-   "$value": "1rem",
-   "$description": "16px (1rem): icon beside text.",
+   "$value": "{dimension.icon.sm}",
+   "$description": "Deprecated alias of dimension.icon.sm.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-16"
+     "cssVar": "--atlas-p-size-16",
+     "status": "deprecated"
     }
    }
   },
   "20": {
    "$type": "dimension",
-   "$value": "1.25rem",
-   "$description": "20px (1.25rem): icon inside a control.",
+   "$value": "{dimension.icon.md}",
+   "$description": "Deprecated alias of dimension.icon.md.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-20"
+     "cssVar": "--atlas-p-size-20",
+     "status": "deprecated"
     }
    }
   },
   "24": {
    "$type": "dimension",
-   "$value": "1.5rem",
-   "$description": "24px (1.5rem): navigation icon and minimum pointer target.",
+   "$value": "{dimension.icon.lg}",
+   "$description": "Deprecated alias of dimension.icon.lg.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-24"
+     "cssVar": "--atlas-p-size-24",
+     "status": "deprecated"
     }
    }
   },
   "32": {
    "$type": "dimension",
-   "$value": "2rem",
-   "$description": "32px (2rem): empty-state and feature icon.",
+   "$value": "{dimension.icon.xl}",
+   "$description": "Deprecated alias of dimension.icon.xl.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-32"
+     "cssVar": "--atlas-p-size-32",
+     "status": "deprecated"
     }
    }
   },
   "40": {
    "$type": "dimension",
-   "$value": "2.5rem",
-   "$description": "40px (2.5rem): largest icon.",
+   "$value": "{dimension.icon.2xl}",
+   "$description": "Deprecated alias of dimension.icon.2xl.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-40"
+     "cssVar": "--atlas-p-size-40",
+     "status": "deprecated"
     }
    }
   },
   "44": {
    "$type": "dimension",
-   "$value": "2.75rem",
-   "$description": "44px (2.75rem): touch target.",
+   "$value": "{dimension.target.comfortable}",
+   "$description": "Deprecated alias of dimension.target.comfortable.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-44"
+     "cssVar": "--atlas-p-size-44",
+     "status": "deprecated"
     }
    }
   },
   "480": {
    "$type": "dimension",
-   "$value": "30rem",
-   "$description": "30rem (480px) phone breakpoint reference. Beta: media queries cannot read custom properties, so components write 30rem or 480px literally.",
+   "$value": "{dimension.container.sm}",
+   "$description": "Deprecated alias of dimension.container.sm.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-480",
-     "status": "beta"
+     "cssVar": "--atlas-p-size-480",
+     "status": "deprecated"
     }
    }
   },
   "640": {
    "$type": "dimension",
-   "$value": "40rem",
-   "$description": "40rem (640px): form container width.",
+   "$value": "{dimension.container.md}",
+   "$description": "Deprecated alias of dimension.container.md.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-640"
+     "cssVar": "--atlas-p-size-640",
+     "status": "deprecated"
     }
    }
   },
   "768": {
    "$type": "dimension",
-   "$value": "48rem",
-   "$description": "48rem (768px): narrow container width and tablet breakpoint reference.",
+   "$value": "{dimension.container.lg}",
+   "$description": "Deprecated alias of dimension.container.lg.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-768"
+     "cssVar": "--atlas-p-size-768",
+     "status": "deprecated"
     }
    }
   },
   "1024": {
    "$type": "dimension",
-   "$value": "64rem",
-   "$description": "64rem (1024px): content container width and desktop breakpoint reference.",
+   "$value": "{dimension.container.xl}",
+   "$description": "Deprecated alias of dimension.container.xl.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-1024"
+     "cssVar": "--atlas-p-size-1024",
+     "status": "deprecated"
     }
    }
   },
   "1280": {
    "$type": "dimension",
-   "$value": "80rem",
-   "$description": "80rem (1280px): page container width and wide breakpoint reference.",
+   "$value": "{dimension.container.2xl}",
+   "$description": "Deprecated alias of dimension.container.2xl.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-1280"
+     "cssVar": "--atlas-p-size-1280",
+     "status": "deprecated"
     }
    }
   },
   "1536": {
    "$type": "dimension",
-   "$value": "96rem",
-   "$description": "96rem (1536px): widest container width and ultrawide breakpoint reference.",
+   "$value": "{dimension.container.3xl}",
+   "$description": "Deprecated alias of dimension.container.3xl.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-1536"
+     "cssVar": "--atlas-p-size-1536",
+     "status": "deprecated"
     }
    }
   },
+  "$description": "Deprecated alias names of the old size.* scale, kept so existing token names resolve. Use dimension.*, breakpoint.*, offset.* or measure.*.",
   "neg-3": {
    "$type": "dimension",
-   "$value": "-0.1875rem",
-   "$description": "Caret optical offset: -3px (-0.1875rem).",
+   "$value": "{offset.neg-3}",
+   "$description": "Deprecated alias of offset.neg-3.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-neg-3"
+     "cssVar": "--atlas-p-size-neg-3",
+     "status": "deprecated"
     }
    }
   },
   "68ch": {
    "$type": "dimension",
-   "$value": "68ch",
-   "$description": "68ch: prose reading width.",
+   "$value": "{measure.prose}",
+   "$description": "Deprecated alias of measure.prose.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-size-68ch"
+     "cssVar": "--atlas-p-size-68ch",
+     "status": "deprecated"
     }
    }
   }
@@ -1476,10 +2114,10 @@
  "space": {
   "0": {
    "$type": "dimension",
-   "$value": "0",
+   "$value": "0px",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-0"
+     "cssVar": "--atlas-p-space-0"
     }
    },
    "$description": "Zero spacing: resets padding, margin or a gap to none."
@@ -1489,7 +2127,7 @@
    "$value": "0.25rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-1"
+     "cssVar": "--atlas-p-space-1"
     }
    },
    "$description": "4px: tightest gap inside controls and between icon and text."
@@ -1499,7 +2137,7 @@
    "$value": "0.5rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-2"
+     "cssVar": "--atlas-p-space-2"
     }
    },
    "$description": "8px: base control gap and compact padding (density gap-control)."
@@ -1509,7 +2147,7 @@
    "$value": "0.75rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-3"
+     "cssVar": "--atlas-p-space-3"
     }
    },
    "$description": "12px: default stack gap and control padding (density gap-stack and control-padding-x)."
@@ -1519,7 +2157,7 @@
    "$value": "1rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-4"
+     "cssVar": "--atlas-p-space-4"
     }
    },
    "$description": "16px: field-group gap and card inset (density gap-field)."
@@ -1529,7 +2167,7 @@
    "$value": "1.25rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-5"
+     "cssVar": "--atlas-p-space-5"
     }
    },
    "$description": "20px: roomier gap inside small clusters and tours."
@@ -1539,7 +2177,7 @@
    "$value": "1.5rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-6"
+     "cssVar": "--atlas-p-space-6"
     }
    },
    "$description": "24px: page-level gap between blocks (density gap-page)."
@@ -1549,7 +2187,7 @@
    "$value": "1.75rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-7"
+     "cssVar": "--atlas-p-space-7"
     }
    },
    "$description": "28px: panel padding and navigation-rail spacing."
@@ -1559,17 +2197,27 @@
    "$value": "2rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-8"
+     "cssVar": "--atlas-p-space-8"
     }
    },
    "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm)."
+  },
+  "9": {
+   "$type": "dimension",
+   "$value": "2.25rem",
+   "$description": "36px step: fills the gap between 8 and 10.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-space-9"
+    }
+   }
   },
   "10": {
    "$type": "dimension",
    "$value": "2.5rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-10"
+     "cssVar": "--atlas-p-space-10"
     }
    },
    "$description": "40px: medium control height and large block padding (density control-height-md)."
@@ -1579,7 +2227,7 @@
    "$value": "2.75rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-11"
+     "cssVar": "--atlas-p-space-11"
     }
    },
    "$description": "44px: table and list row height (density row-height)."
@@ -1589,17 +2237,27 @@
    "$value": "3rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-12"
+     "cssVar": "--atlas-p-space-12"
     }
    },
    "$description": "48px: large control height and section separation (density control-height-lg)."
+  },
+  "13": {
+   "$type": "dimension",
+   "$value": "3.25rem",
+   "$description": "52px step: fills the gap between 12 and 14.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-space-13"
+    }
+   }
   },
   "14": {
    "$type": "dimension",
    "$value": "3.5rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-14"
+     "cssVar": "--atlas-p-space-14"
     }
    },
    "$description": "56px: minimum large control height and generous row spacing (density control-height-lg)."
@@ -1609,37 +2267,67 @@
    "$value": "4rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-16"
+     "cssVar": "--atlas-p-space-16"
     }
    },
    "$description": "64px: major section separation and large page rhythm."
+  },
+  "18": {
+   "$type": "dimension",
+   "$value": "4.5rem",
+   "$description": "72px step: fills the gap between 16 and 20.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-space-18"
+    }
+   }
   },
   "20": {
    "$type": "dimension",
    "$value": "5rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-20"
+     "cssVar": "--atlas-p-space-20"
     }
    },
    "$description": "80px: large-screen section rhythm and navigation spacing."
+  },
+  "22": {
+   "$type": "dimension",
+   "$value": "5.5rem",
+   "$description": "88px step: fills the gap between 20 and 24.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-space-22"
+    }
+   }
   },
   "24": {
    "$type": "dimension",
    "$value": "6rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-24"
+     "cssVar": "--atlas-p-space-24"
     }
    },
    "$description": "96px: hero and major layout spacing."
+  },
+  "28": {
+   "$type": "dimension",
+   "$value": "7rem",
+   "$description": "112px step: fills the gap between 24 and 32.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-space-28"
+    }
+   }
   },
   "32": {
    "$type": "dimension",
    "$value": "8rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-32"
+     "cssVar": "--atlas-p-space-32"
     }
    },
    "$description": "128px: largest page rhythm step for wide layouts."
@@ -1649,7 +2337,7 @@
    "$value": "0.125rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-0-5"
+     "cssVar": "--atlas-p-space-0-5"
     }
    },
    "$description": "2px: focus-ring offset and tight inline gaps between icon and label."
@@ -1659,7 +2347,7 @@
    "$value": "0.375rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-1-5"
+     "cssVar": "--atlas-p-space-1-5"
     }
    },
    "$description": "6px: compact inline gap between metadata and controls (density gap-inline)."
@@ -1669,7 +2357,7 @@
    "$value": "0.625rem",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-space-2-5"
+     "cssVar": "--atlas-p-space-2-5"
     }
    },
    "$description": "10px: horizontal padding for medium-density controls (density control-padding-x)."
@@ -1678,11 +2366,11 @@
  "tracking": {
   "0": {
    "$type": "dimension",
-   "$value": "0",
+   "$value": "0em",
    "$description": "Normal tracking for body, inputs, links, code and most components.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-tracking-0"
+     "cssVar": "--atlas-p-tracking-0"
     }
    }
   },
@@ -1692,7 +2380,7 @@
    "$description": "Tight tracking (-0.01em) for large headings, stats and display type so big text does not loosen.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-tracking-neg-0-01"
+     "cssVar": "--atlas-p-tracking-neg-0-01"
     }
    }
   },
@@ -1702,7 +2390,7 @@
    "$description": "Slightly open tracking (0.02em) for small labels, buttons, h6 and badges.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-tracking-0-02"
+     "cssVar": "--atlas-p-tracking-0-02"
     }
    }
   },
@@ -1712,69 +2400,988 @@
    "$description": "Wide tracking (0.08em) for uppercase overline labels only.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-tracking-0-08"
+     "cssVar": "--atlas-p-tracking-0-08"
     }
    }
   }
  },
  "z": {
-  "10": {
+  "0": {
    "$type": "number",
-   "$value": "10",
-   "$description": "Content that overlaps its neighbours: sticky table columns, active tabs and focused controls.",
+   "$value": "0",
+   "$description": "Stacking step 0; use the semantic layer.* role instead of this primitive.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-10"
+     "cssVar": "--atlas-p-z-0"
+    }
+   }
+  },
+  "10": {
+   "$type": "number",
+   "$value": "{z.0}",
+   "$description": "Deprecated alias of z.0. Use the semantic layer.* role instead.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-10",
+     "status": "deprecated"
+    }
+   }
+  },
+  "100": {
+   "$type": "number",
+   "$value": "100",
+   "$description": "Stacking step 100; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-100"
+    }
+   }
+  },
+  "200": {
+   "$type": "number",
+   "$value": "200",
+   "$description": "Stacking step 200; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-200"
+    }
+   }
+  },
+  "300": {
+   "$type": "number",
+   "$value": "300",
+   "$description": "Stacking step 300; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-300"
+    }
+   }
+  },
+  "400": {
+   "$type": "number",
+   "$value": "400",
+   "$description": "Stacking step 400; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-400"
+    }
+   }
+  },
+  "500": {
+   "$type": "number",
+   "$value": "500",
+   "$description": "Stacking step 500; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-500"
+    }
+   }
+  },
+  "600": {
+   "$type": "number",
+   "$value": "600",
+   "$description": "Stacking step 600; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-600"
+    }
+   }
+  },
+  "700": {
+   "$type": "number",
+   "$value": "700",
+   "$description": "Stacking step 700; use the semantic layer.* role instead of this primitive.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-z-700"
     }
    }
   },
   "1000": {
    "$type": "number",
-   "$value": "1000",
-   "$description": "Open select, combobox and menu lists inside the page.",
+   "$value": "{z.100}",
+   "$description": "Deprecated alias of z.100. Use the semantic layer.* role instead.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-1000"
+     "cssVar": "--atlas-p-z-1000",
+     "status": "deprecated"
     }
    }
   },
   "1100": {
    "$type": "number",
-   "$value": "1100",
-   "$description": "Sticky headers, toolbars and fixed navigation bars.",
+   "$value": "{z.200}",
+   "$description": "Deprecated alias of z.200. Use the semantic layer.* role instead.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-1100"
+     "cssVar": "--atlas-p-z-1100",
+     "status": "deprecated"
     }
    }
   },
   "1150": {
    "$type": "number",
-   "$value": "1150",
-   "$description": "Skip link, above every bar.",
+   "$value": "{z.300}",
+   "$description": "Deprecated alias of z.300. Use the semantic layer.* role instead.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-1150"
+     "cssVar": "--atlas-p-z-1150",
+     "status": "deprecated"
     }
    }
   },
   "1300": {
    "$type": "number",
-   "$value": "1300",
-   "$description": "Dialogs, drawers and bottom sheets.",
+   "$value": "{z.500}",
+   "$description": "Deprecated alias of z.500. Use the semantic layer.* role instead.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-1300"
+     "cssVar": "--atlas-p-z-1300",
+     "status": "deprecated"
     }
    }
   },
   "1400": {
    "$type": "number",
-   "$value": "1400",
-   "$description": "Popovers and menus above dialogs so a menu inside a dialog is visible.",
+   "$value": "{z.600}",
+   "$description": "Deprecated alias of z.600. Use the semantic layer.* role instead.",
    "$extensions": {
     "atlas": {
-     "cssVar": "--atlas-z-1400"
+     "cssVar": "--atlas-p-z-1400",
+     "status": "deprecated"
+    }
+   }
+  },
+  "$description": "Clean stacking scale: semantic layer roles map one step each."
+ },
+ "duration": {
+  "0": {
+   "$type": "duration",
+   "$value": "0ms",
+   "$description": "Duration step 0ms (0).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-0"
+    }
+   }
+  },
+  "100": {
+   "$type": "duration",
+   "$value": "100ms",
+   "$description": "Duration step 100ms (100).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-100"
+    }
+   }
+  },
+  "200": {
+   "$type": "duration",
+   "$value": "200ms",
+   "$description": "Duration step 200ms (200).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-200"
+    }
+   }
+  },
+  "300": {
+   "$type": "duration",
+   "$value": "300ms",
+   "$description": "Duration step 300ms (300).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-300"
+    }
+   }
+  },
+  "400": {
+   "$type": "duration",
+   "$value": "400ms",
+   "$description": "Duration step 400ms (400).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-400"
+    }
+   }
+  },
+  "500": {
+   "$type": "duration",
+   "$value": "500ms",
+   "$description": "Duration step 500ms (500).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-500"
+    }
+   }
+  },
+  "1200": {
+   "$type": "duration",
+   "$value": "1200ms",
+   "$description": "Duration step 1200ms (1200).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-1200"
+    }
+   }
+  },
+  "$description": "Duration primitives in milliseconds; semantic motion durations alias these and switch off under reduced motion.",
+  "reduced": {
+   "$type": "duration",
+   "$value": "0.01ms",
+   "$description": "Duration step 0.01ms (reduced).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-duration-reduced"
+    }
+   }
+  }
+ },
+ "dimension": {
+  "$description": "Dimension taxonomy: icons, targets, avatars, containers, breakpoints, offsets and reading measure, split from the old size.* scale.",
+  "icon": {
+   "$description": "Icon and glyph sizes.",
+   "2xs": {
+    "$type": "dimension",
+    "$value": "0.5rem",
+    "$description": "8px glyph and indicator size.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-2xs"
+     }
+    }
+   },
+   "xs": {
+    "$type": "dimension",
+    "$value": "0.75rem",
+    "$description": "12px small icon and indicator size.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-xs"
+     }
+    }
+   },
+   "sm": {
+    "$type": "dimension",
+    "$value": "1rem",
+    "$description": "16px icon beside text.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "1.25rem",
+    "$description": "20px icon inside a control.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "1.5rem",
+    "$description": "24px navigation icon and minimum pointer target.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "2rem",
+    "$description": "32px large icon or compact avatar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-xl"
+     }
+    }
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$description": "40px extra-large icon.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-icon-2xl"
+     }
+    }
+   }
+  },
+  "target": {
+   "$description": "Pointer and touch target sizes (24px absolute minimum, 44px comfortable).",
+   "min": {
+    "$type": "dimension",
+    "$value": "1.5rem",
+    "$description": "24px absolute minimum target size (WCAG 2.2 target size minimum).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-target-min"
+     }
+    }
+   },
+   "default": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$description": "40px default comfortable target.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-target-default"
+     }
+    }
+   },
+   "comfortable": {
+    "$type": "dimension",
+    "$value": "2.75rem",
+    "$description": "44px comfortable touch target for coarse pointers.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-target-comfortable"
+     }
+    }
+   }
+  },
+  "avatar": {
+   "$description": "Avatar sizes.",
+   "sm": {
+    "$type": "dimension",
+    "$value": "1.5rem",
+    "$description": "24px avatar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-avatar-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "2rem",
+    "$description": "32px avatar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-avatar-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "2.5rem",
+    "$description": "40px avatar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-avatar-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "4rem",
+    "$description": "64px avatar.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-avatar-xl"
+     }
+    }
+   }
+  },
+  "container": {
+   "$description": "Container width steps.",
+   "sm": {
+    "$type": "dimension",
+    "$value": "30rem",
+    "$description": "480px narrow container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-sm"
+     }
+    }
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": "40rem",
+    "$description": "640px container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-md"
+     }
+    }
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": "48rem",
+    "$description": "768px container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-lg"
+     }
+    }
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": "64rem",
+    "$description": "1024px container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-xl"
+     }
+    }
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": "80rem",
+    "$description": "1280px container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-2xl"
+     }
+    }
+   },
+   "3xl": {
+    "$type": "dimension",
+    "$value": "96rem",
+    "$description": "1536px container.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-dimension-container-3xl"
+     }
+    }
+   }
+  }
+ },
+ "breakpoint": {
+  "$description": "Breakpoint width primitives for responsive rules and container queries.",
+  "sm": {
+   "$type": "dimension",
+   "$value": "40rem",
+   "$description": "640px breakpoint.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-breakpoint-sm"
+    }
+   }
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "48rem",
+   "$description": "768px breakpoint.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-breakpoint-md"
+    }
+   }
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": "64rem",
+   "$description": "1024px breakpoint.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-breakpoint-lg"
+    }
+   }
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": "80rem",
+   "$description": "1280px breakpoint.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-breakpoint-xl"
+    }
+   }
+  },
+  "2xl": {
+   "$type": "dimension",
+   "$value": "96rem",
+   "$description": "1536px breakpoint.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-breakpoint-2xl"
+    }
+   }
+  }
+ },
+ "offset": {
+  "0": {
+   "$type": "dimension",
+   "$value": "0px",
+   "$description": "Zero offset.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-offset-0"
+    }
+   }
+  },
+  "$description": "Optical offset primitives.",
+  "neg-3": {
+   "$type": "dimension",
+   "$value": "-0.1875rem",
+   "$description": "-3px optical nudge.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-offset-neg-3"
+    }
+   }
+  }
+ },
+ "measure": {
+  "$description": "Reading measure primitives.",
+  "prose": {
+   "$type": "dimension",
+   "$value": "40rem",
+   "$description": "40rem reading measure, about 68 characters at body size (replaces the invalid 68ch dimension and keeps DTCG dimension units valid).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-p-measure-prose"
+    }
+   }
+  }
+ },
+ "shadow": {
+  "$description": "Shadow primitives: offsets, blurs, alphas, spread and colours. Elevation tokens compose shadows from these.",
+  "offset": {
+   "0": {
+    "$type": "dimension",
+    "$value": "0px",
+    "$description": "Shadow offset 0px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-0"
+     }
+    }
+   },
+   "1": {
+    "$type": "dimension",
+    "$value": "1px",
+    "$description": "Shadow offset 1px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-1"
+     }
+    }
+   },
+   "2": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$description": "Shadow offset 2px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-2"
+     }
+    }
+   },
+   "4": {
+    "$type": "dimension",
+    "$value": "4px",
+    "$description": "Shadow offset 4px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-4"
+     }
+    }
+   },
+   "12": {
+    "$type": "dimension",
+    "$value": "12px",
+    "$description": "Shadow offset 12px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-12"
+     }
+    }
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": "24px",
+    "$description": "Shadow offset 24px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-24"
+     }
+    }
+   },
+   "$description": "Shadow offsets.",
+   "neg-1": {
+    "$type": "dimension",
+    "$value": "-1px",
+    "$description": "Shadow offset -1px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-neg-1"
+     }
+    }
+   },
+   "neg-2": {
+    "$type": "dimension",
+    "$value": "-2px",
+    "$description": "Shadow offset -2px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-neg-2"
+     }
+    }
+   },
+   "neg-4": {
+    "$type": "dimension",
+    "$value": "-4px",
+    "$description": "Shadow offset -4px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-neg-4"
+     }
+    }
+   },
+   "neg-6": {
+    "$type": "dimension",
+    "$value": "-6px",
+    "$description": "Shadow offset -6px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-neg-6"
+     }
+    }
+   },
+   "neg-12": {
+    "$type": "dimension",
+    "$value": "-12px",
+    "$description": "Shadow offset -12px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-offset-neg-12"
+     }
+    }
+   }
+  },
+  "blur": {
+   "2": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$description": "Shadow blur 2px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-2"
+     }
+    }
+   },
+   "3": {
+    "$type": "dimension",
+    "$value": "3px",
+    "$description": "Shadow blur 3px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-3"
+     }
+    }
+   },
+   "4": {
+    "$type": "dimension",
+    "$value": "4px",
+    "$description": "Shadow blur 4px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-4"
+     }
+    }
+   },
+   "6": {
+    "$type": "dimension",
+    "$value": "6px",
+    "$description": "Shadow blur 6px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-6"
+     }
+    }
+   },
+   "8": {
+    "$type": "dimension",
+    "$value": "8px",
+    "$description": "Shadow blur 8px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-8"
+     }
+    }
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": "24px",
+    "$description": "Shadow blur 24px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-24"
+     }
+    }
+   },
+   "48": {
+    "$type": "dimension",
+    "$value": "48px",
+    "$description": "Shadow blur 48px.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-blur-48"
+     }
+    }
+   },
+   "$description": "Shadow blur radii."
+  },
+  "alpha": {
+   "10": {
+    "$type": "number",
+    "$value": "0.10",
+    "$description": "Shadow alpha 0.10.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-10"
+     }
+    }
+   },
+   "12": {
+    "$type": "number",
+    "$value": "0.12",
+    "$description": "Shadow alpha 0.12.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-12"
+     }
+    }
+   },
+   "18": {
+    "$type": "number",
+    "$value": "0.18",
+    "$description": "Shadow alpha 0.18.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-18"
+     }
+    }
+   },
+   "30": {
+    "$type": "number",
+    "$value": "0.30",
+    "$description": "Shadow alpha 0.30.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-30"
+     }
+    }
+   },
+   "45": {
+    "$type": "number",
+    "$value": "0.45",
+    "$description": "Shadow alpha 0.45.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-45"
+     }
+    }
+   },
+   "50": {
+    "$type": "number",
+    "$value": "0.50",
+    "$description": "Shadow alpha 0.50.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-50"
+     }
+    }
+   },
+   "55": {
+    "$type": "number",
+    "$value": "0.55",
+    "$description": "Shadow alpha 0.55.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-55"
+     }
+    }
+   },
+   "60": {
+    "$type": "number",
+    "$value": "0.60",
+    "$description": "Shadow alpha 0.60.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-60"
+     }
+    }
+   },
+   "70": {
+    "$type": "number",
+    "$value": "0.70",
+    "$description": "Shadow alpha 0.70.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-70"
+     }
+    }
+   },
+   "80": {
+    "$type": "number",
+    "$value": "0.80",
+    "$description": "Shadow alpha 0.80.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-80"
+     }
+    }
+   },
+   "$description": "Shadow alpha values used in the shadow colour primitives.",
+   "08": {
+    "$type": "number",
+    "$value": "0.08",
+    "$description": "Shadow alpha 0.08.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-alpha-08"
+     }
+    }
+   }
+  },
+  "color": {
+   "$description": "Shadow colours: ink and black at the alpha steps above, ready for shadow composition.",
+   "ink": {
+    "$type": "color",
+    "$value": "#1b1e22",
+    "$description": "Shadow ink base colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink"
+     }
+    }
+   },
+   "black": {
+    "$type": "color",
+    "$value": "#000000",
+    "$description": "Shadow black base colour.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black"
+     }
+    }
+   },
+   "clear": {
+    "$type": "color",
+    "$value": "#00000000",
+    "$description": "Transparent shadow colour for elevation 0.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-clear"
+     }
+    }
+   },
+   "ink-10": {
+    "$type": "color",
+    "$value": "#1b1e221a",
+    "$description": "Shadow ink at alpha 0.10 (uses shadow.alpha.10).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink-10"
+     }
+    }
+   },
+   "ink-12": {
+    "$type": "color",
+    "$value": "#1b1e221f",
+    "$description": "Shadow ink at alpha 0.12 (uses shadow.alpha.12).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink-12"
+     }
+    }
+   },
+   "ink-18": {
+    "$type": "color",
+    "$value": "#1b1e222e",
+    "$description": "Shadow ink at alpha 0.18 (uses shadow.alpha.18).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink-18"
+     }
+    }
+   },
+   "ink-30": {
+    "$type": "color",
+    "$value": "#1b1e224d",
+    "$description": "Shadow ink at alpha 0.30 (uses shadow.alpha.30).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink-30"
+     }
+    }
+   },
+   "ink-08": {
+    "$type": "color",
+    "$value": "#1b1e2214",
+    "$description": "Shadow ink at alpha 0.08 (uses shadow.alpha.08).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-ink-08"
+     }
+    }
+   },
+   "black-45": {
+    "$type": "color",
+    "$value": "#00000073",
+    "$description": "Shadow black at alpha 0.45 (uses shadow.alpha.45).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-45"
+     }
+    }
+   },
+   "black-50": {
+    "$type": "color",
+    "$value": "#00000080",
+    "$description": "Shadow black at alpha 0.50 (uses shadow.alpha.50).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-50"
+     }
+    }
+   },
+   "black-55": {
+    "$type": "color",
+    "$value": "#0000008c",
+    "$description": "Shadow black at alpha 0.55 (uses shadow.alpha.55).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-55"
+     }
+    }
+   },
+   "black-60": {
+    "$type": "color",
+    "$value": "#00000099",
+    "$description": "Shadow black at alpha 0.60 (uses shadow.alpha.60).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-60"
+     }
+    }
+   },
+   "black-70": {
+    "$type": "color",
+    "$value": "#000000b3",
+    "$description": "Shadow black at alpha 0.70 (uses shadow.alpha.70).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-70"
+     }
+    }
+   },
+   "black-80": {
+    "$type": "color",
+    "$value": "#000000cc",
+    "$description": "Shadow black at alpha 0.80 (uses shadow.alpha.80).",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-p-shadow-color-black-80"
+     }
     }
    }
   }

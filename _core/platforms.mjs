@@ -44,7 +44,8 @@ function shadowOf(v) {
   if (s === 'none') return [];
   const out = [];
   for (const part of s.split(/,(?![^(]*\))/)) {
-    const m = part.trim().match(/^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(?:(?:(-?[\d.]+)(?:px)?)\s+)?rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+))?\s*\)$/);
+    const partNorm = part.trim().replace(/#([0-9a-f]{6})([0-9a-f]{2})?/i, (m0, h, a) => { const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); const al = a ? +(parseInt(a, 16) / 255).toFixed(3) : 1; return `rgb(${r} ${g} ${b} / ${al})`; });
+    const m = partNorm.match(/^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(?:(?:(-?[\d.]+)(?:px)?)\s+)?rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+))?\s*\)$/);
     if (!m) return null;
     out.push({ x: +m[1], y: +m[2], blur: +m[3], spread: m[4] ? +m[4] : 0, r: +m[5], g: +m[6], b: +m[7], alpha: m[8] ? +m[8] : 1 });
   }

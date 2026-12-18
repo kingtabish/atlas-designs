@@ -43,7 +43,7 @@ const cssText = fs.readFileSync(path.join(root, '_core/atlas.css'), 'utf8').repl
 const jsText = fs.readFileSync(path.join(root, '_core/atlas.js'), 'utf8');
 const atlasClasses = new Set([...cssText.matchAll(/\.(atlas-[\w-]+)/g)].map((m) => m[1]));
 for (const m of jsText.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)) atlasClasses.add(m[1]);
-const spaceValues = new Set([...cssText.matchAll(/--atlas-space-([\w-]+):/g)].map((m) => m[1]));
+const spaceValues = new Set([...cssText.matchAll(/--atlas-(?:density-)?space-([\w-]+):/g)].map((m) => m[1]));
 const LOCAL_ASSETS = ['https://atlas-designs-iota.vercel.app/_core/atlas.css', 'https://atlas-designs-iota.vercel.app/_canvas/custom.css', 'https://atlas-designs-iota.vercel.app/_core/atlas.js'];
 
 // Static token audit of the canvas chrome CSS: no raw colour, spacing, radius, shadow, transition or animation literals.
@@ -285,15 +285,15 @@ for (const engine of engines) {
     const grid = document.getElementById('cv-grid');
     return {
       appBg: eq('#cv-app', 'backgroundColor', '--atlas-color-bg-surface'),
-      addMenuRadius: eq('#cv-add-menu', 'borderRadius', '--atlas-radius-lg'),
+      addMenuRadius: eq('#cv-add-menu', 'borderRadius', '--atlas-radius-surface'),
       addMenuBorder: eq('#cv-add-menu', 'borderTopColor', '--atlas-color-border-default'),
       frameShadow: eq('#cv-frame', 'boxShadow', '--atlas-elevation-2'),
       frameBorder: eq('#cv-frame', 'borderColor', '--atlas-color-border-default'),
-      stagePad: eq('#cv-blocks', 'paddingTop', '--atlas-space-6'),
+      stagePad: eq('#cv-blocks', 'paddingTop', '--atlas-density-space-6'),
       promptBg: eq('#cv-palette-panel', 'backgroundColor', '--atlas-color-bg-surface'),
-      gridGap: eq('#cv-grid', 'columnGap', '--atlas-space-4'),
-      gridPad: eq('#cv-grid', 'paddingLeft', '--atlas-space-6'),
-      stackGap: eq('#cv-blocks .atlas-stack', 'rowGap', '--atlas-space-8'),
+      gridGap: eq('#cv-grid', 'columnGap', '--atlas-density-space-4'),
+      gridPad: eq('#cv-grid', 'paddingLeft', '--atlas-density-space-6'),
+      stackGap: eq('#cv-blocks .atlas-stack', 'rowGap', '--atlas-density-space-8'),
       chipMotion: chipDur === motion,
       gridCols: grid ? grid.getAttribute('data-cols') : null,
       gridGapAttr: grid ? grid.getAttribute('data-gap') : null,

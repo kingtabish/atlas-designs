@@ -112,6 +112,7 @@ const REF = /\{([^{}]+)\}/g;
 const tokens = []; // in file order: primitives first
 const byPath = new Map();
 const groupDesc = new Map();
+const deTilde = (x) => Array.isArray(x) ? x.map(deTilde) : (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [K(k), deTilde(v)])) : x);
 function collect(node, trail, layer, file) {
   for (const [key, v] of Object.entries(node)) {
     const k = K(key);
@@ -123,18 +124,25 @@ function collect(node, trail, layer, file) {
     const modes = Object.fromEntries(Object.entries(ext['~modes'] || {}).map(([m, x]) => [K(m), x]));
     const exp = ext['~expression'] ? { type: ext['~expression']['~type'], formula: ext['~expression']['~formula'] } : null;
     const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes, status: ext['~status'] || '', expression: exp };
+    t.value = deTilde(t.value);
+    for (const m of Object.keys(t.modes)) t.modes[m] = deTilde(t.modes[m]);
     const where = `${file} ${id}`;
     if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
-    if (t.status && t.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "beta" or omit it.`);
+    if (t.status && !['experimental','deprecated'].includes(t.status)) fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "experimental", "deprecated" or omit for stable.`);
     if (!String(t.description).trim()) fail(`${where}: $description is required; say when a designer should use this token, not only its value.`);
-    if (typeof t.value !== 'string') fail(`${where}: $value must be a string.`);
-    const expectVar = `--atlas-${p.join('-')}`;
+    const shOk = (x) => x && typeof x === 'object' && !Array.isArray(x) && ['color','offsetX','offsetY','blur','spread'].every((f) => typeof x[f] === 'string');
+    const typedOk = t.type === 'cubicBezier' ? (Array.isArray(t.value) && t.value.length === 4 && t.value.every((n) => typeof n === 'number' && Number.isFinite(n)))
+      : t.type === 'fontFamily' ? (Array.isArray(t.value) && t.value.length > 0 && t.value.every((s) => typeof s === 'string'))
+      : t.type === 'shadow' ? (shOk(t.value) || (Array.isArray(t.value) && t.value.length > 0 && t.value.every(shOk)))
+      : false;
+    if (typeof t.value !== 'string' && !typedOk) fail(`${where}: $value must be a string or a valid DTCG ${t.type} value (cubicBezier 4 numbers, fontFamily string array, shadow object or array).`);
+    const expectVar = layer === 'primitive' ? `--atlas-p-${p.join('-')}` : `--atlas-${p.join('-')}`;
     if (t.cssVar !== expectVar) fail(`${where}: $extensions.atlas.cssVar must be ${expectVar}.`);
     for (const m of Object.keys(t.modes)) if (!MODES[m]) fail(`${where}: unknown mode "${m}". Use ${Object.keys(MODES).join(', ')}.`);
     const sets = new Set(Object.keys(t.modes).map((m) => MODES[m]));
     if (sets.size > 1) fail(`${where}: modes mix ${[...sets].join(' and ')}; one token belongs to one mode set.`);
     if (layer === 'primitive' && Object.keys(t.modes).length) fail(`${where}: primitives have no modes; put the switch in a semantic token.`);
-    t.set = [...sets][0] || (/\{density\.scale\}/.test(t.value) ? 'densitySpace' : 'base');
+    t.set = [...sets][0] || (typeof t.value === 'string' && /\{density\.scale\}/.test(t.value) ? 'densitySpace' : 'base');
     if (byPath.has(id)) fail(`${where}: defined twice.`);
     byPath.set(id, t);
     tokens.push(t);
@@ -168,7 +176,7 @@ const cueTokens = [];
       const cssVar = `--atlas-${g}-${n}`;
       if (ext.cssVar !== cssVar) fail(`${where}: $extensions.atlas.cssVar must be ${cssVar}.`);
       if (!(Number.isFinite(ext.durationMs) && ext.durationMs > 0 && ext.durationMs <= 1000)) fail(`${where}: durationMs must be a number of milliseconds above 0 and at most 1000.`);
-      if (ext.status && ext.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${ext.status}". Use "beta" or omit it.`);
+      if (ext.status && !['experimental','deprecated'].includes(ext.status)) fail(`${where}: unknown $extensions.atlas.status "${ext.status}". Use "experimental", "deprecated" or omit for stable.`);
       if (g === 'haptic') {
         if (!(Number.isFinite(ext.intensity) && ext.intensity > 0 && ext.intensity <= 1)) fail(`${where}: intensity must be a number above 0 and at most 1.`);
       } else {
@@ -187,7 +195,7 @@ const cueTokens = [];
 const byVar = new Map(tokens.map((t) => [t.cssVar, t]));
 
 // references: they resolve, primitives never point at semantics, and nothing loops
-const refsOf = (v) => [...String(v).matchAll(REF)].map((m) => m[1]);
+const refsOf = (v) => typeof v === 'string' ? [...v.matchAll(REF)].map((m) => m[1]) : Array.isArray(v) ? v.flatMap(refsOf) : (v && typeof v === 'object') ? Object.values(v).flatMap(refsOf) : [];
 for (const t of tokens) {
   for (const v of [t.value, ...Object.values(t.modes)]) {
     for (const r of refsOf(v)) {
@@ -200,9 +208,18 @@ for (const t of tokens) {
 // valueIn(token, mode) gives the raw value of a token in a mode ("light", "dark", "compact", ...)
 const modeKey = (t, mode) => (t.modes[mode] !== undefined ? mode : null);
 const rawIn = (t, mode) => { const k = modeKey(t, mode); return k ? t.modes[k] : t.value; };
+const GENERIC_FONTS = new Set(['serif','sans-serif','monospace','cursive','fantasy','system-ui','ui-serif','ui-sans-serif','ui-monospace','ui-rounded','emoji','math','fangsong']);
+const fontList = (arr) => arr.map((x) => { const s = String(x).trim(); return (GENERIC_FONTS.has(s) || /^['"].*['"]$/.test(s)) ? s : "'" + s + "'"; }).join(', ');
+const shadowCss = (o) => { const f = (k) => (o[k] === undefined ? '0px' : String(o[k])); return `${f('offsetX')} ${f('offsetY')} ${f('blur')} ${f('spread')} ${f('color')}`; };
 function resolve(t, mode, seen = []) {
   if (seen.includes(t.id)) { fail(`Reference loop: ${[...seen, t.id].join(' -> ')}.`); return ''; }
-  return String(rawIn(t, mode)).replace(REF, (_, r) => { const u = byPath.get(r); return u ? resolve(u, mode, [...seen, t.id]) : ''; });
+  const v = rawIn(t, mode);
+  const rep = (s) => String(s).replace(REF, (_, r) => { const u = byPath.get(r); return u ? resolve(u, mode, [...seen, t.id]) : ''; });
+  if (typeof v === 'string') return rep(v);
+  if (Array.isArray(v) && t.type === 'cubicBezier') return `cubic-bezier(${v.map((n) => rep(String(n))).join(', ')})`;
+  if (Array.isArray(v) && t.type === 'fontFamily') return fontList(v.map(rep));
+  if (t.type === 'shadow') { const one = (o) => shadowCss({ offsetX: rep(o.offsetX), offsetY: rep(o.offsetY), blur: rep(o.blur), spread: o.spread === undefined ? '0px' : rep(o.spread), color: rep(o.color) }); return Array.isArray(v) ? v.map(one).join(', ') : one(v); }
+  return String(v);
 }
 function parseDim(v) {
   const m = String(v).trim().match(/^(-?[\d.]+)(rem|px)$/);
@@ -224,7 +241,7 @@ function evalExpressionAt(tk, mode) {
 
 // DTCG alias versus Atlas expression qualification. A plain single reference is a standard DTCG alias;
 // any value that combines references with math must carry $extensions.atlas.expression and is an Atlas extension.
-const isExprValue = (v) => { const s = String(v); return refsOf(s).length > 0 && !/^{[^{}]+}$/.test(s.trim()) && /[*+/-]/.test(s.replace(REF, 'R')); };
+const isExprValue = (v) => { if (typeof v !== 'string') return false; const s = String(v); return refsOf(s).length > 0 && !/^{[^{}]+}$/.test(s.trim()) && /[*+/-]/.test(s.replace(REF, 'R')); };
 let exprTokens = 0;
 for (const tk of tokens) {
   const where = `${tk.file} ${tk.id}`;
@@ -427,7 +444,15 @@ const toCss = (v) => {
   if (/R/.test(skeleton) && /^[R\d.\s*+/()-]+$/.test(skeleton) && /[*+/]|\s-\s/.test(skeleton)) out = `calc(${out})`;
   return out;
 };
-const decls = (list, mode, pad) => list.map((t) => `${pad}${t.cssVar}: ${toCss(rawIn(t, mode))};`).join('\n');
+const cssVal = (t, mode) => {
+  const v = rawIn(t, mode);
+  if (typeof v === 'string') return toCss(v);
+  if (Array.isArray(v) && t.type === 'cubicBezier') return `cubic-bezier(${v.map((n) => toCss(String(n))).join(', ')})`;
+  if (Array.isArray(v) && t.type === 'fontFamily') return fontList(v.map((x) => toCss(x)));
+  if (t.type === 'shadow') { const one = (o) => shadowCss({ offsetX: toCss(o.offsetX), offsetY: toCss(o.offsetY), blur: toCss(o.blur), spread: o.spread === undefined ? '0px' : toCss(o.spread), color: toCss(o.color) }); return Array.isArray(v) ? v.map(one).join(', ') : one(v); }
+  return toCss(String(v));
+};
+const decls = (list, mode, pad) => list.map((t) => `${pad}${t.cssVar}: ${cssVal(t, mode)};`).join('\n');
 const inSet = (s, layer) => tokens.filter((t) => t.set === s && (!layer || t.layer === layer));
 function tokenSection() {
   const prim = tokens.filter((t) => t.layer === 'primitive');
@@ -796,9 +821,11 @@ D.registry.counts = {
   cssSections: [...cssTitles].filter((t) => t.startsWith('Component: ')).length,
   jsEnhancers: specs.filter((s) => s.jsEnhancer).length,
   primitiveTokens: tokens.filter((t) => t.layer === 'primitive').length,
-  betaPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'beta').length,
+  experimentalPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'experimental').length,
+  deprecatedPrimitiveTokens: tokens.filter((t) => t.layer === 'primitive' && t.status === 'deprecated').length,
   semanticTokens: tokens.filter((t) => t.layer === 'semantic').length,
-  betaSemanticTokens: tokens.filter((t) => t.layer === 'semantic' && t.status === 'beta').length,
+  experimentalSemanticTokens: tokens.filter((t) => t.layer === 'semantic' && t.status === 'experimental').length,
+  deprecatedSemanticTokens: tokens.filter((t) => t.layer === 'semantic' && t.status === 'deprecated').length,
   componentTokens: componentTokens.length,
 };
 {
@@ -1049,7 +1076,7 @@ const contractExampleDocs = [];
     if (c.$contract !== 'atlas.component/1') fail(`${where}: $contract must be atlas.component/1.`);
     if (!/^[a-z][a-z0-9-]*$/.test(c.name)) fail(`${where}: invalid name.`);
     if (!/^\d+\.\d+\.\d+$/.test(c.version)) fail(`${where}: version must be semver.`);
-    if (!['stable', 'beta', 'deprecated'].includes(c.status)) fail(`${where}: status must be stable, beta or deprecated.`);
+    if (!['stable', 'experimental', 'deprecated'].includes(c.status)) fail(`${where}: status must be stable, experimental or deprecated.`);
     if (!c.description || typeof c.description !== 'string') fail(`${where}: description is missing.`);
     if (!c.root || typeof c.root.selector !== 'string' || !/^(\.[a-z][a-z0-9_-]*|[a-z][a-z0-9-]*)$/.test(c.root.selector) || !Array.isArray(c.root.el) || !c.root.el.length) fail(`${where}: root needs selector and el.`);
     for (const [pname, p] of Object.entries(c.props || {})) {
@@ -1242,7 +1269,7 @@ PLAT.manifest = NATIVE.manifest;
       if (val === 'none') continue;
       motionChecked += 1;
       if (/^(transition|animation)(-duration)?$/.test(prop) && !/--atlas-motion-duration-/.test(val)) fail(`_core/atlas.css motion layer: ${prop}: ${val.slice(0, 60)} does not use a motion duration token.`);
-      if (/^(transition|animation)(-timing-function)?$/.test(prop) && !/--atlas-easing-/.test(val)) fail(`_core/atlas.css motion layer: ${prop}: ${val.slice(0, 60)} does not use an easing token.`);
+      if (/^(transition|animation)(-timing-function)?$/.test(prop) && !/--atlas-motion-easing-/.test(val)) fail(`_core/atlas.css motion layer: ${prop}: ${val.slice(0, 60)} does not use an easing token.`);
     }
     warnings.push(`motion layer transitions and animations checked for motion tokens: ${motionChecked}`);
   }
@@ -1454,6 +1481,50 @@ PLAT.manifest = NATIVE.manifest;
   warnings.push('live-site crawl checked: _core/crawl.mjs present and named in README.md');
 }
 
+// ---------------------------------------------------------------- 7e. architectural enforcement and unused report
+// Every product reference consumes a semantic or component token. Direct primitive references are
+// prohibited unless the build lists them here with a reason; the allowlist is empty in 1.61.0.
+const PRIMITIVE_ALLOWLIST = {};
+const unusedReport = { semantic: [], primitive: [] };
+{
+  const bs = cssBanners(css);
+  const ti = bs.findIndex((b) => b.title === 'Tokens');
+  const outsideTokens = (ti < 0 ? css : css.slice(0, bs[ti].at) + css.slice(ti + 1 < bs.length ? bs[ti + 1].at : css.length)).replace(/\/\*[\s\S]*?\*\//g, '');
+  const primRe = /--atlas-p-[a-z0-9-]+/g;
+  const hits = [];
+  const scan = (where, text) => { for (const m of text.matchAll(primRe)) { const t = byVar.get(m[0]); if (t && t.layer === 'primitive' && !PRIMITIVE_ALLOWLIST[m[0]]) hits.push(`${where}: ${m[0]}`); } };
+  scan('_core/atlas.css', outsideTokens);
+  scan('_core/atlas.js', js);
+  scan('_canvas/custom.css', customCss.replace(/\/\*[\s\S]*?\*\//g, ''));
+  scan('index.html', read('index.html'));
+  const scanData = (node, path) => {
+    if (typeof node === 'string') { for (const m of node.matchAll(primRe)) { const t = byVar.get(m[0]); if (t && t.layer === 'primitive' && !PRIMITIVE_ALLOWLIST[m[0]]) hits.push(`_core/atlas.data.js ${path}: ${m[0]}`); } }
+    else if (Array.isArray(node)) node.forEach((x, i) => scanData(x, `${path}[${i}]`));
+    else if (node && typeof node === 'object') for (const k of Object.keys(node)) { if (path === '' && k === 'tokens') continue; scanData(node[k], path ? `${path}.${k}` : k); }
+  };
+  scanData(D, '');
+  for (const h of hits.slice(0, 25)) fail(`primitive enforcement: ${h} is a direct primitive reference; use a semantic or component token (or add a documented exception to PRIMITIVE_ALLOWLIST).`);
+  if (hits.length > 25) fail(`primitive enforcement: ${hits.length} direct primitive references in total.`);
+  warnings.push(`primitive enforcement: ${hits.length} direct primitive references outside Tokens and component tokens; allowlist ${Object.keys(PRIMITIVE_ALLOWLIST).length}; 1.60.0 audit counted 2,419 before the refactor`);
+  // computed unused report
+  const refs = new Set();
+  const collectVars = (text) => { for (const m of text.matchAll(/var\(\s*(--atlas-[\w-]+)/g)) refs.add(m[1]); };
+  collectVars(outsideTokens);
+  collectVars(read('index.html'));
+  collectVars(customCss);
+  collectVars(js);
+  const dataWalk = (node, path) => {
+    if (typeof node === 'string') { collectVars(node); for (const m of node.matchAll(/--atlas-[\w-]+/g)) if (byVar.has(m[0])) refs.add(m[0]); }
+    else if (Array.isArray(node)) node.forEach((x) => dataWalk(x, path));
+    else if (node && typeof node === 'object') for (const k of Object.keys(node)) { if (path === '' && k === 'tokens') continue; dataWalk(node[k], path + '.' + k); }
+  };
+  dataWalk(D, '');
+  for (const ct of componentTokens) for (const r of refsOf(ct.value)) { const t = byPath.get(r); if (t) refs.add(t.cssVar); }
+  for (const t of tokens) for (const r of refsOf(t.value)) { const u = byPath.get(r); if (u) refs.add(u.cssVar); }
+  for (const t of tokens) { if (t.status === 'deprecated') continue; if (!refs.has(t.cssVar)) (t.layer === 'semantic' ? unusedReport.semantic : unusedReport.primitive).push(t.cssVar); }
+  warnings.push(`unused token report: ${unusedReport.semantic.length} semantic and ${unusedReport.primitive.length} primitive tokens have no consumer (listed in _core/docs/tokens.md)`);
+}
+
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
 function rgbOf(s) {
   s = String(s).trim();
@@ -1501,6 +1572,138 @@ function contrastPass(brand) {
 contrastPass(null);
 for (const b of brandNames) if (brandOverrides[b].size) contrastPass(b);
 
+// ---------------------------------------------------------------- 8b. contrast coverage matrix
+// The documented pairs above are the baseline. This matrix generates pairs across the surfaces,
+// states, status tones, inverse and navigation surfaces, focus rings and the 6 chart series, and
+// checks them in light, dark, high and high-dark for the default brand and one sample brand override.
+const MATRIX_PAIRS = [];
+const addMatrix = (cat, fg, bg, min) => MATRIX_PAIRS.push({ cat, fg, bg, min });
+{
+  const surfaces = ['color.bg.canvas','color.bg.surface','color.bg.surface-raised','color.bg.surface-sunken','color.bg.hover','color.bg.active','color.bg.selected','color.bg.brand-subtle','color.bg.brand-muted','color.bg.accent-subtle','color.bg.highlight','color.bg.input-readonly'];
+  for (const fg of ['color.text.primary','color.text.secondary','color.text.tertiary','color.text.link','color.text.link-hover','color.text.brand','color.text.accent','color.text.required','color.text.on-highlight']) for (const bg of surfaces) addMatrix('core', fg, bg, 4.5);
+  for (const bg of surfaces) addMatrix('core', 'color.text.placeholder', bg, 4.5);
+  for (const fg of ['color.text.inverse','color.text.inverse-secondary','color.text.link-inverse']) for (const bg of ['color.bg.inverse','color.bg.inverse-subtle']) addMatrix('core', fg, bg, 4.5);
+  for (const fg of ['color.border.strong','color.border.input','color.border.danger','color.border.selected','color.border.brand']) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('core', fg, bg, 3);
+
+  for (const fg of ['color.icon.primary','color.icon.secondary']) for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('icons', fg, bg, 3);
+
+  for (const tone of ['info','success','warning','danger']) {
+    for (const bg of [`color.status.${tone}.bg`,'color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('status', `color.status.${tone}.text`, bg, 4.5);
+    addMatrix('status', `color.status.${tone}.solid-text`, `color.status.${tone}.solid-bg`, 4.5);
+    for (const bg of [`color.status.${tone}.bg`,'color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('status', `color.status.${tone}.icon`, bg, 3);
+  }
+
+  for (const tone of ['primary','secondary','danger']) {
+    addMatrix('interactive', `color.action.${tone}.text`, `color.action.${tone}.bg`, 4.5);
+    addMatrix('interactive', `color.action.${tone}.text`, `color.action.${tone}.bg-hover`, 4.5);
+    addMatrix('interactive', `color.action.${tone}.text`, `color.action.${tone}.bg-active`, 4.5);
+  }
+  for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('interactive', 'color.action.secondary.border', bg, 3);
+  addMatrix('interactive', 'color.action.secondary.border', 'color.action.secondary.bg', 3);
+  for (const fg of ['color.action.ghost.text','color.action.danger-ghost.text']) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('interactive', fg, bg, 4.5);
+  addMatrix('interactive', 'color.action.ghost.text', 'color.action.ghost.bg-hover', 4.5);
+  addMatrix('interactive', 'color.action.ghost.text', 'color.action.ghost.bg-active', 4.5);
+  addMatrix('interactive', 'color.action.danger-ghost.text', 'color.action.danger-ghost.bg-hover', 4.5);
+  for (const bg of ['color.action.inverse.bg','color.action.inverse.bg-hover','color.action.inverse.bg-active']) addMatrix('interactive', 'color.action.inverse.text', bg, 4.5);
+  for (const bg of ['color.bg.inverse','color.action.inverse-ghost.bg-hover','color.action.inverse-ghost.bg-active']) addMatrix('interactive', 'color.action.inverse-ghost.text', bg, 4.5);
+  addMatrix('interactive', 'color.accent.on', 'color.accent.bg', 4.5);
+  for (const fg of ['color.text.primary','color.text.secondary','color.icon.primary']) for (const bg of ['color.bg.hover','color.bg.active','color.bg.selected']) addMatrix('interactive', fg, bg, fg === 'color.icon.primary' ? 3 : 4.5);
+  addMatrix('interactive', 'color.text.brand', 'color.bg.selected', 4.5);
+  addMatrix('interactive', 'color.text.link', 'color.bg.selected', 4.5);
+  addMatrix('interactive', 'color.border.selected', 'color.bg.selected', 3);
+  // Filled controls must be distinguishable from the page behind them (WCAG 1.4.11, 3:1).
+  for (const bg of ['color.bg.canvas','color.bg.surface']) { addMatrix('interactive', 'color.action.primary.bg', bg, 3); addMatrix('interactive', 'color.action.danger.bg', bg, 3); }
+
+  for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.disabled']) addMatrix('disabled', 'color.text.disabled', bg, 3);
+  addMatrix('disabled', 'color.action.inverse-disabled.text', 'color.action.inverse-disabled.bg', 3);
+  addMatrix('disabled', 'color.action.inverse-disabled.text', 'color.bg.inverse', 3);
+  for (const fg of ['color.text.primary','color.text.secondary']) addMatrix('disabled', fg, 'color.bg.input-readonly', 4.5);
+
+  for (const fg of ['color.text.on-nav','color.text.on-nav-muted']) for (const bg of ['color.bg.nav','color.bg.nav-hover','color.bg.nav-selected']) addMatrix('inverse', fg, bg, 4.5);
+  addMatrix('inverse', 'color.border.inverse', 'color.bg.inverse', 3);
+  addMatrix('inverse', 'color.border.inverse-muted', 'color.bg.inverse', 3);
+
+  for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.surface-raised','color.bg.surface-sunken','color.bg.hover','color.bg.active','color.bg.selected','color.bg.brand-subtle']) addMatrix('focus', 'color.border.focus', bg, 3);
+  for (const bg of ['color.bg.inverse','color.bg.inverse-subtle']) addMatrix('focus', 'color.border.focus-on-inverse', bg, 3);
+  for (const bg of ['color.bg.nav','color.bg.nav-hover','color.bg.nav-selected']) addMatrix('focus', 'color.border.focus-on-nav', bg, 3);
+
+  for (let i = 1; i <= 6; i += 1) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('dataviz', `color.dataviz.${i}`, bg, 3);
+}
+// The sample brand override is the template in _canvas/brands.json (brand and accent ramps replaced with hex values).
+const sampleBrand = new Map();
+{
+  const walk = (node, trail) => {
+    for (const [key, v] of Object.entries(node || {})) {
+      const k = K(key);
+      if (k.startsWith('$')) continue;
+      const p = [...trail, k];
+      if (v && typeof v === 'object' && '~$value' in v) {
+        const t = byPath.get(p.join('.'));
+        if (t && t.layer === 'primitive' && /^color\.(brand|accent)\./.test(t.id)) sampleBrand.set(t.cssVar, v['~$value']);
+      } else if (v && typeof v === 'object') walk(v, p);
+    }
+  };
+  walk(BRANDS['~_template'].color, ['color']);
+}
+const matrixStats = { checks: 0, byMode: {}, byCat: {}, failures: 0, minCvd: null };
+const matrixLowest = (mode, kind, r, entry) => {
+  const key = `${mode}|${kind}`;
+  if (!matrixStats.byMode[key] || r < matrixStats.byMode[key].r) matrixStats.byMode[key] = { r, ...entry };
+};
+for (const brand of [null, sampleBrand]) {
+  const brandName = brand ? 'sample brand (_template)' : 'default';
+  for (const { cat, fg, bg, min } of MATRIX_PAIRS) {
+    if (!byPath.has(fg) || !byPath.has(bg)) { fail(`Contrast matrix: ${cat} pair ${fg} on ${bg}: token missing.`); matrixStats.failures += 1; continue; }
+    for (const mode of CONTRAST_MODES) {
+      const f = rgbOf(contrastValue(fg, mode, brand)), b = rgbOf(contrastValue(bg, mode, brand));
+      if (!f || !b || f[3] < 1 || b[3] < 1) continue;
+      const need = mode.startsWith('high') ? (min >= 4.5 ? 7 : min) : min;
+      const r = ratio(f, b);
+      matrixStats.checks += 1;
+      matrixStats.byCat[cat] = (matrixStats.byCat[cat] || 0) + 1;
+      const entry = { cat, fg, bg, brand: brandName, need };
+      matrixLowest(mode, min >= 4.5 ? 'text' : 'ui', r, entry);
+      if (r + 1e-9 < need) {
+        matrixStats.failures += 1;
+        fail(`Contrast matrix${brand ? ` (${brandName})` : ''}: ${cat} ${fg} on ${bg} in ${mode} is ${r.toFixed(2)}:1, needs ${need}:1.`);
+      }
+    }
+  }
+}
+// Data-visualisation separation: 6 series stay distinct in OKLab under normal, protan and deutan simulation (Machado 2009, severity 1).
+{
+  const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const mul3 = (M, v) => M.map((row) => row[0] * v[0] + row[1] * v[1] + row[2] * v[2]);
+  const M1 = [[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]];
+  const M2 = [[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]];
+  const PROTAN = [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]];
+  const DEUTAN = [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]];
+  const sims = { normal: (v) => v, protan: (v) => mul3(PROTAN, v), deutan: (v) => mul3(DEUTAN, v) };
+  const oklab = (lin) => mul3(M2, mul3(M1, lin).map((x) => Math.sign(x) * Math.cbrt(Math.abs(x))));
+  const dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
+  for (const theme of ['light', 'dark']) {
+    const series = [];
+    for (let i = 1; i <= 6; i += 1) {
+      const c = rgbOf(contrastValue(`color.dataviz.${i}`, theme, null));
+      if (!c) { fail(`Data-visualisation separation: color.dataviz.${i} in ${theme} did not resolve to a colour.`); continue; }
+      series.push(c.slice(0, 3).map((x) => toLin(x / 255)));
+    }
+    for (const [sim, fn] of Object.entries(sims)) {
+      const labs = series.map((lin) => oklab(fn(lin)));
+      for (let i = 0; i < labs.length; i += 1) for (let j = i + 1; j < labs.length; j += 1) {
+        const d = dist(labs[i], labs[j]);
+        if (!matrixStats.minCvd || d < matrixStats.minCvd.d) matrixStats.minCvd = { d, theme, sim, pair: `${i + 1}-${j + 1}` };
+        if (d + 1e-9 < 0.08) fail(`Data-visualisation separation: series ${i + 1} and ${j + 1} in ${theme} under ${sim} are ${d.toFixed(3)} OKLab apart, need 0.08.`);
+      }
+    }
+  }
+}
+if (!matrixStats.failures) {
+  const fmtLow = (mode, kind) => { const v = matrixStats.byMode[`${mode}|${kind}`]; return `${v.r.toFixed(2)}:1 (${v.fg} on ${v.bg})`; };
+  const cats = Object.keys(matrixStats.byCat).join(', ');
+  warnings.push(`contrast coverage matrix: ${MATRIX_PAIRS.length} pairs across ${Object.keys(matrixStats.byCat).length} categories (${cats}), 4 modes, default and sample brand: ${matrixStats.checks} checks pass. Lowest ratios per mode: light text ${fmtLow('light', 'text')}, UI ${fmtLow('light', 'ui')}; dark text ${fmtLow('dark', 'text')}, UI ${fmtLow('dark', 'ui')}; high text ${fmtLow('high', 'text')}, UI ${fmtLow('high', 'ui')}; high-dark text ${fmtLow('high-dark', 'text')}, UI ${fmtLow('high-dark', 'ui')}. Dataviz separation OKLab min ${matrixStats.minCvd.d.toFixed(3)} (${matrixStats.minCvd.theme}, ${matrixStats.minCvd.sim}, series ${matrixStats.minCvd.pair}), target 0.080`);
+}
+
 // ---------------------------------------------------------------- 9. documents (see buildDocs at the end of this file)
 for (const [p, text] of Object.entries(buildDocs())) write(p, text);
 {
@@ -1533,9 +1736,9 @@ if (!errors.length) for (const [full, text, p] of pending) { fs.mkdirSync(path.d
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 const c = D.registry.counts;
-console.log(`Atlas Design ${version}: ${c.primitiveTokens} primitive (${c.betaPrimitiveTokens} beta), ${c.semanticTokens} semantic (${c.betaSemanticTokens} beta) and ${c.componentTokens} component tokens, ${c.contracts} contracts, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
-if (c.betaPrimitiveTokens) console.log(`beta primitive tokens: ${c.betaPrimitiveTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
-if (c.betaSemanticTokens) console.log(`beta semantic tokens: ${c.betaSemanticTokens} (marked $extensions.atlas.status = "beta", labelled Beta in the token docs)`);
+console.log(`Atlas Design ${version}: ${c.primitiveTokens} primitive (${c.experimentalPrimitiveTokens} experimental, ${c.deprecatedPrimitiveTokens} deprecated), ${c.semanticTokens} semantic (${c.experimentalSemanticTokens} experimental, ${c.deprecatedSemanticTokens} deprecated) and ${c.componentTokens} component tokens, ${c.contracts} contracts, ${c.total} specifications, ${contrastRows.length} contrast checks.`);
+if (c.experimentalPrimitiveTokens || c.deprecatedPrimitiveTokens) console.log(`primitive token status: ${c.experimentalPrimitiveTokens} experimental, ${c.deprecatedPrimitiveTokens} deprecated (marked in $extensions.atlas.status and labelled in the token docs)`);
+if (c.experimentalSemanticTokens || c.deprecatedSemanticTokens) console.log(`semantic token status: ${c.experimentalSemanticTokens} experimental, ${c.deprecatedSemanticTokens} deprecated`);
 if (!errors.length) console.log(written.length ? `Updated: ${written.join(', ')}` : CHECK ? 'Checked: everything is up to date.' : 'Everything was already up to date.');
 if (errors.length) { console.log(`${errors.length} error(s).${pending.length ? ' Nothing was written; fix them and run again.' : ''}`); process.exit(1); }
 
@@ -1609,11 +1812,12 @@ function checkMachineContract(out) {
 function buildDocs() {
   const c = D.registry.counts;
   const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  const statusLabel = (t) => (t.status === 'experimental' ? 'Experimental' : t.status === 'deprecated' ? 'Deprecated' : '');
   const varOf = (id) => `--atlas-${id.replace(/\./g, '-')}`;
   const mer = (s) => String(s).replace(/"/g, '#quot;').replace(/</g, '#lt;').replace(/>/g, '#gt;');
   const nType = (k) => specs.filter((s) => s.type === k).length;
   const GROUPS = Object.fromEntries(D.groups);
-  const COLOR_TITLE = { bg: 'Surfaces', text: 'Text', border: 'Borders', action: 'Actions', accent: 'Accent', status: 'Status', dataviz: 'Data visualisation', icon: 'Icons', code: 'Code and syntax', shadow: 'Shadow colours' };
+  const COLOR_TITLE = { bg: 'Surfaces', text: 'Text', border: 'Borders', action: 'Actions', accent: 'Accent', status: 'Status', dataviz: 'Data visualisation', icon: 'Icons', code: 'Code and syntax', shadow: 'Shadow colours', brand: 'Brand roles' };
 
   // token values for display, per mode
   const show = (t, mode) => {
@@ -1640,11 +1844,11 @@ function buildDocs() {
   const ali = (x, t) => (t && t.expression ? `Atlas calc expression (\`${t.expression.formula}\`)` : x.alias ? `\`${varOf(x.alias)}\`` : '');
   const simpleTable = (rows, withAlias = true) => [
     `| Token | Value |${withAlias ? ' Refers to |' : ''} Use | Status |`, `|---|---|${withAlias ? '---|' : ''}---|---|`,
-    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x, t)} |` : ''} ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`; }),
+    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x, t)} |` : ''} ${cell(desc(t))} | ${statusLabel(t)} |`; }),
   ].join('\n');
   const modeTable = (rows, keys, labels) => [
     `| Token | ${labels.join(' | ')} | Use | Status |`, `|---|${keys.map(() => '---').join('|')}|---|---|`,
-    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${t.expression ? ` (Atlas calc expression: ${t.expression.formula})` : x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`),
+    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${t.expression ? ` (Atlas calc expression: ${t.expression.formula})` : x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} | ${statusLabel(t)} |`),
   ].join('\n');
 
   // ---------------------------------------------------------------- sections (body only; the caller adds the heading)
@@ -1776,9 +1980,9 @@ ${G.foundationNote}` : ''}` : ''; };
   const semColor = tokens.filter((t) => t.type === 'color' && t.layer === 'semantic');
   const primColor = tokens.filter((t) => t.type === 'color' && t.layer === 'primitive');
   S.scales = () => {
-    const fam = (t) => t.cssVar.replace(/^--atlas-color-/, '').replace(/-\d+$/, '');
+    const fam = (t) => t.cssVar.replace(/^--atlas-p-color-/, '').replace(/-\d+$/, '');
     const scales = [...new Set(primColor.map(fam))];
-    const row = (s) => { const steps = primColor.filter((t) => fam(t) === s); return `| \`--atlas-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\`${t.status === 'beta' ? ' **Beta**' : ''}`).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; };
+    const row = (s) => { const steps = primColor.filter((t) => fam(t) === s); return `| \`--atlas-p-color-${s}${steps.length > 1 || /-\d+$/.test(steps[0].cssVar) ? '-*' : ''}\` | ${steps.map((t) => `${t.cssVar.split('-').pop()} \`${resolve(t, null)}\`${t.status === 'experimental' ? ' **Experimental**' : t.status === 'deprecated' ? ' **Deprecated**' : ''}`).join(', ')} | ${cell(D.scaleDesc[s] || '')} |`; };
     const table = (list) => `| Scale | Steps | About |\n|---|---|---|\n${list.map(row).join('\n')}`;
     const pal = D.colorPalettes || {};
     const first = scales.findIndex((x) => pal[x]);
@@ -1791,11 +1995,11 @@ ${G.foundationNote}` : ''}` : ''; };
     return out.join('\n\n');
   };
   S.colors = () => {
-    const groups = [...new Set(semColor.map((t) => t.cssVar.split('-')[4]))];
-    return `Light and dark values are shown with the primitive each one points at in brackets. Chart and code colours have fixed values. Rows marked Beta in the Status column are documented roles not yet inherited by a component. The build checks every text and UI pair in light and dark (see Accessibility).
-
-${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}${classBlock('colors')}`;
+    const groupOf = (t) => t.cssVar.startsWith('--atlas-color-') ? t.cssVar.split('-')[4] : 'brand';
+    const groups = [...new Set(semColor.map(groupOf))];
+    return `Light and dark values are shown with the primitive each one points at in brackets. Chart, syntax and scrim colours alias dedicated primitive palettes. Every token carries a status: stable (no label), Experimental or Deprecated in the Status column. Deprecated aliases are listed together in [Deprecated aliases](#deprecated-aliases); semantic tokens are checked by the contrast coverage matrix in Accessibility.\n\n${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => groupOf(t) === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}${classBlock('colors')}`;
   };
+
   const tyRoleTokens = tokens.filter((t) => t.id.startsWith('typography.'));
   const tyRolePaths = [...new Set(tyRoleTokens.map((t) => t.id.split('.').slice(1, -1).join('.')))];
   const tyRoleParts = (role) => { const o = {}; for (const tk of tyRoleTokens) { const parts = tk.id.split('.'); const prop = parts[parts.length - 1]; if (parts.slice(1, -1).join('.') === role) o[prop] = tk; } return o; };
@@ -1844,13 +2048,13 @@ ${simpleTable(tyRoleTokens)}
 
 ### Families
 
-${simpleTable(pick(/^--atlas-font-family-/), false)}
+${simpleTable(pick(/^--atlas-p-font-family-/), false)}
 
 ### Type primitives
 
-${simpleTable(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
+${simpleTable(pick(/^--atlas-p-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
   };
-  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|section|page-gutter)/))}\n\n### Spacing primitives\n\n${simpleTable(pick(/^--atlas-space-[0-9]/), false)}`;
+  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|section|page-gutter)/))}\n\n### Spacing primitives\n\n${simpleTable(pick(/^--atlas-p-space-[0-9]/), false)}`;
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
 
 | | Compact | Comfortable | Spacious |
@@ -1865,15 +2069,11 @@ ${modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:co
 Density spacing steps (\`--atlas-density-space-*\`):
 
 ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
-  S.radius = () => `### Semantic radius roles\n\n${simpleTable(pick(/^--atlas-radius-(control|surface|overlay|pill)$/))}\n\n### Radius primitives\n\n${simpleTable(pick(/^--atlas-radius-(none|2xs|xs|sm|md|lg|xl|2xl|full)$/))}` + classBlock('radius');
-  S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(hairline|default|emphasis|focus)$/))}\n\n### Border width and focus primitives\n\n${simpleTable([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)])}`;
-  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + classBlock('elevation');
-  S.layers = () => simpleTable(pick(/^--atlas-z-/));
-  S.motion = () => `${modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}
-
-### Easing primitives
-
-${simpleTable(pick(/^--atlas-easing-/), false)}${classBlock('motion')}`;
+  S.radius = () => `### Semantic radius roles\n\n${simpleTable(pick(/^--atlas-radius-(zero|tiny|small|inner|control|surface|overlay|large|pill)$/))}\n\n### Radius primitives\n\n${simpleTable(pick(/^--atlas-p-radius-/))}` + classBlock('radius');
+  S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(none|hairline|default|emphasis|heavy|focus)$/))}\n\n### Border and focus roles and primitives\n\n${simpleTable([...pick(/^--atlas-focus-/), ...pick(/^--atlas-p-border-width-/)])}`;
+  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow' && t.layer === 'semantic'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + `\n\n### Shadow primitives\n\n` + simpleTable(pick(/^--atlas-p-shadow-(offset|blur|alpha)/), false) + classBlock('elevation');
+  S.layers = () => `### Semantic layer roles\n\n${simpleTable(pick(/^--atlas-layer-/))}\n\n### Stacking primitives\n\n${simpleTable(pick(/^--atlas-p-z-/), false)}`;
+  S.motion = () => `${modeTable(pick(/^--atlas-motion-duration-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}\n\n### Semantic easing roles\n\n${simpleTable(pick(/^--atlas-motion-easing-/))}\n\n### Duration and easing primitives\n\n${simpleTable([...pick(/^--atlas-p-duration-/), ...pick(/^--atlas-p-easing-/)], false)}${classBlock('motion')}`;
   S.feedback = () => {
     const hap = tokens.filter((t) => t.cue === 'haptic');
     const aud = tokens.filter((t) => t.cue === 'audio');
@@ -1888,12 +2088,30 @@ ${table(hap, ['Token', 'Value', 'Duration', 'Intensity', 'Use'], (t) => [`\`${ce
 
 ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, cell(t.tone), t.optIn ? 'Yes' : 'No', cell(t.description)])}`;
   };
-  S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/)])}\n\n### Breakpoint and measure primitives\n\n${simpleTable([...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], false)}` + classBlock('layout');
-  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap)/))}\n\n### Size and opacity primitives\n\n${simpleTable([...pick(/^--atlas-size-/).filter((t) => !/^--atlas-size-(control|icon|avatar|tap)/.test(t.cssVar) && !/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/.test(t.cssVar)), ...pick(/^--atlas-opacity-/)])}`;
+  S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/), ...pick(/^--atlas-offset-/)])}\n\n### Breakpoint, container and measure primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-container-/), ...pick(/^--atlas-p-breakpoint-/), ...pick(/^--atlas-p-measure-/), ...pick(/^--atlas-p-offset-/)], false)}` + classBlock('layout');
+  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
+  S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens. Tokens marked Deprecated are excluded; the allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
+
+- Semantic tokens with no consumer: ${unusedReport.semantic.length ? unusedReport.semantic.map((v) => `\`${v}\``).join(', ') : 'none'}.
+- Primitive tokens with no consumer: ${unusedReport.primitive.length ? unusedReport.primitive.map((v) => `\`${v}\``).join(', ') : 'none'}.
+`;
   S.expressions = () => {
     const ex = tokens.filter((t) => t.expression);
     return `A plain single reference such as \`{space.4}\` is a standard DTCG alias and stays in \`$value\`. A density math token such as \`{space.4} * {density.scale}\` is not a standard DTCG alias: it is an Atlas extension, declared with \`$extensions.atlas.expression { type: "calc", formula: "{space.4} * {density.scale}" }\` and rendered as CSS \`calc()\`. The build classifies every token and fails if an expression is passed off as a plain alias or claims the extension without matching the formula. Mode values under \`$extensions.atlas.modes\` are also an Atlas extension: standard DTCG has no modes.
 \nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): the full token tree in pure DTCG with every expression pre-resolved to a standard value (for example \`0.75rem\` in compact mode) and no custom expression extension; aliases stay aliases. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas calc expression.`;
+  };
+  S.deprecatedAliases = () => {
+    const dep = tokens.filter((t) => t.status === 'deprecated');
+    const rows = dep.map((t) => {
+      const refs = refsOf(rawIn(t, null));
+      const target = refs.length ? refs.join(', ') : ((String(rawIn(t, null)).match(/^\{([^}]+)\}$/) || [])[1] || '');
+      return `| \`${t.cssVar}\` | ${target ? `\`${target}\`` : 'n/a'} | ${t.layer} | ${cell(t.description)} |`;
+    }).join('\n');
+    return `Every token carries one of three statuses: **stable** (unmarked), **experimental** (usable, may change before it is promoted) or **deprecated** (still shipped and checked, no longer recommended; use the named replacement). The build rejects any other status value. ${dep.length} deprecated aliases stay shipped so nothing breaks in a minor release; removal happens only in a major release under the governance deprecation window.
+
+| Deprecated token | Replaced by | Layer | Why and what to use instead |
+|---|---|---|---|
+${rows}`;
   };
   S.componentTokens = () => {
     const comps = [...new Set(componentTokens.map((t) => t.component))];
@@ -1930,7 +2148,7 @@ ${rowsFor(comp)}`).join('\n\n')}`;
 
 ### High contrast
 
-\`data-contrast="high"\` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS \`prefers-contrast: more\` setting turns it on automatically unless \`data-contrast="standard"\` pins standard. The build measures ${hs.length} high-contrast pairs across light and dark: the lowest text pair is ${minOf(txt)}:1 against a 7:1 AAA target, and the lowest UI pair is ${minOf(ui)}:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides ${highOverrides.size} of ${tokens.filter((t) => t.layer === 'semantic' && t.type === 'color').length} semantic colour tokens, and the rest inherit their standard values.
+\`data-contrast="high"\` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS \`prefers-contrast: more\` setting turns it on automatically unless \`data-contrast="standard"\` pins standard. The build measures ${hs.length} high-contrast pairs across light and dark: the lowest text pair is ${minOf(txt)}:1 against a 7:1 AAA target, and the lowest UI pair is ${minOf(ui)}:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides ${highOverrides.size} of ${tokens.filter((t) => t.layer === 'semantic' && t.type === 'color').length} semantic colour tokens, and the rest inherit their standard values.\n\nThe contrast coverage matrix checks ${MATRIX_PAIRS.length} generated pairs across ${Object.keys(matrixStats.byCat).length} categories (${Object.keys(matrixStats.byCat).join(', ')}) in light, dark, high and high-dark for the default brand and the sample brand override: ${matrixStats.checks} checks in all. The data-visualisation check keeps the 6 chart series at least 0.08 apart in OKLab under normal, protan and deutan simulation (Machado matrices), with a measured minimum of ${matrixStats.minCvd ? matrixStats.minCvd.d.toFixed(3) : 'n/a'} (${matrixStats.minCvd ? `${matrixStats.minCvd.theme}, ${matrixStats.minCvd.sim}, series ${matrixStats.minCvd.pair}` : ''}).
 
 | Semantic token | High light value | High dark value | Use |
 |---|---|---|---|
@@ -2074,7 +2292,8 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
     const line = (x) => String(x ?? '').replace(/\s*\n\s*/g, ' ').trim();
     const tok = { semantic: {}, component: {}, primitives: {}, beta: [] };
     for (const t of tokens) {
-      if (t.status === 'beta') tok.beta.push(t.cssVar);
+      if (t.status === 'experimental') (tok.experimental = tok.experimental || []).push(t.cssVar);
+      if (t.status === 'deprecated') (tok.deprecated = tok.deprecated || []).push(t.cssVar);
       const target = t.layer === 'semantic' ? tok.semantic : tok.primitives;
       const valOf = (tk, m) => (tk.expression ? evalExpressionAt(tk, m) : resolve(tk, m));
       const base = valOf(t, null);
@@ -2228,7 +2447,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
-    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG aliases and Atlas expressions', S.expressions], ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
+    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG aliases and Atlas expressions', S.expressions], ['Deprecated aliases', S.deprecatedAliases], ['Component tokens (tier 3)', S.componentTokens], ['Contrast coverage matrix and modes', S.contrastModes], ['Unused token report', S.unused]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
     ['platforms', 'Platforms', 'The platform matrix, the generated token exports and the native contracts and primitives each surface receives.', [['Matrix and exports', S.platforms]]],
@@ -2458,7 +2677,9 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
 
   {
     const tokMd = out['_core/docs/tokens.md'] || '';
-    const names = [...tokMd.matchAll(/^\| `(--atlas-[\w-]+)` \|/gm)].map((m) => m[1]);
+    // The dedicated Deprecated aliases table restates deprecated tokens on purpose; the main value tables are unique per token.
+    const tokMdMain = tokMd.replace(/^## Deprecated aliases[\s\S]*?(?=^## |(?![\s\S]))/m, '');
+    const names = [...tokMdMain.matchAll(/^\| `(--atlas-[\w-]+)` \|/gm)].map((m) => m[1]);
     const counts = new Map();
     for (const n of names) counts.set(n, (counts.get(n) || 0) + 1);
     const dups = [...counts.entries()].filter(([, c]) => c > 1).map(([n]) => n);

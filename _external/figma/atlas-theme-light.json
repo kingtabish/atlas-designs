@@ -7,7 +7,7 @@
      "value": 0,
      "unit": "px"
     },
-    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, text-field, time-picker, toast, toolbar and tour."
+    "$description": "No border (0): explicitly clears an edge or resets a border on a component part."
    },
    "thin": {
     "$type": "dimension",
@@ -31,7 +31,7 @@
      "value": 3,
      "unit": "px"
     },
-    "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list."
+    "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars."
    }
   },
   "hairline": {
@@ -53,6 +53,16 @@
    "$type": "dimension",
    "$value": "{border/width/medium}",
    "$description": "2px focus outline role for :focus-visible rings, paired with the border focus colour."
+  },
+  "none": {
+   "$type": "dimension",
+   "$value": "{border/width/none}",
+   "$description": "Zero border width role: explicitly removes a border or outline."
+  },
+  "heavy": {
+   "$type": "dimension",
+   "$value": "{border/width/thick}",
+   "$description": "3px heavy border role for emphasis bars, selections and strong dividers."
   }
  },
  "color": {
@@ -246,54 +256,54 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.94902,
-      0.968627,
+      0.976471,
+      0.960784,
       1
      ],
      "alpha": 1,
-     "hex": "#f2f7ff"
+     "hex": "#f9f5ff"
     },
-    "$description": "Lightest accent wash. Beta: consumed only by the utility-only bg.accent-subtle role; no component inherits it yet."
+    "$description": "Lightest accent wash."
    },
    "100": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.890196,
-      0.933333,
-      1
+      0.937255,
+      0.921569,
+      0.984314
      ],
      "alpha": 1,
-     "hex": "#e3eeff"
+     "hex": "#efebfb"
     },
-    "$description": "Accent ramp light tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent ramp light tint."
    },
    "200": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.788235,
-      0.866667,
-      0.980392
+      0.882353,
+      0.839216,
+      0.984314
      ],
      "alpha": 1,
-     "hex": "#c9ddfa"
+     "hex": "#e1d6fb"
     },
-    "$description": "Accent active tint. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent active tint."
    },
    "300": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.643137,
-      0.756863,
-      0.929412
+      0.788235,
+      0.713725,
+      0.937255
      ],
      "alpha": 1,
-     "hex": "#a4c1ed"
+     "hex": "#c9b6ef"
     },
     "$description": "Light accent shade: accent text and emphasis on dark navigation and inverse surfaces."
    },
@@ -302,12 +312,12 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.490196,
-      0.635294,
-      0.847059
+      0.678431,
+      0.580392,
+      0.854902
      ],
      "alpha": 1,
-     "hex": "#7da2d8"
+     "hex": "#ad94da"
     },
     "$description": "Mid accent shade: solid accent fill in dark mode."
    },
@@ -316,26 +326,26 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.364706,
-      0.521569,
-      0.74902
+      0.580392,
+      0.45098,
+      0.8
      ],
      "alpha": 1,
-     "hex": "#5d85bf"
+     "hex": "#9473cc"
     },
-    "$description": "Mid accent fill. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Mid accent fill."
    },
    "600": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.270588,
-      0.419608,
-      0.635294
+      0.478431,
+      0.34902,
+      0.682353
      ],
      "alpha": 1,
-     "hex": "#456ba2"
+     "hex": "#7a59ae"
     },
     "$description": "Accent action shade: solid accent fill and accent text or icons on light surfaces."
    },
@@ -344,12 +354,12 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.207843,
-      0.329412,
-      0.513725
+      0.380392,
+      0.270588,
+      0.552941
      ],
      "alpha": 1,
-     "hex": "#355483"
+     "hex": "#61458d"
     },
     "$description": "Deep accent shade: selected item on dark navigation and accent hover."
    },
@@ -358,12 +368,12 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.160784,
-      0.254902,
-      0.392157
+      0.294118,
+      0.211765,
+      0.423529
      ],
      "alpha": 1,
-     "hex": "#294164"
+     "hex": "#4b366c"
     },
     "$description": "Dark accent shade: hover on the dark navigation bar and accent active state."
    },
@@ -372,12 +382,12 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.117647,
-      0.184314,
-      0.278431
+      0.207843,
+      0.152941,
+      0.298039
      ],
      "alpha": 1,
-     "hex": "#1e2f47"
+     "hex": "#35274c"
     },
     "$description": "Darkest accent surface: navigation bar background and accent-subtle wash."
    },
@@ -386,14 +396,14 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.07451,
       0.117647,
-      0.180392
+      0.113725,
+      0.12549
      ],
      "alpha": 1,
-     "hex": "#131e2e"
+     "hex": "#1e1d20"
     },
-    "$description": "Accent ramp darkest shade. Beta: kept for the 11-step accent ramp; no semantic role consumes it yet."
+    "$description": "Accent ramp darkest shade."
    },
    "bg": {
     "$type": "color",
@@ -407,7 +417,7 @@
    }
   },
   "neutral": {
-   "25": {
+   "50": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -421,7 +431,7 @@
     },
     "$description": "Page canvas background in light theme."
    },
-   "50": {
+   "100": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -435,7 +445,7 @@
     },
     "$description": "Light surface shade: sunken wells, hover wash, readonly inputs and dark inverse background."
    },
-   "100": {
+   "150": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -463,7 +473,7 @@
     },
     "$description": "Default border shade, secondary text in dark and inverse secondary text; disabled inverse fills."
    },
-   "300": {
+   "250": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -477,7 +487,7 @@
     },
     "$description": "Tertiary text and secondary icons; subtle neutral status borders."
    },
-   "400": {
+   "300": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -491,7 +501,7 @@
     },
     "$description": "Placeholder text, disabled text and strong/input borders; inverse muted borders in dark."
    },
-   "500": {
+   "400": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -503,9 +513,9 @@
      "alpha": 1,
      "hex": "#888d92"
     },
-    "$description": "Neutral ramp mid-grey. Beta: referenced only by the beta color.dataviz.neutral role."
+    "$description": "Neutral ramp mid-grey. Experimental: referenced only by the experimental color.dataviz.neutral role."
    },
-   "600": {
+   "500": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -519,7 +529,7 @@
     },
     "$description": "Mid grey: input borders, disabled text and secondary icons; crossed with inverse muted borders."
    },
-   "700": {
+   "600": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -533,7 +543,7 @@
     },
     "$description": "Tertiary text, placeholders, strong/default borders and dark hover surfaces."
    },
-   "800": {
+   "700": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -547,7 +557,7 @@
     },
     "$description": "Secondary text, subtle borders, light hover/disabled surfaces in dark mode."
    },
-   "900": {
+   "800": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -561,7 +571,7 @@
     },
     "$description": "Dark raised and inverse-subtle surfaces, readonly inputs and code line surfaces."
    },
-   "950": {
+   "900": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -575,7 +585,7 @@
     },
     "$description": "Primary text and icons; inverse surfaces, dark warning text and shadow hue."
    },
-   "1000": {
+   "925": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -589,7 +599,7 @@
     },
     "$description": "Deep near-black surface: dark-theme card/input background and solid inverse or neutral button fill."
    },
-   "1050": {
+   "950": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
@@ -607,132 +617,65 @@
   "error": {
    "100": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      1,
-      0.866667,
-      0.85098
-     ],
-     "alpha": 1,
-     "hex": "#ffddd9"
-    },
-    "$description": "Lightest error tint: danger alert background and subtle danger hover/active washes."
+    "$value": "{color/danger/100}",
+    "$description": "Deprecated alias of color.danger.100. Use color.danger.100."
    },
    "200": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.996078,
-      0.709804,
-      0.67451
-     ],
-     "alpha": 1,
-     "hex": "#feb5ac"
-    },
-    "$description": "Soft error shade: danger text on subtle backgrounds and danger hover in dark mode."
+    "$value": "{color/danger/200}",
+    "$description": "Deprecated alias of color.danger.200. Use color.danger.200."
    },
    "300": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.972549,
-      0.529412,
-      0.482353
-     ],
-     "alpha": 1,
-     "hex": "#f8877b"
-    },
-    "$description": "Error border and subtle accent: invalid outlines, danger status border and danger ghost text."
+    "$value": "{color/danger/300}",
+    "$description": "Deprecated alias of color.danger.300. Use color.danger.300."
    },
    "400": {
+    "$type": "color",
+    "$value": "{color/danger/400}",
+    "$description": "Deprecated alias of color.danger.400. Use color.danger.400."
+   },
+   "500": {
+    "$type": "color",
+    "$value": "{color/danger/500}",
+    "$description": "Deprecated alias of color.danger.500. Use color.danger.500."
+   },
+   "600": {
+    "$type": "color",
+    "$value": "{color/danger/600}",
+    "$description": "Deprecated alias of color.danger.600. Use color.danger.600."
+   },
+   "700": {
+    "$type": "color",
+    "$value": "{color/danger/700}",
+    "$description": "Deprecated alias of color.danger.700. Use color.danger.700."
+   },
+   "800": {
+    "$type": "color",
+    "$value": "{color/danger/800}",
+    "$description": "Deprecated alias of color.danger.800. Use color.danger.800."
+   },
+   "900": {
+    "$type": "color",
+    "$value": "{color/danger/900}",
+    "$description": "Deprecated alias of color.danger.900. Use color.danger.900."
+   }
+  },
+  "success": {
+   "50": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
       0.92549,
-      0.360784,
-      0.321569
+      0.980392,
+      0.937255
      ],
      "alpha": 1,
-     "hex": "#ec5c52"
+     "hex": "#ecfaef"
     },
-    "$description": "Error icon and solid danger fill in dark mode."
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
    },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.835294,
-      0.196078,
-      0.184314
-     ],
-     "alpha": 1,
-     "hex": "#d5322f"
-    },
-    "$description": "Core destructive red: destructive button fill, invalid field outline and solid danger fill."
-   },
-   "600": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.701961,
-      0.07451,
-      0.098039
-     ],
-     "alpha": 1,
-     "hex": "#b31319"
-    },
-    "$description": "Destructive button hover, danger icon and required-field marker."
-   },
-   "700": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.541176,
-      0.054902,
-      0.066667
-     ],
-     "alpha": 1,
-     "hex": "#8a0e11"
-    },
-    "$description": "Error text and active destructive fill: danger alert text, border and ghost destructive text."
-   },
-   "800": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.372549,
-      0.047059,
-      0.047059
-     ],
-     "alpha": 1,
-     "hex": "#5f0c0c"
-    },
-    "$description": "Deep error shade. Beta: referenced only by the beta dataviz diverging role."
-   },
-   "900": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.219608,
-      0.027451,
-      0.023529
-     ],
-     "alpha": 1,
-     "hex": "#380706"
-    },
-    "$description": "Dark error wash: danger alert background in dark theme and subtle danger hover."
-   }
-  },
-  "success": {
    "100": {
     "$type": "color",
     "$value": {
@@ -801,7 +744,7 @@
      "alpha": 1,
      "hex": "#059149"
     },
-    "$description": "Status green mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Status green mid-step."
    },
    "600": {
     "$type": "color",
@@ -843,7 +786,7 @@
      "alpha": 1,
      "hex": "#003d1b"
     },
-    "$description": "Deep green step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Deep green step."
    },
    "900": {
     "$type": "color",
@@ -858,9 +801,37 @@
      "hex": "#01230e"
     },
     "$description": "Dark success wash: success alert background in dark theme."
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.023529,
+      0.078431,
+      0.039216
+     ],
+     "alpha": 1,
+     "hex": "#06140a"
+    },
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
    }
   },
   "warning": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1,
+      0.956863,
+      0.909804
+     ],
+     "alpha": 1,
+     "hex": "#fff4e8"
+    },
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
+   },
    "100": {
     "$type": "color",
     "$value": {
@@ -901,7 +872,7 @@
      "alpha": 1,
      "hex": "#fec07b"
     },
-    "$description": "Warning border shade. Beta: referenced only by the beta color.status.warning.border role."
+    "$description": "Warning border shade."
    },
    "400": {
     "$type": "color",
@@ -929,7 +900,7 @@
      "alpha": 1,
      "hex": "#f29b1d"
     },
-    "$description": "Status amber mid-step. Beta: kept for the 9-step status ramp; no semantic role consumes it yet."
+    "$description": "Status amber mid-step."
    },
    "600": {
     "$type": "color",
@@ -986,20 +957,48 @@
      "hex": "#3c2201"
     },
     "$description": "Dark warning wash: warning alert background in dark theme."
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.098039,
+      0.054902,
+      0.011765
+     ],
+     "alpha": 1,
+     "hex": "#190e03"
+    },
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
    }
   },
   "info": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.905882,
+      0.980392,
+      0.980392
+     ],
+     "alpha": 1,
+     "hex": "#e7fafa"
+    },
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
+   },
    "100": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.815686,
-      0.92549,
-      0.945098
+      0.843137,
+      0.921569,
+      0.917647
      ],
      "alpha": 1,
-     "hex": "#d0ecf1"
+     "hex": "#d7ebea"
     },
     "$description": "Info alert background in light theme."
    },
@@ -1008,12 +1007,12 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.635294,
-      0.835294,
-      0.870588
+      0.631373,
+      0.839216,
+      0.839216
      ],
      "alpha": 1,
-     "hex": "#a2d5de"
+     "hex": "#a1d6d6"
     },
     "$description": "Info text on subtle cyan backgrounds in dark theme."
    },
@@ -1022,26 +1021,26 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.403922,
-      0.733333,
-      0.792157
+      0.498039,
+      0.72549,
+      0.72549
      ],
      "alpha": 1,
-     "hex": "#67bbca"
+     "hex": "#7fb9b9"
     },
-    "$description": "Info border and dataviz mid-step. Beta: referenced only by beta status.info.border and dataviz roles."
+    "$description": "Info border and dataviz mid-step."
    },
    "400": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.12549,
-      0.643137,
-      0.717647
+      0.329412,
+      0.635294,
+      0.635294
      ],
      "alpha": 1,
-     "hex": "#20a4b7"
+     "hex": "#54a2a2"
     },
     "$description": "Info icon and solid info fill in dark mode."
    },
@@ -1050,26 +1049,26 @@
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.035294,
+      0.188235,
       0.533333,
-      0.6
+      0.533333
      ],
      "alpha": 1,
-     "hex": "#098899"
+     "hex": "#308888"
     },
-    "$description": "Info mid-step. Beta: referenced only by the beta dataviz diverging and sequential roles."
+    "$description": "Info mid-step."
    },
    "600": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0.043137,
-      0.427451,
-      0.478431
+      0.05098,
+      0.431373,
+      0.435294
      ],
      "alpha": 1,
-     "hex": "#0b6d7a"
+     "hex": "#0d6e6f"
     },
     "$description": "Info icon in light theme."
    },
@@ -1079,11 +1078,11 @@
      "colorSpace": "srgb",
      "components": [
       0,
-      0.32549,
-      0.368627
+      0.329412,
+      0.333333
      ],
      "alpha": 1,
-     "hex": "#00535e"
+     "hex": "#005455"
     },
     "$description": "Info solid badge or banner fill and info text on subtle cyan surfaces."
    },
@@ -1093,33 +1092,819 @@
      "colorSpace": "srgb",
      "components": [
       0,
-      0.223529,
-      0.254902
+      0.227451,
+      0.231373
      ],
      "alpha": 1,
-     "hex": "#003941"
+     "hex": "#003a3b"
     },
-    "$description": "Deep info shade. Beta: referenced only by the beta dataviz diverging and sequential roles."
+    "$description": "Deep info shade."
    },
    "900": {
     "$type": "color",
     "$value": {
      "colorSpace": "srgb",
      "components": [
-      0,
-      0.129412,
-      0.14902
+      0.098039,
+      0.113725,
+      0.113725
      ],
      "alpha": 1,
-     "hex": "#002126"
+     "hex": "#191d1d"
     },
     "$description": "Dark info wash: info alert background in dark theme."
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0.078431,
+      0.082353
+     ],
+     "alpha": 1,
+     "hex": "#001415"
+    },
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
+   }
+  },
+  "danger": {
+   "50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1,
+      0.945098,
+      0.937255
+     ],
+     "alpha": 1,
+     "hex": "#fff1ef"
+    },
+    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
+   },
+   "100": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1,
+      0.866667,
+      0.85098
+     ],
+     "alpha": 1,
+     "hex": "#ffddd9"
+    },
+    "$description": "Lightest danger tint: danger alert background and subtle danger hover/active washes."
+   },
+   "200": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.996078,
+      0.709804,
+      0.67451
+     ],
+     "alpha": 1,
+     "hex": "#feb5ac"
+    },
+    "$description": "Soft danger shade: danger text on subtle backgrounds and danger hover in dark mode."
+   },
+   "300": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.972549,
+      0.529412,
+      0.482353
+     ],
+     "alpha": 1,
+     "hex": "#f8877b"
+    },
+    "$description": "danger border and subtle accent: invalid outlines, danger status border and danger ghost text."
+   },
+   "400": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.92549,
+      0.360784,
+      0.321569
+     ],
+     "alpha": 1,
+     "hex": "#ec5c52"
+    },
+    "$description": "danger icon and solid danger fill in dark mode."
+   },
+   "500": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.835294,
+      0.196078,
+      0.184314
+     ],
+     "alpha": 1,
+     "hex": "#d5322f"
+    },
+    "$description": "Core destructive red: destructive button fill, invalid field outline and solid danger fill."
+   },
+   "600": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.701961,
+      0.07451,
+      0.098039
+     ],
+     "alpha": 1,
+     "hex": "#b31319"
+    },
+    "$description": "Destructive button hover, danger icon and required-field marker."
+   },
+   "700": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.541176,
+      0.054902,
+      0.066667
+     ],
+     "alpha": 1,
+     "hex": "#8a0e11"
+    },
+    "$description": "danger text and active destructive fill: danger alert text, border and ghost destructive text."
+   },
+   "800": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.372549,
+      0.047059,
+      0.047059
+     ],
+     "alpha": 1,
+     "hex": "#5f0c0c"
+    },
+    "$description": "Deep danger shade. Experimental: referenced only by the experimental dataviz diverging role."
+   },
+   "900": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.219608,
+      0.027451,
+      0.023529
+     ],
+     "alpha": 1,
+     "hex": "#380706"
+    },
+    "$description": "Dark danger wash: danger alert background in dark theme and subtle danger hover."
+   },
+   "950": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.109804,
+      0.043137,
+      0.035294
+     ],
+     "alpha": 1,
+     "hex": "#1c0b09"
+    },
+    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
+   }
+  },
+  "dataviz": {
+   "1": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/1}",
+    "$description": "Categorical chart series 1 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "2": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/2}",
+    "$description": "Categorical chart series 2 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "3": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/3}",
+    "$description": "Categorical chart series 3 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "4": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/4}",
+    "$description": "Categorical chart series 4 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "5": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/5}",
+    "$description": "Categorical chart series 5 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "6": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/6}",
+    "$description": "Categorical chart series 6 of 6; pass CVD separation (OKLab >= 0.08 normal/protan/deutan) and 3:1 against surfaces; pair with a label, marker or pattern."
+   },
+   "7": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/1}",
+    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 1. Use direct labels, markers or patterns instead of more colours."
+   },
+   "8": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/2}",
+    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 2. Use direct labels, markers or patterns instead of more colours."
+   },
+   "9": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/3}",
+    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 3. Use direct labels, markers or patterns instead of more colours."
+   },
+   "10": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/4}",
+    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 4. Use direct labels, markers or patterns instead of more colours."
+   },
+   "11": {
+    "$type": "color",
+    "$value": "{color/dataviz/light/5}",
+    "$description": "Deprecated: the categorical palette is capped at 6 series; this token cycles to series 5. Use direct labels, markers or patterns instead of more colours."
+   },
+   "light": {
+    "1": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.458824,
+       0.156863,
+       0.439216
+      ],
+      "alpha": 1,
+      "hex": "#752870"
+     },
+     "$description": "Categorical chart series 1 of 6 (light), used in order with a label, marker or pattern."
+    },
+    "2": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.760784,
+       0.462745,
+       0
+      ],
+      "alpha": 1,
+      "hex": "#c27600"
+     },
+     "$description": "Categorical chart series 2 of 6 (light), used in order with a label, marker or pattern."
+    },
+    "3": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.372549,
+       0.501961,
+       0.960784
+      ],
+      "alpha": 1,
+      "hex": "#5f80f5"
+     },
+     "$description": "Categorical chart series 3 of 6 (light), used in order with a label, marker or pattern."
+    },
+    "4": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.572549,
+       0.258824,
+       0
+      ],
+      "alpha": 1,
+      "hex": "#924200"
+     },
+     "$description": "Categorical chart series 4 of 6 (light), used in order with a label, marker or pattern."
+    },
+    "5": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.803922,
+       0.313725,
+       0.623529
+      ],
+      "alpha": 1,
+      "hex": "#cd509f"
+     },
+     "$description": "Categorical chart series 5 of 6 (light), used in order with a label, marker or pattern."
+    },
+    "6": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.380392,
+       0.07451,
+       0
+      ],
+      "alpha": 1,
+      "hex": "#611300"
+     },
+     "$description": "Categorical chart series 6 of 6 (light), used in order with a label, marker or pattern."
+    }
+   },
+   "dark": {
+    "1": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.905882,
+       0.337255,
+       0.419608
+      ],
+      "alpha": 1,
+      "hex": "#e7566b"
+     },
+     "$description": "Categorical chart series 1 of 6 (dark), used in order with a label, marker or pattern."
+    },
+    "2": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0,
+       0.941176,
+       0.94902
+      ],
+      "alpha": 1,
+      "hex": "#00f0f2"
+     },
+     "$description": "Categorical chart series 2 of 6 (dark), used in order with a label, marker or pattern."
+    },
+    "3": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.4,
+       0.517647,
+       0.984314
+      ],
+      "alpha": 1,
+      "hex": "#6684fb"
+     },
+     "$description": "Categorical chart series 3 of 6 (dark), used in order with a label, marker or pattern."
+    },
+    "4": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1,
+       0.729412,
+       0
+      ],
+      "alpha": 1,
+      "hex": "#ffba00"
+     },
+     "$description": "Categorical chart series 4 of 6 (dark), used in order with a label, marker or pattern."
+    },
+    "5": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0,
+       0.709804,
+       0.807843
+      ],
+      "alpha": 1,
+      "hex": "#00b5ce"
+     },
+     "$description": "Categorical chart series 5 of 6 (dark), used in order with a label, marker or pattern."
+    },
+    "6": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.709804,
+       0.223529,
+       0.537255
+      ],
+      "alpha": 1,
+      "hex": "#b53989"
+     },
+     "$description": "Categorical chart series 6 of 6 (dark), used in order with a label, marker or pattern."
+    }
+   },
+   "seq": {
+    "1": {
+     "$type": "color",
+     "$value": "{color/info/100}",
+     "$description": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value)."
+    },
+    "2": {
+     "$type": "color",
+     "$value": "{color/info/200}",
+     "$description": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value)."
+    },
+    "3": {
+     "$type": "color",
+     "$value": "{color/info/300}",
+     "$description": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value)."
+    },
+    "4": {
+     "$type": "color",
+     "$value": "{color/info/400}",
+     "$description": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value)."
+    },
+    "5": {
+     "$type": "color",
+     "$value": "{color/info/500}",
+     "$description": "Sequential chart scale step 5 of 7, low to high magnitude."
+    },
+    "6": {
+     "$type": "color",
+     "$value": "{color/info/700}",
+     "$description": "Sequential chart scale step 6 of 7, low to high magnitude."
+    },
+    "7": {
+     "$type": "color",
+     "$value": "{color/info/900}",
+     "$description": "Sequential chart scale step 7 of 7, low to high magnitude."
+    }
+   },
+   "div": {
+    "1": {
+     "$type": "color",
+     "$value": "{color/danger/700}",
+     "$description": "Diverging chart scale step 1 of 7, strong negative (red)."
+    },
+    "2": {
+     "$type": "color",
+     "$value": "{color/danger/500}",
+     "$description": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value)."
+    },
+    "3": {
+     "$type": "color",
+     "$value": "{color/danger/200}",
+     "$description": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value)."
+    },
+    "4": {
+     "$type": "color",
+     "$value": "{color/neutral/150}",
+     "$description": "Diverging chart scale step 4 of 7, neutral midpoint."
+    },
+    "5": {
+     "$type": "color",
+     "$value": "{color/info/200}",
+     "$description": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value)."
+    },
+    "6": {
+     "$type": "color",
+     "$value": "{color/info/500}",
+     "$description": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value)."
+    },
+    "7": {
+     "$type": "color",
+     "$value": "{color/info/700}",
+     "$description": "Diverging chart scale step 7 of 7, strong positive (blue)."
+    }
+   },
+   "grid": {
+    "$type": "color",
+    "$value": "{color/neutral/150}",
+    "$description": "Chart gridline colour, decorative only."
+   },
+   "axis": {
+    "$type": "color",
+    "$value": "{color/neutral/500}",
+    "$description": "Chart axis lines and ticks, 3:1 on surfaces."
+   },
+   "neutral": {
+    "$type": "color",
+    "$value": "{color/neutral/400}",
+    "$description": "De-emphasised, no-data or other chart series, 3:1."
+   },
+   "positive": {
+    "$type": "color",
+    "$value": "{color/success/600}",
+    "$description": "Chart gain colour; always pair with an arrow or sign, never colour alone."
+   },
+   "negative": {
+    "$type": "color",
+    "$value": "{color/danger/500}",
+    "$description": "Chart loss colour; always pair with an arrow or sign, never colour alone."
+   }
+  },
+  "syntax": {
+   "light": {
+    "comment": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.352941,
+       0.376471,
+       0.4
+      ],
+      "alpha": 1,
+      "hex": "#5a6066"
+     },
+     "$description": "Syntax comment on light surfaces."
+    },
+    "punctuation": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.262745,
+       0.282353,
+       0.305882
+      ],
+      "alpha": 1,
+      "hex": "#43484e"
+     },
+     "$description": "Syntax punctuation on light surfaces."
+    },
+    "keyword": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.023529,
+       0.396078,
+       0.627451
+      ],
+      "alpha": 1,
+      "hex": "#0665a0"
+     },
+     "$description": "Syntax keyword on light surfaces."
+    },
+    "string": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.317647,
+       0.254902,
+       0.168627
+      ],
+      "alpha": 1,
+      "hex": "#51412b"
+     },
+     "$description": "Syntax string on light surfaces."
+    },
+    "number": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.419608,
+       0.235294,
+       0.011765
+      ],
+      "alpha": 1,
+      "hex": "#6b3c03"
+     },
+     "$description": "Syntax number on light surfaces."
+    },
+    "function": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.247059,
+       0.407843,
+       0.709804
+      ],
+      "alpha": 1,
+      "hex": "#3f68b5"
+     },
+     "$description": "Syntax function on light surfaces."
+    },
+    "type": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.215686,
+       0.227451,
+       0.239216
+      ],
+      "alpha": 1,
+      "hex": "#373a3d"
+     },
+     "$description": "Syntax type on light surfaces."
+    },
+    "variable": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.662745,
+       0.180392,
+       0.129412
+      ],
+      "alpha": 1,
+      "hex": "#a92e21"
+     },
+     "$description": "Syntax variable on light surfaces."
+    },
+    "constant": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.384314,
+       0.317647,
+       0.27451
+      ],
+      "alpha": 1,
+      "hex": "#625146"
+     },
+     "$description": "Syntax constant on light surfaces."
+    }
+   },
+   "dark": {
+    "comment": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.603922,
+       0.631373,
+       0.658824
+      ],
+      "alpha": 1,
+      "hex": "#9aa1a8"
+     },
+     "$description": "Syntax comment on dark surfaces."
+    },
+    "punctuation": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.764706,
+       0.784314,
+       0.803922
+      ],
+      "alpha": 1,
+      "hex": "#c3c8cd"
+     },
+     "$description": "Syntax punctuation on dark surfaces."
+    },
+    "keyword": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.345098,
+       0.662745,
+       0.901961
+      ],
+      "alpha": 1,
+      "hex": "#58a9e6"
+     },
+     "$description": "Syntax keyword on dark surfaces."
+    },
+    "string": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.839216,
+       0.74902,
+       0.627451
+      ],
+      "alpha": 1,
+      "hex": "#d6bfa0"
+     },
+     "$description": "Syntax string on dark surfaces."
+    },
+    "number": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.890196,
+       0.654902,
+       0.352941
+      ],
+      "alpha": 1,
+      "hex": "#e3a75a"
+     },
+     "$description": "Syntax number on dark surfaces."
+    },
+    "function": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.560784,
+       0.690196,
+       0.909804
+      ],
+      "alpha": 1,
+      "hex": "#8fb0e8"
+     },
+     "$description": "Syntax function on dark surfaces."
+    },
+    "type": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.72549,
+       0.752941,
+       0.776471
+      ],
+      "alpha": 1,
+      "hex": "#b9c0c6"
+     },
+     "$description": "Syntax type on dark surfaces."
+    },
+    "variable": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.941176,
+       0.552941,
+       0.494118
+      ],
+      "alpha": 1,
+      "hex": "#f08d7e"
+     },
+     "$description": "Syntax variable on dark surfaces."
+    },
+    "constant": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.72549,
+       0.658824,
+       0.603922
+      ],
+      "alpha": 1,
+      "hex": "#b9a89a"
+     },
+     "$description": "Syntax constant on dark surfaces."
+    }
+   }
+  },
+  "scrim": {
+   "light": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.549,
+     "hex": "#1b1e22"
+    },
+    "$description": "Modal backdrop scrim on light themes (ink at 55% alpha)."
+   },
+   "dark": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.702,
+     "hex": "#000000"
+    },
+    "$description": "Modal backdrop scrim on dark themes (black at 70% alpha)."
    }
   },
   "bg": {
    "canvas": {
     "$type": "color",
-    "$value": "{color/neutral/25}",
+    "$value": "{color/neutral/50}",
     "$description": "Page background behind all surfaces; use on the body and full-page wrappers, never on cards or fields."
    },
    "surface": {
@@ -1134,12 +1919,12 @@
    },
    "surface-sunken": {
     "$type": "color",
-    "$value": "{color/neutral/50}",
+    "$value": "{color/neutral/100}",
     "$description": "Recessed surface: wells, table headers, code blocks and skeleton placeholders."
    },
    "inverse": {
     "$type": "color",
-    "$value": "{color/neutral/950}",
+    "$value": "{color/neutral/900}",
     "$description": "Inverse surface for tooltips, snackbars and inverse sections; text on it uses text.inverse."
    },
    "brand-subtle": {
@@ -1150,7 +1935,7 @@
    "accent-subtle": {
     "$type": "color",
     "$value": "{color/accent/50}",
-    "$description": "Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet."
+    "$description": "Soft accent wash for the atlas-bg-accent-subtle utility. Experimental: utility-only; no component inherits it yet."
    },
    "nav": {
     "$type": "color",
@@ -1159,12 +1944,12 @@
    },
    "hover": {
     "$type": "color",
-    "$value": "{color/neutral/50}",
+    "$value": "{color/neutral/100}",
     "$description": "Neutral hover wash for rows, list items and interactive surfaces."
    },
    "active": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
+    "$value": "{color/neutral/150}",
     "$description": "Neutral pressed wash for interactive surfaces while active."
    },
    "selected": {
@@ -1174,22 +1959,13 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/neutral/25}",
+    "$value": "{color/neutral/50}",
     "$description": "Disabled control background; pair with text.disabled and a non-colour cue."
    },
    "scrim": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.105882,
-      0.117647,
-      0.133333
-     ],
-     "alpha": 0.549,
-     "hex": "#1b1e22"
-    },
-    "$description": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind."
+    "$value": "{color/scrim/light}",
+    "$description": "Modal backdrop behind dialogs, drawers, sheets and lightboxes; aliases the scrim primitive palette."
    },
    "brand-muted": {
     "$type": "color",
@@ -1198,7 +1974,7 @@
    },
    "inverse-subtle": {
     "$type": "color",
-    "$value": "{color/neutral/900}",
+    "$value": "{color/neutral/800}",
     "$description": "Second inverse surface inside bg.inverse for hover or a raised region."
    },
    "nav-hover": {
@@ -1213,17 +1989,17 @@
    },
    "input-readonly": {
     "$type": "color",
-    "$value": "{color/neutral/50}",
+    "$value": "{color/neutral/100}",
     "$description": "Read-only field background; use instead of bg.surface when a field cannot be edited."
    },
    "skeleton": {
     "$type": "color",
-    "$value": "{color/neutral/500}",
+    "$value": "{color/neutral/400}",
     "$description": "Skeleton placeholder base block while content loads; decorative and hidden from assistive technology."
    },
    "skeleton-shimmer": {
     "$type": "color",
-    "$value": "{color/neutral/400}",
+    "$value": "{color/neutral/300}",
     "$description": "Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion."
    },
    "highlight": {
@@ -1235,27 +2011,27 @@
   "text": {
    "primary": {
     "$type": "color",
-    "$value": "{color/neutral/950}",
+    "$value": "{color/neutral/900}",
     "$description": "Body text, headings and primary labels on surfaces and canvas."
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color/neutral/800}",
+    "$value": "{color/neutral/700}",
     "$description": "Supporting text, descriptions, captions and labels beside primary text."
    },
    "tertiary": {
     "$type": "color",
-    "$value": "{color/neutral/800}",
+    "$value": "{color/neutral/700}",
     "$description": "Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface."
    },
    "placeholder": {
     "$type": "color",
-    "$value": "{color/neutral/700}",
+    "$value": "{color/neutral/600}",
     "$description": "Placeholder text inside empty inputs; meets 4.5:1 on input surfaces."
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/neutral/700}",
+    "$value": "{color/neutral/600}",
     "$description": "Disabled text and labels; meets 4.5:1 on bg.disabled in the light theme (5.99:1)."
    },
    "inverse": {
@@ -1270,7 +2046,7 @@
    },
    "on-nav-muted": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
+    "$value": "{color/neutral/150}",
     "$description": "Secondary text and icons on bg.nav, such as inactive navigation items."
    },
    "link": {
@@ -1295,7 +2071,7 @@
    },
    "on-highlight": {
     "$type": "color",
-    "$value": "{color/neutral/950}",
+    "$value": "{color/neutral/900}",
     "$description": "Text on bg.highlight and bg.highlight-active, keeping 4.5:1 contrast."
    },
    "inverse-secondary": {
@@ -1310,14 +2086,14 @@
    },
    "required": {
     "$type": "color",
-    "$value": "{color/error/600}",
+    "$value": "{color/danger/600}",
     "$description": "Required-field marker text; pair with the word required or an asterisk, never colour alone."
    }
   },
   "border": {
    "subtle": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
+    "$value": "{color/neutral/150}",
     "$description": "Hairline dividers inside components, such as table row lines and section separators."
    },
    "default": {
@@ -1327,12 +2103,12 @@
    },
    "strong": {
     "$type": "color",
-    "$value": "{color/neutral/600}",
+    "$value": "{color/neutral/500}",
     "$description": "Emphasised borders, control hover outlines and table header rules."
    },
    "input": {
     "$type": "color",
-    "$value": "{color/neutral/600}",
+    "$value": "{color/neutral/500}",
     "$description": "Form control outline; meets 3:1 against surface, canvas, sunken and hover washes."
    },
    "focus": {
@@ -1345,9 +2121,14 @@
     "$value": "{color/brand/300}",
     "$description": "Focus ring on inverse surfaces in both themes; use on inverse buttons and links."
    },
+   "focus-on-nav": {
+    "$type": "color",
+    "$value": "{color/brand/300}",
+    "$description": "Focus ring on the dark navigation, bottom navigation and lightbox surfaces in both themes; meets 3:1."
+   },
    "danger": {
     "$type": "color",
-    "$value": "{color/error/500}",
+    "$value": "{color/danger/500}",
     "$description": "Invalid field or validation outline; pair with an error message, never colour alone."
    },
    "brand": {
@@ -1367,7 +2148,7 @@
    },
    "inverse-muted": {
     "$type": "color",
-    "$value": "{color/neutral/400}",
+    "$value": "{color/neutral/300}",
     "$description": "Divider on inverse surfaces such as inverse sections."
    }
   },
@@ -1441,17 +2222,17 @@
    "danger": {
     "bg": {
      "$type": "color",
-     "$value": "{color/error/500}",
+     "$value": "{color/danger/500}",
      "$description": "Destructive action fill for delete and irreversible buttons."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/error/600}",
+     "$value": "{color/danger/600}",
      "$description": "Hover state of a destructive action fill."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/error/700}",
+     "$value": "{color/danger/700}",
      "$description": "Pressed state of a destructive action fill."
     },
     "text": {
@@ -1468,7 +2249,7 @@
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/neutral/100}",
+     "$value": "{color/neutral/150}",
      "$description": "Hover state of a solid button on an inverse surface."
     },
     "bg-active": {
@@ -1478,7 +2259,7 @@
     },
     "text": {
      "$type": "color",
-     "$value": "{color/neutral/950}",
+     "$value": "{color/neutral/900}",
      "$description": "Text and icons on a solid inverse button."
     }
    },
@@ -1490,36 +2271,36 @@
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/neutral/900}",
+     "$value": "{color/neutral/800}",
      "$description": "Hover background of a ghost button on an inverse surface."
     },
     "bg-active": {
      "$type": "color",
-     "$value": "{color/neutral/800}",
+     "$value": "{color/neutral/700}",
      "$description": "Pressed background of a ghost button on an inverse surface."
     }
    },
    "inverse-disabled": {
     "bg": {
      "$type": "color",
-     "$value": "{color/neutral/900}",
+     "$value": "{color/neutral/800}",
      "$description": "Disabled fill of a solid button on an inverse surface."
     },
     "text": {
      "$type": "color",
-     "$value": "{color/neutral/400}",
+     "$value": "{color/neutral/300}",
      "$description": "Disabled text and icons on inverse buttons and inverse ghost buttons."
     }
    },
    "danger-ghost": {
     "text": {
      "$type": "color",
-     "$value": "{color/error/700}",
+     "$value": "{color/danger/700}",
      "$description": "Destructive text action on a neutral surface, such as a danger menu item."
     },
     "bg-hover": {
      "$type": "color",
-     "$value": "{color/error/100}",
+     "$value": "{color/danger/100}",
      "$description": "Hover background of a destructive ghost action or danger menu item."
     }
    }
@@ -1566,7 +2347,7 @@
     "border": {
      "$type": "color",
      "$value": "{color/warning/300}",
-     "$description": "Warning outline for warning state borders. Beta: status border role kept for warning; no component inherits it yet."
+     "$description": "Warning outline for warning state borders."
     },
     "text": {
      "$type": "color",
@@ -1585,34 +2366,34 @@
     },
     "solid-text": {
      "$type": "color",
-     "$value": "{color/neutral/950}",
+     "$value": "{color/neutral/900}",
      "$description": "Text and icons on status.warning.solid-bg; meets 4.5:1."
     }
    },
    "danger": {
     "bg": {
      "$type": "color",
-     "$value": "{color/error/100}",
+     "$value": "{color/danger/100}",
      "$description": "Danger background wash for a danger alert, badge, tag or toast."
     },
     "border": {
      "$type": "color",
-     "$value": "{color/error/300}",
+     "$value": "{color/danger/300}",
      "$description": "Danger outline for an error or invalid-control state."
     },
     "text": {
      "$type": "color",
-     "$value": "{color/error/700}",
+     "$value": "{color/danger/700}",
      "$description": "Text on status.danger.bg and in danger messages; meets 4.5:1."
     },
     "icon": {
      "$type": "color",
-     "$value": "{color/error/600}",
+     "$value": "{color/danger/600}",
      "$description": "Danger icon, meter fill and progress tone on surfaces and subtle danger backgrounds; meets 3:1."
     },
     "solid-bg": {
      "$type": "color",
-     "$value": "{color/error/500}",
+     "$value": "{color/danger/500}",
      "$description": "Solid danger fill for solid badges, banner markers and alert icons; pair with status.danger.solid-text."
     },
     "solid-text": {
@@ -1630,7 +2411,7 @@
     "border": {
      "$type": "color",
      "$value": "{color/info/300}",
-     "$description": "Info outline for informational state borders. Beta: status border role kept for info; no component inherits it yet."
+     "$description": "Info outline for informational state borders."
     },
     "text": {
      "$type": "color",
@@ -1654,391 +2435,97 @@
     }
    }
   },
-  "dataviz": {
-   "1": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.011765,
-      0.498039,
-      0.780392
-     ],
-     "alpha": 1,
-     "hex": "#037fc7"
-    },
-    "$description": "Categorical chart series 1 of 11 (start here); use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "2": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.039216,
-      0.560784,
-      0.607843
-     ],
-     "alpha": 1,
-     "hex": "#0a8f9b"
-    },
-    "$description": "Categorical chart series 2 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "3": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.788235,
-      0.27451,
-      0.211765
-     ],
-     "alpha": 1,
-     "hex": "#c94636"
-    },
-    "$description": "Categorical chart series 3 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "4": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.247059,
-      0.407843,
-      0.709804
-     ],
-     "alpha": 1,
-     "hex": "#3f68b5"
-    },
-    "$description": "Categorical chart series 4 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "5": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.686275,
-      0.388235,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#af6300"
-    },
-    "$description": "Categorical chart series 5 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "6": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.537255,
-      0.439216,
-      0.180392
-     ],
-     "alpha": 1,
-     "hex": "#89702e"
-    },
-    "$description": "Categorical chart series 6 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "7": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.392157,
-      0.415686,
-      0.435294
-     ],
-     "alpha": 1,
-     "hex": "#646a6f"
-    },
-    "$description": "Categorical chart series 7 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "8": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.443137,
-      0.368627,
-      0.003922
-     ],
-     "alpha": 1,
-     "hex": "#715e01"
-    },
-    "$description": "Categorical chart series 8 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "9": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.552941,
-      0.380392,
-      0.380392
-     ],
-     "alpha": 1,
-     "hex": "#8d6161"
-    },
-    "$description": "Categorical chart series 9 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "10": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.431373,
-      0.345098,
-      0.223529
-     ],
-     "alpha": 1,
-     "hex": "#6e5839"
-    },
-    "$description": "Categorical chart series 10 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "11": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.486275,
-      0.411765,
-      0.364706
-     ],
-     "alpha": 1,
-     "hex": "#7c695d"
-    },
-    "$description": "Categorical chart series 11 of 11; use series in order and pair each with a label or pattern, never colour alone."
-   },
-   "seq": {
-    "1": {
-     "$type": "color",
-     "$value": "{color/info/100}",
-     "$description": "Sequential chart scale step 1 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "2": {
-     "$type": "color",
-     "$value": "{color/info/200}",
-     "$description": "Sequential chart scale step 2 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "3": {
-     "$type": "color",
-     "$value": "{color/info/300}",
-     "$description": "Sequential chart scale step 3 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "4": {
-     "$type": "color",
-     "$value": "{color/info/400}",
-     "$description": "Sequential chart scale step 4 of 7, low to high magnitude (low-magnitude fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "5": {
-     "$type": "color",
-     "$value": "{color/info/500}",
-     "$description": "Sequential chart scale step 5 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "6": {
-     "$type": "color",
-     "$value": "{color/info/700}",
-     "$description": "Sequential chart scale step 6 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "7": {
-     "$type": "color",
-     "$value": "{color/info/900}",
-     "$description": "Sequential chart scale step 7 of 7, low to high magnitude. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    }
-   },
-   "div": {
-    "1": {
-     "$type": "color",
-     "$value": "{color/error/700}",
-     "$description": "Diverging chart scale step 1 of 7, strong negative (red). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "2": {
-     "$type": "color",
-     "$value": "{color/error/500}",
-     "$description": "Diverging chart scale step 2 of 7, negative mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "3": {
-     "$type": "color",
-     "$value": "{color/error/200}",
-     "$description": "Diverging chart scale step 3 of 7, negative light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "4": {
-     "$type": "color",
-     "$value": "{color/neutral/100}",
-     "$description": "Diverging chart scale step 4 of 7, neutral midpoint. Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "5": {
-     "$type": "color",
-     "$value": "{color/info/200}",
-     "$description": "Diverging chart scale step 5 of 7, positive light fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "6": {
-     "$type": "color",
-     "$value": "{color/info/500}",
-     "$description": "Diverging chart scale step 6 of 7, positive mid fill (mid fills may be under 3:1: outline cells or print the value). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    },
-    "7": {
-     "$type": "color",
-     "$value": "{color/info/700}",
-     "$description": "Diverging chart scale step 7 of 7, strong positive (blue). Beta: chart scale kept for hand-authored SVG charts; no component inherits it yet."
-    }
-   },
-   "grid": {
-    "$type": "color",
-    "$value": "{color/neutral/100}",
-    "$description": "Chart gridline colour, decorative only. Beta: chart role kept for hand-authored charts; no component inherits it yet."
-   },
-   "axis": {
-    "$type": "color",
-    "$value": "{color/neutral/600}",
-    "$description": "Chart axis lines and ticks, 3:1 on surfaces. Beta: chart role kept for hand-authored charts; no component inherits it yet."
-   },
-   "neutral": {
-    "$type": "color",
-    "$value": "{color/neutral/500}",
-    "$description": "De-emphasised, no-data or other chart series, 3:1. Beta: chart role kept for hand-authored charts; no component inherits it yet."
-   },
-   "positive": {
-    "$type": "color",
-    "$value": "{color/success/600}",
-    "$description": "Chart gain colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet."
-   },
-   "negative": {
-    "$type": "color",
-    "$value": "{color/error/500}",
-    "$description": "Chart loss colour; always pair with an arrow or sign, never colour alone. Beta: chart role kept for hand-authored charts; no component inherits it yet."
-   }
-  },
   "icon": {
    "primary": {
     "$type": "color",
-    "$value": "{color/neutral/950}",
+    "$value": "{color/neutral/900}",
     "$description": "Default foreground icon on surfaces; shares the value of text.primary for consistency."
    },
    "secondary": {
     "$type": "color",
-    "$value": "{color/neutral/600}",
+    "$value": "{color/neutral/500}",
     "$description": "Supporting or muted icon on surfaces; meets 3:1."
    }
   },
   "code": {
    "inline-bg": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
-    "$description": "Inline code chip background. Beta: code palette kept for highlighted code; no component inherits it yet."
+    "$value": "{color/neutral/150}",
+    "$description": "Inline code chip background."
    },
    "line-highlight": {
     "$type": "color",
     "$value": "{color/warning/100}",
-    "$description": "Highlighted line background inside a code block. Beta: code palette kept for highlighted code; no component renders it yet."
+    "$description": "Highlighted line background inside a code block."
    },
    "comment": {
     "$type": "color",
-    "$value": "{color/neutral/700}",
-    "$description": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/comment}",
+    "$description": "Syntax highlighting: comments; meets 4.5:1 on bg.surface-sunken."
    },
    "punctuation": {
     "$type": "color",
-    "$value": "{color/neutral/800}",
-    "$description": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/punctuation}",
+    "$description": "Syntax highlighting: punctuation and operators; meets 4.5:1 on bg.surface-sunken."
    },
    "keyword": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.023529,
-      0.396078,
-      0.627451
-     ],
-     "alpha": 1,
-     "hex": "#0665a0"
-    },
-    "$description": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/keyword}",
+    "$description": "Syntax highlighting: keywords; meets 4.5:1 on bg.surface-sunken."
    },
    "string": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.317647,
-      0.254902,
-      0.168627
-     ],
-     "alpha": 1,
-     "hex": "#51412b"
-    },
-    "$description": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/string}",
+    "$description": "Syntax highlighting: strings; meets 4.5:1 on bg.surface-sunken."
    },
    "number": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.419608,
-      0.235294,
-      0.011765
-     ],
-     "alpha": 1,
-     "hex": "#6b3c03"
-    },
-    "$description": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/number}",
+    "$description": "Syntax highlighting: numbers; meets 4.5:1 on bg.surface-sunken."
    },
    "function": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.247059,
-      0.407843,
-      0.709804
-     ],
-     "alpha": 1,
-     "hex": "#3f68b5"
-    },
-    "$description": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/function}",
+    "$description": "Syntax highlighting: functions; meets 4.5:1 on bg.surface-sunken."
    },
    "type": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.215686,
-      0.227451,
-      0.239216
-     ],
-     "alpha": 1,
-     "hex": "#373a3d"
-    },
-    "$description": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/type}",
+    "$description": "Syntax highlighting: types; meets 4.5:1 on bg.surface-sunken."
    },
    "variable": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.662745,
-      0.180392,
-      0.129412
-     ],
-     "alpha": 1,
-     "hex": "#a92e21"
-    },
-    "$description": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/variable}",
+    "$description": "Syntax highlighting: variables; meets 4.5:1 on bg.surface-sunken."
    },
    "constant": {
     "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.384314,
-      0.317647,
-      0.27451
-     ],
-     "alpha": 1,
-     "hex": "#625146"
-    },
-    "$description": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken. Beta: syntax palette kept for highlighted code; no component renders it yet."
+    "$value": "{color/syntax/light/constant}",
+    "$description": "Syntax highlighting: constants; meets 4.5:1 on bg.surface-sunken."
+   }
+  },
+  "brand-role": {
+   "base": {
+    "$type": "color",
+    "$value": "{color/brand/500}",
+    "$description": "Base brand colour role (brand.500), stable and consumed by brand surfaces and charts."
+   },
+   "strong": {
+    "$type": "color",
+    "$value": "{color/brand/600}",
+    "$description": "Strong brand action shade role (brand.600), stable."
+   }
+  },
+  "graphic": {
+   "black": {
+    "$type": "color",
+    "$value": "{color/black}",
+    "$description": "Pure black for CSS mask luminance, gradient stops and dark edges over colour."
+   },
+   "white": {
+    "$type": "color",
+    "$value": "{color/white}",
+    "$description": "Pure white for gradients, mask highlights and knob borders over colour."
    }
   }
  },
@@ -2164,6 +2651,14 @@
      "unit": "px"
     },
     "$description": "64px extra-large display heading step."
+   },
+   "fluid-32-40": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "Fluid display step, expressed as its resolved 2.5rem upper bound in DTCG (the CSS clamp(2rem, 1.5rem + 1.6vw, 2.5rem) is not a valid DTCG dimension unit)."
    }
   }
  },
@@ -2269,7 +2764,27 @@
   "disabled": {
    "$type": "number",
    "$value": 0.5,
-   "$description": "Whole-element opacity when a control is disabled; used by the switch. Used by switch."
+   "$description": "Whole-element opacity when a control is disabled; used by the switch."
+  },
+  "hover": {
+   "$type": "number",
+   "$value": 0.08,
+   "$description": "Hover state overlay strength (8%) used by state.hover and color-mix in oklab."
+  },
+  "pressed": {
+   "$type": "number",
+   "$value": 0.14,
+   "$description": "Pressed state overlay strength (14%) used by state.pressed."
+  },
+  "focus": {
+   "$type": "number",
+   "$value": 0.16,
+   "$description": "Focus state strength (16%) used by state.focus."
+  },
+  "overlay": {
+   "$type": "number",
+   "$value": 0.6,
+   "$description": "Overlay and scrim opacity strength for elements that dim content."
   }
  },
  "radius": {
@@ -2335,15 +2850,15 @@
     "value": 24,
     "unit": "px"
    },
-   "$description": "Largest corner radius (24px). Beta: only the atlas-radius-2xl utility consumes it; no component inherits it yet."
+   "$description": "Largest corner radius (24px)."
   },
   "full": {
    "$type": "dimension",
    "$value": {
-    "value": 999,
+    "value": 9999,
     "unit": "px"
    },
-   "$description": "Badges, switches, avatars, pills and round buttons."
+   "$description": "Fully rounded pills, switches, avatars, badges and round buttons (9999px)."
   },
   "control": {
    "$type": "dimension",
@@ -2363,129 +2878,114 @@
   "pill": {
    "$type": "dimension",
    "$value": "{radius/full}",
-   "$description": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (999px)."
+   "$description": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (9999px)."
+  },
+  "tiny": {
+   "$type": "dimension",
+   "$value": "{radius/2xs}",
+   "$description": "2px tight radius role for bars, chips and tiny toggles."
+  },
+  "small": {
+   "$type": "dimension",
+   "$value": "{radius/xs}",
+   "$description": "4px small radius role for checkboxes and small indicators."
+  },
+  "inner": {
+   "$type": "dimension",
+   "$value": "{radius/sm}",
+   "$description": "6px radius role inside a control, tags and tooltips."
+  },
+  "large": {
+   "$type": "dimension",
+   "$value": "{radius/2xl}",
+   "$description": "24px large radius role for big sheets and feature surfaces."
+  },
+  "zero": {
+   "$type": "dimension",
+   "$value": "{radius/none}",
+   "$description": "No rounding role for edges that meet another part."
   }
  },
  "size": {
   "8": {
    "$type": "dimension",
-   "$value": {
-    "value": 8,
-    "unit": "px"
-   },
-   "$description": "8px (0.5rem): caret square edge. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view."
+   "$value": "{dimension/icon/2xs}",
+   "$description": "Deprecated alias of dimension.icon.2xs."
   },
   "12": {
    "$type": "dimension",
-   "$value": {
-    "value": 12,
-    "unit": "px"
-   },
-   "$description": "12px (0.75rem): smallest icon. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input."
+   "$value": "{dimension/icon/xs}",
+   "$description": "Deprecated alias of dimension.icon.xs."
   },
   "16": {
    "$type": "dimension",
-   "$value": {
-    "value": 16,
-    "unit": "px"
-   },
-   "$description": "16px (1rem): icon beside text."
+   "$value": "{dimension/icon/sm}",
+   "$description": "Deprecated alias of dimension.icon.sm."
   },
   "20": {
    "$type": "dimension",
-   "$value": {
-    "value": 20,
-    "unit": "px"
-   },
-   "$description": "20px (1.25rem): icon inside a control."
+   "$value": "{dimension/icon/md}",
+   "$description": "Deprecated alias of dimension.icon.md."
   },
   "24": {
    "$type": "dimension",
-   "$value": {
-    "value": 24,
-    "unit": "px"
-   },
-   "$description": "24px (1.5rem): navigation icon and minimum pointer target."
+   "$value": "{dimension/icon/lg}",
+   "$description": "Deprecated alias of dimension.icon.lg."
   },
   "32": {
    "$type": "dimension",
-   "$value": {
-    "value": 32,
-    "unit": "px"
-   },
-   "$description": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag."
+   "$value": "{dimension/icon/xl}",
+   "$description": "Deprecated alias of dimension.icon.xl."
   },
   "40": {
    "$type": "dimension",
-   "$value": {
-    "value": 40,
-    "unit": "px"
-   },
-   "$description": "40px (2.5rem): largest icon. Used by avatar-group, empty-state, notification-row and skeleton."
+   "$value": "{dimension/icon/2xl}",
+   "$description": "Deprecated alias of dimension.icon.2xl."
   },
   "44": {
    "$type": "dimension",
-   "$value": {
-    "value": 44,
-    "unit": "px"
-   },
-   "$description": "44px (2.75rem): touch target."
+   "$value": "{dimension/target/comfortable}",
+   "$description": "Deprecated alias of dimension.target.comfortable."
   },
   "480": {
    "$type": "dimension",
-   "$value": {
-    "value": 480,
-    "unit": "px"
-   },
-   "$description": "30rem (480px) phone breakpoint reference. Beta: media queries cannot read custom properties, so components write 30rem or 480px literally."
+   "$value": "{dimension/container/sm}",
+   "$description": "Deprecated alias of dimension.container.sm."
   },
   "640": {
    "$type": "dimension",
-   "$value": {
-    "value": 640,
-    "unit": "px"
-   },
-   "$description": "40rem (640px): form container width."
+   "$value": "{dimension/container/md}",
+   "$description": "Deprecated alias of dimension.container.md."
   },
   "768": {
    "$type": "dimension",
-   "$value": {
-    "value": 768,
-    "unit": "px"
-   },
-   "$description": "48rem (768px): narrow container width and tablet breakpoint reference."
+   "$value": "{dimension/container/lg}",
+   "$description": "Deprecated alias of dimension.container.lg."
   },
   "1024": {
    "$type": "dimension",
-   "$value": {
-    "value": 1024,
-    "unit": "px"
-   },
-   "$description": "64rem (1024px): content container width and desktop breakpoint reference."
+   "$value": "{dimension/container/xl}",
+   "$description": "Deprecated alias of dimension.container.xl."
   },
   "1280": {
    "$type": "dimension",
-   "$value": {
-    "value": 1280,
-    "unit": "px"
-   },
-   "$description": "80rem (1280px): page container width and wide breakpoint reference."
+   "$value": "{dimension/container/2xl}",
+   "$description": "Deprecated alias of dimension.container.2xl."
   },
   "1536": {
    "$type": "dimension",
-   "$value": {
-    "value": 1536,
-    "unit": "px"
-   },
-   "$description": "96rem (1536px): widest container width and ultrawide breakpoint reference."
+   "$value": "{dimension/container/3xl}",
+   "$description": "Deprecated alias of dimension.container.3xl."
   },
   "neg-3": {
    "$type": "dimension",
-   "$value": {
-    "value": -3,
-    "unit": "px"
-   },
-   "$description": "Caret optical offset: -3px (-0.1875rem). Used by accordion, navbar, select and toc."
+   "$value": "{offset/neg-3}",
+   "$description": "Deprecated alias of offset.neg-3."
+  },
+  "68ch": {
+   "$type": "dimension",
+   "$value": "{measure/prose}",
+   "$description": "Deprecated alias of measure.prose."
   },
   "control-sm": {
    "$type": "dimension",
@@ -2504,43 +3004,68 @@
   },
   "icon-sm": {
    "$type": "dimension",
-   "$value": "{size/16}",
-   "$description": "Icon size role for a 16px icon beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
+   "$value": "{dimension/icon/sm}",
+   "$description": "16px icon size role beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
   },
   "icon-md": {
    "$type": "dimension",
-   "$value": "{size/20}",
-   "$description": "Icon size role for a 20px icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
+   "$value": "{dimension/icon/md}",
+   "$description": "20px icon size role inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
   },
   "icon-lg": {
    "$type": "dimension",
-   "$value": "{size/24}",
-   "$description": "Icon size role for a 24px navigation icon and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
+   "$value": "{dimension/icon/lg}",
+   "$description": "24px navigation icon size role and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
   },
   "avatar-sm": {
    "$type": "dimension",
-   "$value": "{size/24}",
+   "$value": "{dimension/avatar/sm}",
    "$description": "Small avatar size role (24px). Used by avatar."
   },
   "avatar-md": {
    "$type": "dimension",
-   "$value": "{size/32}",
+   "$value": "{dimension/avatar/md}",
    "$description": "Default avatar size role (32px). Used by avatar."
   },
   "avatar-lg": {
    "$type": "dimension",
-   "$value": "{size/40}",
+   "$value": "{dimension/avatar/lg}",
    "$description": "Large avatar size role (40px). Used by avatar."
   },
   "avatar-xl": {
    "$type": "dimension",
-   "$value": "{space/16}",
+   "$value": "{dimension/avatar/xl}",
    "$description": "Extra-large avatar size role (64px). Used by avatar."
   },
   "tap-target": {
    "$type": "dimension",
-   "$value": "{size/44}",
-   "$description": "Minimum comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
+   "$value": "{dimension/target/comfortable}",
+   "$description": "Comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum via size.target-min. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
+  },
+  "icon-2xs": {
+   "$type": "dimension",
+   "$value": "{dimension/icon/2xs}",
+   "$description": "8px glyph and indicator size role. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view."
+  },
+  "icon-xs": {
+   "$type": "dimension",
+   "$value": "{dimension/icon/xs}",
+   "$description": "12px small icon size role. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input."
+  },
+  "icon-xl": {
+   "$type": "dimension",
+   "$value": "{dimension/icon/xl}",
+   "$description": "32px large icon size role. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag."
+  },
+  "icon-2xl": {
+   "$type": "dimension",
+   "$value": "{dimension/icon/2xl}",
+   "$description": "40px extra-large icon size role. Used by avatar-group, empty-state, notification-row and skeleton."
+  },
+  "target-min": {
+   "$type": "dimension",
+   "$value": "{dimension/target/min}",
+   "$description": "24px absolute minimum target size role (WCAG 2.2)."
   }
  },
  "space": {
@@ -2616,6 +3141,14 @@
    },
    "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm)."
   },
+  "9": {
+   "$type": "dimension",
+   "$value": {
+    "value": 36,
+    "unit": "px"
+   },
+   "$description": "36px step: fills the gap between 8 and 10."
+  },
   "10": {
    "$type": "dimension",
    "$value": {
@@ -2640,6 +3173,14 @@
    },
    "$description": "48px: large control height and section separation (density control-height-lg)."
   },
+  "13": {
+   "$type": "dimension",
+   "$value": {
+    "value": 52,
+    "unit": "px"
+   },
+   "$description": "52px step: fills the gap between 12 and 14."
+  },
   "14": {
    "$type": "dimension",
    "$value": {
@@ -2656,6 +3197,14 @@
    },
    "$description": "64px: major section separation and large page rhythm."
   },
+  "18": {
+   "$type": "dimension",
+   "$value": {
+    "value": 72,
+    "unit": "px"
+   },
+   "$description": "72px step: fills the gap between 16 and 20."
+  },
   "20": {
    "$type": "dimension",
    "$value": {
@@ -2664,6 +3213,14 @@
    },
    "$description": "80px: large-screen section rhythm and navigation spacing."
   },
+  "22": {
+   "$type": "dimension",
+   "$value": {
+    "value": 88,
+    "unit": "px"
+   },
+   "$description": "88px step: fills the gap between 20 and 24."
+  },
   "24": {
    "$type": "dimension",
    "$value": {
@@ -2671,6 +3228,14 @@
     "unit": "px"
    },
    "$description": "96px: hero and major layout spacing."
+  },
+  "28": {
+   "$type": "dimension",
+   "$value": {
+    "value": 112,
+    "unit": "px"
+   },
+   "$description": "112px step: fills the gap between 24 and 32."
   },
   "32": {
    "$type": "dimension",
@@ -2745,46 +3310,792 @@
    "$description": "Page-level inline gutter for containers and full-width layouts (24px)."
   }
  },
- "tracking": {
+ "z": {
+  "0": {
+   "$type": "number",
+   "$value": 0,
+   "$description": "Stacking step 0; use the semantic layer.* role instead of this primitive."
+  },
+  "10": {
+   "$type": "number",
+   "$value": "{z/0}",
+   "$description": "Deprecated alias of z.0. Use the semantic layer.* role instead."
+  },
+  "100": {
+   "$type": "number",
+   "$value": 100,
+   "$description": "Stacking step 100; use the semantic layer.* role instead of this primitive."
+  },
+  "200": {
+   "$type": "number",
+   "$value": 200,
+   "$description": "Stacking step 200; use the semantic layer.* role instead of this primitive."
+  },
+  "300": {
+   "$type": "number",
+   "$value": 300,
+   "$description": "Stacking step 300; use the semantic layer.* role instead of this primitive."
+  },
+  "400": {
+   "$type": "number",
+   "$value": 400,
+   "$description": "Stacking step 400; use the semantic layer.* role instead of this primitive."
+  },
+  "500": {
+   "$type": "number",
+   "$value": 500,
+   "$description": "Stacking step 500; use the semantic layer.* role instead of this primitive."
+  },
+  "600": {
+   "$type": "number",
+   "$value": 600,
+   "$description": "Stacking step 600; use the semantic layer.* role instead of this primitive."
+  },
+  "700": {
+   "$type": "number",
+   "$value": 700,
+   "$description": "Stacking step 700; use the semantic layer.* role instead of this primitive."
+  },
+  "1000": {
+   "$type": "number",
+   "$value": "{z/100}",
+   "$description": "Deprecated alias of z.100. Use the semantic layer.* role instead."
+  },
+  "1100": {
+   "$type": "number",
+   "$value": "{z/200}",
+   "$description": "Deprecated alias of z.200. Use the semantic layer.* role instead."
+  },
+  "1150": {
+   "$type": "number",
+   "$value": "{z/300}",
+   "$description": "Deprecated alias of z.300. Use the semantic layer.* role instead."
+  },
+  "1300": {
+   "$type": "number",
+   "$value": "{z/500}",
+   "$description": "Deprecated alias of z.500. Use the semantic layer.* role instead."
+  },
+  "1400": {
+   "$type": "number",
+   "$value": "{z/600}",
+   "$description": "Deprecated alias of z.600. Use the semantic layer.* role instead."
+  }
+ },
+ "duration": {
+  "0": {
+   "$type": "duration",
+   "$value": {
+    "value": 0,
+    "unit": "s"
+   },
+   "$description": "Duration step 0ms (0)."
+  },
+  "100": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.1,
+    "unit": "s"
+   },
+   "$description": "Duration step 100ms (100)."
+  },
+  "200": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.2,
+    "unit": "s"
+   },
+   "$description": "Duration step 200ms (200)."
+  },
+  "300": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.3,
+    "unit": "s"
+   },
+   "$description": "Duration step 300ms (300)."
+  },
+  "400": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.4,
+    "unit": "s"
+   },
+   "$description": "Duration step 400ms (400)."
+  },
+  "500": {
+   "$type": "duration",
+   "$value": {
+    "value": 0.5,
+    "unit": "s"
+   },
+   "$description": "Duration step 500ms (500)."
+  },
+  "1200": {
+   "$type": "duration",
+   "$value": {
+    "value": 1.2,
+    "unit": "s"
+   },
+   "$description": "Duration step 1200ms (1200)."
+  },
+  "reduced": {
+   "$type": "duration",
+   "$value": {
+    "value": 0,
+    "unit": "s"
+   },
+   "$description": "Duration step 0.01ms (reduced)."
+  }
+ },
+ "dimension": {
+  "icon": {
+   "2xs": {
+    "$type": "dimension",
+    "$value": {
+     "value": 8,
+     "unit": "px"
+    },
+    "$description": "8px glyph and indicator size."
+   },
+   "xs": {
+    "$type": "dimension",
+    "$value": {
+     "value": 12,
+     "unit": "px"
+    },
+    "$description": "12px small icon and indicator size."
+   },
+   "sm": {
+    "$type": "dimension",
+    "$value": {
+     "value": 16,
+     "unit": "px"
+    },
+    "$description": "16px icon beside text."
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": {
+     "value": 20,
+     "unit": "px"
+    },
+    "$description": "20px icon inside a control."
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "24px navigation icon and minimum pointer target."
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 32,
+     "unit": "px"
+    },
+    "$description": "32px large icon or compact avatar."
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px extra-large icon."
+   }
+  },
+  "target": {
+   "min": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "24px absolute minimum target size (WCAG 2.2 target size minimum)."
+   },
+   "default": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px default comfortable target."
+   },
+   "comfortable": {
+    "$type": "dimension",
+    "$value": {
+     "value": 44,
+     "unit": "px"
+    },
+    "$description": "44px comfortable touch target for coarse pointers."
+   }
+  },
+  "avatar": {
+   "sm": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "24px avatar."
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": {
+     "value": 32,
+     "unit": "px"
+    },
+    "$description": "32px avatar."
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px avatar."
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 64,
+     "unit": "px"
+    },
+    "$description": "64px avatar."
+   }
+  },
+  "container": {
+   "sm": {
+    "$type": "dimension",
+    "$value": {
+     "value": 480,
+     "unit": "px"
+    },
+    "$description": "480px narrow container."
+   },
+   "md": {
+    "$type": "dimension",
+    "$value": {
+     "value": 640,
+     "unit": "px"
+    },
+    "$description": "640px container."
+   },
+   "lg": {
+    "$type": "dimension",
+    "$value": {
+     "value": 768,
+     "unit": "px"
+    },
+    "$description": "768px container."
+   },
+   "xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 1024,
+     "unit": "px"
+    },
+    "$description": "1024px container."
+   },
+   "2xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 1280,
+     "unit": "px"
+    },
+    "$description": "1280px container."
+   },
+   "3xl": {
+    "$type": "dimension",
+    "$value": {
+     "value": 1536,
+     "unit": "px"
+    },
+    "$description": "1536px container."
+   }
+  }
+ },
+ "breakpoint": {
+  "sm": {
+   "$type": "dimension",
+   "$value": {
+    "value": 640,
+    "unit": "px"
+   },
+   "$description": "640px breakpoint."
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": {
+    "value": 768,
+    "unit": "px"
+   },
+   "$description": "768px breakpoint."
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": {
+    "value": 1024,
+    "unit": "px"
+   },
+   "$description": "1024px breakpoint."
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": {
+    "value": 1280,
+    "unit": "px"
+   },
+   "$description": "1280px breakpoint."
+  },
+  "2xl": {
+   "$type": "dimension",
+   "$value": {
+    "value": 1536,
+    "unit": "px"
+   },
+   "$description": "1536px breakpoint."
+  }
+ },
+ "offset": {
   "0": {
    "$type": "dimension",
    "$value": {
     "value": 0,
     "unit": "px"
    },
-   "$description": "Normal tracking for body, inputs, links, code and most components."
+   "$description": "Zero offset."
+  },
+  "neg-3": {
+   "$type": "dimension",
+   "$value": {
+    "value": -3,
+    "unit": "px"
+   },
+   "$description": "-3px optical nudge."
+  },
+  "optical": {
+   "$type": "dimension",
+   "$value": "{offset/neg-3}",
+   "$description": "-3px optical nudge for aligning glyphs and icons."
   }
  },
- "z": {
-  "10": {
-   "$type": "number",
-   "$value": 10,
-   "$description": "Content that overlaps its neighbours: sticky table columns, active tabs and focused controls. Used by button-group, calendar, data-grid, lightbox, pin-input, range-slider, rating, split-button and table."
+ "measure": {
+  "prose": {
+   "$type": "dimension",
+   "$value": {
+    "value": 640,
+    "unit": "px"
+   },
+   "$description": "40rem reading measure, about 68 characters at body size (replaces the invalid 68ch dimension and keeps DTCG dimension units valid)."
+  }
+ },
+ "shadow": {
+  "offset": {
+   "0": {
+    "$type": "dimension",
+    "$value": {
+     "value": 0,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 0px."
+   },
+   "1": {
+    "$type": "dimension",
+    "$value": {
+     "value": 1,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 1px."
+   },
+   "2": {
+    "$type": "dimension",
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 2px."
+   },
+   "4": {
+    "$type": "dimension",
+    "$value": {
+     "value": 4,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 4px."
+   },
+   "12": {
+    "$type": "dimension",
+    "$value": {
+     "value": 12,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 12px."
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "Shadow offset 24px."
+   },
+   "neg-1": {
+    "$type": "dimension",
+    "$value": {
+     "value": -1,
+     "unit": "px"
+    },
+    "$description": "Shadow offset -1px."
+   },
+   "neg-2": {
+    "$type": "dimension",
+    "$value": {
+     "value": -2,
+     "unit": "px"
+    },
+    "$description": "Shadow offset -2px."
+   },
+   "neg-4": {
+    "$type": "dimension",
+    "$value": {
+     "value": -4,
+     "unit": "px"
+    },
+    "$description": "Shadow offset -4px."
+   },
+   "neg-6": {
+    "$type": "dimension",
+    "$value": {
+     "value": -6,
+     "unit": "px"
+    },
+    "$description": "Shadow offset -6px."
+   },
+   "neg-12": {
+    "$type": "dimension",
+    "$value": {
+     "value": -12,
+     "unit": "px"
+    },
+    "$description": "Shadow offset -12px."
+   }
   },
-  "1000": {
-   "$type": "number",
-   "$value": 1000,
-   "$description": "Open select, combobox and menu lists inside the page. Used by navbar."
+  "blur": {
+   "2": {
+    "$type": "dimension",
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 2px."
+   },
+   "3": {
+    "$type": "dimension",
+    "$value": {
+     "value": 3,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 3px."
+   },
+   "4": {
+    "$type": "dimension",
+    "$value": {
+     "value": 4,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 4px."
+   },
+   "6": {
+    "$type": "dimension",
+    "$value": {
+     "value": 6,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 6px."
+   },
+   "8": {
+    "$type": "dimension",
+    "$value": {
+     "value": 8,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 8px."
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 24px."
+   },
+   "48": {
+    "$type": "dimension",
+    "$value": {
+     "value": 48,
+     "unit": "px"
+    },
+    "$description": "Shadow blur 48px."
+   }
   },
-  "1100": {
-   "$type": "number",
-   "$value": 1100,
-   "$description": "Sticky headers, toolbars and fixed navigation bars. Used by bottom-navigation, fab, navbar, navigation-rail, toc and toolbar."
+  "alpha": {
+   "10": {
+    "$type": "number",
+    "$value": 0.1,
+    "$description": "Shadow alpha 0.10."
+   },
+   "12": {
+    "$type": "number",
+    "$value": 0.12,
+    "$description": "Shadow alpha 0.12."
+   },
+   "18": {
+    "$type": "number",
+    "$value": 0.18,
+    "$description": "Shadow alpha 0.18."
+   },
+   "30": {
+    "$type": "number",
+    "$value": 0.3,
+    "$description": "Shadow alpha 0.30."
+   },
+   "45": {
+    "$type": "number",
+    "$value": 0.45,
+    "$description": "Shadow alpha 0.45."
+   },
+   "50": {
+    "$type": "number",
+    "$value": 0.5,
+    "$description": "Shadow alpha 0.50."
+   },
+   "55": {
+    "$type": "number",
+    "$value": 0.55,
+    "$description": "Shadow alpha 0.55."
+   },
+   "60": {
+    "$type": "number",
+    "$value": 0.6,
+    "$description": "Shadow alpha 0.60."
+   },
+   "70": {
+    "$type": "number",
+    "$value": 0.7,
+    "$description": "Shadow alpha 0.70."
+   },
+   "80": {
+    "$type": "number",
+    "$value": 0.8,
+    "$description": "Shadow alpha 0.80."
+   },
+   "08": {
+    "$type": "number",
+    "$value": 0.08,
+    "$description": "Shadow alpha 0.08."
+   }
   },
-  "1150": {
-   "$type": "number",
-   "$value": 1150,
-   "$description": "Skip link, above every bar. Used by skip-link."
-  },
-  "1300": {
-   "$type": "number",
-   "$value": 1300,
-   "$description": "Dialogs, drawers and bottom sheets. Used by bottom-sheet."
-  },
-  "1400": {
-   "$type": "number",
-   "$value": 1400,
-   "$description": "Popovers and menus above dialogs so a menu inside a dialog is visible. Used by context-menu and tour."
+  "color": {
+   "ink": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 1,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink base colour."
+   },
+   "black": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black base colour."
+   },
+   "clear": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0,
+     "hex": "#000000"
+    },
+    "$description": "Transparent shadow colour for elevation 0."
+   },
+   "ink-10": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.102,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink at alpha 0.10 (uses shadow.alpha.10)."
+   },
+   "ink-12": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.122,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink at alpha 0.12 (uses shadow.alpha.12)."
+   },
+   "ink-18": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.18,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink at alpha 0.18 (uses shadow.alpha.18)."
+   },
+   "ink-30": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.302,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink at alpha 0.30 (uses shadow.alpha.30)."
+   },
+   "ink-08": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.105882,
+      0.117647,
+      0.133333
+     ],
+     "alpha": 0.078,
+     "hex": "#1b1e22"
+    },
+    "$description": "Shadow ink at alpha 0.08 (uses shadow.alpha.08)."
+   },
+   "black-45": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.451,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.45 (uses shadow.alpha.45)."
+   },
+   "black-50": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.502,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.50 (uses shadow.alpha.50)."
+   },
+   "black-55": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.549,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.55 (uses shadow.alpha.55)."
+   },
+   "black-60": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.6,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.60 (uses shadow.alpha.60)."
+   },
+   "black-70": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.702,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.70 (uses shadow.alpha.70)."
+   },
+   "black-80": {
+    "$type": "color",
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.8,
+     "hex": "#000000"
+    },
+    "$description": "Shadow black at alpha 0.80 (uses shadow.alpha.80)."
+   }
   }
  },
  "focus": {
@@ -2792,15 +4103,17 @@
    "$type": "dimension",
    "$value": "{space/0-5}",
    "$description": "Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list."
+  },
+  "ring-width": {
+   "$type": "dimension",
+   "$value": "{border/width/medium}",
+   "$description": "Focus ring outline width (2px); pair with focus.ring-offset and the border focus colour. Used by accordion, affix, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, data-grid, date-picker, filter-pills, footer, inline-edit, link, list, listbox, menu, navigation-rail, notification-row, number-field, range-slider, rating, segmented-control, select, show-more, split-pane, stepper, table, tabs, tag-input, time-picker, toc, tour, transfer-list and tree-view."
   }
  },
  "layout": {
   "sticky-offset": {
    "$type": "dimension",
-   "$value": {
-    "value": 0,
-    "unit": "px"
-   },
+   "$value": "{space/0}",
    "$description": "Block-start height of fixed or sticky bars; JS updates it on the root, and scrolling code uses it for scroll-padding and scroll-margin so anchored targets are never hidden. Used by navbar and skip-link."
   }
  },
@@ -2832,8 +4145,8 @@
   },
   "control-height-sm": {
    "$type": "dimension",
-   "$value": "{space/8}",
-   "$description": "Block size of small controls such as compact buttons and fields."
+   "$value": "{size/control-sm}",
+   "$description": "Alias of size.control-sm; density scales through that single source of truth."
   },
   "gap-section": {
    "$type": "dimension",
@@ -2842,8 +4155,8 @@
   },
   "control-height-md": {
    "$type": "dimension",
-   "$value": "{space/10}",
-   "$description": "Default block size of buttons, fields and other controls."
+   "$value": "{size/control-md}",
+   "$description": "Alias of size.control-md; density scales through that single source of truth."
   },
   "row-height": {
    "$type": "dimension",
@@ -2852,59 +4165,71 @@
   },
   "control-height-lg": {
    "$type": "dimension",
-   "$value": "{space/12}",
-   "$description": "Block size of large controls and touch-first fields."
+   "$value": "{size/control-lg}",
+   "$description": "Alias of size.control-lg; density scales through that single source of truth."
   }
  },
  "motion": {
   "duration": {
    "0": {
     "$type": "duration",
-    "$value": {
-     "value": 0,
-     "unit": "s"
-    },
+    "$value": "{duration/0}",
     "$description": "0ms: no transition or animation, for an instant state change; the reduced-motion override for view transitions uses it."
    },
    "100": {
     "$type": "duration",
-    "$value": {
-     "value": 0.1,
-     "unit": "s"
-    },
+    "$value": "{duration/100}",
     "$description": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
    "200": {
     "$type": "duration",
-    "$value": {
-     "value": 0.2,
-     "unit": "s"
-    },
+    "$value": "{duration/200}",
     "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour."
    },
    "300": {
     "$type": "duration",
-    "$value": {
-     "value": 0.3,
-     "unit": "s"
-    },
+    "$value": "{duration/300}",
     "$description": "300ms: entrance animations and dialog and drawer transitions; reduced motion drops it to 0.01ms. Used by dialog and drawer."
+   },
+   "400": {
+    "$type": "duration",
+    "$value": "{duration/400}",
+    "$description": "400ms: gentle slow transition for larger surfaces."
    },
    "500": {
     "$type": "duration",
-    "$value": {
-     "value": 0.5,
-     "unit": "s"
-    },
+    "$value": "{duration/500}",
     "$description": "500ms: scroll-driven reveal and expressive transitions; reduced motion drops it to 0.01ms."
    },
    "1200": {
     "$type": "duration",
-    "$value": {
-     "value": 1.2,
-     "unit": "s"
-    },
+    "$value": "{duration/1200}",
     "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton."
+   },
+   "instant": {
+    "$type": "duration",
+    "$value": "{duration/0}",
+    "$description": "Instant (0ms) state change."
+   },
+   "fast": {
+    "$type": "duration",
+    "$value": "{duration/100}",
+    "$description": "Fast (100ms) hover, focus and colour transitions on controls."
+   },
+   "base": {
+    "$type": "duration",
+    "$value": "{duration/200}",
+    "$description": "Base (200ms) open, close and progress transitions."
+   },
+   "slow": {
+    "$type": "duration",
+    "$value": "{duration/400}",
+    "$description": "Slow (400ms) gentle transition for larger surfaces."
+   },
+   "ambient": {
+    "$type": "duration",
+    "$value": "{duration/1200}",
+    "$description": "Ambient (1200ms) looping or ambient motion."
    }
   }
  },
@@ -3449,33 +4774,107 @@
  "container": {
   "sm": {
    "$type": "dimension",
-   "$value": "{size/640}",
+   "$value": "{dimension/container/md}",
    "$description": "Narrow container width role (640px) for forms and empty states."
   },
   "md": {
    "$type": "dimension",
-   "$value": "{size/768}",
+   "$value": "{dimension/container/lg}",
    "$description": "Medium container width role (768px) for dialogs and narrow layouts."
   },
   "lg": {
    "$type": "dimension",
-   "$value": "{size/1024}",
+   "$value": "{dimension/container/xl}",
    "$description": "Content container width role (1024px)."
   },
   "xl": {
    "$type": "dimension",
-   "$value": "{size/1280}",
+   "$value": "{dimension/container/2xl}",
    "$description": "Page container width role (1280px)."
   },
   "2xl": {
    "$type": "dimension",
-   "$value": "{size/1536}",
+   "$value": "{dimension/container/3xl}",
    "$description": "Widest container width role (1536px)."
   },
   "prose": {
    "$type": "dimension",
-   "$value": "{size/68ch}",
-   "$description": "Prose reading measure role (68ch)."
+   "$value": "{measure/prose}",
+   "$description": "Prose reading measure role (40rem, about 68 characters at body size)."
+  },
+  "xs": {
+   "$type": "dimension",
+   "$value": "{dimension/container/sm}",
+   "$description": "Extra-narrow container width role (480px)."
+  }
+ },
+ "layer": {
+  "base": {
+   "$type": "number",
+   "$value": "{z/0}",
+   "$description": "Base content layer."
+  },
+  "sticky": {
+   "$type": "number",
+   "$value": "{z/100}",
+   "$description": "Sticky headers and toolbars."
+  },
+  "dropdown": {
+   "$type": "number",
+   "$value": "{z/200}",
+   "$description": "Dropdowns, select lists and menus."
+  },
+  "popover": {
+   "$type": "number",
+   "$value": "{z/300}",
+   "$description": "Popovers, comboboxes and hover cards."
+  },
+  "overlay": {
+   "$type": "number",
+   "$value": "{z/400}",
+   "$description": "Scrim and backdrop layer behind modals."
+  },
+  "modal": {
+   "$type": "number",
+   "$value": "{z/500}",
+   "$description": "Dialogs, drawers and sheets."
+  },
+  "toast": {
+   "$type": "number",
+   "$value": "{z/600}",
+   "$description": "Toasts and floating notifications."
+  },
+  "tooltip": {
+   "$type": "number",
+   "$value": "{z/700}",
+   "$description": "Tooltips and toggles above everything."
+  }
+ },
+ "state": {
+  "hover": {
+   "$type": "number",
+   "$value": "{opacity/hover}",
+   "$description": "Hover state strength (0.08), used as color-mix percentage."
+  },
+  "pressed": {
+   "$type": "number",
+   "$value": "{opacity/pressed}",
+   "$description": "Pressed state strength (0.14)."
+  },
+  "focus": {
+   "$type": "number",
+   "$value": "{opacity/focus}",
+   "$description": "Focus state strength (0.16)."
+  },
+  "disabled": {
+   "$type": "number",
+   "$value": "{opacity/disabled}",
+   "$description": "Disabled control and text opacity."
+  },
+  "overlay": {
+   "$type": "number",
+   "$value": "{opacity/overlay}",
+   "$description": "Overlay and scrim opacity."
   }
  }
 }

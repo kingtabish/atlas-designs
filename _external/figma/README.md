@@ -1,4 +1,4 @@
-# Atlas Design 1.60.0, tokens for Figma
+# Atlas Design 1.61.0, tokens for Figma
 
 Import these in Figma Design, in the Variables view. Each file becomes one mode, so drag a collection's files in together.
 
@@ -14,6 +14,6 @@ The theme collection carries every token at the default density and with full mo
 
 Names use `/` for groups: `color/bg/canvas` is the variable canvas, in group bg, in group color. Values are in the Design Tokens Community Group format Figma imports: colours as sRGB, dimensions in px, durations in seconds, font families as a single name. An alias is kept where a token points at another token in the same file, so editing a primitive updates the roles that use it.
 
-Not importable, and left out (73 tokens): cubicBezier 3, dimension 26, fontWeight 28, shadow 6, string 10. Figma has no variable type for those. They stay in `_core/primitives.json` and `_core/semantics.json`, and the CSS carries them.
+Not importable, and left out (79 tokens): cubicBezier 10, fontWeight 28, dimension 25, shadow 6, string 10. Figma has no variable type for those. They stay in `_core/primitives.json` and `_core/semantics.json`, and the CSS carries them.
 
 These files are generated: rebuild them with `node _core/build.mjs`, never by hand.
