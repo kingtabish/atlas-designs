@@ -1,6 +1,6 @@
 # Atlas Design
 
-A general, industry-agnostic design system: one stylesheet (`_core/atlas.css`), one script (`_core/atlas.js`) and one data file (`_core/atlas.data.js`), with every token and component spec checked by the build and proven in Chromium, Firefox and WebKit. Live at atlas-designs-iota.vercel.app [[personal-link-9z7qcurf4s4t-UT2S]].
+A general, industry-agnostic design system: one stylesheet (`_core/atlas.css`), one script (`_core/atlas.js`) and one data file (`_core/atlas.data.js`), with every token and component spec checked by the build and proven in Chromium, Firefox and WebKit. Live at atlas-designs-iota.vercel.app.
 
 ## Docs browser
 
