@@ -32,6 +32,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateHtml } from './validate.mjs';
+import { buildPlatforms } from './platforms.mjs';
+import { governanceDoc, rfcTemplate, governanceRoot, platformsDoc, platformsRoot } from './docs-content.mjs';
 
 const CORE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(CORE);
@@ -236,6 +238,12 @@ const highOverrides = new Map();
   if (!AGENT.provenance || !Array.isArray(AGENT.provenance.values)) fail('_core/agent-interaction.json: provenance.values is missing.');
   warnings.push(`agent interaction pattern: ${Object.keys(AGENT.states || {}).length} states, ${((AGENT.states && AGENT.states['awaiting-confirmation'] && AGENT.states['awaiting-confirmation'].must) || []).length} confirmation rules`);
 }
+
+// ---------------------------------------------------------------- 2e. platform exports
+const PLAT = buildPlatforms({ version, tokens, byPath, resolve, rawIn, highOverrides });
+PLAT.line = `Generated in this build: Swift (${PLAT.counts.colors} semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS and value table, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.`;
+for (const e of PLAT.errors) fail(e);
+for (const w of PLAT.warnings) warnings.push(w);
 
 // ---------------------------------------------------------------- 3. CSS section 3 (tokens)
 const toCss = (v) => {
@@ -1618,6 +1626,7 @@ ${rows}`;
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
+| \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart, React Native, email static CSS and tables, embedded palette, voice prompt tokens and the resolved JSON; \`MANIFEST.json\` lists each. |
 
 The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
 
@@ -1859,6 +1868,9 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
     ].join('\n');
   };
 
+  S.governance = () => governanceDoc(version);
+  S.platforms = () => platformsDoc(PLAT);
+
   // The pack ships twice: a stable name a visitor can always download, and the versioned one for
   // anyone pinning a release. The stable one is rewritten every build, so it is never stale.
   const packText = tidy(pack());
@@ -1873,6 +1885,8 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
     ['components', 'Components', 'The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.', [['Rules', S.rules], comps]],
     ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
+    ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
+    ['platforms', 'Platforms', 'The platform matrix and the generated token export each surface receives.', [['Matrix and exports', S.platforms]]],
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
@@ -2045,6 +2059,8 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Components](${doc('components')}): every component and template with its markup, anatomy and notes.`,
       `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
+      `- [Governance](${doc('governance')}): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.`,
+      `- [Platforms](${doc('platforms')}): the platform matrix and the generated export for each surface.`,
             `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
       '',
       '## Files',
@@ -2056,6 +2072,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
       `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
+      `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,
@@ -2073,7 +2090,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       groupLines,
       '',
     ].join('\n');
-    const FULL = ['overview', 'components', 'tokens', 'accessibility'];
+    const FULL = ['overview', 'components', 'tokens', 'accessibility', 'governance', 'platforms'];
     out['llms-full.txt'] = tidy(`# Atlas Design ${version}, full documentation\n\n${FULL.map((f) => (out[`_core/docs/${f}.md`] || '').replace(/^<!--[^\n]*-->\n/, '').trim()).join('\n\n---\n\n')}\n`);
     out['robots.txt'] = [
       '# Atlas Design documentation: every page is public and AI crawlers are welcome.',
@@ -2112,6 +2129,13 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       if (bad.length) fail(`${f}: ${bad.length} table row(s) do not end with a pipe (first at line ${bad[0][1]}).`);
     }
   }
+
+  // Platform token exports, the RFC pull request template and the repo-root pointers.
+  for (const [p, t] of Object.entries(PLAT.files)) out[p] = t;
+  out['_core/docs/rfc-template.md'] = rfcTemplate();
+  out['.github/pull_request_template.md'] = rfcTemplate();
+  out['GOVERNANCE.md'] = governanceRoot(version);
+  out['PLATFORMS.md'] = platformsRoot(version);
 
   checkMachineContract(out);
 

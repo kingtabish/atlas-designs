@@ -120,6 +120,7 @@ The offline copy of Atlas Design: the stylesheet, the script, the data and the t
 - \`_core/validate.mjs\`: zero-dependency validator for markup against the contracts. \`node _core/validate.mjs --contracts _core/contracts --css _core/atlas.css <file.html>\` (add \`--json\` for structured errors). Exits 1 on any error.
 - \`_core/a11y.mjs\`: axe-core WCAG A/AA accessibility check across every route (needs \`npm i -D playwright axe-core\` and the Chromium browser; not needed to use Atlas).
 - \`_core/visual.mjs\`: Playwright screenshot check of key routes against a visual-baselines folder (run with \`--update\` to create or refresh baselines; not needed to use Atlas).
+- \`_external/platforms/\`: generated token exports for the other surfaces: \`_external/platforms/swift/AtlasTokens.swift\` (SwiftUI and UIKit), \`_external/platforms/kotlin/AtlasTokens.kt\` (Jetpack Compose), \`_external/platforms/flutter/atlas_tokens.dart\`, \`_external/platforms/react-native/atlas-tokens.ts\`, \`_external/platforms/email/atlas-email.css\` with its value table, \`_external/platforms/embedded/atlas-embedded-palette.json\` with guidance, \`_external/platforms/voice/atlas-voice-tokens.json\`, the resolved \`_external/platforms/atlas-tokens.resolved.json\` and \`_external/platforms/MANIFEST.json\`; the platform matrix is \`_core/docs/platforms.md\` in the repository.
 - \`llms.txt\`: a short index of the documentation for an AI assistant.
 - \`llms-full.txt\`: the full documentation in one file: rules, tokens, every component and template, accessibility, the AI contract, the local LLM panel and branding.
 - \`_core/assets/fonts/\`: ABeeZee weight 400 with its SIL Open Font License.
@@ -193,6 +194,7 @@ function walk(dir) {
   return out;
 }
 const fontFiles = walk(path.join(core, 'assets', 'fonts')).sort().map((f) => [f, fs.readFileSync(path.join(root, f))]);
+const platformFiles = walk(path.join(root, '_external', 'platforms')).sort().map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]);
 const contractFiles = walk(path.join(core, 'contracts'))
   .filter((f) => f.endsWith('.json') && !f.includes('/fixtures/'))
   .sort()
@@ -214,6 +216,7 @@ const files = [
   ['_core/a11y.mjs', fs.readFileSync(path.join(core, 'a11y.mjs'), 'utf8')],
   ['_core/visual.mjs', fs.readFileSync(path.join(core, 'visual.mjs'), 'utf8')],
   ...contractFiles,
+  ...platformFiles,
   ['llms.txt', fs.readFileSync(path.join(root, 'llms.txt'), 'utf8')],
   ['llms-full.txt', fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8')],
   ...fontFiles,
@@ -227,7 +230,7 @@ const files = [
   if (!map.has('README.md')) problems.push('README.md is missing from the kit');
   else {
     const rd = String(map.get('README.md'));
-    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
+    for (const must of ['_core/atlas.css', '_core/atlas.js', 'components.html', 'llms.txt', 'llms-full.txt', '_core/component-tokens.json', '_core/agent-interaction.json', '_core/contracts/index.json', '_core/validate.mjs', '_core/a11y.mjs', '_core/visual.mjs', '_external/platforms/MANIFEST.json', '_external/platforms/swift/AtlasTokens.swift']) if (!rd.includes(must)) problems.push(`README.md does not mention ${must}`);
   }
   for (const f of fontFiles) if (!f[1] || !f[1].length) problems.push(`empty font file ${f[0]}`);
   if (!fontFiles.length) problems.push('the kit has no font files');

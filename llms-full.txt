@@ -1,10 +1,10 @@
-# Atlas Design 1.49.0, full documentation
+# Atlas Design 1.50.0, full documentation
 
-# Atlas Design 1.49.0: Overview
+# Atlas Design 1.50.0: Overview
 
 What Atlas is and how it is built.
 
-Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Live browser](../../index.html)
+Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Overview
@@ -46,6 +46,7 @@ See every component live in [index.html](../../index.html) (double-click it).
 | `_core/contrast-high.json` | High-contrast semantic overrides in light and dark. |
 | `_core/agent-interaction.json` | The agent interaction pattern set (`atlas.agent/1`). |
 | `_core/validate.mjs` | Zero-dependency validator: `node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
+| `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart, React Native, email static CSS and tables, embedded palette, voice prompt tokens and the resolved JSON; `MANIFEST.json` lists each. |
 
 The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
 
@@ -107,7 +108,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.49.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.50.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
@@ -152,7 +153,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/primitives.json`, `_core/semantics.json` | Every token, in W3C Design Tokens (DTCG) format. The token source. | No |
 | `_core/build.mjs` | Generates the token CSS, the token list, the brand CSS and the documents, and checks the system. | No |
 | `_core/atlas-<version>.md` | The full reference in one file, for AI tools. | No |
-| `_core/docs/` | The same reference split for people: overview, components, tokens, accessibility, AI agents, LLM, heuristic and branding, plus the primitive and semantic audits. | No |
+| `_core/docs/` | The same reference split for people: overview, components, tokens, accessibility, governance, platforms, the RFC template, production and integration guides, plus the primitive and semantic audits. | No |
 | `_custom/custom.css` | Your project's changes, loaded after Atlas so they win. Its brand block is generated. | Yes |
 | `_custom/brands.json` | Your brands. | No |
 | `_external/figma/` | Figma variable export: seven JSON files plus README, one JSON per mode (theme light and dark, density comfortable, compact and spacious, motion full and reduced), imported by dragging a collection's files into Figma's Variables view. | No |
@@ -161,14 +162,16 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/contrast-high.json` | High-contrast semantic overrides for data-contrast="high", in light and dark, checked for AAA text contrast. | No |
 | `_core/agent-interaction.json` | Agent interaction pattern set: generating, streaming, human-in-the-loop confirmation, provenance and empty, loading and error states. | No |
 | `_core/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
+| `_external/platforms/` | Generated platform token exports: Swift, Kotlin, Dart, React Native, email static CSS and value tables, embedded and automotive palette and guidance, voice prompt tokens, the resolved JSON and MANIFEST.json. | No |
+| `GOVERNANCE.md`, `PLATFORMS.md`, `.github/pull_request_template.md` | Repo-root pointers to the governance charter and platform matrix, and the one RFC pull request template every change uses. | No |
 
 ---
 
-# Atlas Design 1.49.0: Components
+# Atlas Design 1.50.0: Components
 
 The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.
 
-[Overview](overview.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Live browser](../../index.html)
+[Overview](overview.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Rules
@@ -4704,11 +4707,11 @@ The empty views: everything read, a type with nothing this month, and an account
 
 ---
 
-# Atlas Design 1.49.0: Tokens
+# Atlas Design 1.50.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
-[Overview](overview.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [Live browser](../../index.html)
+[Overview](overview.md) · [Components](components.md) · Tokens · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Primitive colours
@@ -6662,11 +6665,11 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 ---
 
-# Atlas Design 1.49.0: Accessibility
+# Atlas Design 1.50.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
-[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · Accessibility · [Live browser](../../index.html)
+[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · Accessibility · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
 
 ## Accessibility
 
@@ -6930,3 +6933,151 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [template-auth-password](../../index.html#c/template-auth-password) | Tab: Label to control, the show and hide button, the helper, then the next field; the rule list is not a tab stop; Enter, Space: Toggle the password visibility on its button; submit the form from the primary action; ArrowLeft / ArrowRight: Move between the Email and Mobile number tabs once the tablist has focus, and select the tab that takes focus; Home, End: Jump to the first or last tab of the reset method; Enter: Move from the helper or the error link into the field it belongs to when the form is submitted with errors |
 | [template-otp](../../index.html#c/template-otp) | Tab: Into the code field as one stop, then Verify, Send a new code, and the two links under them; 0 to 9: Type a digit; the field keeps six and ignores the rest; ArrowLeft / ArrowRight, Backspace: Move between the split digits and go back to clear one; Ctrl+V or Cmd+V: Paste a 6-digit code: all six cells fill at once; Enter: Submits the code from the field |
 | [template-notifications](../../index.html#c/template-notifications) | Tab: The type pills, Mark all read, each notification row as one link, then the detail actions; Space, Enter: Presses the focused filter pill; follows the focused notification link; Enter: Follows the link in the detail card or activates the focused button |
+
+---
+
+# Atlas Design 1.50.0: Governance
+
+Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
+
+[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · Governance · [Platforms](platforms.md) · [Live browser](../../index.html)
+
+## Charter
+
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.50.0 until the owner changes it through an RFC.
+
+## Owner
+
+Tabish owns core: the tokens (`_core/primitives.json`, `_core/semantics.json`, `_core/component-tokens.json`, `_core/contrast-high.json`, `_core/agent-interaction.json`), the stylesheet, the script, the data and specs, the contracts, the validator, the build, the docs and the platform exports in this repository. Tabish is the only approver. Nothing merges to main without his approval recorded on the pull request.
+
+## Changes: RFC by pull request, one template
+
+Every change to core arrives as a pull request that is its RFC, using the one template at `.github/pull_request_template.md` (the same text is kept at `_core/docs/rfc-template.md`). The RFC states the problem, the change, its semver type, the platforms it touches, the deprecation path when anything is removed or renamed, the accessibility effect and the verification run. Discussion happens on the pull request. Tabish approves there, and only then does it merge. The owner may merge his own changes. A change that lands without his approval is reverted.
+
+Small fixes arrive the same way: an RFC with the Patch box ticked and the verification lines filled in. There is one template for every change, small or large.
+
+## Versioning: semver
+
+The version lives in `const version` in `_core/src/086-entry.js` and in `releases` in `_core/atlas.data.js`. Every release is MAJOR.MINOR.PATCH.
+
+| Type | When | Examples |
+|---|---|---|
+| MAJOR | A breaking change | A token, class, data attribute or contract field is removed or renamed; a required prop or a behaviour changes incompatibly; the browser floor is raised; a platform export drops a token |
+| MINOR | Backward compatible addition | A new token, component, contract, platform export, doc or optional data-* value; a new component token; a new platform in the matrix |
+| PATCH | Fix with no API change | A wrong value fixed, a wording or docs fix, a build or validator fix, a false-contrast or axe finding fixed |
+
+Adding an optional value to an existing data-* attribute and adding a new state that does not change existing behaviour are MINOR. Changing the meaning of an existing token is MAJOR even when its value looks the same.
+
+## Deprecation
+
+Nothing is removed in the release that first marks it deprecated.
+
+- The release that deprecates a token, class, attribute, contract field or export keeps it working, documents it as Deprecated and names the replacement in the docs and in the CHANGELOG.
+- A renamed token or class keeps the old name as an alias to the new one for the whole deprecation window.
+- The deprecation window is at least the next two MINOR releases and the next MAJOR release; removal happens only in a MAJOR release, whose CHANGELOG entry lists what was removed.
+- Until removal, a deprecated item still passes the build, the validator, the contrast checks and the axe gate.
+
+## Changelog
+
+CHANGELOG.md is generated by `node _core/build.mjs` from `releases` in `_core/atlas.data.js`: version, date and a plain summary. Every release has an entry in the same commit as the version bump. Hand edits to CHANGELOG.md are overwritten and fail the build check.
+
+## Accessibility: axe is part of the bar
+
+- axe-core is an allowed devDependency and the build runs it. `node _core/a11y.mjs` runs axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview and canvas) in Chromium with reduced motion, and fails on any serious or critical violation. CI runs the same gate, and `node _core/a11y.mjs` is listed in the RFC verification block.
+- A release ships with zero serious or critical axe violations. A finding is fixed or the change is not merged: it is not waived.
+- Contrast is measured by the build in light, dark, high-contrast light and high-contrast dark; text targets 4.5:1, large text and UI 3:1, high-contrast text 7:1. The same gate covers keyboard focus, target size and reduced motion.
+- An RFC that adds a component or state names its keyboard map and focus behaviour.
+
+## Telemetry: off
+
+Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers; a product that opts in brings its own endpoint and Atlas sends nothing. Adding, changing or removing telemetry needs an RFC approved by the owner, and the default for every new surface is off.
+
+## Platforms
+
+The platform matrix is decided by the owner and recorded in `_core/docs/platforms.md`. The current matrix: plain HTML web with no other JS framework; mobile native iOS SwiftUI and Android Jetpack Compose; Flutter; React Native; desktop native macOS and Windows; embedded and automotive; conversational and voice; email. Spatial is not required. Adding, removing or changing the place of a platform is an RFC.
+
+## Releases
+
+A release is: bump the version in `_core/src/086-entry.js`, add the release entry to `_core/atlas.data.js`, run `node _core/build.mjs` (writes the generated files and the changelog), pass every gate in `_core/docs/governance.md` and the RFC template: `build --check`, `node --check`, the contract validator fixtures, smoke harness, three-engine smoke, seven-width smoke, the canvas proof, `a11y.mjs`, `visual.mjs` and the kit. Then commit, push, and confirm the live site serves the version.
+
+## Changing this charter
+
+This charter changes only through an RFC pull request approved by the owner. After a change, `node _core/build.mjs` rewrites this document and the root pointer so they cannot drift.
+
+---
+
+# Atlas Design 1.50.0: Platforms
+
+The platform matrix and the generated token export each surface receives.
+
+[Overview](overview.md) · [Components](components.md) · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · Platforms · [Live browser](../../index.html)
+
+## Matrix and exports
+
+The platform matrix for Atlas Design 1.50.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+
+## The matrix
+
+| Platform | Status | Generated files | What it is |
+|---|---|---|---|
+| Web (plain HTML) | shipped | `_core/atlas.css`, `_core/atlas.js`, `_core/atlas.data.js`, `_core/contracts/`, `_core/validate.mjs` | The primary target: one stylesheet, one script, one data file. No other JS framework. |
+| iOS (SwiftUI, UIKit) | tokens exported | `_external/platforms/swift/AtlasTokens.swift` | Semantic colours light and dark, dynamic UIColor, scales and density. |
+| Android (Jetpack Compose) | tokens exported | `_external/platforms/kotlin/AtlasTokens.kt` | Semantic colours light and dark, dp and sp scales, density. |
+| Flutter | tokens exported | `_external/platforms/flutter/atlas_tokens.dart` | Const colour, scale and motion classes. |
+| React Native | tokens exported | `_external/platforms/react-native/atlas-tokens.ts` | Typed colour, scale and motion objects. |
+| Desktop native: macOS (SwiftUI, AppKit) | tokens exported | `_external/platforms/swift/AtlasTokens.swift` | Uses the Swift export. |
+| Desktop native: Windows (WinUI, WPF) | no dedicated export yet | `_external/platforms/atlas-tokens.resolved.json` | Consumes the resolved JSON until a XAML export is added. |
+| Embedded and automotive | palette and guidance | `_external/platforms/embedded/atlas-embedded-palette.json`, `_external/platforms/embedded/atlas-embedded-automotive.md` | Day, night and high-contrast palettes with measured contrast. |
+| Email | static CSS and value tables | `_external/platforms/email/atlas-email.css`, `_external/platforms/email/atlas-email-tokens.md` | Literal hex values, no custom properties. |
+| Conversational and voice | semantic prompt tokens | `_external/platforms/voice/atlas-voice-tokens.json` | Prompt rules, limits and status mapping for voice agents. |
+| Spatial | not required | none | Owner decision, 18 December 2026: spatial is not in the platform matrix. |
+| Any other surface | resolved JSON | `_external/platforms/atlas-tokens.resolved.json` | Every token resolved flat in light, dark and high contrast. |
+
+Spatial is not required: the owner ruled it out of the matrix on 18 December 2026, so no spatial export is generated and none is planned.
+
+## How each surface is served
+
+- **Web (plain HTML)** is the primary target and the only web target. A page loads `_core/atlas.css`, `_custom/custom.css` and `_core/atlas.js`; no other JS framework and no other CSS framework is used (no Tailwind, Bootstrap, React or Material web). Components, contracts, the validator and the canvas all belong to this surface.
+- **iOS native** is SwiftUI with UIKit interop: `_external/platforms/swift/AtlasTokens.swift` gives semantic colours light and dark as `Color` and dynamic `UIColor`, the radius, space, size, font size, leading, border width, tracking, opacity and z scales, density in comfortable, compact and spacious, and motion durations and easing.
+- **Android native** is Jetpack Compose: `_external/platforms/kotlin/AtlasTokens.kt` gives the same roles as `Color` (ARGB), `dp` and `sp` values, density and motion.
+- **Flutter** reads `_external/platforms/flutter/atlas_tokens.dart`: const colour, scale and motion classes for light and dark.
+- **React Native** reads `_external/platforms/react-native/atlas-tokens.ts`: typed colour, scale and motion objects, numbers in density-independent pixels.
+- **Desktop native** covers macOS and Windows. macOS uses the Swift export (SwiftUI and AppKit). Windows has no dedicated export yet and consumes `_external/platforms/atlas-tokens.resolved.json`, the flat resolved token set; a WinUI or WPF export is the next addition, through an RFC.
+- **Embedded and automotive** reads `_external/platforms/embedded/atlas-embedded-palette.json` (day, night, high-contrast day and high-contrast night palettes with measured contrast) and the guidance in `_external/platforms/embedded/atlas-embedded-automotive.md`.
+- **Email** reads `_external/platforms/email/atlas-email.css` (static values, no custom properties) and `_external/platforms/email/atlas-email-tokens.md` (every colour as a literal value in light and dark, plus the type and spacing scale in px).
+- **Conversational and voice** reads `_external/platforms/voice/atlas-voice-tokens.json`: semantic prompt tokens for role, tone, length, confirmation, errors, disclosure, interruption, repeat, handoff, spoken numbers and status phrases, with status colours mapped to the semantic tokens.
+- **Any other surface** (desktop toolkits, terminals, print) reads `_external/platforms/atlas-tokens.resolved.json`: every token resolved flat in light, dark, high-contrast light and high-contrast dark.
+
+## What the native and resolved exports carry
+
+| Token group | Count | Notes |
+|---|---|---|
+| Semantic colours | 145 | Every tier-2 colour, light and dark; high-contrast values in the resolved JSON |
+| Dimensions | 66 | Radius, space, border width, font size, leading, size and layout offsets, in px |
+| Density tokens | 29 | Each in comfortable, compact and spacious |
+| Tracking | 3 | em values |
+| Numbers | 7 | Opacity and z-index |
+| Font families and weights | 2 and 1 | The first concrete family of each stack |
+| Motion | 6 | Durations in ms, full and reduced; 3 easing curves as four numbers |
+| Shadows | 6 | Elevation layers in the resolved JSON, light and dark |
+
+Generated in this build: Swift (145 semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS and value table, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.
+
+All values are resolved from `_core/primitives.json` and `_core/semantics.json` (W3C Design Tokens format) by `node _core/build.mjs`; the contrast values come from `_core/contrast-high.json`. The build parses every generated file back and fails if a value is missing, duplicated or differs from the source. Never hand-edit a file under `_external/platforms/`.
+
+## Rules for every platform
+
+- Use semantic tokens only. A primitive is reference material; a component token or semantic role is what product code reads.
+- One value, one token. Do not hard-code a colour, space, radius or duration that a token already carries.
+- Theme and contrast: every export ships light and dark; the embedded palette and the resolved JSON also ship high-contrast values. Night or dark mode and a high-contrast mode are required in vehicles and must meet the measured contrast in the palette file.
+- Accessibility: WCAG 2.2 AA on every surface, text 4.5:1 and UI 3:1; high-contrast text 7:1. Touch and pointer targets are at least 48 dp on embedded and automotive surfaces and the CSS floor of 24 px on web.
+- Motion: use the duration tokens; the reduced-motion value of each duration is the one to use when the OS asks for reduced motion.
+- Telemetry: none. Exports send nothing.
+- Adding, removing or moving a platform is an RFC (MINOR when adding, MAJOR when removing) and updates `_core/platforms.mjs`, the manifest and this document together.
+
+## Regenerate and verify
+
+```sh
+node _core/build.mjs           # regenerates every export, then checks every value
+node _core/build.mjs --check   # fails if an export is stale or a value drifted
+```

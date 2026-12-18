@@ -1,0 +1,136 @@
+{
+ "$pattern": "atlas.platforms/1",
+ "version": "1.50.0",
+ "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
+ "sources": [
+  "_core/primitives.json",
+  "_core/semantics.json",
+  "_core/component-tokens.json",
+  "_core/contrast-high.json"
+ ],
+ "counts": {
+  "colors": 145,
+  "dimensions": 66,
+  "density": 29,
+  "tracking": 3,
+  "numbers": 7,
+  "fontFamilies": 2,
+  "durations": 6,
+  "easings": 3,
+  "shadows": 6
+ },
+ "platforms": [
+  {
+   "id": "web",
+   "name": "Web (plain HTML)",
+   "status": "shipped",
+   "files": [
+    "_core/atlas.css",
+    "_core/atlas.js",
+    "_core/atlas.data.js",
+    "_core/contracts/",
+    "_core/validate.mjs"
+   ],
+   "note": "The primary target: one stylesheet, one script, one data file. No other JS framework."
+  },
+  {
+   "id": "ios",
+   "name": "iOS (SwiftUI, UIKit)",
+   "status": "tokens exported",
+   "files": [
+    "_external/platforms/swift/AtlasTokens.swift"
+   ],
+   "note": "Semantic colours light and dark, dynamic UIColor, scales and density."
+  },
+  {
+   "id": "android",
+   "name": "Android (Jetpack Compose)",
+   "status": "tokens exported",
+   "files": [
+    "_external/platforms/kotlin/AtlasTokens.kt"
+   ],
+   "note": "Semantic colours light and dark, dp and sp scales, density."
+  },
+  {
+   "id": "flutter",
+   "name": "Flutter",
+   "status": "tokens exported",
+   "files": [
+    "_external/platforms/flutter/atlas_tokens.dart"
+   ],
+   "note": "Const colour, scale and motion classes."
+  },
+  {
+   "id": "react-native",
+   "name": "React Native",
+   "status": "tokens exported",
+   "files": [
+    "_external/platforms/react-native/atlas-tokens.ts"
+   ],
+   "note": "Typed colour, scale and motion objects."
+  },
+  {
+   "id": "macos",
+   "name": "Desktop native: macOS (SwiftUI, AppKit)",
+   "status": "tokens exported",
+   "files": [
+    "_external/platforms/swift/AtlasTokens.swift"
+   ],
+   "note": "Uses the Swift export."
+  },
+  {
+   "id": "windows",
+   "name": "Desktop native: Windows (WinUI, WPF)",
+   "status": "no dedicated export yet",
+   "files": [
+    "_external/platforms/atlas-tokens.resolved.json"
+   ],
+   "note": "Consumes the resolved JSON until a XAML export is added."
+  },
+  {
+   "id": "embedded",
+   "name": "Embedded and automotive",
+   "status": "palette and guidance",
+   "files": [
+    "_external/platforms/embedded/atlas-embedded-palette.json",
+    "_external/platforms/embedded/atlas-embedded-automotive.md"
+   ],
+   "note": "Day, night and high-contrast palettes with measured contrast."
+  },
+  {
+   "id": "email",
+   "name": "Email",
+   "status": "static CSS and value tables",
+   "files": [
+    "_external/platforms/email/atlas-email.css",
+    "_external/platforms/email/atlas-email-tokens.md"
+   ],
+   "note": "Literal hex values, no custom properties."
+  },
+  {
+   "id": "voice",
+   "name": "Conversational and voice",
+   "status": "semantic prompt tokens",
+   "files": [
+    "_external/platforms/voice/atlas-voice-tokens.json"
+   ],
+   "note": "Prompt rules, limits and status mapping for voice agents."
+  },
+  {
+   "id": "spatial",
+   "name": "Spatial",
+   "status": "not required",
+   "files": [],
+   "note": "Owner decision, 18 December 2026: spatial is not in the platform matrix."
+  },
+  {
+   "id": "resolved",
+   "name": "Any other surface",
+   "status": "resolved JSON",
+   "files": [
+    "_external/platforms/atlas-tokens.resolved.json"
+   ],
+   "note": "Every token resolved flat in light, dark and high contrast."
+  }
+ ]
+}

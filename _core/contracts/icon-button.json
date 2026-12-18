@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "1.49.0",
+  "atlas": "1.50.0",
   "status": "stable",
   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch.",
   "root": {

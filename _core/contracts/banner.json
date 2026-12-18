@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "banner",
   "version": "1.0.0",
-  "atlas": "1.49.0",
+  "atlas": "1.50.0",
   "status": "stable",
   "description": "Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark.",
   "root": {

@@ -2,7 +2,7 @@
 
 > A general, industry-agnostic design system: one stylesheet, one script and one data file. 156 primitive, 189 semantic and 382 component tokens, 122 specifications (116 components, 2 foundations, 4 templates), rules, examples and a page builder.
 
-Version 1.49.0, released 18 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
+Version 1.50.0, released 18 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
 
 Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.
 
@@ -11,6 +11,8 @@ Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt
 - [Components](https://atlas-designs-iota.vercel.app/_core/docs/components.md): every component and template with its markup, anatomy and notes.
 - [Tokens](https://atlas-designs-iota.vercel.app/_core/docs/tokens.md): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.
 - [Accessibility](https://atlas-designs-iota.vercel.app/_core/docs/accessibility.md): WCAG 2.2 AA patterns, measured contrast and keyboard.
+- [Governance](https://atlas-designs-iota.vercel.app/_core/docs/governance.md): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.
+- [Platforms](https://atlas-designs-iota.vercel.app/_core/docs/platforms.md): the platform matrix and the generated export for each surface.
 - [llms-full.txt](https://atlas-designs-iota.vercel.app/llms-full.txt): the docs above concatenated into one file.
 
 ## Files
@@ -22,6 +24,7 @@ Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt
 - [Component tokens](https://atlas-designs-iota.vercel.app/_core/component-tokens.json): tier-3 component tokens.
 - [High-contrast overrides](https://atlas-designs-iota.vercel.app/_core/contrast-high.json): data-contrast="high" values in light and dark.
 - [Agent interaction patterns](https://atlas-designs-iota.vercel.app/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.
+- [Platform exports](https://atlas-designs-iota.vercel.app/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, and the resolved JSON; the manifest names every file.
 - [Validator](https://atlas-designs-iota.vercel.app/_core/validate.mjs): zero-dependency contract validator CLI and export.
 - [Components kit](https://atlas-designs-iota.vercel.app/dist/atlas-design.zip): offline copy with every component rendered.
 - [Sitemap](https://atlas-designs-iota.vercel.app/sitemap.xml) and [robots.txt](https://atlas-designs-iota.vercel.app/robots.txt)
