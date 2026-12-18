@@ -1508,6 +1508,89 @@ const breakpointConsumers = new Set();
   }
 }
 
+// ------------------------------------------- 7a. CSS3 audit guards (1.66.0)
+// Enforces the contract recorded in _core/docs/css-audit.md: logical properties only, no !important beyond reset
+// (checked above), z-index only from layer tokens, no raw colour literals outside Tokens, reduced motion for every
+// animation, an outline replacement wherever an outline is removed, @supports guards for progressive CSS, print and
+// forced-colors coverage, every rule in a cascade layer, and no raw inline styles written by the script.
+{
+  const bs = cssBanners(css);
+  const ti = bs.findIndex((b) => b.title === 'Tokens');
+  const outsideTokens = (ti < 0 ? css : css.slice(0, bs[ti].end) + css.slice(ti + 1 < bs.length ? bs[ti + 1].at : css.length)).replace(/\/\*[\s\S]*?\*\//g, '');
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const declText = clean.replace(/@(?:media|container|supports)[^{]*\{/g, '{');
+  const phys = [...declText.matchAll(/(?:^|[;{])\s*((?:margin|padding|border)-(?:left|right|top|bottom)(?:-[\w]+)?|left|right|top|bottom|width|height|min-width|max-width|min-height|max-height)\s*:/g)].map((m) => m[1]);
+  if (phys.length) fail(`CSS3 audit: ${phys.length} physical layout propert(ies) found (${[...new Set(phys)].join(', ')}); use logical properties.`);
+  const dirAlign = declText.match(/text-align\s*:\s*(?:left|right)\b/g) || [];
+  const fl = declText.match(/(?:float|clear)\s*:\s*(?:left|right)\b/g) || [];
+  if (dirAlign.length || fl.length) fail(`CSS3 audit: ${dirAlign.length + fl.length} direction-physical declaration(s) (text-align/float/clear left or right); use start/end.`);
+  const zLit = [...clean.matchAll(/z-index\s*:\s*([^;}]+)/g)].filter((m) => !/--atlas-layer-/.test(m[1]) && !/^\s*auto\s*$/.test(m[1]));
+  if (zLit.length) fail(`CSS3 audit: ${zLit.length} z-index literal(s) not derived from --atlas-layer-* (${zLit.slice(0, 3).map((m) => m[0].trim()).join('; ')}).`);
+  const rawColor = [...outsideTokens.matchAll(/(?:#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\()/g)];
+  if (rawColor.length) fail(`CSS3 audit: ${rawColor.length} raw colour literal(s) outside Tokens (${[...new Set(rawColor.map((m) => m[0]))].slice(0, 5).join(', ')}); use semantic tokens.`);
+  warnings.push(`CSS3 audit: physical properties ${phys.length}, physical direction keywords ${dirAlign.length + fl.length}, z-index literals ${zLit.length}, raw colour literals outside Tokens ${rawColor.length}`);
+  const rules = [];
+  {
+    const ctx = []; let buf = ''; let i = 0;
+    while (i < clean.length) {
+      const ch = clean[i];
+      if (ch === '{') {
+        const head = buf.trim().replace(/\s+/g, ' '); buf = '';
+        if (head.startsWith('@')) ctx.push(head);
+        else {
+          let j = i + 1, depth = 1, decl = '';
+          while (j < clean.length && depth > 0) {
+            if (clean[j] === '{') depth += 1;
+            if (clean[j] === '}') depth -= 1;
+            if (depth > 0) decl += clean[j];
+            j += 1;
+          }
+          rules.push({ sel: head, decl, ctx: ctx.slice() });
+          i = j; continue;
+        }
+      } else if (ch === '}') {
+        if (ctx.length) ctx.pop(); buf = '';
+      } else buf += ch;
+      i += 1;
+    }
+  }
+  const styleRules = rules.filter((r) => r.decl.trim() && !r.ctx.some((c) => c.startsWith('@keyframes')));
+  const unlayered = styleRules.filter((r) => !r.ctx.some((c) => c.startsWith('@layer')));
+  if (unlayered.length) fail(`CSS3 audit: ${unlayered.length} style rule(s) outside @layer (${unlayered.slice(0, 3).map((r) => r.sel.slice(0, 50)).join(' | ')}); every rule belongs in an Atlas layer.`);
+  const keyframes = [...clean.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
+  const animUses = rules.filter((r) => /(?:^|;)\s*animation(?:-name)?\s*:/.test(r.decl));
+  const badAnim = [];
+  for (const r of animUses) {
+    const m = r.decl.match(/(?:^|;)\s*animation(?:-name)?\s*:\s*([^;]+)/);
+    if (!m) continue;
+    const val = m[1].trim();
+    if (val === 'none' || /^none\b/.test(val)) continue;
+    const name = keyframes.find((k) => new RegExp(`(?:^|\\s)${k}(?:$|[\\s,])`).test(val));
+    if (!name) { badAnim.push(`${r.sel.slice(0, 50)}: ${val.slice(0, 40)} (no @keyframes)`); continue; }
+    if (r.ctx.some((c) => c.includes('prefers-reduced-motion: no-preference'))) continue;
+    const reduced = rules.some((x) => x.sel === r.sel && /(?:^|;)\s*animation(?:-name)?\s*:\s*none/.test(x.decl) && x.ctx.some((c) => c.includes('prefers-reduced-motion: reduce')));
+    if (!reduced) badAnim.push(`${r.sel.slice(0, 50)} (${name}) has no prefers-reduced-motion: reduce reset`);
+  }
+  if (badAnim.length) fail(`CSS3 audit: ${badAnim.length} animation use(s) without reduced-motion coverage: ${badAnim.slice(0, 4).join('; ')}.`);
+  warnings.push(`CSS3 audit: ${styleRules.length} style rules all layered; ${animUses.length} animation uses across ${keyframes.length} keyframes all covered by prefers-reduced-motion`);
+  const noRing = [];
+  for (let k = 0; k < bs.length; k += 1) {
+    const text = css.slice(bs[k].end, k + 1 < bs.length ? bs[k + 1].at : css.length).replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/outline\s*:\s*(?:none|0)(?![.\d])/.test(text) && !/:(?:focus-visible|focus-within)\b/.test(text)) noRing.push(bs[k].title);
+  }
+  if (noRing.length) fail(`CSS3 audit: section(s) remove an outline without a focus indicator (${noRing.join(', ')}).`);
+  const guards = ['@supports (position-area: block-end)', '@supports (field-sizing: content)', '@supports (animation-timeline: view())', '@supports (appearance: base-select)', '@supports not selector(:popover-open)', '@supports (interpolate-size: allow-keywords)'];
+  const missingGuards = guards.filter((g) => !clean.includes(g));
+  if (missingGuards.length) fail(`CSS3 audit: progressive feature guard(s) missing: ${missingGuards.join(', ')}.`);
+  const required = ['@media (forced-colors: active)', '@media print', ':-webkit-autofill', 'prefers-reduced-transparency: reduce', 'prefers-contrast: more', '@media (prefers-reduced-motion: reduce)'];
+  const missingReq = required.filter((g) => !clean.includes(g));
+  if (missingReq.length) fail(`CSS3 audit: required CSS coverage missing: ${missingReq.join(', ')}.`);
+  if (/\.style\.cssText\b|setAttribute\(\s*['"]style['"]/.test(js)) fail('CSS3 audit: the script writes raw inline styles (style.cssText or a style attribute); use a class or a CSS custom property.');
+  warnings.push(`CSS3 audit: ${guards.length} progressive feature @supports guards present, print + forced-colors + autofill coverage present, outline removals paired, script inline-style writes 0`);
+  if (!exists('_core/docs/css-audit.md')) fail('_core/docs/css-audit.md: the CSS3 audit record is missing.');
+  else if (!read('_core/docs/css-audit.md').includes('Atlas Design ' + version)) fail(`_core/docs/css-audit.md: the header must name Atlas Design ${version}.`);
+}
+
 // ------------------------------------------- 7b. specs against the stylesheet and the script
 {
   const cssRaw = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -2268,7 +2351,9 @@ ${G.browsers.policy}
 |---|---|---|
 ${G.browsers.tiers.map((t) => `| ${t.tier} | ${cell(t.rule)} | ${cell(t.examples)} |`).join('\n')}
 
-${G.browsers.notes.map((x) => `- ${x}`).join('\n')}`;
+${G.browsers.notes.map((x) => `- ${x}`).join('\n')}
+
+The CSS3 audit of the stylesheet and script is recorded in the [CSS3 audit](css-audit.md): 12 findings (1 high, 4 medium, 5 low, 2 informational), 8 fixed in CSS or JS, 2 documented as accepted exceptions, 2 verified clean, with the cascade, token, layout, colour, typography, motion, forms, states, browser-support and performance counts behind them.`;
 
   S.overview = (L) => `### What Atlas is
 

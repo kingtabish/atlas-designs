@@ -20,7 +20,7 @@ function legacyCopy(text, host) {
   ta.setAttribute('readonly', '');
   ta.setAttribute('aria-hidden', 'true');
   ta.tabIndex = -1;
-  ta.style.cssText = 'position:fixed;inset-block-start:0;inset-inline-start:-9999px;opacity:0;pointer-events:none';
+  ta.className = 'atlas-copy-buffer';
   (host.closest('dialog[open], [popover]') || document.body).appendChild(ta);
   const prev = document.activeElement;
   const sel = document.getSelection();

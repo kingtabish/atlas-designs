@@ -1,0 +1,125 @@
+# Atlas Design 1.66.0 CSS3 audit
+
+Audit of `_core/atlas.css` and `_core/src/*.js` against modern CSS3, the Atlas architecture rules and WCAG 2.2 AA, performed on 18 December 2026 for release 1.66.0. Scope: the complete stylesheet (13,042 lines, 2,897 style rules, 8 cascade layers, 11 `@keyframes`, 124 component and foundation sections) and the 93 script modules that assemble `_core/atlas.js` (10,671 lines).
+
+## Method
+
+Every rule and declaration was parsed out of the stylesheet with its enclosing `@layer`, `@media`, `@supports`, `@container` and `@keyframes` context, then counted by hand and by script against each audit axis below. The same run checked the rendered stylesheet in the build and in Chromium, Firefox and WebKit through the existing gates: build and `--check`, `node --check`, validator good and bad fixtures, lifecycle proof, DTCG schema, smoke harness and three-engine smoke, seven-width smoke, canvas proof, headless proof, axe, visual baselines, kit, and a browser parse of the stylesheet to confirm every rule and declaration stayed valid.
+
+## Findings
+
+12 findings: 1 high, 4 medium, 5 low, 2 informational. 8 fixed in CSS or JS, 2 documented as accepted with their reason, 2 verified clean and now guarded by the build.
+
+| Id | Severity | Area | Evidence | Status |
+|---|---|---|---|---|
+| F1 | High | Correctness | 1.65.0 line 4492, `.atlas-field[data-label-position="floating"] > .atlas-field__label`: a stray comment close inside the declaration made the browser drop `transform` and `transition`, so floating labels lost their offset transition and the icon offset transform | Fixed: comment repaired; both declarations parse again |
+| F2 | Medium | Accessibility | No `@media (forced-colors: active)` anywhere; checked controls and selected rows relied on background colour and inset box-shadow, both dropped in Windows High Contrast | Fixed: forced-colors block in `atlas.overrides` uses system `Highlight`/`HighlightText`, adds a selected-row border, keeps chart series colours, and pins the focus ring to Highlight |
+| F3 | Medium | Print | No `@media print` rules; sticky chrome, overlays, toasts and motion printed as on screen | Fixed: print block hides overlays and floating chrome, rests sticky elements, drops animation and transition, pins light colour scheme and releases full-height covers |
+| F4 | Medium | Forms, colour | No `:-webkit-autofill` rule; browser autofill painted a light field over dark surfaces | Fixed: autofill text-fill, caret and inset surface come from tokens |
+| F5 | Medium | Cascade | 8 style rules sat outside every layer (the `::view-transition-*` rules and their reduced-motion reset) | Fixed: moved into `atlas.utilities`; 0 unlayered style rules remain |
+| F6 | Low | Stacking | `z-index: 1` literal on the floating field label, the only z-index in the stylesheet not derived from a layer token | Fixed: `calc(var(--atlas-layer-base) + 1)` |
+| F7 | Low | Script | `_core/src/074-copy-button.js` wrote a raw `style.cssText` inline string for the legacy copy textarea | Fixed: `.atlas-copy-buffer` class using tokens; script writes no raw inline style |
+| F8 | Low | Tokens, typography | `text-decoration-thickness: 1px` literal in 4 rules | Fixed: `var(--atlas-border-default)` (1px) |
+| F9 | Low | Tokens, layout | 65 public override-hook defaults carry a raw numeric literal (`var(--atlas-dialog-max-inline-size, 32rem)` and similar; 53 unique hooks) | Accepted: these are documented per-component override API defaults, not token definitions; token values stay in Tokens and no colour literal exists outside Tokens |
+| F10 | Low | Layout, container queries | Component-local thresholds are raw rem values: table column widths 8/12/16rem, data-grid minimum column 7rem, chart plot 30 and 40rem, container-query thresholds 20/24/30/36/40rem | Accepted: intrinsic component thresholds, not viewport breakpoints; seven-width and three-engine runs prove no narrow-viewport overflow; candidates for component tokens in a later release |
+| F11 | Info | Forms, states | `:invalid` is not used (0 occurrences); errors use `:user-invalid` (17) and `[aria-invalid]` (30); readonly uses `[readonly]` (20) | Verified clean |
+| F12 | Info | Duplication, script | 0 unused classes (813 defined, all referenced), 0 unused keyframes, 0 duplicate rule blocks in the same condition; 22 `innerHTML` writes are static icon strings with no interpolation; no `eval`, `new Function` or `Math.random`; 52 state writes use `style.setProperty` on custom properties only | Verified clean |
+
+## Cascade layers
+
+| Check | Count | Result |
+|---|---|---|
+| Declared layer order | 8: reset, tokens, base, layout, components, patterns, utilities, overrides | Ordered before any rule |
+| Layer declaration blocks | tokens 1, reset 1, base 3, layout 1, components 115, patterns 1, utilities 3, overrides 1 | All rules layered |
+| Style rules outside any layer | 0 | Pass |
+| `!important` | 1, `[hidden]:not([hidden="until-found"])` in Reset | Pass, build fails on any more |
+| `@layer` escape hatch | `atlas.overrides` is last, so app CSS and the new print/forced-colors block win without `!important` | Pass |
+| Top-level at-rules | `@property` 3, `@keyframes` 11, `@view-transition` 1 | Registered properties and keyframes stay top level by specification |
+| Highest specificity carrier | `:where()` wraps base element selectors (65 selectors) and `:is()`/`:has()` carry state (136 / 108) | Specificity held low; no ID selectors |
+
+## Tokens
+
+| Check | Count | Result |
+|---|---|---|
+| Direct primitive references outside Tokens | 0 (allowlist empty) | Pass, enforced |
+| Raw colour literals outside Tokens | 0 hex, 0 `rgb()`/`hsl()`/`oklch()` etc. | Pass, enforced |
+| `color-mix()` | 52, all `in oklab` | Interpolates in a perceptual space |
+| Raw length literals outside Tokens | 185 tokens: 38 zeros, 78 px/rem fixed, 30 em, 2 ch, 402 percent, 24 viewport-height pairs, 15 viewport-width guards | Documented in F9 and F10; no colour or border/radius/type/shadow literal |
+| `var()` direct literal fallbacks | 141: 74 internal (`--_*` state values), 67 public override hooks | Documented in F9 |
+| Semantic colour/tokens consumed by CSS | 379 semantic and 441 component tokens; 600 internal token consumers, 0 orphaned | Pass, token consumer graph enforced |
+| Fluid clamp tokens | 1 (`font.size.fluid-32-40`), emitted as its clamp expression, 8 `clamp()` uses in CSS | Pass, build compares expression to CSS |
+
+## Layout
+
+| Check | Count | Result |
+|---|---|---|
+| Physical layout properties (`left`, `right`, `width`, `height`, `margin-left`, `padding-right`, `border-top`, ...) | 0 | Pass, enforced |
+| Direction-physical keywords (`text-align/float/clear: left|right`) | 0 (`float: none` reset only) | Pass |
+| Logical property uses | margin-inline 63, margin-block 111, padding-inline 160, padding-block 119, inset-inline 101, inset-block 94, border-inline 76, border-block 98 | Pass |
+| Viewport `@media` width queries | 30 queries, 31 width conditions, all bound to `breakpoint.*` primitives | Pass, build substitutes and fails stray literals |
+| Container queries | 7 `@container` rules, 7 `container-type` declarations (6 inline-size, 1 size) and 5 named containers | Component-level responsiveness where the container is the right axis |
+| Grid usage | auto-fit grid, 1-12 column presets, dense flow, span/row-span, responsive span collapse | Pass |
+| Fixed widths that could break narrow viewports | None found; max-inline and scroll wrappers guard wide tables, grids and charts; seven-width run clean | Pass |
+| Overflow | `overflow: auto/hidden/clip` applied on scroll wrappers, chips and visually hidden utilities only | Pass |
+
+## Colour and contrast
+
+| Check | Count | Result |
+|---|---|---|
+| `color-scheme` | 7 declarations: light on `:root`, dark for `data-theme="dark"`, `light dark` for `auto` and print pins light | Pass |
+| Focus visible | 94 `:focus-visible` selectors, 4 `:focus-within`; global `:where(:focus-visible)` ring from border/focus tokens with offset token | Pass |
+| Outline removal pairing | Every `outline: none/0` in a component section sits beside a `:focus-visible`, `:focus-within` or `:has(:focus-visible)` replacement (wrapper rings for number-field, combobox, date-picker, affix, command palette) | Pass, enforced |
+| Forced colors / high contrast | New `@media (forced-colors: active)` block; `data-contrast="high"` tokens and `prefers-contrast: more` token switch; high-contrast coverage matrix 296 pairs, 2,368 checks | Pass |
+| Print | New `@media print` block | Pass |
+| Selection, visited, caret, marker | `::selection` 1, `:visited` 2, `caret-color` 3, `::marker` 1, `accent-color` 3, `scrollbar-color` 1 | Pass |
+| Autofill | `:-webkit-autofill` rules in overrides using text, caret and surface tokens | Pass |
+| Reduced transparency | 1 rule turns the blurred dialog backdrop off | Pass |
+
+## Typography
+
+| Check | Count | Result |
+|---|---|---|
+| Fluid sizing | 1 clamp token and 8 `clamp()` uses, including calendar day sizing | Pass |
+| Font fallback stacks | Display and sans: `'ABeeZee'`/`'Inter'` followed by ui-sans-serif, system-ui, `-apple-system`, Segoe UI, Tahoma, Helvetica Neue, Arial, sans-serif; mono: ui-monospace, SF Mono, Menlo, Consolas, Liberation Mono, monospace | Pass |
+| Language coverage | self-hosted ABeeZee latin and latin-ext (4 faces), Inter variable latin 400-700 normal and italic (2 faces), `unicode-range` set; `:lang(ja/zh/ko)` line-breaking and emphasis rules; `dir`/logical properties throughout | Pass |
+| Line length | `.atlas-prose` capped at `--atlas-container-prose` (40rem); `.atlas-center` the same measure | Pass |
+| Decoration thickness | 12 uses now token-driven (`--atlas-border-default`); underline offsets stay relative `em` | Pass |
+
+## Motion
+
+| Check | Count | Result |
+|---|---|---|
+| Reduced-motion coverage | 22 `prefers-reduced-motion: reduce` blocks, 25 `no-preference` blocks; motion duration tokens drop to reduced duration under Reduce | Pass |
+| Animations | 11 keyframes, 29 animation declarations: motion utilities live under `no-preference`; spinners, error enter, progress and skeleton each have an explicit `animation: none` in a reduce block | Pass, enforced |
+| Transitions | 95 transition declarations, all durations and easings from motion tokens; action transitions reset to `none` under reduce where not already duration-zero | Pass |
+| `will-change` | 0 | Avoided; no permanent compositor layers |
+| Registered properties / view transitions / starting style | 3 `@property`, 1 `@view-transition`, 16 `@starting-style` uses; view-transition rules now inside `atlas.utilities` with a reduce reset | Pass |
+
+## Forms and states
+
+| Check | Count | Result |
+|---|---|---|
+| Appearance reset | 47 `appearance` declarations, 33 `none` plus native opt-ins | Pass |
+| Validation and states | `:user-invalid` 17, `[aria-invalid]` 30, `:placeholder-shown` 3, `::placeholder` 18, `:disabled` 116, `[aria-disabled]` 46, `[aria-busy]` 30, `[readonly]` 20, `[data-state]` 58, `:checked` 28, `:indeterminate` 6 | Pass |
+| Placeholder / file button / backdrop | `::placeholder` 18, `::file-selector-button` 4, `::backdrop` 31, `:modal` 10, `:popover-open` 25 | Pass |
+| Hover / active / focus-within | `:hover` 157, `:active` 30, `:focus-within` 4 | Pass |
+| Stacking | 28 `z-index` declarations, all from `--atlas-layer-*`; 0 literals | Pass, enforced |
+
+## Browser support and performance
+
+| Check | Count | Result |
+|---|---|---|
+| Floors | Chrome/Edge 125, Firefox 125, Safari 17 | `:has()`, container queries and `color-mix()` are baseline within the floor |
+| Progressive features | 14 `@supports` blocks covering 6 guards: `position-area`, `field-sizing`, `animation-timeline`, `appearance: base-select`, `interpolate-size`, and `not selector(:popover-open)` fallbacks (6 blocks) | Pass, enforced |
+| `@starting-style`, view transitions, `@property` | Ignored safely where unsupported: final state renders, navigation proceeds, values jump instead of interpolate | Pass |
+| Dead or duplicate rules | 0 unused classes of 813, 0 unused keyframes of 11, 0 identical duplicate rule blocks in the same condition; the repeated `.atlas-navbar__link` selector sits in two distinct media conditions (mobile and coarse pointer) | Pass |
+| Selector cost | 3,820 selectors, longest 129 characters, deepest selector chain 9 (`:has` toast icon rule), 24 universal selectors mostly Reset and `:where()` | Acceptable; no ID or deeply nested descendant chains |
+| Script | 10,671 lines, 93 modules; 22 static `innerHTML` icon strings, 52 `style.setProperty` custom-property writes, 0 `style.cssText` or style attributes, 0 `eval`, 0 `Function`, 0 `Math.random`; `Date.now` only for long-press guard, telemetry timestamps and headless timers | Pass, enforced |
+
+## New build guards (1.66.0)
+
+The build now fails on: any physical layout property or direction keyword; any `z-index` not derived from a layer token; any raw colour literal outside Tokens; any style rule outside a cascade layer; any animation without reduced-motion coverage; any outline removal in a section with no focus indicator; a missing `@supports` guard for the six progressive features; missing print, forced-colors, autofill, reduced-transparency or high-contrast coverage; any raw inline style written by the script; a missing `css-audit.md` or one that does not name the current version.
+
+## Proof
+
+Recorded with the 1.66.0 release: build and `--check` clean, `node --check` clean, validator good 0 errors and bad 10 errors exit 1, lifecycle proof, DTCG schema validation good/export/bad, smoke harness, three-engine smoke with and without widths, canvas proof, headless proof, axe across every route, visual baselines compare after update, kit build and live readback.

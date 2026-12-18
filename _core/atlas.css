@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.65.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.66.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -136,6 +136,7 @@
    122. Component: copy-value (Data display and layout)
    123. Component: output (Forms)
    124. Utilities
+   125. Overrides: print, forced colors and autofill
    ========================================================================== */
 
 /* ==========================================================================
@@ -2808,7 +2809,7 @@
   :where(a) {
     color: var(--atlas-color-text-link);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--atlas-border-default);
     text-underline-offset: 0.2em;
     text-decoration-skip-ink: auto;
     transition: color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard);
@@ -2909,7 +2910,7 @@
   :where(dfn) { color: var(--atlas-color-text-primary); }
   :where(abbr[title]) {
     text-decoration: underline dotted;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--atlas-border-default);
     text-underline-offset: 0.2em;
     cursor: help;
   }
@@ -2920,7 +2921,7 @@
   }
   :where(ins) {
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--atlas-border-default);
     text-underline-offset: 0.2em;
     background: var(--atlas-color-status-success-bg);
     color: var(--atlas-color-status-success-text);
@@ -2932,7 +2933,7 @@
   /* <u> marks text with an unarticulated annotation, usually a spelling error: a wavy line, never a link look-alike. */
   :where(u) {
     text-decoration: underline wavy var(--atlas-color-border-danger);
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--atlas-border-default);
     text-underline-offset: 0.2em;
   }
   :where(q) { quotes: auto; }
@@ -3424,18 +3425,20 @@
   navigation: auto;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--atlas-motion-duration-base);
-  animation-timing-function: var(--atlas-motion-easing-standard);
-}
+@layer atlas.utilities {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--atlas-motion-duration-base);
+    animation-timing-function: var(--atlas-motion-easing-standard);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-image-pair(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: var(--atlas-motion-duration-instant);
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-image-pair(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: var(--atlas-motion-duration-instant);
+    }
   }
 }
 
@@ -4489,7 +4492,7 @@
   }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has([data-size="sm"]) { --_fh: var(--atlas-size-control-sm); }
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has([data-size="lg"]) { --_fh: var(--atlas-size-control-lg); }
-  :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field) > .atlas-field__label { position: absolute; z-index: 1; inset-inline-start: calc(var(--atlas-density-control-padding-x) - var(--atlas-space-inline-tight) + var(--atlas-border-default)); inset-block-start: calc((var(--_fh) - var(--_lh)) / 2); box-sizing: border-box; max-inline-size: calc(100% - 2 * var(--atlas-density-control-padding-x)); block-size: var(--_lh); padding-inline: var(--atlas-density-space-px4); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--atlas-component-field-hint-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--_lh); pointer-events: none; transform-origin: 0 50%; the floated label drops it and sits on the border. */
+  :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field) > .atlas-field__label { position: absolute; z-index: calc(var(--atlas-layer-base) + 1); inset-inline-start: calc(var(--atlas-density-control-padding-x) - var(--atlas-space-inline-tight) + var(--atlas-border-default)); inset-block-start: calc((var(--_fh) - var(--_lh)) / 2); box-sizing: border-box; max-inline-size: calc(100% - 2 * var(--atlas-density-control-padding-x)); block-size: var(--_lh); padding-inline: var(--atlas-density-space-px4); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--atlas-component-field-hint-text); font-size: var(--atlas-typography-heading-h6-size); line-height: var(--_lh); pointer-events: none; transform-origin: 0 50%; /* --_lx offsets the label past a leading icon; the floated label drops it and sits on the border. */
     transform: translateX(calc(var(--_lx, calc(var(--atlas-density-space-px4) * 0)) * var(--_dir, 1))); transition: transform var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard), color var(--atlas-motion-duration-fast) var(--atlas-motion-easing-standard); }
 
   :is(.atlas-field[data-label-position="floating"], [data-label-position="floating"] .atlas-field):has(.atlas-search-field__icon) > .atlas-field__label { --_lx: calc(var(--atlas-size-icon-sm) + var(--atlas-density-space-px8)); }
@@ -11400,6 +11403,14 @@
   .atlas-copy-button__label { display: inline-grid; justify-items: center; pointer-events: none; }
   .atlas-copy-button__label > span { grid-area: 1 / 1; }
   .atlas-copy-button__label > [data-hidden] { visibility: hidden; }
+  /* Off-screen buffer the script selects for the legacy copy fallback: never painted, still selectable. */
+  .atlas-copy-buffer {
+    position: fixed;
+    inset-block-start: var(--atlas-density-space-0);
+    inset-inline-start: calc(var(--atlas-container-2xl) * -4);
+    opacity: 0;
+    pointer-events: none;
+  }
 
   /* Confirmation colours: a success (or danger) tint that holds 4.5:1 text contrast on every variant. */
   :is(.atlas-button, .atlas-icon-button).atlas-copy-button[data-state="copied"] {
@@ -12978,3 +12989,53 @@
 
 }
 
+/* ==========================================================================
+   125. Overrides: print, forced colors and autofill
+   ========================================================================== */
+
+/* Window forced-colors (High Contrast), print and browser autofill. Layer atlas.overrides is last, so these rules
+   win over components without !important. They use system colours or tokens only. */
+@layer atlas.overrides {
+  /* Autofill otherwise paints its own light background over dark surfaces and loses contrast. */
+  :where(input, textarea):-webkit-autofill,
+  :where(input, textarea):-webkit-autofill:hover,
+  :where(input, textarea):-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--atlas-color-text-primary);
+    caret-color: var(--atlas-color-caret);
+    box-shadow: inset 0 0 0 1000px var(--atlas-color-bg-surface);
+  }
+  @media (forced-colors: active) {
+    :where(:focus-visible) { outline-color: Highlight; }
+    .atlas-checkbox__input:checked,
+    .atlas-checkbox__input:indeterminate,
+    .atlas-radio-group__input:checked,
+    .atlas-switch__input:checked {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+    /* Selected table rows rely on an inset box-shadow in colour mode, which forced colors drops: a real border replaces it. */
+    .atlas-table tbody tr[aria-selected="true"] > :first-child,
+    atlas-data-grid tbody tr[aria-selected="true"] > :first-child {
+      border-inline-start: var(--atlas-border-heavy) solid Highlight;
+    }
+    /* Chart series keep their colours in forced colors; shapes, dashes and labels already carry identity. */
+    .atlas-chart-frame svg,
+    .atlas-sparkline svg { forced-color-adjust: none; }
+  }
+
+  @media print {
+    :root { color-scheme: light; }
+    *, *::before, *::after { animation: none; transition: none; }
+    .atlas-skip-link,
+    .atlas-toast-region,
+    .atlas-fab,
+    .atlas-tour,
+    .atlas-coachmark,
+    .atlas-command-palette { display: none; }
+    .atlas-cover { min-block-size: auto; }
+    .atlas-navbar[data-sticky],
+    .atlas-sidenav { position: static; }
+  }
+}
