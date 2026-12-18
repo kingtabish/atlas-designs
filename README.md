@@ -24,6 +24,7 @@ A general, industry-agnostic design system: one stylesheet (`_core/atlas.css`), 
 
 - `_core/a11y.mjs`: axe-core WCAG 2.0/2.1/2.2 A and AA rules across every route (specs, overview, canvas) in Chromium; fails on any serious or critical violation.
 - `_core/visual.mjs`: Playwright screenshot comparison for key routes against `visual-baselines/` (outside the kit); fails when blocks differ beyond the threshold; `--update` refreshes the baselines.
+- `_core/crawl.mjs`: live-site crawl of the deployed site (default `atlas-designs-iota.vercel.app`, `--url` for another deployment) across every route in its `sitemap.xml`, the canvas included, at desktop 1280 and mobile 390 (Chromium by default; `--browser firefox|webkit`; `--route` for one route). Exits nonzero on any console error, page error, failed request or 4xx/5xx response, a broken internal link or asset URL, an internal hash link to an unknown route, invalid JSON-LD, a route without exactly one h1 or a unique meta title, or a version that does not match the released version read back from `llms.txt`, the index `atlas-version` meta, the SoftwareApplication JSON-LD and `_core/atlas.js`. Preview-only demo URLs inside component examples are skipped.
 - `_core/smoke.mjs` also checks telemetry: nothing is queued or sent before `Atlas.telemetry.enable()`, and after enabling it sends one batch to the configured endpoint and stops on `disable()`.
 
 ## Build and proof
@@ -41,6 +42,7 @@ node _core/a11y.mjs                       # axe-core across every route
 node _core/visual.mjs                     # compare key routes with visual-baselines/ (--update rewrites them)
 node _core/canvas-proof.mjs               # prompt composer, Enter compose, prepared pages from _canvas, token sourcing, export validation; chromium, firefox and webkit
 node _core/headless-proof.mjs             # headless controllers: keyboard, ARIA, state, events; chromium, firefox and webkit
+node _core/crawl.mjs                      # live crawl of the deployed site: every route, canvas, desktop and mobile; exits nonzero on any issue
 ```
 
 The build also generates the platform token exports, the 464 native component contracts (116 components across Swift, Kotlin, Flutter and React Native) and 24 starter primitives under `_external/platforms/` and parses each one back against the sources. It generates all 116 component contracts from `_core/atlas.data.js`, runs the drift check against the specs, validates every spec example and template against the contracts, proves the validator with positive and negative fixtures, checks all 382 component tokens across 116 components resolve, are wired into their own component CSS and keep one token per value, checks contrast in light, dark and high-contrast light/dark, and fails on invented classes, attributes, variants, stale files or token drift.
@@ -60,4 +62,4 @@ The Canvas (`#canvas`) is a prompt-first page builder. A deterministic offline c
 
 ## CI
 
-`.github/workflows/ci.yml` runs `build --check`, `node --check`, validator positive and negative fixtures, smoke harness, smoke in Chromium, Firefox and WebKit, seven-width smoke, the axe-core accessibility gate, the visual snapshot comparison and the three-engine canvas proof.
+`.github/workflows/ci.yml` runs `build --check`, `node --check`, validator positive and negative fixtures, smoke harness, smoke in Chromium, Firefox and WebKit, seven-width smoke, the axe-core accessibility gate, the visual snapshot comparison and the three-engine canvas proof. The live-site crawl (`_core/crawl.mjs`) runs on demand after a deploy rather than in CI, because CI runs on the push before Vercel publishes the build.

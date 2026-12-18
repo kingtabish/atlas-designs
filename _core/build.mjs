@@ -1295,6 +1295,13 @@ PLAT.manifest = NATIVE.manifest;
   warnings.push('headless primitives checked: ' + hlNames.length + ' controllers, no styling, proof script and CI wired');
 }
 
+// ------------------------------------------- 7d. live-site crawl
+{
+  if (!exists('_core/crawl.mjs')) fail('_core/crawl.mjs is missing.');
+  if (!/crawl\.mjs/.test(read('README.md'))) fail('README.md does not list _core/crawl.mjs.');
+  warnings.push('live-site crawl checked: _core/crawl.mjs present and named in README.md');
+}
+
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
 function rgbOf(s) {
   s = String(s).trim();
