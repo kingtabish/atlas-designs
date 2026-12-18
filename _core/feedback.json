@@ -1,0 +1,134 @@
+{
+ "$pattern": "atlas.feedback/1",
+ "$description": "Atlas Design feedback cue tokens: haptic patterns and opt-in audio cues, in W3C Design Tokens (DTCG) format. Source of truth: edit here, then run node _core/build.mjs, which checks every pattern and documents it in _core/docs/tokens.md and the pack. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API.",
+ "haptic": {
+  "$description": "Haptic cue patterns (atlas.feedback/1). Each token carries the duration in milliseconds and the intensity from 0 to 1 in $extensions.atlas, so a native or web haptics layer can map it to its own engine. Respect the device's reduce-motion and haptics-off settings.",
+  "light": {
+   "$type": "string",
+   "$value": "10ms pulse, intensity 0.3",
+   "$description": "A short, soft tap: selection changes, toggles and stepper ticks.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-light",
+     "durationMs": 10,
+     "intensity": 0.3
+    }
+   }
+  },
+  "medium": {
+   "$type": "string",
+   "$value": "20ms pulse, intensity 0.6",
+   "$description": "A standard tap: a primary button press or a step change.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-medium",
+     "durationMs": 20,
+     "intensity": 0.6
+    }
+   }
+  },
+  "heavy": {
+   "$type": "string",
+   "$value": "35ms pulse, intensity 1",
+   "$description": "A firm thump: a destructive or irreversible action that has completed.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-heavy",
+     "durationMs": 35,
+     "intensity": 1
+    }
+   }
+  },
+  "success": {
+   "$type": "string",
+   "$value": "25ms pulse, intensity 0.5",
+   "$description": "A confirmation pulse after a save or submission succeeds.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-success",
+     "durationMs": 25,
+     "intensity": 0.5
+    }
+   }
+  },
+  "warning": {
+   "$type": "string",
+   "$value": "30ms pulse, intensity 0.75",
+   "$description": "An attention pulse: a caution, a limit near, or something that needs review.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-warning",
+     "durationMs": 30,
+     "intensity": 0.75
+    }
+   }
+  },
+  "error": {
+   "$type": "string",
+   "$value": "45ms pulse, intensity 1",
+   "$description": "A strong pulse when an action fails or is rejected.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-haptic-error",
+     "durationMs": 45,
+     "intensity": 1
+    }
+   }
+  }
+ },
+ "audio": {
+  "$description": "Optional audio cues (atlas.feedback/1). Every cue is opt-in: $extensions.atlas.optIn is true, audio stays off until the product turns it on, and it respects the device's mute and sound settings. Each token carries the duration in milliseconds and the tone descriptor in $extensions.atlas.",
+  "success": {
+   "$type": "string",
+   "$value": "180ms, two rising notes (C5 to E5)",
+   "$description": "Sound for a completed action: saved, sent or paid.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-success",
+     "durationMs": 180,
+     "tone": "two rising notes, C5 to E5",
+     "optIn": true
+    }
+   }
+  },
+  "error": {
+   "$type": "string",
+   "$value": "240ms, two descending notes (A4 to F4)",
+   "$description": "Sound for a failed or rejected action.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-error",
+     "durationMs": 240,
+     "tone": "two descending notes, A4 to F4",
+     "optIn": true
+    }
+   }
+  },
+  "warning": {
+   "$type": "string",
+   "$value": "200ms, one mid tone (C5) repeated once",
+   "$description": "Sound for a caution or something that needs attention before continuing.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-warning",
+     "durationMs": 200,
+     "tone": "one mid tone, C5, repeated once",
+     "optIn": true
+    }
+   }
+  },
+  "notification": {
+   "$type": "string",
+   "$value": "150ms, one soft tone (D5)",
+   "$description": "Sound for a new message or status notice that is not an error.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-audio-notification",
+     "durationMs": 150,
+     "tone": "one soft tone, D5",
+     "optIn": true
+    }
+   }
+  }
+ }
+}

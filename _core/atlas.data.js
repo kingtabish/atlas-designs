@@ -4908,6 +4908,126 @@ window.ATLAS_DATA = {
      ""
     ]
    }
+  },
+  {
+   "v": "--atlas-haptic-light",
+   "l": "semantic",
+   "t": "string",
+   "d": "A short, soft tap: selection changes, toggles and stepper ticks.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-haptic-medium",
+   "l": "semantic",
+   "t": "string",
+   "d": "A standard tap: a primary button press or a step change.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-haptic-heavy",
+   "l": "semantic",
+   "t": "string",
+   "d": "A firm thump: a destructive or irreversible action that has completed.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-haptic-success",
+   "l": "semantic",
+   "t": "string",
+   "d": "A confirmation pulse after a save or submission succeeds.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-haptic-warning",
+   "l": "semantic",
+   "t": "string",
+   "d": "An attention pulse: a caution, a limit near, or something that needs review.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-haptic-error",
+   "l": "semantic",
+   "t": "string",
+   "d": "A strong pulse when an action fails or is rejected.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-audio-success",
+   "l": "semantic",
+   "t": "string",
+   "d": "Sound for a completed action: saved, sent or paid.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-audio-error",
+   "l": "semantic",
+   "t": "string",
+   "d": "Sound for a failed or rejected action.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-audio-warning",
+   "l": "semantic",
+   "t": "string",
+   "d": "Sound for a caution or something that needs attention before continuing.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-audio-notification",
+   "l": "semantic",
+   "t": "string",
+   "d": "Sound for a new message or status notice that is not an error.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
   }
  ],
  "scaleDesc": {
@@ -4933,10 +5053,6 @@ window.ATLAS_DATA = {
   [
    "data",
    "Data display and layout"
-  ],
-  [
-   "templates",
-   "Templates"
   ]
  ],
  "guides": {
@@ -5348,7 +5464,7 @@ window.ATLAS_DATA = {
     {
      "id": "overview",
      "title": "Overview",
-     "lead": "A general, industry-agnostic design system: tokens, components, templates and rules for pages that people and AI agents can read."
+     "lead": "A general, industry-agnostic design system: tokens, components and rules for pages that people and AI agents can read."
     },
     {
      "id": "canvas",
@@ -5475,6 +5591,11 @@ window.ATLAS_DATA = {
        "html": "<p class=\"atlas-type-body\">Reduced motion on this device: <span class=\"atlas-badge\" data-fx-rm>checking</span>. The animation classes stay still when it is on; the content stays visible either way.</p>\n<script>\n(() => {\n  const el = document.querySelector(\"[data-fx-rm]\"); if (!el) return;\n  const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  const show = () => {\n    if (!el.isConnected) { mq.removeEventListener(\"change\", show); return; }\n    el.textContent = mq.matches ? \"on\" : \"off\";\n  };\n  show();\n  mq.addEventListener(\"change\", show);\n})();\n</script>"
       }
      ]
+    },
+    {
+     "id": "feedback",
+     "title": "Haptics and audio",
+     "lead": "Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a product fires a pattern through the platform haptics or sound API, audio stays off until the product enables it, and both respect the device settings."
     },
     {
      "id": "layout",
@@ -5610,6 +5731,11 @@ window.ATLAS_DATA = {
     "name": "extended",
     "use": "Atlas.extended",
     "text": "Enhancers for the newer components (command palette, tour, split pane and others): `init`, `define`, `commandPalette` and `kbd`."
+   },
+   {
+    "name": "telemetry",
+    "use": "Atlas.telemetry",
+    "text": "Opt-in adoption telemetry, off by default. `enable(endpoint, { intervalMs })` turns it on for one http(s) endpoint (returns false for anything else), `disable()` turns it off and clears the queue, `track(event, props)` queues one of the six documented events (`component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use`, `flow.ship`) with flat scalar props, `flush()` sends the queue, `enabled()` and `pending()` report state, `sent()` gives the count handed to the endpoint, and `events` lists the allowed names. While off nothing is queued, sent or timed."
    }
   ],
   "folder": [
@@ -5694,6 +5820,11 @@ window.ATLAS_DATA = {
     "app": false
    },
    {
+    "path": "_core/feedback.json",
+    "what": "Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone.",
+    "app": false
+   },
+   {
     "path": "_core/validate.mjs",
     "what": "Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI.",
     "app": false
@@ -5732,7 +5863,7 @@ window.ATLAS_DATA = {
        "specs": [
         "skip-link"
        ],
-       "note": "One main per page, the target of the skip link; every template wraps its content in it."
+       "note": "One main per page, the target of the skip link; every page wraps its content in it."
       },
       {
        "elements": "article",
@@ -6386,13 +6517,6 @@ window.ATLAS_DATA = {
     "count": "component",
     "what": "Native HTML with `atlas-*` classes, `data-*` attributes for variants and sizes, ARIA or native attributes for state, and a script only where interaction needs one.",
     "rule": "Built from semantic tokens only."
-   },
-   {
-    "name": "Templates",
-    "source": "_core/atlas.data.js",
-    "count": "template",
-    "what": "Screens: components arranged with the layout primitives and semantic tokens, with real content, each declaring the specs it is composed of in `uses`.",
-    "rule": "Composed of components and tokens only, and every name in `uses` must be a real spec."
    },
    {
     "name": "Pages",
@@ -26507,7 +26631,7 @@ window.ATLAS_DATA = {
    "examples": [
     {
      "title": "Plain list",
-     "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Design tokens</span><span class=\"atlas-list__meta\">Updated today</span></span><span class=\"atlas-list__end\"><bdi>12</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Components</span><span class=\"atlas-list__meta\">Updated yesterday</span></span><span class=\"atlas-list__end\"><bdi>72</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Page templates</span><span class=\"atlas-list__meta\">Updated <time datetime=\"2026-12-03\">03/Dec/2026</time></span></span><span class=\"atlas-list__end\"><bdi>7</bdi></span></li>\n  </ul>"
+     "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Design tokens</span><span class=\"atlas-list__meta\">Updated today</span></span><span class=\"atlas-list__end\"><bdi>12</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Components</span><span class=\"atlas-list__meta\">Updated yesterday</span></span><span class=\"atlas-list__end\"><bdi>72</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Page layouts</span><span class=\"atlas-list__meta\">Updated <time datetime=\"2026-12-03\">03/Dec/2026</time></span></span><span class=\"atlas-list__end\"><bdi>7</bdi></span></li>\n  </ul>"
     },
     {
      "title": "Divided list",
@@ -29777,213 +29901,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "name": "template-error",
-   "status": "stable",
-   "since": "1.14.0",
-   "type": "template",
-   "group": "templates",
-   "cssSection": null,
-   "jsEnhancer": null,
-   "js": "none",
-   "native": "main + section + h1 + a",
-   "description": "The page a customer lands on when a screen is not available: 403, 404, 500 and scheduled maintenance, each cut to four lines and the actions. An overline names the state, one state line says what happened, one line says what to do, one support reference gives the number and the reference, and then the actions. No paragraph, no technical string, no blame.",
-   "uses": [
-    "card",
-    "button",
-    "link",
-    "layout"
-   ],
-   "anatomy": [
-    {
-     "part": "page",
-     "selector": ".atlas-center",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "states",
-     "selector": ".atlas-grid",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "state",
-     "selector": ".atlas-card",
-     "required": true,
-     "el": "section"
-    },
-    {
-     "part": "state kind",
-     "selector": ".atlas-type-overline",
-     "required": true,
-     "el": "p"
-    },
-    {
-     "part": "state line",
-     "selector": ".atlas-type-h4",
-     "required": true,
-     "el": "h1 or h2"
-    },
-    {
-     "part": "what to do",
-     "selector": ".atlas-type-body",
-     "required": true,
-     "el": "p"
-    },
-    {
-     "part": "support reference",
-     "selector": ".atlas-card__footer",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "actions",
-     "selector": ".atlas-cluster",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "action",
-     "selector": ".atlas-button",
-     "required": true,
-     "el": "a or button"
-    }
-   ],
-   "variants": {
-    "state (variant, not an attribute)": [
-     "403 — the page exists and this sign-in is not allowed to open it",
-     "404 — the page does not exist, or the link is out of date",
-     "500 — the page exists and the service could not finish it",
-     "maintenance — the service is off on purpose, until a time the page names"
-    ],
-    "copy (page, not an attribute)": [
-     "four lines: overline, state line, what to do, support reference, then the actions",
-     "no paragraph anywhere on the card, and no second sentence to soften the first"
-    ],
-    "layout (page, not an attribute)": [
-     "one column at 320, the state as a full-width card",
-     "two states side by side from 42rem, which is how they are shown here, never how a customer sees them"
-    ],
-    "direction (page, not an attribute)": [
-     "ltr (English, default)"
-    ],
-    "market (data, not an attribute)": [
-     "AE — the service’s Ireland number and Greenwich Mean Time",
-     "IN — the service’s Ireland number and Ireland Standard Time"
-    ]
-   },
-   "states": [
-    {
-     "name": "403",
-     "how": ".atlas-type-overline says Access, the state line says the page is for a different level of access, the one line says who can add it, and the action reaches the branch that grants it"
-    },
-    {
-     "name": "404",
-     "how": ".atlas-type-overline says Page not found, and every action goes somewhere that exists"
-    },
-    {
-     "name": "500",
-     "how": ".atlas-type-overline says Something went wrong, and the one line says nothing was changed and no payment was made"
-    },
-    {
-     "name": "maintenance",
-     "how": ".atlas-type-overline says Scheduled maintenance, the state line names the time service returns, and the one line says what keeps working"
-    },
-    {
-     "name": "narrow",
-     "how": ".atlas-grid falls to one column under 42rem, so a phone shows one state at a time, in source order"
-    }
-   ],
-   "a11y": {
-    "pattern": "One main landmark, one h1 naming the state in plain words, a short explanation, and one primary action with a support reference beside it",
-    "roles": [
-     "main",
-     "region",
-     "list"
-    ],
-    "aria": [
-     "aria-labelledby",
-     "aria-describedby"
-    ],
-    "wcag": [
-     "1.3.1",
-     "1.4.1",
-     "1.4.3",
-     "1.4.10",
-     "2.4.1",
-     "2.4.4",
-     "2.5.8",
-     "3.3.1",
-     "3.3.3"
-    ],
-    "minTarget": "24px for every action, 44px on coarse pointers",
-    "notes": [
-     "The state line is the h1 and is written for a person: “We can’t find that page”, never “404”, “Error” or a code",
-     "Four lines and no paragraph: overline, state line, what to do, support reference, then the actions, so the actions sit at the end of the card where a thumb reaches them",
-     "The HTTP status is recorded in the support reference, where the support desk can read it and a customer cannot be confused by it: no error message, no exception name, no identifier from the framework",
-     "Each state offers a way out that works while that state is true: accounts and Back for a 404, Try again for a 500, a named time for maintenance, and the person who can grant access for a 403",
-     "Nothing blames the customer: a 500 says the service could not finish the page, a 403 says which access is missing, and neither uses the word invalid, unauthorised or forbidden",
-     "The maintenance state names the time service returns in the customer’s own zone, and says which services keep working"
-    ]
-   },
-   "keyboard": [
-    {
-     "keys": "Tab",
-     "action": "The phone number in the support line, then the primary action, then the second action"
-    },
-    {
-     "keys": "Enter",
-     "action": "Dials the support number, or follows the focused action"
-    },
-    {
-     "keys": "Shift + Tab",
-     "action": "Moves back the same way; the page has no trap and no focus is moved for the customer"
-    }
-   ],
-   "ai": {
-    "whenToUse": "Every state where the screen a customer asked for cannot be shown: no such page, no access, the service failed, or the service is off for maintenance.",
-    "whenNotToUse": "A validation failure inside a form, which is error-summary; a failed payment, which is template-result; or a signed-in screen with nothing in it, which is empty-state.",
-    "usageHints": [
-     "Four lines, then the actions: an overline naming the state, one state line, one line saying what to do, and one support reference carrying the number and the reference",
-     "No paragraph on the card. If a sentence does not name the state, say what to do, or give the number to call, it does not belong on this page",
-     "The words are the state, not the machinery: “We can’t find that page”, “This page is for a different level of access”, “We could not finish loading this page”, “The service is paused until 04:00”",
-     "The only code on the page is the support reference, and it is the same width and the same place in every state, so a customer can read it down a phone",
-     "A way out must be true while the error is true: never offer Try again on a 404, and never offer a 403 a retry that will fail again",
-     "The maintenance state carries a real time and a real zone, and a second place to look: a status page, an app, or a branch that is open",
-     "A 500 and a 403 never say what broke inside the service: no service name, no request id, no stack, no framework string",
-     "The page is server-rendered with the state already in it, so it reads correctly with no script"
-    ]
-   },
-   "doDont": {
-    "do": [
-     "Cut each state to four lines: the overline, the state line, what to do, the support reference",
-     "Give one action that resolves the state and one that gets the customer somewhere useful",
-     "Print a support reference and the number to quote it to, immediately above the actions"
-    ],
-    "dont": [
-     "Write a paragraph of explanation, or a second sentence to soften the first",
-     "Print an HTTP status, an exception, a service name or a request id from the framework",
-     "Blame the customer, or call their request invalid, unauthorised or forbidden",
-     "Offer Try again for a page that does not exist, or a retry with no time for maintenance"
-    ]
-   },
-   "related": [
-    "alert",
-    "empty-state",
-    "banner"
-   ],
-   "examples": [
-    {
-     "title": "404 and 500 side by side: not found goes back, the service’s own failure offers a retry",
-     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te1-404\">\n      <div class=\"atlas-card__body\">\n        <p class=\"atlas-type-overline atlas-color-tertiary\">Page not found</p>\n        <h1 class=\"atlas-type-h4\" id=\"te1-404\">We can’t find that page</h1>\n        <p class=\"atlas-type-body\">Check the address, or open your accounts from the menu; your money is as you left it.</p>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">If you need us, call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">404-F3A2-71C0</bdi>.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#te1-accounts\">Go to accounts</a><a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te1-back\">Go back</a></div>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te1-500\">\n      <div class=\"atlas-card__body\">\n        <p class=\"atlas-type-overline atlas-color-tertiary\">Something went wrong</p>\n        <h2 class=\"atlas-type-h4\" id=\"te1-500\">We could not finish loading this page</h2>\n        <p class=\"atlas-type-body\">Try again now; nothing was changed and no payment was made.</p>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">If it happens again, call <a class=\"atlas-link\" href=\"tel:+97145012000\">+971 4 501 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">500-8D14-2B6E</bdi>.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#te1-retry\">Try again</a><a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te1-accounts-2\">Go to accounts</a></div>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
-    },
-    {
-     "title": "403 and maintenance: an access the customer can ask for, and a time service returns",
-     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te2-403\">\n      <div class=\"atlas-card__body\">\n        <p class=\"atlas-type-overline atlas-color-tertiary\">Access</p>\n        <h1 class=\"atlas-type-h4\" id=\"te2-403\">This page is for a different level of access</h1>\n        <p class=\"atlas-type-body\">Ask your company’s administrator or your branch to add user administration to your profile.</p>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">Call <a class=\"atlas-link\" href=\"tel:+912261602000\">+91 22 6160 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">403-6C90-1A47</bdi>.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#te2-accounts\">Go to accounts</a><a class=\"atlas-button\" data-variant=\"secondary\" href=\"tel:+912261602000\">Call your branch</a></div>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"te2-maint\">\n      <div class=\"atlas-card__body\">\n        <p class=\"atlas-type-overline atlas-color-tertiary\">Scheduled maintenance</p>\n        <h2 class=\"atlas-type-h4\" id=\"te2-maint\">The service is paused until 04:00</h2>\n        <p class=\"atlas-type-body\">Payments return at 04:00 IST on Sunday <time datetime=\"2026-12-20\">20/Dec/2026</time>; cards, cash and Instant Pay keep working.</p>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-stack\" data-gap=\"3\">\n          <p class=\"atlas-type-body-sm atlas-color-secondary\">A payment already sent is not affected; call <a class=\"atlas-link\" href=\"tel:+912261602000\">+91 22 6160 2000</a> and quote support reference <bdi class=\"atlas-type-code\" dir=\"ltr\">MAINT-0420-7F13</bdi>.</p>\n          <div class=\"atlas-cluster\" data-gap=\"2\"><a class=\"atlas-button\" data-variant=\"primary\" href=\"#te2-after\">Try again after 04:00</a><a class=\"atlas-button\" data-variant=\"secondary\" href=\"#te2-status\">Service status</a></div>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
-    }
-   ]
-  },
-  {
    "name": "filter-pills",
    "status": "stable",
    "since": "1.20.0",
@@ -30701,849 +30618,6 @@ window.ATLAS_DATA = {
      "html": "<div class=\"atlas-copy-value\">\n  <code class=\"atlas-copy-value__value\" id=\"cv-ref\">REF-2041-8842</code>\n  <button type=\"button\" class=\"atlas-icon-button atlas-copy-button\" data-variant=\"secondary\" data-atlas-copy-button data-atlas-copy-target=\"#cv-spf\" aria-label=\"Copy reference code\"></button>\n</div>"
     }
    ]
-  },
-  {
-   "name": "template-auth-password",
-   "status": "stable",
-   "since": "1.21.0",
-   "type": "template",
-   "group": "templates",
-   "cssSection": null,
-   "jsEnhancer": null,
-   "js": "progressive",
-   "native": "header + main + form + field + meter",
-   "description": "The password screens: change a password you know, ask for a reset by email or by mobile when you have forgotten it, set a new password from the link against the strength meter and the rules, and the success state that says what changed and what to do next.",
-   "uses": [
-    "page-header",
-    "layout",
-    "field",
-    "password-field",
-    "meter",
-    "alert",
-    "button",
-    "link",
-    "tabs",
-    "stepper",
-    "card",
-    "list",
-    "badge"
-   ],
-   "anatomy": [
-    {
-     "part": "screen",
-     "selector": ".atlas-stack",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "header",
-     "selector": ".atlas-page-header",
-     "required": true,
-     "el": "header"
-    },
-    {
-     "part": "title",
-     "selector": ".atlas-page-header__title",
-     "required": true,
-     "el": "h1"
-    },
-    {
-     "part": "note",
-     "selector": ".atlas-alert",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "form",
-     "selector": ".atlas-form",
-     "required": true,
-     "el": "form"
-    },
-    {
-     "part": "field",
-     "selector": ".atlas-field",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "password control",
-     "selector": ".atlas-password-field",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "show and hide toggle",
-     "selector": ".atlas-password-field__toggle",
-     "required": true,
-     "el": "button"
-    },
-    {
-     "part": "helper",
-     "selector": ".atlas-field__hint",
-     "required": true,
-     "el": "p"
-    },
-    {
-     "part": "error",
-     "selector": ".atlas-field__error",
-     "required": false,
-     "el": "p"
-    },
-    {
-     "part": "strength meter",
-     "selector": ".atlas-meter",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "rule list",
-     "selector": ".atlas-list",
-     "required": false,
-     "el": "ul"
-    },
-    {
-     "part": "rule state",
-     "selector": ".atlas-badge",
-     "required": false,
-     "el": "span"
-    },
-    {
-     "part": "reset method",
-     "selector": ".atlas-tabs",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "progress",
-     "selector": ".atlas-stepper",
-     "required": false,
-     "el": "ol"
-    },
-    {
-     "part": "state card",
-     "selector": ".atlas-card",
-     "required": false,
-     "el": "section"
-    },
-    {
-     "part": "actions",
-     "selector": ".atlas-cluster",
-     "required": true,
-     "el": "div"
-    }
-   ],
-   "variants": {
-    "flow (page, not an attribute)": [
-     "change password: the current one, the new one and its confirmation",
-     "forgot password: email link or mobile code, then the sent state",
-     "reset password: the link, the new password against the rules, then changed",
-     "success: the password changed, with the one way to sign in"
-    ],
-    "direction (page, not an attribute)": [
-     "ltr (English, default)"
-    ],
-    "market (data, not an attribute)": [
-     "AE: gregorian and Gregorian dates together, 06/May/1448 · 15/Dec/2026, mobile +971",
-     "IN: the same screens with the dollars and Gregorian dates; the rules are the service’s policy in either market"
-    ],
-    "strength (component state)": [
-     "weak: 1 of 4 on the meter, the unmet rule marked Not yet",
-     "strong: 3 of 4 on the meter, every rule marked Met"
-    ],
-    "reset method (tabs)": [
-     "email: a link that works once",
-     "mobile number: a 6-digit code"
-    ]
-   },
-   "states": [
-    {
-     "name": "password shown",
-     "how": ".atlas-password-field__toggle[aria-pressed=\"true\"] swaps the eye for the slashed eye and reveals the text"
-    },
-    {
-     "name": "rule not met",
-     "how": ".atlas-badge[data-tone=\"warning\"] reads Not yet beside the rule, and .atlas-meter[data-status=\"poor\"] reads Weak"
-    },
-    {
-     "name": "new password rejected",
-     "how": ".atlas-field__error names the rule and the count, and the control carries aria-invalid=\"true\""
-    },
-    {
-     "name": "reset link sent",
-     "how": ".atlas-alert[data-tone=\"success\"] names the address and the time the link expires"
-    },
-    {
-     "name": "changed",
-     "how": ".atlas-alert[data-tone=\"success\"] and the stepper at Done say the password is changed and the link is spent"
-    },
-    {
-     "name": "method chosen",
-     "how": ".atlas-tabs__tab[aria-selected=\"true\"] and the visible .atlas-tabs__panel"
-    }
-   ],
-   "a11y": {
-    "pattern": "A labelled form with a password field per secret, a strength meter named by its label, a plain rule list, and a tablist where the reset goes",
-    "roles": [
-     "banner",
-     "main",
-     "form",
-     "tablist",
-     "tab",
-     "tabpanel",
-     "status",
-     "list",
-     "listitem"
-    ],
-    "aria": [
-     "aria-label",
-     "aria-labelledby",
-     "aria-describedby",
-     "aria-invalid",
-     "aria-required",
-     "aria-pressed",
-     "aria-selected",
-     "aria-controls",
-     "aria-current"
-    ],
-    "wcag": [
-     "1.3.1",
-     "1.3.5",
-     "1.4.1",
-     "1.4.3",
-     "1.4.10",
-     "2.1.1",
-     "2.4.1",
-     "2.4.3",
-     "2.4.7",
-     "3.3.1",
-     "3.3.2",
-     "3.3.3",
-     "3.3.7",
-     "3.3.8"
-    ],
-    "minTarget": "24px for every control, 44px on coarse pointers",
-    "notes": [
-     "Every field is written label, control, helper, error, so the line under the control is always the one that describes it",
-     "The show password toggle keeps the name Show password and carries the state in aria-pressed; it never renames the field and never blocks paste",
-     "The strength meter is a native <meter> with a label, a value in words (3 of 4) and a status word (Strong), so the judgement is never colour alone",
-     "The rules are a list with a word per rule: Met or Not yet. A rule that fails is also named by the error under the field, so a screen reader hears it twice on purpose",
-     "The tabs name the two places the reset can go and each panel holds one form; the tab and its panel are wired with aria-controls and aria-labelledby",
-     "The sent state names the address the link went to and the minute it expires; expiry is never silent",
-     "The stepper says which step is current in words, not by colour"
-    ]
-   },
-   "keyboard": [
-    {
-     "keys": "Tab",
-     "action": "Label to control, the show and hide button, the helper, then the next field; the rule list is not a tab stop"
-    },
-    {
-     "keys": "Enter, Space",
-     "action": "Toggle the password visibility on its button; submit the form from the primary action"
-    },
-    {
-     "keys": "ArrowLeft / ArrowRight",
-     "action": "Move between the Email and Mobile number tabs once the tablist has focus, and select the tab that takes focus"
-    },
-    {
-     "keys": "Home, End",
-     "action": "Jump to the first or last tab of the reset method"
-    },
-    {
-     "keys": "Enter",
-     "action": "Move from the helper or the error link into the field it belongs to when the form is submitted with errors"
-    }
-   ],
-   "ai": {
-    "whenToUse": "Any screen where a customer changes, creates, resets or recovers the password they sign in with: the four steps before the password works again.",
-    "whenNotToUse": "A one-time code screen (that is template-otp), or a passkey-only sign-in, which has no password to change.",
-    "usageHints": [
-     "A password is never printed in the markup as a value: the examples leave it empty so nothing real is in a copied screen",
-     "The strength meter and the rules are two readings of one password: the meter gives the summary (Weak, Strong) and the list gives the verdict on each rule so the customer knows which one to fix",
-     "The rule list is the service’s policy: twelve characters, the reuse window of the last 3 and the personal-details rule are placeholders shaped like real policy, and the service replaces the words and the numbers",
-     "Use password-field and nothing else: one component, one show and hide toggle, autocomplete current-password for the old one and new-password for the new and the confirmation",
-     "The forgot screen offers the two channels a provider can reach the customer on (email link, or a code to the mobile number) as tabs, one form each; the sent state names the address and the minute it expires",
-     "The reset screen keeps the stepper honest: identity is complete, the new password is current, Done becomes current only on the success state",
-     "The success state names what changed and what stopped working: other devices signed out, the link spent, sign in with the new password",
-     "Dates in the Ireland screens carry both calendars, 06/May/1448 · 15/Dec/2026, because the market shows both"
-    ]
-   },
-   "doDont": {
-    "do": [
-     "Keep the current password field on a change, and leave it out on a reset, where the link already proved who the customer is",
-     "Put the helper under the control and the error under the helper, so a field in a row never moves the columns beside it",
-     "Say why a password was refused in the error: the rule and the count, not just the word invalid"
-    ],
-    "dont": [
-     "Show a password strength as a colour alone, or without a word beside the bar",
-     "Send a reset code in the URL or print the link in the success message",
-     "Ask for the code twice for one reset, or ask for the password again after a successful link"
-    ]
-   },
-   "related": [
-    "password-field",
-    "field",
-    "tabs",
-    "stepper",
-    "meter",
-    "template-otp"
-   ],
-   "examples": [
-    {
-     "title": "Change password: the current one, a new one measured against the rules, and the confirmation",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tap1-home\">Home</a> / <a href=\"#tap1-security\">Security</a> / <span aria-current=\"page\">Change password</span></nav>\n    <h1 class=\"atlas-page-header__title\">Change password</h1>\n    <p class=\"atlas-page-header__description\">This is the password you sign in with. Saving it signs out your other devices and keeps this one signed in. The change takes effect at once.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n<div class=\"atlas-alert\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">You cannot reuse a password from your last 3 changes</p>\n    <p class=\"atlas-alert__text\">If you do not know the current password, sign out and choose Forgot password instead. Your password was last changed on <time datetime=\"2026-11-15\">05/Jumada II/1448 · 15/Nov/2026</time>.</p>\n  </div>\n</div>\n\n<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tap1-current\">Current password <span class=\"atlas-field__required\">(required)</span></label>\n  <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"tap1-current\" name=\"current-password\" type=\"password\" autocomplete=\"current-password\" required aria-describedby=\"tap1-current-hint\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  <p class=\"atlas-field__hint\" id=\"tap1-current-hint\">Paste works, so a password manager can fill it. The eye button shows what you typed.</p>\n</div>\n\n<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tap1-new\">New password <span class=\"atlas-field__required\">(required)</span></label>\n  <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"tap1-new\" name=\"new-password\" type=\"password\" autocomplete=\"new-password\" required aria-describedby=\"tap1-new-hint\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  <p class=\"atlas-field__hint\" id=\"tap1-new-hint\">Twelve characters or more. A sentence you will remember is stronger than a short word with a digit on the end.</p>\n</div>\n\n    <div class=\"atlas-meter\" data-atlas-meter data-status=\"optimum\">\n      <div class=\"atlas-meter__header\">\n        <label class=\"atlas-meter__label\" for=\"tap1-strength\">Password strength</label>\n        <span class=\"atlas-meter__value\">3 of 4</span>\n      </div>\n      <meter class=\"atlas-meter__bar\" id=\"tap1-strength\" min=\"0\" max=\"4\" low=\"2\" high=\"3\" optimum=\"4\" value=\"3\">3 of 4</meter>\n      <span class=\"atlas-meter__status\">Strong</span>\n    </div>\n\n    <ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\" aria-label=\"Password rules\">\n      <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">12 characters or more</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\">Met</span></span></li>\n      <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Not your name, email or customer number</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\">Met</span></span></li>\n      <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Not one of your last 3 passwords</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\">Met</span></span></li>\n    </ul>\n\n<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tap1-confirm\">Confirm new password <span class=\"atlas-field__required\">(required)</span></label>\n  <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"tap1-confirm\" name=\"confirm-password\" type=\"password\" autocomplete=\"new-password\" required aria-describedby=\"tap1-confirm-hint\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  <p class=\"atlas-field__hint\" id=\"tap1-confirm-hint\">Type it the same way once more. The two boxes must match before the password changes.</p>\n</div>\n\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Update password</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Cancel</button>\n    </div>\n  </form>\n</div>"
-    },
-    {
-     "title": "Forgot password: email or mobile, and the confirmation that says where the reset went",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">Forgot your password?</h1>\n    <p class=\"atlas-page-header__description\">Choose where the reset goes. The email receives a link that works once; the mobile number receives a 6-digit code. Both expire 15 minutes or 5 minutes after they are sent.</p>\n  </header>\n\n  <div class=\"atlas-switcher\" data-gap=\"6\" style=\"--atlas-switch-at: 46rem\">\n    <div class=\"atlas-stack\" data-gap=\"4\">\n      <h2 class=\"atlas-type-h5\">Send the reset to</h2>\n      <div class=\"atlas-tabs\">\n        <div class=\"atlas-tabs__list\" role=\"tablist\" aria-label=\"Where to send the reset\">\n          <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tap2-tab-email\" aria-selected=\"true\" aria-controls=\"tap2-panel-email\">Email</button>\n          <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tap2-tab-mobile\" aria-selected=\"false\" aria-controls=\"tap2-panel-mobile\" tabindex=\"-1\">Mobile number</button>\n        </div>\n        <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"tap2-panel-email\" aria-labelledby=\"tap2-tab-email\" tabindex=\"0\">\n          <form class=\"atlas-form\" novalidate>\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tap2-email\">Email address</label>\n              <input class=\"atlas-text-field\" id=\"tap2-email\" name=\"email\" type=\"email\" autocomplete=\"email\" value=\"l.haddad@gulfhorizon.example\" aria-describedby=\"tap2-email-hint\">\n              <p class=\"atlas-field__hint\" id=\"tap2-email-hint\">The address on this account. The link works once and expires in 15 minutes.</p>\n            </div>\n            <div class=\"atlas-cluster\" data-gap=\"3\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Email me a reset link</button>\n              <a class=\"atlas-link\" href=\"#tap2-signin\">Back to sign in</a>\n            </div>\n          </form>\n        </div>\n        <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"tap2-panel-mobile\" aria-labelledby=\"tap2-tab-mobile\" tabindex=\"0\" hidden>\n          <form class=\"atlas-form\" novalidate>\n            <div class=\"atlas-field\">\n              <label class=\"atlas-field__label\" for=\"tap2-mobile\">Mobile number</label>\n              <input class=\"atlas-text-field\" id=\"tap2-mobile\" name=\"mobile\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"50 123 4567\" aria-describedby=\"tap2-mobile-hint\">\n              <p class=\"atlas-field__hint\" id=\"tap2-mobile-hint\">The number on this account, without +971. We text a 6-digit code that expires in 5 minutes.</p>\n            </div>\n            <div class=\"atlas-cluster\" data-gap=\"3\">\n              <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Text me a code</button>\n              <a class=\"atlas-link\" href=\"#tap2-signin-2\">Back to sign in</a>\n            </div>\n          </form>\n        </div>\n      </div>\n    </div>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"tap2-sent\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tap2-sent\">Reset link sent</h2>\n        <p class=\"atlas-card__subtitle\">Sent at 14:17 on <time datetime=\"2026-12-15T14:17\">06/May/1448 · 15/Dec/2026</time>, Greenwich Mean Time</p>\n      </div>\n      <div class=\"atlas-card__body\">\n<div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Check the inbox for l.haddad@gulfhorizon.example</p>\n    <p class=\"atlas-alert__text\">The link works once and expires at 14:32, 15 minutes after it was sent. If it has not arrived in a minute, look in spam or send it again. Asking again cancels the earlier link.</p>\n  </div>\n</div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"3\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Send it again</button>\n          <a class=\"atlas-link\" href=\"#tap2-signin-3\">Back to sign in</a>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
-    },
-    {
-     "title": "Reset password from the link: the new password against the rules, and the password changed",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">Set a new password</h1>\n    <p class=\"atlas-page-header__description\">You opened the link sent to l.haddad@gulfhorizon.example. The link works once and expires at 14:32 on <time datetime=\"2026-12-15\">06/May/1448 · 15/Dec/2026</time>.</p>\n  </header>\n\n<ol class=\"atlas-stepper\" aria-label=\"Password reset progress\">\n  <li class=\"atlas-stepper__step\" data-state=\"complete\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg></span><span class=\"atlas-stepper__label\">Verify identity</span></span></li>\n  <li class=\"atlas-stepper__step\" data-state=\"current\" aria-current=\"step\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"atlas-stepper__label\">New password<span class=\"atlas-sr-only\"> (current step)</span></span></span></li>\n  <li class=\"atlas-stepper__step\" data-state=\"upcoming\"><span class=\"atlas-stepper__link\"><span class=\"atlas-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"atlas-stepper__label\">Done<span class=\"atlas-sr-only\"> (not started)</span></span></span></li>\n</ol>\n\n  <div class=\"atlas-switcher\" data-gap=\"6\" style=\"--atlas-switch-at: 46rem\">\n    <section class=\"atlas-card\" aria-labelledby=\"tap3-new-title\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tap3-new-title\">Choose a new password</h2>\n        <p class=\"atlas-card__subtitle\">The password changes when you save, and the link stops working.</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <form class=\"atlas-form\" id=\"tap3-form\" novalidate>\n<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tap3-new\">New password <span class=\"atlas-field__required\">(required)</span></label>\n  <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"tap3-new\" name=\"new-password\" type=\"password\" autocomplete=\"new-password\" required aria-invalid=\"true\" aria-describedby=\"tap3-new-hint tap3-new-error\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  <p class=\"atlas-field__hint\" id=\"tap3-new-hint\">Twelve characters or more. A sentence you will remember is stronger than a short word with a digit on the end.</p>\n  <p class=\"atlas-field__error\" id=\"tap3-new-error\">Use at least 12 characters. This one is 8.</p>\n</div>\n\n          <div class=\"atlas-meter\" data-atlas-meter data-status=\"poor\">\n            <div class=\"atlas-meter__header\">\n              <label class=\"atlas-meter__label\" for=\"tap3-strength\">Password strength</label>\n              <span class=\"atlas-meter__value\">1 of 4</span>\n            </div>\n            <meter class=\"atlas-meter__bar\" id=\"tap3-strength\" min=\"0\" max=\"4\" low=\"2\" high=\"3\" optimum=\"4\" value=\"1\">1 of 4</meter>\n            <span class=\"atlas-meter__status\">Weak</span>\n          </div>\n\n          <ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\" aria-label=\"Password rules\">\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">12 characters or more</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"warning\">Not yet</span></span></li>\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Not your name, email or customer number</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\">Met</span></span></li>\n            <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Not one of your last 3 passwords</span></span><span class=\"atlas-list__end\"><span class=\"atlas-badge\" data-tone=\"success\">Met</span></span></li>\n          </ul>\n\n<div class=\"atlas-field\">\n  <label class=\"atlas-field__label\" for=\"tap3-confirm\">Confirm new password <span class=\"atlas-field__required\">(required)</span></label>\n  <div class=\"atlas-password-field\"><input class=\"atlas-password-field__input\" id=\"tap3-confirm\" name=\"confirm-password\" type=\"password\" autocomplete=\"new-password\" required aria-describedby=\"tap3-confirm-hint\"><button type=\"button\" class=\"atlas-password-field__toggle\" aria-label=\"Show password\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"show\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" data-icon=\"hide\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke-width=\"2\"/><path d=\"M3 3l18 18\" stroke-width=\"2\"/></svg></button></div>\n  <p class=\"atlas-field__hint\" id=\"tap3-confirm-hint\">Type it the same way once more. The two boxes must match before the password changes.</p>\n</div>\n        </form>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\" form=\"tap3-form\">Save password</button>\n          <a class=\"atlas-link\" href=\"#tap3-signin\">Cancel and sign in</a>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" data-variant=\"raised\" aria-labelledby=\"tap3-done-title\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tap3-done-title\">Password changed</h2>\n        <p class=\"atlas-card__subtitle\">Done once the new password is saved. The link cannot be used again.</p>\n      </div>\n      <div class=\"atlas-card__body\">\n<div class=\"atlas-alert\" data-tone=\"success\" role=\"status\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 10.5 3.2 3.2L15 6.8\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Your password is changed</p>\n    <p class=\"atlas-alert__text\">Sign in with the new password. Every other device that was signed in has been signed out, and any reset link sent earlier no longer works.</p>\n  </div>\n</div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"3\">\n          <a class=\"atlas-button\" data-variant=\"primary\" href=\"#tap3-signin-2\">Sign in</a>\n          <a class=\"atlas-link\" href=\"#tap3-help\">I cannot sign in</a>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
-    }
-   ]
-  },
-  {
-   "name": "template-otp",
-   "status": "stable",
-   "since": "1.21.0",
-   "type": "template",
-   "group": "templates",
-   "cssSection": null,
-   "jsEnhancer": null,
-   "js": "progressive",
-   "native": "header + main + form + field + input",
-   "description": "The one-time code screen: a 6-digit code entry on pin-input, the number it went to (••••1234), the expiry said out loud, the resend countdown, and the three states a code can reach: wrong with tries left, expired, and locked after five wrong codes.",
-   "uses": [
-    "page-header",
-    "layout",
-    "field",
-    "pin-input",
-    "alert",
-    "button",
-    "link",
-    "card"
-   ],
-   "anatomy": [
-    {
-     "part": "screen",
-     "selector": ".atlas-stack",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "header",
-     "selector": ".atlas-page-header",
-     "required": true,
-     "el": "header"
-    },
-    {
-     "part": "title",
-     "selector": ".atlas-page-header__title",
-     "required": true,
-     "el": "h1"
-    },
-    {
-     "part": "form",
-     "selector": ".atlas-form",
-     "required": true,
-     "el": "form"
-    },
-    {
-     "part": "field",
-     "selector": ".atlas-field",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "code entry",
-     "selector": ".atlas-pin-input",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "code input",
-     "selector": ".atlas-pin-input__input",
-     "required": true,
-     "el": "input"
-    },
-    {
-     "part": "cell frame",
-     "selector": ".atlas-pin-input__frame",
-     "required": false,
-     "el": "span (single input mode)"
-    },
-    {
-     "part": "split digit",
-     "selector": ".atlas-pin-input__digit",
-     "required": false,
-     "el": "input"
-    },
-    {
-     "part": "helper",
-     "selector": ".atlas-field__hint",
-     "required": true,
-     "el": "p"
-    },
-    {
-     "part": "error",
-     "selector": ".atlas-field__error",
-     "required": false,
-     "el": "p"
-    },
-    {
-     "part": "lock note",
-     "selector": ".atlas-alert",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "actions",
-     "selector": ".atlas-cluster",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "state card",
-     "selector": ".atlas-card",
-     "required": false,
-     "el": "section"
-    }
-   ],
-   "variants": {
-    "state (page, not an attribute)": [
-     "code just sent: the countdown runs and resend is off",
-     "countdown over: Send a new code is enabled",
-     "wrong code: the error and the tries left, the box keeps what was typed",
-     "expired: the box is off and the reason is beside it",
-     "locked: the sign-in is paused and the alert says until when"
-    ],
-    "direction (page, not an attribute)": [
-     "ltr (English, default): one input behind the cell frame"
-    ],
-    "market (data, not an attribute)": [
-     "AE: mobile ending 1234, five minutes for the code",
-     "IN: the same screen on a 6-digit mobile or an email link, the service’s own expiry"
-    ],
-    "length (component setting)": [
-     "6 digits (default): a one-time code",
-     "4 digits: a card PIN uses the same component"
-    ]
-   },
-   "states": [
-    {
-     "name": "code complete",
-     "how": ".atlas-pin-input[data-atlas-complete] marks the six digits that make a full code, and the Verify button is the only primary action"
-    },
-    {
-     "name": "wrong code",
-     "how": ".atlas-field__error names the tries left and the input carries aria-invalid=\"true\""
-    },
-    {
-     "name": "expired",
-     "how": ".atlas-pin-input[data-atlas-expired] with the input disabled, and the reason and the resend in that order"
-    },
-    {
-     "name": "locked",
-     "how": ".atlas-alert[data-tone=\"danger\"] says until when, and the code box stays disabled"
-    },
-    {
-     "name": "resend counting",
-     "how": ".atlas-button:disabled on Send a new code with the countdown in the paragraph under it"
-    },
-    {
-     "name": "resend ready",
-     "how": "the same button enabled once the countdown reads 0:00"
-    }
-   ],
-   "a11y": {
-    "pattern": "A labelled code field on pin-input, hints that say where the code went and when it dies, an alert for the lock, and plain buttons under the field",
-    "roles": [
-     "banner",
-     "main",
-     "form",
-     "group",
-     "alert",
-     "status"
-    ],
-    "aria": [
-     "aria-label",
-     "aria-labelledby",
-     "aria-describedby",
-     "aria-invalid",
-     "aria-required",
-     "aria-disabled"
-    ],
-    "wcag": [
-     "1.3.1",
-     "1.3.5",
-     "1.4.1",
-     "1.4.3",
-     "1.4.10",
-     "2.1.1",
-     "2.4.1",
-     "2.4.3",
-     "3.3.1",
-     "3.3.2",
-     "3.3.7",
-     "3.3.8",
-     "4.1.2"
-    ],
-    "minTarget": "24px for every control, 44px on coarse pointers and for the code field",
-    "notes": [
-     "The helper names the masked number the code went to (••••1234) and the minute it expires, so the customer knows which message and how long it lasts",
-     "The error repeats the tries left in words: 2 tries left before this code is cancelled. The count is the server’s, the screen only says it",
-     "An expired code is disabled and its reason is written beside it; the resend button comes after the reason, never before it",
-     "The locked state is an alert that names the time the lock lifts and the way out (call us); the code box is disabled, not hidden",
-     "The resend is a button, not a link that reloads the page, and its copy says a new code cancels the old one",
-     "The countdown is text in the page, not a spinner, so a screen reader can read the same words a sighted customer sees"
-    ]
-   },
-   "keyboard": [
-    {
-     "keys": "Tab",
-     "action": "Into the code field as one stop, then Verify, Send a new code, and the two links under them"
-    },
-    {
-     "keys": "0 to 9",
-     "action": "Type a digit; the field keeps six and ignores the rest"
-    },
-    {
-     "keys": "ArrowLeft / ArrowRight, Backspace",
-     "action": "Move between the split digits and go back to clear one"
-    },
-    {
-     "keys": "Ctrl+V or Cmd+V",
-     "action": "Paste a 6-digit code: all six cells fill at once"
-    },
-    {
-     "keys": "Enter",
-     "action": "Submits the code from the field"
-    }
-   ],
-   "ai": {
-    "whenToUse": "A step-up or a sign-in that needs a one-time code: the customer has the phone, the service needs proof, and the screen has to say where the code went, how long it lives and what went wrong.",
-    "whenNotToUse": "A card PIN entry, which is the same pin-input at four digits but not a code screen, or a passkey prompt, which has no code at all.",
-    "usageHints": [
-     "The code is never printed in the markup, a URL or a log: the example shows the empty box and the wrong-code value 402913 only as a state",
-     "The countdown (0:24), the tries left (3, then 2) and the expiry time (14:37) are the server’s numbers: the template is the place and the words for them",
-     "A new code cancels the old one, so the resend copy says so; the button is disabled until the countdown reads zero",
-     "The locked state is a server decision: five wrong codes, then a wait of 15 minutes. The template shows the time the lock lifts and the way out",
-     "The masked number is written ••••1234: the last four digits only, never the full number"
-    ]
-   },
-   "doDont": {
-    "do": [
-     "Say where the code went and when it expires before the customer types anything",
-     "Keep the resend button under the field and under the reason, once per code",
-     "Say the tries left in words in the error, next to the code that was wrong"
-    ],
-    "dont": [
-     "Ask for the code twice for one action, or re-send one silently",
-     "Leave an expired box live with no sentence saying why it stopped working",
-     "Offer a second code widget, or split the code across screens"
-    ]
-   },
-   "related": [
-    "pin-input",
-    "alert",
-    "field",
-    "button",
-    "template-auth-password"
-   ],
-   "examples": [
-    {
-     "title": "The code just sent: where it went, how long it lasts, and the resend countdown running",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tot1-signin\">Sign in</a> / <span aria-current=\"page\">Verification code</span></nav>\n    <h1 class=\"atlas-page-header__title\">Enter your verification code</h1>\n    <p class=\"atlas-page-header__description\">Code sent to <bdi>••••1234</bdi>. It expires at 14:37, five minutes after it was sent. Entering it finishes signing in on this device.</p>\n  </header>\n\n  <form class=\"atlas-form\" novalidate>\n    <div class=\"atlas-field\">\n      <label class=\"atlas-field__label\" for=\"tot1-code\">Verification code <span class=\"atlas-field__required\">(required)</span></label>\n      <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tot1-code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-describedby=\"tot1-code-hint\"></div>\n      <p class=\"atlas-field__hint\" id=\"tot1-code-hint\">Six digits, in the order they arrive. Paste fills all six. 3 tries left before this code is cancelled.</p>\n    </div>\n\n    <div class=\"atlas-cluster\" data-gap=\"2\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"primary\">Verify</button>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" disabled>Send a new code</button>\n    </div>\n\n    <p class=\"atlas-type-body-sm atlas-color-secondary\">A new code can be sent in <span class=\"atlas-type-label\">0:24</span>. A new code cancels this one, so only the latest message works.</p>\n    <p class=\"atlas-type-body-sm\"><a class=\"atlas-link\" href=\"#tot1-other\">Use a different number</a> · <a class=\"atlas-link\" href=\"#tot1-help\">I cannot receive codes</a></p>\n  </form>\n</div>"
-    },
-    {
-     "title": "When a code does not work: a wrong code with 2 tries left, one that expired at 14:32, and a sign-in locked after 5 wrong codes",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When a code does not work</h1>\n    <p class=\"atlas-page-header__description\">Each state says what happened, how many tries are left and the one action that fixes it. A code is never asked for twice, and an expired or locked box is off rather than silently dead.</p>\n  </header>\n\n  <div class=\"atlas-grid\" data-cols=\"3\" data-gap=\"4\">\n    <section class=\"atlas-card\" aria-labelledby=\"tot2-wrong\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tot2-wrong\">A wrong code, 2 tries left</h2>\n        <p class=\"atlas-card__subtitle\">Sent to <bdi>••••1234</bdi>, expires at 14:37</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tot2-code-a\">Verification code</label>\n          <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tot2-code-a\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" value=\"402913\" aria-invalid=\"true\" aria-describedby=\"tot2-err-a\"></div>\n          <p class=\"atlas-field__error\" id=\"tot2-err-a\">That code is not right. Check the message, or send a new code. 2 tries left before this code is cancelled.</p>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Try again</button>\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost\">Send a new code</button>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tot2-expired\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tot2-expired\">A code that expired at 14:32</h2>\n        <p class=\"atlas-card__subtitle\">Sent to <bdi>••••1234</bdi> at 14:27, good for five minutes</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-field\">\n          <label class=\"atlas-field__label\" for=\"tot2-code-b\">Verification code</label>\n          <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\" data-atlas-expired><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tot2-code-b\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" disabled aria-describedby=\"tot2-expired-hint\"></div>\n          <p class=\"atlas-field__hint\" id=\"tot2-expired-hint\">This code expired at 14:32. Send a new one to <bdi>••••1234</bdi>; it arrives in seconds and cancels the old one.</p>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"2\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Send a new code</button>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"atlas-card\" aria-labelledby=\"tot2-locked\">\n      <div class=\"atlas-card__header\">\n        <h2 class=\"atlas-card__title\" id=\"tot2-locked\">Locked after 5 wrong codes</h2>\n        <p class=\"atlas-card__subtitle\">Sign-in paused until 14:49, 15 minutes after the fifth try</p>\n      </div>\n      <div class=\"atlas-card__body\">\n        <div class=\"atlas-stack\" data-gap=\"4\">\n<div class=\"atlas-alert\" data-tone=\"danger\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Too many wrong codes</p>\n    <p class=\"atlas-alert__text\">This sign-in is locked until 14:49. A new code will not lift the lock; wait, or call us on the number on the back of your card.</p>\n  </div>\n</div>\n          <div class=\"atlas-field\">\n            <label class=\"atlas-field__label\" for=\"tot2-code-c\">Verification code</label>\n            <div class=\"atlas-pin-input\" data-atlas-length=\"6\" data-atlas-name=\"otp\"><span class=\"atlas-pin-input__frame\" aria-hidden=\"true\"><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span><span class=\"atlas-pin-input__cell\"></span></span><input class=\"atlas-pin-input__input\" id=\"tot2-code-c\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" disabled aria-describedby=\"tot2-locked-hint\"></div>\n            <p class=\"atlas-field__hint\" id=\"tot2-locked-hint\">The code box is off while the sign-in is locked. The code sent to <bdi>••••1234</bdi> cannot be used.</p>\n          </div>\n        </div>\n      </div>\n      <div class=\"atlas-card__footer\">\n        <div class=\"atlas-cluster\" data-gap=\"3\">\n          <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">Try another way</button>\n          <a class=\"atlas-link\" href=\"#tot2-call\">Call us</a>\n        </div>\n      </div>\n    </section>\n  </div>\n</div>"
-    }
-   ]
-  },
-  {
-   "name": "template-notifications",
-   "status": "stable",
-   "since": "1.22.0",
-   "type": "template",
-   "group": "templates",
-   "cssSection": null,
-   "jsEnhancer": null,
-   "js": "progressive",
-   "native": "header + main + section + ul + a + time",
-   "description": "The notifications centre: a list of notification rows with their unread state and the unread count the list keeps, a filter for the type of notification, Mark all read, the notification detail built on the same row, and the empty views for all read, a type with no matches and an account with nothing yet.",
-   "uses": [
-    "page-header",
-    "layout",
-    "filter-pills",
-    "notification-row",
-    "button",
-    "card",
-    "description-list",
-    "alert",
-    "divider",
-    "link",
-    "empty-state"
-   ],
-   "anatomy": [
-    {
-     "part": "screen",
-     "selector": ".atlas-stack",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "header",
-     "selector": ".atlas-page-header",
-     "required": true,
-     "el": "header"
-    },
-    {
-     "part": "title",
-     "selector": ".atlas-page-header__title",
-     "required": true,
-     "el": "h1"
-    },
-    {
-     "part": "type filter",
-     "selector": ".atlas-filter-pills",
-     "required": true,
-     "el": "div role=group"
-    },
-    {
-     "part": "type pill",
-     "selector": ".atlas-filter-pill",
-     "required": true,
-     "el": "button"
-    },
-    {
-     "part": "type count",
-     "selector": ".atlas-filter-pill__count",
-     "required": true,
-     "el": "span"
-    },
-    {
-     "part": "mark all read",
-     "selector": ".atlas-button",
-     "required": true,
-     "el": "button"
-    },
-    {
-     "part": "notification list",
-     "selector": ".atlas-notification-list",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "unread count",
-     "selector": ".atlas-notification-list__count",
-     "required": true,
-     "el": "p role=status"
-    },
-    {
-     "part": "rows",
-     "selector": ".atlas-notification-list__items",
-     "required": true,
-     "el": "ul"
-    },
-    {
-     "part": "row",
-     "selector": ".atlas-notification-row",
-     "required": true,
-     "el": "div"
-    },
-    {
-     "part": "row icon",
-     "selector": ".atlas-notification-row__icon",
-     "required": true,
-     "el": "span"
-    },
-    {
-     "part": "row title",
-     "selector": ".atlas-notification-row__title",
-     "required": true,
-     "el": "a"
-    },
-    {
-     "part": "row body",
-     "selector": ".atlas-notification-row__body",
-     "required": true,
-     "el": "p"
-    },
-    {
-     "part": "row time",
-     "selector": ".atlas-notification-row__time",
-     "required": true,
-     "el": "time"
-    },
-    {
-     "part": "detail card",
-     "selector": ".atlas-card",
-     "required": false,
-     "el": "section"
-    },
-    {
-     "part": "detail facts",
-     "selector": ".atlas-description-list",
-     "required": false,
-     "el": "dl"
-    },
-    {
-     "part": "security note",
-     "selector": ".atlas-alert",
-     "required": false,
-     "el": "div"
-    },
-    {
-     "part": "empty view",
-     "selector": ".atlas-empty-state",
-     "required": false,
-     "el": "section"
-    }
-   ],
-   "variants": {
-    "type (data, not an attribute)": [
-     "payments: money in, money out, a bill or a card payment",
-     "security: a new device, a password change, a limit change",
-     "account: a detail changed or a deposit booked",
-     "statements: a statement or a document is ready"
-    ],
-    "state (page, not an attribute)": [
-     "unread rows: the list counts them and each row carries the unread dot",
-     "all read: the count reads All read and Mark all read is off",
-     "filtered to nothing: the filter stays pressed and the empty state offers the way back",
-     "never notified: an account with no history says so"
-    ],
-    "direction (page, not an attribute)": [
-     "ltr (English, default)"
-    ]
-   },
-   "states": [
-    {
-     "name": "unread row",
-     "how": ".atlas-notification-row[data-unread=\"true\"] draws the unread dot beside the title, and the list counts it"
-    },
-    {
-     "name": "unread count",
-     "how": ".atlas-notification-list__count reads All read, 1 unread or N unread and is a polite status"
-    },
-    {
-     "name": "filter pressed",
-     "how": ".atlas-filter-pill[aria-pressed=\"true\"] marks one type, and the count in its label says how many it matches"
-    },
-    {
-     "name": "all read",
-     "how": "the count reads All read and Mark all read is disabled; no row carries the unread attribute"
-    },
-    {
-     "name": "no matches for a type",
-     "how": ".atlas-empty-state names the type and the period and offers Show all"
-    },
-    {
-     "name": "never notified",
-     "how": ".atlas-empty-state says nothing has happened yet and links to the alert settings"
-    }
-   ],
-   "a11y": {
-    "pattern": "A filter-pill group for the type, a list whose count is a live status and whose rows are one link each, a detail card that repeats the same row and adds the facts, and empty states that keep the way back",
-    "roles": [
-     "banner",
-     "main",
-     "region",
-     "status",
-     "list",
-     "listitem",
-     "alert"
-    ],
-    "aria": [
-     "aria-label",
-     "aria-labelledby",
-     "aria-pressed",
-     "aria-current"
-    ],
-    "wcag": [
-     "1.3.1",
-     "1.3.5",
-     "1.4.1",
-     "1.4.3",
-     "1.4.10",
-     "2.1.1",
-     "2.4.3",
-     "2.4.7",
-     "3.3.1",
-     "4.1.2"
-    ],
-    "minTarget": "24px for every pill, row link and button, 44px on coarse pointers",
-    "notes": [
-     "The unread count lives once at the top of the list and is a polite status, so a screen reader hears how many are unread without each row repeating it",
-     "Each row is one link whose title covers the row, so the whole row is the tap target and the focus ring is drawn on the row",
-     "The unread state is drawn on the title and announced in the count; it is never colour alone, and the row text does not change",
-     "The type filter is a filter-pill group with the count in each label: Payments (4), Security (3)",
-     "Mark all read is a button; when nothing is unread it is disabled rather than removed, so the toolbar does not move",
-     "The detail repeats the notification row and adds the facts behind it in a description-list: when, device, where, where it was sent and the reference",
-     "The security note is an alert with role=alert because it appears as the customer reads, with the action to secure the account"
-    ]
-   },
-   "keyboard": [
-    {
-     "keys": "Tab",
-     "action": "The type pills, Mark all read, each notification row as one link, then the detail actions"
-    },
-    {
-     "keys": "Space, Enter",
-     "action": "Presses the focused filter pill; follows the focused notification link"
-    },
-    {
-     "keys": "Enter",
-     "action": "Follows the link in the detail card or activates the focused button"
-    }
-   ],
-   "ai": {
-    "whenToUse": "The list of everything the service has told the customer: payments, security alerts, account changes and statements, with the unread state and a detail for one notification.",
-    "whenNotToUse": "A conversation the customer can reply to, which is template-clearing; a page-level notice during a task, which is banner or alert.",
-    "usageHints": [
-     "The list is notification-row inside the notification list: the list counts the unread rows itself and writes the count as a polite status",
-     "Each row is one tone (success, warning, info, danger), a title link, a body sentence and a time in a time element with the ISO minute; a short time (09:12, Yesterday, 12 Dec) is enough",
-     "The unread dot is the row's data-unread attribute; the row never repeats the count",
-     "The type filter is filter-pills with counts in the labels, and the pills always show every type even at 0",
-     "Mark all read is a secondary button in the toolbar; it is disabled once nothing is unread",
-     "The detail is the same notification-row at the top of a card, then What happened, the facts in a description-list and a security alert where the customer must act",
-     "An empty view names its cause: everything read, a type with no matches, or an account that has never been sent a notification"
-    ]
-   },
-   "doDont": {
-    "do": [
-     "Count the unread rows once, in the list, and announce it as a status",
-     "Keep one tone per notification so the icon and the border mean the same thing",
-     "Give each empty view its own words and the action that clears it"
-    ],
-    "dont": [
-     "Repeat the unread count in every row",
-     "Use the notification list for a message the customer has to answer",
-     "Hide the type filter when a type has no matches"
-    ]
-   },
-   "related": [
-    "notification-row",
-    "filter-pills",
-    "empty-state",
-    "list"
-   ],
-   "examples": [
-    {
-     "title": "The notifications centre: type filter with counts, Mark all read, the unread count and six notification rows, three of them unread",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tnt1-home\">Home</a> / <span aria-current=\"page\">Notifications</span></nav>\n    <h1 class=\"atlas-page-header__title\">Notifications</h1>\n    <p class=\"atlas-page-header__description\">Payments, security alerts, account changes and statements, newest first. Unread items carry a dot beside the title and are counted at the top of the list; opening one marks it read.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"4\" aria-label=\"Filter and mark read\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter notifications by type\">\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(4)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"account\">Account <span class=\"atlas-filter-pill__count\">(3)</span></button>\n        <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"statements\">Statements <span class=\"atlas-filter-pill__count\">(2)</span></button>\n      </div>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\">Mark all read</button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">12 notifications in the last 30 days. Showing 6, newest first.</p>\n  </section>\n\n  <div class=\"atlas-notification-list\" data-atlas-notification-list>\n    <p class=\"atlas-notification-list__count\" role=\"status\">3 unread</p>\n    <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications\">\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n1\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">$1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-16T09:12\">09:12</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"warning\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3.5 17.5 17h-15z\"/><path d=\"M10 8v4M10 14.5v.5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n2\">Daily limit nearly used</a>\n          <p class=\"atlas-notification-row__body\">$2,000.00 of the $1,00,000.00 daily transfer limit is left. The limit resets at midnight.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T18:40\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\" data-unread=\"true\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n3\">New device signed in</a>\n          <p class=\"atlas-notification-row__body\">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T14:02\">Yesterday</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n4\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\"><time datetime=\"2026-11-01\">01/Nov/2026</time> to <time datetime=\"2026-11-30\">30/Nov/2026</time>, savings account ···· 4821. Download it from eStatements.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n5\">Fixed deposit booked</a>\n          <p class=\"atlas-notification-row__body\">$5,00,000.00 for 2 years, 6 months at 7.25% a year. It matures on <time datetime=\"2029-06-16\">16/Jun/2029</time>.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-10\">10 Dec</time>\n      </div>\n    </li>\n    <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"danger\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10\" cy=\"10\" r=\"7.5\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt1-n6\">Card payment declined</a>\n          <p class=\"atlas-notification-row__body\">$3,120.40 at Carrefour was declined because the daily card limit was reached. The card is not blocked.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-11\">11 Dec</time>\n      </div>\n    </li>\n    </ul>\n  </div>\n</div>"
-    },
-    {
-     "title": "One notification: the same row at the top of a card, what happened, the facts in a description list and the security alert",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <nav class=\"atlas-page-header__breadcrumb\" aria-label=\"Breadcrumb\"><a href=\"#tnt2-home\">Home</a> / <a href=\"#tnt2-list\">Notifications</a> / <span aria-current=\"page\">New device signed in</span></nav>\n    <h1 class=\"atlas-page-header__title\">New device signed in</h1>\n    <p class=\"atlas-page-header__description\">The notification as it was sent, with the detail behind it. Opening it has marked it read; the sign-in it names is one you can review or end from Security.</p>\n  </header>\n\n  <section class=\"atlas-card\" aria-labelledby=\"tnt2-title\">\n    <div class=\"atlas-card__body\">\n      <div class=\"atlas-stack\" data-gap=\"5\">\n        <div class=\"atlas-notification-row\">\n          <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n          <div class=\"atlas-notification-row__text\">\n            <a class=\"atlas-notification-row__title\" id=\"tnt2-title\" href=\"#tnt2-this\">New device signed in</a>\n            <p class=\"atlas-notification-row__body\">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us on the number on the back of your card.</p>\n          </div>\n          <time class=\"atlas-notification-row__time\" datetime=\"2026-12-15T14:02\">15 Dec, 14:02</time>\n        </div>\n        <hr class=\"atlas-divider\">\n        <div class=\"atlas-stack\" data-gap=\"2\">\n          <h2 class=\"atlas-type-h5\" id=\"tnt2-what\">What happened</h2>\n          <p>Your account password was used to sign in from a device we have not seen before. We let the sign-in finish because the one-time code sent to your mobile ending 3210 was entered correctly.</p>\n        </div>\n        <dl class=\"atlas-description-list\" data-divided><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">When</dt><dd class=\"atlas-description-list__desc\"><time datetime=\"2026-12-15T14:02\">15/Dec/2026, 14:02</time></dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Device</dt><dd class=\"atlas-description-list__desc\">Chrome on Windows 11</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Where</dt><dd class=\"atlas-description-list__desc\">Mumbai, Ireland (approximate, from the network address)</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Sent to</dt><dd class=\"atlas-description-list__desc\">Mobile ••••3210 and email r••••••@example.com</dd></div><div class=\"atlas-description-list__group\"><dt class=\"atlas-description-list__term\">Reference</dt><dd class=\"atlas-description-list__desc\"><bdi>SEC-9F2K41</bdi></dd></div></dl>\n        <div class=\"atlas-alert\" data-tone=\"danger\" role=\"alert\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">If this was not you</p>\n    <p class=\"atlas-alert__text\">Sign out of every device and change your password now. Our team can freeze internet product while you call.</p>\n    <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#tnt2-secure\">Secure my account</a></div>\n  </div>\n</div>\n      </div>\n    </div>\n    <div class=\"atlas-card__footer\">\n      <div class=\"atlas-cluster\" data-gap=\"2\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">That was me</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\">This was not me</button>\n        <a class=\"atlas-link\" href=\"#tnt2-signins\">Review recent sign-ins</a>\n      </div>\n    </div>\n  </section>\n</div>"
-    },
-    {
-     "title": "The empty views: everything read, a type with nothing this month, and an account with no notifications yet",
-     "html": "<div class=\"atlas-stack\" data-gap=\"6\">\n  <header class=\"atlas-page-header\" data-borderless>\n    <h1 class=\"atlas-page-header__title\">When there is nothing new</h1>\n    <p class=\"atlas-page-header__description\">Three views with nothing unread: everything read, a type filter with no matches this month, and an account that has never been sent a notification. Each says which one it is.</p>\n  </header>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-a\">\n    <div class=\"atlas-cluster\" data-gap=\"3\" data-justify=\"between\">\n      <h2 class=\"atlas-type-h5\" id=\"tnt3-a\">Everything read</h2>\n      <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" data-size=\"sm\" disabled>Mark all read</button>\n    </div>\n    <div class=\"atlas-notification-list\" data-atlas-notification-list>\n      <p class=\"atlas-notification-list__count\" role=\"status\">All read</p>\n      <ul class=\"atlas-notification-list__items\" aria-label=\"Notifications, all read\">\n      <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"success\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m4.5 10.5 3.5 3.5 7.5-8\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt3-n1\">Salary credited</a>\n          <p class=\"atlas-notification-row__body\">$1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-16T09:12\">09:12</time>\n      </div>\n    </li>\n      <li>\n      <div class=\"atlas-notification-row\">\n        <span class=\"atlas-notification-row__icon\" data-tone=\"info\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z\"/><path d=\"M8 17.5h4\"/></svg></span>\n        <div class=\"atlas-notification-row__text\">\n          <a class=\"atlas-notification-row__title\" href=\"#tnt3-n2\">November statement is ready</a>\n          <p class=\"atlas-notification-row__body\"><time datetime=\"2026-11-01\">01/Nov/2026</time> to <time datetime=\"2026-11-30\">30/Nov/2026</time>, savings account ···· 4821.</p>\n        </div>\n        <time class=\"atlas-notification-row__time\" datetime=\"2026-12-12\">12 Dec</time>\n      </div>\n    </li>\n      </ul>\n    </div>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-b\">\n    <h2 class=\"atlas-type-h5\" id=\"tnt3-b\">A type with nothing this month</h2>\n    <div class=\"atlas-filter-pills\" data-atlas-filter-pills role=\"group\" aria-label=\"Filter notifications by type\">\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"all\">All <span class=\"atlas-filter-pill__count\">(12)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"payments\">Payments <span class=\"atlas-filter-pill__count\">(4)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"true\" data-atlas-value=\"security\">Security <span class=\"atlas-filter-pill__count\">(0)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"account\">Account <span class=\"atlas-filter-pill__count\">(3)</span></button>\n      <button type=\"button\" class=\"atlas-filter-pill\" aria-pressed=\"false\" data-atlas-value=\"statements\">Statements <span class=\"atlas-filter-pill__count\">(2)</span></button>\n    </div>\n    <p class=\"atlas-type-body-sm\" role=\"status\">0 security notifications in the last 30 days.</p>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tnt3-b-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z\"/><path d=\"M9.5 19a2.5 2.5 0 0 0 5 0\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tnt3-b-title\">No security notifications</h3>\n      <p class=\"atlas-empty-state__description\">Nothing has been sent about sign-ins or security in the last 30 days. Clear the filter to see the other 12 notifications.</p>\n      <div class=\"atlas-empty-state__actions\"><button type=\"button\" class=\"atlas-button\" data-variant=\"primary\">Show all 12 notifications</button></div>\n    </section>\n  </section>\n\n  <section class=\"atlas-stack\" data-gap=\"3\" aria-labelledby=\"tnt3-c\">\n    <h2 class=\"atlas-type-h5\" id=\"tnt3-c\">No notifications yet</h2>\n    <section class=\"atlas-empty-state\" data-variant=\"bordered\" aria-labelledby=\"tnt3-c-title\">\n      <svg class=\"atlas-empty-state__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z\"/><path d=\"M9.5 19a2.5 2.5 0 0 0 5 0\"/></svg>\n      <h3 class=\"atlas-empty-state__title\" id=\"tnt3-c-title\">Nothing has happened yet</h3>\n      <p class=\"atlas-empty-state__description\">Alerts about payments, sign-ins, account changes and statements appear here as they happen. An account opened today has none.</p>\n      <div class=\"atlas-empty-state__actions\"><a class=\"atlas-link\" href=\"#tnt3-settings\">Choose which alerts you get</a></div>\n    </section>\n  </section>\n</div>"
-    }
-   ]
   }
  ],
  "registry": {
@@ -31555,13 +30629,12 @@ window.ATLAS_DATA = {
   "counts": {
    "component": 116,
    "foundation": 2,
-   "template": 4,
-   "total": 122,
+   "total": 118,
    "cssSections": 116,
    "jsEnhancers": 71,
    "primitiveTokens": 156,
    "betaPrimitiveTokens": 18,
-   "semanticTokens": 189,
+   "semanticTokens": 199,
    "betaSemanticTokens": 40,
    "componentTokens": 382,
    "contracts": 116
@@ -31890,6 +30963,11 @@ window.ATLAS_DATA = {
    "version": "1.50.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.50.0: platform matrix, governance charter and generated platform token exports. The governance charter (_core/docs/governance.md, root GOVERNANCE.md) records Tabish as owner of core, every change as an RFC pull request with one template (.github/pull_request_template.md, _core/docs/rfc-template.md) approved by him, semver with a deprecation window, a generated CHANGELOG, axe-core as an allowed devDependency and part of the accessibility gate, and telemetry off. The platform matrix (_core/docs/platforms.md, root PLATFORMS.md, _external/platforms/MANIFEST.json) covers plain HTML web with no other JS framework, mobile native iOS SwiftUI and Android Jetpack Compose, Flutter, React Native, desktop native macOS and Windows, embedded and automotive, conversational and voice, and email; spatial is not required. New _core/platforms.mjs generates from the DTCG tokens: Swift (SwiftUI Color and dynamic UIColor), Kotlin (Compose), Dart (Flutter), TypeScript (React Native), email static CSS and value tables, an embedded and automotive palette in day, night and high-contrast day and night with measured contrast and guidance, a conversational and voice prompt token set (atlas.voice/1) and a resolved JSON for any other surface. The build parses every export back and fails on a missing, duplicated or drifted value; the exports ship in the kit. llms.txt, llms-full.txt, the docs and the README cover the new surface."
+  },
+  {
+   "version": "1.51.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.51.0: haptic and audio cue tokens, opt-in telemetry, the overview dark preview fix, templates removed and the canvas made the page. New _core/feedback.json in DTCG format (atlas.feedback/1): six haptic patterns (light, medium, heavy, success, warning, error) each with duration in ms and intensity from 0 to 1, and four opt-in audio cues (success, error, warning, notification) each with duration and tone descriptor; declared as --atlas-* custom properties, checked by the build for names, ranges and the audio opt-in flag, and documented in _core/docs/tokens.md, the Haptics and audio page and the pack. New Atlas.telemetry module in _core/atlas.js, off by default: Atlas.telemetry.enable(endpoint, { intervalMs }) is the explicit opt-in for one http(s) endpoint; track(event, props) accepts the six aggregate events with flat scalar props and no personal data; the queue is bounded, flush() posts it, disable() clears it, and enabled(), pending(), sent() and events report state. While off nothing is queued, sent or timed; the smoke test checks that nothing is sent by default and that an enabled endpoint receives exactly the queued batch. The overview See it live Dark tab is fixed at the token layer: tier-3 component tokens are now recomputed on any element that sets data-theme, data-contrast, data-density or data-brand, so a dark subtree renders components in dark tokens instead of inheriting light values resolved at :root. Templates are removed completely: the four template specs, the Templates group and nav link, overview template cards and stats, canvas template seeds and composer branch, docs, llms and build checks. The Canvas page is now the workspace itself: the long guide prose below it is gone, the frame fills the page, a right-click context menu on the empty canvas offers Add component (a searchable list of every Atlas component by plain name), Paste, Undo, Clear and Preview, and the toolbar carries a + Add component button; the prompt bar stays. Documented in the governance charter, README, llms.txt and the pack."
   }
  ],
  "colorPalettes": {

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "list",
   "version": "1.0.0",
-  "atlas": "1.50.0",
+  "atlas": "1.51.0",
   "status": "stable",
   "description": "Plain, divided or bordered list. Interactive rows are links or buttons that fill the row.",
   "root": {
@@ -20,10 +20,6 @@
         "divided",
         "bordered"
       ]
-    },
-    "aria-label": {
-      "attr": "aria-label",
-      "type": "string"
     }
   },
   "slots": {
@@ -113,7 +109,7 @@
   "examples": [
     {
       "title": "Plain list",
-      "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Design tokens</span><span class=\"atlas-list__meta\">Updated today</span></span><span class=\"atlas-list__end\"><bdi>12</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Components</span><span class=\"atlas-list__meta\">Updated yesterday</span></span><span class=\"atlas-list__end\"><bdi>72</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Page templates</span><span class=\"atlas-list__meta\">Updated <time datetime=\"2026-12-03\">03/Dec/2026</time></span></span><span class=\"atlas-list__end\"><bdi>7</bdi></span></li>\n  </ul>"
+      "html": "<ul class=\"atlas-list\" role=\"list\" data-variant=\"plain\">\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Design tokens</span><span class=\"atlas-list__meta\">Updated today</span></span><span class=\"atlas-list__end\"><bdi>12</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Components</span><span class=\"atlas-list__meta\">Updated yesterday</span></span><span class=\"atlas-list__end\"><bdi>72</bdi></span></li>\n    <li class=\"atlas-list__item\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">Page layouts</span><span class=\"atlas-list__meta\">Updated <time datetime=\"2026-12-03\">03/Dec/2026</time></span></span><span class=\"atlas-list__end\"><bdi>7</bdi></span></li>\n  </ul>"
     }
   ]
 }

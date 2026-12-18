@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.50.0",
+ "version": "1.51.0",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",

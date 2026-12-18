@@ -3,7 +3,7 @@
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.50.0';
+const version = '1.51.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;
@@ -39,6 +39,7 @@ exports.openDialog = openDialog;
 exports.overlays = _index$2;
 exports.prefs = theme$2;
 exports.theme = theme;
+exports.telemetry = telemetry;
 exports.toast = toast;
 exports.uid = uid;
 exports.version = version;

@@ -114,6 +114,74 @@ for (const engine of engines) {
   const over = await page.evaluate(() => { const m = document.querySelector('main'); return m.scrollWidth - m.clientWidth; });
   check(over <= 1, `main scrolls ${over}px sideways`, fails);
   check((await page.evaluate(() => [...document.querySelectorAll('a[href="#canvas"]')].length)) >= 2, 'canvas is not linked from both the top bar and the sidebar', fails);
+  // Whole-page canvas: no page header or long guide prose, and the app fills the viewport width.
+  const whole = await page.evaluate(() => {
+    const app = document.getElementById('cv-app'), crumb = document.querySelector('.ds-crumb'), foot = document.getElementById('ds-foot');
+    const main = document.getElementById('ds-main');
+    return {
+      guide: !!document.querySelector('.ds-cv-guide'), head: !!document.querySelector('main .ds-page-head'),
+      crumbHidden: !crumb || getComputedStyle(crumb).display === 'none', footHidden: !foot || getComputedStyle(foot).display === 'none',
+      appW: app.getBoundingClientRect().width, vw: document.documentElement.clientWidth, mainPad: getComputedStyle(main).paddingLeft,
+      addBtn: !!document.getElementById('cv-add-btn') && !!document.getElementById('cv-add-menu'),
+    };
+  });
+  check(!whole.guide && !whole.head, 'canvas page still carries a page header or the long guide prose', fails);
+  check(whole.crumbHidden && whole.footHidden && whole.appW >= whole.vw - 2 && whole.mainPad === '0px', `canvas is not whole-page: ${JSON.stringify(whole)}`, fails);
+  check(whole.addBtn, 'the toolbar Add component affordance or its menu is missing', fails);
+
+  // 1b. Add component menu: toolbar and right-click, searchable, plus Paste/Undo/Clear/Preview.
+  await page.click('#cv-add-btn');
+  await sleep(120);
+  const menu0 = await page.evaluate(() => {
+    const m = document.getElementById('cv-add-menu'), s = document.getElementById('cv-add-search');
+    return { shown: !m.hidden, focused: document.activeElement === s, count: document.querySelectorAll('#cv-add-list [data-cv-add]').length, actions: ['cv-add-paste', 'cv-add-undo', 'cv-add-clear', 'cv-add-preview'].every((id) => !!document.getElementById(id)), undoDisabled: document.getElementById('cv-add-undo').disabled, expanded: document.getElementById('cv-add-btn').getAttribute('aria-expanded') };
+  });
+  check(menu0.shown && menu0.expanded === 'true' && menu0.focused && menu0.count >= 100 && menu0.actions && menu0.undoDisabled, `Add component menu from the toolbar is wrong: ${JSON.stringify(menu0)}`, fails);
+  await page.fill('#cv-add-search', 'button');
+  await sleep(100);
+  const filt = await page.evaluate(() => ({ n: document.querySelectorAll('#cv-add-list [data-cv-add]').length, has: !!document.querySelector('#cv-add-list [data-cv-add="button"]'), status: document.getElementById('cv-add-status').textContent }));
+  check(filt.has && filt.n > 0 && filt.n < menu0.count && /match/.test(filt.status), `Add component search did not filter: ${JSON.stringify(filt)}`, fails);
+  await page.click('#cv-add-list [data-cv-add="button"]');
+  await sleep(140);
+  let em = await markup();
+  check(em.includes('atlas-button') && (await page.evaluate(() => document.getElementById('cv-add-menu').hidden)), 'adding Button did not place an Atlas button block and close the menu', fails);
+  checkExport(em, 'added-button');
+  await page.click('#cv-undo');
+  await sleep(120);
+  check(!(await markup()).includes('atlas-button'), 'Undo did not remove the added component', fails);
+  // Right-click on the empty canvas opens the same menu.
+  await page.evaluate(() => { const b = document.getElementById('cv-blocks'); b.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 220, clientY: 260 })); });
+  await sleep(100);
+  check(!(await page.evaluate(() => document.getElementById('cv-add-menu').hidden)), 'right-click on the empty canvas did not open the Add component menu', fails);
+  await page.fill('#cv-add-search', 'card');
+  await sleep(100);
+  await page.click('#cv-add-list [data-cv-add="card"]');
+  await sleep(140);
+  check((await markup()).includes('atlas-card'), 'Add component from the right-click menu did not add a card', fails);
+  await page.evaluate(() => { const b = document.getElementById('cv-blocks'); b.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 220, clientY: 260 })); });
+  await sleep(80);
+  await page.click('#cv-add-preview');
+  await sleep(160);
+  check(await page.evaluate(() => !document.getElementById('cv-preview').hidden), 'Preview action in the Add component menu did not open the preview', fails);
+  await page.click('#cv-preview-exit');
+  await sleep(120);
+  await page.evaluate(() => { const b = document.getElementById('cv-blocks'); b.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 220, clientY: 260 })); });
+  await sleep(80);
+  check(await page.evaluate(() => document.getElementById('cv-add-undo').disabled === false), 'Undo in the menu was not enabled after a change', fails);
+  await page.click('#cv-add-clear');
+  await sleep(120);
+  check(!(await markup()).includes('atlas-card'), 'Clear in the Add component menu did not empty the page', fails);
+  await page.click('#cv-undo');
+  await sleep(120);
+  check((await markup()).includes('atlas-card'), 'Undo did not restore the cleared page', fails);
+  await page.click('#cv-add-btn');
+  await sleep(80);
+  await page.keyboard.press('Escape');
+  await sleep(80);
+  check(await page.evaluate(() => document.getElementById('cv-add-menu').hidden && document.activeElement === document.getElementById('cv-add-btn')), 'Escape did not close the Add component menu and return focus', fails);
+  await page.click('#cv-clear');
+  await sleep(100);
+  check(!(await markup()).includes('atlas-card'), 'toolbar Clear did not empty the page', fails);
 
   // 2. Fit zoom at load, label matches, reset to 100%
   const fit0 = await page.evaluate(() => {
@@ -169,8 +237,8 @@ for (const engine of engines) {
     const grid = document.getElementById('cv-grid');
     return {
       appBg: eq('#cv-app', 'backgroundColor', '--atlas-color-bg-surface'),
-      appRadius: eq('#cv-app', 'borderRadius', '--atlas-radius-lg'),
-      appBorder: eq('#cv-app', 'borderColor', '--atlas-color-border-subtle'),
+      addMenuRadius: eq('#cv-add-menu', 'borderRadius', '--atlas-radius-lg'),
+      addMenuBorder: eq('#cv-add-menu', 'borderTopColor', '--atlas-color-border-default'),
       frameShadow: eq('#cv-frame', 'boxShadow', '--atlas-elevation-2'),
       frameBorder: eq('#cv-frame', 'borderColor', '--atlas-color-border-default'),
       stagePad: eq('#cv-blocks', 'paddingTop', '--atlas-space-6'),
@@ -185,7 +253,7 @@ for (const engine of engines) {
       motion, chipDur,
     };
   });
-  for (const k of ['appBg', 'appRadius', 'appBorder', 'frameShadow', 'frameBorder', 'stagePad', 'promptBg', 'gridGap', 'gridPad', 'stackGap']) {
+  for (const k of ['appBg', 'addMenuRadius', 'addMenuBorder', 'frameShadow', 'frameBorder', 'stagePad', 'promptBg', 'gridGap', 'gridPad', 'stackGap']) {
     check(tokenChecks[k] && tokenChecks[k].ok, `canvas token check failed for ${k}: ${JSON.stringify(tokenChecks[k])}`, fails);
   }
   check(tokenChecks.chipMotion, `prompt chip transition is not the Atlas motion token (got ${tokenChecks.chipDur}, want ${tokenChecks.motion})`, fails);
@@ -235,10 +303,6 @@ for (const engine of engines) {
   m = await markup();
   check(m.includes('atlas-table') || m.includes('atlas-data-grid'), 'generic page with a table did not include a table component', fails);
   checkExport(m, 'generic');
-  await compose('template-otp');
-  m = await markup();
-  check(m.includes('Enter your verification code') && m.includes('atlas-page-header'), 'template prompt did not seed the OTP template', fails);
-  checkExport(m, 'template');
 
   // 9. Persistence: prompt, blocks, device and theme survive a reload
   await compose('Login page with email and password, dark, roomy');

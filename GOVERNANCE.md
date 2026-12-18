@@ -6,7 +6,7 @@ The governance charter for Atlas Design is [_core/docs/governance.md](_core/docs
 - Every change arrives as an RFC pull request using the one template at [.github/pull_request_template.md](.github/pull_request_template.md), also kept at [_core/docs/rfc-template.md](_core/docs/rfc-template.md).
 - Versioning is semver (MAJOR.MINOR.PATCH) with a deprecation window; CHANGELOG.md is generated from the release entries in `_core/atlas.data.js`.
 - axe-core is an allowed dependency and its WCAG A/AA gate is part of the bar: zero serious or critical violations.
-- Telemetry is off. Atlas sends nothing at runtime; adoption telemetry is opt-in and off by default.
+- Telemetry is off by default: `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; aggregate events only, no personal data or per-user identifiers.
 - Platform matrix: [_core/docs/platforms.md](_core/docs/platforms.md).
 
-Applies from 1.50.0.
+Applies from 1.51.0.

@@ -37,7 +37,14 @@ const TYPES = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
+const telemetryHits = [];
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && decodeURIComponent((req.url || '/').split('?')[0]) === '/__telemetry') {
+    let body = '';
+    req.on('data', (chunk) => { body += chunk; });
+    req.on('end', () => { try { telemetryHits.push(JSON.parse(body)); } catch (e) { telemetryHits.push({ raw: body }); } res.writeHead(204); res.end(); });
+    return;
+  }
   const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.join(root, rel === '/' ? 'index.html' : rel);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -160,6 +167,45 @@ const api = await page.evaluate(() => ({
 if (JSON.stringify(api.exported) !== JSON.stringify(api.documented)) {
   failures += 1;
   console.log(`FAIL api-keys: exported ${api.exported.join(',')} | documented ${api.documented.join(',')}`);
+}
+
+// Telemetry: off by default. track() and flush() before enable() must queue and send nothing.
+notes.length = 0;
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(120);
+const telemetryOff = await page.evaluate(() => {
+  const t = window.Atlas && window.Atlas.telemetry;
+  if (!t) return { ok: false };
+  const badEndpoints = [t.enable(''), t.enable('javascript:alert(1)'), t.enable('ftp://example.com/x')];
+  return { ok: true, enabled: t.enabled(), pending: t.pending(), sent: t.sent(), tracked: t.track('component.render', { component: 'button' }), flushed: t.flush(), badEndpoints: badEndpoints.every((x) => x === false) };
+});
+await page.waitForTimeout(200);
+if (!telemetryOff.ok || telemetryOff.enabled !== false || telemetryOff.pending !== 0 || telemetryOff.sent !== 0 || telemetryOff.tracked !== false || telemetryOff.flushed !== false || telemetryOff.badEndpoints !== true || telemetryHits.length !== 0) {
+  failures += 1;
+  console.log('FAIL telemetry-default: ' + JSON.stringify(telemetryOff) + ' server hits ' + telemetryHits.length);
+}
+// Opt-in: enable(same-origin endpoint) then track queues, flush sends one batch, disable stops.
+const telemetryOn = await page.evaluate(async (endpoint) => {
+  const t = window.Atlas.telemetry;
+  const on = t.enable(endpoint, { intervalMs: 60000 });
+  const rejected = t.track('not.a.real.event', { x: 1 });
+  const tracked = t.track('component.render', { component: 'button', count: 2 });
+  const pending = t.pending();
+  const flushed = t.flush();
+  await new Promise((r) => setTimeout(r, 200));
+  const sent = t.sent();
+  t.track('a11y.finding', { rule: 'color-contrast' });
+  t.disable();
+  const afterDisable = t.track('flow.ship', { flow: 'login' });
+  const pendingAfter = t.pending();
+  await new Promise((r) => setTimeout(r, 100));
+  return { on, rejected, tracked, pending, flushed, sent, afterDisable, pendingAfter, enabled: t.enabled() };
+}, `http://127.0.0.1:${server.address().port}/__telemetry`);
+const hit = telemetryHits[telemetryHits.length - 1];
+const hitEvents = hit && Array.isArray(hit.events) ? hit.events : [];
+if (!telemetryOn.on || telemetryOn.rejected !== false || telemetryOn.tracked !== true || telemetryOn.pending !== 1 || telemetryOn.flushed !== true || telemetryOn.sent !== 1 || telemetryOn.afterDisable !== false || telemetryOn.pendingAfter !== 0 || telemetryOn.enabled !== false || telemetryHits.length !== 1 || hitEvents.length !== 1 || hitEvents[0].event !== 'component.render' || hitEvents[0].props.component !== 'button') {
+  failures += 1;
+  console.log('FAIL telemetry-optin: ' + JSON.stringify(telemetryOn) + ' hits ' + JSON.stringify(telemetryHits));
 }
 
 await browser.close();

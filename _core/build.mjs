@@ -10,6 +10,7 @@
 //   _core/component-tokens.json                    tier-3 component tokens (aliases to semantic tokens)
 //   _core/contrast-high.json                       high-contrast semantic overrides (data-contrast="high")
 //   _core/agent-interaction.json                   agent interaction pattern set (atlas.agent/1)
+//   _core/feedback.json                            haptic patterns and opt-in audio cue tokens (atlas.feedback/1)
 //   _custom/brands.json                            brands
 //   _core/atlas.data.js                            component specs, examples and guides (everything except "tokens", "brands" and "registry.counts")
 //   _core/atlas.css                               styles (except the parts below)
@@ -138,6 +139,48 @@ function collect(node, trail, layer, file) {
 }
 collect(PRIM, [], 'primitive', '_core/primitives.json');
 collect(SEM, [], 'semantic', '_core/semantics.json');
+
+// ---------------------------------------------------------------- 2a. feedback cues (haptics and audio)
+const CUE_GROUPS = { haptic: ['light', 'medium', 'heavy', 'success', 'warning', 'error'], audio: ['success', 'error', 'warning', 'notification'] };
+const cueTokens = [];
+{
+  let FB;
+  try { FB = JSON.parse(read('_core/feedback.json')); } catch (e) { fail(`_core/feedback.json: invalid JSON. ${e.message}`); FB = {}; }
+  if (FB.$pattern !== 'atlas.feedback/1') fail('_core/feedback.json: $pattern must be "atlas.feedback/1".');
+  for (const [g, names] of Object.entries(CUE_GROUPS)) {
+    const grp = FB[g];
+    if (!grp || typeof grp !== 'object' || Array.isArray(grp)) { fail(`_core/feedback.json: group "${g}" is missing.`); continue; }
+    const extra = Object.keys(grp).filter((k) => !k.startsWith('$') && !names.includes(k));
+    if (extra.length) fail(`_core/feedback.json ${g}: unexpected entries ${extra.join(', ')}.`);
+    if (!String(grp.$description || '').trim()) fail(`_core/feedback.json ${g}: $description is required.`);
+    for (const n of names) {
+      const raw = grp[n];
+      const where = `_core/feedback.json ${g}.${n}`;
+      if (!raw || typeof raw !== 'object') { fail(`${where}: token is missing.`); continue; }
+      const ext = raw.$extensions && raw.$extensions.atlas;
+      if (raw.$type !== 'string') fail(`${where}: $type must be "string".`);
+      if (typeof raw.$value !== 'string' || !raw.$value.trim()) fail(`${where}: $value must be a non-empty string.`);
+      if (!String(raw.$description || '').trim()) fail(`${where}: $description is required.`);
+      if (!ext || typeof ext !== 'object') { fail(`${where}: $extensions.atlas is required.`); continue; }
+      const cssVar = `--atlas-${g}-${n}`;
+      if (ext.cssVar !== cssVar) fail(`${where}: $extensions.atlas.cssVar must be ${cssVar}.`);
+      if (!(Number.isFinite(ext.durationMs) && ext.durationMs > 0 && ext.durationMs <= 1000)) fail(`${where}: durationMs must be a number of milliseconds above 0 and at most 1000.`);
+      if (ext.status && ext.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${ext.status}". Use "beta" or omit it.`);
+      if (g === 'haptic') {
+        if (!(Number.isFinite(ext.intensity) && ext.intensity > 0 && ext.intensity <= 1)) fail(`${where}: intensity must be a number above 0 and at most 1.`);
+      } else {
+        if (typeof ext.tone !== 'string' || !ext.tone.trim()) fail(`${where}: tone must describe the sound.`);
+        if (ext.optIn !== true) fail(`${where}: audio cues must set $extensions.atlas.optIn to true; audio is never on by default.`);
+      }
+      if (byPath.has(`${g}.${n}`)) fail(`${where}: defined twice.`);
+      const t = { id: `${g}.${n}`, layer: 'semantic', file: '_core/feedback.json', type: 'string', value: raw.$value, description: raw.$description, cssVar, modes: {}, status: ext.status || '', set: 'base', cue: g, durationMs: ext.durationMs, intensity: ext.intensity, tone: ext.tone, optIn: ext.optIn === true };
+      byPath.set(t.id, t);
+      tokens.push(t);
+      cueTokens.push(t);
+    }
+  }
+  warnings.push(`feedback cues: ${cueTokens.filter((t) => t.cue === 'haptic').length} haptic patterns, ${cueTokens.filter((t) => t.cue === 'audio').length} audio cues (opt-in, off by default)`);
+}
 const byVar = new Map(tokens.map((t) => [t.cssVar, t]));
 
 // references: they resolve, primitives never point at semantics, and nothing loops
@@ -256,13 +299,14 @@ const decls = (list, mode, pad) => list.map((t) => `${pad}${t.cssVar}: ${toCss(r
 const inSet = (s, layer) => tokens.filter((t) => t.set === s && (!layer || t.layer === layer));
 function tokenSection() {
   const prim = tokens.filter((t) => t.layer === 'primitive');
-  const base = inSet('base', 'semantic');
+  const base = inSet('base', 'semantic').filter((t) => !t.cue);
+  const cues = tokens.filter((t) => t.cue);
   const theme = inSet('theme');
   const dens = inSet('density');
   const dspace = inSet('densitySpace');
   const motion = inSet('motion');
   const P2 = '    ', P3 = '      ';
-  return `/* Generated from _core/primitives.json and _core/semantics.json by node _core/build.mjs. Edit those files, not this section. */
+  return `/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build.mjs. Edit those files, not this section. */
 /* Primitives (raw values), semantics (meaning, switched by data-theme), density (data-density) and motion (OS setting). */
 @layer atlas.tokens {
   /* Primitives */
@@ -273,6 +317,11 @@ ${decls(prim, null, P2)}
   /* Mode-independent semantic tokens (focus) */
   :root {
 ${decls(base, null, P2)}
+  }
+
+  /* Feedback cues: haptic patterns and opt-in audio cues (declared for tools and native surfaces; CSS does not play them) */
+  :root {
+${decls(cues, null, P2)}
   }
 
   /* Theme: light (default) */
@@ -328,8 +377,13 @@ ${decls(motion, 'reduced', P3)}
     }
   }
 
-  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component. */
-  :root {
+  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component.
+     Recomputed on any element that sets theme, contrast, density or brand, so a subtree can switch modes. */
+  :root,
+  [data-theme],
+  [data-contrast],
+  [data-density],
+  [data-brand] {
 ${componentTokens.map((t) => `${P2}${t.cssVar}: ${toCss(t.value)};`).join('\n')}
   }
 
@@ -523,25 +577,11 @@ for (const s of specs) {
   if (seen.has(s.name)) fail(`${w}: name used twice.`);
   seen.add(s.name);
   for (const k of ['name', 'status', 'since', 'group', 'type', 'description']) if (!s[k]) fail(`${w}: "${k}" is missing.`);
-  if (!['component', 'foundation', 'template'].includes(s.type)) fail(`${w}: type must be component, foundation or template.`);
-  // A template is a screen composed of components and semantic tokens, so it owns no styles of its own:
-  // cssSection is null and the two section checks below are skipped for templates only, with this comment.
-  // Everything else on the ready bar (anatomy, states, two examples, since) still applies to a template.
-  if (s.type !== 'template') {
-    if (!s.cssSection) fail(`${w}: "cssSection" is missing.`);
-    if (s.cssSection && !cssSectionOf(s.cssSection)) fail(`${w}: cssSection "${s.cssSection}" has no section in _core/atlas.css.`);
-    if (s.type === 'foundation' ? !/^(Base|Layout)/.test(s.cssSection) : s.cssSection !== s.name) fail(`${w}: cssSection must be ${s.type === 'foundation' ? '"Base: native HTML elements" or "Layout primitives"' : `"${s.name}"`}.`);
-  }
-  // A template declares what it is built from: `uses` names the component and foundation specs it composes,
-  // and every name must be a real spec. That is the check that stops a template drifting away from the system.
-  if (s.type === 'template') {
-    if (!Array.isArray(s.uses) || !s.uses.length) fail(`${w}: a template must list the specs it composes in "uses".`);
-    else for (const u of s.uses) {
-      if (!specNames.has(u)) fail(`${w}: uses "${u}", which is not a spec.`);
-      else if (u === s.name) fail(`${w}: uses itself.`);
-      else if ((specs.find((x) => x.name === u) || {}).type === 'template') fail(`${w}: uses the template "${u}". A template is composed of components and foundations; several templates make a page.`);
-    }
-  } else if (s.uses) fail(`${w}: "uses" is for templates only.`);
+  if (!['component', 'foundation'].includes(s.type)) fail(`${w}: type must be component or foundation.`);
+  if (s.uses !== undefined) fail(`${w}: "uses" is not allowed; templates were removed in 1.51.0 and pages are composed in the Canvas from components.`);
+  if (!s.cssSection) fail(`${w}: "cssSection" is missing.`);
+  if (s.cssSection && !cssSectionOf(s.cssSection)) fail(`${w}: cssSection "${s.cssSection}" has no section in _core/atlas.css.`);
+  if (s.type === 'foundation' ? !/^(Base|Layout)/.test(s.cssSection) : s.cssSection !== s.name) fail(`${w}: cssSection must be ${s.type === 'foundation' ? '"Base: native HTML elements" or "Layout primitives"' : `"${s.name}"`}.`);
   if (D.groups && !D.groups.some(([g]) => g === s.group)) fail(`${w}: group "${s.group}" is not in groups.`);
   if (s.jsEnhancer && !jsTitles.includes(s.jsEnhancer)) fail(`${w}: jsEnhancer "${s.jsEnhancer}" has no section in _core/atlas.js.`);
   if (!s.jsEnhancer && jsTitles.includes(s.name)) fail(`${w}: _core/atlas.js has a section for it but jsEnhancer is null.`);
@@ -556,6 +596,7 @@ for (const s of specs) {
     if (styled.length) scaffolded.add(s.name);
   }
 }
+if (specs.some((s) => s.type === 'template')) fail('_core/atlas.data.js: template specs are removed; type must be component or foundation.');
 if (scaffolded.size) warn(`Inline styles that size or place a preview (not part of the component) in examples of: ${[...scaffolded].join(', ')}.`);
 const G = D.guides || {};
 for (const pg of [...((G.pages || {}).guides || []), ...((G.pages || {}).foundations || [])]) if (!pg.id || !pg.title || !pg.lead) fail(`_core/atlas.data.js guides.pages: every page needs id, title and lead (${pg.id || '?'}).`);
@@ -619,7 +660,6 @@ D.registry = D.registry || {};
 D.registry.counts = {
   component: specs.filter((s) => s.type === 'component').length,
   foundation: specs.filter((s) => s.type === 'foundation').length,
-  template: specs.filter((s) => s.type === 'template').length,
   total: specs.length,
   cssSections: [...cssTitles].filter((t) => t.startsWith('Component: ')).length,
   jsEnhancers: specs.filter((s) => s.jsEnhancer).length,
@@ -848,7 +888,7 @@ const contractExampleDocs = [];
   if (drifts.length) fail(`contract drift (generated contracts vs specs): ${drifts.slice(0, 20).join('; ')}${drifts.length > 20 ? ` (+${drifts.length - 20} more)` : ''}.`);
   else warnings.push(`drift check: ${compSpecs.length} contracts match their specs`);
 
-  // Validate every spec example (including templates) against the contracts. Relax slot requirements or slot/root element lists
+  // Validate every spec example against the contracts. Relax slot requirements or slot/root element lists
   // only where real documented examples intentionally vary; then require zero errors on the final contracts.
   const cssClassSet = new Set([...classes, ...jsClasses]);
   for (const sp of specs) for (const ex of sp.examples || []) contractExampleDocs.push({ where: `${sp.name} example "${ex.title}"`, html: String(ex.html || '') });
@@ -1406,10 +1446,10 @@ Events are \`atlas:<name>\` on the component root or \`document\` (open, close, 
 
 Every specification belongs to one group, and has one type. The JavaScript for newer components lives in the \`Atlas.extended\` namespace whatever their group.
 
-| Group | Id | Components | Foundations | Templates |
-|---|---|---|---|---|
-${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g && x.type === k).length; return `| ${l} | \`${g}\` | ${n('component')} | ${n('foundation')} | ${n('template')} |`; }).join('\n')}
-| **All** | | **${c.component}** | **${c.foundation}** | **${c.template}** |
+| Group | Id | Components | Foundations |
+|---|---|---|---|
+${D.groups.map(([g, l]) => { const n = (k) => specs.filter((x) => x.group === g && x.type === k).length; return `| ${l} | \`${g}\` | ${n('component')} | ${n('foundation')} |`; }).join('\n')}
+| **All** | | **${c.component}** | **${c.foundation}** |
 
 ### The folder
 
@@ -1434,9 +1474,9 @@ ${G.browsers.notes.map((x) => `- ${x}`).join('\n')}`;
 
   S.overview = (L) => `### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${Object.keys(contracts).length} generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.total} specifications (${c.component} components and ${c.foundation} foundations), ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${Object.keys(contracts).length} generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
-- **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
+- **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\`, a versioned pack and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
 - **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
@@ -1446,7 +1486,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 ### Get started
 
 1. **Load the assets.** Copy \`_core\` and \`_custom\`, then link the stylesheet, overrides and script in the head.
-2. **Compose with Atlas.** Open the Canvas or a template, then copy only Atlas classes and \`data-*\` variants.
+2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and \`data-*\` variants.
 
 See every component live in [index.html](${L.index}) (double-click it).`;
 
@@ -1567,6 +1607,20 @@ ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
 ### Easing primitives
 
 ${simpleTable(pick(/^--atlas-easing-/), false)}${classBlock('motion')}`;
+  S.feedback = () => {
+    const hap = tokens.filter((t) => t.cue === 'haptic');
+    const aud = tokens.filter((t) => t.cue === 'audio');
+    const table = (rows, cols, cells) => `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n${rows.map((t) => `| \`${t.cssVar}\` | ${cells(t).join(' | ')} |`).join('\n')}`;
+    return `Feedback cues live in \`_core/feedback.json\` as DTCG tokens (\`atlas.feedback/1\`), are declared as \`--atlas-*\` custom properties and are checked by the build: every haptic pattern has a duration in milliseconds and an intensity from 0 to 1, every audio cue has a duration and a tone and is opt-in. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API, audio stays off until the product turns it on, and both respect the device's reduced-motion, haptics and sound settings.
+
+### Haptic patterns
+
+${table(hap, ['Token', 'Value', 'Duration', 'Intensity', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, String(t.intensity), cell(t.description)])}
+
+### Audio cues (opt-in)
+
+${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, cell(t.tone), t.optIn ? 'Yes' : 'No', cell(t.description)])}`;
+  };
   const layoutSizeRe = /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/;
   S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false) + classBlock('layout');
   S.other = () => simpleTable([...pick(/^--atlas-size-/).filter((t) => !layoutSizeRe.test(t.cssVar)), ...pick(/^--atlas-opacity-/)]);
@@ -1628,7 +1682,7 @@ ${rows}`;
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
 | \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart, React Native, email static CSS and tables, embedded palette, voice prompt tokens and the resolved JSON; \`MANIFEST.json\` lists each. |
 
-The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
+The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
 
 ### Agent interaction patterns
 
@@ -1646,13 +1700,13 @@ ${eventRows}
 
 ### Telemetry and privacy
 
-Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers: \`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\` and \`flow.ship\`. A product that opts in brings its own endpoint; Atlas itself sends nothing.`;
+Atlas ships no analytics and makes no network calls by default. The one opt-in channel is \`Atlas.telemetry\` in \`_core/atlas.js\`, off until a product calls \`Atlas.telemetry.enable(endpoint)\` with its own http(s) endpoint: while off, nothing is queued, sent or timed; \`track(event, props)\` accepts only the six aggregate events (\`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\`, \`flow.ship\`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory and \`flush()\` sends it to that endpoint; \`disable()\` clears it. \`enabled()\`, \`pending()\` and \`sent()\` report state and \`events\` lists the allowed names. The smoke test proves that nothing is sent by default.`;
   };
 
   S.canvas = (L) => [
     "The Canvas page (`#canvas`) is a prompt-first page builder: describe a page, press Compose page, and a deterministic offline composer turns the prompt into a layout intent and Atlas blocks, then exports one HTML file.",
     "",
-    "- Prompt composer: no model and no network call. The prompt is parsed into a page kind (login, sign up, dashboard, contact, settings, pricing, landing, form, a template name or a generic page), fields, stat count, spacing gap from the Atlas space scale, density, theme, high contrast and alert tone; the same prompt always gives the same page.",
+    "- Prompt composer: no model and no network call. The prompt is parsed into a page kind (login, sign up, dashboard, contact, settings, pricing, landing, form or a generic page), fields, stat count, spacing gap from the Atlas space scale, density, theme, high contrast and alert tone; the same prompt always gives the same page.",
     "- Atlas only: built blocks come from the component specs and layout blocks, using atlas-* classes, data-* contract attributes and Atlas tokens, with no inline styles, no scaffolding classes and no external assets.",
     "- Tokens everywhere: the canvas chrome and stage draw spacing from the Atlas space scale, and radius, elevation, motion, colour and type from Atlas semantic tokens; the grid overlay uses space-4 gutters and space-6 margins (space-4 on mobile) and never enters the export.",
     "- Edit and inspect: click a block on the stage or in the outline to edit its text or variant and layout Gap, Columns, Padding, Surface, Justify or Align in the inspector; Move, Duplicate and Delete sit above the controls; Undo or Ctrl/Cmd Z restores the last change and Clear resets the page.",
@@ -1671,10 +1725,7 @@ Atlas makes no network calls at runtime and ships no analytics or telemetry. Any
       const R = [`#### ${s.name}`, '', `${s.description} [See it live](${L.index}#c/${s.name}).`, ''];
       if (s.ai?.whenToUse) R.push(`- **Use for:** ${s.ai.whenToUse}`);
       if (s.ai?.whenNotToUse) R.push(`- **Not for:** ${s.ai.whenNotToUse}`);
-      // A template owns no CSS section: it is composed of the specs in `uses`, which the build checks.
-      const cssWhere = s.cssSection ? `\`${s.cssSection}\`` : 'none: composed from the specs it uses';
-      R.push(`- **Type:** ${s.type}. **CSS section:** ${cssWhere}. **JS enhancer:** ${s.jsEnhancer ? `\`${s.jsEnhancer}\`` : 'none (CSS-only or native)'}. **Native base:** ${s.native}. **Status:** ${s.status}.`);
-      if (s.uses?.length) R.push(`- **Uses:** ${s.uses.map((u) => `\`${u}\``).join(', ')}`);
+      R.push(`- **Type:** ${s.type}. **CSS section:** \`${s.cssSection}\`. **JS enhancer:** ${s.jsEnhancer ? `\`${s.jsEnhancer}\`` : 'none (CSS-only or native)'}. **Native base:** ${s.native}. **Status:** ${s.status}.`);
       const parts = (s.anatomy || []).map((a) => `\`${a.selector}\`${a.required ? '' : ' (optional)'}`);
       if (parts.length) R.push(`- **Anatomy:** ${parts.join(', ')}`);
       if (s.variants) R.push(`- **Variants:** ${Object.entries(s.variants).map(([k, v]) => `\`${k}\` ${v.join(' / ')}`).join('; ')}`);
@@ -1687,24 +1738,18 @@ Atlas makes no network calls at runtime and ships no analytics or telemetry. Any
       if (s.doDont?.dont?.length) R.push(`- **Don't:** ${s.doDont.dont.join('; ')}`);
       if (s.ai?.usageHints?.length) R.push(`- **Notes:** ${s.ai.usageHints.map((x) => x.replace(/[.:]?\s*$/, '.')).join(' ')}`);
       if (s.related?.length) R.push(`- **Related:** ${s.related.join(', ')}`);
-      // Every template example is carried here; a component keeps to its canonical example.
       // A component keeps to its canonical example; the rest are live in index.html.
-      const exs = s.type === 'template' ? s.examples || [] : (s.examples || []).slice(0, 1);
+      const exs = (s.examples || []).slice(0, 1);
       for (const ex of exs) R.push('', `${ex.title}:`, '', '```html', ex.html.trim(), '```');
       return R.join('\n');
     };
     const ofType = (g, k) => specs.filter((s) => s.group === g && s.type === k);
     return `Copy the markup, then change only text, values and ids. Every entry in \`_core/atlas.data.js\` has further examples, and \`index.html\` shows them live.
 
-Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}), \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`), or \`template\` (a whole screen composed of the other two, ${nType('template')}). A component names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${c.foundation} foundations live in the Base and Layout primitives sections, so ${c.cssSections} + ${c.foundation} = ${c.component}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.component}. The rest are CSS-only or native HTML by design. A template owns no section of its own; it declares \`uses\`, the specs it is built from, and the build checks every name.
+Each specification has a **type**: \`component\` (a reusable UI element, ${nType('component')}) or \`foundation\` (styles for native HTML or layout primitives, ${nType('foundation')}: \`text\` and \`layout\`). A component names its **CSS section** in \`_core/atlas.css\` and its **JS enhancer** in \`_core/atlas.js\`. Every component has its own section, named after it (${c.cssSections} sections); the ${c.foundation} foundations live in the Base and Layout primitives sections, so ${c.cssSections} + ${c.foundation} = ${c.component}. Only interactive entries have a JavaScript enhancer: ${c.jsEnhancers} of ${c.component}. The rest are CSS-only or native HTML by design.
 
 ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type === 'component')).map((g) => { const l = ofType(g, 'component'); return `### ${GROUPS[g]} (${l.length})\n\n${l.map(block).join('\n\n')}`; }).join('\n\n')}
-
-### Templates (${nType('template')})
-
-Screens, not elements: each one is components arranged with the layout primitives and semantic tokens, and its \`uses\` list is checked by the build against the specs it names.
-
-${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
+`;
   };
 
 
@@ -1741,16 +1786,14 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       tok.component[t.cssVar] = (byPath.get(ref) || {}).cssVar || ref;
     }
     const comp = (sp) => {
-      const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : sp.type === 'template' ? ' (template)' : ''}`, line(sp.description)];
+      const o = [`### ${sp.name}${sp.type === 'foundation' ? ' (foundation)' : ''}`, line(sp.description)];
       if (sp.type === 'component') o.push(`Contract: _core/contracts/${sp.name}.json`);
-      if (sp.uses && sp.uses.length) o.push(`Uses: ${sp.uses.join(', ')}`);
       const v = Object.entries(sp.variants || {}).map(([k, a]) => `\`${k}\`: ${a.join(' ')}`);
       if (v.length) o.push(`Variants: ${v.join(' · ')}`);
       if ((sp.sizes || []).length) o.push(`Sizes: ${sp.sizes.join(', ')}`);
       if (sp.ai && sp.ai.whenToUse) o.push(`Use for: ${line(sp.ai.whenToUse)}`);
       if (sp.ai && sp.ai.whenNotToUse) o.push(`Not for: ${line(sp.ai.whenNotToUse)}`);
-      // A template ships its examples as written.
-      const exs = sp.type === 'template' ? sp.examples || [] : (sp.examples || []).slice(0, 1);
+      const exs = (sp.examples || []).slice(0, 1);
       for (const ex of exs) o.push('```html', ex.html, '```');
       if (sp.keyboard && sp.keyboard.length) o.push(`Keyboard: ${sp.keyboard.map((k) => `${k.keys}: ${line(k.action)}`).join('; ')}`);
       if (sp.states && sp.states.length) o.push(`States: ${sp.states.map((x) => `${x.name} (${line(x.how)})`).join('; ')}`);
@@ -1762,7 +1805,6 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       return `## ${label} (${list.length})\n\n${list.map(comp).join('\n\n')}`;
     }).join('\n\n');
     const foundations = specs.filter((x) => x.type === 'foundation');
-    const templates = specs.filter((x) => x.type === 'template');
     const page = [
       '<!doctype html>',
       `<html lang="en" dir="ltr" data-theme="light" data-brand="default" data-density="comfortable">`,
@@ -1800,7 +1842,7 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
     return [
       `${GEN}# Atlas Design ${version}: import pack`,
       '',
-      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components, ${c.foundation} foundations and ${c.template} templates) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
+      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components and ${c.foundation} foundations) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
       '',
       'The site publishes its machine-readable surface at the root: \`llms.txt\` (a short index of everything below), \`llms-full.txt\` (the documents in full), \`robots.txt\` (AI crawlers allowed, sitemap named) and \`sitemap.xml\` (every route).',
       '',
@@ -1840,21 +1882,16 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
       '',
       foundations.map(comp).join('\n\n'),
       '',
-      `## Templates (${templates.length})`,
-      '',
-      'Screens, not elements. Each one is components arranged with the layout primitives and tokens, and it lists in `Uses` the specs the build checks it against. A page is several templates; a template is the unit to reach for first.',
-      '',
-      templates.map(comp).join('\n\n'),
-      '',
       '## Machine files',
       '',
       '- `_core/contracts/index.json`: index of the generated component contracts; one contract per component at `_core/contracts/<name>.json` and the schema at `_core/contracts/schema.json`.',
       '- `_core/component-tokens.json`: tier-3 component tokens in DTCG format.',
       '- `_core/contrast-high.json`: high-contrast semantic overrides for `data-contrast="high"` in light and dark.',
       '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
+      '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG format (`atlas.feedback/1`).',
       '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
       '',
-      'No telemetry, no network calls, no runtime dependency; any adoption telemetry is opt-in and off by default.',
+      'No network calls and no runtime dependency; telemetry is off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; events stay aggregate, with no personal data and no per-user identifiers.',
       '',
       '## Class index',
       '',
@@ -1882,7 +1919,7 @@ ${specs.filter((s) => s.type === 'template').map(block).join('\n\n')}`;
   const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
-    ['components', 'Components', 'The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.', [['Rules', S.rules], comps]],
+    ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], comps]],
     ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
@@ -2048,7 +2085,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
     out['llms.txt'] = [
       '# Atlas Design',
       '',
-      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations, ${c.template} templates), rules, examples and a page builder.`,
+      `> A general, industry-agnostic design system: one stylesheet, one script and one data file. ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens, ${c.total} specifications (${c.component} components, ${c.foundation} foundations), rules, examples and a page builder.`,
       '',
       `Version ${version}, released ${day}. Live at ${SITE}/.`,
       '',
@@ -2056,7 +2093,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
       '## Docs',
       `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
-      `- [Components](${doc('components')}): every component and template with its markup, anatomy and notes.`,
+      `- [Components](${doc('components')}): every component with its markup, anatomy and notes.`,
       `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
       `- [Governance](${doc('governance')}): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.`,
@@ -2075,7 +2112,10 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
+      `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,
       `- [Sitemap](${SITE}/sitemap.xml) and [robots.txt](${SITE}/robots.txt)`,
+      '',
+      'Telemetry: off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; aggregate events only, no personal data.',
       '',
       '## Guides',
       '',

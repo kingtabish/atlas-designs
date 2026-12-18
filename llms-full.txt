@@ -1,6 +1,6 @@
-# Atlas Design 1.50.0, full documentation
+# Atlas Design 1.51.0, full documentation
 
-# Atlas Design 1.50.0: Overview
+# Atlas Design 1.51.0: Overview
 
 What Atlas is and how it is built.
 
@@ -13,14 +13,14 @@ Overview · [Components](components.md) · [Tokens](tokens.md) · [Accessibility
 
 ## Overview
 
-A general, industry-agnostic design system: tokens, components, templates and rules for pages that people and AI agents can read.
+A general, industry-agnostic design system: tokens, components and rules for pages that people and AI agents can read.
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 122 specifications (116 components, 2 foundations, 4 templates), 156 primitive, 189 semantic and 382 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 156 primitive, 199 semantic and 382 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
-- **General and neutral.** Industry-agnostic tokens, components and templates in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 156 primitive, 189 semantic and 382 component tokens across light, dark, high contrast, density and motion.
+- **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
+- **Tokens, one value each.** 156 primitive, 199 semantic and 382 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt`, a versioned pack and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
@@ -29,7 +29,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 ### Get started
 
 1. **Load the assets.** Copy `_core` and `_custom`, then link the stylesheet, overrides and script in the head.
-2. **Compose with Atlas.** Open the Canvas or a template, then copy only Atlas classes and `data-*` variants.
+2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and `data-*` variants.
 
 See every component live in [index.html](../../index.html) (double-click it).
 
@@ -48,7 +48,7 @@ See every component live in [index.html](../../index.html) (double-click it).
 | `_core/validate.mjs` | Zero-dependency validator: `node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>`; exits 1 on errors. |
 | `_external/platforms/` | Generated platform exports: Swift, Kotlin, Dart, React Native, email static CSS and tables, embedded palette, voice prompt tokens and the resolved JSON; `MANIFEST.json` lists each. |
 
-The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example and template against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
+The build regenerates the contracts from `_core/atlas.data.js`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured `code`, `component`, `part`, `expected` and `got` fields). The JSON output of `--json` is a stable consumer shape: `{ validator, contracts, files, ok, errors }`.
 
 ### Agent interaction patterns
 
@@ -79,7 +79,7 @@ Provenance uses `data-agent-origin="generated|suggested|automated"` with a visib
 
 ### Telemetry and privacy
 
-Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers: `component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use` and `flow.ship`. A product that opts in brings its own endpoint; Atlas itself sends nothing.
+Atlas ships no analytics and makes no network calls by default. The one opt-in channel is `Atlas.telemetry` in `_core/atlas.js`, off until a product calls `Atlas.telemetry.enable(endpoint)` with its own http(s) endpoint: while off, nothing is queued, sent or timed; `track(event, props)` accepts only the six aggregate events (`component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use`, `flow.ship`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory and `flush()` sends it to that endpoint; `disable()` clears it. `enabled()`, `pending()` and `sent()` report state and `events` lists the allowed names. The smoke test proves that nothing is sent by default.
 
 ## Load Atlas, API and folder
 
@@ -108,7 +108,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.50.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.51.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
 | `theme` | `Atlas.theme.set('light' \| 'dark' \| 'auto')` | Shortcut for the theme. Also `get()`, `resolved()` (light or dark after auto) and `toggle()`. |
@@ -126,6 +126,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 | `overlays` | `Atlas.overlays` | Overlay, feedback and navigation enhancers: `init`, one `init<Component>` per component, `openDialog`, `closeDialog`, `requestClose` and `toast`. |
 | `data` | `Atlas.data` | Data display enhancers: `init`, one `init<Component>` per component, and the custom element `AtlasDataGrid`. |
 | `extended` | `Atlas.extended` | Enhancers for the newer components (command palette, tour, split pane and others): `init`, `define`, `commandPalette` and `kbd`. |
+| `telemetry` | `Atlas.telemetry` | Opt-in adoption telemetry, off by default. `enable(endpoint, { intervalMs })` turns it on for one http(s) endpoint (returns false for anything else), `disable()` turns it off and clears the queue, `track(event, props)` queues one of the six documented events (`component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use`, `flow.ship`) with flat scalar props, `flush()` sends the queue, `enabled()` and `pending()` report state, `sent()` gives the count handed to the endpoint, and `events` lists the allowed names. While off nothing is queued, sent or timed. |
 
 Events are `atlas:<name>` on the component root or `document` (open, close, select, change, dismiss, sort, page, toggle, copy, save, saved, invalid, prefschange). CSS works without JavaScript for native elements; enhanced widgets need the script.
 
@@ -133,13 +134,12 @@ Events are `atlas:<name>` on the component root or `document` (open, close, sele
 
 Every specification belongs to one group, and has one type. The JavaScript for newer components lives in the `Atlas.extended` namespace whatever their group.
 
-| Group | Id | Components | Foundations | Templates |
-|---|---|---|---|---|
-| Forms | `forms` | 43 | 0 | 0 |
-| Overlays, feedback and navigation | `overlays` | 42 | 0 | 0 |
-| Data display and layout | `data` | 31 | 2 | 0 |
-| Templates | `templates` | 0 | 0 | 4 |
-| **All** | | **116** | **2** | **4** |
+| Group | Id | Components | Foundations |
+|---|---|---|---|
+| Forms | `forms` | 43 | 0 |
+| Overlays, feedback and navigation | `overlays` | 42 | 0 |
+| Data display and layout | `data` | 31 | 2 |
+| **All** | | **116** | **2** |
 
 ### The folder
 
@@ -161,21 +161,22 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 | `_core/component-tokens.json` | Tier-3 component tokens in W3C Design Tokens format: scoped aliases to semantic tokens for all 116 components, one token per value. | No |
 | `_core/contrast-high.json` | High-contrast semantic overrides for data-contrast="high", in light and dark, checked for AAA text contrast. | No |
 | `_core/agent-interaction.json` | Agent interaction pattern set: generating, streaming, human-in-the-loop confirmation, provenance and empty, loading and error states. | No |
+| `_core/feedback.json` | Feedback cue tokens in W3C Design Tokens format (`atlas.feedback/1`): six haptic patterns with duration and intensity, four opt-in audio cues with duration and tone. | No |
 | `_core/validate.mjs` | Zero-dependency contract validator, CLI and exported validateHtml; run by the build, the CLI and CI. | No |
 | `_external/platforms/` | Generated platform token exports: Swift, Kotlin, Dart, React Native, email static CSS and value tables, embedded and automotive palette and guidance, voice prompt tokens, the resolved JSON and MANIFEST.json. | No |
 | `GOVERNANCE.md`, `PLATFORMS.md`, `.github/pull_request_template.md` | Repo-root pointers to the governance charter and platform matrix, and the one RFC pull request template every change uses. | No |
 
 ---
 
-# Atlas Design 1.50.0: Components
+# Atlas Design 1.51.0: Components
 
-The rules, which component to use, what a template is and where it sits beside components and pages, and every component and template with its markup.
+The rules, which component to use, and every component with its markup.
 
 [Overview](overview.md) · Components · [Tokens](tokens.md) · [Accessibility](accessibility.md) · [Governance](governance.md) · [Platforms](platforms.md) · [Live browser](../../index.html)
 
 ## Contents
 1. Rules
-2. Components and foundations (122)
+2. Components and foundations (118)
 
 ## Rules
 
@@ -216,11 +217,11 @@ Judge a CSS property by browser support (Baseline status), not by its spec statu
 - Motion layer: every animation and transition in the motion section is built from the motion duration and easing tokens and sits inside `prefers-reduced-motion: no-preference`. The scroll reveal applies only behind `@supports (animation-timeline: view())`, view transitions and `@starting-style` degrade to no transition, and nothing is hidden waiting for an animation, so an unsupported API never blocks input or hides content.
 - In Chromium previews (Figma Make, Lovable, Stitch) the scroll reveal and view transitions look live. Check the same screen in Firefox and Safari before shipping: where the API is missing the content must simply be visible and still.
 
-## Components and foundations (122)
+## Components and foundations (118)
 
 Copy the markup, then change only text, values and ids. Every entry in `_core/atlas.data.js` has further examples, and `index.html` shows them live.
 
-Each specification has a **type**: `component` (a reusable UI element, 116), `foundation` (styles for native HTML or layout primitives, 2: `text` and `layout`), or `template` (a whole screen composed of the other two, 4). A component names its **CSS section** in `_core/atlas.css` and its **JS enhancer** in `_core/atlas.js`. Every component has its own section, named after it (116 sections); the 2 foundations live in the Base and Layout primitives sections, so 116 + 2 = 116. Only interactive entries have a JavaScript enhancer: 71 of 116. The rest are CSS-only or native HTML by design. A template owns no section of its own; it declares `uses`, the specs it is built from, and the build checks every name.
+Each specification has a **type**: `component` (a reusable UI element, 116) or `foundation` (styles for native HTML or layout primitives, 2: `text` and `layout`). A component names its **CSS section** in `_core/atlas.css` and its **JS enhancer** in `_core/atlas.js`. Every component has its own section, named after it (116 sections); the 2 foundations live in the Base and Layout primitives sections, so 116 + 2 = 116. Only interactive entries have a JavaScript enhancer: 71 of 116. The rest are CSS-only or native HTML by design.
 
 ### Forms (43)
 
@@ -3512,7 +3513,7 @@ Plain list:
 <ul class="atlas-list" role="list" data-variant="plain">
     <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Design tokens</span><span class="atlas-list__meta">Updated today</span></span><span class="atlas-list__end"><bdi>12</bdi></span></li>
     <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Components</span><span class="atlas-list__meta">Updated yesterday</span></span><span class="atlas-list__end"><bdi>72</bdi></span></li>
-    <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Page templates</span><span class="atlas-list__meta">Updated <time datetime="2026-12-03">03/Dec/2026</time></span></span><span class="atlas-list__end"><bdi>7</bdi></span></li>
+    <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Page layouts</span><span class="atlas-list__meta">Updated <time datetime="2026-12-03">03/Dec/2026</time></span></span><span class="atlas-list__end"><bdi>7</bdi></span></li>
   </ul>
 ```
 
@@ -4021,693 +4022,9 @@ DNS TXT record:
 </div>
 ```
 
-### Templates (4)
-
-Screens, not elements: each one is components arranged with the layout primitives and semantic tokens, and its `uses` list is checked by the build against the specs it names.
-
-#### template-error
-
-The page a customer lands on when a screen is not available: 403, 404, 500 and scheduled maintenance, each cut to four lines and the actions. An overline names the state, one state line says what happened, one line says what to do, one support reference gives the number and the reference, and then the actions. No paragraph, no technical string, no blame. [See it live](../../index.html#c/template-error).
-
-- **Use for:** Every state where the screen a customer asked for cannot be shown: no such page, no access, the service failed, or the service is off for maintenance.
-- **Not for:** A validation failure inside a form, which is error-summary; a failed payment, which is template-result; or a signed-in screen with nothing in it, which is empty-state.
-- **Type:** template. **CSS section:** none: composed from the specs it uses. **JS enhancer:** none (CSS-only or native). **Native base:** main + section + h1 + a. **Status:** stable.
-- **Uses:** `card`, `button`, `link`, `layout`
-- **Anatomy:** `.atlas-center` (optional), `.atlas-grid` (optional), `.atlas-card`, `.atlas-type-overline`, `.atlas-type-h4`, `.atlas-type-body`, `.atlas-card__footer`, `.atlas-cluster`, `.atlas-button`
-- **Variants:** `state (variant, not an attribute)` 403 — the page exists and this sign-in is not allowed to open it / 404 — the page does not exist, or the link is out of date / 500 — the page exists and the service could not finish it / maintenance — the service is off on purpose, until a time the page names; `copy (page, not an attribute)` four lines: overline, state line, what to do, support reference, then the actions / no paragraph anywhere on the card, and no second sentence to soften the first; `layout (page, not an attribute)` one column at 320, the state as a full-width card / two states side by side from 42rem, which is how they are shown here, never how a customer sees them; `direction (page, not an attribute)` ltr (English, default); `market (data, not an attribute)` AE — the service’s Ireland number and Greenwich Mean Time / IN — the service’s Ireland number and Ireland Standard Time
-- **States:** 403 (`.atlas-type-overline says Access, the state line says the page is for a different level of access, the one line says who can add it, and the action reaches the branch that grants it`), 404 (`.atlas-type-overline says Page not found, and every action goes somewhere that exists`), 500 (`.atlas-type-overline says Something went wrong, and the one line says nothing was changed and no payment was made`), maintenance (`.atlas-type-overline says Scheduled maintenance, the state line names the time service returns, and the one line says what keeps working`), narrow (`.atlas-grid falls to one column under 42rem, so a phone shows one state at a time, in source order`)
-- **Keyboard:** Tab: The phone number in the support line, then the primary action, then the second action; Enter: Dials the support number, or follows the focused action; Shift + Tab: Moves back the same way; the page has no trap and no focus is moved for the customer
-- **Accessibility:** One main landmark, one h1 naming the state in plain words, a short explanation, and one primary action with a support reference beside it; roles main, region, list; min target 24px for every action, 44px on coarse pointers. The state line is the h1 and is written for a person: “We can’t find that page”, never “404”, “Error” or a code Four lines and no paragraph: overline, state line, what to do, support reference, then the actions, so the actions sit at the end of the card where a thumb reaches them The HTTP status is recorded in the support reference, where the support desk can read it and a customer cannot be confused by it: no error message, no exception name, no identifier from the framework Each state offers a way out that works while that state is true: accounts and Back for a 404, Try again for a 500, a named time for maintenance, and the person who can grant access for a 403 Nothing blames the customer: a 500 says the service could not finish the page, a 403 says which access is missing, and neither uses the word invalid, unauthorised or forbidden The maintenance state names the time service returns in the customer’s own zone, and says which services keep working
-- **Do:** Cut each state to four lines: the overline, the state line, what to do, the support reference; Give one action that resolves the state and one that gets the customer somewhere useful; Print a support reference and the number to quote it to, immediately above the actions
-- **Don't:** Write a paragraph of explanation, or a second sentence to soften the first; Print an HTTP status, an exception, a service name or a request id from the framework; Blame the customer, or call their request invalid, unauthorised or forbidden; Offer Try again for a page that does not exist, or a retry with no time for maintenance
-- **Notes:** Four lines, then the actions: an overline naming the state, one state line, one line saying what to do, and one support reference carrying the number and the reference. No paragraph on the card. If a sentence does not name the state, say what to do, or give the number to call, it does not belong on this page. The words are the state, not the machinery: “We can’t find that page”, “This page is for a different level of access”, “We could not finish loading this page”, “The service is paused until 04:00”. The only code on the page is the support reference, and it is the same width and the same place in every state, so a customer can read it down a phone. A way out must be true while the error is true: never offer Try again on a 404, and never offer a 403 a retry that will fail again. The maintenance state carries a real time and a real zone, and a second place to look: a status page, an app, or a branch that is open. A 500 and a 403 never say what broke inside the service: no service name, no request id, no stack, no framework string. The page is server-rendered with the state already in it, so it reads correctly with no script.
-- **Related:** alert, empty-state, banner
-
-404 and 500 side by side: not found goes back, the service’s own failure offers a retry:
-
-```html
-<div class="atlas-stack" data-gap="4">
-  <div class="atlas-grid" data-cols="2" data-gap="4">
-    <section class="atlas-card" data-variant="raised" aria-labelledby="te1-404">
-      <div class="atlas-card__body">
-        <p class="atlas-type-overline atlas-color-tertiary">Page not found</p>
-        <h1 class="atlas-type-h4" id="te1-404">We can’t find that page</h1>
-        <p class="atlas-type-body">Check the address, or open your accounts from the menu; your money is as you left it.</p>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-stack" data-gap="3">
-          <p class="atlas-type-body-sm atlas-color-secondary">If you need us, call <a class="atlas-link" href="tel:+97145012000">+971 4 501 2000</a> and quote support reference <bdi class="atlas-type-code" dir="ltr">404-F3A2-71C0</bdi>.</p>
-          <div class="atlas-cluster" data-gap="2"><a class="atlas-button" data-variant="primary" href="#te1-accounts">Go to accounts</a><a class="atlas-button" data-variant="secondary" href="#te1-back">Go back</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="atlas-card" data-variant="raised" aria-labelledby="te1-500">
-      <div class="atlas-card__body">
-        <p class="atlas-type-overline atlas-color-tertiary">Something went wrong</p>
-        <h2 class="atlas-type-h4" id="te1-500">We could not finish loading this page</h2>
-        <p class="atlas-type-body">Try again now; nothing was changed and no payment was made.</p>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-stack" data-gap="3">
-          <p class="atlas-type-body-sm atlas-color-secondary">If it happens again, call <a class="atlas-link" href="tel:+97145012000">+971 4 501 2000</a> and quote support reference <bdi class="atlas-type-code" dir="ltr">500-8D14-2B6E</bdi>.</p>
-          <div class="atlas-cluster" data-gap="2"><a class="atlas-button" data-variant="primary" href="#te1-retry">Try again</a><a class="atlas-button" data-variant="secondary" href="#te1-accounts-2">Go to accounts</a></div>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-```
-
-403 and maintenance: an access the customer can ask for, and a time service returns:
-
-```html
-<div class="atlas-stack" data-gap="4">
-  <div class="atlas-grid" data-cols="2" data-gap="4">
-    <section class="atlas-card" data-variant="raised" aria-labelledby="te2-403">
-      <div class="atlas-card__body">
-        <p class="atlas-type-overline atlas-color-tertiary">Access</p>
-        <h1 class="atlas-type-h4" id="te2-403">This page is for a different level of access</h1>
-        <p class="atlas-type-body">Ask your company’s administrator or your branch to add user administration to your profile.</p>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-stack" data-gap="3">
-          <p class="atlas-type-body-sm atlas-color-secondary">Call <a class="atlas-link" href="tel:+912261602000">+91 22 6160 2000</a> and quote support reference <bdi class="atlas-type-code" dir="ltr">403-6C90-1A47</bdi>.</p>
-          <div class="atlas-cluster" data-gap="2"><a class="atlas-button" data-variant="primary" href="#te2-accounts">Go to accounts</a><a class="atlas-button" data-variant="secondary" href="tel:+912261602000">Call your branch</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="atlas-card" data-variant="raised" aria-labelledby="te2-maint">
-      <div class="atlas-card__body">
-        <p class="atlas-type-overline atlas-color-tertiary">Scheduled maintenance</p>
-        <h2 class="atlas-type-h4" id="te2-maint">The service is paused until 04:00</h2>
-        <p class="atlas-type-body">Payments return at 04:00 IST on Sunday <time datetime="2026-12-20">20/Dec/2026</time>; cards, cash and Instant Pay keep working.</p>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-stack" data-gap="3">
-          <p class="atlas-type-body-sm atlas-color-secondary">A payment already sent is not affected; call <a class="atlas-link" href="tel:+912261602000">+91 22 6160 2000</a> and quote support reference <bdi class="atlas-type-code" dir="ltr">MAINT-0420-7F13</bdi>.</p>
-          <div class="atlas-cluster" data-gap="2"><a class="atlas-button" data-variant="primary" href="#te2-after">Try again after 04:00</a><a class="atlas-button" data-variant="secondary" href="#te2-status">Service status</a></div>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-```
-
-#### template-auth-password
-
-The password screens: change a password you know, ask for a reset by email or by mobile when you have forgotten it, set a new password from the link against the strength meter and the rules, and the success state that says what changed and what to do next. [See it live](../../index.html#c/template-auth-password).
-
-- **Use for:** Any screen where a customer changes, creates, resets or recovers the password they sign in with: the four steps before the password works again.
-- **Not for:** A one-time code screen (that is template-otp), or a passkey-only sign-in, which has no password to change.
-- **Type:** template. **CSS section:** none: composed from the specs it uses. **JS enhancer:** none (CSS-only or native). **Native base:** header + main + form + field + meter. **Status:** stable.
-- **Uses:** `page-header`, `layout`, `field`, `password-field`, `meter`, `alert`, `button`, `link`, `tabs`, `stepper`, `card`, `list`, `badge`
-- **Anatomy:** `.atlas-stack`, `.atlas-page-header`, `.atlas-page-header__title`, `.atlas-alert` (optional), `.atlas-form`, `.atlas-field`, `.atlas-password-field`, `.atlas-password-field__toggle`, `.atlas-field__hint`, `.atlas-field__error` (optional), `.atlas-meter` (optional), `.atlas-list` (optional), `.atlas-badge` (optional), `.atlas-tabs` (optional), `.atlas-stepper` (optional), `.atlas-card` (optional), `.atlas-cluster`
-- **Variants:** `flow (page, not an attribute)` change password: the current one, the new one and its confirmation / forgot password: email link or mobile code, then the sent state / reset password: the link, the new password against the rules, then changed / success: the password changed, with the one way to sign in; `direction (page, not an attribute)` ltr (English, default); `market (data, not an attribute)` AE: gregorian and Gregorian dates together, 06/May/1448 · 15/Dec/2026, mobile +971 / IN: the same screens with the dollars and Gregorian dates; the rules are the service’s policy in either market; `strength (component state)` weak: 1 of 4 on the meter, the unmet rule marked Not yet / strong: 3 of 4 on the meter, every rule marked Met; `reset method (tabs)` email: a link that works once / mobile number: a 6-digit code
-- **States:** password shown (`.atlas-password-field__toggle[aria-pressed="true"] swaps the eye for the slashed eye and reveals the text`), rule not met (`.atlas-badge[data-tone="warning"] reads Not yet beside the rule, and .atlas-meter[data-status="poor"] reads Weak`), new password rejected (`.atlas-field__error names the rule and the count, and the control carries aria-invalid="true"`), reset link sent (`.atlas-alert[data-tone="success"] names the address and the time the link expires`), changed (`.atlas-alert[data-tone="success"] and the stepper at Done say the password is changed and the link is spent`), method chosen (`.atlas-tabs__tab[aria-selected="true"] and the visible .atlas-tabs__panel`)
-- **Keyboard:** Tab: Label to control, the show and hide button, the helper, then the next field; the rule list is not a tab stop; Enter, Space: Toggle the password visibility on its button; submit the form from the primary action; ArrowLeft / ArrowRight: Move between the Email and Mobile number tabs once the tablist has focus, and select the tab that takes focus; Home, End: Jump to the first or last tab of the reset method; Enter: Move from the helper or the error link into the field it belongs to when the form is submitted with errors
-- **Accessibility:** A labelled form with a password field per secret, a strength meter named by its label, a plain rule list, and a tablist where the reset goes; roles banner, main, form, tablist, tab, tabpanel, status, list, listitem; min target 24px for every control, 44px on coarse pointers. Every field is written label, control, helper, error, so the line under the control is always the one that describes it The show password toggle keeps the name Show password and carries the state in aria-pressed; it never renames the field and never blocks paste The strength meter is a native <meter> with a label, a value in words (3 of 4) and a status word (Strong), so the judgement is never colour alone The rules are a list with a word per rule: Met or Not yet. A rule that fails is also named by the error under the field, so a screen reader hears it twice on purpose The tabs name the two places the reset can go and each panel holds one form; the tab and its panel are wired with aria-controls and aria-labelledby The sent state names the address the link went to and the minute it expires; expiry is never silent The stepper says which step is current in words, not by colour
-- **Do:** Keep the current password field on a change, and leave it out on a reset, where the link already proved who the customer is; Put the helper under the control and the error under the helper, so a field in a row never moves the columns beside it; Say why a password was refused in the error: the rule and the count, not just the word invalid
-- **Don't:** Show a password strength as a colour alone, or without a word beside the bar; Send a reset code in the URL or print the link in the success message; Ask for the code twice for one reset, or ask for the password again after a successful link
-- **Notes:** A password is never printed in the markup as a value: the examples leave it empty so nothing real is in a copied screen. The strength meter and the rules are two readings of one password: the meter gives the summary (Weak, Strong) and the list gives the verdict on each rule so the customer knows which one to fix. The rule list is the service’s policy: twelve characters, the reuse window of the last 3 and the personal-details rule are placeholders shaped like real policy, and the service replaces the words and the numbers. Use password-field and nothing else: one component, one show and hide toggle, autocomplete current-password for the old one and new-password for the new and the confirmation. The forgot screen offers the two channels a provider can reach the customer on (email link, or a code to the mobile number) as tabs, one form each; the sent state names the address and the minute it expires. The reset screen keeps the stepper honest: identity is complete, the new password is current, Done becomes current only on the success state. The success state names what changed and what stopped working: other devices signed out, the link spent, sign in with the new password. Dates in the Ireland screens carry both calendars, 06/May/1448 · 15/Dec/2026, because the market shows both.
-- **Related:** password-field, field, tabs, stepper, meter, template-otp
-
-Change password: the current one, a new one measured against the rules, and the confirmation:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <nav class="atlas-page-header__breadcrumb" aria-label="Breadcrumb"><a href="#tap1-home">Home</a> / <a href="#tap1-security">Security</a> / <span aria-current="page">Change password</span></nav>
-    <h1 class="atlas-page-header__title">Change password</h1>
-    <p class="atlas-page-header__description">This is the password you sign in with. Saving it signs out your other devices and keeps this one signed in. The change takes effect at once.</p>
-  </header>
-
-  <form class="atlas-form" novalidate>
-<div class="atlas-alert">
-  <svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.5v.01"/></svg>
-  <div class="atlas-alert__body">
-    <p class="atlas-alert__title">You cannot reuse a password from your last 3 changes</p>
-    <p class="atlas-alert__text">If you do not know the current password, sign out and choose Forgot password instead. Your password was last changed on <time datetime="2026-11-15">05/Jumada II/1448 · 15/Nov/2026</time>.</p>
-  </div>
-</div>
-
-<div class="atlas-field">
-  <label class="atlas-field__label" for="tap1-current">Current password <span class="atlas-field__required">(required)</span></label>
-  <div class="atlas-password-field"><input class="atlas-password-field__input" id="tap1-current" name="current-password" type="password" autocomplete="current-password" required aria-describedby="tap1-current-hint"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button></div>
-  <p class="atlas-field__hint" id="tap1-current-hint">Paste works, so a password manager can fill it. The eye button shows what you typed.</p>
-</div>
-
-<div class="atlas-field">
-  <label class="atlas-field__label" for="tap1-new">New password <span class="atlas-field__required">(required)</span></label>
-  <div class="atlas-password-field"><input class="atlas-password-field__input" id="tap1-new" name="new-password" type="password" autocomplete="new-password" required aria-describedby="tap1-new-hint"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button></div>
-  <p class="atlas-field__hint" id="tap1-new-hint">Twelve characters or more. A sentence you will remember is stronger than a short word with a digit on the end.</p>
-</div>
-
-    <div class="atlas-meter" data-atlas-meter data-status="optimum">
-      <div class="atlas-meter__header">
-        <label class="atlas-meter__label" for="tap1-strength">Password strength</label>
-        <span class="atlas-meter__value">3 of 4</span>
-      </div>
-      <meter class="atlas-meter__bar" id="tap1-strength" min="0" max="4" low="2" high="3" optimum="4" value="3">3 of 4</meter>
-      <span class="atlas-meter__status">Strong</span>
-    </div>
-
-    <ul class="atlas-list" role="list" data-variant="plain" aria-label="Password rules">
-      <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">12 characters or more</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="success">Met</span></span></li>
-      <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Not your name, email or customer number</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="success">Met</span></span></li>
-      <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Not one of your last 3 passwords</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="success">Met</span></span></li>
-    </ul>
-
-<div class="atlas-field">
-  <label class="atlas-field__label" for="tap1-confirm">Confirm new password <span class="atlas-field__required">(required)</span></label>
-  <div class="atlas-password-field"><input class="atlas-password-field__input" id="tap1-confirm" name="confirm-password" type="password" autocomplete="new-password" required aria-describedby="tap1-confirm-hint"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button></div>
-  <p class="atlas-field__hint" id="tap1-confirm-hint">Type it the same way once more. The two boxes must match before the password changes.</p>
-</div>
-
-    <div class="atlas-cluster" data-gap="2">
-      <button type="submit" class="atlas-button" data-variant="primary">Update password</button>
-      <button type="button" class="atlas-button" data-variant="ghost">Cancel</button>
-    </div>
-  </form>
-</div>
-```
-
-Forgot password: email or mobile, and the confirmation that says where the reset went:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <h1 class="atlas-page-header__title">Forgot your password?</h1>
-    <p class="atlas-page-header__description">Choose where the reset goes. The email receives a link that works once; the mobile number receives a 6-digit code. Both expire 15 minutes or 5 minutes after they are sent.</p>
-  </header>
-
-  <div class="atlas-switcher" data-gap="6" style="--atlas-switch-at: 46rem">
-    <div class="atlas-stack" data-gap="4">
-      <h2 class="atlas-type-h5">Send the reset to</h2>
-      <div class="atlas-tabs">
-        <div class="atlas-tabs__list" role="tablist" aria-label="Where to send the reset">
-          <button type="button" class="atlas-tabs__tab" role="tab" id="tap2-tab-email" aria-selected="true" aria-controls="tap2-panel-email">Email</button>
-          <button type="button" class="atlas-tabs__tab" role="tab" id="tap2-tab-mobile" aria-selected="false" aria-controls="tap2-panel-mobile" tabindex="-1">Mobile number</button>
-        </div>
-        <div class="atlas-tabs__panel" role="tabpanel" id="tap2-panel-email" aria-labelledby="tap2-tab-email" tabindex="0">
-          <form class="atlas-form" novalidate>
-            <div class="atlas-field">
-              <label class="atlas-field__label" for="tap2-email">Email address</label>
-              <input class="atlas-text-field" id="tap2-email" name="email" type="email" autocomplete="email" value="l.haddad@gulfhorizon.example" aria-describedby="tap2-email-hint">
-              <p class="atlas-field__hint" id="tap2-email-hint">The address on this account. The link works once and expires in 15 minutes.</p>
-            </div>
-            <div class="atlas-cluster" data-gap="3">
-              <button type="submit" class="atlas-button" data-variant="primary">Email me a reset link</button>
-              <a class="atlas-link" href="#tap2-signin">Back to sign in</a>
-            </div>
-          </form>
-        </div>
-        <div class="atlas-tabs__panel" role="tabpanel" id="tap2-panel-mobile" aria-labelledby="tap2-tab-mobile" tabindex="0" hidden>
-          <form class="atlas-form" novalidate>
-            <div class="atlas-field">
-              <label class="atlas-field__label" for="tap2-mobile">Mobile number</label>
-              <input class="atlas-text-field" id="tap2-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" value="50 123 4567" aria-describedby="tap2-mobile-hint">
-              <p class="atlas-field__hint" id="tap2-mobile-hint">The number on this account, without +971. We text a 6-digit code that expires in 5 minutes.</p>
-            </div>
-            <div class="atlas-cluster" data-gap="3">
-              <button type="submit" class="atlas-button" data-variant="primary">Text me a code</button>
-              <a class="atlas-link" href="#tap2-signin-2">Back to sign in</a>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <section class="atlas-card" data-variant="raised" aria-labelledby="tap2-sent">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tap2-sent">Reset link sent</h2>
-        <p class="atlas-card__subtitle">Sent at 14:17 on <time datetime="2026-12-15T14:17">06/May/1448 · 15/Dec/2026</time>, Greenwich Mean Time</p>
-      </div>
-      <div class="atlas-card__body">
-<div class="atlas-alert" data-tone="success" role="status">
-  <svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 6.8"/></svg>
-  <div class="atlas-alert__body">
-    <p class="atlas-alert__title">Check the inbox for l.haddad@gulfhorizon.example</p>
-    <p class="atlas-alert__text">The link works once and expires at 14:32, 15 minutes after it was sent. If it has not arrived in a minute, look in spam or send it again. Asking again cancels the earlier link.</p>
-  </div>
-</div>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="3">
-          <button type="button" class="atlas-button" data-variant="secondary">Send it again</button>
-          <a class="atlas-link" href="#tap2-signin-3">Back to sign in</a>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-```
-
-Reset password from the link: the new password against the rules, and the password changed:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <h1 class="atlas-page-header__title">Set a new password</h1>
-    <p class="atlas-page-header__description">You opened the link sent to l.haddad@gulfhorizon.example. The link works once and expires at 14:32 on <time datetime="2026-12-15">06/May/1448 · 15/Dec/2026</time>.</p>
-  </header>
-
-<ol class="atlas-stepper" aria-label="Password reset progress">
-  <li class="atlas-stepper__step" data-state="complete"><span class="atlas-stepper__link"><span class="atlas-stepper__marker" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 6.8"/></svg></span><span class="atlas-stepper__label">Verify identity</span></span></li>
-  <li class="atlas-stepper__step" data-state="current" aria-current="step"><span class="atlas-stepper__link"><span class="atlas-stepper__marker" aria-hidden="true">2</span><span class="atlas-stepper__label">New password<span class="atlas-sr-only"> (current step)</span></span></span></li>
-  <li class="atlas-stepper__step" data-state="upcoming"><span class="atlas-stepper__link"><span class="atlas-stepper__marker" aria-hidden="true">3</span><span class="atlas-stepper__label">Done<span class="atlas-sr-only"> (not started)</span></span></span></li>
-</ol>
-
-  <div class="atlas-switcher" data-gap="6" style="--atlas-switch-at: 46rem">
-    <section class="atlas-card" aria-labelledby="tap3-new-title">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tap3-new-title">Choose a new password</h2>
-        <p class="atlas-card__subtitle">The password changes when you save, and the link stops working.</p>
-      </div>
-      <div class="atlas-card__body">
-        <form class="atlas-form" id="tap3-form" novalidate>
-<div class="atlas-field">
-  <label class="atlas-field__label" for="tap3-new">New password <span class="atlas-field__required">(required)</span></label>
-  <div class="atlas-password-field"><input class="atlas-password-field__input" id="tap3-new" name="new-password" type="password" autocomplete="new-password" required aria-invalid="true" aria-describedby="tap3-new-hint tap3-new-error"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button></div>
-  <p class="atlas-field__hint" id="tap3-new-hint">Twelve characters or more. A sentence you will remember is stronger than a short word with a digit on the end.</p>
-  <p class="atlas-field__error" id="tap3-new-error">Use at least 12 characters. This one is 8.</p>
-</div>
-
-          <div class="atlas-meter" data-atlas-meter data-status="poor">
-            <div class="atlas-meter__header">
-              <label class="atlas-meter__label" for="tap3-strength">Password strength</label>
-              <span class="atlas-meter__value">1 of 4</span>
-            </div>
-            <meter class="atlas-meter__bar" id="tap3-strength" min="0" max="4" low="2" high="3" optimum="4" value="1">1 of 4</meter>
-            <span class="atlas-meter__status">Weak</span>
-          </div>
-
-          <ul class="atlas-list" role="list" data-variant="plain" aria-label="Password rules">
-            <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">12 characters or more</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="warning">Not yet</span></span></li>
-            <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Not your name, email or customer number</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="success">Met</span></span></li>
-            <li class="atlas-list__item"><span class="atlas-list__main"><span class="atlas-list__title">Not one of your last 3 passwords</span></span><span class="atlas-list__end"><span class="atlas-badge" data-tone="success">Met</span></span></li>
-          </ul>
-
-<div class="atlas-field">
-  <label class="atlas-field__label" for="tap3-confirm">Confirm new password <span class="atlas-field__required">(required)</span></label>
-  <div class="atlas-password-field"><input class="atlas-password-field__input" id="tap3-confirm" name="confirm-password" type="password" autocomplete="new-password" required aria-describedby="tap3-confirm-hint"><button type="button" class="atlas-password-field__toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="show"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" data-icon="hide"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M3 3l18 18" stroke-width="2"/></svg></button></div>
-  <p class="atlas-field__hint" id="tap3-confirm-hint">Type it the same way once more. The two boxes must match before the password changes.</p>
-</div>
-        </form>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="2">
-          <button type="submit" class="atlas-button" data-variant="primary" form="tap3-form">Save password</button>
-          <a class="atlas-link" href="#tap3-signin">Cancel and sign in</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="atlas-card" data-variant="raised" aria-labelledby="tap3-done-title">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tap3-done-title">Password changed</h2>
-        <p class="atlas-card__subtitle">Done once the new password is saved. The link cannot be used again.</p>
-      </div>
-      <div class="atlas-card__body">
-<div class="atlas-alert" data-tone="success" role="status">
-  <svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3.2L15 6.8"/></svg>
-  <div class="atlas-alert__body">
-    <p class="atlas-alert__title">Your password is changed</p>
-    <p class="atlas-alert__text">Sign in with the new password. Every other device that was signed in has been signed out, and any reset link sent earlier no longer works.</p>
-  </div>
-</div>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="3">
-          <a class="atlas-button" data-variant="primary" href="#tap3-signin-2">Sign in</a>
-          <a class="atlas-link" href="#tap3-help">I cannot sign in</a>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-```
-
-#### template-otp
-
-The one-time code screen: a 6-digit code entry on pin-input, the number it went to (••••1234), the expiry said out loud, the resend countdown, and the three states a code can reach: wrong with tries left, expired, and locked after five wrong codes. [See it live](../../index.html#c/template-otp).
-
-- **Use for:** A step-up or a sign-in that needs a one-time code: the customer has the phone, the service needs proof, and the screen has to say where the code went, how long it lives and what went wrong.
-- **Not for:** A card PIN entry, which is the same pin-input at four digits but not a code screen, or a passkey prompt, which has no code at all.
-- **Type:** template. **CSS section:** none: composed from the specs it uses. **JS enhancer:** none (CSS-only or native). **Native base:** header + main + form + field + input. **Status:** stable.
-- **Uses:** `page-header`, `layout`, `field`, `pin-input`, `alert`, `button`, `link`, `card`
-- **Anatomy:** `.atlas-stack`, `.atlas-page-header`, `.atlas-page-header__title`, `.atlas-form`, `.atlas-field`, `.atlas-pin-input`, `.atlas-pin-input__input`, `.atlas-pin-input__frame` (optional), `.atlas-pin-input__digit` (optional), `.atlas-field__hint`, `.atlas-field__error` (optional), `.atlas-alert` (optional), `.atlas-cluster`, `.atlas-card` (optional)
-- **Variants:** `state (page, not an attribute)` code just sent: the countdown runs and resend is off / countdown over: Send a new code is enabled / wrong code: the error and the tries left, the box keeps what was typed / expired: the box is off and the reason is beside it / locked: the sign-in is paused and the alert says until when; `direction (page, not an attribute)` ltr (English, default): one input behind the cell frame; `market (data, not an attribute)` AE: mobile ending 1234, five minutes for the code / IN: the same screen on a 6-digit mobile or an email link, the service’s own expiry; `length (component setting)` 6 digits (default): a one-time code / 4 digits: a card PIN uses the same component
-- **States:** code complete (`.atlas-pin-input[data-atlas-complete] marks the six digits that make a full code, and the Verify button is the only primary action`), wrong code (`.atlas-field__error names the tries left and the input carries aria-invalid="true"`), expired (`.atlas-pin-input[data-atlas-expired] with the input disabled, and the reason and the resend in that order`), locked (`.atlas-alert[data-tone="danger"] says until when, and the code box stays disabled`), resend counting (`.atlas-button:disabled on Send a new code with the countdown in the paragraph under it`), resend ready (`the same button enabled once the countdown reads 0:00`)
-- **Keyboard:** Tab: Into the code field as one stop, then Verify, Send a new code, and the two links under them; 0 to 9: Type a digit; the field keeps six and ignores the rest; ArrowLeft / ArrowRight, Backspace: Move between the split digits and go back to clear one; Ctrl+V or Cmd+V: Paste a 6-digit code: all six cells fill at once; Enter: Submits the code from the field
-- **Accessibility:** A labelled code field on pin-input, hints that say where the code went and when it dies, an alert for the lock, and plain buttons under the field; roles banner, main, form, group, alert, status; min target 24px for every control, 44px on coarse pointers and for the code field. The helper names the masked number the code went to (••••1234) and the minute it expires, so the customer knows which message and how long it lasts The error repeats the tries left in words: 2 tries left before this code is cancelled. The count is the server’s, the screen only says it An expired code is disabled and its reason is written beside it; the resend button comes after the reason, never before it The locked state is an alert that names the time the lock lifts and the way out (call us); the code box is disabled, not hidden The resend is a button, not a link that reloads the page, and its copy says a new code cancels the old one The countdown is text in the page, not a spinner, so a screen reader can read the same words a sighted customer sees
-- **Do:** Say where the code went and when it expires before the customer types anything; Keep the resend button under the field and under the reason, once per code; Say the tries left in words in the error, next to the code that was wrong
-- **Don't:** Ask for the code twice for one action, or re-send one silently; Leave an expired box live with no sentence saying why it stopped working; Offer a second code widget, or split the code across screens
-- **Notes:** The code is never printed in the markup, a URL or a log: the example shows the empty box and the wrong-code value 402913 only as a state. The countdown (0:24), the tries left (3, then 2) and the expiry time (14:37) are the server’s numbers: the template is the place and the words for them. A new code cancels the old one, so the resend copy says so; the button is disabled until the countdown reads zero. The locked state is a server decision: five wrong codes, then a wait of 15 minutes. The template shows the time the lock lifts and the way out. The masked number is written ••••1234: the last four digits only, never the full number.
-- **Related:** pin-input, alert, field, button, template-auth-password
-
-The code just sent: where it went, how long it lasts, and the resend countdown running:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <nav class="atlas-page-header__breadcrumb" aria-label="Breadcrumb"><a href="#tot1-signin">Sign in</a> / <span aria-current="page">Verification code</span></nav>
-    <h1 class="atlas-page-header__title">Enter your verification code</h1>
-    <p class="atlas-page-header__description">Code sent to <bdi>••••1234</bdi>. It expires at 14:37, five minutes after it was sent. Entering it finishes signing in on this device.</p>
-  </header>
-
-  <form class="atlas-form" novalidate>
-    <div class="atlas-field">
-      <label class="atlas-field__label" for="tot1-code">Verification code <span class="atlas-field__required">(required)</span></label>
-      <div class="atlas-pin-input" data-atlas-length="6" data-atlas-name="otp"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" id="tot1-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="tot1-code-hint"></div>
-      <p class="atlas-field__hint" id="tot1-code-hint">Six digits, in the order they arrive. Paste fills all six. 3 tries left before this code is cancelled.</p>
-    </div>
-
-    <div class="atlas-cluster" data-gap="2">
-      <button type="submit" class="atlas-button" data-variant="primary">Verify</button>
-      <button type="button" class="atlas-button" data-variant="secondary" disabled>Send a new code</button>
-    </div>
-
-    <p class="atlas-type-body-sm atlas-color-secondary">A new code can be sent in <span class="atlas-type-label">0:24</span>. A new code cancels this one, so only the latest message works.</p>
-    <p class="atlas-type-body-sm"><a class="atlas-link" href="#tot1-other">Use a different number</a> · <a class="atlas-link" href="#tot1-help">I cannot receive codes</a></p>
-  </form>
-</div>
-```
-
-When a code does not work: a wrong code with 2 tries left, one that expired at 14:32, and a sign-in locked after 5 wrong codes:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <h1 class="atlas-page-header__title">When a code does not work</h1>
-    <p class="atlas-page-header__description">Each state says what happened, how many tries are left and the one action that fixes it. A code is never asked for twice, and an expired or locked box is off rather than silently dead.</p>
-  </header>
-
-  <div class="atlas-grid" data-cols="3" data-gap="4">
-    <section class="atlas-card" aria-labelledby="tot2-wrong">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tot2-wrong">A wrong code, 2 tries left</h2>
-        <p class="atlas-card__subtitle">Sent to <bdi>••••1234</bdi>, expires at 14:37</p>
-      </div>
-      <div class="atlas-card__body">
-        <div class="atlas-field">
-          <label class="atlas-field__label" for="tot2-code-a">Verification code</label>
-          <div class="atlas-pin-input" data-atlas-length="6" data-atlas-name="otp"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" id="tot2-code-a" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="402913" aria-invalid="true" aria-describedby="tot2-err-a"></div>
-          <p class="atlas-field__error" id="tot2-err-a">That code is not right. Check the message, or send a new code. 2 tries left before this code is cancelled.</p>
-        </div>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="2">
-          <button type="button" class="atlas-button" data-variant="primary">Try again</button>
-          <button type="button" class="atlas-button" data-variant="ghost">Send a new code</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="atlas-card" aria-labelledby="tot2-expired">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tot2-expired">A code that expired at 14:32</h2>
-        <p class="atlas-card__subtitle">Sent to <bdi>••••1234</bdi> at 14:27, good for five minutes</p>
-      </div>
-      <div class="atlas-card__body">
-        <div class="atlas-field">
-          <label class="atlas-field__label" for="tot2-code-b">Verification code</label>
-          <div class="atlas-pin-input" data-atlas-length="6" data-atlas-name="otp" data-atlas-expired><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" id="tot2-code-b" inputmode="numeric" autocomplete="one-time-code" maxlength="6" disabled aria-describedby="tot2-expired-hint"></div>
-          <p class="atlas-field__hint" id="tot2-expired-hint">This code expired at 14:32. Send a new one to <bdi>••••1234</bdi>; it arrives in seconds and cancels the old one.</p>
-        </div>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="2">
-          <button type="button" class="atlas-button" data-variant="primary">Send a new code</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="atlas-card" aria-labelledby="tot2-locked">
-      <div class="atlas-card__header">
-        <h2 class="atlas-card__title" id="tot2-locked">Locked after 5 wrong codes</h2>
-        <p class="atlas-card__subtitle">Sign-in paused until 14:49, 15 minutes after the fifth try</p>
-      </div>
-      <div class="atlas-card__body">
-        <div class="atlas-stack" data-gap="4">
-<div class="atlas-alert" data-tone="danger">
-  <svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7.5 7.5 5 5m0-5-5 5"/></svg>
-  <div class="atlas-alert__body">
-    <p class="atlas-alert__title">Too many wrong codes</p>
-    <p class="atlas-alert__text">This sign-in is locked until 14:49. A new code will not lift the lock; wait, or call us on the number on the back of your card.</p>
-  </div>
-</div>
-          <div class="atlas-field">
-            <label class="atlas-field__label" for="tot2-code-c">Verification code</label>
-            <div class="atlas-pin-input" data-atlas-length="6" data-atlas-name="otp"><span class="atlas-pin-input__frame" aria-hidden="true"><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span><span class="atlas-pin-input__cell"></span></span><input class="atlas-pin-input__input" id="tot2-code-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" disabled aria-describedby="tot2-locked-hint"></div>
-            <p class="atlas-field__hint" id="tot2-locked-hint">The code box is off while the sign-in is locked. The code sent to <bdi>••••1234</bdi> cannot be used.</p>
-          </div>
-        </div>
-      </div>
-      <div class="atlas-card__footer">
-        <div class="atlas-cluster" data-gap="3">
-          <button type="button" class="atlas-button" data-variant="secondary">Try another way</button>
-          <a class="atlas-link" href="#tot2-call">Call us</a>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-```
-
-#### template-notifications
-
-The notifications centre: a list of notification rows with their unread state and the unread count the list keeps, a filter for the type of notification, Mark all read, the notification detail built on the same row, and the empty views for all read, a type with no matches and an account with nothing yet. [See it live](../../index.html#c/template-notifications).
-
-- **Use for:** The list of everything the service has told the customer: payments, security alerts, account changes and statements, with the unread state and a detail for one notification.
-- **Not for:** A conversation the customer can reply to, which is template-clearing; a page-level notice during a task, which is banner or alert.
-- **Type:** template. **CSS section:** none: composed from the specs it uses. **JS enhancer:** none (CSS-only or native). **Native base:** header + main + section + ul + a + time. **Status:** stable.
-- **Uses:** `page-header`, `layout`, `filter-pills`, `notification-row`, `button`, `card`, `description-list`, `alert`, `divider`, `link`, `empty-state`
-- **Anatomy:** `.atlas-stack`, `.atlas-page-header`, `.atlas-page-header__title`, `.atlas-filter-pills`, `.atlas-filter-pill`, `.atlas-filter-pill__count`, `.atlas-button`, `.atlas-notification-list`, `.atlas-notification-list__count`, `.atlas-notification-list__items`, `.atlas-notification-row`, `.atlas-notification-row__icon`, `.atlas-notification-row__title`, `.atlas-notification-row__body`, `.atlas-notification-row__time`, `.atlas-card` (optional), `.atlas-description-list` (optional), `.atlas-alert` (optional), `.atlas-empty-state` (optional)
-- **Variants:** `type (data, not an attribute)` payments: money in, money out, a bill or a card payment / security: a new device, a password change, a limit change / account: a detail changed or a deposit booked / statements: a statement or a document is ready; `state (page, not an attribute)` unread rows: the list counts them and each row carries the unread dot / all read: the count reads All read and Mark all read is off / filtered to nothing: the filter stays pressed and the empty state offers the way back / never notified: an account with no history says so; `direction (page, not an attribute)` ltr (English, default)
-- **States:** unread row (`.atlas-notification-row[data-unread="true"] draws the unread dot beside the title, and the list counts it`), unread count (`.atlas-notification-list__count reads All read, 1 unread or N unread and is a polite status`), filter pressed (`.atlas-filter-pill[aria-pressed="true"] marks one type, and the count in its label says how many it matches`), all read (`the count reads All read and Mark all read is disabled; no row carries the unread attribute`), no matches for a type (`.atlas-empty-state names the type and the period and offers Show all`), never notified (`.atlas-empty-state says nothing has happened yet and links to the alert settings`)
-- **Keyboard:** Tab: The type pills, Mark all read, each notification row as one link, then the detail actions; Space, Enter: Presses the focused filter pill; follows the focused notification link; Enter: Follows the link in the detail card or activates the focused button
-- **Accessibility:** A filter-pill group for the type, a list whose count is a live status and whose rows are one link each, a detail card that repeats the same row and adds the facts, and empty states that keep the way back; roles banner, main, region, status, list, listitem, alert; min target 24px for every pill, row link and button, 44px on coarse pointers. The unread count lives once at the top of the list and is a polite status, so a screen reader hears how many are unread without each row repeating it Each row is one link whose title covers the row, so the whole row is the tap target and the focus ring is drawn on the row The unread state is drawn on the title and announced in the count; it is never colour alone, and the row text does not change The type filter is a filter-pill group with the count in each label: Payments (4), Security (3) Mark all read is a button; when nothing is unread it is disabled rather than removed, so the toolbar does not move The detail repeats the notification row and adds the facts behind it in a description-list: when, device, where, where it was sent and the reference The security note is an alert with role=alert because it appears as the customer reads, with the action to secure the account
-- **Do:** Count the unread rows once, in the list, and announce it as a status; Keep one tone per notification so the icon and the border mean the same thing; Give each empty view its own words and the action that clears it
-- **Don't:** Repeat the unread count in every row; Use the notification list for a message the customer has to answer; Hide the type filter when a type has no matches
-- **Notes:** The list is notification-row inside the notification list: the list counts the unread rows itself and writes the count as a polite status. Each row is one tone (success, warning, info, danger), a title link, a body sentence and a time in a time element with the ISO minute; a short time (09:12, Yesterday, 12 Dec) is enough. The unread dot is the row's data-unread attribute; the row never repeats the count. The type filter is filter-pills with counts in the labels, and the pills always show every type even at 0. Mark all read is a secondary button in the toolbar; it is disabled once nothing is unread. The detail is the same notification-row at the top of a card, then What happened, the facts in a description-list and a security alert where the customer must act. An empty view names its cause: everything read, a type with no matches, or an account that has never been sent a notification.
-- **Related:** notification-row, filter-pills, empty-state, list
-
-The notifications centre: type filter with counts, Mark all read, the unread count and six notification rows, three of them unread:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <nav class="atlas-page-header__breadcrumb" aria-label="Breadcrumb"><a href="#tnt1-home">Home</a> / <span aria-current="page">Notifications</span></nav>
-    <h1 class="atlas-page-header__title">Notifications</h1>
-    <p class="atlas-page-header__description">Payments, security alerts, account changes and statements, newest first. Unread items carry a dot beside the title and are counted at the top of the list; opening one marks it read.</p>
-  </header>
-
-  <section class="atlas-stack" data-gap="4" aria-label="Filter and mark read">
-    <div class="atlas-cluster" data-gap="3" data-justify="between">
-      <div class="atlas-filter-pills" data-atlas-filter-pills role="group" aria-label="Filter notifications by type">
-        <button type="button" class="atlas-filter-pill" aria-pressed="true" data-atlas-value="all">All <span class="atlas-filter-pill__count">(12)</span></button>
-        <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="payments">Payments <span class="atlas-filter-pill__count">(4)</span></button>
-        <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="security">Security <span class="atlas-filter-pill__count">(3)</span></button>
-        <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="account">Account <span class="atlas-filter-pill__count">(3)</span></button>
-        <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="statements">Statements <span class="atlas-filter-pill__count">(2)</span></button>
-      </div>
-      <button type="button" class="atlas-button" data-variant="secondary" data-size="sm">Mark all read</button>
-    </div>
-    <p class="atlas-type-body-sm" role="status">12 notifications in the last 30 days. Showing 6, newest first.</p>
-  </section>
-
-  <div class="atlas-notification-list" data-atlas-notification-list>
-    <p class="atlas-notification-list__count" role="status">3 unread</p>
-    <ul class="atlas-notification-list__items" aria-label="Notifications">
-    <li>
-      <div class="atlas-notification-row" data-unread="true">
-        <span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n1">Salary credited</a>
-          <p class="atlas-notification-row__body">$1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-16T09:12">09:12</time>
-      </div>
-    </li>
-    <li>
-      <div class="atlas-notification-row" data-unread="true">
-        <span class="atlas-notification-row__icon" data-tone="warning"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5 17.5 17h-15z"/><path d="M10 8v4M10 14.5v.5"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n2">Daily limit nearly used</a>
-          <p class="atlas-notification-row__body">$2,000.00 of the $1,00,000.00 daily transfer limit is left. The limit resets at midnight.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-15T18:40">Yesterday</time>
-      </div>
-    </li>
-    <li>
-      <div class="atlas-notification-row" data-unread="true">
-        <span class="atlas-notification-row__icon" data-tone="info"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z"/><path d="M8 17.5h4"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n3">New device signed in</a>
-          <p class="atlas-notification-row__body">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-15T14:02">Yesterday</time>
-      </div>
-    </li>
-    <li>
-      <div class="atlas-notification-row">
-        <span class="atlas-notification-row__icon" data-tone="info"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z"/><path d="M8 17.5h4"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n4">November statement is ready</a>
-          <p class="atlas-notification-row__body"><time datetime="2026-11-01">01/Nov/2026</time> to <time datetime="2026-11-30">30/Nov/2026</time>, savings account ···· 4821. Download it from eStatements.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-12">12 Dec</time>
-      </div>
-    </li>
-    <li>
-      <div class="atlas-notification-row">
-        <span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n5">Fixed deposit booked</a>
-          <p class="atlas-notification-row__body">$5,00,000.00 for 2 years, 6 months at 7.25% a year. It matures on <time datetime="2029-06-16">16/Jun/2029</time>.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-10">10 Dec</time>
-      </div>
-    </li>
-    <li>
-      <div class="atlas-notification-row">
-        <span class="atlas-notification-row__icon" data-tone="danger"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="m7.5 7.5 5 5m0-5-5 5"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt1-n6">Card payment declined</a>
-          <p class="atlas-notification-row__body">$3,120.40 at Carrefour was declined because the daily card limit was reached. The card is not blocked.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-11">11 Dec</time>
-      </div>
-    </li>
-    </ul>
-  </div>
-</div>
-```
-
-One notification: the same row at the top of a card, what happened, the facts in a description list and the security alert:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <nav class="atlas-page-header__breadcrumb" aria-label="Breadcrumb"><a href="#tnt2-home">Home</a> / <a href="#tnt2-list">Notifications</a> / <span aria-current="page">New device signed in</span></nav>
-    <h1 class="atlas-page-header__title">New device signed in</h1>
-    <p class="atlas-page-header__description">The notification as it was sent, with the detail behind it. Opening it has marked it read; the sign-in it names is one you can review or end from Security.</p>
-  </header>
-
-  <section class="atlas-card" aria-labelledby="tnt2-title">
-    <div class="atlas-card__body">
-      <div class="atlas-stack" data-gap="5">
-        <div class="atlas-notification-row">
-          <span class="atlas-notification-row__icon" data-tone="info"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z"/><path d="M8 17.5h4"/></svg></span>
-          <div class="atlas-notification-row__text">
-            <a class="atlas-notification-row__title" id="tnt2-title" href="#tnt2-this">New device signed in</a>
-            <p class="atlas-notification-row__body">A sign-in from Chrome on Windows in Mumbai. If this was not you, change your password and call us on the number on the back of your card.</p>
-          </div>
-          <time class="atlas-notification-row__time" datetime="2026-12-15T14:02">15 Dec, 14:02</time>
-        </div>
-        <hr class="atlas-divider">
-        <div class="atlas-stack" data-gap="2">
-          <h2 class="atlas-type-h5" id="tnt2-what">What happened</h2>
-          <p>Your account password was used to sign in from a device we have not seen before. We let the sign-in finish because the one-time code sent to your mobile ending 3210 was entered correctly.</p>
-        </div>
-        <dl class="atlas-description-list" data-divided><div class="atlas-description-list__group"><dt class="atlas-description-list__term">When</dt><dd class="atlas-description-list__desc"><time datetime="2026-12-15T14:02">15/Dec/2026, 14:02</time></dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Device</dt><dd class="atlas-description-list__desc">Chrome on Windows 11</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Where</dt><dd class="atlas-description-list__desc">Mumbai, Ireland (approximate, from the network address)</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Sent to</dt><dd class="atlas-description-list__desc">Mobile ••••3210 and email r••••••@example.com</dd></div><div class="atlas-description-list__group"><dt class="atlas-description-list__term">Reference</dt><dd class="atlas-description-list__desc"><bdi>SEC-9F2K41</bdi></dd></div></dl>
-        <div class="atlas-alert" data-tone="danger" role="alert">
-  <svg class="atlas-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7.5 7.5 5 5m0-5-5 5"/></svg>
-  <div class="atlas-alert__body">
-    <p class="atlas-alert__title">If this was not you</p>
-    <p class="atlas-alert__text">Sign out of every device and change your password now. Our team can freeze internet product while you call.</p>
-    <div class="atlas-alert__actions"><a class="atlas-link" href="#tnt2-secure">Secure my account</a></div>
-  </div>
-</div>
-      </div>
-    </div>
-    <div class="atlas-card__footer">
-      <div class="atlas-cluster" data-gap="2">
-        <button type="button" class="atlas-button" data-variant="primary">That was me</button>
-        <button type="button" class="atlas-button" data-variant="secondary">This was not me</button>
-        <a class="atlas-link" href="#tnt2-signins">Review recent sign-ins</a>
-      </div>
-    </div>
-  </section>
-</div>
-```
-
-The empty views: everything read, a type with nothing this month, and an account with no notifications yet:
-
-```html
-<div class="atlas-stack" data-gap="6">
-  <header class="atlas-page-header" data-borderless>
-    <h1 class="atlas-page-header__title">When there is nothing new</h1>
-    <p class="atlas-page-header__description">Three views with nothing unread: everything read, a type filter with no matches this month, and an account that has never been sent a notification. Each says which one it is.</p>
-  </header>
-
-  <section class="atlas-stack" data-gap="3" aria-labelledby="tnt3-a">
-    <div class="atlas-cluster" data-gap="3" data-justify="between">
-      <h2 class="atlas-type-h5" id="tnt3-a">Everything read</h2>
-      <button type="button" class="atlas-button" data-variant="secondary" data-size="sm" disabled>Mark all read</button>
-    </div>
-    <div class="atlas-notification-list" data-atlas-notification-list>
-      <p class="atlas-notification-list__count" role="status">All read</p>
-      <ul class="atlas-notification-list__items" aria-label="Notifications, all read">
-      <li>
-      <div class="atlas-notification-row">
-        <span class="atlas-notification-row__icon" data-tone="success"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt3-n1">Salary credited</a>
-          <p class="atlas-notification-row__body">$1,84,500.00 from Meridian Systems arrived in the savings account ···· 4821.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-16T09:12">09:12</time>
-      </div>
-    </li>
-      <li>
-      <div class="atlas-notification-row">
-        <span class="atlas-notification-row__icon" data-tone="info"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 13V8.5a5 5 0 0 1 10 0V13l1.5 2h-13z"/><path d="M8 17.5h4"/></svg></span>
-        <div class="atlas-notification-row__text">
-          <a class="atlas-notification-row__title" href="#tnt3-n2">November statement is ready</a>
-          <p class="atlas-notification-row__body"><time datetime="2026-11-01">01/Nov/2026</time> to <time datetime="2026-11-30">30/Nov/2026</time>, savings account ···· 4821.</p>
-        </div>
-        <time class="atlas-notification-row__time" datetime="2026-12-12">12 Dec</time>
-      </div>
-    </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="atlas-stack" data-gap="3" aria-labelledby="tnt3-b">
-    <h2 class="atlas-type-h5" id="tnt3-b">A type with nothing this month</h2>
-    <div class="atlas-filter-pills" data-atlas-filter-pills role="group" aria-label="Filter notifications by type">
-      <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="all">All <span class="atlas-filter-pill__count">(12)</span></button>
-      <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="payments">Payments <span class="atlas-filter-pill__count">(4)</span></button>
-      <button type="button" class="atlas-filter-pill" aria-pressed="true" data-atlas-value="security">Security <span class="atlas-filter-pill__count">(0)</span></button>
-      <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="account">Account <span class="atlas-filter-pill__count">(3)</span></button>
-      <button type="button" class="atlas-filter-pill" aria-pressed="false" data-atlas-value="statements">Statements <span class="atlas-filter-pill__count">(2)</span></button>
-    </div>
-    <p class="atlas-type-body-sm" role="status">0 security notifications in the last 30 days.</p>
-    <section class="atlas-empty-state" data-variant="bordered" aria-labelledby="tnt3-b-title">
-      <svg class="atlas-empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
-      <h3 class="atlas-empty-state__title" id="tnt3-b-title">No security notifications</h3>
-      <p class="atlas-empty-state__description">Nothing has been sent about sign-ins or security in the last 30 days. Clear the filter to see the other 12 notifications.</p>
-      <div class="atlas-empty-state__actions"><button type="button" class="atlas-button" data-variant="primary">Show all 12 notifications</button></div>
-    </section>
-  </section>
-
-  <section class="atlas-stack" data-gap="3" aria-labelledby="tnt3-c">
-    <h2 class="atlas-type-h5" id="tnt3-c">No notifications yet</h2>
-    <section class="atlas-empty-state" data-variant="bordered" aria-labelledby="tnt3-c-title">
-      <svg class="atlas-empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
-      <h3 class="atlas-empty-state__title" id="tnt3-c-title">Nothing has happened yet</h3>
-      <p class="atlas-empty-state__description">Alerts about payments, sign-ins, account changes and statements appear here as they happen. An account opened today has none.</p>
-      <div class="atlas-empty-state__actions"><a class="atlas-link" href="#tnt3-settings">Choose which alerts you get</a></div>
-    </section>
-  </section>
-</div>
-```
-
 ---
 
-# Atlas Design 1.50.0: Tokens
+# Atlas Design 1.51.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -4724,10 +4041,11 @@ Every primitive, semantic and component token with its value in each mode. Primi
 8. Elevation
 9. Layers
 10. Motion
-11. Layout and breakpoints
-12. Sizes and opacity
-13. Component tokens (tier 3)
-14. High-contrast and density modes
+11. Haptics and audio
+12. Layout and breakpoints
+13. Sizes and opacity
+14. Component tokens (tier 3)
+15. High-contrast and density modes
 
 ## Primitive colours
 
@@ -5460,6 +4778,32 @@ Reduced motion on this device:
 | Class | Attributes | What it does |
 |---|---|---|
 | `atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope` | inline --atlas-animate-delay, --atlas-vt-name | Motion helpers built from the motion tokens: entrance animations, scroll-driven reveal, hover lift and press feedback, named view transitions and a container-query scope; all stop under reduced motion. |
+
+## Haptics and audio
+
+Haptic patterns and opt-in audio cues as tokens: `_core/feedback.json` in W3C Design Tokens format (`atlas.feedback/1`). Nothing plays on its own; a product fires a pattern through the platform haptics or sound API, audio stays off until the product enables it, and both respect the device settings.
+
+Feedback cues live in `_core/feedback.json` as DTCG tokens (`atlas.feedback/1`), are declared as `--atlas-*` custom properties and are checked by the build: every haptic pattern has a duration in milliseconds and an intensity from 0 to 1, every audio cue has a duration and a tone and is opt-in. Nothing plays on its own: a product fires a pattern through the platform's own haptics or sound API, audio stays off until the product turns it on, and both respect the device's reduced-motion, haptics and sound settings.
+
+### Haptic patterns
+
+| Token | Value | Duration | Intensity | Use |
+|---|---|---|---|---|
+| `--atlas-haptic-light` | `10ms pulse, intensity 0.3` | 10 ms | 0.3 | A short, soft tap: selection changes, toggles and stepper ticks. |
+| `--atlas-haptic-medium` | `20ms pulse, intensity 0.6` | 20 ms | 0.6 | A standard tap: a primary button press or a step change. |
+| `--atlas-haptic-heavy` | `35ms pulse, intensity 1` | 35 ms | 1 | A firm thump: a destructive or irreversible action that has completed. |
+| `--atlas-haptic-success` | `25ms pulse, intensity 0.5` | 25 ms | 0.5 | A confirmation pulse after a save or submission succeeds. |
+| `--atlas-haptic-warning` | `30ms pulse, intensity 0.75` | 30 ms | 0.75 | An attention pulse: a caution, a limit near, or something that needs review. |
+| `--atlas-haptic-error` | `45ms pulse, intensity 1` | 45 ms | 1 | A strong pulse when an action fails or is rejected. |
+
+### Audio cues (opt-in)
+
+| Token | Value | Duration | Tone | Opt-in | Use |
+|---|---|---|---|---|---|
+| `--atlas-audio-success` | `180ms, two rising notes (C5 to E5)` | 180 ms | two rising notes, C5 to E5 | Yes | Sound for a completed action: saved, sent or paid. |
+| `--atlas-audio-error` | `240ms, two descending notes (A4 to F4)` | 240 ms | two descending notes, A4 to F4 | Yes | Sound for a failed or rejected action. |
+| `--atlas-audio-warning` | `200ms, one mid tone (C5) repeated once` | 200 ms | one mid tone, C5, repeated once | Yes | Sound for a caution or something that needs attention before continuing. |
+| `--atlas-audio-notification` | `150ms, one soft tone (D5)` | 150 ms | one soft tone, D5 | Yes | Sound for a new message or status notice that is not an error. |
 
 ## Layout and breakpoints
 
@@ -6665,7 +6009,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 ---
 
-# Atlas Design 1.50.0: Accessibility
+# Atlas Design 1.51.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6760,51 +6104,51 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | 1.2.2 | media |
 | 1.2.3 | media |
 | 1.2.5 | media |
-| 1.3.1 | 52 components |
+| 1.3.1 | 48 components |
 | 1.3.2 | layout |
 | 1.3.4 | bottom-sheet |
-| 1.3.5 | 14 components |
-| 1.4.1 | 30 components |
+| 1.3.5 | combobox, date-picker, field, masked-input, number-field, password-field, pin-input, search-field, text-field, textarea, time-picker |
+| 1.4.1 | 26 components |
 | 1.4.2 | media |
-| 1.4.3 | 28 components |
+| 1.4.3 | 24 components |
 | 1.4.4 | lightbox |
 | 1.4.5 | figure |
 | 1.4.8 | prose |
-| 1.4.10 | 17 components |
+| 1.4.10 | 13 components |
 | 1.4.11 | 50 components |
 | 1.4.12 | textarea, layout |
 | 1.4.13 | command-palette, context-menu, hover-card, menu, menubar, popover, toggletip, tooltip |
-| 2.1.1 | 82 components |
+| 2.1.1 | 79 components |
 | 2.1.2 | alert-dialog, bottom-sheet, context-menu, dialog, drawer, lightbox, tour |
 | 2.2.1 | toast, tour |
 | 2.2.2 | progress-circle, skeleton, spinner, carousel, media |
 | 2.3.3 | copy-button, progress-circle |
-| 2.4.1 | bottom-navigation, navbar, sidenav, skip-link, toc, template-error, template-auth-password, template-otp |
-| 2.4.3 | 27 components |
-| 2.4.4 | bottom-navigation, link, pagination, notification-row, template-error |
+| 2.4.1 | bottom-navigation, navbar, sidenav, skip-link, toc |
+| 2.4.3 | 24 components |
+| 2.4.4 | bottom-navigation, link, pagination, notification-row |
 | 2.4.5 | toc |
 | 2.4.6 | accordion, page-header, prose, row-actions, hero |
-| 2.4.7 | 37 components |
+| 2.4.7 | 35 components |
 | 2.4.8 | breadcrumb, sidenav, toc |
 | 2.4.10 | prose |
 | 2.4.11 | 16 components |
 | 2.5.1 | context-menu, lightbox, carousel |
 | 2.5.3 | button, copy-button, icon-button, inline-edit, switch, toggle-button, tag, row-actions |
 | 2.5.7 | color-picker, date-picker, date-range, file-upload, range-slider, slider, bottom-sheet, drawer, carousel, data-grid, split-pane |
-| 2.5.8 | 70 components |
+| 2.5.8 | 69 components |
 | 3.1.4 | text |
 | 3.2.1 | context-menu |
 | 3.2.2 | filter-bar, select, command-palette |
 | 3.2.3 | navbar |
 | 3.2.5 | link |
 | 3.2.6 | navbar |
-| 3.3.1 | 14 components |
-| 3.3.2 | 21 components |
-| 3.3.3 | error-summary, field, inline-edit, tag-input, template-error, template-auth-password |
+| 3.3.1 | color-picker, error-summary, field, file-upload, inline-edit, masked-input, passkey-button, tag-input, time-picker, transfer-list |
+| 3.3.2 | 19 components |
+| 3.3.3 | error-summary, field, inline-edit, tag-input |
 | 3.3.4 | alert-dialog, dialog |
-| 3.3.7 | date-picker, pin-input, stepper, template-auth-password, template-otp |
-| 3.3.8 | password-field, pin-input, text-field, template-auth-password, template-otp |
-| 4.1.2 | 74 components |
+| 3.3.7 | date-picker, pin-input, stepper |
+| 3.3.8 | password-field, pin-input, text-field |
+| 4.1.2 | 72 components |
 | 4.1.3 | 26 components |
 
 ### Keyboard
@@ -6925,18 +6269,14 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | [utility-bar](../../index.html#c/utility-bar) | Tab: Moves through the phone and email links in DOM order; Enter: Follow the focused link |
 | [cta-band](../../index.html#c/cta-band) | Tab: Moves to the actions in DOM order; Enter, Space: Activate the focused button |
 | [hero](../../index.html#c/hero) | Tab: Moves through the actions in DOM order; Enter, Space: Activate the focused button |
-| [template-error](../../index.html#c/template-error) | Tab: The phone number in the support line, then the primary action, then the second action; Enter: Dials the support number, or follows the focused action; Shift + Tab: Moves back the same way; the page has no trap and no focus is moved for the customer |
 | [filter-pills](../../index.html#c/filter-pills) | Tab, Shift+Tab: Move through the pills (one tab stop each); Enter, Space: Select the focused pill |
 | [choice-card](../../index.html#c/choice-card) | Arrow keys: Move and select the next / previous card (native radio,  aware); Tab: Enter the group on the checked card and leave the group; Space: Select the focused card |
 | [output](../../index.html#c/output) | None: Not interactive, focus passes through; the value is read when it changes |
 | [copy-value](../../index.html#c/copy-value) | Tab, Shift+Tab: Move to and from the copy button; Enter, Space: Copy the value; focus stays on the button and the result is announced |
-| [template-auth-password](../../index.html#c/template-auth-password) | Tab: Label to control, the show and hide button, the helper, then the next field; the rule list is not a tab stop; Enter, Space: Toggle the password visibility on its button; submit the form from the primary action; ArrowLeft / ArrowRight: Move between the Email and Mobile number tabs once the tablist has focus, and select the tab that takes focus; Home, End: Jump to the first or last tab of the reset method; Enter: Move from the helper or the error link into the field it belongs to when the form is submitted with errors |
-| [template-otp](../../index.html#c/template-otp) | Tab: Into the code field as one stop, then Verify, Send a new code, and the two links under them; 0 to 9: Type a digit; the field keeps six and ignores the rest; ArrowLeft / ArrowRight, Backspace: Move between the split digits and go back to clear one; Ctrl+V or Cmd+V: Paste a 6-digit code: all six cells fill at once; Enter: Submits the code from the field |
-| [template-notifications](../../index.html#c/template-notifications) | Tab: The type pills, Mark all read, each notification row as one link, then the detail actions; Space, Enter: Presses the focused filter pill; follows the focused notification link; Enter: Follows the link in the detail card or activates the focused button |
 
 ---
 
-# Atlas Design 1.50.0: Governance
+# Atlas Design 1.51.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -6944,7 +6284,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.50.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.51.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -6988,9 +6328,9 @@ CHANGELOG.md is generated by `node _core/build.mjs` from `releases` in `_core/at
 - Contrast is measured by the build in light, dark, high-contrast light and high-contrast dark; text targets 4.5:1, large text and UI 3:1, high-contrast text 7:1. The same gate covers keyboard focus, target size and reduced motion.
 - An RFC that adds a component or state names its keyboard map and focus behaviour.
 
-## Telemetry: off
+## Telemetry: off, opt-in only
 
-Atlas makes no network calls at runtime and ships no analytics or telemetry. Any adoption telemetry is opt-in and off by default, aggregate only, with no personal data and no per-user identifiers; a product that opts in brings its own endpoint and Atlas sends nothing. Adding, changing or removing telemetry needs an RFC approved by the owner, and the default for every new surface is off.
+Atlas makes no network calls at runtime and ships no analytics by default. `Atlas.telemetry` in `_core/atlas.js` is the one opt-in channel: it is off until a product calls `Atlas.telemetry.enable(endpoint)` with its own http(s) endpoint, and while off it queues nothing, sends nothing and starts no timer (the smoke test proves it). When enabled, `Atlas.telemetry.track(event, props)` queues only the six aggregate events (`component.render`, `contract.violation`, `token.override`, `a11y.finding`, `pattern.use`, `flow.ship`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory, `flush()` sends it to that endpoint only and `disable()` clears it. Adding, changing or removing a telemetry event needs an RFC approved by the owner, and the default for every new surface is off.
 
 ## Platforms
 
@@ -7006,7 +6346,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.50.0: Platforms
+# Atlas Design 1.51.0: Platforms
 
 The platform matrix and the generated token export each surface receives.
 
@@ -7014,7 +6354,7 @@ The platform matrix and the generated token export each surface receives.
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.50.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.51.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

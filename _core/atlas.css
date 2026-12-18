@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.50.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.51.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -193,7 +193,7 @@
    3. Tokens
    ========================================================================== */
 
-/* Generated from _core/primitives.json and _core/semantics.json by node _core/build.mjs. Edit those files, not this section. */
+/* Generated from _core/primitives.json, _core/semantics.json and _core/feedback.json by node _core/build.mjs. Edit those files, not this section. */
 /* Primitives (raw values), semantics (meaning, switched by data-theme), density (data-density) and motion (OS setting). */
 @layer atlas.tokens {
   /* Primitives */
@@ -360,6 +360,20 @@
   :root {
     --atlas-focus-ring-offset: var(--atlas-space-0-5);
     --atlas-layout-sticky-offset: 0px;
+  }
+
+  /* Feedback cues: haptic patterns and opt-in audio cues (declared for tools and native surfaces; CSS does not play them) */
+  :root {
+    --atlas-haptic-light: 10ms pulse, intensity 0.3;
+    --atlas-haptic-medium: 20ms pulse, intensity 0.6;
+    --atlas-haptic-heavy: 35ms pulse, intensity 1;
+    --atlas-haptic-success: 25ms pulse, intensity 0.5;
+    --atlas-haptic-warning: 30ms pulse, intensity 0.75;
+    --atlas-haptic-error: 45ms pulse, intensity 1;
+    --atlas-audio-success: 180ms, two rising notes (C5 to E5);
+    --atlas-audio-error: 240ms, two descending notes (A4 to F4);
+    --atlas-audio-warning: 200ms, one mid tone (C5) repeated once;
+    --atlas-audio-notification: 150ms, one soft tone (D5);
   }
 
   /* Theme: light (default) */
@@ -921,8 +935,13 @@
     }
   }
 
-  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component. */
-  :root {
+  /* Tier 3: component tokens, scoped aliases to semantic tokens. Override one on a selector to restyle one component.
+     Recomputed on any element that sets theme, contrast, density or brand, so a subtree can switch modes. */
+  :root,
+  [data-theme],
+  [data-contrast],
+  [data-density],
+  [data-brand] {
     --atlas-component-button-primary-bg: var(--atlas-color-action-primary-bg);
     --atlas-component-button-primary-bg-hover: var(--atlas-color-action-primary-bg-hover);
     --atlas-component-button-primary-bg-active: var(--atlas-color-action-primary-bg-active);
