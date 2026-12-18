@@ -1,5 +1,5 @@
 // ==========================================================================
-// Atlas Design 1.55.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
+// Atlas Design 1.56.0: all component scripting in one file, assembled from _core/src/*.js. Edit the sources, not this file.
 // Load it in <head> without defer: part 1 applies the saved theme, density and language before
 // the page paints (no flash); the rest waits for the DOM, then enhances every Atlas component.
 // Only interactive components have a section here (71 of 116 components); the rest are CSS-only or native HTML.
@@ -3030,13 +3030,14 @@ function getRegion() {
  * duration: ms (min 6000), or 0 / Infinity for persistent. Errors and toasts with an action persist by default.
  * An action in a toast must also be reachable elsewhere in the UI (toasts time out).
  */
-function toast$1(message, { tone = 'info', title = '', duration, action, dismissible = true, id } = {}) {
+function toast$1(message, { tone = 'info', appearance, title = '', duration, action, dismissible = true, id } = {}) {
   const region = getRegion();
   while (region.querySelectorAll('.atlas-toast').length >= MAX_VISIBLE) region.querySelector('.atlas-toast')._atlasDismiss?.('programmatic');
 
   const el = document.createElement('div');
   el.className = 'atlas-toast';
   el.setAttribute('data-tone', tone);
+  if (appearance) el.setAttribute('data-appearance', appearance);
   el.id = id || uid('atlas-toast');
   el.append(svg$2(tone in ICON ? tone : 'info', 'atlas-toast__icon'));
   const body = document.createElement('div');
@@ -10477,7 +10478,7 @@ const headless = {
 // ==========================================================================
 // Atlas core entry. Plain progressive enhancement: CSS works without this file.
 
-const version = '1.55.0';
+const version = '1.56.0';
 const toast = toast$1;
 const openDialog = openDialog$1;
 const closeDialog = closeDialog$1;

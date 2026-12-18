@@ -114,13 +114,14 @@ function getRegion() {
  * duration: ms (min 6000), or 0 / Infinity for persistent. Errors and toasts with an action persist by default.
  * An action in a toast must also be reachable elsewhere in the UI (toasts time out).
  */
-function toast$1(message, { tone = 'info', title = '', duration, action, dismissible = true, id } = {}) {
+function toast$1(message, { tone = 'info', appearance, title = '', duration, action, dismissible = true, id } = {}) {
   const region = getRegion();
   while (region.querySelectorAll('.atlas-toast').length >= MAX_VISIBLE) region.querySelector('.atlas-toast')._atlasDismiss?.('programmatic');
 
   const el = document.createElement('div');
   el.className = 'atlas-toast';
   el.setAttribute('data-tone', tone);
+  if (appearance) el.setAttribute('data-appearance', appearance);
   el.id = id || uid('atlas-toast');
   el.append(svg$2(tone in ICON ? tone : 'info', 'atlas-toast__icon'));
   const body = document.createElement('div');

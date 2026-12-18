@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "dialog",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener.",
+  "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat.",
   "root": {
     "selector": ".atlas-dialog",
     "el": [
@@ -19,6 +19,24 @@
         "sm",
         "md",
         "lg"
+      ]
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "elevated",
+        "flat"
       ]
     },
     "aria-describedby": {
@@ -150,7 +168,11 @@
     "--atlas-component-dialog-surface-border",
     "--atlas-component-dialog-surface-elevation",
     "--atlas-component-dialog-overlay-bg",
-    "--atlas-component-dialog-body-padding"
+    "--atlas-component-dialog-body-padding",
+    "--atlas-component-dialog-tone-info",
+    "--atlas-component-dialog-tone-success",
+    "--atlas-component-dialog-tone-warning",
+    "--atlas-component-dialog-tone-danger"
   ],
   "ai": {
     "usageHints": [

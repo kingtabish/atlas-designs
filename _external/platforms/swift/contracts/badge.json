@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "badge",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-badge",
@@ -30,7 +30,8 @@
   "data-variant": [
    "subtle",
    "solid",
-   "outline"
+   "outline",
+   "ghost"
   ],
   "data-size": [
    "sm",
@@ -57,7 +58,8 @@
    "values": [
     "subtle",
     "solid",
-    "outline"
+    "outline",
+    "ghost"
    ]
   },
   "data-size": {

@@ -61,6 +61,18 @@
             }
           }
         }
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "High-contrast pressed neutral wash (light); dark keeps 7:1 with primary text.",
+        "$extensions": {
+          "atlas": {
+            "modes": {
+              "dark": "{color.neutral.800}"
+            }
+          }
+        }
       }
     },
     "text": {
@@ -330,7 +342,7 @@
           "$extensions": {
             "atlas": {
               "modes": {
-                "dark": "{color.neutral.700}"
+                "dark": "{color.neutral.800}"
               }
             }
           }

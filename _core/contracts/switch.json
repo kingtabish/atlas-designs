@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "switch",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "On/off setting that applies immediately. Native checkbox with role=switch.",
+  "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger.",
   "root": {
     "selector": ".atlas-switch",
     "el": [
@@ -29,6 +29,16 @@
         "start"
       ],
       "default": "end"
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "neutral",
+        "success",
+        "danger"
+      ]
     }
   },
   "slots": {
@@ -73,6 +83,12 @@
     },
     "invalid": {
       "selector": "[aria-invalid=\"true\"]"
+    },
+    "hover": {
+      "selector": "[.atlas-switch:hover .atlas-switch__input]"
+    },
+    "focus": {
+      "selector": "[.atlas-switch__input:focus-visible]"
     }
   },
   "a11y": {
@@ -109,7 +125,13 @@
     "--atlas-component-switch-control-border",
     "--atlas-component-switch-control-checked-bg",
     "--atlas-component-switch-control-checked-bg-hover",
-    "--atlas-component-switch-control-thumb"
+    "--atlas-component-switch-control-thumb",
+    "--atlas-component-switch-neutral-bg",
+    "--atlas-component-switch-neutral-thumb",
+    "--atlas-component-switch-success-bg",
+    "--atlas-component-switch-success-thumb",
+    "--atlas-component-switch-danger-bg",
+    "--atlas-component-switch-danger-thumb"
   ],
   "ai": {
     "usageHints": [

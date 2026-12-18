@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "text-field",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-text-field",
@@ -28,6 +28,11 @@
    "sm",
    "md",
    "lg"
+  ],
+  "data-appearance": [
+   "outline",
+   "filled",
+   "flush"
   ]
  },
  "props": {
@@ -38,6 +43,15 @@
     "sm",
     "md",
     "lg"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "outline",
+    "filled",
+    "flush"
    ]
   },
   "aria-busy": {
@@ -94,6 +108,9 @@
   },
   "focus": {
    "selector": ":focus-visible"
+  },
+  "hover": {
+   "selector": ":hover"
   }
  },
  "slots": {
@@ -170,6 +187,11 @@
    "ref": "--atlas-component-text-field-placeholder-text",
    "semantic": "color.text.placeholder",
    "token": "colorTextPlaceholder"
+  },
+  {
+   "ref": "--atlas-component-text-field-filled-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
   }
  ]
 }

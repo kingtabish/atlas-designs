@@ -28,7 +28,7 @@
   "control-height-sm": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "gap-section": {
    "$type": "dimension",
@@ -48,7 +48,7 @@
   "control-height-lg": {
    "$type": "dimension",
    "$value": "{space/12}",
-   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   }
  },
  "space": {

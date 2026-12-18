@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "button",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Action button with primary, secondary, ghost, danger, link, inverse and ghost-inverse looks, three sizes and a loading state.",
+  "description": "Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state.",
   "root": {
     "selector": ".atlas-button",
     "el": [
@@ -33,6 +33,28 @@
         "sm",
         "md",
         "lg"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
       ]
     },
     "aria-busy": {
@@ -152,6 +174,9 @@
     },
     "hover": {
       "selector": ":hover"
+    },
+    "active": {
+      "selector": ":active"
     }
   },
   "a11y": {
@@ -190,10 +215,29 @@
     "--atlas-component-button-primary-bg",
     "--atlas-component-button-primary-bg-hover",
     "--atlas-component-button-primary-bg-active",
-    "--atlas-component-button-primary-text"
+    "--atlas-component-button-primary-text",
+    "--atlas-component-button-soft-bg",
+    "--atlas-component-button-soft-bg-hover",
+    "--atlas-component-button-soft-bg-active",
+    "--atlas-component-button-soft-text",
+    "--atlas-component-button-soft-border",
+    "--atlas-component-button-neutral-solid-bg",
+    "--atlas-component-button-neutral-solid-bg-hover",
+    "--atlas-component-button-neutral-solid-text",
+    "--atlas-component-button-info-solid-bg",
+    "--atlas-component-button-info-solid-text",
+    "--atlas-component-button-success-solid-bg",
+    "--atlas-component-button-success-solid-text",
+    "--atlas-component-button-warning-solid-bg",
+    "--atlas-component-button-warning-solid-text",
+    "--atlas-component-button-danger-solid-bg",
+    "--atlas-component-button-danger-solid-bg-hover",
+    "--atlas-component-button-danger-solid-bg-active",
+    "--atlas-component-button-danger-solid-text"
   ],
   "ai": {
     "usageHints": [
+      "data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks",
       "data-variant picks the look, data-size picks sm|md|lg",
       "Loading: aria-busy=\"true\" plus aria-disabled=\"true\"",
       "No modifier classes, only data attributes",

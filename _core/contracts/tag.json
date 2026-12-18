@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "tag",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Chip for a keyword or filter. Removable tags carry a labelled remove button.",
+  "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button.",
   "root": {
     "selector": ".atlas-tag",
     "el": [
@@ -24,6 +24,25 @@
         "success",
         "warning",
         "danger"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "soft",
+        "solid",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
       ]
     },
     "aria-pressed": {
@@ -111,7 +130,11 @@
   "tokens": [
     "--atlas-component-tag-root-bg",
     "--atlas-component-tag-root-text",
-    "--atlas-component-tag-root-border"
+    "--atlas-component-tag-root-border",
+    "--atlas-component-tag-solid-bg",
+    "--atlas-component-tag-solid-text",
+    "--atlas-component-tag-brand-solid-bg",
+    "--atlas-component-tag-brand-solid-text"
   ],
   "ai": {
     "usageHints": [

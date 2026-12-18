@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "table",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll.",
+  "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg.",
   "root": {
     "selector": ".atlas-table",
     "el": [
@@ -39,7 +39,17 @@
       "attr": "data-size",
       "type": "enum",
       "values": [
-        "sm"
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "data-variant": {
+      "attr": "data-variant",
+      "type": "enum",
+      "values": [
+        "bordered",
+        "plain"
       ]
     },
     "data-width": {
@@ -148,7 +158,8 @@
   "tokens": [
     "--atlas-component-table-root-bg",
     "--atlas-component-table-root-text",
-    "--atlas-component-table-root-text-secondary"
+    "--atlas-component-table-root-text-secondary",
+    "--atlas-component-table-bordered-border"
   ],
   "ai": {
     "usageHints": [

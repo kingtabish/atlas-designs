@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "badge",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour.",
+  "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg.",
   "root": {
     "selector": ".atlas-badge",
     "el": [
@@ -30,7 +30,8 @@
       "values": [
         "subtle",
         "solid",
-        "outline"
+        "outline",
+        "ghost"
       ]
     },
     "data-size": {

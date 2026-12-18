@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "icon-button",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-icon-button",
@@ -36,6 +36,20 @@
    "sm",
    "md",
    "lg"
+  ],
+  "data-appearance": [
+   "solid",
+   "soft",
+   "outline",
+   "ghost"
+  ],
+  "data-tone": [
+   "brand",
+   "neutral",
+   "info",
+   "success",
+   "warning",
+   "danger"
   ]
  },
  "props": {
@@ -56,6 +70,28 @@
     "sm",
     "md",
     "lg"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "solid",
+    "soft",
+    "outline",
+    "ghost"
+   ]
+  },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "brand",
+    "neutral",
+    "info",
+    "success",
+    "warning",
+    "danger"
    ]
   },
   "aria-busy": {
@@ -107,6 +143,12 @@
   },
   "focus": {
    "selector": ":focus-visible"
+  },
+  "hover": {
+   "selector": ":hover"
+  },
+  "active": {
+   "selector": ":active"
   }
  },
  "slots": {
@@ -160,6 +202,51 @@
    "ref": "--atlas-component-icon-button-root-bg-active",
    "semantic": "color.action.ghost.bg-active",
    "token": "colorActionGhostBgActive"
+  },
+  {
+   "ref": "--atlas-component-icon-button-solid-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-icon-button-solid-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-icon-button-solid-bg-active",
+   "semantic": "color.action.primary.bg-active",
+   "token": "colorActionPrimaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-icon-button-solid-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-icon-button-soft-bg",
+   "semantic": "color.action.secondary.bg",
+   "token": "colorActionSecondaryBg"
+  },
+  {
+   "ref": "--atlas-component-icon-button-soft-bg-hover",
+   "semantic": "color.action.secondary.bg-hover",
+   "token": "colorActionSecondaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-icon-button-soft-bg-active",
+   "semantic": "color.action.secondary.bg-active",
+   "token": "colorActionSecondaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-icon-button-soft-text",
+   "semantic": "color.action.secondary.text",
+   "token": "colorActionSecondaryText"
+  },
+  {
+   "ref": "--atlas-component-icon-button-soft-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
   }
  ]
 }

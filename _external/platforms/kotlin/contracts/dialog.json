@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "dialog",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-dialog",
@@ -26,6 +26,16 @@
    "sm",
    "md",
    "lg"
+  ],
+  "data-tone": [
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ],
+  "data-appearance": [
+   "elevated",
+   "flat"
   ]
  },
  "props": {
@@ -36,6 +46,24 @@
     "sm",
     "md",
     "lg"
+   ]
+  },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "elevated",
+    "flat"
    ]
   },
   "aria-describedby": {
@@ -170,6 +198,26 @@
     "compact": "densitySpace4Compact",
     "spacious": "densitySpace4Spacious"
    }
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-info",
+   "semantic": "color.status.info.solid-bg",
+   "token": "colorStatusInfoSolidBg"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-success",
+   "semantic": "color.status.success.solid-bg",
+   "token": "colorStatusSuccessSolidBg"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-warning",
+   "semantic": "color.status.warning.solid-bg",
+   "token": "colorStatusWarningSolidBg"
+  },
+  {
+   "ref": "--atlas-component-dialog-tone-danger",
+   "semantic": "color.status.danger.solid-bg",
+   "token": "colorStatusDangerSolidBg"
   }
  ]
 }

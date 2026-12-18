@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "alert",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-alert",
@@ -28,7 +28,14 @@
    "success",
    "warning",
    "danger",
-   "neutral"
+   "neutral",
+   "brand"
+  ],
+  "data-appearance": [
+   "surface",
+   "soft",
+   "solid",
+   "outline"
   ]
  },
  "props": {
@@ -40,7 +47,18 @@
     "success",
     "warning",
     "danger",
-    "neutral"
+    "neutral",
+    "brand"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "surface",
+    "soft",
+    "solid",
+    "outline"
    ]
   }
  },
@@ -209,6 +227,21 @@
    "ref": "--atlas-component-alert-neutral-text",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-alert-brand-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-alert-brand-on",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-alert-brand-text",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
   }
  ]
 }

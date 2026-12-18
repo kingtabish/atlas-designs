@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "alert",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Inline message with a tone, icon and text. Static by default; add role only when it appears dynamically.",
+  "description": "Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically.",
   "root": {
     "selector": ".atlas-alert",
     "el": [
@@ -20,7 +20,18 @@
         "success",
         "warning",
         "danger",
-        "neutral"
+        "neutral",
+        "brand"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "surface",
+        "soft",
+        "solid",
+        "outline"
       ]
     }
   },
@@ -140,7 +151,10 @@
     "--atlas-component-alert-danger-text",
     "--atlas-component-alert-neutral-bg",
     "--atlas-component-alert-neutral-on",
-    "--atlas-component-alert-neutral-text"
+    "--atlas-component-alert-neutral-text",
+    "--atlas-component-alert-brand-bg",
+    "--atlas-component-alert-brand-on",
+    "--atlas-component-alert-brand-text"
   ],
   "ai": {
     "usageHints": [

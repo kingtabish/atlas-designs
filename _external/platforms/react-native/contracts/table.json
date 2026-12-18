@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "table",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-table",
@@ -25,7 +25,13 @@
    "stack"
   ],
   "data-size": [
-   "sm"
+   "sm",
+   "md",
+   "lg"
+  ],
+  "data-variant": [
+   "bordered",
+   "plain"
   ],
   "data-width": [
    "sm",
@@ -61,7 +67,17 @@
    "attr": "data-size",
    "type": "enum",
    "values": [
-    "sm"
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "bordered",
+    "plain"
    ]
   },
   "data-width": {
@@ -176,6 +192,11 @@
    "ref": "--atlas-component-table-root-text-secondary",
    "semantic": "color.text.secondary",
    "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-table-bordered-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
   }
  ]
 }

@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "text-field",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Single-line text input for text, email, tel, url, and month or week entry.",
+  "description": "Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush.",
   "root": {
     "selector": ".atlas-text-field",
     "el": [
@@ -19,6 +19,15 @@
         "sm",
         "md",
         "lg"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "outline",
+        "filled",
+        "flush"
       ]
     },
     "aria-busy": {
@@ -84,6 +93,9 @@
     },
     "focus": {
       "selector": ":focus-visible"
+    },
+    "hover": {
+      "selector": ":hover"
     }
   },
   "a11y": {
@@ -136,7 +148,8 @@
     "--atlas-component-text-field-control-bg-disabled",
     "--atlas-component-text-field-control-border",
     "--atlas-component-text-field-control-border-invalid",
-    "--atlas-component-text-field-placeholder-text"
+    "--atlas-component-text-field-placeholder-text",
+    "--atlas-component-text-field-filled-bg"
   ],
   "ai": {
     "usageHints": [

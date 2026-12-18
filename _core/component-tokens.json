@@ -42,6 +42,186 @@
           }
         }
       }
+    },
+    "soft-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg}",
+      "$description": "Button soft appearance bg.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-soft-bg"
+        }
+      }
+    },
+    "soft-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg-hover}",
+      "$description": "Button soft appearance bg-hover.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-soft-bg-hover"
+        }
+      }
+    },
+    "soft-bg-active": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg-active}",
+      "$description": "Button soft appearance bg-active.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-soft-bg-active"
+        }
+      }
+    },
+    "soft-text": {
+      "$type": "color",
+      "$value": "{color.action.secondary.text}",
+      "$description": "Button soft appearance text.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-soft-text"
+        }
+      }
+    },
+    "soft-border": {
+      "$type": "color",
+      "$value": "{color.action.secondary.border}",
+      "$description": "Button soft appearance border.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-soft-border"
+        }
+      }
+    },
+    "neutral-solid-bg": {
+      "$type": "color",
+      "$value": "{color.bg.inverse}",
+      "$description": "Button neutral solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-neutral-solid-bg"
+        }
+      }
+    },
+    "neutral-solid-bg-hover": {
+      "$type": "color",
+      "$value": "{color.bg.inverse-subtle}",
+      "$description": "Button neutral solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-neutral-solid-bg-hover"
+        }
+      }
+    },
+    "neutral-solid-text": {
+      "$type": "color",
+      "$value": "{color.text.inverse}",
+      "$description": "Button neutral solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-neutral-solid-text"
+        }
+      }
+    },
+    "info-solid-bg": {
+      "$type": "color",
+      "$value": "{color.status.info.solid-bg}",
+      "$description": "Button info solid fill.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-info-solid-bg"
+        }
+      }
+    },
+    "info-solid-text": {
+      "$type": "color",
+      "$value": "{color.status.info.solid-text}",
+      "$description": "Button info solid label.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-info-solid-text"
+        }
+      }
+    },
+    "success-solid-bg": {
+      "$type": "color",
+      "$value": "{color.status.success.solid-bg}",
+      "$description": "Button success solid fill.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-success-solid-bg"
+        }
+      }
+    },
+    "success-solid-text": {
+      "$type": "color",
+      "$value": "{color.status.success.solid-text}",
+      "$description": "Button success solid label.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-success-solid-text"
+        }
+      }
+    },
+    "warning-solid-bg": {
+      "$type": "color",
+      "$value": "{color.status.warning.solid-bg}",
+      "$description": "Button warning solid fill.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-warning-solid-bg"
+        }
+      }
+    },
+    "warning-solid-text": {
+      "$type": "color",
+      "$value": "{color.status.warning.solid-text}",
+      "$description": "Button warning solid label.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-warning-solid-text"
+        }
+      }
+    },
+    "danger-solid-bg": {
+      "$type": "color",
+      "$value": "{color.action.danger.bg}",
+      "$description": "Button danger solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-danger-solid-bg"
+        }
+      }
+    },
+    "danger-solid-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.danger.bg-hover}",
+      "$description": "Button danger solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-danger-solid-bg-hover"
+        }
+      }
+    },
+    "danger-solid-bg-active": {
+      "$type": "color",
+      "$value": "{color.action.danger.bg-active}",
+      "$description": "Button danger solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-danger-solid-bg-active"
+        }
+      }
+    },
+    "danger-solid-text": {
+      "$type": "color",
+      "$value": "{color.action.danger.text}",
+      "$description": "Button danger solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-button-danger-solid-text"
+        }
+      }
     }
   },
   "text-field": {
@@ -96,6 +276,16 @@
           "atlas": {
             "cssVar": "--atlas-component-text-field-placeholder-text"
           }
+        }
+      }
+    },
+    "filled-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface-sunken}",
+      "$description": "Text field filled appearance background.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-text-field-filled-bg"
         }
       }
     }
@@ -154,6 +344,46 @@
           "atlas": {
             "cssVar": "--atlas-component-dialog-body-padding"
           }
+        }
+      }
+    },
+    "tone-info": {
+      "$type": "color",
+      "$value": "{color.status.info.solid-bg}",
+      "$description": "Dialog top accent for the info tone.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-dialog-tone-info"
+        }
+      }
+    },
+    "tone-success": {
+      "$type": "color",
+      "$value": "{color.status.success.solid-bg}",
+      "$description": "Dialog top accent for the success tone.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-dialog-tone-success"
+        }
+      }
+    },
+    "tone-warning": {
+      "$type": "color",
+      "$value": "{color.status.warning.solid-bg}",
+      "$description": "Dialog top accent for the warning tone.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-dialog-tone-warning"
+        }
+      }
+    },
+    "tone-danger": {
+      "$type": "color",
+      "$value": "{color.status.danger.solid-bg}",
+      "$description": "Dialog top accent for the danger tone.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-dialog-tone-danger"
         }
       }
     }
@@ -222,6 +452,26 @@
           "atlas": {
             "cssVar": "--atlas-component-card-inverse-text"
           }
+        }
+      }
+    },
+    "accent-bg": {
+      "$type": "color",
+      "$value": "{color.bg.brand-muted}",
+      "$description": "Accent card background.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-card-accent-bg"
+        }
+      }
+    },
+    "accent-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}",
+      "$description": "Accent card border.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-card-accent-border"
         }
       }
     }
@@ -386,6 +636,36 @@
           }
         }
       }
+    },
+    "brand-bg": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg}",
+      "$description": "Brand tone icon disc.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-alert-brand-bg"
+        }
+      }
+    },
+    "brand-on": {
+      "$type": "color",
+      "$value": "{color.action.primary.text}",
+      "$description": "Brand tone icon glyph.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-alert-brand-on"
+        }
+      }
+    },
+    "brand-text": {
+      "$type": "color",
+      "$value": "{color.text.brand}",
+      "$description": "Brand tone title.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-alert-brand-text"
+        }
+      }
     }
   },
   "tabs": {
@@ -450,6 +730,46 @@
           "atlas": {
             "cssVar": "--atlas-component-tabs-tab-indicator"
           }
+        }
+      }
+    },
+    "pill-text": {
+      "$type": "color",
+      "$value": "{color.action.primary.text}",
+      "$description": "Selected pill tab label.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tabs-pill-text"
+        }
+      }
+    },
+    "pill-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg-hover}",
+      "$description": "Selected pill tab hover fill.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tabs-pill-bg-hover"
+        }
+      }
+    },
+    "segmented-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface-sunken}",
+      "$description": "Segmented appearance track.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tabs-segmented-bg"
+        }
+      }
+    },
+    "segmented-thumb-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface}",
+      "$description": "Selected tab on the segmented track.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tabs-segmented-thumb-bg"
         }
       }
     }
@@ -718,6 +1038,16 @@
           }
         }
       }
+    },
+    "filled-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface-sunken}",
+      "$description": "Select filled appearance background.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-select-filled-bg"
+        }
+      }
     }
   },
   "switch": {
@@ -770,6 +1100,66 @@
           "atlas": {
             "cssVar": "--atlas-component-switch-control-thumb"
           }
+        }
+      }
+    },
+    "neutral-bg": {
+      "$type": "color",
+      "$value": "{color.bg.inverse}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-neutral-bg"
+        }
+      }
+    },
+    "neutral-thumb": {
+      "$type": "color",
+      "$value": "{color.text.inverse}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-neutral-thumb"
+        }
+      }
+    },
+    "success-bg": {
+      "$type": "color",
+      "$value": "{color.status.success.solid-bg}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-success-bg"
+        }
+      }
+    },
+    "success-thumb": {
+      "$type": "color",
+      "$value": "{color.status.success.solid-text}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-success-thumb"
+        }
+      }
+    },
+    "danger-bg": {
+      "$type": "color",
+      "$value": "{color.action.danger.bg}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-danger-bg"
+        }
+      }
+    },
+    "danger-thumb": {
+      "$type": "color",
+      "$value": "{color.action.danger.text}",
+      "$description": "Switch checked track and thumb.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-switch-danger-thumb"
         }
       }
     }
@@ -1524,6 +1914,96 @@
           "atlas": {
             "cssVar": "--atlas-component-icon-button-root-bg-active"
           }
+        }
+      }
+    },
+    "solid-bg": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg}",
+      "$description": "Icon button brand solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-solid-bg"
+        }
+      }
+    },
+    "solid-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg-hover}",
+      "$description": "Icon button brand solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-solid-bg-hover"
+        }
+      }
+    },
+    "solid-bg-active": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg-active}",
+      "$description": "Icon button brand solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-solid-bg-active"
+        }
+      }
+    },
+    "solid-text": {
+      "$type": "color",
+      "$value": "{color.action.primary.text}",
+      "$description": "Icon button brand solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-solid-text"
+        }
+      }
+    },
+    "soft-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg}",
+      "$description": "Icon button brand soft appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-soft-bg"
+        }
+      }
+    },
+    "soft-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg-hover}",
+      "$description": "Icon button brand soft appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-soft-bg-hover"
+        }
+      }
+    },
+    "soft-bg-active": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg-active}",
+      "$description": "Icon button brand soft appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-soft-bg-active"
+        }
+      }
+    },
+    "soft-text": {
+      "$type": "color",
+      "$value": "{color.action.secondary.text}",
+      "$description": "Icon button brand soft appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-soft-text"
+        }
+      }
+    },
+    "soft-border": {
+      "$type": "color",
+      "$value": "{color.action.secondary.border}",
+      "$description": "Icon button brand soft appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-icon-button-soft-border"
         }
       }
     }
@@ -3142,6 +3622,66 @@
           }
         }
       }
+    },
+    "brand-bg": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-brand-bg"
+        }
+      }
+    },
+    "brand-on": {
+      "$type": "color",
+      "$value": "{color.action.primary.text}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-brand-on"
+        }
+      }
+    },
+    "brand-text": {
+      "$type": "color",
+      "$value": "{color.text.brand}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-brand-text"
+        }
+      }
+    },
+    "neutral-bg": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-neutral-bg"
+        }
+      }
+    },
+    "neutral-on": {
+      "$type": "color",
+      "$value": "{color.bg.surface}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-neutral-on"
+        }
+      }
+    },
+    "neutral-soft-bg": {
+      "$type": "color",
+      "$value": "{color.bg.surface-sunken}",
+      "$description": "Toast tone appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-toast-neutral-soft-bg"
+        }
+      }
     }
   },
   "toc": {
@@ -4018,6 +4558,16 @@
           }
         }
       }
+    },
+    "bordered-border": {
+      "$type": "color",
+      "$value": "{color.border.subtle}",
+      "$description": "Cell divider in the bordered table variant.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-table-bordered-border"
+        }
+      }
     }
   },
   "tag": {
@@ -4050,6 +4600,46 @@
           "atlas": {
             "cssVar": "--atlas-component-tag-root-border"
           }
+        }
+      }
+    },
+    "solid-bg": {
+      "$type": "color",
+      "$value": "{color.bg.inverse}",
+      "$description": "Tag solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tag-solid-bg"
+        }
+      }
+    },
+    "solid-text": {
+      "$type": "color",
+      "$value": "{color.text.inverse}",
+      "$description": "Tag solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tag-solid-text"
+        }
+      }
+    },
+    "brand-solid-bg": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg}",
+      "$description": "Tag solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tag-brand-solid-bg"
+        }
+      }
+    },
+    "brand-solid-text": {
+      "$type": "color",
+      "$value": "{color.action.primary.text}",
+      "$description": "Tag solid appearance.",
+      "$extensions": {
+        "atlas": {
+          "cssVar": "--atlas-component-tag-brand-solid-text"
         }
       }
     }

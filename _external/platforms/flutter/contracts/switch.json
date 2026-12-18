@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "switch",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-switch",
@@ -27,6 +27,12 @@
   "data-label-position": [
    "end",
    "start"
+  ],
+  "data-tone": [
+   "brand",
+   "neutral",
+   "success",
+   "danger"
   ]
  },
  "props": {
@@ -47,6 +53,16 @@
     "start"
    ],
    "default": "end"
+  },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "brand",
+    "neutral",
+    "success",
+    "danger"
+   ]
   }
  },
  "states": {
@@ -61,6 +77,12 @@
   },
   "invalid": {
    "selector": "[aria-invalid=\"true\"]"
+  },
+  "hover": {
+   "selector": "[.atlas-switch:hover .atlas-switch__input]"
+  },
+  "focus": {
+   "selector": "[.atlas-switch__input:focus-visible]"
   }
  },
  "slots": {
@@ -146,6 +168,36 @@
    "ref": "--atlas-component-switch-control-thumb",
    "semantic": "color.action.primary.text",
    "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-switch-neutral-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-switch-neutral-thumb",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-switch-success-bg",
+   "semantic": "color.status.success.solid-bg",
+   "token": "colorStatusSuccessSolidBg"
+  },
+  {
+   "ref": "--atlas-component-switch-success-thumb",
+   "semantic": "color.status.success.solid-text",
+   "token": "colorStatusSuccessSolidText"
+  },
+  {
+   "ref": "--atlas-component-switch-danger-bg",
+   "semantic": "color.action.danger.bg",
+   "token": "colorActionDangerBg"
+  },
+  {
+   "ref": "--atlas-component-switch-danger-thumb",
+   "semantic": "color.action.danger.text",
+   "token": "colorActionDangerText"
   }
  ]
 }

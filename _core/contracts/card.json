@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "card",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface.",
+  "description": "Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set.",
   "root": {
     "selector": ".atlas-card",
     "el": [
@@ -21,15 +21,9 @@
         "outlined",
         "raised",
         "filled",
-        "inverse"
-      ]
-    },
-    "data-orientation": {
-      "attr": "data-orientation",
-      "type": "enum",
-      "values": [
-        "vertical",
-        "horizontal"
+        "inverse",
+        "accent",
+        "ghost"
       ]
     },
     "data-pad": {
@@ -37,12 +31,18 @@
       "type": "enum",
       "values": [
         "0",
-        "6"
+        "2",
+        "6",
+        "8"
       ]
     },
     "data-interactive": {
       "attr": "data-interactive",
       "type": "boolean"
+    },
+    "data-orientation": {
+      "attr": "data-orientation",
+      "type": "string"
     },
     "data-span": {
       "attr": "data-span",
@@ -139,7 +139,9 @@
     "--atlas-component-card-surface-elevation",
     "--atlas-component-card-hover-bg",
     "--atlas-component-card-inverse-bg",
-    "--atlas-component-card-inverse-text"
+    "--atlas-component-card-inverse-text",
+    "--atlas-component-card-accent-bg",
+    "--atlas-component-card-accent-border"
   ],
   "ai": {
     "usageHints": [

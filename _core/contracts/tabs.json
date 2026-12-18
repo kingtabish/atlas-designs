@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "tabs",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertical orientation, one panel at a time.",
+  "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg.",
   "root": {
     "selector": ".atlas-tabs",
     "el": [
@@ -26,6 +26,24 @@
       "values": [
         "horizontal",
         "vertical"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "underline",
+        "pills",
+        "segmented"
+      ]
+    },
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
       ]
     }
   },
@@ -65,6 +83,9 @@
     },
     "disabled": {
       "selector": "[aria-disabled=true]"
+    },
+    "hover": {
+      "selector": ".atlas-tabs__tab:hover"
     }
   },
   "a11y": {
@@ -131,7 +152,11 @@
     "--atlas-component-tabs-tab-hover-bg",
     "--atlas-component-tabs-tab-text-strong",
     "--atlas-component-tabs-tab-text-disabled",
-    "--atlas-component-tabs-tab-indicator"
+    "--atlas-component-tabs-tab-indicator",
+    "--atlas-component-tabs-pill-text",
+    "--atlas-component-tabs-pill-bg-hover",
+    "--atlas-component-tabs-segmented-bg",
+    "--atlas-component-tabs-segmented-thumb-bg"
   ],
   "ai": {
     "usageHints": [

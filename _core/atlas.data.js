@@ -7,7 +7,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-none",
    "l": "primitive",
    "t": "dimension",
-   "d": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour.",
+   "d": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, text-field, time-picker, toast, toolbar and tour.",
    "m": {
     "base": [
      "",
@@ -31,7 +31,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-medium",
    "l": "primitive",
    "t": "dimension",
-   "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view.",
+   "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, text-field, time-picker, timeline, toc, tour, transfer-list and tree-view.",
    "m": {
     "base": [
      "",
@@ -43,7 +43,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-thick",
    "l": "primitive",
    "t": "dimension",
-   "d": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list.",
+   "d": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list.",
    "m": {
     "base": [
      "",
@@ -1380,7 +1380,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-20",
    "l": "primitive",
    "t": "dimension",
-   "d": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider and toolbar.",
+   "d": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
    "m": {
     "base": [
      "",
@@ -1404,7 +1404,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-32",
    "l": "primitive",
    "t": "dimension",
-   "d": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating and spinner.",
+   "d": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating, spinner and tag.",
    "m": {
     "base": [
      "",
@@ -4291,7 +4291,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-elevation-1",
    "l": "semantic",
    "t": "shadow",
-   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet.",
+   "d": "Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet. Used by tabs.",
    "m": {
     "theme:light": [
      "",
@@ -4472,7 +4472,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
    "m": {
     "density:comfortable": [
      "",
@@ -4552,7 +4552,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
    "m": {
     "density:comfortable": [
      "",
@@ -5457,6 +5457,161 @@ window.ATLAS_DATA = {
     "fg": "color.text.required",
     "bg": "color.bg.canvas",
     "min": 4.5
+   },
+   {
+    "fg": "color.status.info.text",
+    "bg": "color.bg.surface",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.info.text",
+    "bg": "color.bg.canvas",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.success.text",
+    "bg": "color.bg.surface",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.success.text",
+    "bg": "color.bg.canvas",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.warning.text",
+    "bg": "color.bg.surface",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.warning.text",
+    "bg": "color.bg.canvas",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.danger.text",
+    "bg": "color.bg.surface",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.danger.text",
+    "bg": "color.bg.canvas",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.info.text",
+    "bg": "color.bg.surface-raised",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.success.text",
+    "bg": "color.bg.surface-raised",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.warning.text",
+    "bg": "color.bg.surface-raised",
+    "min": 4.5
+   },
+   {
+    "fg": "color.status.danger.text",
+    "bg": "color.bg.surface-raised",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.brand-muted",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.secondary",
+    "bg": "color.bg.brand-muted",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.brand-subtle",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.primary",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.bg.surface",
+    "bg": "color.text.secondary",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.primary.text",
+    "bg": "color.action.primary.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.secondary.text",
+    "bg": "color.action.secondary.bg-hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.secondary.text",
+    "bg": "color.action.secondary.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.ghost.text",
+    "bg": "color.bg.canvas",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.ghost.text",
+    "bg": "color.action.ghost.bg-hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.ghost.text",
+    "bg": "color.action.ghost.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.danger.text",
+    "bg": "color.action.danger.bg-hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.action.danger.text",
+    "bg": "color.action.danger.bg-active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.border.strong",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.border.danger",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.border.input",
+    "bg": "color.bg.surface-sunken",
+    "min": 3
+   },
+   {
+    "fg": "color.status.info.icon",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.status.success.icon",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.status.warning.icon",
+    "bg": "color.bg.surface",
+    "min": 3
    }
   ],
   "pages": {
@@ -7716,7 +7871,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "button",
    "jsEnhancer": null,
-   "description": "Action button with primary, secondary, ghost, danger, link, inverse and ghost-inverse looks, three sizes and a loading state.",
+   "description": "Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state.",
    "native": "button (type=button, submit, reset)",
    "js": "none",
    "anatomy": [
@@ -7747,6 +7902,20 @@ window.ATLAS_DATA = {
      "sm",
      "md",
      "lg"
+    ],
+    "data-appearance": [
+     "solid",
+     "soft",
+     "outline",
+     "ghost"
+    ],
+    "data-tone": [
+     "brand",
+     "neutral",
+     "info",
+     "success",
+     "warning",
+     "danger"
     ]
    },
    "sizes": [
@@ -7774,6 +7943,10 @@ window.ATLAS_DATA = {
     {
      "name": "hover",
      "how": ":hover"
+    },
+    {
+     "name": "active",
+     "how": ":active"
     }
    ],
    "tokens": [
@@ -7783,6 +7956,7 @@ window.ATLAS_DATA = {
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
+    "--atlas-color-action-danger-ghost-bg-hover",
     "--atlas-color-action-danger-text",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -7796,22 +7970,60 @@ window.ATLAS_DATA = {
     "--atlas-color-action-inverse-ghost-bg-hover",
     "--atlas-color-action-inverse-ghost-text",
     "--atlas-color-action-inverse-text",
+    "--atlas-color-action-primary-bg",
     "--atlas-color-action-secondary-bg",
     "--atlas-color-action-secondary-bg-active",
     "--atlas-color-action-secondary-bg-hover",
     "--atlas-color-action-secondary-border",
     "--atlas-color-action-secondary-text",
+    "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
+    "--atlas-color-bg-hover",
+    "--atlas-color-bg-surface",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-danger",
+    "--atlas-color-border-default",
     "--atlas-color-border-focus",
     "--atlas-color-border-focus-on-inverse",
+    "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
+    "--atlas-color-status-danger-bg",
+    "--atlas-color-status-danger-text",
+    "--atlas-color-status-info-bg",
+    "--atlas-color-status-info-icon",
+    "--atlas-color-status-info-text",
+    "--atlas-color-status-success-bg",
+    "--atlas-color-status-success-icon",
+    "--atlas-color-status-success-text",
+    "--atlas-color-status-warning-bg",
+    "--atlas-color-status-warning-icon",
+    "--atlas-color-status-warning-text",
     "--atlas-color-text-disabled",
     "--atlas-color-text-link",
     "--atlas-color-text-link-hover",
+    "--atlas-color-text-primary",
+    "--atlas-component-button-danger-solid-bg",
+    "--atlas-component-button-danger-solid-bg-active",
+    "--atlas-component-button-danger-solid-bg-hover",
+    "--atlas-component-button-danger-solid-text",
+    "--atlas-component-button-info-solid-bg",
+    "--atlas-component-button-info-solid-text",
+    "--atlas-component-button-neutral-solid-bg",
+    "--atlas-component-button-neutral-solid-bg-hover",
+    "--atlas-component-button-neutral-solid-text",
     "--atlas-component-button-primary-bg",
     "--atlas-component-button-primary-bg-active",
     "--atlas-component-button-primary-bg-hover",
     "--atlas-component-button-primary-text",
+    "--atlas-component-button-soft-bg",
+    "--atlas-component-button-soft-bg-active",
+    "--atlas-component-button-soft-bg-hover",
+    "--atlas-component-button-soft-border",
+    "--atlas-component-button-soft-text",
+    "--atlas-component-button-success-solid-bg",
+    "--atlas-component-button-success-solid-text",
+    "--atlas-component-button-warning-solid-bg",
+    "--atlas-component-button-warning-solid-text",
     "--atlas-density-control-height-lg",
     "--atlas-density-control-height-md",
     "--atlas-density-control-height-sm",
@@ -7900,6 +8112,10 @@ window.ATLAS_DATA = {
     {
      "title": "Inverse and ghost-inverse on an inverse band",
      "html": "<div class=\"atlas-section\" data-surface=\"inverse\">\n  <div class=\"atlas-container\">\n    <div class=\"atlas-stack\" data-gap=\"3\">\n      <p class=\"atlas-type-body-sm\">Hover steps the fill, pressing steps it again; Tab shows the focus ring in the inverse colour.</p>\n      <div class=\"atlas-cluster\" data-gap=\"3\">\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\">Open an account</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\">Compare plans</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"inverse\" disabled>Unavailable</button>\n        <button type=\"button\" class=\"atlas-button\" data-variant=\"ghost-inverse\" disabled>Unavailable</button>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Appearance and tone: solid, soft, outline and ghost",
+     "html": "<p class=\"atlas-field__hint\">data-appearance picks solid, soft, outline or ghost and data-tone picks the colour; without data-appearance the data-variant looks above still apply.</p>\n<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"brand\">Brand solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"brand\">Brand soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"brand\">Brand outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"brand\">Brand ghost</button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"neutral\">Neutral solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"neutral\">Neutral soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"neutral\">Neutral outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"neutral\">Neutral ghost</button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"danger\">Danger solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"danger\">Danger soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"danger\">Danger outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"danger\">Danger ghost</button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"info\">Info solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"info\">Info soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"info\">Info outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"info\">Info ghost</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"success\">Success solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"success\">Success soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"success\">Success outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"success\">Success ghost</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"solid\" data-tone=\"warning\">Warning solid</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"soft\" data-tone=\"warning\">Warning soft</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"outline\" data-tone=\"warning\">Warning outline</button><button type=\"button\" class=\"atlas-button\" data-appearance=\"ghost\" data-tone=\"warning\">Warning ghost</button></div>\n</div>"
     }
    ],
    "doDont": {
@@ -7924,6 +8140,7 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
+     "data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks",
      "data-variant picks the look, data-size picks sm|md|lg",
      "Loading: aria-busy=\"true\" plus aria-disabled=\"true\"",
      "No modifier classes, only data attributes",
@@ -8370,7 +8587,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "checkbox",
    "jsEnhancer": "checkbox",
-   "description": "Native checkbox repainted with a check or dash glyph. Supports indeterminate and select-all.",
+   "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all.",
    "native": "input[type=checkbox]",
    "js": "progressive",
    "anatomy": [
@@ -8421,6 +8638,14 @@ window.ATLAS_DATA = {
     {
      "name": "disabled",
      "how": ":disabled"
+    },
+    {
+     "name": "hover",
+     "how": "[.atlas-checkbox:hover .atlas-checkbox__input]"
+    },
+    {
+     "name": "focus",
+     "how": "[.atlas-checkbox__input:focus-visible]"
     }
    ],
    "tokens": [
@@ -8451,6 +8676,7 @@ window.ATLAS_DATA = {
     "--atlas-motion-duration-100",
     "--atlas-radius-xs",
     "--atlas-size-16",
+    "--atlas-size-20",
     "--atlas-size-24",
     "--atlas-size-44"
    ],
@@ -8518,6 +8744,10 @@ window.ATLAS_DATA = {
     {
      "title": "Consent statement with a two-line description",
      "html": "<label class=\"atlas-checkbox\">\n  <input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"consent\">\n  <span class=\"atlas-checkbox__label\">I agree to the consent statement<span class=\"atlas-checkbox__description\">Atlas may verify my identity, keep this consent record and share it with the regulator. I can withdraw it at any time.</span></span>\n</label>"
+    },
+    {
+     "title": "Sizes: sm, md and lg",
+     "html": "<p class=\"atlas-field__hint\">data-size sets the box: sm 16px, md 20px, lg 24px.</p>\n<div class=\"atlas-stack\" data-gap=\"2\">\n  <label class=\"atlas-checkbox\" data-size=\"sm\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-sm\" checked><span class=\"atlas-checkbox__label\">Small</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"md\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-md\" checked><span class=\"atlas-checkbox__label\">Medium</span></label>\n  <label class=\"atlas-checkbox\" data-size=\"lg\"><input class=\"atlas-checkbox__input\" type=\"checkbox\" name=\"cb-lg\" checked><span class=\"atlas-checkbox__label\">Large</span></label>\n</div>"
     }
    ],
    "doDont": {
@@ -8548,8 +8778,18 @@ window.ATLAS_DATA = {
    "variants": {
     "none": [
      "one look: a native checkbox repainted with a tick or a dash; checked, indeterminate and invalid are states, not variants"
+    ],
+    "data-size": [
+     "sm",
+     "md",
+     "lg"
     ]
-   }
+   },
+   "sizes": [
+    "sm",
+    "md",
+    "lg"
+   ]
   },
   {
    "name": "color-picker",
@@ -11130,7 +11370,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "icon-button",
    "jsEnhancer": null,
-   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch.",
+   "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks.",
    "native": "button",
    "js": "none",
    "anatomy": [
@@ -11158,6 +11398,20 @@ window.ATLAS_DATA = {
      "sm",
      "md",
      "lg"
+    ],
+    "data-appearance": [
+     "solid",
+     "soft",
+     "outline",
+     "ghost"
+    ],
+    "data-tone": [
+     "brand",
+     "neutral",
+     "info",
+     "success",
+     "warning",
+     "danger"
     ]
    },
    "sizes": [
@@ -11177,6 +11431,14 @@ window.ATLAS_DATA = {
     {
      "name": "focus",
      "how": ":focus-visible"
+    },
+    {
+     "name": "hover",
+     "how": ":hover"
+    },
+    {
+     "name": "active",
+     "how": ":active"
     }
    ],
    "tokens": [
@@ -11185,7 +11447,11 @@ window.ATLAS_DATA = {
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
+    "--atlas-color-action-danger-ghost-bg-hover",
     "--atlas-color-action-danger-text",
+    "--atlas-color-action-ghost-bg-active",
+    "--atlas-color-action-ghost-bg-hover",
+    "--atlas-color-action-ghost-text",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
     "--atlas-color-action-primary-bg-hover",
@@ -11195,11 +11461,49 @@ window.ATLAS_DATA = {
     "--atlas-color-action-secondary-bg-hover",
     "--atlas-color-action-secondary-border",
     "--atlas-color-action-secondary-text",
+    "--atlas-color-bg-active",
+    "--atlas-color-bg-disabled",
+    "--atlas-color-bg-hover",
+    "--atlas-color-bg-inverse",
+    "--atlas-color-bg-inverse-subtle",
+    "--atlas-color-bg-surface",
+    "--atlas-color-bg-surface-sunken",
+    "--atlas-color-border-danger",
+    "--atlas-color-border-default",
+    "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
+    "--atlas-color-status-danger-bg",
+    "--atlas-color-status-danger-text",
+    "--atlas-color-status-info-bg",
+    "--atlas-color-status-info-icon",
+    "--atlas-color-status-info-solid-bg",
+    "--atlas-color-status-info-solid-text",
+    "--atlas-color-status-info-text",
+    "--atlas-color-status-success-bg",
+    "--atlas-color-status-success-icon",
+    "--atlas-color-status-success-solid-bg",
+    "--atlas-color-status-success-solid-text",
+    "--atlas-color-status-success-text",
+    "--atlas-color-status-warning-bg",
+    "--atlas-color-status-warning-icon",
+    "--atlas-color-status-warning-solid-bg",
+    "--atlas-color-status-warning-solid-text",
+    "--atlas-color-status-warning-text",
     "--atlas-color-text-disabled",
+    "--atlas-color-text-inverse",
+    "--atlas-color-text-primary",
     "--atlas-component-icon-button-root-bg-active",
     "--atlas-component-icon-button-root-bg-hover",
     "--atlas-component-icon-button-root-text",
+    "--atlas-component-icon-button-soft-bg",
+    "--atlas-component-icon-button-soft-bg-active",
+    "--atlas-component-icon-button-soft-bg-hover",
+    "--atlas-component-icon-button-soft-border",
+    "--atlas-component-icon-button-soft-text",
+    "--atlas-component-icon-button-solid-bg",
+    "--atlas-component-icon-button-solid-bg-active",
+    "--atlas-component-icon-button-solid-bg-hover",
+    "--atlas-component-icon-button-solid-text",
     "--atlas-density-control-height-lg",
     "--atlas-density-control-height-md",
     "--atlas-density-control-height-sm",
@@ -11272,6 +11576,10 @@ window.ATLAS_DATA = {
     {
      "title": "Loading",
      "html": "<p class=\"atlas-field__hint\">A spinner replaces the icon; the button keeps focus and ignores clicks.</p>\n<div class=\"atlas-cluster\" data-gap=\"3\"><button type=\"button\" class=\"atlas-icon-button\" data-variant=\"secondary\" aria-label=\"Saving\" aria-busy=\"true\" aria-disabled=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" data-variant=\"primary\" aria-label=\"Saving\" aria-busy=\"true\" aria-disabled=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+     "title": "Appearance and tone: solid, soft, outline and ghost",
+     "html": "<p class=\"atlas-field__hint\">data-appearance picks solid, soft, outline or ghost and data-tone picks the colour; without data-appearance the data-variant looks above still apply.</p>\n<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand solid\" data-appearance=\"solid\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand soft\" data-appearance=\"soft\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand outline\" data-appearance=\"outline\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Brand ghost\" data-appearance=\"ghost\" data-tone=\"brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral solid\" data-appearance=\"solid\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral soft\" data-appearance=\"soft\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral outline\" data-appearance=\"outline\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Neutral ghost\" data-appearance=\"ghost\" data-tone=\"neutral\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger solid\" data-appearance=\"solid\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger soft\" data-appearance=\"soft\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger outline\" data-appearance=\"outline\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Danger ghost\" data-appearance=\"ghost\" data-tone=\"danger\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n  <div class=\"atlas-cluster\" data-gap=\"2\"><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success solid\" data-appearance=\"solid\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success soft\" data-appearance=\"soft\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success outline\" data-appearance=\"outline\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"atlas-icon-button\" aria-label=\"Success ghost\" data-appearance=\"ghost\" data-tone=\"success\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>\n</div>"
     }
    ],
    "doDont": {
@@ -11290,6 +11598,7 @@ window.ATLAS_DATA = {
    ],
    "ai": {
     "usageHints": [
+     "data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks",
      "aria-label is required",
      "Icon svg gets aria-hidden=\"true\"",
      "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" aria-label=\"...\">)."
@@ -13898,7 +14207,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "select",
    "jsEnhancer": null,
-   "description": "Native select with a CSS chevron. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
+   "description": "Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used.",
    "native": "select + option + optgroup",
    "js": "none",
    "anatomy": [
@@ -13920,6 +14229,11 @@ window.ATLAS_DATA = {
      "sm",
      "md",
      "lg"
+    ],
+    "data-appearance": [
+     "outline",
+     "filled",
+     "flush"
     ]
    },
    "sizes": [
@@ -13939,15 +14253,21 @@ window.ATLAS_DATA = {
     {
      "name": "loading",
      "how": "[aria-busy=\"true\"]"
+    },
+    {
+     "name": "hover",
+     "how": ":hover"
     }
    ],
    "tokens": [
     "--atlas-border-width-medium",
+    "--atlas-border-width-none",
     "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
+    "--atlas-color-border-input",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-text-brand",
@@ -13959,6 +14279,7 @@ window.ATLAS_DATA = {
     "--atlas-component-select-control-bg-disabled",
     "--atlas-component-select-control-border",
     "--atlas-component-select-control-invalid",
+    "--atlas-component-select-filled-bg",
     "--atlas-component-select-option-bg-hover",
     "--atlas-component-select-option-bg-selected",
     "--atlas-density-control-height-lg",
@@ -13981,6 +14302,7 @@ window.ATLAS_DATA = {
     "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-radius-md",
+    "--atlas-radius-none",
     "--atlas-radius-sm",
     "--atlas-size-16",
     "--atlas-size-24",
@@ -14092,6 +14414,10 @@ window.ATLAS_DATA = {
     {
      "title": "Floating label",
      "html": "<p class=\"atlas-field__hint\">The label sits inside the control and moves onto the border on focus or when there is a value. Inputs, textareas, number, password, search and combobox need placeholder=\" \" so the CSS can tell empty from filled.</p>\n<div class=\"atlas-form\" data-label-position=\"floating\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf1\">Country</label>\n    <p class=\"atlas-field__hint\" id=\"slf1-hint\">Where you live.</p>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf1\" name=\"slf1\" aria-describedby=\"slf1-hint\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf2\">Country (invalid)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf2\" name=\"slf2\" aria-describedby=\"slf2-err\" aria-invalid=\"true\"><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n    <p class=\"atlas-field__error\" id=\"slf2-err\">Choose a country.</p></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"slf3\">Country (disabled)</label>\n    <div class=\"atlas-select-wrap\">\n      <select class=\"atlas-select\" id=\"slf3\" name=\"slf3\" disabled><option value=\"\">Choose a country</option><option>Spain</option><option>Japan</option><option>Italy</option><option>Ireland</option></select>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Appearance: filled and flush",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sel-ap-outline\">Outline (default)</label><div class=\"atlas-select-wrap\"><select class=\"atlas-select\" id=\"sel-ap-outline\" name=\"sel-outline\" data-appearance=\"outline\"><option>India</option><option>Japan</option></select></div></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sel-ap-filled\">Filled</label><div class=\"atlas-select-wrap\"><select class=\"atlas-select\" id=\"sel-ap-filled\" name=\"sel-filled\" data-appearance=\"filled\"><option>India</option><option>Japan</option></select></div></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"sel-ap-flush\">Flush</label><div class=\"atlas-select-wrap\"><select class=\"atlas-select\" id=\"sel-ap-flush\" name=\"sel-flush\" data-appearance=\"flush\"><option>India</option><option>Japan</option></select></div></div>\n</div>"
     }
    ],
    "doDont": {
@@ -14505,7 +14831,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "switch",
    "jsEnhancer": null,
-   "description": "On/off setting that applies immediately. Native checkbox with role=switch.",
+   "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger.",
    "native": "input[type=checkbox][role=switch]",
    "js": "none",
    "anatomy": [
@@ -14543,6 +14869,12 @@ window.ATLAS_DATA = {
     "data-label-position": [
      "end (default)",
      "start"
+    ],
+    "data-tone": [
+     "brand",
+     "neutral",
+     "success",
+     "danger"
     ]
    },
    "sizes": [
@@ -14566,6 +14898,14 @@ window.ATLAS_DATA = {
     {
      "name": "invalid",
      "how": "[aria-invalid=\"true\"]"
+    },
+    {
+     "name": "hover",
+     "how": "[.atlas-switch:hover .atlas-switch__input]"
+    },
+    {
+     "name": "focus",
+     "how": "[.atlas-switch__input:focus-visible]"
     }
    ],
    "tokens": [
@@ -14582,6 +14922,12 @@ window.ATLAS_DATA = {
     "--atlas-component-switch-control-checked-bg",
     "--atlas-component-switch-control-checked-bg-hover",
     "--atlas-component-switch-control-thumb",
+    "--atlas-component-switch-danger-bg",
+    "--atlas-component-switch-danger-thumb",
+    "--atlas-component-switch-neutral-bg",
+    "--atlas-component-switch-neutral-thumb",
+    "--atlas-component-switch-success-bg",
+    "--atlas-component-switch-success-thumb",
     "--atlas-density-space-0-5",
     "--atlas-density-space-3",
     "--atlas-easing-standard",
@@ -14652,6 +14998,10 @@ window.ATLAS_DATA = {
     {
      "title": "Hover, active and focus",
      "html": "<p class=\"atlas-field__hint\">Hover darkens the track. Tab to the sample to see the keyboard focus ring.</p>\n<div class=\"atlas-stack\"><label class=\"atlas-switch\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\"><span class=\"atlas-switch__label\">Email alerts</span></label></div>"
+    },
+    {
+     "title": "Tones: brand, neutral, success and danger",
+     "html": "<p class=\"atlas-field__hint\">data-tone sets the checked colour: brand (default), neutral, success or danger.</p>\n<div class=\"atlas-stack\" data-gap=\"2\">\n  <label class=\"atlas-switch\" data-tone=\"brand\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"sw-brand\" checked><span class=\"atlas-switch__label\">Brand</span></label>\n  <label class=\"atlas-switch\" data-tone=\"neutral\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"sw-neutral\" checked><span class=\"atlas-switch__label\">Neutral</span></label>\n  <label class=\"atlas-switch\" data-tone=\"success\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"sw-success\" checked><span class=\"atlas-switch__label\">Success</span></label>\n  <label class=\"atlas-switch\" data-tone=\"danger\"><input class=\"atlas-switch__input\" type=\"checkbox\" role=\"switch\" name=\"sw-danger\" checked><span class=\"atlas-switch__label\">Danger</span></label>\n</div>"
     }
    ],
    "doDont": {
@@ -14984,7 +15334,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "text-field",
    "jsEnhancer": null,
-   "description": "Single-line text input for text, email, tel, url, and month or week entry.",
+   "description": "Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush.",
    "native": "input[type=text|email|tel|url|month|week]",
    "js": "none",
    "anatomy": [
@@ -15000,6 +15350,11 @@ window.ATLAS_DATA = {
      "sm",
      "md",
      "lg"
+    ],
+    "data-appearance": [
+     "outline",
+     "filled",
+     "flush"
     ]
    },
    "sizes": [
@@ -15027,12 +15382,19 @@ window.ATLAS_DATA = {
     {
      "name": "focus",
      "how": ":focus-visible"
+    },
+    {
+     "name": "hover",
+     "how": ":hover"
     }
    ],
    "tokens": [
+    "--atlas-border-width-medium",
+    "--atlas-border-width-none",
     "--atlas-border-width-thin",
     "--atlas-color-bg-input-readonly",
     "--atlas-color-border-default",
+    "--atlas-color-border-input",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-text-disabled",
@@ -15041,6 +15403,7 @@ window.ATLAS_DATA = {
     "--atlas-component-text-field-control-bg-disabled",
     "--atlas-component-text-field-control-border",
     "--atlas-component-text-field-control-border-invalid",
+    "--atlas-component-text-field-filled-bg",
     "--atlas-component-text-field-placeholder-text",
     "--atlas-density-control-height-lg",
     "--atlas-density-control-height-md",
@@ -15058,6 +15421,7 @@ window.ATLAS_DATA = {
     "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-radius-md",
+    "--atlas-radius-none",
     "--atlas-size-44",
     "--atlas-tracking-0"
    ],
@@ -15137,6 +15501,10 @@ window.ATLAS_DATA = {
     {
      "title": "Month and week",
      "html": "<div class=\"atlas-stack\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-month\">Statement month</label><input class=\"atlas-text-field\" id=\"tf-month\" name=\"month\" type=\"month\" value=\"2026-12\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-week\">Statement week</label><input class=\"atlas-text-field\" id=\"tf-week\" name=\"week\" type=\"week\" value=\"2026-W50\"></div>\n</div>"
+    },
+    {
+     "title": "Appearance: filled and flush",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-outline\">Outline (default)</label><input class=\"atlas-text-field\" id=\"tf-ap-outline\" name=\"tf-outline\" data-appearance=\"outline\" value=\"Riya Kapoor\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-filled\">Filled</label><input class=\"atlas-text-field\" id=\"tf-ap-filled\" name=\"tf-filled\" data-appearance=\"filled\" value=\"riya@example.com\"></div>\n  <div class=\"atlas-field\"><label class=\"atlas-field__label\" for=\"tf-ap-flush\">Flush</label><input class=\"atlas-text-field\" id=\"tf-ap-flush\" name=\"tf-flush\" data-appearance=\"flush\" placeholder=\"Search orders\"></div>\n</div>"
     }
    ],
    "doDont": {
@@ -16243,7 +16611,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "alert",
    "jsEnhancer": "alert",
-   "description": "Inline message with a tone, icon and text. Static by default; add role only when it appears dynamically.",
+   "description": "Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically.",
    "native": "div (+ role=status|alert when dynamic)",
    "js": "progressive",
    "anatomy": [
@@ -16296,7 +16664,14 @@ window.ATLAS_DATA = {
      "success",
      "warning",
      "danger",
-     "neutral"
+     "neutral",
+     "brand"
+    ],
+    "data-appearance": [
+     "surface",
+     "soft",
+     "solid",
+     "outline"
     ]
    },
    "states": [
@@ -16308,10 +16683,19 @@ window.ATLAS_DATA = {
    "tokens": [
     "--atlas-border-width-thick",
     "--atlas-border-width-thin",
+    "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
+    "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-default",
+    "--atlas-color-status-danger-bg",
+    "--atlas-color-status-info-bg",
+    "--atlas-color-status-success-bg",
+    "--atlas-color-status-warning-bg",
     "--atlas-color-text-link",
     "--atlas-color-text-link-hover",
+    "--atlas-component-alert-brand-bg",
+    "--atlas-component-alert-brand-on",
+    "--atlas-component-alert-brand-text",
     "--atlas-component-alert-danger-bg",
     "--atlas-component-alert-danger-on",
     "--atlas-component-alert-danger-text",
@@ -16398,6 +16782,10 @@ window.ATLAS_DATA = {
     {
      "title": "Danger tone with dismiss (role=alert when inserted after load)",
      "html": "<div class=\"atlas-alert\" data-tone=\"danger\" role=\"alert\">\n  <svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n  <div class=\"atlas-alert__body\">\n    <p class=\"atlas-alert__title\">Payment failed</p>\n    <p class=\"atlas-alert__text\">Your card was declined. Add another card to keep the subscription active.</p>\n    <div class=\"atlas-alert__actions\"><a class=\"atlas-link\" href=\"#payment-methods\">Update payment method</a></div>\n  </div>\n  <button type=\"button\" class=\"atlas-alert__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n</div>"
+    },
+    {
+     "title": "Appearances: soft, solid and outline, with brand and neutral tones",
+     "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <div class=\"atlas-alert\" data-tone=\"brand\" data-appearance=\"soft\"><svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\"><p class=\"atlas-alert__title\">Brand soft</p><p class=\"atlas-alert__text\">A brand wash for product news on the page.</p></div>\n  </div>\n  <div class=\"atlas-alert\" data-tone=\"success\" data-appearance=\"solid\"><svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m6.5 10.2 2.3 2.3 4.7-4.9\"/></svg>\n    <div class=\"atlas-alert__body\"><p class=\"atlas-alert__title\">Success solid</p><p class=\"atlas-alert__text\">The payout was sent to your bank account.</p></div>\n  </div>\n  <div class=\"atlas-alert\" data-tone=\"danger\" data-appearance=\"outline\"><svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m7.5 7.5 5 5m0-5-5 5\"/></svg>\n    <div class=\"atlas-alert__body\"><p class=\"atlas-alert__title\">Danger outline</p><p class=\"atlas-alert__text\">Your card was declined. Add another card to continue.</p></div>\n  </div>\n  <div class=\"atlas-alert\" data-tone=\"info\" data-appearance=\"solid\"><svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\"><p class=\"atlas-alert__title\">Info solid</p><p class=\"atlas-alert__text\">Scheduled maintenance starts at 02:00 on Sunday.</p></div>\n  </div>\n  <div class=\"atlas-alert\" data-tone=\"neutral\" data-appearance=\"soft\"><svg class=\"atlas-alert__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <div class=\"atlas-alert__body\"><p class=\"atlas-alert__title\">Neutral soft</p><p class=\"atlas-alert__text\">Nothing to act on; this note stays in the flow of the page.</p></div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
@@ -16633,7 +17021,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "banner",
    "jsEnhancer": "banner",
-   "description": "Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark.",
+   "description": "Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark.",
    "native": "section[aria-label]",
    "js": "progressive",
    "anatomy": [
@@ -16671,10 +17059,16 @@ window.ATLAS_DATA = {
    "variants": {
     "data-tone": [
      "brand",
+     "neutral",
      "info",
      "success",
      "warning",
      "danger"
+    ],
+    "data-appearance": [
+     "surface",
+     "soft",
+     "solid"
     ]
    },
    "states": [
@@ -16688,18 +17082,26 @@ window.ATLAS_DATA = {
     "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
+    "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
+    "--atlas-color-bg-surface",
+    "--atlas-color-bg-surface-sunken",
     "--atlas-color-border-default",
+    "--atlas-color-status-danger-bg",
     "--atlas-color-status-danger-solid-bg",
     "--atlas-color-status-danger-solid-text",
+    "--atlas-color-status-info-bg",
     "--atlas-color-status-info-solid-bg",
     "--atlas-color-status-info-solid-text",
+    "--atlas-color-status-success-bg",
     "--atlas-color-status-success-solid-bg",
     "--atlas-color-status-success-solid-text",
+    "--atlas-color-status-warning-bg",
     "--atlas-color-status-warning-solid-bg",
     "--atlas-color-status-warning-solid-text",
     "--atlas-color-text-link",
     "--atlas-color-text-link-hover",
+    "--atlas-color-text-secondary",
     "--atlas-component-banner-root-bg",
     "--atlas-component-banner-root-border",
     "--atlas-component-banner-root-text",
@@ -16771,6 +17173,10 @@ window.ATLAS_DATA = {
     {
      "title": "Dismissible brand tone",
      "html": "<section class=\"atlas-banner\" data-tone=\"brand\" aria-label=\"Scheduled payments\">\n  <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2.5 12.2 7l5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.7l5-.7z\"/></svg>\n  <p class=\"atlas-banner__text\">Scheduled payments now show the next three runs before you confirm.</p>\n  <div class=\"atlas-banner__actions\"><a class=\"atlas-link\" href=\"#scheduled-payments\">See how it works</a></div>\n  <button type=\"button\" class=\"atlas-banner__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n</section>"
+    },
+    {
+     "title": "Appearances: soft and solid, and the neutral tone",
+     "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <section class=\"atlas-banner\" data-tone=\"neutral\" data-appearance=\"surface\" aria-label=\"Neutral notice\">\n    <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <p class=\"atlas-banner__text\">Neutral surface: a quiet note that still carries an icon and an edge bar.</p>\n  </section>\n  <section class=\"atlas-banner\" data-tone=\"info\" data-appearance=\"soft\" aria-label=\"Info notice\">\n    <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.5v.01\"/></svg>\n    <p class=\"atlas-banner__text\">Soft: the tone as a wash behind the message.</p>\n  </section>\n  <section class=\"atlas-banner\" data-tone=\"success\" data-appearance=\"solid\" aria-label=\"Success notice\">\n    <svg class=\"atlas-banner__icon\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"m6.5 10.2 2.3 2.3 4.7-4.9\"/></svg>\n    <p class=\"atlas-banner__text\">Solid: the tone as a fill, for a page-level announcement.</p>\n    <button type=\"button\" class=\"atlas-banner__dismiss\" aria-label=\"Dismiss\" data-atlas-dismiss><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </section>\n</div>"
     }
    ],
    "doDont": {
@@ -18052,7 +18458,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "dialog",
    "jsEnhancer": "dialog",
-   "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener.",
+   "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat.",
    "native": "dialog + showModal() (APG Dialog Modal)",
    "js": "progressive",
    "anatomy": [
@@ -18098,6 +18504,16 @@ window.ATLAS_DATA = {
      "sm",
      "md",
      "lg"
+    ],
+    "data-tone": [
+     "info",
+     "success",
+     "warning",
+     "danger"
+    ],
+    "data-appearance": [
+     "elevated",
+     "flat"
     ]
    },
    "states": [
@@ -18115,11 +18531,17 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-width-thick",
     "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
     "--atlas-color-border-default",
+    "--atlas-color-border-strong",
+    "--atlas-color-status-danger-text",
+    "--atlas-color-status-info-text",
+    "--atlas-color-status-success-text",
+    "--atlas-color-status-warning-text",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-component-dialog-body-padding",
@@ -18127,6 +18549,10 @@ window.ATLAS_DATA = {
     "--atlas-component-dialog-surface-bg",
     "--atlas-component-dialog-surface-border",
     "--atlas-component-dialog-surface-elevation",
+    "--atlas-component-dialog-tone-danger",
+    "--atlas-component-dialog-tone-info",
+    "--atlas-component-dialog-tone-success",
+    "--atlas-component-dialog-tone-warning",
     "--atlas-density-control-height-sm",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
@@ -18230,6 +18656,10 @@ window.ATLAS_DATA = {
     {
      "title": "Variants",
      "html": "<h2>Light dismiss (opt-in, only for dialogs without entered data)</h2>\n<button type=\"button\" class=\"atlas-button\" command=\"show-modal\" commandfor=\"dlg-info\">Open info dialog</button>\n<dialog id=\"dlg-info\" class=\"atlas-dialog\" aria-labelledby=\"dlg-info-title\" closedby=\"any\" data-size=\"sm\">\n  <div class=\"atlas-dialog__header\">\n    <h2 id=\"dlg-info-title\" class=\"atlas-dialog__title\">About this report</h2>\n    <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n  </div>\n  <div class=\"atlas-dialog__body\"><p>Click the backdrop or press Esc to close.</p></div>\n</dialog>"
+    },
+    {
+     "title": "Tones and flat appearance (shown open for preview)",
+     "html": "<p class=\"atlas-field__hint\">Shown open so the look is visible; in use, open a dialog with command=\"show-modal\" commandfor or showModal().</p>\n<div class=\"atlas-stack\" data-gap=\"4\">\n  <dialog open class=\"atlas-dialog\" data-tone=\"danger\" data-appearance=\"elevated\" aria-labelledby=\"dlg-tone-title\" aria-describedby=\"dlg-tone-desc\">\n    <div class=\"atlas-dialog__header\">\n      <h2 id=\"dlg-tone-title\" class=\"atlas-dialog__title\">Delete workspace</h2>\n      <button type=\"button\" class=\"atlas-dialog__close\" aria-label=\"Close\" data-atlas-close><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m5 5 10 10m0-10L5 15\"/></svg></button>\n    </div>\n    <div class=\"atlas-dialog__body\"><p id=\"dlg-tone-desc\">This removes the workspace and its 12 saved reports. This cannot be undone.</p></div>\n    <form method=\"dialog\" class=\"atlas-dialog__footer\">\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"secondary\" value=\"cancel\">Cancel</button>\n      <button type=\"submit\" class=\"atlas-button\" data-variant=\"danger\" value=\"delete\">Delete workspace</button>\n    </form>\n  </dialog>\n  <dialog open class=\"atlas-dialog\" data-tone=\"info\" data-appearance=\"flat\" data-size=\"sm\" aria-labelledby=\"dlg-flat-title\">\n    <div class=\"atlas-dialog__header\"><h2 id=\"dlg-flat-title\" class=\"atlas-dialog__title\">What changed</h2></div>\n    <div class=\"atlas-dialog__body\"><p>Flat appearance: no shadow, a strong border, and the info accent on the top edge.</p></div>\n  </dialog>\n</div>"
     }
    ],
    "doDont": {
@@ -22149,7 +22579,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "tabs",
    "jsEnhancer": "tabs",
-   "description": "Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertical orientation, one panel at a time.",
+   "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg.",
    "native": "APG Tabs",
    "js": "progressive",
    "anatomy": [
@@ -22179,13 +22609,23 @@ window.ATLAS_DATA = {
     }
    ],
    "variants": {
-    "data-atlas-activation (root)": [
+    "data-atlas-activation": [
      "auto",
      "manual"
     ],
     "aria-orientation (list)": [
      "horizontal",
      "vertical"
+    ],
+    "data-appearance": [
+     "underline",
+     "pills",
+     "segmented"
+    ],
+    "data-size": [
+     "sm",
+     "md",
+     "lg"
     ]
    },
    "states": [
@@ -22196,26 +22636,43 @@ window.ATLAS_DATA = {
     {
      "name": "disabled",
      "how": "[aria-disabled=true]"
+    },
+    {
+     "name": "hover",
+     "how": ".atlas-tabs__tab:hover"
     }
    ],
    "tokens": [
     "--atlas-border-width-medium",
     "--atlas-border-width-none",
     "--atlas-border-width-thin",
+    "--atlas-color-text-primary",
     "--atlas-component-tabs-list-border",
+    "--atlas-component-tabs-pill-bg-hover",
+    "--atlas-component-tabs-pill-text",
+    "--atlas-component-tabs-segmented-bg",
+    "--atlas-component-tabs-segmented-thumb-bg",
     "--atlas-component-tabs-tab-hover-bg",
     "--atlas-component-tabs-tab-indicator",
     "--atlas-component-tabs-tab-text",
     "--atlas-component-tabs-tab-text-disabled",
     "--atlas-component-tabs-tab-text-strong",
+    "--atlas-density-control-height-lg",
     "--atlas-density-control-height-md",
+    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-easing-standard",
+    "--atlas-elevation-1",
+    "--atlas-font-size-12",
+    "--atlas-font-size-14",
+    "--atlas-font-size-16",
     "--atlas-motion-duration-100",
+    "--atlas-radius-full",
     "--atlas-radius-md",
+    "--atlas-radius-sm",
     "--atlas-size-24",
     "--atlas-size-44"
    ],
@@ -22294,6 +22751,10 @@ window.ATLAS_DATA = {
     {
      "title": "Vertical with manual activation",
      "html": "<p class=\"atlas-field__hint\">aria-orientation=\"vertical\" on the list turns the arrow pair; data-atlas-activation=\"manual\" makes arrows move focus only, so Enter or Space selects.</p>\n<div class=\"atlas-tabs\" data-atlas-activation=\"manual\">\n  <div class=\"atlas-tabs__list\" role=\"tablist\" aria-orientation=\"vertical\" aria-label=\"Settings sections\">\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"vtab-profile\" aria-selected=\"true\" aria-controls=\"vpanel-profile\">Profile</button>\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"vtab-alerts\" aria-selected=\"false\" aria-controls=\"vpanel-alerts\" tabindex=\"-1\">Notifications</button>\n    <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"vtab-billing\" aria-selected=\"false\" aria-controls=\"vpanel-billing\" tabindex=\"-1\" aria-disabled=\"true\">Billing</button>\n  </div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"vpanel-profile\" aria-labelledby=\"vtab-profile\" tabindex=\"0\"><p>Name, photo and contact details.</p></div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"vpanel-alerts\" aria-labelledby=\"vtab-alerts\" tabindex=\"0\" hidden><p>Email and push preferences.</p></div>\n  <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"vpanel-billing\" aria-labelledby=\"vtab-billing\" tabindex=\"0\" hidden><p>Available once a payment method is added.</p></div>\n</div>"
+    },
+    {
+     "title": "Appearances: pills and segmented, and sizes",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-tabs\" data-appearance=\"pills\">\n    <div class=\"atlas-tabs__list\" role=\"tablist\" aria-label=\"Pills appearance\">\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tp-a\" aria-selected=\"true\" aria-controls=\"tp-panel-a\">Overview</button>\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tp-b\" aria-selected=\"false\" aria-controls=\"tp-panel-b\" tabindex=\"-1\">Activity</button>\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"tp-c\" aria-selected=\"false\" aria-controls=\"tp-panel-c\" tabindex=\"-1\">Settings</button>\n    </div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"tp-panel-a\" aria-labelledby=\"tp-a\" tabindex=\"0\"><p>Pills: the selected tab is a filled capsule with no underline.</p></div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"tp-panel-b\" aria-labelledby=\"tp-b\" tabindex=\"0\" hidden><p>Activity content.</p></div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"tp-panel-c\" aria-labelledby=\"tp-c\" tabindex=\"0\" hidden><p>Settings content.</p></div>\n  </div>\n  <div class=\"atlas-tabs\" data-appearance=\"segmented\" data-size=\"sm\">\n    <div class=\"atlas-tabs__list\" role=\"tablist\" aria-label=\"Segmented appearance\">\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"ts-a\" aria-selected=\"true\" aria-controls=\"ts-panel-a\">Day</button>\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"ts-b\" aria-selected=\"false\" aria-controls=\"ts-panel-b\" tabindex=\"-1\">Week</button>\n      <button type=\"button\" class=\"atlas-tabs__tab\" role=\"tab\" id=\"ts-c\" aria-selected=\"false\" aria-controls=\"ts-panel-c\" tabindex=\"-1\">Month</button>\n    </div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"ts-panel-a\" aria-labelledby=\"ts-a\" tabindex=\"0\"><p>Segmented: a sunken track with a raised selected tab, shown at size sm.</p></div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"ts-panel-b\" aria-labelledby=\"ts-b\" tabindex=\"0\" hidden><p>Week content.</p></div>\n    <div class=\"atlas-tabs__panel\" role=\"tabpanel\" id=\"ts-panel-c\" aria-labelledby=\"ts-c\" tabindex=\"0\" hidden><p>Month content.</p></div>\n  </div>\n</div>"
     }
    ],
    "doDont": {
@@ -22322,7 +22783,12 @@ window.ATLAS_DATA = {
     "commonMistakes": [
      "Links styled as tabs"
     ]
-   }
+   },
+   "sizes": [
+    "sm",
+    "md",
+    "lg"
+   ]
   },
   {
    "name": "toast",
@@ -22332,7 +22798,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "toast",
    "jsEnhancer": "toast",
-   "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus.",
+   "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options.",
    "native": "popover=manual region + live region announce()",
    "js": "progressive",
    "anatomy": [
@@ -22384,13 +22850,20 @@ window.ATLAS_DATA = {
      "info",
      "success",
      "warning",
-     "danger"
+     "danger",
+     "brand",
+     "neutral"
     ],
     "data-position (region)": [
      "end",
      "start",
      "center",
      "block-start"
+    ],
+    "data-appearance": [
+     "surface",
+     "soft",
+     "solid"
     ]
    },
    "states": [
@@ -22403,20 +22876,31 @@ window.ATLAS_DATA = {
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
     "--atlas-border-width-thin",
+    "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-border-default",
+    "--atlas-color-status-danger-bg",
     "--atlas-color-status-danger-solid-bg",
     "--atlas-color-status-danger-solid-text",
     "--atlas-color-status-danger-text",
+    "--atlas-color-status-info-bg",
     "--atlas-color-status-info-solid-bg",
     "--atlas-color-status-info-solid-text",
+    "--atlas-color-status-success-bg",
     "--atlas-color-status-success-solid-bg",
     "--atlas-color-status-success-solid-text",
     "--atlas-color-status-success-text",
+    "--atlas-color-status-warning-bg",
     "--atlas-color-status-warning-solid-bg",
     "--atlas-color-status-warning-solid-text",
     "--atlas-color-status-warning-text",
     "--atlas-color-text-link",
+    "--atlas-component-toast-brand-bg",
+    "--atlas-component-toast-brand-on",
+    "--atlas-component-toast-brand-text",
+    "--atlas-component-toast-neutral-bg",
+    "--atlas-component-toast-neutral-on",
+    "--atlas-component-toast-neutral-soft-bg",
     "--atlas-component-toast-root-bg",
     "--atlas-component-toast-root-text",
     "--atlas-component-toast-root-text-primary",
@@ -22514,6 +22998,10 @@ window.ATLAS_DATA = {
     {
      "title": "Danger tone with an action (stays until dismissed)",
      "html": "<section class=\"atlas-toast-region\" aria-label=\"Notifications\" popover=\"manual\"></section>\n<button type=\"button\" class=\"atlas-button\" data-variant=\"danger\" id=\"toast-delete\">Delete invoice</button>\n<script>\n  const { toast } = window.Atlas;\n  document.getElementById(\"toast-delete\").addEventListener(\"click\", () =>\n    toast(\"Invoice INV-1042 could not be deleted.\", {\n      tone: \"danger\",\n      title: \"Delete failed\",\n      action: { label: \"Try again\", onClick: () => {} },\n    })\n  );\n</script>"
+    },
+    {
+     "title": "Appearances and tones via toast() options",
+     "html": "<section class=\"atlas-toast-region\" aria-label=\"Notifications\" popover=\"manual\"></section>\n<div class=\"atlas-cluster\" data-gap=\"3\">\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" id=\"toast-ap-brand\">Brand soft</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" id=\"toast-ap-success\">Success soft</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" id=\"toast-ap-info\">Info solid</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" id=\"toast-ap-danger\">Danger solid</button>\n  <button type=\"button\" class=\"atlas-button\" data-variant=\"secondary\" id=\"toast-ap-neutral\">Neutral soft</button>\n</div>\n<script>\n  const { toast } = window.Atlas;\n  document.getElementById(\"toast-ap-brand\").addEventListener(\"click\", () => toast(\"A new report is ready to review.\", { tone: \"brand\", appearance: \"soft\", title: \"Update\" }));\n  document.getElementById(\"toast-ap-success\").addEventListener(\"click\", () => toast(\"Settings saved.\", { tone: \"success\", appearance: \"soft\" }));\n  document.getElementById(\"toast-ap-info\").addEventListener(\"click\", () => toast(\"Export started. We will email the file.\", { tone: \"info\", appearance: \"solid\" }));\n  document.getElementById(\"toast-ap-danger\").addEventListener(\"click\", () => toast(\"Invoice INV-1042 could not be deleted.\", { tone: \"danger\", appearance: \"solid\", title: \"Delete failed\" }));\n  document.getElementById(\"toast-ap-neutral\").addEventListener(\"click\", () => toast(\"Draft kept. Nothing was sent.\", { tone: \"neutral\", appearance: \"soft\" }));\n</script>"
     }
    ],
    "doDont": {
@@ -24081,7 +24569,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "badge",
    "jsEnhancer": null,
-   "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour.",
+   "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg.",
    "native": "span",
    "js": "none",
    "anatomy": [
@@ -24108,7 +24596,8 @@ window.ATLAS_DATA = {
     "data-variant": [
      "subtle",
      "solid",
-     "outline"
+     "outline",
+     "ghost"
     ],
     "data-size": [
      "sm",
@@ -24168,6 +24657,7 @@ window.ATLAS_DATA = {
     "--atlas-color-status-success-solid-text",
     "--atlas-color-status-warning-solid-bg",
     "--atlas-color-status-warning-solid-text",
+    "--atlas-color-text-brand",
     "--atlas-component-badge-danger-bg",
     "--atlas-component-badge-danger-text",
     "--atlas-component-badge-info-bg",
@@ -24239,6 +24729,10 @@ window.ATLAS_DATA = {
     {
      "title": "Long labels stay on one line and the page does not scroll",
      "html": "<p><span class=\"atlas-badge\" data-tone=\"info\"><svg class=\"atlas-badge__icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM7.25 7h1.5v4.5h-1.5zM7.25 4.5h1.5V6h-1.5z\"/></svg>Awaiting second approver confirmation from the finance controller</span></p>"
+    },
+    {
+     "title": "Ghost variant across tones",
+     "html": "<div class=\"atlas-cluster\" data-gap=\"2\">\n  <span class=\"atlas-badge\" data-variant=\"ghost\">Neutral</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"brand\">Brand</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"info\">In review</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"success\">Paid</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"warning\">Expiring</span>\n  <span class=\"atlas-badge\" data-variant=\"ghost\" data-tone=\"danger\">Blocked</span>\n</div>"
     }
    ]
   },
@@ -24250,7 +24744,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "card",
    "jsEnhancer": null,
-   "description": "Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface.",
+   "description": "Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set.",
    "native": "article",
    "js": "none",
    "anatomy": [
@@ -24306,18 +24800,15 @@ window.ATLAS_DATA = {
      "outlined",
      "raised",
      "filled",
-     "inverse"
-    ],
-    "data-orientation": [
-     "vertical",
-     "horizontal"
+     "inverse",
+     "accent",
+     "ghost"
     ],
     "data-pad": [
      "0",
-     "6"
-    ],
-    "data-interactive": [
-     "(present): the whole surface opens one target (a link or button in the title, or the only control in __actions)"
+     "2",
+     "6",
+     "8"
     ]
    },
    "doDont": {
@@ -24371,6 +24862,8 @@ window.ATLAS_DATA = {
     "--atlas-color-text-inverse-secondary",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
+    "--atlas-component-card-accent-bg",
+    "--atlas-component-card-accent-border",
     "--atlas-component-card-hover-bg",
     "--atlas-component-card-inverse-bg",
     "--atlas-component-card-inverse-text",
@@ -24383,6 +24876,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
+    "--atlas-density-space-8",
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
@@ -24460,6 +24954,10 @@ window.ATLAS_DATA = {
     {
      "title": "Inverse variant: one featured card on a light page",
      "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <article class=\"atlas-card\" data-variant=\"inverse\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>Annual report</span><span aria-hidden=\"true\">·</span><span>10 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#annual-report\">product in 2027</a></h3></div>\n    <div class=\"atlas-card__body\"><p>One featured card uses the inverse variant for emphasis on the page; the card beside it stays on the normal surface.</p></div>\n    <div class=\"atlas-card__footer\"><div class=\"atlas-card__actions\"><a class=\"atlas-button\" data-variant=\"inverse\" href=\"#report-download\">Download report</a></div></div>\n  </article>\n  <article class=\"atlas-card\" data-variant=\"outlined\" data-interactive>\n    <div class=\"atlas-card__header\"><p class=\"atlas-card__meta\"><span>Quarterly update</span><span aria-hidden=\"true\">·</span><span>3 min read</span></p><h3 class=\"atlas-card__title\"><a href=\"#quarterly-update\">Quarterly update</a></h3></div>\n    <div class=\"atlas-card__body\"><p>The regular surface card beside an inverse one: the same structure, no emphasis.</p></div>\n    <div class=\"atlas-card__footer\"><span class=\"atlas-badge\">News</span></div>\n  </article>\n</div>"
+    },
+    {
+     "title": "Accent and ghost variants, compact and roomy padding",
+     "html": "<div class=\"atlas-grid\" data-cols=\"2\" data-gap=\"4\">\n  <article class=\"atlas-card\" data-variant=\"accent\" data-pad=\"2\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Accent card</h3><p class=\"atlas-card__subtitle\">Compact padding</p></div>\n    <div class=\"atlas-card__body\"><p>Brand wash and brand border lift one card above its neighbours.</p></div>\n  </article>\n  <article class=\"atlas-card\" data-variant=\"ghost\" data-pad=\"8\">\n    <div class=\"atlas-card__header\"><h3 class=\"atlas-card__title\">Ghost card</h3><p class=\"atlas-card__subtitle\">Roomy padding</p></div>\n    <div class=\"atlas-card__body\"><p>No fill and no shadow: the quietest way to group content on a canvas or a tinted section.</p></div>\n  </article>\n</div>"
     }
    ],
    "states": [
@@ -27921,7 +28419,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "table",
    "jsEnhancer": "table",
-   "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll.",
+   "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg.",
    "native": "table",
    "js": "progressive",
    "anatomy": [
@@ -27974,7 +28472,13 @@ window.ATLAS_DATA = {
      "stack"
     ],
     "data-size": [
-     "sm"
+     "sm",
+     "md",
+     "lg"
+    ],
+    "data-variant": [
+     "bordered",
+     "plain"
     ],
     "col data-width": [
      "sm",
@@ -28048,9 +28552,11 @@ window.ATLAS_DATA = {
     "--atlas-color-text-link-hover",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
+    "--atlas-component-table-bordered-border",
     "--atlas-component-table-root-bg",
     "--atlas-component-table-root-text",
     "--atlas-component-table-root-text-secondary",
+    "--atlas-density-control-height-lg",
     "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-row-height",
@@ -28152,6 +28658,10 @@ window.ATLAS_DATA = {
     {
      "title": "Column groups: widths and an emphasised column",
      "html": "<div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"cg-cap\" tabindex=\"0\">\n  <table class=\"atlas-table\">\n    <caption class=\"atlas-table__caption\" id=\"cg-cap\">Fees by plan, Business highlighted</caption>\n    <colgroup>\n      <col data-width=\"lg\">\n      <col span=\"1\">\n      <col data-emphasis>\n      <col span=\"1\">\n    </colgroup>\n    <thead><tr><th scope=\"col\">Fee</th><th scope=\"col\" data-align=\"end\">Starter</th><th scope=\"col\" data-align=\"end\">Business</th><th scope=\"col\" data-align=\"end\">Enterprise</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">Monthly account fee</th><td data-align=\"end\">USD 0</td><td data-align=\"end\">USD 15</td><td data-align=\"end\">USD 40</td></tr>\n      <tr><th scope=\"row\">International transfer</th><td data-align=\"end\">USD 12</td><td data-align=\"end\">USD 9</td><td data-align=\"end\">USD 6</td></tr>\n    </tbody>\n  </table>\n</div>"
+    },
+    {
+     "title": "Bordered and plain variants, at size md and lg",
+     "html": "<div class=\"atlas-stack\" data-gap=\"4\">\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"tb-bordered-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-variant=\"bordered\" data-size=\"lg\">\n      <caption class=\"atlas-table__caption\" id=\"tb-bordered-cap\">Bordered variant at size lg</caption>\n      <thead><tr><th scope=\"col\">Client</th><th scope=\"col\">Plan</th><th scope=\"col\" data-align=\"end\">Amount</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Gulf Horizon</th><td>Scale</td><td data-align=\"end\">₹48,000</td></tr>\n        <tr><th scope=\"row\">Northwind</th><td>Starter</td><td data-align=\"end\">₹12,500</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"tb-plain-cap\" tabindex=\"0\">\n    <table class=\"atlas-table\" data-variant=\"plain\" data-size=\"md\">\n      <caption class=\"atlas-table__caption\" id=\"tb-plain-cap\">Plain variant at size md</caption>\n      <thead><tr><th scope=\"col\">Client</th><th scope=\"col\">Plan</th><th scope=\"col\" data-align=\"end\">Amount</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Gulf Horizon</th><td>Scale</td><td data-align=\"end\">₹48,000</td></tr>\n        <tr><th scope=\"row\">Northwind</th><td>Starter</td><td data-align=\"end\">₹12,500</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
     }
    ],
    "states": [
@@ -28181,7 +28691,9 @@ window.ATLAS_DATA = {
     }
    ],
    "sizes": [
-    "sm"
+    "sm",
+    "md",
+    "lg"
    ]
   },
   {
@@ -28192,7 +28704,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "tag",
    "jsEnhancer": "tag",
-   "description": "Chip for a keyword or filter. Removable tags carry a labelled remove button.",
+   "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button.",
    "native": "span + button",
    "js": "progressive",
    "anatomy": [
@@ -28225,6 +28737,17 @@ window.ATLAS_DATA = {
      "success",
      "warning",
      "danger"
+    ],
+    "data-appearance": [
+     "soft",
+     "solid",
+     "outline",
+     "ghost"
+    ],
+    "data-size": [
+     "sm",
+     "md",
+     "lg"
     ]
    },
    "states": [
@@ -28291,29 +28814,56 @@ window.ATLAS_DATA = {
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
+    "--atlas-color-bg-surface",
+    "--atlas-color-border-brand",
+    "--atlas-color-border-danger",
     "--atlas-color-border-focus",
+    "--atlas-color-border-strong",
     "--atlas-color-status-danger-bg",
+    "--atlas-color-status-danger-solid-bg",
+    "--atlas-color-status-danger-solid-text",
     "--atlas-color-status-danger-text",
     "--atlas-color-status-info-bg",
+    "--atlas-color-status-info-icon",
+    "--atlas-color-status-info-solid-bg",
+    "--atlas-color-status-info-solid-text",
     "--atlas-color-status-info-text",
     "--atlas-color-status-success-bg",
+    "--atlas-color-status-success-icon",
+    "--atlas-color-status-success-solid-bg",
+    "--atlas-color-status-success-solid-text",
     "--atlas-color-status-success-text",
     "--atlas-color-status-warning-bg",
+    "--atlas-color-status-warning-icon",
+    "--atlas-color-status-warning-solid-bg",
+    "--atlas-color-status-warning-solid-text",
     "--atlas-color-status-warning-text",
+    "--atlas-color-text-brand",
     "--atlas-color-text-primary",
+    "--atlas-component-tag-brand-solid-bg",
+    "--atlas-component-tag-brand-solid-text",
     "--atlas-component-tag-root-bg",
     "--atlas-component-tag-root-border",
     "--atlas-component-tag-root-text",
+    "--atlas-component-tag-solid-bg",
+    "--atlas-component-tag-solid-text",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
+    "--atlas-density-space-3",
+    "--atlas-font-size-10",
     "--atlas-font-size-12",
+    "--atlas-font-size-14",
     "--atlas-font-weight-400",
+    "--atlas-leading-14",
     "--atlas-leading-18",
+    "--atlas-leading-22",
     "--atlas-radius-full",
     "--atlas-size-12",
+    "--atlas-size-20",
     "--atlas-size-24",
+    "--atlas-size-32",
     "--atlas-size-44",
     "--atlas-tracking-0"
    ],
@@ -28364,7 +28914,16 @@ window.ATLAS_DATA = {
     {
      "title": "Inline with text and a long label that wraps inside the tag",
      "html": "<p>Filed under <span class=\"atlas-tag\"><span class=\"atlas-tag__label\">Treasury</span></span> by Japan Lee.</p>\n  <ul class=\"atlas-tag-group\" role=\"list\" aria-label=\"Long tag\"><li><span class=\"atlas-tag\"><span class=\"atlas-tag__label\">Supercalifragilisticexpialidocious_category_name_that_is_far_too_long_for_one_line</span></span></li></ul>"
+    },
+    {
+     "title": "Appearances and sizes",
+     "html": "<div class=\"atlas-stack\" data-gap=\"3\">\n  <ul class=\"atlas-tag-group\" role=\"list\" aria-label=\"Tag appearances\">\n    <li><span class=\"atlas-tag\" data-tone=\"brand\"><span class=\"atlas-tag__label\">Soft</span></span></li>\n    <li><span class=\"atlas-tag\" data-tone=\"brand\" data-appearance=\"solid\"><span class=\"atlas-tag__label\">Solid</span></span></li>\n    <li><span class=\"atlas-tag\" data-tone=\"brand\" data-appearance=\"outline\"><span class=\"atlas-tag__label\">Outline</span></span></li>\n    <li><span class=\"atlas-tag\" data-tone=\"brand\" data-appearance=\"ghost\"><span class=\"atlas-tag__label\">Ghost</span></span></li>\n    <li><span class=\"atlas-tag\" data-tone=\"success\" data-appearance=\"solid\"><span class=\"atlas-tag__label\">Verified</span></span></li>\n    <li><span class=\"atlas-tag\" data-tone=\"danger\" data-appearance=\"outline\"><span class=\"atlas-tag__label\">Blocked</span></span></li>\n  </ul>\n  <ul class=\"atlas-tag-group\" role=\"list\" aria-label=\"Tag sizes\">\n    <li><span class=\"atlas-tag\" data-size=\"sm\" data-tone=\"info\"><span class=\"atlas-tag__label\">Small</span></span></li>\n    <li><span class=\"atlas-tag\" data-size=\"md\" data-tone=\"info\"><span class=\"atlas-tag__label\">Medium</span></span></li>\n    <li><span class=\"atlas-tag\" data-size=\"lg\" data-tone=\"info\"><span class=\"atlas-tag__label\">Large</span></span></li>\n  </ul>\n</div>"
     }
+   ],
+   "sizes": [
+    "sm",
+    "md",
+    "lg"
    ]
   },
   {
@@ -30641,7 +31200,7 @@ window.ATLAS_DATA = {
    "betaPrimitiveTokens": 18,
    "semanticTokens": 199,
    "betaSemanticTokens": 40,
-   "componentTokens": 382,
+   "componentTokens": 441,
    "contracts": 116
   }
  },
@@ -30993,6 +31552,11 @@ window.ATLAS_DATA = {
    "version": "1.55.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.55.0: Canvas prepared pages live in _canvas (renamed from _custom) and every page is validated by the build. The _custom folder is now _canvas across the site, build, kit, docs, links and brand helper; it still holds custom.css and brands.json and now carries the Canvas prepared pages. New _core/canvas-pages.mjs writes six committed prompt-preset HTML files (_canvas/login.html, dashboard.html, contact.html, pricing.html, settings.html, landing.html) from the same prompts as the Canvas suggestion chips, with _canvas/index.json (atlas.canvas.pages/1) and _canvas/README.md. The Canvas lists prepared pages from the manifest, loads one onto the stage on the chosen device with its theme, contrast and density, and downloads it; the prompt composer keeps producing new pages and exporting them with linked CSS and JS. The build writes and checks the committed pages and validates every _canvas/*.html against the component contracts, rejecting style blocks, inline styles, scaffolding classes or missing or out-of-order asset links. Canvas proof proves the prepared-pages list, loading and download from _canvas alongside the prompt composer checks in Chromium, Firefox and WebKit; visual baselines refreshed."
+  },
+  {
+   "version": "1.56.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.56.0: component variants pass. Fifteen components gain richer, token-only variants and states without breaking existing markup: button and icon-button compose data-appearance (solid, soft, outline, ghost) with data-tone (brand, neutral, info, success, warning, danger); text-field and select gain outline, filled and flush appearances; checkbox gains sm, md and lg sizes; switch gains brand, neutral, success and danger checked tones; card gains accent and ghost variants and pad 2 and 8; alert and toast gain surface, soft, solid and outline appearances plus brand and neutral tones; banner gains surface, soft and solid appearances and a neutral tone; badge gains a ghost variant; tag gains soft, solid, outline and ghost appearances and sm, md and lg sizes; tabs gain underline, pills and segmented appearances and sm, md and lg sizes; table gains bordered and plain variants and md and lg sizes; dialog gains info, success, warning and danger tones and elevated and flat appearances. New tier-3 component tokens cover the new parts, contrast pairs added for every new text and UI pair, high-contrast overrides kept, live examples added for every enriched component, and contracts, validator, docs and llms regenerated."
   }
  ],
  "colorPalettes": {

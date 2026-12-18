@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "checkbox",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-checkbox",
@@ -18,8 +18,24 @@
   }
  ],
  "aria": {},
- "variants": {},
- "props": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
  "states": {
   "checked": {
    "selector": ":checked"
@@ -32,6 +48,12 @@
   },
   "disabled": {
    "selector": ":disabled"
+  },
+  "hover": {
+   "selector": "[.atlas-checkbox:hover .atlas-checkbox__input]"
+  },
+  "focus": {
+   "selector": "[.atlas-checkbox__input:focus-visible]"
   }
  },
  "slots": {

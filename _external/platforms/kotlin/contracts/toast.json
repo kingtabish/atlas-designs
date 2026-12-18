@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "toast",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-toast",
@@ -23,13 +23,20 @@
    "info",
    "success",
    "warning",
-   "danger"
+   "danger",
+   "brand",
+   "neutral"
   ],
   "data-position": [
    "end",
    "start",
    "center",
    "block-start"
+  ],
+  "data-appearance": [
+   "surface",
+   "soft",
+   "solid"
   ]
  },
  "props": {
@@ -40,7 +47,9 @@
     "info",
     "success",
     "warning",
-    "danger"
+    "danger",
+    "brand",
+    "neutral"
    ]
   },
   "data-position": {
@@ -51,6 +60,15 @@
     "start",
     "center",
     "block-start"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "surface",
+    "soft",
+    "solid"
    ]
   }
  },
@@ -160,6 +178,36 @@
    "ref": "--atlas-component-toast-root-text-primary",
    "semantic": "color.text.primary",
    "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-toast-brand-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-toast-brand-on",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-toast-brand-text",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
+  },
+  {
+   "ref": "--atlas-component-toast-neutral-bg",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-toast-neutral-on",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-toast-neutral-soft-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
   }
  ]
 }

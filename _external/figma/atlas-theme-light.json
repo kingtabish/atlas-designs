@@ -7,7 +7,7 @@
      "value": 0,
      "unit": "px"
     },
-    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour."
+    "$description": "No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, text-field, time-picker, toast, toolbar and tour."
    },
    "thin": {
     "$type": "dimension",
@@ -23,7 +23,7 @@
      "value": 2,
      "unit": "px"
     },
-    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view."
+    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, text-field, time-picker, timeline, toc, tour, transfer-list and tree-view."
    },
    "thick": {
     "$type": "dimension",
@@ -31,7 +31,7 @@
      "value": 3,
      "unit": "px"
     },
-    "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list."
+    "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list."
    }
   }
  },
@@ -2277,7 +2277,7 @@
     "value": 20,
     "unit": "px"
    },
-   "$description": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider and toolbar."
+   "$description": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
   },
   "24": {
    "$type": "dimension",
@@ -2293,7 +2293,7 @@
     "value": 32,
     "unit": "px"
    },
-   "$description": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating and spinner."
+   "$description": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating, spinner and tag."
   },
   "40": {
    "$type": "dimension",
@@ -2618,7 +2618,7 @@
   "control-height-sm": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "gap-section": {
    "$type": "dimension",
@@ -2638,7 +2638,7 @@
   "control-height-lg": {
    "$type": "dimension",
    "$value": "{space/12}",
-   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   }
  },
  "motion": {

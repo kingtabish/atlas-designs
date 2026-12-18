@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "icon-button",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch.",
+  "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks.",
   "root": {
     "selector": ".atlas-icon-button",
     "el": [
@@ -29,6 +29,28 @@
         "sm",
         "md",
         "lg"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "ghost"
+      ]
+    },
+    "data-tone": {
+      "attr": "data-tone",
+      "type": "enum",
+      "values": [
+        "brand",
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger"
       ]
     },
     "aria-busy": {
@@ -89,6 +111,12 @@
     },
     "focus": {
       "selector": ":focus-visible"
+    },
+    "hover": {
+      "selector": ":hover"
+    },
+    "active": {
+      "selector": ":active"
     }
   },
   "a11y": {
@@ -122,10 +150,20 @@
   "tokens": [
     "--atlas-component-icon-button-root-text",
     "--atlas-component-icon-button-root-bg-hover",
-    "--atlas-component-icon-button-root-bg-active"
+    "--atlas-component-icon-button-root-bg-active",
+    "--atlas-component-icon-button-solid-bg",
+    "--atlas-component-icon-button-solid-bg-hover",
+    "--atlas-component-icon-button-solid-bg-active",
+    "--atlas-component-icon-button-solid-text",
+    "--atlas-component-icon-button-soft-bg",
+    "--atlas-component-icon-button-soft-bg-hover",
+    "--atlas-component-icon-button-soft-bg-active",
+    "--atlas-component-icon-button-soft-text",
+    "--atlas-component-icon-button-soft-border"
   ],
   "ai": {
     "usageHints": [
+      "data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks",
       "aria-label is required",
       "Icon svg gets aria-hidden=\"true\"",
       "Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class=\"atlas-icon-button\" aria-label=\"...\">)."

@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "kotlin",
  "name": "select",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-select",
@@ -32,6 +32,11 @@
    "sm",
    "md",
    "lg"
+  ],
+  "data-appearance": [
+   "outline",
+   "filled",
+   "flush"
   ]
  },
  "props": {
@@ -42,6 +47,15 @@
     "sm",
     "md",
     "lg"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "outline",
+    "filled",
+    "flush"
    ]
   },
   "aria-busy": {
@@ -70,6 +84,9 @@
   },
   "loading": {
    "selector": "[aria-busy=\"true\"]"
+  },
+  "hover": {
+   "selector": ":hover"
   }
  },
  "slots": {
@@ -168,6 +185,11 @@
    "ref": "--atlas-component-select-option-bg-selected",
    "semantic": "color.bg.selected",
    "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-select-filled-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
   }
  ]
 }

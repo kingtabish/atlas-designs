@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "count": 116,
   "contracts": [
     {
@@ -119,7 +119,7 @@
         ]
       },
       "file": "_core/contracts/button.json",
-      "description": "Action button with primary, secondary, ghost, danger, link, inverse and ghost-inverse looks, three sizes and a loading state."
+      "description": "Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state."
     },
     {
       "name": "button-group",
@@ -158,7 +158,7 @@
         ]
       },
       "file": "_core/contracts/checkbox.json",
-      "description": "Native checkbox repainted with a check or dash glyph. Supports indeterminate and select-all."
+      "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all."
     },
     {
       "name": "color-picker",
@@ -302,7 +302,7 @@
         ]
       },
       "file": "_core/contracts/icon-button.json",
-      "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch."
+      "description": "Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks."
     },
     {
       "name": "inline-edit",
@@ -473,7 +473,7 @@
         ]
       },
       "file": "_core/contracts/select.json",
-      "description": "Native select with a CSS chevron. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used."
+      "description": "Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used."
     },
     {
       "name": "slider",
@@ -512,7 +512,7 @@
         ]
       },
       "file": "_core/contracts/switch.json",
-      "description": "On/off setting that applies immediately. Native checkbox with role=switch."
+      "description": "On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger."
     },
     {
       "name": "tag-input",
@@ -538,7 +538,7 @@
         ]
       },
       "file": "_core/contracts/text-field.json",
-      "description": "Single-line text input for text, email, tel, url, and month or week entry."
+      "description": "Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush."
     },
     {
       "name": "textarea",
@@ -616,7 +616,7 @@
         ]
       },
       "file": "_core/contracts/alert.json",
-      "description": "Inline message with a tone, icon and text. Static by default; add role only when it appears dynamically."
+      "description": "Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically."
     },
     {
       "name": "alert-dialog",
@@ -642,7 +642,7 @@
         ]
       },
       "file": "_core/contracts/banner.json",
-      "description": "Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark."
+      "description": "Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark."
     },
     {
       "name": "bottom-navigation",
@@ -720,7 +720,7 @@
         ]
       },
       "file": "_core/contracts/dialog.json",
-      "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener."
+      "description": "Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat."
     },
     {
       "name": "disclosure",
@@ -982,7 +982,7 @@
         ]
       },
       "file": "_core/contracts/tabs.json",
-      "description": "Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertical orientation, one panel at a time."
+      "description": "Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg."
     },
     {
       "name": "toast",
@@ -995,7 +995,7 @@
         ]
       },
       "file": "_core/contracts/toast.json",
-      "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus."
+      "description": "Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options."
     },
     {
       "name": "toc",
@@ -1113,7 +1113,7 @@
         ]
       },
       "file": "_core/contracts/badge.json",
-      "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour."
+      "description": "Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg."
     },
     {
       "name": "card",
@@ -1128,7 +1128,7 @@
         ]
       },
       "file": "_core/contracts/card.json",
-      "description": "Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface."
+      "description": "Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set."
     },
     {
       "name": "carousel",
@@ -1367,7 +1367,7 @@
         ]
       },
       "file": "_core/contracts/table.json",
-      "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll."
+      "description": "Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg."
     },
     {
       "name": "tag",
@@ -1382,7 +1382,7 @@
         ]
       },
       "file": "_core/contracts/tag.json",
-      "description": "Chip for a keyword or filter. Removable tags carry a labelled remove button."
+      "description": "Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button."
     },
     {
       "name": "timeline",

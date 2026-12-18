@@ -1,6 +1,6 @@
-# Atlas Design 1.55.0, full documentation
+# Atlas Design 1.56.0, full documentation
 
-# Atlas Design 1.55.0: Overview
+# Atlas Design 1.56.0: Overview
 
 What Atlas is and how it is built.
 
@@ -17,10 +17,10 @@ A general, industry-agnostic design system: tokens, components and rules for pag
 
 ### What Atlas is
 
-A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 156 primitive, 199 semantic and 382 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
+A general, industry-agnostic design system: one stylesheet, one script and one data file. 118 specifications (116 components and 2 foundations), 156 primitive, 199 semantic and 441 component tokens, 116 generated component contracts, checked by the build and proven in Chromium, Firefox and WebKit.
 
 - **General and neutral.** Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.
-- **Tokens, one value each.** 156 primitive, 199 semantic and 382 component tokens across light, dark, high contrast, density and motion.
+- **Tokens, one value each.** 156 primitive, 199 semantic and 441 component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** `llms.txt`, `llms-full.txt`, a versioned pack and a machine-readable contract for every component (`_core/contracts/`), validated by a zero-dependency validator.
 - **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
 - **Headless primitives.** `Atlas.headless` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
@@ -111,7 +111,7 @@ Set the modes on `<html>`; any container can override theme or density for its o
 
 | Name | Use | What it does |
 |---|---|---|
-| `version` | `Atlas.version` | The release, for example '1.55.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
+| `version` | `Atlas.version` | The release, for example '1.56.0'. It is written once, in `_core/src/086-entry.js`; the build stamps it into `_core/atlas.js` and everywhere else. |
 | `init` | `Atlas.init(root = document)` | Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function. |
 | `headless` | `Atlas.headless.dialog(el, options)` | Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events. |
 | `prefs` | `Atlas.prefs.set({ theme, brand, density })` | The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`. |
@@ -172,7 +172,7 @@ Every specification belongs to one group, and has one type. The JavaScript for n
 
 ---
 
-# Atlas Design 1.55.0: Components
+# Atlas Design 1.56.0: Components
 
 The rules, which component to use, and every component with its markup.
 
@@ -345,19 +345,19 @@ Currency at the start:
 
 #### button
 
-Action button with primary, secondary, ghost, danger, link, inverse and ghost-inverse looks, three sizes and a loading state. [See it live](../../index.html#c/button).
+Action button with data-variant looks (primary, secondary, ghost, danger, link, inverse, ghost-inverse), or compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger); three sizes and a loading state. [See it live](../../index.html#c/button).
 
 - **Use for:** Any action: submit, save, open a dialog.
 - **Not for:** Navigation to another page (use link).
 - **Type:** component. **CSS section:** `button`. **JS enhancer:** none (CSS-only or native). **Native base:** button (type=button, submit, reset). **Status:** stable.
 - **Anatomy:** `.atlas-button`, `.atlas-button__icon` (optional)
-- **Variants:** `data-variant` primary / secondary / ghost / danger / link / inverse / ghost-inverse; `data-size` sm / md / lg
-- **States:** disabled (`:disabled`), disabled-focusable (`[aria-disabled="true"]`), loading (`[aria-busy="true"]`), focus (`:focus-visible`), hover (`:hover`)
+- **Variants:** `data-variant` primary / secondary / ghost / danger / link / inverse / ghost-inverse; `data-size` sm / md / lg; `data-appearance` solid / soft / outline / ghost; `data-tone` brand / neutral / info / success / warning / danger
+- **States:** disabled (`:disabled`), disabled-focusable (`[aria-disabled="true"]`), loading (`[aria-busy="true"]`), focus (`:focus-visible`), hover (`:hover`), active (`:active`)
 - **Keyboard:** Enter, Space: Activate
 - **Accessibility:** Native button; roles button; min target 24px (44px on coarse pointers). Always set type. aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler. inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token
 - **Do:** Set type="button" or "submit" explicitly; One primary button per view; Use aria-disabled when a disabled button must stay focusable
 - **Don't:** Use a link styled as a button for actions; Drop the visible label on text buttons; Change the label to show loading, use aria-busy; Use input type=submit, reset, button or image: use button, which can hold an icon and rich text; Offer a reset button on long forms without a way back: people lose their work; Put values the user must not change in visible read-only fields: use input type=hidden, and never trust it on the server
-- **Notes:** data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse". Choosing (Which button?): Is it the one main action of the view? → Primary button (one per view) (data-variant="primary"). Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? → Ghost button (data-variant="ghost"). Choosing (Which button?): Otherwise → Secondary button (data-variant="secondary").
+- **Notes:** data-appearance solid|soft|outline|ghost with data-tone brand|neutral|info|success|warning|danger composes a look; data-variant keeps the original named looks. data-variant picks the look, data-size picks sm|md|lg. Loading: aria-busy="true" plus aria-disabled="true". No modifier classes, only data attributes. On an inverse surface use data-variant="inverse" and "ghost-inverse". Choosing (Which button?): Is it the one main action of the view? → Primary button (one per view) (data-variant="primary"). Choosing (Which button?): Is it a quiet action in a toolbar, card or table row? → Ghost button (data-variant="ghost"). Choosing (Which button?): Otherwise → Secondary button (data-variant="secondary").
 - **Related:** icon-button, button-group, toggle-button
 
 Canonical:
@@ -421,14 +421,14 @@ Canonical:
 
 #### checkbox
 
-Native checkbox repainted with a check or dash glyph. Supports indeterminate and select-all. [See it live](../../index.html#c/checkbox).
+Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all. [See it live](../../index.html#c/checkbox).
 
 - **Use for:** Pick any of several; consent.
 - **Not for:** Settings that apply immediately.
 - **Type:** component. **CSS section:** `checkbox`. **JS enhancer:** `checkbox`. **Native base:** input[type=checkbox]. **Status:** stable.
 - **Anatomy:** `.atlas-checkbox`, `.atlas-checkbox__input`, `.atlas-checkbox__label`, `.atlas-checkbox__hint` (optional), `.atlas-checkbox__description` (optional)
-- **Variants:** `none` one look: a native checkbox repainted with a tick or a dash; checked, indeterminate and invalid are states, not variants
-- **States:** checked (`:checked`), indeterminate (`:indeterminate`), invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`)
+- **Variants:** `none` one look: a native checkbox repainted with a tick or a dash; checked, indeterminate and invalid are states, not variants; `data-size` sm / md / lg
+- **States:** checked (`:checked`), indeterminate (`:indeterminate`), invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), hover (`[.atlas-checkbox:hover .atlas-checkbox__input]`), focus (`[.atlas-checkbox__input:focus-visible]`)
 - **Keyboard:** Space: Toggle
 - **Accessibility:** Native checkbox; roles checkbox; min target 24px (44px on coarse pointers). Group related boxes in fieldset + legend. Mixed state is a dash glyph. A long consent or statement label puts its explanatory sentence in .atlas-checkbox__description inside the label, so the whole statement is clicked and read as the control name.
 - **Events:** `atlas:change`
@@ -765,19 +765,19 @@ Canonical:
 
 #### icon-button
 
-Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. [See it live](../../index.html#c/icon-button).
+Square button holding only an icon. Needs aria-label. Hit area grows to 44px on touch. Compose a look with data-appearance (solid, soft, outline, ghost) and data-tone (brand, neutral, info, success, warning, danger), or use the data-variant looks. [See it live](../../index.html#c/icon-button).
 
 - **Use for:** Compact toolbars and row actions.
 - **Not for:** Actions that need a visible text label.
 - **Type:** component. **CSS section:** `icon-button`. **JS enhancer:** none (CSS-only or native). **Native base:** button. **Status:** stable.
 - **Anatomy:** `.atlas-icon-button`, `svg`
-- **Variants:** `data-variant` ghost / primary / secondary / danger; `data-size` sm / md / lg
-- **States:** disabled (`:disabled`), loading (`[aria-busy="true"]`), focus (`:focus-visible`)
+- **Variants:** `data-variant` ghost / primary / secondary / danger; `data-size` sm / md / lg; `data-appearance` solid / soft / outline / ghost; `data-tone` brand / neutral / info / success / warning / danger
+- **States:** disabled (`:disabled`), loading (`[aria-busy="true"]`), focus (`:focus-visible`), hover (`:hover`), active (`:active`)
 - **Keyboard:** Enter, Space: Activate
 - **Accessibility:** Native button with accessible name; roles button; min target 24px (44px on coarse pointers). A tooltip is extra help, never the name.
 - **Do:** Give every icon button an aria-label; Flip directional icons with 
 - **Don't:** Rely on title as the name; Shrink below 24px
-- **Notes:** aria-label is required. Icon svg gets aria-hidden="true". Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class="atlas-icon-button" aria-label="...">).
+- **Notes:** data-appearance solid|soft|outline|ghost with data-tone composes a look; data-variant keeps the original named looks. aria-label is required. Icon svg gets aria-hidden="true". Choosing (Which button?): Is there room only for an icon? → Icon button with an aria-label (<button class="atlas-icon-button" aria-label="...">).
 - **Related:** button, toggle-button
 
 Canonical:
@@ -1140,14 +1140,14 @@ Canonical:
 
 #### select
 
-Native select with a CSS chevron. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used. [See it live](../../index.html#c/select).
+Native select with a CSS chevron. data-appearance picks outline (default), filled or flush. Where the browser supports it, the open list is a styled Atlas surface with a check on the chosen option; elsewhere the native list is used. [See it live](../../index.html#c/select).
 
 - **Use for:** Pick one of 5 to 15 options.
 - **Not for:** Searchable lists (combobox).
 - **Type:** component. **CSS section:** `select`. **JS enhancer:** none (CSS-only or native). **Native base:** select + option + optgroup. **Status:** stable.
 - **Anatomy:** `.atlas-select-wrap` (optional), `.atlas-select`
-- **Variants:** `data-size` sm / md / lg
-- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), loading (`[aria-busy="true"]`)
+- **Variants:** `data-size` sm / md / lg; `data-appearance` outline / filled / flush
+- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), loading (`[aria-busy="true"]`), hover (`:hover`)
 - **Keyboard:** Tab / Shift+Tab: Move focus to and from the select; Space, or Alt+ArrowDown: Open the option list; ArrowUp / ArrowDown: Move to the previous or next option; Home / End: First / last option in the open list; A letter or digit: Jump to the next option that starts with it (type-ahead); Enter: Choose the highlighted option and close the list
 - **Accessibility:** Native select; roles combobox, listbox; min target 24px (44px on coarse pointers). Never navigate or submit on change (3.2.2). Native select has no readonly: use disabled with a stated reason, or show the value as text. The component ships no script: the open list, its type-ahead and its keys are the browser’s.
 - **Do:** Wrap in .atlas-select-wrap for the chevron
@@ -1234,14 +1234,14 @@ Canonical:
 
 #### switch
 
-On/off setting that applies immediately. Native checkbox with role=switch. [See it live](../../index.html#c/switch).
+On/off setting that applies immediately. Native checkbox with role=switch. data-tone sets the checked colour: brand (default), neutral, success or danger. [See it live](../../index.html#c/switch).
 
 - **Use for:** Instant settings.
 - **Not for:** Form values submitted later.
 - **Type:** component. **CSS section:** `switch`. **JS enhancer:** none (CSS-only or native). **Native base:** input[type=checkbox][role=switch]. **Status:** stable.
 - **Anatomy:** `.atlas-switch`, `.atlas-switch__input`, `.atlas-switch__label`, `.atlas-switch__state` (optional)
-- **Variants:** `data-size` sm / md / lg; `data-label-position` end (default) / start
-- **States:** checked (`:checked`), disabled (`:disabled`), loading (`[aria-busy="true"]`), invalid (`[aria-invalid="true"]`)
+- **Variants:** `data-size` sm / md / lg; `data-label-position` end (default) / start; `data-tone` brand / neutral / success / danger
+- **States:** checked (`:checked`), disabled (`:disabled`), loading (`[aria-busy="true"]`), invalid (`[aria-invalid="true"]`), hover (`[.atlas-switch:hover .atlas-switch__input]`), focus (`[.atlas-switch__input:focus-visible]`)
 - **Keyboard:** Space: Toggle
 - **Accessibility:** APG Switch; roles switch; min target 24px (44px on coarse pointers). Label names the setting, not the state. Optional .atlas-switch__state shows On/Off text.
 - **Do:** Use for instant settings
@@ -1292,14 +1292,14 @@ Canonical:
 
 #### text-field
 
-Single-line text input for text, email, tel, url, and month or week entry. [See it live](../../index.html#c/text-field).
+Single-line text input for text, email, tel, url, and month or week entry. data-appearance picks outline (default), filled or flush. [See it live](../../index.html#c/text-field).
 
 - **Use for:** Short free text.
 - **Not for:** Long text (textarea) or passwords (password-field).
 - **Type:** component. **CSS section:** `text-field`. **JS enhancer:** none (CSS-only or native). **Native base:** input[type=text|email|tel|url|month|week]. **Status:** stable.
 - **Anatomy:** `.atlas-text-field`
-- **Variants:** `data-size` sm / md / lg
-- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), readonly (`[readonly]`), loading (`[aria-busy="true"]`), focus (`:focus-visible`)
+- **Variants:** `data-size` sm / md / lg; `data-appearance` outline / filled / flush
+- **States:** invalid (`[aria-invalid="true"], :user-invalid`), disabled (`:disabled`), readonly (`[readonly]`), loading (`[aria-busy="true"]`), focus (`:focus-visible`), hover (`:hover`)
 - **Keyboard:** Tab / Shift+Tab: Move focus into and out of the field; Enter: Submit the form the field is in; a single-line field never takes a newline; ArrowLeft / ArrowRight, Home / End: Move the caret; Ctrl+A, then type: Replace the whole value
 - **Accessibility:** Native input; roles textbox; min target 24px (44px on coarse pointers). Always set autocomplete.
 - **Do:** Set autocomplete and inputmode; dir="auto" for user-generated text
@@ -1640,13 +1640,13 @@ Basic:
 
 #### alert
 
-Inline message with a tone, icon and text. Static by default; add role only when it appears dynamically. [See it live](../../index.html#c/alert).
+Inline message with a tone, icon and text. Tone via data-tone (info, success, warning, danger, neutral, brand); appearance via data-appearance: surface (default, neutral surface with a tone edge bar), soft (tone wash), solid (tone fill) or outline (tone outline on the page). Static by default; add role only when it appears dynamically. [See it live](../../index.html#c/alert).
 
 - **Use for:** Contextual message inside content.
 - **Not for:** Site-wide notices (banner), transient feedback (toast).
 - **Type:** component. **CSS section:** `alert`. **JS enhancer:** `alert`. **Native base:** div (+ role=status|alert when dynamic). **Status:** stable.
 - **Anatomy:** `.atlas-alert`, `.atlas-alert__icon`, `.atlas-alert__body`, `.atlas-alert__title` (optional), `.atlas-alert__text`, `.atlas-alert__actions` (optional), `.atlas-alert__dismiss` (optional)
-- **Variants:** `data-tone` info / success / warning / danger / neutral
+- **Variants:** `data-tone` info / success / warning / danger / neutral / brand; `data-appearance` surface / soft / solid / outline
 - **States:** hidden (`[hidden]`)
 - **Keyboard:** Enter / Space: Activate dismiss button
 - **Accessibility:** Status message; roles status, alert; min target 24px (44px on coarse pointers). Never role=alert on content present at page load Dynamic success/info: role=status. Dynamic errors: role=alert Icon plus text carries the tone, colour is secondary Dismiss moves focus to the next focusable element Exposed to machines: role=status or role=alert for messages inserted after load, and data-tone for the tone.
@@ -1707,13 +1707,13 @@ Basic:
 
 #### banner
 
-Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark. [See it live](../../index.html#c/banner).
+Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark. [See it live](../../index.html#c/banner).
 
 - **Use for:** Page-wide announcements.
 - **Not for:** Messages tied to a form field or card (alert).
 - **Type:** component. **CSS section:** `banner`. **JS enhancer:** `banner`. **Native base:** section[aria-label]. **Status:** stable.
 - **Anatomy:** `.atlas-banner`, `.atlas-banner__icon` (optional), `.atlas-banner__text`, `.atlas-banner__actions` (optional), `.atlas-banner__dismiss` (optional)
-- **Variants:** `data-tone` brand / info / success / warning / danger
+- **Variants:** `data-tone` brand / neutral / info / success / warning / danger; `data-appearance` surface / soft / solid
 - **States:** hidden (`[hidden]`)
 - **Keyboard:** Enter / Space: Activate dismiss
 - **Accessibility:** Region (labelled); roles region; min target 24px (44px on coarse pointers). Do not use role=banner: reserved for the page header landmark Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding Persisting the dismissal is the app job: listen for atlas:dismiss Exposed to machines: aria-label names the region and data-tone carries the tone.
@@ -1918,13 +1918,13 @@ Basic: right-click, Shift+F10 or long press:
 
 #### dialog
 
-Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. [See it live](../../index.html#c/dialog).
+Modal dialog on native <dialog>: focus trap, Esc, scroll lock, focus returns to the opener. data-tone adds a confirmation accent on the top edge and title; data-appearance picks elevated (default) or flat. [See it live](../../index.html#c/dialog).
 
 - **Use for:** Focused task or decision that blocks the page.
 - **Not for:** Non-blocking info (popover/toast) or destructive confirm (alert-dialog).
 - **Type:** component. **CSS section:** `dialog`. **JS enhancer:** `dialog`. **Native base:** dialog + showModal() (APG Dialog Modal). **Status:** stable.
 - **Anatomy:** `.atlas-dialog`, `.atlas-dialog__header` (optional), `.atlas-dialog__title`, `.atlas-dialog__close` (optional), `.atlas-dialog__body`, `.atlas-dialog__footer` (optional)
-- **Variants:** `data-size` sm / md / lg
+- **Variants:** `data-size` sm / md / lg; `data-tone` info / success / warning / danger; `data-appearance` elevated / flat
 - **States:** open (`[open]`), modal (`:modal`), focus (`:focus-visible`)
 - **Keyboard:** Tab / Shift+Tab: Cycle inside dialog (page is inert); Escape: Close; focus returns to opener
 - **Accessibility:** APG Dialog (Modal); roles dialog; min target 24px (44px on coarse pointers). showModal() makes the rest of the page inert: that is the focus trap Header and footer are outside the scrolling body so sticky parts never hide focus Esc closes unless atlas:beforeclose is cancelled Light dismiss is opt-in: closedby="any" (not for dialogs holding entered data, 3.3.4) Footer <form method=dialog> submits are routed through requestClose, so atlas:beforeclose can veto them
@@ -2594,14 +2594,14 @@ Basic:
 
 #### tabs
 
-Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertical orientation, one panel at a time. [See it live](../../index.html#c/tabs).
+Tabs (APG): roving focus, automatic or manual activation, arrow keys, vertical orientation, one panel at a time. data-appearance on the root picks underline (default), pills or segmented; data-size picks sm, md or lg. [See it live](../../index.html#c/tabs).
 
 - **Use for:** Switch between related panels without leaving the page.
 - **Not for:** Navigation between pages.
 - **Type:** component. **CSS section:** `tabs`. **JS enhancer:** `tabs`. **Native base:** APG Tabs. **Status:** stable.
 - **Anatomy:** `.atlas-tabs`, `.atlas-tabs__list`, `.atlas-tabs__tab`, `.atlas-tabs__panel`
-- **Variants:** `data-atlas-activation (root)` auto / manual; `aria-orientation (list)` horizontal / vertical
-- **States:** selected (`[aria-selected=true]`), disabled (`[aria-disabled=true]`)
+- **Variants:** `data-atlas-activation` auto / manual; `aria-orientation (list)` horizontal / vertical; `data-appearance` underline / pills / segmented; `data-size` sm / md / lg
+- **States:** selected (`[aria-selected=true]`), disabled (`[aria-disabled=true]`), hover (`.atlas-tabs__tab:hover`)
 - **Keyboard:** Arrow toward inline-end / inline-start: Next / previous tab; ArrowDown / ArrowUp: Next / previous when vertical; Home / End: First / last tab; Enter / Space: Activate (manual mode); Delete: Emit atlas:dismiss on a [data-atlas-closable] tab
 - **Accessibility:** APG Tabs; roles tablist, tab, tabpanel; min target 24px (44px on coarse pointers). Panels without focusable content get tabindex=0 Disabled tabs stay focusable (aria-disabled) but cannot be activated JS wires missing ids and aria-controls from document order
 - **Events:** `atlas:change`, `atlas:dismiss`
@@ -2628,13 +2628,13 @@ Basic:
 
 #### toast
 
-Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. [See it live](../../index.html#c/toast).
+Transient status message. Announced via live regions, pauses on hover and focus, never under 6 s, never hides focus. Tone via data-tone; appearance via data-appearance: surface (default), soft or solid. toast() takes tone and appearance options. [See it live](../../index.html#c/toast).
 
 - **Use for:** Brief non-blocking confirmation.
 - **Not for:** Errors needing action, long content.
 - **Type:** component. **CSS section:** `toast`. **JS enhancer:** `toast`. **Native base:** popover=manual region + live region announce(). **Status:** stable.
 - **Anatomy:** `.atlas-toast-region`, `.atlas-toast`, `.atlas-toast__icon`, `.atlas-toast__title` (optional), `.atlas-toast__message`, `.atlas-toast__action` (optional), `.atlas-toast__dismiss` (optional)
-- **Variants:** `data-tone` info / success / warning / danger; `data-position (region)` end / start / center / block-start
+- **Variants:** `data-tone` info / success / warning / danger / brand / neutral; `data-position (region)` end / start / center / block-start; `data-appearance` surface / soft / solid
 - **States:** closing (`[data-state=closing]`)
 - **Keyboard:** Escape (focus inside toast): Dismiss, focus returns; Tab: Reach action and dismiss buttons
 - **Accessibility:** Status message (4.1.3) + 2.2.1 timing; roles region (labelled); min target 24px (44px on coarse pointers). Announced with core announce(): polite, assertive for danger Timeout >= 6000 ms, pauses on hover, focus and hidden tab; errors and toasts with an action persist Region sets --atlas-toast-block-size on <html>; CSS turns it into scroll-padding-block-end so focused elements are not hidden An action in a toast must also exist elsewhere in the UI While a modal dialog is open the toast region is mounted inside it (the modal inerts the rest of the page), so Dismiss and actions stay reachable; remaining toasts move back to the page region when the dialog closes
@@ -3127,13 +3127,13 @@ Canonical:
 
 #### badge
 
-Small status or count label. Meaning is in the text; tone adds icon, border and colour. [See it live](../../index.html#c/badge).
+Small status or count label. Meaning is in the text; tone adds icon, border and colour. Variants subtle, solid, outline and ghost (no fill or border, tone text); sizes sm, md, lg. [See it live](../../index.html#c/badge).
 
 - **Use for:** Show a short status or count next to content.
 - **Not for:** Removable or selectable chips: use tag.
 - **Type:** component. **CSS section:** `badge`. **JS enhancer:** none (CSS-only or native). **Native base:** span. **Status:** stable.
 - **Anatomy:** `.atlas-badge`, `.atlas-badge__icon` (optional)
-- **Variants:** `data-tone` neutral / brand / info / success / warning / danger; `data-variant` subtle / solid / outline; `data-size` sm / md / lg
+- **Variants:** `data-tone` neutral / brand / info / success / warning / danger; `data-variant` subtle / solid / outline / ghost; `data-size` sm / md / lg
 - **States:** solid (`[data-variant=solid]`)
 - **Keyboard:** None: Not interactive, focus passes through. The text and any icon are read in place
 - **Accessibility:** Static text label; min target n/a, not interactive. Never colour alone: pair tone with an icon or explicit word Tones use status.*.text on status.*.bg (tested pairs) aria-label (counts) or visually hidden text Exposed to machines: the status word as text, and data-tone for the meaning.
@@ -3161,13 +3161,13 @@ Every tone in every variant (tone is carried by text, icon and border, not fill 
 
 #### card
 
-Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface. [See it live](../../index.html#c/card).
+Surface that groups related content with at most one primary action. Variants outlined, raised, filled, inverse, accent (brand wash) and ghost (no fill or shadow); padding 0, 2, 6 or 8; horizontal or vertical. The title link, or one control in the action row, can open the whole card when data-interactive is set. [See it live](../../index.html#c/card).
 
 - **Use for:** Group a summary with one destination. Meta is for a date or read-time line; interactive is for a card that is one target; inverse is for emphasis on a dark card.
 - **Not for:** Tabular data: use table. Never for a card with several equal actions as one surface.
 - **Type:** component. **CSS section:** `card`. **JS enhancer:** none (CSS-only or native). **Native base:** article. **Status:** stable.
 - **Anatomy:** `.atlas-card`, `.atlas-card__media` (optional), `.atlas-card__header` (optional), `.atlas-card__title`, `.atlas-card__body` (optional), `.atlas-card__footer` (optional), `.atlas-card__actions` (optional), `.atlas-card__subtitle` (optional), `.atlas-card__meta` (optional)
-- **Variants:** `data-variant` outlined / raised / filled / inverse; `data-orientation` vertical / horizontal; `data-pad` 0 / 6; `data-interactive` (present): the whole surface opens one target (a link or button in the title, or the only control in __actions)
+- **Variants:** `data-variant` outlined / raised / filled / inverse / accent / ghost; `data-pad` 0 / 2 / 6 / 8
 - **States:** hover (`.atlas-card[data-interactive]:hover fills the card with bg-hover (bg-inverse-subtle on the inverse variant)`), focus-visible (`.atlas-card[data-interactive]:has(... :focus-visible): the ring is drawn on the card, the control keeps a transparent outline`), interactive (`.atlas-card[data-interactive] stretches the one target over the whole surface`)
 - **Keyboard:** Tab: The title link (one stop; its hit area is the whole card), then any control in __actions; Enter: Follow the title link
 - **Accessibility:** Article with heading; stretched link; roles article; min target 24px: the title link's hit area is the whole card; controls in __actions keep their own. Only the title link stretches (single tab stop) Other controls go in __actions (positioned above the link) Link focus ring is drawn on the card Exposed to machines: <time datetime> in the meta row, and the title heading names the card.
@@ -3788,13 +3788,13 @@ KPI with a textual delta (the arrow never carries the meaning alone):
 
 #### table
 
-Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. [See it live](../../index.html#c/table).
+Semantic <table> with caption, scope headers, optional sort, sticky header and responsive scroll. data-variant picks bordered or plain; data-size picks sm, md or lg. [See it live](../../index.html#c/table).
 
 - **Use for:** Read-only tabular data.
 - **Not for:** Editable or selectable cells: data-grid.
 - **Type:** component. **CSS section:** `table`. **JS enhancer:** `table`. **Native base:** table. **Status:** stable.
 - **Anatomy:** `.atlas-table-wrap` (optional), `.atlas-table`, `.atlas-table__caption`, `.atlas-table__sort` (optional), `.atlas-table__sort-icon` (optional), `.atlas-table col` (optional)
-- **Variants:** `data-striped` present; `data-hover` present; `data-sticky-header` present; `data-sticky-first` present; `data-responsive` stack; `data-size` sm; `col data-width` sm / md / lg; `col data-emphasis` (present)
+- **Variants:** `data-striped` present; `data-hover` present; `data-sticky-header` present; `data-sticky-first` present; `data-responsive` stack; `data-size` sm / md / lg; `data-variant` bordered / plain; `col data-width` sm / md / lg; `col data-emphasis` (present)
 - **States:** sort (`th[aria-sort="ascending"\|"descending"]: that direction's caret goes to full opacity and the other fades`), hover (`[data-hover] tbody tr:hover fills the row`), selected (`tbody tr[aria-selected="true"] fills the row and marks its first cell`), busy (`[aria-busy="true"] tbody drops to 0.6 opacity while it loads`), focus (`.atlas-table-wrap:focus-visible draws the ring on the scroll region`), sort button hover (`.atlas-table__sort:hover fills with bg-hover and darkens the label`)
 - **Keyboard:** Tab: Focus scroll region, then sort buttons; Enter, Space: Sort column
 - **Accessibility:** Native table; scroll region; roles region; min target 24px sort button. Wrap is tabindex=0 so keyboard users can scroll data-responsive=stack requires explicit ARIA roles on parts Use atlas-data-grid only when cells are interactive aria-sort on th aria-labelledby caption on wrap aria-selected on tr Exposed to machines: <time datetime> for dates and aria-sort on the sorted header.
@@ -3827,13 +3827,13 @@ Sortable columns, numbers end-aligned:
 
 #### tag
 
-Chip for a keyword or filter. Removable tags carry a labelled remove button. [See it live](../../index.html#c/tag).
+Chip for a keyword or filter. Tone via data-tone; appearance via data-appearance (soft default, solid, outline, ghost); sizes sm, md, lg. Removable tags carry a labelled remove button. [See it live](../../index.html#c/tag).
 
 - **Use for:** Show applied filters or keywords.
 - **Not for:** Static status: use badge.
 - **Type:** component. **CSS section:** `tag`. **JS enhancer:** `tag`. **Native base:** span + button. **Status:** stable.
 - **Anatomy:** `.atlas-tag-group` (optional), `.atlas-tag`, `.atlas-tag__label`, `.atlas-tag__remove` (optional)
-- **Variants:** `data-tone` neutral / brand / info / success / warning / danger
+- **Variants:** `data-tone` neutral / brand / info / success / warning / danger; `data-appearance` soft / solid / outline / ghost; `data-size` sm / md / lg
 - **States:** pressed (`[aria-pressed=true] on a toggle tag`), selected (`[aria-selected=true] on a selectable tag`), hover (`:hover on .atlas-tag__remove`)
 - **Keyboard:** Enter, Space: Remove the tag (on the remove button)
 - **Accessibility:** Static chip, removable chip; roles list; min target 24px (44px on coarse pointers). Focus moves to the next remove button after removal, else the group Tag input is combobox [multiple], not this component aria-label on remove: "Remove <tag>" aria-selected/aria-pressed for selectable
@@ -4053,7 +4053,7 @@ DNS TXT record:
 
 ---
 
-# Atlas Design 1.55.0: Tokens
+# Atlas Design 1.56.0: Tokens
 
 Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).
 
@@ -4446,11 +4446,11 @@ In your own CSS use `--atlas-density-space-*` for padding, margin and gap, so yo
 | `--atlas-density-control-padding-x` | `0.625rem` (space.2-5) | `0.75rem` (space.3) | `1rem` (space.4) | Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button. |  |
 | `--atlas-density-gap-stack` | `0.5rem` (space.2) | `0.75rem` (space.3) | `1rem` (space.4) | Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group. |  |
 | `--atlas-density-gap-field` | `0.75rem` (space.3) | `1rem` (space.4) | `1.5rem` (space.6) | Gap between form fields, and padding inside cards and panels. Used by color-picker and field. |  |
-| `--atlas-density-control-height-sm` | `1.5rem` (space.6) | `2rem` (space.8) | `2.5rem` (space.10) | Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
+| `--atlas-density-control-height-sm` | `1.5rem` (space.6) | `2rem` (space.8) | `2.5rem` (space.10) | Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 | `--atlas-density-gap-section` | `1.5rem` (space.6) | `2rem` (space.8) | `3rem` (space.12) | Gap between page sections and major regions. Used by layout primitives and page-header. |  |
 | `--atlas-density-control-height-md` | `2rem` (space.8) | `2.5rem` (space.10) | `3rem` (space.12) | Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view. |  |
 | `--atlas-density-row-height` | `2rem` (space.8) | `2.75rem` (space.11) | `3.5rem` (space.14) | Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table. |  |
-| `--atlas-density-control-height-lg` | `2.5rem` (space.10) | `3rem` (space.12) | `3.5rem` (space.14) | Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
+| `--atlas-density-control-height-lg` | `2.5rem` (space.10) | `3rem` (space.12) | `3.5rem` (space.14) | Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list. |  |
 
 Density spacing steps (`--atlas-density-space-*`):
 
@@ -4552,10 +4552,10 @@ Focus ring: click the sentence, then press Tab:
 
 | Token | Value | Refers to | Use | Status |
 |---|---|---|---|---|
-| `--atlas-border-width-none` | `0` |  | No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, stepper, table, tabs, tag-input, time-picker, toast, toolbar and tour. |  |
+| `--atlas-border-width-none` | `0` |  | No border (0): explicitly clears an edge or resets a border on a component part. Used by affix, base elements, bottom-navigation, bottom-sheet, calendar, card, chart-frame, choice-card, code-block, combobox, command-palette, date-picker, date-range, disclosure, divider, field, figure, file-upload, lightbox, list, media, menu, menubar, meter, navbar, number-field, password-field, pin-input, quote, radio-group, search-field, select, stepper, table, tabs, tag-input, text-field, time-picker, toast, toolbar and tour. |  |
 | `--atlas-border-width-thin` | `1px` |  | 1px borders: fields, buttons, cards, dividers and rules. Used by accordion, affix, alert, alert-dialog, avatar, badge, banner, base elements, bottom-navigation, bottom-sheet, breadcrumb, button, button-group, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, context-menu, copy-value, count, data-grid, date-picker, date-range, description-list, dialog, divider, drawer, empty-state, error-summary, fab, field, figure, file-upload, filter-bar, filter-pills, footer, hero, hover-card, icon-button, inline-edit, kbd, layout primitives, lightbox, link, list, listbox, media, menu, menubar, meter, navbar, navigation-rail, notification-row, number-field, page-header, pagination, password-field, pin-input, popover, progress, prose, quote, range-slider, search-field, segmented-control, select, sidenav, slider, sparkline, split-pane, stat, table, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toc, toggle-button, toggletip, toolbar, tooltip, tour and transfer-list. |  |
-| `--atlas-border-width-medium` | `2px` |  | 2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, timeline, toc, tour, transfer-list and tree-view. |  |
-| `--atlas-border-width-thick` | `3px` |  | 3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list. |  |
+| `--atlas-border-width-medium` | `2px` |  | 2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, text-field, time-picker, timeline, toc, tour, transfer-list and tree-view. |  |
+| `--atlas-border-width-thick` | `3px` |  | 3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list. |  |
 | `--atlas-focus-ring-offset` | `0.125rem` | `--atlas-space-0-5` | Offset between a focused element and its outline; use outline-offset: var(--atlas-focus-ring-offset) so the ring clears the edge by 2px. Used by affix, base elements, button, calendar, captcha, card, checkbox, choice-card, color-picker, combobox, date-picker, filter-pills, footer, inline-edit, link, notification-row, number-field, range-slider, rating, segmented-control, show-more, stepper, tag-input, time-picker and transfer-list. |  |
 
 ## Elevation
@@ -4565,7 +4565,7 @@ Soft, low shadows; dark theme deepens them. One token per step (0 none to 5 high
 | Token | Light | Dark | Use | Status |
 |---|---|---|---|---|
 | `--atlas-elevation-0` | `none` | `none` | No shadow: use on flat surfaces and via the atlas-elevation-0 utility. Beta: utility-only; no component inherits it yet. | Beta |
-| `--atlas-elevation-1` | `0 1px 2px rgb(27 30 34 / 0.08)` | `0 1px 2px rgb(0 0 0 / 0.5)` | Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet. | Beta |
+| `--atlas-elevation-1` | `0 1px 2px rgb(27 30 34 / 0.08)` | `0 1px 2px rgb(0 0 0 / 0.5)` | Resting cards and panels at the smallest lift, also via the atlas-elevation-1 utility. Beta: utility-only; no component inherits it yet. Used by tabs. | Beta |
 | `--atlas-elevation-2` | `0 1px 3px rgb(27 30 34 / 0.10), 0 2px 6px -1px rgb(27 30 34 / 0.08)` | `0 1px 3px rgb(0 0 0 / 0.55), 0 2px 6px -1px rgb(0 0 0 / 0.45)` | Sticky headers and toolbars lifted over scrolling content. Used by fab and toolbar. |  |
 | `--atlas-elevation-3` | `0 4px 8px -2px rgb(27 30 34 / 0.12), 0 2px 4px -2px rgb(27 30 34 / 0.08)` | `0 4px 8px -2px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.5)` | Dropdowns, select lists, menus, comboboxes and popovers above the page. Used by combobox, date-picker, fab, menu, navbar, popover, select, skip-link, tag-input, time-picker and toggletip. |  |
 | `--atlas-elevation-4` | `0 12px 24px -6px rgb(27 30 34 / 0.18), 0 4px 8px -4px rgb(27 30 34 / 0.10)` | `0 12px 24px -6px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5)` | Toasts, floating action buttons, hover cards, bottom sheets and tours. Used by bottom-sheet, fab, hover-card, toast and tour. |  |
@@ -4981,9 +4981,9 @@ Opacity:
 | `--atlas-size-8` | `0.5rem` |  | 8px (0.5rem): caret square edge. Used by accordion, breadcrumb, data-grid, disclosure, export-menu, menu, navbar, select, sidenav, table, toc and tree-view. |  |
 | `--atlas-size-12` | `0.75rem` |  | 12px (0.75rem): smallest icon. Used by badge, button, chart-frame, code-block, combobox, field, file-upload, icon-button, link, listbox, search-field, stat, tag and tag-input. |  |
 | `--atlas-size-16` | `1rem` |  | 16px (1rem): icon beside text. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view. |  |
-| `--atlas-size-20` | `1.25rem` |  | 20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider and toolbar. |  |
+| `--atlas-size-20` | `1.25rem` |  | 20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar. |  |
 | `--atlas-size-24` | `1.5rem` |  | 24px (1.5rem): navigation icon and minimum pointer target. Used by alert, avatar, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar. |  |
-| `--atlas-size-32` | `2rem` |  | 32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating and spinner. |  |
+| `--atlas-size-32` | `2rem` |  | 32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating, spinner and tag. |  |
 | `--atlas-size-40` | `2.5rem` |  | 40px (2.5rem): largest icon. Used by avatar, avatar-group, empty-state, notification-row and skeleton. |  |
 | `--atlas-size-44` | `2.75rem` |  | 44px (2.75rem): touch target. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar. |  |
 | `--atlas-size-neg-3` | `-0.1875rem` |  | Caret optical offset: -3px (-0.1875rem). Used by accordion, navbar, select and toc. |  |
@@ -4991,7 +4991,7 @@ Opacity:
 
 ## Component tokens (tier 3)
 
-Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 382 tokens across 116 components.
+Tier 3 component tokens are scoped override points. Every component spec has at least one token and every token is a single reference to a tier-2 semantic token, never a literal and never a primitive direct: the binding is validated by the build, which also fails if a component token is not wired into its own component's CSS or if one component repeats the same semantic value under two names (one token per value). Naming is `component.<component>.<part>.<property>[.<state>]` to `--atlas-component-<component>-<part>-<property>[-<state>]`, generated into the token layer of `_core/atlas.css` after the semantic blocks. Override one variable on a selector to restyle one component without touching the semantic tier. 441 tokens across 116 components.
 
 ### button
 
@@ -5001,6 +5001,24 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-button-primary-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Primary button fill on hover. |
 | `--atlas-component-button-primary-bg-active` | `--atlas-color-action-primary-bg-active` | `#013151` | Primary button fill on active (pressed). |
 | `--atlas-component-button-primary-text` | `--atlas-color-action-primary-text` | `#ffffff` | Primary button label and icon. |
+| `--atlas-component-button-soft-bg` | `--atlas-color-action-secondary-bg` | `#dff0ff` | Button soft appearance bg. |
+| `--atlas-component-button-soft-bg-hover` | `--atlas-color-action-secondary-bg-hover` | `#bee0fe` | Button soft appearance bg-hover. |
+| `--atlas-component-button-soft-bg-active` | `--atlas-color-action-secondary-bg-active` | `#84c7ff` | Button soft appearance bg-active. |
+| `--atlas-component-button-soft-text` | `--atlas-color-action-secondary-text` | `#00446e` | Button soft appearance text. |
+| `--atlas-component-button-soft-border` | `--atlas-color-action-secondary-border` | `#84c7ff` | Button soft appearance border. |
+| `--atlas-component-button-neutral-solid-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Button neutral solid appearance. |
+| `--atlas-component-button-neutral-solid-bg-hover` | `--atlas-color-bg-inverse-subtle` | `#2e3237` | Button neutral solid appearance. |
+| `--atlas-component-button-neutral-solid-text` | `--atlas-color-text-inverse` | `#ffffff` | Button neutral solid appearance. |
+| `--atlas-component-button-info-solid-bg` | `--atlas-color-status-info-solid-bg` | `#00535e` | Button info solid fill. |
+| `--atlas-component-button-info-solid-text` | `--atlas-color-status-info-solid-text` | `#ffffff` | Button info solid label. |
+| `--atlas-component-button-success-solid-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Button success solid fill. |
+| `--atlas-component-button-success-solid-text` | `--atlas-color-status-success-solid-text` | `#ffffff` | Button success solid label. |
+| `--atlas-component-button-warning-solid-bg` | `--atlas-color-status-warning-solid-bg` | `#c97f13` | Button warning solid fill. |
+| `--atlas-component-button-warning-solid-text` | `--atlas-color-status-warning-solid-text` | `#1b1e22` | Button warning solid label. |
+| `--atlas-component-button-danger-solid-bg` | `--atlas-color-action-danger-bg` | `#d5322f` | Button danger solid appearance. |
+| `--atlas-component-button-danger-solid-bg-hover` | `--atlas-color-action-danger-bg-hover` | `#b31319` | Button danger solid appearance. |
+| `--atlas-component-button-danger-solid-bg-active` | `--atlas-color-action-danger-bg-active` | `#8a0e11` | Button danger solid appearance. |
+| `--atlas-component-button-danger-solid-text` | `--atlas-color-action-danger-text` | `#ffffff` | Button danger solid appearance. |
 
 ### text-field
 
@@ -5011,6 +5029,7 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-text-field-control-border` | `--atlas-color-border-input` | `#72767c` | Field outline. |
 | `--atlas-component-text-field-control-border-invalid` | `--atlas-color-border-danger` | `#d5322f` | Field outline when aria-invalid="true" or :user-invalid. |
 | `--atlas-component-text-field-placeholder-text` | `--atlas-color-text-placeholder` | `#5a6065` | Placeholder ink inside an empty field. |
+| `--atlas-component-text-field-filled-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Text field filled appearance background. |
 
 ### dialog
 
@@ -5021,6 +5040,10 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-dialog-surface-elevation` | `--atlas-elevation-5` | `0 24px 48px -12px rgb(27 30 34 / 0.30)` | Dialog panel shadow. |
 | `--atlas-component-dialog-overlay-bg` | `--atlas-color-bg-scrim` | `#1b1e228c` | Backdrop behind the modal dialog. |
 | `--atlas-component-dialog-body-padding` | `--atlas-density-space-4` | `1rem * 1` | Dialog body spacing; follows density. |
+| `--atlas-component-dialog-tone-info` | `--atlas-color-status-info-solid-bg` | `#00535e` | Dialog top accent for the info tone. |
+| `--atlas-component-dialog-tone-success` | `--atlas-color-status-success-solid-bg` | `#08743a` | Dialog top accent for the success tone. |
+| `--atlas-component-dialog-tone-warning` | `--atlas-color-status-warning-solid-bg` | `#c97f13` | Dialog top accent for the warning tone. |
+| `--atlas-component-dialog-tone-danger` | `--atlas-color-status-danger-solid-bg` | `#d5322f` | Dialog top accent for the danger tone. |
 
 ### card
 
@@ -5032,6 +5055,8 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-card-hover-bg` | `--atlas-color-bg-hover` | `#f0f1f2` | Interactive card fill on hover and focus. |
 | `--atlas-component-card-inverse-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Inverse card fill. |
 | `--atlas-component-card-inverse-text` | `--atlas-color-text-inverse` | `#ffffff` | Inverse card ink. |
+| `--atlas-component-card-accent-bg` | `--atlas-color-bg-brand-muted` | `#f0f8ff` | Accent card background. |
+| `--atlas-component-card-accent-border` | `--atlas-color-border-brand` | `#05588c` | Accent card border. |
 
 ### alert
 
@@ -5052,6 +5077,9 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-alert-neutral-bg` | `--atlas-color-text-secondary` | `#43484e` | Neutral alert signal colour: icon disc and edge bar. |
 | `--atlas-component-alert-neutral-on` | `--atlas-color-bg-surface` | `#ffffff` | Glyph colour on the neutral alert icon disc. |
 | `--atlas-component-alert-neutral-text` | `--atlas-color-text-primary` | `#1b1e22` | Neutral alert title ink. |
+| `--atlas-component-alert-brand-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Brand tone icon disc. |
+| `--atlas-component-alert-brand-on` | `--atlas-color-action-primary-text` | `#ffffff` | Brand tone icon glyph. |
+| `--atlas-component-alert-brand-text` | `--atlas-color-text-brand` | `#00446e` | Brand tone title. |
 
 ### tabs
 
@@ -5063,6 +5091,10 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-tabs-tab-text-strong` | `--atlas-color-text-primary` | `#1b1e22` | Hovered and selected tab label ink. |
 | `--atlas-component-tabs-tab-text-disabled` | `--atlas-color-text-disabled` | `#5a6065` | Disabled tab label ink. |
 | `--atlas-component-tabs-tab-indicator` | `--atlas-color-action-primary-bg` | `#05588c` | Selected tab underline or inline-end indicator. |
+| `--atlas-component-tabs-pill-text` | `--atlas-color-action-primary-text` | `#ffffff` | Selected pill tab label. |
+| `--atlas-component-tabs-pill-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Selected pill tab hover fill. |
+| `--atlas-component-tabs-segmented-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Segmented appearance track. |
+| `--atlas-component-tabs-segmented-thumb-bg` | `--atlas-color-bg-surface` | `#ffffff` | Selected tab on the segmented track. |
 
 ### badge
 
@@ -5107,6 +5139,7 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-select-control-bg-disabled` | `--atlas-color-bg-disabled` | `#e6e8ea` | Select field fill when disabled. |
 | `--atlas-component-select-option-bg-hover` | `--atlas-color-bg-hover` | `#f0f1f2` | Option fill on hover. |
 | `--atlas-component-select-option-bg-selected` | `--atlas-color-bg-selected` | `#dff0ff` | Selected option fill. |
+| `--atlas-component-select-filled-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Select filled appearance background. |
 
 ### switch
 
@@ -5117,6 +5150,12 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-switch-control-checked-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Switch track fill when on. |
 | `--atlas-component-switch-control-checked-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Switch track fill on hover when on. |
 | `--atlas-component-switch-control-thumb` | `--atlas-color-action-primary-text` | `#ffffff` | Switch thumb ink in the on state. |
+| `--atlas-component-switch-neutral-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Switch checked track and thumb. |
+| `--atlas-component-switch-neutral-thumb` | `--atlas-color-text-inverse` | `#ffffff` | Switch checked track and thumb. |
+| `--atlas-component-switch-success-bg` | `--atlas-color-status-success-solid-bg` | `#08743a` | Switch checked track and thumb. |
+| `--atlas-component-switch-success-thumb` | `--atlas-color-status-success-solid-text` | `#ffffff` | Switch checked track and thumb. |
+| `--atlas-component-switch-danger-bg` | `--atlas-color-action-danger-bg` | `#d5322f` | Switch checked track and thumb. |
+| `--atlas-component-switch-danger-thumb` | `--atlas-color-action-danger-text` | `#ffffff` | Switch checked track and thumb. |
 
 ### field
 
@@ -5286,6 +5325,15 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-icon-button-root-text` | `--atlas-color-action-ghost-text` | `#00446e` | Icon button text and icon ink. |
 | `--atlas-component-icon-button-root-bg-hover` | `--atlas-color-action-ghost-bg-hover` | `#f0f8ff` | Icon button fill on hover. |
 | `--atlas-component-icon-button-root-bg-active` | `--atlas-color-action-ghost-bg-active` | `#dff0ff` | Icon button fill on active. |
+| `--atlas-component-icon-button-solid-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Icon button brand solid appearance. |
+| `--atlas-component-icon-button-solid-bg-hover` | `--atlas-color-action-primary-bg-hover` | `#00446e` | Icon button brand solid appearance. |
+| `--atlas-component-icon-button-solid-bg-active` | `--atlas-color-action-primary-bg-active` | `#013151` | Icon button brand solid appearance. |
+| `--atlas-component-icon-button-solid-text` | `--atlas-color-action-primary-text` | `#ffffff` | Icon button brand solid appearance. |
+| `--atlas-component-icon-button-soft-bg` | `--atlas-color-action-secondary-bg` | `#dff0ff` | Icon button brand soft appearance. |
+| `--atlas-component-icon-button-soft-bg-hover` | `--atlas-color-action-secondary-bg-hover` | `#bee0fe` | Icon button brand soft appearance. |
+| `--atlas-component-icon-button-soft-bg-active` | `--atlas-color-action-secondary-bg-active` | `#84c7ff` | Icon button brand soft appearance. |
+| `--atlas-component-icon-button-soft-text` | `--atlas-color-action-secondary-text` | `#00446e` | Icon button brand soft appearance. |
+| `--atlas-component-icon-button-soft-border` | `--atlas-color-action-secondary-border` | `#84c7ff` | Icon button brand soft appearance. |
 
 ### inline-edit
 
@@ -5654,6 +5702,12 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-toast-root-bg` | `--atlas-color-bg-surface-raised` | `#ffffff` | Toast fill. |
 | `--atlas-component-toast-root-text` | `--atlas-color-status-info-text` | `#00535e` | Toast text and icon ink. |
 | `--atlas-component-toast-root-text-primary` | `--atlas-color-text-primary` | `#1b1e22` | Toast text primary. |
+| `--atlas-component-toast-brand-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Toast tone appearance. |
+| `--atlas-component-toast-brand-on` | `--atlas-color-action-primary-text` | `#ffffff` | Toast tone appearance. |
+| `--atlas-component-toast-brand-text` | `--atlas-color-text-brand` | `#00446e` | Toast tone appearance. |
+| `--atlas-component-toast-neutral-bg` | `--atlas-color-text-secondary` | `#43484e` | Toast tone appearance. |
+| `--atlas-component-toast-neutral-on` | `--atlas-color-bg-surface` | `#ffffff` | Toast tone appearance. |
+| `--atlas-component-toast-neutral-soft-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Toast tone appearance. |
 
 ### toc
 
@@ -5852,6 +5906,7 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-table-root-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Table fill. |
 | `--atlas-component-table-root-text` | `--atlas-color-text-primary` | `#1b1e22` | Table text and icon ink. |
 | `--atlas-component-table-root-text-secondary` | `--atlas-color-text-secondary` | `#43484e` | Table text secondary. |
+| `--atlas-component-table-bordered-border` | `--atlas-color-border-subtle` | `#e6e8ea` | Cell divider in the bordered table variant. |
 
 ### tag
 
@@ -5860,6 +5915,10 @@ Tier 3 component tokens are scoped override points. Every component spec has at 
 | `--atlas-component-tag-root-bg` | `--atlas-color-bg-surface-sunken` | `#f0f1f2` | Tag fill. |
 | `--atlas-component-tag-root-text` | `--atlas-color-text-primary` | `#1b1e22` | Tag text and icon ink. |
 | `--atlas-component-tag-root-border` | `--atlas-color-border-strong` | `#5a6065` | Tag outline colour. |
+| `--atlas-component-tag-solid-bg` | `--atlas-color-bg-inverse` | `#1b1e22` | Tag solid appearance. |
+| `--atlas-component-tag-solid-text` | `--atlas-color-text-inverse` | `#ffffff` | Tag solid appearance. |
+| `--atlas-component-tag-brand-solid-bg` | `--atlas-color-action-primary-bg` | `#05588c` | Tag solid appearance. |
+| `--atlas-component-tag-brand-solid-text` | `--atlas-color-action-primary-text` | `#ffffff` | Tag solid appearance. |
 
 ### timeline
 
@@ -5968,7 +6027,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 ### High contrast
 
-`data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 120 high-contrast pairs across light and dark: the lowest text pair is 7.51:1 against a 7:1 AAA target, and the lowest UI pair is 7.51:1 against the 3:1 target.
+`data-contrast="high"` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS `prefers-contrast: more` setting turns it on automatically unless `data-contrast="standard"` pins standard. The build measures 182 high-contrast pairs across light and dark: the lowest text pair is 7.51:1 against a 7:1 AAA target, and the lowest UI pair is 7.51:1 against the 3:1 target.
 
 | Semantic token | High light value | High dark value | Use |
 |---|---|---|---|
@@ -5977,6 +6036,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 | Semantic `--atlas-color-bg-surface-raised` | `#ffffff` | `#000000` | High-contrast raised surface (light). |
 | Semantic `--atlas-color-bg-surface-sunken` | `#f0f1f2` | `#000000` | High-contrast sunken surface (light). |
 | Semantic `--atlas-color-bg-disabled` | `#e6e8ea` | `#2e3237` | High-contrast disabled surface (light). |
+| Semantic `--atlas-color-bg-active` | `#e6e8ea` | `#43484e` | High-contrast pressed neutral wash (light); dark keeps 7:1 with primary text. |
 | Semantic `--atlas-color-text-primary` | `#0a0b0c` | `#ffffff` | High-contrast primary text (light): 20:1 on white. |
 | Semantic `--atlas-color-text-secondary` | `#0a0b0c` | `#ffffff` | High-contrast secondary text (light). |
 | Semantic `--atlas-color-text-tertiary` | `#1b1e22` | `#ffffff` | High-contrast tertiary text (light). |
@@ -5998,7 +6058,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 | Semantic `--atlas-color-action-primary-text` | `#ffffff` | `#0a0b0c` | High-contrast primary action label (light). |
 | Semantic `--atlas-color-action-secondary-bg` | `#ffffff` | `#2e3237` | High-contrast secondary action fill (light). |
 | Semantic `--atlas-color-action-secondary-bg-hover` | `#e6e8ea` | `#43484e` | High-contrast secondary action hover fill (light). |
-| Semantic `--atlas-color-action-secondary-bg-active` | `#d7d9dc` | `#5a6065` | High-contrast secondary action pressed fill (light). |
+| Semantic `--atlas-color-action-secondary-bg-active` | `#d7d9dc` | `#43484e` | High-contrast secondary action pressed fill (light). |
 | Semantic `--atlas-color-action-secondary-text` | `#0a0b0c` | `#ffffff` | High-contrast secondary action label (light). |
 | Semantic `--atlas-color-action-secondary-border` | `#0a0b0c` | `#ffffff` | High-contrast secondary action outline (light). |
 | Semantic `--atlas-color-action-ghost-text` | `#0a0b0c` | `#ffffff` | High-contrast ghost action label (light). |
@@ -6038,7 +6098,7 @@ Atlas has three mode axes on the root element, and any of them can be overridden
 
 ---
 
-# Atlas Design 1.55.0: Accessibility
+# Atlas Design 1.56.0: Accessibility
 
 How Atlas meets WCAG 2.2 AA, with the contrast the build measures.
 
@@ -6123,6 +6183,37 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 | `--atlas-color-text-on-highlight` | `--atlas-color-bg-highlight` | 12.31:1 | 9.08:1 | 12.31:1 | 9.08:1 | 4.5:1 |
 | `--atlas-color-text-required` | `--atlas-color-bg-surface` | 6.94:1 | 7.48:1 | 13.60:1 | 12.42:1 | 4.5:1 |
 | `--atlas-color-text-required` | `--atlas-color-bg-canvas` | 6.53:1 | 8.20:1 | 13.60:1 | 12.42:1 | 4.5:1 |
+| `--atlas-color-status-info-text` | `--atlas-color-bg-surface` | 8.75:1 | 11.22:1 | 16.86:1 | 16.95:1 | 4.5:1 |
+| `--atlas-color-status-info-text` | `--atlas-color-bg-canvas` | 8.23:1 | 12.30:1 | 16.86:1 | 16.95:1 | 4.5:1 |
+| `--atlas-color-status-success-text` | `--atlas-color-bg-surface` | 8.61:1 | 11.30:1 | 16.83:1 | 17.07:1 | 4.5:1 |
+| `--atlas-color-status-success-text` | `--atlas-color-bg-canvas` | 8.09:1 | 12.38:1 | 16.83:1 | 17.07:1 | 4.5:1 |
+| `--atlas-color-status-warning-text` | `--atlas-color-bg-surface` | 9.08:1 | 13.23:1 | 14.77:1 | 18.11:1 | 4.5:1 |
+| `--atlas-color-status-warning-text` | `--atlas-color-bg-canvas` | 8.53:1 | 14.50:1 | 14.77:1 | 18.11:1 | 4.5:1 |
+| `--atlas-color-status-danger-text` | `--atlas-color-bg-surface` | 9.76:1 | 10.63:1 | 17.48:1 | 16.60:1 | 4.5:1 |
+| `--atlas-color-status-danger-text` | `--atlas-color-bg-canvas` | 9.17:1 | 11.65:1 | 17.48:1 | 16.60:1 | 4.5:1 |
+| `--atlas-color-status-info-text` | `--atlas-color-bg-surface-raised` | 8.75:1 | 8.05:1 | 16.86:1 | 16.95:1 | 4.5:1 |
+| `--atlas-color-status-success-text` | `--atlas-color-bg-surface-raised` | 8.61:1 | 8.11:1 | 16.83:1 | 17.07:1 | 4.5:1 |
+| `--atlas-color-status-warning-text` | `--atlas-color-bg-surface-raised` | 9.08:1 | 9.50:1 | 14.77:1 | 18.11:1 | 4.5:1 |
+| `--atlas-color-status-danger-text` | `--atlas-color-bg-surface-raised` | 9.76:1 | 7.63:1 | 17.48:1 | 16.60:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-brand-muted` | 15.59:1 | 16.78:1 | 18.36:1 | 16.78:1 | 4.5:1 |
+| `--atlas-color-text-secondary` | `--atlas-color-bg-brand-muted` | 8.60:1 | 11.87:1 | 18.36:1 | 16.78:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-brand-subtle` | 14.37:1 | 16.78:1 | 16.93:1 | 16.78:1 | 4.5:1 |
+| `--atlas-color-text-primary` | `--atlas-color-bg-active` | 13.62:1 | 6.37:1 | 16.04:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-bg-surface` | `--atlas-color-text-secondary` | 9.23:1 | 12.71:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-action-primary-text` | `--atlas-color-action-primary-bg-active` | 13.47:1 | 14.34:1 | 21.00:1 | 16.93:1 | 4.5:1 |
+| `--atlas-color-action-secondary-text` | `--atlas-color-action-secondary-bg-hover` | 7.45:1 | 9.54:1 | 16.04:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-action-secondary-text` | `--atlas-color-action-secondary-bg-active` | 5.65:1 | 7.04:1 | 13.93:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-action-ghost-text` | `--atlas-color-bg-canvas` | 9.62:1 | 10.88:1 | 19.70:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-action-ghost-text` | `--atlas-color-action-ghost-bg-hover` | 9.54:1 | 9.27:1 | 16.04:1 | 12.90:1 | 4.5:1 |
+| `--atlas-color-action-ghost-text` | `--atlas-color-action-ghost-bg-active` | 8.79:1 | 7.44:1 | 13.93:1 | 9.23:1 | 4.5:1 |
+| `--atlas-color-action-danger-text` | `--atlas-color-action-danger-bg-hover` | 6.94:1 | 11.65:1 | 17.48:1 | 17.48:1 | 4.5:1 |
+| `--atlas-color-action-danger-text` | `--atlas-color-action-danger-bg-active` | 9.76:1 | 15.57:1 | 21.00:1 | 21.00:1 | 4.5:1 |
+| `--atlas-color-border-strong` | `--atlas-color-bg-surface` | 6.37:1 | 7.69:1 | 16.73:1 | 21.00:1 | 3:1 |
+| `--atlas-color-border-danger` | `--atlas-color-bg-surface` | 4.85:1 | 7.48:1 | 13.60:1 | 12.42:1 | 3:1 |
+| `--atlas-color-border-input` | `--atlas-color-bg-surface-sunken` | 4.04:1 | 8.98:1 | 14.79:1 | 17.10:1 | 3:1 |
+| `--atlas-color-status-info-icon` | `--atlas-color-bg-surface` | 6.03:1 | 6.04:1 | 12.64:1 | 13.11:1 | 3:1 |
+| `--atlas-color-status-success-icon` | `--atlas-color-bg-surface` | 5.88:1 | 6.11:1 | 12.48:1 | 13.20:1 | 3:1 |
+| `--atlas-color-status-warning-icon` | `--atlas-color-bg-surface` | 5.41:1 | 9.34:1 | 9.08:1 | 15.46:1 | 3:1 |
 
 ### WCAG 2.2 success criteria by component
 
@@ -6305,7 +6396,7 @@ Standard light and dark modes check WCAG 2.2 AA (text 4.5:1, borders, icons and 
 
 ---
 
-# Atlas Design 1.55.0: Governance
+# Atlas Design 1.56.0: Governance
 
 Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.
 
@@ -6313,7 +6404,7 @@ Ownership of core, changes by RFC pull request, semver, deprecation, the changel
 
 ## Charter
 
-Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.55.0 until the owner changes it through an RFC.
+Atlas Design is a general, industry-agnostic design system. This charter records the owner's decisions of 18 December 2026 on how core is changed, versioned, deprecated, checked and released. It applies from 1.56.0 until the owner changes it through an RFC.
 
 ## Owner
 
@@ -6375,7 +6466,7 @@ This charter changes only through an RFC pull request approved by the owner. Aft
 
 ---
 
-# Atlas Design 1.55.0: Platforms
+# Atlas Design 1.56.0: Platforms
 
 The platform matrix, the generated token exports and the native contracts and primitives each surface receives.
 
@@ -6383,7 +6474,7 @@ The platform matrix, the generated token exports and the native contracts and pr
 
 ## Matrix and exports
 
-The platform matrix for Atlas Design 1.55.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
+The platform matrix for Atlas Design 1.56.0, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is `_external/platforms/MANIFEST.json`, written by the same build run.
 
 ## The matrix
 

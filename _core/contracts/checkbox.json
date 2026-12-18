@@ -2,16 +2,26 @@
   "$contract": "atlas.component/1",
   "name": "checkbox",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Native checkbox repainted with a check or dash glyph. Supports indeterminate and select-all.",
+  "description": "Native checkbox repainted with a check or dash glyph. Three sizes (sm, md, lg), indeterminate and select-all.",
   "root": {
     "selector": ".atlas-checkbox",
     "el": [
       "label"
     ]
   },
-  "props": {},
+  "props": {
+    "data-size": {
+      "attr": "data-size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  },
   "slots": {
     "root": {
       "selector": ".atlas-checkbox",
@@ -61,6 +71,12 @@
     },
     "disabled": {
       "selector": ":disabled"
+    },
+    "hover": {
+      "selector": "[.atlas-checkbox:hover .atlas-checkbox__input]"
+    },
+    "focus": {
+      "selector": "[.atlas-checkbox__input:focus-visible]"
     }
   },
   "a11y": {

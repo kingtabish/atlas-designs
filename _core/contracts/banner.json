@@ -2,9 +2,9 @@
   "$contract": "atlas.component/1",
   "name": "banner",
   "version": "1.0.0",
-  "atlas": "1.55.0",
+  "atlas": "1.56.0",
   "status": "stable",
-  "description": "Persistent page-level notice across the width of a page or section. Optional dismiss. Not the banner landmark.",
+  "description": "Persistent page-level notice across the width of a page or section. Tone via data-tone (brand, neutral, info, success, warning, danger); appearance via data-appearance: surface (default), soft or solid. Optional dismiss. Not the banner landmark.",
   "root": {
     "selector": ".atlas-banner",
     "el": [
@@ -17,10 +17,20 @@
       "type": "enum",
       "values": [
         "brand",
+        "neutral",
         "info",
         "success",
         "warning",
         "danger"
+      ]
+    },
+    "data-appearance": {
+      "attr": "data-appearance",
+      "type": "enum",
+      "values": [
+        "surface",
+        "soft",
+        "solid"
       ]
     },
     "aria-label": {

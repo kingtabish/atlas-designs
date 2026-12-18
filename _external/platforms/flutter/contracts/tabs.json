@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "tabs",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tabs",
@@ -32,6 +32,16 @@
   "data-atlas-activation": [
    "auto",
    "manual"
+  ],
+  "data-appearance": [
+   "underline",
+   "pills",
+   "segmented"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
   ]
  },
  "props": {
@@ -50,6 +60,24 @@
     "horizontal",
     "vertical"
    ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "underline",
+    "pills",
+    "segmented"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
   }
  },
  "states": {
@@ -58,6 +86,9 @@
   },
   "disabled": {
    "selector": "[aria-disabled=true]"
+  },
+  "hover": {
+   "selector": ".atlas-tabs__tab:hover"
   }
  },
  "slots": {
@@ -168,6 +199,26 @@
    "ref": "--atlas-component-tabs-tab-indicator",
    "semantic": "color.action.primary.bg",
    "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-tabs-pill-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-tabs-pill-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-tabs-segmented-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-tabs-segmented-thumb-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
   }
  ]
 }

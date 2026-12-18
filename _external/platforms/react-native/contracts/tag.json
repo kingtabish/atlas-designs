@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "tag",
- "atlas": "1.55.0",
+ "atlas": "1.56.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-tag",
@@ -30,6 +30,17 @@
    "success",
    "warning",
    "danger"
+  ],
+  "data-appearance": [
+   "soft",
+   "solid",
+   "outline",
+   "ghost"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
   ]
  },
  "props": {
@@ -43,6 +54,25 @@
     "success",
     "warning",
     "danger"
+   ]
+  },
+  "data-appearance": {
+   "attr": "data-appearance",
+   "type": "enum",
+   "values": [
+    "soft",
+    "solid",
+    "outline",
+    "ghost"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
    ]
   },
   "aria-pressed": {
@@ -131,6 +161,26 @@
    "ref": "--atlas-component-tag-root-border",
    "semantic": "color.border.strong",
    "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-tag-solid-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-tag-solid-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-tag-brand-solid-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-tag-brand-solid-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
   }
  ]
 }
