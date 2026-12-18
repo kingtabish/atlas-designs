@@ -2,7 +2,7 @@
 
 > A general, industry-agnostic design system: one stylesheet, one script and one data file. 156 primitive, 199 semantic and 441 component tokens, 118 specifications (116 components, 2 foundations), rules, examples and a page builder.
 
-Version 1.57.0, released 18 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
+Version 1.58.0, released 18 Dec 2026. Live at https://atlas-designs-iota.vercel.app/.
 
 Start with the pack (`_core/atlas.md`) to build a screen, or read `llms-full.txt` for every document in one file. Pages use Atlas classes only; the rules are in the pack and in the Overview document.
 

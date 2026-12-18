@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Atlas Design 1.57.0: the complete stylesheet. Edit it directly, except section 3.
+   Atlas Design 1.58.0: the complete stylesheet. Edit it directly, except section 3.
    Load it once; it needs the fonts in assets/fonts/ next to it.
    Themes: data-theme light | dark | auto.  Density: data-density compact | comfortable | spacious.
    Motion follows the operating system's reduced-motion setting.
@@ -8544,7 +8544,7 @@
 
   /* Empty/loading row */
   .atlas-table__empty { text-align: center; color: var(--atlas-color-text-secondary); padding-block: var(--atlas-density-space-8); }
-  .atlas-table[aria-busy="true"] tbody { opacity: 0.6; }
+  .atlas-table[aria-busy="true"] tbody { opacity: 0.8; }
 
   /* Optional stacked layout for narrow containers. Requires explicit ARIA roles on table parts
      (role=table/rowgroup/row/columnheader/cell/rowheader) because display changes drop native semantics in some engines. */

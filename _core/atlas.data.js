@@ -31629,6 +31629,11 @@ window.ATLAS_DATA = {
    "version": "1.57.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.57.0: visible CSS3 motion gallery and animated component examples. New guide page Motion gallery (#motion-gallery, in the top menu): live demos of entrance fade, rise and scale, a staggered list, scroll-driven reveal, count-up stats, a progress ring, skeleton shimmer, press ripple, hover lift and tilt, popover and dialog @starting-style entrances, a same-document view transition and an animated card trio, each opt-in, built only from the motion duration and easing tokens and switched off under reduced motion. New utilities in the motion layer: atlas-ripple (press ripple), atlas-tilt (hover tilt) and atlas-animate-count with data-count-to (source _core/src/085h-motion.js counts from zero to the value in view on the --atlas-motion-duration-500 token and leaves the final text for reduced motion and no JavaScript). Three animated component examples added: stat (count-up), progress-circle (animated values) and skeleton (loading card). Motion foundation page, foundation class table, pack rule 9, docs, llms files, sitemap and the a11y route list (now including guide and foundation pages) updated; 086-entry.js bumps to 1.57.0."
+  },
+  {
+   "version": "1.58.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.58.0: full application redesign. One refreshed Kigumi-based surface across every route: a light top rail with an Atlas seal mark and a slash hint on the Menu button, a mega-menu deck with ruled group labels and component groups as cards, a ruled editorial masthead on every page with a vertical eyebrow rail on desktop and a ledger meta strip, numbered section heads with a tick and a hairline, staged example windows with a numbered stage bar on a paper-dot canvas and an attached code footer, a split Overview hero with a live specimen window and token strip beside the copy, a ledger stats strip, indexed why cards and large step numerals, canvas chrome in the same surface and radius language, and dark, high contrast and reduced-motion parity throughout. All routes, content and tests unchanged; visual baselines refreshed."
   }
  ],
  "colorPalettes": {
