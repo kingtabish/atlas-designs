@@ -1,41 +1,6 @@
 {
  "motion": {
   "duration": {
-   "0": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "0ms: no transition or animation, for an instant state change; the reduced-motion override for view transitions uses it."
-   },
-   "100": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "100ms: quick hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
-   },
-   "200": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "200ms: normal open, close and progress transitions. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour."
-   },
-   "300": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "300ms: entrance animations and dialog and drawer transitions; reduced motion drops it to 0.01ms. Used by dialog and drawer."
-   },
-   "400": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "400ms: gentle slow transition for larger surfaces."
-   },
-   "500": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "500ms: scroll-driven reveal and expressive transitions; reduced motion drops it to 0.01ms."
-   },
-   "1200": {
-    "$type": "duration",
-    "$value": "{duration/reduced}",
-    "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton."
-   },
    "instant": {
     "$type": "duration",
     "$value": "{duration/reduced}",
@@ -44,22 +9,22 @@
    "fast": {
     "$type": "duration",
     "$value": "{duration/reduced}",
-    "$description": "Fast (100ms) hover, focus and colour transitions on controls."
+    "$description": "Fast (100ms) hover, focus and colour transitions on controls. Used by accordion, base elements, button, calendar, card, checkbox, choice-card, combobox, copy-button, dialog, disclosure, fab, field, filter-pills, hover-card, icon-button, inline-edit, lightbox, link, menu, navbar, navigation-rail, popover, radio-group, segmented-control, select, sidenav, split-button, switch, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toggletip, tooltip, tour and tree-view."
    },
    "base": {
     "$type": "duration",
     "$value": "{duration/reduced}",
-    "$description": "Base (200ms) open, close and progress transitions."
+    "$description": "Base (200ms) transitions: opening dialogs and drawers, rise and scale entrances, and state changes that need a visible beat. Retires the old 300ms step. Used by accordion, alert-dialog, bottom-sheet, card, command-palette, dialog, drawer, field, lightbox, meter, output, progress, progress-circle, toast and tour."
    },
    "slow": {
     "$type": "duration",
     "$value": "{duration/reduced}",
-    "$description": "Slow (400ms) gentle transition for larger surfaces."
+    "$description": "Slow (400ms) transitions: scroll-driven reveals, ripples and large surfaces. Retires the old 500ms step."
    },
    "ambient": {
     "$type": "duration",
     "$value": "{duration/reduced}",
-    "$description": "Ambient (1200ms) looping or ambient motion."
+    "$description": "Ambient (1200ms) looping or ambient motion. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton."
    }
   }
  },
@@ -88,14 +53,6 @@
    },
    "$description": "Duration step 200ms (200)."
   },
-  "300": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.3,
-    "unit": "s"
-   },
-   "$description": "Duration step 300ms (300)."
-  },
   "400": {
    "$type": "duration",
    "$value": {
@@ -103,14 +60,6 @@
     "unit": "s"
    },
    "$description": "Duration step 400ms (400)."
-  },
-  "500": {
-   "$type": "duration",
-   "$value": {
-    "value": 0.5,
-    "unit": "s"
-   },
-   "$description": "Duration step 500ms (500)."
   },
   "1200": {
    "$type": "duration",

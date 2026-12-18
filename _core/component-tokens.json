@@ -338,7 +338,7 @@
     "body": {
       "padding": {
         "$type": "dimension",
-        "$value": "{density.space.4}",
+        "$value": "{density.space.px16}",
         "$description": "Dialog body spacing; follows density.",
         "$extensions": {
           "atlas": {
@@ -1296,7 +1296,7 @@
     "root": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.2}",
+        "$value": "{density.space.px8}",
         "$description": "Load more spacing between items; follows density.",
         "$extensions": {
           "atlas": {
@@ -1334,7 +1334,7 @@
     "root": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.1}",
+        "$value": "{density.space.px4}",
         "$description": "Datetime spacing between items; follows density.",
         "$extensions": {
           "atlas": {
@@ -2466,7 +2466,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{density.space.2}",
+        "$value": "{density.space.px8}",
         "$description": "Split button toggle inner spacing; follows density.",
         "$extensions": {
           "atlas": {
@@ -3478,7 +3478,7 @@
     "root": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.2}",
+        "$value": "{density.space.px8}",
         "$description": "Skeleton spacing between items; follows density.",
         "$extensions": {
           "atlas": {
@@ -3546,7 +3546,7 @@
       },
       "duration": {
         "$type": "duration",
-        "$value": "{motion.duration.1200}",
+        "$value": "{motion.duration.ambient}",
         "$description": "Spinner motion duration.",
         "$extensions": {
           "atlas": {
@@ -3904,7 +3904,7 @@
     "root": {
       "margin": {
         "$type": "dimension",
-        "$value": "{density.space.1}",
+        "$value": "{density.space.px4}",
         "$description": "Avatar group outer spacing; follows density.",
         "$extensions": {
           "atlas": {
@@ -4732,7 +4732,7 @@
     "trigger": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.1-5}",
+        "$value": "{density.space.px6}",
         "$description": "Export menu trigger spacing between items; follows density.",
         "$extensions": {
           "atlas": {
@@ -4744,7 +4744,7 @@
     "item": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.2-5}",
+        "$value": "{density.space.px10}",
         "$description": "Export menu item spacing between items; follows density.",
         "$extensions": {
           "atlas": {
@@ -4994,7 +4994,7 @@
     "root": {
       "gap": {
         "$type": "dimension",
-        "$value": "{density.space.1}",
+        "$value": "{density.space.px4}",
         "$description": "Output spacing between items; follows density.",
         "$extensions": {
           "atlas": {

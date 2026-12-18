@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "skeleton",
- "atlas": "1.63.0",
+ "atlas": "1.64.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-skeleton",
@@ -118,11 +118,11 @@
   },
   {
    "ref": "--atlas-component-skeleton-root-gap",
-   "semantic": "density.space.2",
+   "semantic": "density.space.px8",
    "token": {
-    "comfortable": "densitySpace2Comfortable",
-    "compact": "densitySpace2Compact",
-    "spacious": "densitySpace2Spacious"
+    "comfortable": "densitySpacePx8Comfortable",
+    "compact": "densitySpacePx8Compact",
+    "spacious": "densitySpacePx8Spacious"
    }
   }
  ]

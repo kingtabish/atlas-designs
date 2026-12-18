@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "spinner",
- "atlas": "1.63.0",
+ "atlas": "1.64.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-spinner",
@@ -97,8 +97,8 @@
   },
   {
    "ref": "--atlas-component-spinner-root-duration",
-   "semantic": "motion.duration.1200",
-   "token": "motionDuration1200"
+   "semantic": "motion.duration.ambient",
+   "token": "motionDurationAmbient"
   }
  ]
 }

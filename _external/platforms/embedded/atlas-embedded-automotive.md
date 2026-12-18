@@ -1,4 +1,4 @@
-# Embedded and automotive: Atlas Design 1.63.0 palette and guidance
+# Embedded and automotive: Atlas Design 1.64.0 palette and guidance
 
 The machine-readable palette is `_external/platforms/embedded/atlas-embedded-palette.json` (`atlas.embedded/1`). It is generated from the same semantic tokens as every other export, plus the high-contrast overrides, so a vehicle or embedded screen shows the same meaning as the web, email and voice surfaces. This page says how to use it.
 
@@ -6,36 +6,36 @@ The machine-readable palette is `_external/platforms/embedded/atlas-embedded-pal
 
 | Role | Token | Day | Night | High day | High night |
 |---|---|---|---|---|---|
-| Background behind every screen | `color.bg.canvas` | `#f7f8f8` | `#0a0b0c` | `#ffffff` | `#000000` |
-| Cards, panels and sheets | `color.bg.surface` | `#ffffff` | `#151719` | `#ffffff` | `#000000` |
-| Raised panels and dialogs | `color.bg.surface-raised` | `#ffffff` | `#2e3237` | `#ffffff` | `#000000` |
-| Inverse bands and tooltips | `color.bg.inverse` | `#1b1e22` | `#f0f1f2` | `#1b1e22` | `#f0f1f2` |
+| Background behind every screen | `color.bg.canvas` | `#f6f7f8` | `#0a0b0c` | `#ffffff` | `#000000` |
+| Cards, panels and sheets | `color.bg.surface` | `#ffffff` | `#1a1d20` | `#ffffff` | `#000000` |
+| Raised panels and dialogs | `color.bg.surface-raised` | `#ffffff` | `#2d3135` | `#ffffff` | `#000000` |
+| Inverse bands and tooltips | `color.bg.inverse` | `#1a1d20` | `#ebedef` | `#000000` | `#ffffff` |
 | Selected row and option | `color.bg.selected` | `#dff0ff` | `#013151` | `#dff0ff` | `#013151` |
-| Disabled fields and controls | `color.bg.disabled` | `#f7f8f8` | `#43484e` | `#e6e8ea` | `#2e3237` |
+| Disabled fields and controls | `color.bg.disabled` | `#ebedef` | `#41464a` | `#ebedef` | `#2d3135` |
 | Scrim over content behind a dialog | `color.bg.scrim` | `#1b1e228c` | `#000000b3` | `#1b1e228c` | `#000000b3` |
-| Primary readouts and body text | `color.text.primary` | `#1b1e22` | `#ffffff` | `#0a0b0c` | `#ffffff` |
-| Secondary labels and units | `color.text.secondary` | `#43484e` | `#d7d9dc` | `#0a0b0c` | `#ffffff` |
-| Text on inverse and solid fills | `color.text.inverse` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
+| Primary readouts and body text | `color.text.primary` | `#1a1d20` | `#ffffff` | `#0a0b0c` | `#ffffff` |
+| Secondary labels and units | `color.text.secondary` | `#2d3135` | `#ebedef` | `#0a0b0c` | `#ffffff` |
+| Text on inverse and solid fills | `color.text.inverse` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#000000` |
 | Links and inline actions | `color.text.link` | `#00446e` | `#84c7ff` | `#013151` | `#bee0fe` |
-| Disabled text | `color.text.disabled` | `#5a6065` | `#a6aaae` | `#43484e` | `#d7d9dc` |
-| Hairline dividers | `color.border.subtle` | `#e6e8ea` | `#43484e` | `#5a6065` | `#72767c` |
-| Field and card borders | `color.border.default` | `#d7d9dc` | `#5a6065` | `#43484e` | `#888d92` |
-| Emphasised borders | `color.border.strong` | `#72767c` | `#a6aaae` | `#1b1e22` | `#ffffff` |
+| Disabled text | `color.text.disabled` | `#41464a` | `#92979d` | `#41464a` | `#dbdee1` |
+| Hairline dividers | `color.border.subtle` | `#ebedef` | `#41464a` | `#565b61` | `#70757b` |
+| Field and card borders | `color.border.default` | `#dbdee1` | `#565b61` | `#41464a` | `#92979d` |
+| Emphasised borders | `color.border.strong` | `#70757b` | `#c1c4c8` | `#1a1d20` | `#ffffff` |
 | Focus ring and keyboard focus | `color.border.focus` | `#05588c` | `#84c7ff` | `#0a0b0c` | `#ffffff` |
 | Primary action fill | `color.action.primary.bg` | `#05588c` | `#84c7ff` | `#013151` | `#84c7ff` |
 | Text on the primary action | `color.action.primary.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
-| Secondary action fill | `color.action.secondary.bg` | `#dff0ff` | `#013151` | `#ffffff` | `#2e3237` |
+| Secondary action fill | `color.action.secondary.bg` | `#dff0ff` | `#013151` | `#ffffff` | `#2d3135` |
 | Text on the secondary action | `color.action.secondary.text` | `#00446e` | `#f0f8ff` | `#0a0b0c` | `#ffffff` |
 | Border of the secondary action | `color.action.secondary.border` | `#066fb0` | `#4da7ee` | `#0a0b0c` | `#ffffff` |
 | Destructive action fill | `color.action.danger.bg` | `#d5322f` | `#f8877b` | `#5f0c0c` | `#feb5ac` |
 | Text on the destructive action | `color.action.danger.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Success solid fill | `color.status.success.solid-bg` | `#08743a` | `#46a968` | `#01230e` | `#aad8b5` |
 | Text on success solid fill | `color.status.success.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
-| Warning solid fill | `color.status.warning.solid-bg` | `#c97f13` | `#faaa4a` | `#3c2201` | `#ffd6ab` |
-| Text on warning solid fill | `color.status.warning.solid-text` | `#1b1e22` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
+| Warning solid fill | `color.status.warning.solid-bg` | `#934c00` | `#cb7e04` | `#2f1600` | `#ecc49a` |
+| Text on warning solid fill | `color.status.warning.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Danger solid fill | `color.status.danger.solid-bg` | `#d5322f` | `#ec5c52` | `#380706` | `#feb5ac` |
 | Text on danger solid fill | `color.status.danger.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
-| Info solid fill | `color.status.info.solid-bg` | `#005455` | `#54a2a2` | `#191d1d` | `#a1d6d6` |
+| Info solid fill | `color.status.info.solid-bg` | `#005759` | `#26a7a8` | `#002223` | `#9cd7d7` |
 | Text on info solid fill | `color.status.info.solid-text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 
 ## Measured contrast
@@ -44,17 +44,17 @@ The build measures every pair below in all four palettes and fails if one misses
 
 | Pair | Target | Day | Night | High day | High night |
 |---|---|---|---|---|---|
-| primary text on canvas | 4.5:1 | 15.72:1 | 19.7:1 | 19.7:1 | 21:1 |
-| primary text on surface | 4.5:1 | 16.73:1 | 17.97:1 | 19.7:1 | 21:1 |
-| secondary text on surface | 4.5:1 | 9.23:1 | 12.71:1 | 19.7:1 | 21:1 |
-| inverse text on inverse | 4.5:1 | 16.73:1 | 17.42:1 | 16.73:1 | 17.42:1 |
+| primary text on canvas | 4.5:1 | 15.78:1 | 19.7:1 | 19.7:1 | 21:1 |
+| primary text on surface | 4.5:1 | 16.93:1 | 16.93:1 | 19.7:1 | 21:1 |
+| secondary text on surface | 4.5:1 | 13.11:1 | 14.42:1 | 19.7:1 | 21:1 |
+| inverse text on inverse | 4.5:1 | 16.93:1 | 16.78:1 | 21:1 | 21:1 |
 | primary action text on its fill | 4.5:1 | 7.55:1 | 10.88:1 | 13.47:1 | 10.88:1 |
 | destructive action text on its fill | 4.5:1 | 4.85:1 | 8.2:1 | 13.6:1 | 11.65:1 |
 | success solid text on its fill | 4.5:1 | 5.88:1 | 6.69:1 | 16.83:1 | 12.38:1 |
-| warning solid text on its fill | 4.5:1 | 5.2:1 | 10.24:1 | 14.77:1 | 14.5:1 |
+| warning solid text on its fill | 4.5:1 | 6.41:1 | 6.12:1 | 17:1 | 12.13:1 |
 | danger solid text on its fill | 4.5:1 | 4.85:1 | 5.83:1 | 17.48:1 | 11.65:1 |
-| info solid text on its fill | 4.5:1 | 8.75:1 | 6.63:1 | 17.01:1 | 12.29:1 |
-| focus ring on canvas | 3:1 | 7.1:1 | 10.88:1 | 19.7:1 | 21:1 |
+| info solid text on its fill | 4.5:1 | 8.37:1 | 6.73:1 | 16.76:1 | 12.3:1 |
+| focus ring on canvas | 3:1 | 7.04:1 | 10.88:1 | 19.7:1 | 21:1 |
 
 ## Guidance
 

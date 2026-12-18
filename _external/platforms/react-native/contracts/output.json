@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "output",
- "atlas": "1.63.0",
+ "atlas": "1.64.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-output",
@@ -113,11 +113,11 @@
   },
   {
    "ref": "--atlas-component-output-root-gap",
-   "semantic": "density.space.1",
+   "semantic": "density.space.px4",
    "token": {
-    "comfortable": "densitySpace1Comfortable",
-    "compact": "densitySpace1Compact",
-    "spacious": "densitySpace1Spacious"
+    "comfortable": "densitySpacePx4Comfortable",
+    "compact": "densitySpacePx4Compact",
+    "spacious": "densitySpacePx4Spacious"
    }
   }
  ]

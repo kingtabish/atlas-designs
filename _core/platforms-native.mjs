@@ -302,9 +302,9 @@ public struct AtlasButton: View {
     }
     private var height: CGFloat {
         switch size {
-        case .sm: return AtlasDensity.densityControlHeightSmComfortable
-        case .md: return AtlasDensity.densityControlHeightMdComfortable
-        case .lg: return AtlasDensity.densityControlHeightLgComfortable
+        case .sm: return AtlasSize.sizeControlSm
+        case .md: return AtlasSize.sizeControlMd
+        case .lg: return AtlasSize.sizeControlLg
         }
     }
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: AtlasRadius.radiusMd) }
@@ -353,7 +353,7 @@ public struct AtlasTextField: View {
                 .font(.custom(AtlasFontFamily.fontFamilySans, size: AtlasFontSize.fontSize16))
                 .foregroundStyle(Color(uiColor: .atlasColorTextPrimary))
                 .padding(.horizontal, AtlasSpace.space3)
-                .frame(minHeight: AtlasDensity.densityControlHeightMdComfortable)
+                .frame(minHeight: AtlasSize.sizeControlMd)
                 .background(Color(uiColor: .atlasColorBgSurface), in: RoundedRectangle(cornerRadius: AtlasRadius.radiusMd))
                 .overlay(RoundedRectangle(cornerRadius: AtlasRadius.radiusMd).stroke(error == nil ? Color(uiColor: .atlasColorBorderInput) : Color(uiColor: .atlasColorBorderDanger), lineWidth: AtlasBorderWidth.borderWidthThin))
                 .disabled(disabled)
@@ -522,9 +522,9 @@ fun AtlasButton(
         AtlasButtonVariant.Danger -> if (dark) AtlasColors.Dark.colorActionDangerText else AtlasColors.Light.colorActionDangerText
     }
     val height = when (size) {
-        AtlasButtonSize.Sm -> AtlasDensity.densityControlHeightSmComfortable
-        AtlasButtonSize.Md -> AtlasDensity.densityControlHeightMdComfortable
-        AtlasButtonSize.Lg -> AtlasDensity.densityControlHeightLgComfortable
+        AtlasButtonSize.Sm -> AtlasSize.sizeControlSm
+        AtlasButtonSize.Md -> AtlasSize.sizeControlMd
+        AtlasButtonSize.Lg -> AtlasSize.sizeControlLg
     }
     Button(
         onClick = onClick,
@@ -593,7 +593,7 @@ fun AtlasTextField(
             textStyle = TextStyle(fontSize = AtlasFontSize.fontSize16, color = ink),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(AtlasDensity.densityControlHeightMdComfortable)
+                .height(AtlasSize.sizeControlMd)
                 .border(AtlasBorderWidth.borderWidthThin, border, RoundedCornerShape(AtlasRadius.radiusMd))
                 .background(surface, RoundedCornerShape(AtlasRadius.radiusMd))
                 .padding(horizontal = AtlasSpace.space3)
@@ -812,9 +812,9 @@ class AtlasButton extends StatelessWidget {
       AtlasButtonVariant.danger => dark ? AtlasColorsDark.colorActionDangerText : AtlasColorsLight.colorActionDangerText,
     };
     final height = switch (size) {
-      AtlasButtonSize.sm => AtlasDensity.densityControlHeightSmComfortable,
-      AtlasButtonSize.md => AtlasDensity.densityControlHeightMdComfortable,
-      AtlasButtonSize.lg => AtlasDensity.densityControlHeightLgComfortable,
+      AtlasButtonSize.sm => AtlasSize.sizeControlSm,
+      AtlasButtonSize.md => AtlasSize.sizeControlMd,
+      AtlasButtonSize.lg => AtlasSize.sizeControlLg,
     };
     final radius = BorderRadius.circular(AtlasRadius.radiusMd);
     return Semantics(
@@ -1032,7 +1032,7 @@ class AtlasSwitch extends StatelessWidget {
 
 const rnButton = `import React from 'react';
 import { Pressable, StyleSheet, Text, useColorScheme } from 'react-native';
-import { atlasBorderWidth, atlasColors, atlasDensity, atlasFontFamily, atlasFontSize, atlasRadius, atlasSpace } from '../atlas-tokens';
+import { atlasBorderWidth, atlasColors, atlasDensity, atlasFontFamily, atlasFontSize, atlasRadius, atlasSize, atlasSpace } from '../atlas-tokens';
 
 export type AtlasButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type AtlasButtonSize = 'sm' | 'md' | 'lg';
@@ -1046,7 +1046,7 @@ export function AtlasButton({ title, onPress, variant = 'primary', size = 'md', 
     : variant === 'secondary' ? { bg: c.colorActionSecondaryBg, ink: c.colorActionSecondaryText, edge: c.colorActionSecondaryBorder }
     : variant === 'ghost' ? { bg: 'transparent', ink: c.colorActionGhostText, edge: 'transparent' }
     : { bg: c.colorActionDangerBg, ink: c.colorActionDangerText, edge: c.colorActionDangerBg };
-  const height = size === 'sm' ? atlasDensity.densityControlHeightSmComfortable : size === 'lg' ? atlasDensity.densityControlHeightLgComfortable : atlasDensity.densityControlHeightMdComfortable;
+  const height = size === 'sm' ? atlasSize.sizeControlSm : size === 'lg' ? atlasSize.sizeControlLg : atlasSize.sizeControlMd;
   return (
     <Pressable
       accessibilityRole="button"
@@ -1069,7 +1069,7 @@ const styles = StyleSheet.create({
 
 const rnTextField = `import React from 'react';
 import { StyleSheet, Text, TextInput, View, useColorScheme } from 'react-native';
-import { atlasBorderWidth, atlasColors, atlasDensity, atlasFontFamily, atlasFontSize, atlasRadius, atlasSpace } from '../atlas-tokens';
+import { atlasBorderWidth, atlasColors, atlasDensity, atlasFontFamily, atlasFontSize, atlasRadius, atlasSize, atlasSpace } from '../atlas-tokens';
 
 type Props = { label: string; value: string; onChangeText: (value: string) => void; placeholder?: string; error?: string | null; editable?: boolean };
 
@@ -1087,7 +1087,7 @@ export function AtlasTextField({ label, value, onChangeText, placeholder = '', e
         placeholder={placeholder}
         placeholderTextColor={c.colorTextTertiary}
         editable={editable}
-        style={[styles.input, { color: c.colorTextPrimary, backgroundColor: c.colorBgSurface, borderColor: edge, borderRadius: atlasRadius.radiusMd, minHeight: atlasDensity.densityControlHeightMdComfortable }]}
+        style={[styles.input, { color: c.colorTextPrimary, backgroundColor: c.colorBgSurface, borderColor: edge, borderRadius: atlasRadius.radiusMd, minHeight: atlasSize.sizeControlMd }]}
       />
       {error ? <Text style={[styles.error, { color: c.colorStatusDangerText }]}>{error}</Text> : null}
     </View>
@@ -1291,7 +1291,7 @@ function desktopGuidance(version) {
     '## Desktop rules',
     '',
     '- **Tokens only.** Colours, spacing, radius, type, density and motion come from the token export or the resolved JSON; no literal values and no second design language.',
-    '- **Density.** Map the desktop density setting to the comfortable, compact or spacious token values; keep control heights from the density control-height tokens so rows and toolbars align.',
+    '- **Density.** Map the desktop density setting to the comfortable, compact or spacious token values; keep control heights from the size.control tokens so rows and toolbars align.',
     '- **Focus and keyboard.** Every interactive control shows the focus ring from `colorBorderFocus`. Keep the keyboard map from each contract (`a11y.keyboard`): Enter and Space activate buttons, Escape closes dialogs and menus, Tab and Shift+Tab move through the trap in dialogs, arrow keys move inside menus, tabs and grids.',
     '- **Pointer targets.** Keep the 24 px floor and prefer the 32 to 44 px control heights from the density tokens; menus and toolbars stay usable at compact density.',
     '- **Theme and contrast.** Ship light and dark from the token values; when the OS asks for high contrast, use the high-contrast values in `atlas-tokens.resolved.json` and keep focus and borders visible.',

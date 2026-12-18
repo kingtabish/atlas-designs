@@ -281,7 +281,7 @@ for (const engine of engines) {
     };
     const chip = document.querySelector('#cv-suggestions [data-cv-suggest]');
     const chipDur = chip ? getComputedStyle(chip).transitionDuration.split(',')[0].trim() : '';
-    const motion = probe('transitionDuration', '--atlas-motion-duration-100');
+    const motion = probe('transitionDuration', '--atlas-motion-duration-fast');
     const grid = document.getElementById('cv-grid');
     return {
       appBg: eq('#cv-app', 'backgroundColor', '--atlas-color-bg-surface'),

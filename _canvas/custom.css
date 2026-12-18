@@ -3,7 +3,7 @@
    Write rules inside the overrides layer with semantic tokens and logical properties:
 
    @layer atlas.overrides {
-     .invoice-panel { padding: var(--atlas-density-space-4); margin-inline-start: var(--atlas-density-space-2); }
+     .invoice-panel { padding: var(--atlas-density-space-px16); margin-inline-start: var(--atlas-density-space-px8); }
    }
 */
 

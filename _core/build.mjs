@@ -209,7 +209,10 @@ function collect(node, trail, layer, file) {
       if (exp.type === 'clamp' && !/^clamp\([^;{}]+\)$/.test(String(exp.formula))) fail(`${where}: a clamp expression formula must be clamp(...).`);
       if (exp.type === 'em' && !/^-?[\d.]+em$/.test(String(exp.formula))) fail(`${where}: an em expression formula must be a single em value.`);
     }
-    const t = { id, layer, file, type, value: exp ? exp.formula : fallback, fallback, typed: rawVal, modes, typedModes, description: v['~$description'] || '', cssVar: ext['~cssVar'], status, expression: exp, deprecated: v['~$deprecated'] === true };
+    const removalVersion = ext['~removalVersion'] || '';
+    if (status === 'deprecated') { if (!/^[2-9]\d*\.\d+\.\d+$/.test(removalVersion)) fail(`${where}: deprecated tokens need $extensions.atlas.removalVersion set to the removal release (a major version, 2.0.0 or later).`); }
+    else if (removalVersion) fail(`${where}: removalVersion is only allowed on deprecated tokens.`);
+    const t = { id, layer, file, type, value: exp ? exp.formula : fallback, fallback, typed: rawVal, modes, typedModes, description: v['~$description'] || '', cssVar: ext['~cssVar'], status, removalVersion, expression: exp, deprecated: v['~$deprecated'] === true };
     if (status === 'deprecated' && v['~$deprecated'] !== true) fail(`${where}: deprecated status requires "$deprecated": true.`);
     if (status !== 'deprecated' && v['~$deprecated'] !== undefined) fail(`${where}: "$deprecated" is set but $extensions.atlas.status is not "deprecated".`);
     const expectVar = layer === 'primitive' ? `--atlas-p-${p.join('-')}` : `--atlas-${p.join('-')}`;
@@ -356,7 +359,7 @@ const requireRole = (id, types, desc) => {
   if (tk.layer !== 'semantic') fail(`semantic roles: ${id} must be a tier-2 semantic token.`);
   if (tk.type !== types) fail(`semantic roles: ${id} must have $type ${types} (got ${tk.type}).`);
 };
-for (const id of ['radius.control','radius.surface','radius.overlay','radius.pill','border.hairline','border.default','border.emphasis','border.focus','size.control-sm','size.control-md','size.control-lg','size.icon-sm','size.icon-md','size.icon-lg','size.avatar-sm','size.avatar-md','size.avatar-lg','size.avatar-xl','size.tap-target','space.inline-tight','space.inline-default','space.inline-loose','space.stack-tight','space.stack-default','space.stack-loose','space.section','space.page-gutter','container.sm','container.md','container.lg','container.xl','container.2xl','container.prose']) requireRole(id, 'dimension', 'semantic shape, size or layout role');
+for (const id of ['radius.control','radius.surface','radius.overlay','radius.pill','border.default','border.emphasis','size.control-sm','size.control-md','size.control-lg','size.icon-sm','size.icon-md','size.icon-lg','size.avatar-sm','size.avatar-md','size.avatar-lg','size.avatar-xl','size.tap-target','space.inline-tight','space.inline-default','space.inline-loose','space.stack-tight','space.stack-default','space.page-gutter','container.sm','container.md','container.lg','container.xl','container.2xl','container.prose']) requireRole(id, 'dimension', 'semantic shape, size or layout role');
 const TY_PROPS = { family: 'fontFamily', size: 'dimension', weight: 'fontWeight', leading: 'dimension', tracking: 'dimension' };
 const tyGroups = new Map();
 for (const tk of tokens.filter((x) => x.id.startsWith('typography.'))) {
@@ -369,7 +372,7 @@ for (const tk of tokens.filter((x) => x.id.startsWith('typography.'))) {
   tyGroups.get(role)[prop] = tk;
   if (tk.type !== TY_PROPS[prop]) fail(`semantic typography: ${tk.id} must be $type ${TY_PROPS[prop]} (got ${tk.type}).`);
 }
-const REQUIRED_TY_ROLES = ['display.large','display.medium','display.xlarge','display.xxlarge','heading.h1','heading.h2','heading.h3','heading.h4','heading.h5','heading.h6','body.xlarge','body.large','body.base','body.small','label.large','label.medium','label.small','caption','overline','code','code.large','stat','quote','legal'];
+const REQUIRED_TY_ROLES = ['display.large','display.medium','display.xlarge','display.xxlarge','heading.h1','heading.h2','heading.h3','heading.h4','heading.h5','heading.h6','body.xlarge','body.large','body.base','body.small','label.large','label.medium','overline','code.base','code.large','stat','quote'];
 for (const role of REQUIRED_TY_ROLES) if (!tyGroups.has(role)) fail(`semantic typography: required role ${role} is missing from _core/semantics.json.`);
 for (const [role, parts] of tyGroups) {
   for (const prop of Object.keys(TY_PROPS)) if (!parts[prop]) fail(`semantic typography: role ${role} is missing ${prop}.`);
@@ -382,6 +385,28 @@ for (const [role, parts] of tyGroups) {
   }
 }
 warnings.push(`tokens classified: ${exprTokens} Atlas expressions marked in $extensions.atlas.expression with typed DTCG 2025.10 fallbacks, ${tokens.length - exprTokens} plain DTCG aliases or typed literals; ${tyGroups.size} semantic typography roles complete`);
+// One naming rule: numeric token names are pixel values. The space scale uses space.pxN names; the same number in two
+// dimension families must mean the same number of pixels (space.px16 = font.size.16 = 16px), never two different sizes.
+{
+  const seen = new Map();
+  let numeric = 0;
+  for (const t of tokens) {
+    if (t.layer !== 'primitive' || t.type !== 'dimension' || t.status === 'deprecated') continue;
+    const leaf = t.id.split('.').pop();
+    const m = leaf.match(/^px(\d+)$/) || leaf.match(/^(\d+(?:\.\d+)?)$/);
+    if (!m) continue;
+    const num = Number(m[1]);
+    const dm = parseDim(resolve(t, null));
+    if (!dm) continue;
+    numeric += 1;
+    const px = dm[1] === 'rem' ? dm[0] * 16 : dm[0];
+    if (Math.abs(px - num) > 0.001) fail(`primitive naming rule: ${t.id} is named ${num} but resolves to ${px}px; numeric token names carry their pixel value at the 16px root.`);
+    const prev = seen.get(num);
+    if (prev && Math.abs(prev.px - px) > 0.001) fail(`primitive naming rule: ${t.id} (${px}px) and ${prev.id} (${prev.px}px) share the number ${num} with different sizes; name each scale by pixel value.`);
+    else if (!prev) seen.set(num, { px, id: t.id });
+  }
+  warnings.push(`primitive naming rule: ${numeric} numeric dimension names equal their pixel value, no cross-family number collision`);
+}
 
 // ---------------------------------------------------------------- 2b. tier 3 component tokens
 const componentTokens = [];
@@ -1389,6 +1414,25 @@ PLAT.manifest = NATIVE.manifest;
   if (!/var\(--atlas-typography-/.test(typeRules)) fail('_core/atlas.css .atlas-type-* classes do not consume the semantic typography roles.');
   warnings.push(`semantic role sweep: ${retired.length} retired primitive vars absent outside Tokens; base typography and ${(typeRules.match(/\.atlas-type-/g) || []).length} type classes consume typography roles only`);
 }
+// Every @media width is one of the container breakpoint widths, or one pixel under it for a max-width boundary.
+{
+  const breaks = new Set();
+  for (const t of tokens) {
+    if (t.layer !== 'primitive' || t.type !== 'dimension' || t.status === 'deprecated' || !t.id.startsWith('dimension.container.')) continue;
+    const dm = parseDim(resolve(t, null));
+    if (dm && dm[1] === 'rem') { breaks.add(+dm[0].toFixed(4)); breaks.add(+(dm[0] - 0.0625).toFixed(4)); }
+  }
+  const allowed = [...breaks].sort((a, b) => a - b);
+  let widths = 0;
+  for (const m of css.matchAll(/@media([^{]+)\{/g)) {
+    for (const w of m[1].matchAll(/\((?:min|max)-width:\s*([\d.]+)(rem|px)\)/g)) {
+      widths += 1;
+      const val = w[2] === 'rem' ? parseFloat(w[1]) : parseFloat(w[1]) / 16;
+      if (!allowed.some((b) => Math.abs(b - val) < 0.0002)) fail(`@media width ${w[1]}${w[2]} does not match a container breakpoint (allowed: ${allowed.map((x) => x + 'rem').join(', ')}).`);
+    }
+  }
+  warnings.push(`@media widths checked against the container breakpoint list: ${widths} width conditions`);
+}
 // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
 {
   const bs = cssBanners(css);
@@ -1683,6 +1727,13 @@ const unusedReport = { semantic: [], primitive: [] };
   for (const name of brandNames) for (const raw of brandOverrides[name].values()) markRefs(raw);
   for (const t of tokens) { if (t.status === 'deprecated') continue; if (!refs.has(t.cssVar)) (t.layer === 'semantic' ? unusedReport.semantic : unusedReport.primitive).push(t.cssVar); }
   warnings.push(`unused token report: ${unusedReport.semantic.length} semantic and ${unusedReport.primitive.length} primitive tokens have no consumer (listed in _core/docs/tokens.md)`);
+  // A stable semantic token is a contract: it must be consumed by CSS, a script or an example. Feedback cues are
+  // declared for native surfaces and tools (exported in _core/feedback.json and the platform exports) and are not CSS rules.
+  const cueVars = new Set(cueTokens.map((t) => t.cssVar));
+  const orphanStable = tokens.filter((t) => t.layer === 'semantic' && !t.status && unusedReport.semantic.includes(t.cssVar) && !cueVars.has(t.cssVar));
+  if (orphanStable.length) fail(`unused semantic tokens: ${orphanStable.length} stable semantic token(s) have no consumer: ${orphanStable.map((t) => t.id).join(', ')}. Wire each into CSS or an example, or retire it.`);
+  const cueUnused = tokens.filter((t) => t.cue && unusedReport.semantic.includes(t.cssVar));
+  if (cueUnused.length) warnings.push(`feedback cue tokens: ${cueUnused.length} declared for native surfaces and tools, not consumed by web CSS`);
 }
 
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
@@ -1742,10 +1793,15 @@ const addMatrix = (cat, fg, bg, min) => MATRIX_PAIRS.push({ cat, fg, bg, min });
   const surfaces = ['color.bg.canvas','color.bg.surface','color.bg.surface-raised','color.bg.surface-sunken','color.bg.hover','color.bg.active','color.bg.selected','color.bg.brand-subtle','color.bg.brand-muted','color.bg.accent-subtle','color.bg.highlight','color.bg.input-readonly'];
   for (const fg of ['color.text.primary','color.text.secondary','color.text.tertiary','color.text.link','color.text.link-hover','color.text.brand','color.text.accent','color.text.required','color.text.on-highlight']) for (const bg of surfaces) addMatrix('core', fg, bg, 4.5);
   for (const bg of surfaces) addMatrix('core', 'color.text.placeholder', bg, 4.5);
+  for (const bg of surfaces) addMatrix('core', 'color.text.visited', bg, 4.5);
+  addMatrix('core', 'color.text.primary', 'color.bg.selection', 4.5);
+  for (const bg of surfaces) addMatrix('icons', 'color.caret', bg, 3);
   for (const fg of ['color.text.inverse','color.text.inverse-secondary','color.text.link-inverse']) for (const bg of ['color.bg.inverse','color.bg.inverse-subtle']) addMatrix('core', fg, bg, 4.5);
   for (const fg of ['color.border.strong','color.border.input','color.border.danger','color.border.selected','color.border.brand']) for (const bg of ['color.bg.canvas','color.bg.surface']) addMatrix('core', fg, bg, 3);
 
   for (const fg of ['color.icon.primary','color.icon.secondary']) for (const bg of ['color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('icons', fg, bg, 3);
+  for (const tok of ['comment','punctuation','keyword','string','number','function','type','variable','constant']) addMatrix('syntax', `color.code.${tok}`, 'color.bg.surface-sunken', 4.5);
+  for (const bg of ['color.code.inline-bg','color.code.line-highlight']) addMatrix('syntax', 'color.text.primary', bg, 4.5);
 
   for (const tone of ['info','success','warning','danger']) {
     for (const bg of [`color.status.${tone}.bg`,'color.bg.canvas','color.bg.surface','color.bg.surface-raised']) addMatrix('status', `color.status.${tone}.text`, bg, 4.5);
@@ -2178,20 +2234,24 @@ ${G.foundationNote}` : ''}` : ''; };
     const famOf = (v) => { const t = byVar.get(v); const r = t ? resolve(t, null) : String(v); return /mono|SF Mono|Menlo/i.test(r) ? 'mono' : (/ABeeZee/i.test(r) ? 'display' : 'sans'); };
     const styleRows = (D.typeStyles || []).map((g) => {
       const v = (name) => { const t = byVar.get(name); return t ? resolve(t, null) : ''; };
-      const sample = g.roles[0];
       const fam = famOf(g.family);
-      void sample;
       return `| ${g.roles.join(', ')} | \`${g.size}\` (${v(g.size)}) | \`${g.leading}\` (${v(g.leading)}) | \`${g.tracking}\` (${v(g.tracking)}) | ${fam} |`;
     }).join('\n');
-    return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1: **ABeeZee** for display and headings and **Inter** for body and UI, plus the system monospace stack for code.
+    return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1: **ABeeZee** for display and headings, **Inter** for body and UI, plus the system monospace stack for code.
 
 ### Typography strategy
 
-Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with \`font-synthesis-weight: none\` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; \`strong\`, \`b\`, \`th\` and \`legend\` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles. The docs browser's Font switch changes its own body and UI role families between ABeeZee and Inter through \`data-font\` on \`<html>\`; the exported token default for body and UI stays Inter.
+Atlas uses two families on purpose. **ABeeZee** carries display roles and headings h1 to h4 at weight 400 only; synthetic bold is disabled with \`font-synthesis-weight: none\` so no faux bold can appear. **Inter** carries body, label, overline, code, stat and quote roles and headings h5 and h6 with real weights 400, 500, 600 and 700: h5 and h6 are Inter 600; \`strong\`, \`b\`, \`th\`, \`summary\` and \`legend\` are semibold 600 in the inherited text colour (no brand colour on strong); labels use 500 or 600, statistics 600 and overlines 700. Adding a display weight later means changing the display family stack or a role's weight, with no component changes. The docs browser's Font switch changes its own body and UI role families between ABeeZee and Inter through \`data-font\` on \`<html>\`; the exported token default for body and UI stays Inter.
+
+**Modular scale rule.** Fixed sizes sit on a 2px grid: 12, 14, 16, 18, 20, 24, 28, 32. Display sizes step up on a 4:3 ratio (36, 48, 64) and the fluid display size clamps between 32px and 40px. The 10px and 22px steps are retired: no role uses below 12px or a 22px size.
+
+**Leading rule.** Leading tightens as text grows: 1.5 for 12 to 16px text (18/12, 22/14, 24/16), 1.33 to 1.4 for 18 to 24px (24/18, 28/20, 32/24), 1.17 to 1.29 for 28 to 36px (36/28, 44/36) and 1.125 to 1.17 for 48 to 64px display (56/48, 72/64). Each leading token pairs with its size; no role uses a unitless line-height.
+
+**Merged roles.** The seven 12px roles were consolidated to four: \`body.small\` (Inter 400, tracking 0; absorbs the former caption and legal roles), \`label.medium\` (Inter 500, 0.02em; absorbs label.small), \`overline\` (Inter 700, 0.08em uppercase) and \`code.base\` (monospace). Typography code roles are \`code.base\` (12px) and \`code.large\` (14px).
 
 ### Type styles
 
-Class \`atlas-type-<style>\` in markup composes the semantic typography role tokens below. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share role tokens share one row.
+Class \`atlas-type-<style>\` in markup composes the semantic typography role tokens below. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share role tokens share one row; display sizes have \`atlas-type-display-2xl\`, \`atlas-type-display-xl\`, \`atlas-type-display\` and \`atlas-type-display-md\`, and body.xlarge is \`atlas-type-body-xl\`.
 
 | Style | Size | Leading | Tracking | Family |
 |---|---|---|---|---|
@@ -2213,18 +2273,20 @@ ${simpleTable(tyRoleTokens)}
 
 ${simpleTable(pick(/^--atlas-p-font-family-/), false)}
 
+**Language coverage.** Inter ships the latin subset (\`unicode-range: U+0000-00FF\`, woff2 variable 100-900, normal and italic). Latin Extended characters (U+0100 and above) are not in the subset, so they fall through the font stack to \`ui-sans-serif\`, \`system-ui\`, \`-apple-system\`, \`Segoe UI\`, \`Tahoma\` and \`Arial\`, which cover them. Non-Latin scripts and RTL are out of scope for now: no Arabic, Hebrew, Devanagari or CJK faces ship and a non-Latin page uses the system fallback chain.
+
 ### Type primitives
 
 ${simpleTable(pick(/^--atlas-p-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
   };
-  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|section|page-gutter)/))}\n\n### Spacing primitives\n\n${simpleTable(pick(/^--atlas-p-space-[0-9]/), false)}`;
+  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|page-gutter)/))}\n\n### Spacing primitives\n\nThe space scale is named by pixel value (\`space.px16\` is 16px); the old step numbers stay as deprecated aliases for one cycle.\n\n${simpleTable(pick(/^--atlas-p-space-/), true)}`;
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
 
 | | Compact | Comfortable | Spacious |
 |---|---|---|---|
 | \`data-density\` | \`compact\` | \`comfortable\` (default) | \`spacious\` |
 | Scale | 0.75 | 1 | 1.25 |
-| Medium control height | ${['compact', null, 'spacious'].map((m) => { const t = byVar.get('--atlas-density-control-height-md'); const v = t ? resolve(t, m) : ''; return /rem$/.test(v) ? `${parseFloat(v) * 16}px` : v; }).join(' | ')} |
+| Medium control height | ${['compact', null, 'spacious'].map((m) => { const t = byVar.get('--atlas-size-control-md'); const v = t ? resolve(t, m) : ''; return /rem$/.test(v) ? `${parseFloat(v) * 16}px` : v; }).join(' | ')} |
 | Suits | Tables and back-office screens | Most screens | Touch-first or occasional-use flows |
 
 ${modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious'])}
@@ -2233,8 +2295,8 @@ Density spacing steps (\`--atlas-density-space-*\`):
 
 ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
   S.radius = () => `### Semantic radius roles\n\n${simpleTable(pick(/^--atlas-radius-(zero|tiny|small|inner|control|surface|overlay|large|pill)$/))}\n\n### Radius primitives\n\n${simpleTable(pick(/^--atlas-p-radius-/))}` + classBlock('radius');
-  S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(none|hairline|default|emphasis|heavy|focus)$/))}\n\n### Border and focus roles and primitives\n\n${simpleTable([...pick(/^--atlas-focus-/), ...pick(/^--atlas-p-border-width-/)])}`;
-  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow' && t.layer === 'semantic'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + `\n\n### Shadow primitives\n\n` + simpleTable(pick(/^--atlas-p-shadow-(offset|blur|alpha)/), false) + classBlock('elevation');
+  S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(none|default|emphasis|heavy)$/))}\n\n### Border and focus roles and primitives\n\n${simpleTable([...pick(/^--atlas-focus-/), ...pick(/^--atlas-p-border-width-/)])}`;
+  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow' && t.layer === 'semantic'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + `\n\n### Shadow primitives\n\n` + simpleTable(pick(/^--atlas-p-shadow-(offset|blur|spread|color)/), false) + classBlock('elevation');
   S.layers = () => `### Semantic layer roles\n\n${simpleTable(pick(/^--atlas-layer-/))}\n\n### Stacking primitives\n\n${simpleTable(pick(/^--atlas-p-z-/), false)}`;
   S.motion = () => `${modeTable(pick(/^--atlas-motion-duration-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}\n\n### Semantic easing roles\n\n${simpleTable(pick(/^--atlas-motion-easing-/))}\n\n### Duration and easing primitives\n\n${simpleTable([...pick(/^--atlas-p-duration-/), ...pick(/^--atlas-p-easing-/)], false)}${classBlock('motion')}`;
   S.feedback = () => {
@@ -2252,7 +2314,7 @@ ${table(hap, ['Token', 'Value', 'Duration', 'Intensity', 'Use'], (t) => [`\`${ce
 ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, cell(t.tone), t.optIn ? 'Yes' : 'No', cell(t.description)])}`;
   };
   S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/), ...pick(/^--atlas-offset-/)])}\n\n### Breakpoint, container and measure primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-container-/), ...pick(/^--atlas-p-breakpoint-/), ...pick(/^--atlas-p-measure-/), ...pick(/^--atlas-p-offset-/)], false)}` + classBlock('layout');
-  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
+  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar|control)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
   S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens, following references in default and mode-specific values, composite shadow and expression values, contrast-high overrides and brand overrides. Tokens marked Deprecated are excluded; the allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
 
 - Semantic tokens with no consumer: ${unusedReport.semantic.length ? unusedReport.semantic.map((v) => `\`${v}\``).join(', ') : 'none'}.
@@ -2263,19 +2325,19 @@ ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\
     const calcN = tokens.filter((t) => t.expression && t.expression.type === 'calc').length;
     const clampN = tokens.filter((t) => t.expression && t.expression.type === 'clamp').length;
     const emN = tokens.filter((t) => t.expression && t.expression.type === 'em').length;
-    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.4}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.4} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on \`leading.1\` and the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
+    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
   };
   S.deprecatedAliases = () => {
     const dep = tokens.filter((t) => t.status === 'deprecated');
     const rows = dep.map((t) => {
       const refs = refsOf(rawIn(t, null));
       const target = refs.length ? refs.join(', ') : ((String(rawIn(t, null)).match(/^\{([^}]+)\}$/) || [])[1] || '');
-      return `| \`${t.cssVar}\` | ${target ? `\`${target}\`` : 'n/a'} | ${t.layer} | ${cell(t.description)} |`;
+      return `| \`${t.cssVar}\` | ${target ? `\`${target}\`` : 'n/a'} | ${t.layer} | ${t.removalVersion || ''} | ${cell(t.description)} |`;
     }).join('\n');
-    return `Every token carries one of three statuses: **stable** (unmarked), **experimental** (usable, may change before it is promoted) or **deprecated** (still shipped and checked, no longer recommended; use the named replacement). The build rejects any other status value. ${dep.length} deprecated aliases stay shipped so nothing breaks in a minor release; removal happens only in a major release under the governance deprecation window.
+    return `Every token carries one of three statuses: **stable** (unmarked), **experimental** (usable, may change before it is promoted) or **deprecated** (still shipped and checked, no longer recommended; use the named replacement). The build rejects any other status value and requires every deprecated token to name its removal release in \`$extensions.atlas.removalVersion\`. ${dep.length} deprecated aliases stay shipped so nothing breaks in a minor release; removal happens in the named major release under the governance deprecation window.
 
-| Deprecated token | Replaced by | Layer | Why and what to use instead |
-|---|---|---|---|
+| Deprecated token | Replaced by | Layer | Removal release | Why and what to use instead |
+|---|---|---|---|---|
 ${rows}`;
   };
   S.componentTokens = () => {

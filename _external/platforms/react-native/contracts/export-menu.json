@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "react-native",
  "name": "export-menu",
- "atlas": "1.63.0",
+ "atlas": "1.64.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-export-menu",
@@ -153,20 +153,20 @@
   },
   {
    "ref": "--atlas-component-export-menu-trigger-gap",
-   "semantic": "density.space.1-5",
+   "semantic": "density.space.px6",
    "token": {
-    "comfortable": "densitySpace15Comfortable",
-    "compact": "densitySpace15Compact",
-    "spacious": "densitySpace15Spacious"
+    "comfortable": "densitySpacePx6Comfortable",
+    "compact": "densitySpacePx6Compact",
+    "spacious": "densitySpacePx6Spacious"
    }
   },
   {
    "ref": "--atlas-component-export-menu-item-gap",
-   "semantic": "density.space.2-5",
+   "semantic": "density.space.px10",
    "token": {
-    "comfortable": "densitySpace25Comfortable",
-    "compact": "densitySpace25Compact",
-    "spacious": "densitySpace25Spacious"
+    "comfortable": "densitySpacePx10Comfortable",
+    "compact": "densitySpacePx10Compact",
+    "spacious": "densitySpacePx10Spacious"
    }
   }
  ]

@@ -1,4 +1,4 @@
-# Atlas Design 1.63.0: desktop native guidance
+# Atlas Design 1.64.0: desktop native guidance
 
 How macOS and Windows desktop apps consume Atlas tokens and the native component contracts.
 
@@ -10,7 +10,7 @@ How macOS and Windows desktop apps consume Atlas tokens and the native component
 ## Desktop rules
 
 - **Tokens only.** Colours, spacing, radius, type, density and motion come from the token export or the resolved JSON; no literal values and no second design language.
-- **Density.** Map the desktop density setting to the comfortable, compact or spacious token values; keep control heights from the density control-height tokens so rows and toolbars align.
+- **Density.** Map the desktop density setting to the comfortable, compact or spacious token values; keep control heights from the size.control tokens so rows and toolbars align.
 - **Focus and keyboard.** Every interactive control shows the focus ring from `colorBorderFocus`. Keep the keyboard map from each contract (`a11y.keyboard`): Enter and Space activate buttons, Escape closes dialogs and menus, Tab and Shift+Tab move through the trap in dialogs, arrow keys move inside menus, tabs and grids.
 - **Pointer targets.** Keep the 24 px floor and prefer the 32 to 44 px control heights from the density tokens; menus and toolbars stay usable at compact density.
 - **Theme and contrast.** Ship light and dark from the token values; when the OS asks for high contrast, use the high-contrast values in `atlas-tokens.resolved.json` and keep focus and borders visible.

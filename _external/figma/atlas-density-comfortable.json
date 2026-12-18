@@ -4,143 +4,99 @@
    "$type": "number",
    "$value": 1,
    "$description": "Density multiplier: 0.75 compact, 1 comfortable, 1.25 spacious; every density-space token multiplies a spacing step by it."
-  },
-  "gap-control": {
-   "$type": "dimension",
-   "$value": "{space/2}",
-   "$description": "Gap between adjacent controls in a row, such as buttons or inline fields. Used by alert, alert-dialog, banner, bottom-sheet, button, card, coachmark, color-picker, copy-value, cta-band, datetime, dialog, drawer, empty-state, field, filter-bar, filter-pills, hero, hover-card, navbar, page-header, radio-group, segmented-control, toggle-button and tour."
-  },
-  "control-padding-x": {
-   "$type": "dimension",
-   "$value": "{space/3}",
-   "$description": "Inline padding inside buttons, fields and other controls; scales their horizontal breathing room with density. Used by button, calendar, code-block, combobox, context-menu, data-grid, date-picker, date-range, divider, field, file-upload, filter-pills, list, menu, menubar, navigation-rail, number-field, password-field, search-field, segmented-control, select, sidenav, table, tabs, tag-input, text-field, textarea, time-picker and toggle-button."
-  },
-  "gap-stack": {
-   "$type": "dimension",
-   "$value": "{space/3}",
-   "$description": "Gap between stacked blocks, and padding inside compact containers such as menu items and tags. Used by color-picker, description-list, field, file-upload and radio-group."
-  },
-  "gap-field": {
-   "$type": "dimension",
-   "$value": "{space/4}",
-   "$description": "Gap between form fields, and padding inside cards and panels. Used by color-picker and field."
-  },
-  "gap-section": {
-   "$type": "dimension",
-   "$value": "{space/8}",
-   "$description": "Gap between page sections and major regions. Used by layout primitives and page-header."
-  },
-  "row-height": {
-   "$type": "dimension",
-   "$value": "{space/11}",
-   "$description": "Block size of a table, data-grid or list row. Used by data-grid, file-upload, list and table."
   }
  },
  "size": {
   "control-sm": {
    "$type": "dimension",
-   "$value": "{space/8}",
-   "$description": "Height role for small controls such as compact buttons and fields; scales with density. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$value": "{dimension/control/sm}",
+   "$description": "Height role for small controls such as compact buttons and fields; its own control dimension value with compact and spacious steps. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   },
   "control-md": {
    "$type": "dimension",
-   "$value": "{space/10}",
-   "$description": "Height role for default buttons, fields and other controls; scales with density. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
+   "$value": "{dimension/control/md}",
+   "$description": "Height role for default buttons, fields and other controls; its own control dimension value with compact and spacious steps. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
   },
   "control-lg": {
    "$type": "dimension",
-   "$value": "{space/12}",
-   "$description": "Height role for large and touch-first controls; scales with density. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$value": "{dimension/control/lg}",
+   "$description": "Height role for large and touch-first controls; its own control dimension value with compact and spacious steps. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
   }
  },
- "space": {
-  "2": {
-   "$type": "dimension",
-   "$value": {
-    "value": 8,
-    "unit": "px"
+ "dimension": {
+  "control": {
+   "sm": {
+    "$type": "dimension",
+    "$value": {
+     "value": 32,
+     "unit": "px"
+    },
+    "$description": "32px small control height: compact buttons and fields."
    },
-   "$description": "8px: base control gap and compact padding (density gap-control)."
-  },
-  "3": {
-   "$type": "dimension",
-   "$value": {
-    "value": 12,
-    "unit": "px"
+   "sm-compact": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "24px small control height at compact density."
    },
-   "$description": "12px: default stack gap and control padding (density gap-stack and control-padding-x)."
-  },
-  "4": {
-   "$type": "dimension",
-   "$value": {
-    "value": 16,
-    "unit": "px"
+   "sm-spacious": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px small control height at spacious density."
    },
-   "$description": "16px: field-group gap and card inset (density gap-field)."
-  },
-  "6": {
-   "$type": "dimension",
-   "$value": {
-    "value": 24,
-    "unit": "px"
+   "md": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px default control height: buttons, fields and selects."
    },
-   "$description": "24px: page-level gap between blocks (density gap-page)."
-  },
-  "8": {
-   "$type": "dimension",
-   "$value": {
-    "value": 32,
-    "unit": "px"
+   "md-compact": {
+    "$type": "dimension",
+    "$value": {
+     "value": 32,
+     "unit": "px"
+    },
+    "$description": "32px default control height at compact density."
    },
-   "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm)."
-  },
-  "10": {
-   "$type": "dimension",
-   "$value": {
-    "value": 40,
-    "unit": "px"
+   "md-spacious": {
+    "$type": "dimension",
+    "$value": {
+     "value": 48,
+     "unit": "px"
+    },
+    "$description": "48px default control height at spacious density."
    },
-   "$description": "40px: medium control height and large block padding (density control-height-md)."
-  },
-  "11": {
-   "$type": "dimension",
-   "$value": {
-    "value": 44,
-    "unit": "px"
+   "lg": {
+    "$type": "dimension",
+    "$value": {
+     "value": 48,
+     "unit": "px"
+    },
+    "$description": "48px large control height: touch-first controls."
    },
-   "$description": "44px: table and list row height (density row-height)."
-  },
-  "12": {
-   "$type": "dimension",
-   "$value": {
-    "value": 48,
-    "unit": "px"
+   "lg-compact": {
+    "$type": "dimension",
+    "$value": {
+     "value": 40,
+     "unit": "px"
+    },
+    "$description": "40px large control height at compact density."
    },
-   "$description": "48px: large control height and section separation (density control-height-lg)."
-  },
-  "14": {
-   "$type": "dimension",
-   "$value": {
-    "value": 56,
-    "unit": "px"
-   },
-   "$description": "56px: minimum large control height and generous row spacing (density control-height-lg)."
-  },
-  "1-5": {
-   "$type": "dimension",
-   "$value": {
-    "value": 6,
-    "unit": "px"
-   },
-   "$description": "6px: compact inline gap between metadata and controls (density gap-inline)."
-  },
-  "2-5": {
-   "$type": "dimension",
-   "$value": {
-    "value": 10,
-    "unit": "px"
-   },
-   "$description": "10px: horizontal padding for medium-density controls (density control-padding-x)."
+   "lg-spacious": {
+    "$type": "dimension",
+    "$value": {
+     "value": 56,
+     "unit": "px"
+    },
+    "$description": "56px large control height at spacious density."
+   }
   }
  }
 }

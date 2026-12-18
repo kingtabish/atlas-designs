@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "swift",
  "name": "dialog",
- "atlas": "1.63.0",
+ "atlas": "1.64.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-dialog",
@@ -192,11 +192,11 @@
   },
   {
    "ref": "--atlas-component-dialog-body-padding",
-   "semantic": "density.space.4",
+   "semantic": "density.space.px16",
    "token": {
-    "comfortable": "densitySpace4Comfortable",
-    "compact": "densitySpace4Compact",
-    "spacious": "densitySpace4Spacious"
+    "comfortable": "densitySpacePx16Comfortable",
+    "compact": "densitySpacePx16Compact",
+    "spacious": "densitySpacePx16Spacious"
    }
   },
   {

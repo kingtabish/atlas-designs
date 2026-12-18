@@ -3,7 +3,7 @@
 // ==========================================================================
 // atlas-animate-count: a number counts from zero to its data-count-to value when it scrolls into view.
 // The final text is already in the markup, so the number reads correctly without JavaScript and with
-// reduced motion. The duration is the --atlas-motion-duration-500 token, read from the computed style.
+// reduced motion. The duration is the --atlas-motion-duration-slow token, read from the computed style.
 // <bdi class="atlas-animate-count" data-count-to="48200">48,200</bdi>
 // Every enhanced element exposes el.atlasCount.replay() to run the count again.
 
@@ -19,7 +19,7 @@ function initMotion(root = document) {
     const format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     let raf = 0, io = null;
     const duration = () => {
-      const v = getComputedStyle(el).getPropertyValue('--atlas-motion-duration-500').trim();
+      const v = getComputedStyle(el).getPropertyValue('--atlas-motion-duration-slow').trim();
       const n = parseFloat(v);
       if (!Number.isFinite(n)) return 0;
       return /ms$/.test(v) ? n : n * 1000;
