@@ -2,6 +2,7 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -43,9 +44,21 @@ jobs:
         run: node _core/smoke.mjs --widths --browser chromium
       - name: Accessibility check (axe-core WCAG A/AA across every route)
         run: node _core/a11y.mjs --browser chromium
-      - name: Visual snapshot comparison against visual-baselines
-        run: node _core/visual.mjs --browser chromium
       - name: Canvas proof in Chromium, Firefox and WebKit
         run: node _core/canvas-proof.mjs
       - name: Headless primitives proof in Chromium, Firefox and WebKit
         run: node _core/headless-proof.mjs
+
+  visual:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium
+      - name: Visual snapshot comparison against visual-baselines
+        run: node _core/visual.mjs --browser chromium
