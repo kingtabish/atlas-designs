@@ -1,4 +1,4 @@
-# Atlas Design 1.53.0: desktop native guidance
+# Atlas Design 1.54.0: desktop native guidance
 
 How macOS and Windows desktop apps consume Atlas tokens and the native component contracts.
 

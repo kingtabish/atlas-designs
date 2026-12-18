@@ -1,4 +1,4 @@
-# Atlas Design 1.53.0: embedded and automotive notes
+# Atlas Design 1.54.0: embedded and automotive notes
 
 Companion to `atlas-embedded-automotive.md` (palette, measured contrast and rules) for teams building embedded and in-vehicle interfaces from the component contracts.
 

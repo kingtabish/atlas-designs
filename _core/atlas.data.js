@@ -5653,6 +5653,11 @@ window.ATLAS_DATA = {
     "text": "Enhances every Atlas component under `root`. Safe to call again after inserting markup. Returns one teardown function."
    },
    {
+    "name": "headless",
+    "use": "Atlas.headless.dialog(el, options)",
+    "text": "Behaviour-only controllers on plain semantic HTML with no styling: `focusTrap`, `dialog`, `menu`, `tabs`, `listbox`, `combobox`, `toggle`, `tooltip`. Each mounts as `mount(el, options)` and returns its actions, a live `state` and `destroy()`; idempotent per element, emits `atlas:*` events."
+   },
+   {
     "name": "prefs",
     "use": "Atlas.prefs.set({ theme, brand, density })",
     "text": "The preference store, kept per browser and applied as attributes on `<html>`. Also `get()`, `reset()`, `options` and `resolvedTheme()`."
@@ -30978,6 +30983,11 @@ window.ATLAS_DATA = {
    "version": "1.53.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.53.0: native component contracts and starter primitives for SwiftUI, Jetpack Compose, Flutter and React Native. New _core/platforms-native.mjs build step writes a compact native contract for all 116 components per platform (464 contracts) under _external/platforms/{swift,kotlin,flutter,react-native}/contracts/ with index.json and schema.json each, derived from _core/contracts: name, platform, root, role and ARIA mapping, variants, props, states, slots, a11y and component tokens mapped to the generated token identifiers. Six starter primitives per platform (Button, TextField, Card, Alert, Badge, Switch) under primitives/ use only exported token names; each platform gets a README; desktop guidance, embedded notes and voice patterns are added under _external/platforms/{desktop,embedded,voice}/; MANIFEST.json carries the native section (atlas.native/1). Build validation checks that token refs resolve, brackets balance and every file is listed; docs/platforms.md, PLATFORMS.md, README, llms files and the kit README are updated."
+  },
+  {
+   "version": "1.54.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.54.0: headless accessible primitives with behaviour separated from styling. New Atlas.headless in _core/atlas.js (source _core/src/085g-headless.js): focusTrap (Tab and Shift+Tab wrap, Escape through onEscape, focus restore), dialog (role=dialog, aria-modal, trigger aria-expanded and aria-controls, focus trap, Escape, focus return), menu (roving tabindex, ArrowUp/Down, Home/End, typeahead, Enter/Space to pick, Escape and Tab close, disabled items skipped), tabs (role=tablist/tab/tabpanel, aria-selected, roving tabindex, ArrowLeft/Right with wrap, Home/End), listbox (aria-activedescendant, aria-selected, arrow keys, Home/End, typeahead, Enter/Space, multiple), combobox (filtering, aria-expanded and aria-activedescendant, arrow keys, Alt+ArrowDown, Enter select, Escape, click), toggle (role=switch/checkbox aria-checked or a native checkbox, click, Space/Enter), tooltip (role=tooltip, hidden toggling, aria-describedby while shown restored on hide, hover, focus, Escape). Every controller mounts as mount(el, options) -> { ...actions, state, destroy() }, is idempotent per element and kind, works on plain semantic HTML, emits atlas:* events, adds no class, no style and no motion logic, and is proven by _core/headless-proof.mjs in Chromium, Firefox and WebKit with reduced motion emulated. Hooked into the build checks, the docs (a Headless primitives section in components.md, llms.txt, llms-full.txt and the overview), the kit README, the root README and CI; 086-entry.js bumps to 1.54.0."
   }
  ],
  "colorPalettes": {

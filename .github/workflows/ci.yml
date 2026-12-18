@@ -47,3 +47,5 @@ jobs:
         run: node _core/visual.mjs --browser chromium
       - name: Canvas proof in Chromium, Firefox and WebKit
         run: node _core/canvas-proof.mjs
+      - name: Headless primitives proof in Chromium, Firefox and WebKit
+        run: node _core/headless-proof.mjs

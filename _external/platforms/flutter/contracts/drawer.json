@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "drawer",
- "atlas": "1.53.0",
+ "atlas": "1.54.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-drawer",

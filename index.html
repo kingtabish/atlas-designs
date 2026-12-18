@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.53.0">
+<meta name="atlas-version" content="1.54.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.53.0",
+  "version": "1.54.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -930,6 +930,7 @@
       ['General and neutral', 'Industry-agnostic tokens, components and rules in English, left to right, with one neutral default brand.'],
       ['Tokens, one value each', prim + ' primitive, ' + sem + ' semantic and component tokens across light, dark, high contrast, density and motion, contrast-checked by the build.'],
       ['Readable by AI agents', 'llms.txt, llms-full.txt, a versioned pack, a machine-readable contract per component and a zero-dependency validator.'],
+      ['Headless primitives', 'Behaviour-only controllers for dialog, menu, tabs, listbox, combobox, switch and checkbox, tooltip and focus trap: ARIA, keyboard and state on plain semantic HTML, zero styling.'],
       ['The canvas', 'Drag Atlas blocks onto a desktop, tablet or phone frame and export clean markup.'],
       ['Proven in three engines', 'Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.'],
       ['Free and self-contained', 'No framework, no build step, no dependency. Copy two folders, or hand over the versioned pack.']
@@ -964,6 +965,10 @@
       <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-light" aria-labelledby="ov-tab-light" tabindex="0"><div class="ds-ov-preview" data-theme="light">${ovSample('l')}</div></div>
       <div class="atlas-tabs__panel" role="tabpanel" id="ov-panel-dark" aria-labelledby="ov-tab-dark" tabindex="0" hidden><div class="ds-ov-preview" data-theme="dark">${ovSample('d')}</div></div>
     </div>
+    <h2 class="atlas-type-h3">Headless primitives</h2>
+    <p class="ds-ov-sub atlas-type-body">Behaviour without styling: mount a controller on plain semantic HTML and it manages state, ARIA and keyboard.</p>
+    <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Headless primitives example"><code dir="ltr">${esc('const tabs = Atlas.headless.tabs(document.querySelector("[role=tablist]"))\ntabs.select(1)\n\nconst dialog = Atlas.headless.dialog(el, { trigger: "#open" })\ndialog.open()')}</code></pre></div>
+    <p class="ds-ov-more atlas-type-body-sm">Atlas.headless: <code>dialog</code>, <code>menu</code>, <code>tabs</code>, <code>listbox</code>, <code>combobox</code>, <code>toggle</code>, <code>tooltip</code> and <code>focusTrap</code>. Each returns <code>{ state, destroy() }</code>; the Headless primitives section of the docs has the reference.</p>
     <h2 class="atlas-type-h3">Get started in two steps</h2>
     <p class="ds-ov-sub atlas-type-body">From folder to page in two steps.</p>
     <ol class="ds-ov-steps">
@@ -1465,6 +1470,11 @@
     CV.theme = it.theme; CV.contrast = it.contrast; CV.density = it.density;
     cvSel = null;
     cvRender();
+    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches && cvPanel !== 'none') {
+      cvSetPanel('none');
+      const st = document.getElementById('cv-stage');
+      if (st && st.scrollIntoView) st.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   // ---- zoom and stage rendering
@@ -2082,7 +2092,7 @@
     if (cvAddOpen && e.key === 'Escape') { e.preventDefault(); cvAddMenuOpen(false); const ab = document.getElementById('cv-add-btn'); if (ab) ab.focus(); return; }
     if (t && t.id === 'cv-add-search' && e.key === 'Enter') { const first = document.querySelector('#cv-add-list [data-cv-add]'); if (first) { e.preventDefault(); cvAddComponent(first.getAttribute('data-cv-add')); } return; }
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) {
-      if (t.id === 'cv-prompt' && (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); cvCompose(t.value); }
+      if (t.id === 'cv-prompt' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); cvCompose(t.value); }
       return;
     }
     if (e.metaKey || e.ctrlKey) {
@@ -2154,11 +2164,11 @@
           </div>
           <div class="ds-cv-prompt-body">
             <label class="atlas-field__label" for="cv-prompt">Describe the page</label>
-            <textarea class="atlas-textarea ds-cv-prompt-input" id="cv-prompt" rows="5" placeholder="Login page with email and password, dark, roomy"></textarea>
+            <textarea class="atlas-textarea ds-cv-prompt-input" id="cv-prompt" rows="5" placeholder="Login page with email and password, dark, roomy" aria-describedby="cv-prompt-hint"></textarea>
             <div class="ds-cv-prompt-row">
               <button type="button" class="atlas-button" data-variant="primary" id="cv-compose">Compose page</button>
             </div>
-            <p class="ds-cv-prompt-hint">The prompt is parsed offline into a layout intent and Atlas blocks: no model, no network. Every gap, radius, elevation, motion and colour comes from Atlas tokens.</p>
+            <p class="ds-cv-prompt-hint" id="cv-prompt-hint">Press Enter to compose, Shift+Enter for a new line. The prompt is parsed offline into a layout intent and Atlas blocks: no model, no network. Every gap, radius, elevation, motion and colour comes from Atlas tokens.</p>
             <div class="ds-cv-prompt-chips" id="cv-suggestions" aria-label="Example prompts"></div>
             <p class="ds-cv-intent" id="cv-intent" role="status"></p>
           </div>

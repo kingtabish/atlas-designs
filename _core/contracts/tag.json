@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tag",
   "version": "1.0.0",
-  "atlas": "1.53.0",
+  "atlas": "1.54.0",
   "status": "stable",
   "description": "Chip for a keyword or filter. Removable tags carry a labelled remove button.",
   "root": {

@@ -1238,6 +1238,20 @@ PLAT.manifest = NATIVE.manifest;
   warnings.push(`specs checked against the stylesheet: ${statesChecked} state selectors, ${variantsChecked} variant values`);
 }
 
+// ------------------------------------------- 7c. headless primitives
+{
+  const hlNames = ['focusables', 'focusTrap', 'dialog', 'menu', 'tabs', 'listbox', 'combobox', 'toggle', 'tooltip'];
+  const hlSrc = exists('_core/src/085g-headless.js') ? read('_core/src/085g-headless.js') : '';
+  if (!hlSrc) fail('_core/src/085g-headless.js is missing.');
+  for (const name of hlNames) if (!new RegExp('\\b' + name + ':').test(hlSrc)) fail('_core/src/085g-headless.js: headless.' + name + ' is missing.');
+  if (/\bclassName\b|\bclassList\b|\.style\b|setAttribute\(\s*['"]class['"]|setAttribute\(\s*['"]style['"]/.test(hlSrc)) fail('_core/src/085g-headless.js: headless primitives must not set a class or a style.');
+  if (!/exports\.headless = headless;/.test(js)) fail('_core/src/086-entry.js: Atlas.headless is not exported.');
+  if (!exists('_core/headless-proof.mjs')) fail('_core/headless-proof.mjs is missing.');
+  if (!/headless-proof\.mjs/.test(read('.github/workflows/ci.yml'))) fail('.github/workflows/ci.yml does not run _core/headless-proof.mjs.');
+  if (!/headless-proof\.mjs/.test(read('README.md'))) fail('README.md does not list _core/headless-proof.mjs.');
+  warnings.push('headless primitives checked: ' + hlNames.length + ' controllers, no styling, proof script and CI wired');
+}
+
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
 function rgbOf(s) {
   s = String(s).trim();
@@ -1500,6 +1514,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 - **Tokens, one value each.** ${c.primitiveTokens} primitive, ${c.semanticTokens} semantic and ${componentTokens.length} component tokens across light, dark, high contrast, density and motion.
 - **Readable by AI agents.** \`llms.txt\`, \`llms-full.txt\`, a versioned pack and a machine-readable contract for every component (\`_core/contracts/\`), validated by a zero-dependency validator.
 - **The canvas.** Prompt-first page builder: a deterministic offline composer turns a plain prompt into a layout intent and Atlas blocks, validated by the contracts, and exports one HTML file linked to the published Atlas assets.
+- **Headless primitives.** \`Atlas.headless\` controllers for dialog, menu, tabs, listbox, combobox, toggle and tooltip plus a focus trap: state, ARIA and keyboard on plain semantic HTML with no styling, proven in Chromium, Firefox and WebKit.
 - **Proven in three engines.** Chromium, Firefox and WebKit: every route smoke-tested, seven widths checked for overflow and touch targets.
 - **Free and self-contained.** No framework, no build step, no dependency.
 
@@ -1725,6 +1740,33 @@ ${eventRows}
 Atlas ships no analytics and makes no network calls by default. The one opt-in channel is \`Atlas.telemetry\` in \`_core/atlas.js\`, off until a product calls \`Atlas.telemetry.enable(endpoint)\` with its own http(s) endpoint: while off, nothing is queued, sent or timed; \`track(event, props)\` accepts only the six aggregate events (\`component.render\`, \`contract.violation\`, \`token.override\`, \`a11y.finding\`, \`pattern.use\`, \`flow.ship\`) with flat scalar props, no personal data and no per-user identifiers; the queue is bounded in memory and \`flush()\` sends it to that endpoint; \`disable()\` clears it. \`enabled()\`, \`pending()\` and \`sent()\` report state and \`events\` lists the allowed names. The smoke test proves that nothing is sent by default.`;
   };
 
+  S.headless = () => {
+    const rows = [
+      ['`focusTrap(container, { onEscape, initialFocus })`', 'Wraps Tab and Shift+Tab among the focusable descendants, calls `onEscape`, and restores focus to the element focused before `activate()`.', 'Tab, Shift+Tab, Escape', 'none'],
+      ['`dialog(el, { trigger, modal, closeOnEscape, backdrop, initialFocus, label, labelledBy, open })`', 'Sets `role="dialog"` and `aria-modal`, and `aria-expanded` plus `aria-controls` on the trigger; traps focus, returns focus to the trigger on close and toggles `hidden`.', 'Escape, Tab', '`atlas:open`, `atlas:close`'],
+      ['`menu(el, { trigger, closeOnSelect, typeahead, open })`', 'Sets `role="menu"` and a roving `tabindex` on the items, skipping disabled items; clicking or Enter/Space picks an item.', 'ArrowUp, ArrowDown, Home, End, Enter, Space, Escape, Tab, letters', '`atlas:open`, `atlas:close`, `atlas:select`'],
+      ['`tabs(el, { selected, orientation, panels })`', 'Sets `role="tablist"`, `tab` and `tabpanel`, `aria-selected`, roving `tabindex` and the `hidden` panel.', 'ArrowLeft/Right (Up/Down when vertical), Home, End, Enter, Space', '`atlas:change`'],
+      ['`listbox(el, { multiple, selected })`', 'Sets `role="listbox"` and `option`, `aria-activedescendant` and `aria-selected`; focus stays on the listbox.', 'ArrowUp, ArrowDown, Home, End, Enter, Space, letters', '`atlas:select`'],
+      ['`combobox(input, { listbox })`', 'Sets `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-activedescendant`; filters the options with `hidden` as the input changes.', 'ArrowDown, ArrowUp, Alt+ArrowDown, Enter, Escape, Tab, Home, End', '`atlas:open`, `atlas:close`, `atlas:select`, `atlas:change`'],
+      ['`toggle(el)`', 'Sets `role="switch"` (or `checkbox`) and `aria-checked`, or drives a native checkbox; toggles on click and, on a non-button element, Space and Enter.', 'Click, Space, Enter', '`atlas:change`'],
+      ['`tooltip(trigger, { tooltip })`', 'Sets `role="tooltip"`, toggles `hidden` and adds the tooltip id to `aria-describedby` while shown, restored on hide.', 'Pointer enter/leave, focus/blur, Escape', '`atlas:open`, `atlas:close`'],
+    ];
+    return `Behaviour-only controllers that work on plain semantic HTML with no styling: no class, no inline style, no motion logic. Mount one as \`mount(el, options)\`; it returns the controller's actions, a live \`state\` snapshot and \`destroy()\`. Mounting the same kind twice on one element returns the same controller (idempotent), and \`destroy()\` removes its listeners so it can be mounted again. \`Atlas.headless.focusables(el)\` lists the focusable descendants.
+
+| Controller | What it manages | Keys | Events |
+|---|---|---|---|
+${rows.map((r) => '| ' + r[0] + ' | ' + r[1] + ' | ' + r[2] + ' | ' + r[3] + ' |').join('\n')}
+
+\`\`\`js
+const tabs = Atlas.headless.tabs(document.querySelector('[role="tablist"]'), { selected: 0 })
+tabs.select('tab-2')   // programmatic selection; emits atlas:change
+tabs.state             // { selected, count }
+tabs.destroy()
+\`\`\`
+
+Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling and composed) from the element it controls. The proof is \`_core/headless-proof.mjs\`, run in Chromium, Firefox and WebKit with reduced motion emulated.`;
+  };
+
   S.canvas = (L) => [
     "The Canvas page (`#canvas`) is a prompt-first page builder: describe a page, press Compose page, and a deterministic offline composer turns the prompt into a layout intent and Atlas blocks, then exports one HTML file.",
     "",
@@ -1912,6 +1954,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
       '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG format (`atlas.feedback/1`).',
       '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
+      '- `Atlas.headless` in `_core/atlas.js`: behaviour-only controllers for plain semantic HTML (focusTrap, dialog, menu, tabs, listbox, combobox, toggle, tooltip): state, ARIA and keyboard with no styling.',
       '- `_external/platforms/`: Swift, Kotlin, Dart and React Native token exports with a compact native contract for every component (`atlas.native-component/1`, with schema, index and six starter primitives per platform), plus desktop guidance, embedded notes, voice patterns, email values and the resolved JSON. `MANIFEST.json` (`atlas.platforms/1`) lists every file.',
       '',
       'No network calls and no runtime dependency; telemetry is off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; events stay aggregate, with no personal data and no per-user identifiers.',
@@ -1942,7 +1985,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const fids = G.pages.foundations.map((x) => x.id);
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
-    ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], comps]],
+    ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
     ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
@@ -2116,7 +2159,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '',
       '## Docs',
       `- [Overview](${doc('overview')}): what Atlas is, how it is built and the rules.`,
-      `- [Components](${doc('components')}): every component with its markup, anatomy and notes.`,
+      `- [Components](${doc('components')}): every component with its markup, anatomy and notes, and the headless primitives.`,
       `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
       `- [Governance](${doc('governance')}): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.`,
@@ -2126,7 +2169,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       '## Files',
       `- [Pack](${SITE}/_core/atlas.md): rules, tokens and the markup of every specification in one file for any AI or design tool.`,
       `- [Stylesheet](${SITE}/_core/atlas.css)`,
-      `- [Script](${SITE}/_core/atlas.js)`,
+      `- [Script](${SITE}/_core/atlas.js): component enhancers and the headless primitives (Atlas.headless).`,
       `- [Data](${SITE}/_core/atlas.data.js)`,
       `- [Component contracts index](${SITE}/_core/contracts/index.json): one machine-readable contract per component (${Object.keys(contracts).length}), with schema at _core/contracts/schema.json.`,
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,

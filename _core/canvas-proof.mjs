@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Canvas proof (1.48.0). Loads the prompt-first Canvas page (#canvas) in Chromium, Firefox and
- * WebKit, composes pages from prompts with the deterministic offline composer, checks every value
+ * Canvas proof (1.48.0, extended 1.54.0). Loads the prompt-first Canvas page (#canvas) in Chromium,
+ * Firefox and WebKit, composes pages from prompts with the offline composer using both the Compose
+ * button and the Enter key, checks the page renders on the chosen device frame and that the mobile
+ * prompt sheet gets out of the stage's way, checks every value
  * comes from Atlas tokens, validates the exported single HTML file with the contract validator
  * (_core/validate.mjs), checks the published absolute asset links, download, persistence, undo,
  * inspector, preview, zoom, grid and the responsive layout at 1280, 768, 390 and 320.
@@ -200,6 +202,22 @@ for (const engine of engines) {
   await sleep(100);
   check((await page.textContent('#cv-zoom-label')) === '100%', 'zoom reset button did not set 100%', fails);
 
+  // 2b. Pressing Enter in the prompt composes on the stage; Shift+Enter keeps a new line
+  await page.fill('#cv-prompt', 'Pricing page with three plans');
+  await page.focus('#cv-prompt');
+  await page.keyboard.press('Enter');
+  await sleep(220);
+  const enterCompose = await page.evaluate(() => ({ cards: document.querySelectorAll('#cv-blocks .atlas-card').length, text: document.getElementById('cv-blocks').textContent, intent: document.getElementById('cv-intent').textContent, focused: document.activeElement === document.getElementById('cv-prompt') }));
+  check(enterCompose.cards === 3 && /Pricing/.test(enterCompose.text), 'pressing Enter in the prompt did not compose the pricing page on the stage', fails);
+  check(/Pricing/.test(enterCompose.intent) && enterCompose.focused, 'pressing Enter did not update the intent status or keep focus in the prompt', fails);
+  const beforeShiftEnter = await markup();
+  await page.fill('#cv-prompt', 'Dashboard');
+  await page.focus('#cv-prompt');
+  await page.keyboard.press('Shift+Enter');
+  await sleep(120);
+  const shiftEnter = await page.evaluate(() => ({ value: document.getElementById('cv-prompt').value, intent: document.getElementById('cv-intent').textContent }));
+  check(shiftEnter.value.includes('\n') && /Pricing/.test(shiftEnter.intent) && (await markup()) === beforeShiftEnter, 'Shift+Enter should insert a new line without composing', fails);
+
   // 3. Compose a login page from a prompt: layout intent, theme and spacing token, validated export
   await compose('Login page for Acme with email and password, dark, roomy');
   let m = await markup();
@@ -303,6 +321,27 @@ for (const engine of engines) {
   m = await markup();
   check(m.includes('atlas-table') || m.includes('atlas-data-grid'), 'generic page with a table did not include a table component', fails);
   checkExport(m, 'generic');
+
+  // 8b. The Compose button renders blocks on the chosen device frame (Mobile)
+  await page.click('#cv-device-mobile');
+  await sleep(80);
+  await page.fill('#cv-prompt', 'Contact form with name, email, phone and message, with a warning alert');
+  await page.click('#cv-compose');
+  await sleep(220);
+  const devCompose = await page.evaluate(() => {
+    const stage = document.getElementById('cv-stage'), frame = document.getElementById('cv-frame');
+    const first = stage.querySelector('#cv-blocks [data-cv-id]');
+    const sr = stage.getBoundingClientRect(), fr = first ? first.getBoundingClientRect() : null;
+    return {
+      device: frame.getAttribute('data-device'), frameW: Math.round(frame.getBoundingClientRect().width),
+      blocks: stage.querySelectorAll('#cv-blocks [data-cv-id]').length, text: stage.textContent,
+      inside: !!fr && fr.width > 0 && fr.left >= sr.left - 1 && fr.right <= sr.right + 1,
+    };
+  });
+  check(devCompose.device === 'mobile' && devCompose.frameW === 390, `Compose changed the device frame (${devCompose.device} ${devCompose.frameW}px)`, fails);
+  check(devCompose.blocks >= 5 && /Contact us/.test(devCompose.text) && devCompose.inside, `Compose button did not render blocks on the mobile stage: ${JSON.stringify(devCompose)}`, fails);
+  await page.click('#cv-device-desktop');
+  await sleep(80);
 
   // 9. Persistence: prompt, blocks, device and theme survive a reload
   await compose('Login page with email and password, dark, roomy');
@@ -434,6 +473,17 @@ for (const engine of engines) {
       check(s.panelAttr === 'palette' && s.pal, `Prompt toggle did not open the prompt sheet at ${width}`, fails);
       check(s.palBox.l >= -1 && s.palBox.r <= width + 1 && s.palBox.b <= 901 && s.palBox.t >= 0, `prompt sheet is outside the viewport at ${width}`, fails);
       check(s.docOver <= 1, `page overflows sideways with the prompt sheet open at ${width} (doc ${s.docOver})`, fails);
+      await page.fill('#cv-prompt', 'Login page with email and password, dark, roomy');
+      await page.click('#cv-compose'); await sleep(220);
+      const sheetCompose = await page.evaluate(() => {
+        const app = document.getElementById('cv-app'), pal = document.getElementById('cv-palette-panel'), stage = document.getElementById('cv-stage');
+        const pb = pal.getBoundingClientRect(), sb = stage.getBoundingClientRect();
+        const covered = getComputedStyle(pal).display !== 'none' ? Math.max(0, Math.min(window.innerHeight, pb.bottom) - Math.max(0, sb.top)) : 0;
+        return { panel: app.getAttribute('data-panel'), blocks: document.querySelectorAll('#cv-blocks [data-cv-id]').length, text: stage.textContent, covered, stageH: sb.height };
+      });
+      check(sheetCompose.panel === 'none' && sheetCompose.covered <= 1, `composing in the prompt sheet at ${width}px left it covering the stage`, fails);
+      check(sheetCompose.blocks >= 4 && /Sign in/.test(sheetCompose.text) && sheetCompose.stageH > 0, `Compose in the prompt sheet at ${width}px did not render the page on the stage`, fails);
+      await page.click('#cv-pal-btn'); await sleep(160);
       await page.click('#cv-palette-panel .ds-cv-panel-close'); await sleep(140);
       check((await page.locator('#cv-app').getAttribute('data-panel')) === 'none', `prompt sheet close did not collapse it at ${width}`, fails);
       await page.click('#cv-insp-btn'); await sleep(160);
