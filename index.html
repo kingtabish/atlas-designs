@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.51.0">
+<meta name="atlas-version" content="1.52.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.51.0",
+  "version": "1.52.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -34,7 +34,7 @@
   "url": "https://atlas-designs-iota.vercel.app/",
   "description": "Documentation, tokens and components for Atlas Design, with llms.txt, llms-full.txt, robots.txt and sitemap.xml at the root.",
   "inLanguage": "en",
-  "version": "1.51.0"
+  "version": "1.52.0"
 }
 </script>
 <script type="application/ld+json" id="ds-ld-org">
@@ -54,7 +54,7 @@
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
-  body { margin: 0; background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); }
+  body { margin: 0; min-block-size: 100vh; display: flex; flex-direction: column; background: var(--atlas-color-bg-canvas); color: var(--atlas-color-text-primary); }
   .ds-top { position: sticky; top: 0; z-index: var(--atlas-z-1100); background: var(--atlas-color-bg-nav); color: var(--atlas-color-text-on-nav); }
   .ds-top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-4); padding: var(--atlas-space-3) var(--atlas-space-6); }
   .ds-brand { display: flex; align-items: baseline; gap: var(--atlas-space-2); margin-inline-end: auto; color: var(--atlas-color-text-on-nav); text-decoration: none; }
@@ -64,15 +64,38 @@
   .ds-brand small { color: var(--atlas-color-text-on-nav-muted); font-size: var(--atlas-font-size-10); }
   .ds-prefs { display: flex; flex-wrap: wrap; gap: var(--atlas-space-3); }
   .ds-prefs label { display: flex; align-items: center; gap: var(--atlas-space-2); font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-on-nav-muted); }
-  .ds-shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: calc(100vh - var(--ds-top-h)); }
-  .ds-side { border-inline-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); background: var(--atlas-color-bg-surface); padding: var(--atlas-space-4); position: sticky; top: var(--ds-top-h); align-self: start; max-height: calc(100vh - var(--ds-top-h)); overflow: auto; }
-  .ds-side h2 { margin: var(--atlas-space-5) 0 var(--atlas-space-1); font-size: var(--atlas-font-size-10); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
-  .ds-side ul { list-style: none; margin: 0; padding: 0; }
-  .ds-side a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-font-size-14); }
-  .ds-side a:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
-  .ds-side a[aria-current="page"] { background: var(--atlas-color-bg-selected); color: var(--atlas-color-text-primary); }
-  .ds-side .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); }
-  .ds-main { padding: var(--atlas-space-8) var(--atlas-space-8) var(--atlas-space-16); min-width: 0; max-width: 72rem; }
+  /* 1.52.0: one top bar and a click-open mega menu replace the left sidebar; every page runs full width. */
+  .ds-menu-btn { display: inline-flex; align-items: center; gap: var(--atlas-space-1); min-block-size: var(--atlas-size-32); padding: 0 var(--atlas-space-3); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-inverse-muted); border-radius: var(--atlas-radius-md); background: transparent; color: var(--atlas-color-text-on-nav); font: inherit; font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); cursor: pointer; }
+  .ds-menu-btn:hover { background: var(--atlas-color-bg-nav-hover); color: var(--atlas-color-text-on-nav); }
+  .ds-menu-btn[aria-expanded="true"] { background: var(--atlas-color-bg-nav-hover); border-color: var(--atlas-color-text-on-nav-muted); }
+  .ds-menu-btn svg { flex: none; }
+  .ds-mega-scrim { position: fixed; inset: 0; z-index: var(--atlas-z-1000); background: var(--atlas-color-bg-scrim); opacity: 0.5; }
+  .ds-mega-scrim[hidden] { display: none; }
+  html.ds-menu-open { overflow: hidden; }
+  .ds-mega { position: absolute; inset-inline: 0; top: 100%; max-block-size: calc(100vh - var(--ds-top-h)); max-block-size: calc(100dvh - var(--ds-top-h)); overflow: auto; background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); box-shadow: var(--atlas-elevation-4); }
+  .ds-mega[hidden] { display: none; }
+  .ds-mega-inner { max-inline-size: 90rem; margin-inline: auto; padding: var(--atlas-space-5) var(--atlas-space-6) var(--atlas-space-8); display: grid; gap: var(--atlas-space-5); }
+  .ds-mega-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2) var(--atlas-space-3); }
+  .ds-mega-search { flex: 1 1 16rem; min-inline-size: 0; max-inline-size: 30rem; }
+  .ds-mega-search .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
+  .ds-mega-head .ds-filter-status { margin: 0; }
+  .ds-mega-close { margin-inline-start: auto; }
+  .ds-mega-grid { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: var(--atlas-space-6); align-items: start; }
+  .ds-mega-col { display: grid; gap: var(--atlas-space-4); align-content: start; min-inline-size: 0; }
+  .ds-mega-sec { display: grid; gap: var(--atlas-space-1); min-inline-size: 0; }
+  .ds-mega-sec h2, .ds-mega-group h3 { margin: 0; font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: var(--atlas-font-weight-400); }
+  .ds-mega h2[data-current="true"], .ds-mega h3[data-current="true"] { color: var(--atlas-color-text-primary); }
+  .ds-mega ul { list-style: none; margin: 0; padding: 0; }
+  .ds-mega a { display: block; padding: var(--atlas-space-1) var(--atlas-space-2); border-radius: var(--atlas-radius-md); border-inline-start: 3px solid transparent; color: var(--atlas-color-text-secondary); text-decoration: none; font-size: var(--atlas-font-size-14); line-height: var(--atlas-leading-18); }
+  .ds-mega a:hover { background: var(--atlas-color-bg-hover); color: var(--atlas-color-text-primary); }
+  .ds-mega a[aria-current="page"] { background: var(--atlas-color-bg-selected); border-inline-start-color: var(--atlas-color-action-primary-bg); color: var(--atlas-color-text-primary); }
+  .ds-mega .ds-count { color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); }
+  .ds-mega-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--atlas-space-4); align-items: start; }
+  .ds-mega-group { display: grid; gap: var(--atlas-space-1); min-inline-size: 0; }
+  .ds-mega-list { columns: 8.5rem; column-gap: var(--atlas-space-3); }
+  .ds-mega-list li { break-inside: avoid; }
+  .ds-mega .ds-empty { padding: var(--atlas-space-2) 0; }
+  .ds-main { flex: 1 1 auto; padding: var(--atlas-space-8) var(--atlas-space-8) var(--atlas-space-16); min-inline-size: 0; box-sizing: border-box; }
   /* Long paths and tokens in prose wrap instead of pushing the page sideways at 320px. */
   .ds-main :where(p, li, dd, dt, td, th, figcaption) { overflow-wrap: anywhere; }
   .ds-crumb { margin: 0 0 var(--atlas-space-3); }
@@ -182,15 +205,12 @@
   .ds-main td .atlas-button { white-space: nowrap; }
   .ds-dd pre { margin: 0; border-radius: 0; max-height: 16rem; overflow: auto; }
   .ds-ratio[data-pass="false"] { color: var(--atlas-color-text-required); }
-  @media (max-width: 900px) { .ds-tree li { grid-template-columns: 1fr; } .ds-shell { grid-template-columns: 1fr; } .ds-side { position: static; max-height: none; border-inline-end: 0; } .ds-main { padding: var(--atlas-space-5); } }
+  @media (max-width: 900px) { .ds-tree li { grid-template-columns: 1fr; } .ds-main { padding: var(--atlas-space-5); } }
   /* Canvas (1.40.0): application shell for the page builder. Chrome is ds-cv-* and never reaches the exported markup. */
   .ds-top-link { color: var(--atlas-color-text-on-nav); text-decoration: none; font-size: var(--atlas-font-size-12); margin-inline-end: var(--atlas-space-4); }
   .ds-top-link:hover, .ds-top-link:focus-visible { text-decoration: underline; }
-  .ds-canvas-on .ds-shell { grid-template-columns: minmax(0, 1fr); }
-  .ds-canvas-on .ds-side { display: none; }
-  .ds-canvas-on .ds-main { max-inline-size: none; padding: 0; }
+  .ds-canvas-on .ds-main { padding: 0; }
   .ds-canvas-on .ds-crumb, .ds-canvas-on .ds-foot { display: none; }
-  .ds-canvas-on .ds-shell { min-height: calc(100vh - var(--ds-top-h)); }
   .ds-canvas-on .ds-cv-app { border-radius: 0; border-inline: 0; border-block-end: 0; box-shadow: none; }
 
   .ds-cv-app {
@@ -485,10 +505,6 @@
   .ds-stats .atlas-stat { min-inline-size: 0; }
   @media (max-width: 1100px) { .ds-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .ds-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .ds-side a { border-inline-start: 3px solid transparent; }
-  .ds-side a[aria-current="page"] { border-inline-start-color: var(--atlas-color-action-primary-bg); color: var(--atlas-color-text-primary); }
-  .ds-side h2[data-current="true"] { color: var(--atlas-color-text-primary); }
-  .ds-nav-toggle { display: none; }
   .ds-filter-status { margin: var(--atlas-space-1) 0 0; min-block-size: 1.1em; font-size: var(--atlas-font-size-12); color: var(--atlas-color-text-tertiary); }
   .ds-filter-status:empty { display: none; }
   .ds-filter-hint { margin: var(--atlas-space-1) 0 var(--atlas-space-2); font-size: var(--atlas-font-size-10); color: var(--atlas-color-text-tertiary); }
@@ -513,13 +529,12 @@
   .atlas-button[data-copied] { border-color: var(--atlas-color-status-success-border); }
   .ds-summary-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--atlas-space-2); margin: 0 0 var(--atlas-space-4); }
   @media (max-width: 900px) {
-    .ds-top { position: static; }
-    .ds-side { padding: var(--atlas-space-3) var(--atlas-space-4); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
-    .ds-nav-toggle { display: inline-flex; inline-size: 100%; justify-content: center; }
-    .ds-nav-panel { display: none; margin-block-start: var(--atlas-space-3); }
-    .ds-side[data-open] .ds-nav-panel { display: block; }
+    .ds-mega { position: fixed; inset: 0; max-block-size: none; block-size: 100vh; block-size: 100dvh; border-block-end: 0; }
+    .ds-mega-inner { padding: var(--atlas-space-4) var(--atlas-space-4) var(--atlas-space-8); }
+    .ds-mega-grid { grid-template-columns: minmax(0, 1fr); gap: var(--atlas-space-5); }
+    .ds-mega-groups { grid-template-columns: minmax(0, 1fr); }
     .ds-main { padding: var(--atlas-space-5) var(--atlas-space-4) var(--atlas-space-12); }
-    .ds-main > h2, .ds-main > h3 { scroll-margin-block-start: var(--atlas-space-4); }
+    .ds-main > h2, .ds-main > h3 { scroll-margin-block-start: calc(var(--ds-top-h) + var(--atlas-space-4)); }
   }
   @media (max-width: 640px) {
     .ds-top-inner { padding: var(--atlas-space-2) var(--atlas-space-4); gap: var(--atlas-space-2) var(--atlas-space-3); }
@@ -568,8 +583,7 @@
      The Overview set the rhythm; every route type now shares it: the same page header, section spacing and
      type scale, surface and card treatment, table and code-block presentation, links and buttons, sidebar and
      top bar states, and the same subtle motion with a reduced-motion fallback. Tokens and ds-* classes only. */
-  :root { --ds-content-max: 72rem; }
-  .ds-main { max-inline-size: var(--ds-content-max); }
+  /* 1.52.0: pages run full width; reading measures live on prose only. */
 
   /* Page header: eyebrow, title, lead on every route, at the same sizes and spacing. */
   .ds-page-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--atlas-space-2); margin-block-end: var(--atlas-space-8); min-inline-size: 0; }
@@ -614,14 +628,9 @@
   .ds-preview, .ds-codebar, .ds-toc { border-color: var(--atlas-color-border-subtle); }
   .ds-example { margin-block-end: var(--atlas-space-8); }
 
-  /* Sidebar: overline group labels, calmer links and a visible focus ring. */
-  .ds-side { padding-block: var(--atlas-space-5); }
-  .ds-side h2 { margin-block: var(--atlas-space-6) var(--atlas-space-1); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: var(--atlas-font-weight-400); }
-  .ds-side h2:first-of-type { margin-block-start: var(--atlas-space-2); }
-  .ds-side a { padding-block: var(--atlas-space-1-5); line-height: var(--atlas-leading-18); border-radius: var(--atlas-radius-md); }
-  .ds-side .atlas-text-field { inline-size: 100%; box-sizing: border-box; }
+  /* Mega menu: overline group labels, calmer links and a visible focus ring. */
   .ds-filter-hint { margin-block: var(--atlas-space-2) var(--atlas-space-1); }
-  .ds-side a:focus-visible, .ds-side summary:focus-visible, .ds-linkbtn:focus-visible, .ds-toc-link:focus-visible, .ds-foot-links a:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
+  .ds-mega a:focus-visible, .ds-mega button:focus-visible, .ds-mega input:focus-visible, .ds-mega summary:focus-visible, .ds-linkbtn:focus-visible, .ds-toc-link:focus-visible, .ds-foot-links a:focus-visible, .ds-menu-close:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
 
   /* Top bar and footer: same overline scale, quiet hover fill and an inverse focus ring. */
   .ds-top { border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-inverse-muted); }
@@ -629,12 +638,11 @@
   .ds-brand small { font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; }
   .ds-top-link { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); padding-inline: var(--atlas-space-2); border-radius: var(--atlas-radius-md); color: var(--atlas-color-text-on-nav-muted); margin-inline-end: 0; }
   .ds-top-link:hover { color: var(--atlas-color-text-on-nav); background: var(--atlas-color-bg-nav-hover); text-decoration: none; }
-  .ds-top a:focus-visible, .ds-prefs :focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus-on-inverse); outline-offset: var(--atlas-space-0-5); border-radius: var(--atlas-radius-sm); }
+  .ds-top a:focus-visible, .ds-top button:focus-visible, .ds-prefs :focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus-on-inverse); outline-offset: var(--atlas-space-0-5); border-radius: var(--atlas-radius-sm); }
   .ds-foot { border-color: var(--atlas-color-border-subtle); }
   .ds-foot-inner { padding-block: var(--atlas-space-5); color: var(--atlas-color-text-secondary); }
   .ds-brand { align-items: center; min-block-size: var(--atlas-size-24); }
   .ds-linkbtn { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); }
-  .ds-side summary { padding-block: var(--atlas-space-1); line-height: var(--atlas-leading-18); }
   .ds-foot-links a { display: inline-flex; align-items: center; min-block-size: var(--atlas-size-24); text-decoration: none; border-radius: var(--atlas-radius-sm); }
   .ds-foot-links a:hover { text-decoration: underline; }
 
@@ -655,12 +663,12 @@
     .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: ds-rise var(--atlas-motion-duration-500) var(--atlas-easing-decelerate) backwards; }
     .ds-links > :nth-child(3n+2), .ds-cols > :nth-child(3n+2), .ds-ov-grid > :nth-child(3n+2) { animation-delay: var(--atlas-motion-duration-100); }
     .ds-links > :nth-child(3n+3), .ds-cols > :nth-child(3n+3), .ds-ov-grid > :nth-child(3n+3) { animation-delay: calc(var(--atlas-motion-duration-100) * 2); }
-    .ds-side a, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), box-shadow var(--atlas-motion-duration-200) var(--atlas-easing-standard), transform var(--atlas-motion-duration-200) var(--atlas-easing-standard); }
+    .ds-mega a, .ds-menu-btn, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), box-shadow var(--atlas-motion-duration-200) var(--atlas-easing-standard), transform var(--atlas-motion-duration-200) var(--atlas-easing-standard); }
     .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: translateY(-2px); border-color: var(--atlas-color-border-strong); box-shadow: var(--atlas-elevation-2); }
   }
   @media (prefers-reduced-motion: reduce) {
     .ds-main[data-enter], .ds-links > *, .ds-cols > *, .ds-ov-grid > * { animation: none; }
-    .ds-side a, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
+    .ds-mega a, .ds-menu-btn, .ds-top-link, .ds-foot-links a, .ds-toc-link, .ds-linkbtn, .ds-codebar summary, .ds-links .ds-card { transition: none; }
     .ds-links a:hover .ds-card, .ds-links a:focus-visible .ds-card { transform: none; }
   }
 </style>
@@ -668,9 +676,14 @@
 <body>
 <div class="ds-progress" id="ds-progress" aria-hidden="true"></div>
 <a class="atlas-skip-link" href="#ds-main">Skip to main content</a>
+<div class="ds-mega-scrim" id="ds-mega-scrim" hidden></div>
 <header class="ds-top">
   <div class="ds-top-inner">
     <a class="ds-brand" href="#overview"><b>Atlas Design</b><small id="ds-version"></small></a>
+    <button type="button" class="ds-menu-btn" id="ds-menu-toggle" aria-expanded="false" aria-controls="ds-mega" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
     <a class="ds-top-link" href="#canvas">Canvas</a>
     <form class="ds-prefs" aria-label="Preview settings" onsubmit="return false">
       <label>Theme <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="theme"><option>light</option><option>dark</option><option>auto</option></select></span></label>
@@ -678,21 +691,23 @@
       <label id="ds-brand-pick" hidden>Brand <span class="atlas-select-wrap"><select class="atlas-select" data-size="sm" data-pref="brand"></select></span></label>
     </form>
   </div>
-</header>
-<div class="ds-shell">
-  <nav class="ds-side" aria-label="Design system">
-    <button type="button" class="atlas-button ds-nav-toggle" data-variant="secondary" id="ds-nav-toggle" aria-expanded="false" aria-controls="ds-nav-panel">Browse pages</button>
-    <div class="ds-nav-panel" id="ds-nav-panel">
-      <label class="atlas-sr-only" for="ds-filter">Filter pages and components</label>
-      <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Filter pages and components" autocomplete="off" aria-controls="ds-nav">
-      <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
-      <button type="button" class="ds-linkbtn" id="ds-filter-clear" data-clear-filter hidden>Clear filter</button>
-      <p class="ds-filter-hint" aria-hidden="true"><kbd class="atlas-kbd">/</kbd> to filter, <kbd class="atlas-kbd">Esc</kbd> to clear</p>
-      <div id="ds-nav"></div>
+  <div class="ds-mega" id="ds-mega" role="dialog" aria-modal="true" aria-label="Browse Atlas Design" hidden>
+    <div class="ds-mega-inner">
+      <div class="ds-mega-head">
+        <div class="ds-mega-search">
+          <label class="atlas-sr-only" for="ds-filter">Search pages and components</label>
+          <input class="atlas-text-field" data-size="sm" id="ds-filter" type="search" placeholder="Search pages and components" autocomplete="off" aria-controls="ds-nav">
+        </div>
+        <p class="ds-filter-status" id="ds-filter-status" role="status" aria-live="polite"></p>
+        <button type="button" class="ds-linkbtn" id="ds-filter-clear" data-clear-filter hidden>Clear search</button>
+        <p class="ds-filter-hint" aria-hidden="true"><kbd class="atlas-kbd">/</kbd> to search, <kbd class="atlas-kbd">Esc</kbd> to close</p>
+        <button type="button" class="atlas-button ds-mega-close" data-variant="secondary" data-size="sm" id="ds-mega-close">Close</button>
+      </div>
+      <div class="ds-mega-grid" id="ds-nav"></div>
     </div>
-  </nav>
-  <main class="ds-main" id="ds-main" tabindex="-1"></main>
-</div>
+  </div>
+</header>
+<main class="ds-main" id="ds-main" tabindex="-1"></main>
 <footer class="ds-foot" id="ds-foot">
   <div class="ds-foot-inner">
     <p><b>Atlas Design</b> · version <data id="ds-foot-version" value="">—</data> · released <time id="ds-foot-date" datetime="">—</time></p>
@@ -797,40 +812,73 @@
     });
   });
 
-  // ---------------------------------------------------------------- navigation
+  // ---------------------------------------------------------------- navigation (top bar mega menu)
   const GUIDE = G.pages.guides.map((x) => [x.id, x.title]);
   const FOUND = G.pages.foundations.map((x) => [x.id, x.title]);
+  const SHORT_GROUP = { forms: 'Forms', overlays: 'Overlays', data: 'Data display' };
   const nav = document.getElementById('ds-nav');
   const filterInput = document.getElementById('ds-filter');
   const filterClear = document.getElementById('ds-filter-clear');
   const filterStatus = document.getElementById('ds-filter-status');
-  const sideEl = document.querySelector('.ds-side');
-  const navToggle = document.getElementById('ds-nav-toggle');
+  const mega = document.getElementById('ds-mega');
+  const megaScrim = document.getElementById('ds-mega-scrim');
+  const menuToggle = document.getElementById('ds-menu-toggle');
+  const megaClose = document.getElementById('ds-mega-close');
   let currentHref = '#overview';
-  const openNavPanel = () => { if (navToggle && sideEl && window.matchMedia('(max-width: 900px)').matches && sideEl.getAttribute('data-open') === null) { sideEl.setAttribute('data-open', ''); navToggle.setAttribute('aria-expanded', 'true'); } };
-  if (navToggle && sideEl) {
-    navToggle.addEventListener('click', () => {
-      const open = sideEl.getAttribute('data-open') === null;
-      if (open) sideEl.setAttribute('data-open', ''); else sideEl.removeAttribute('data-open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
+  let menuReturn = null;
+  const menuOpen = () => !!(mega && !mega.hidden);
+  const menuFocusables = () => [...mega.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => !el.hidden && el.getClientRects().length > 0);
+  const openMenu = () => {
+    if (!mega || menuOpen()) return;
+    menuReturn = document.activeElement && document.activeElement !== document.body ? document.activeElement : menuToggle;
+    if (filterInput.value) { filterInput.value = ''; navHtml(''); }
+    mega.hidden = false;
+    if (megaScrim) megaScrim.hidden = false;
+    menuToggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('ds-menu-open');
+    filterInput.focus();
+  };
+  const closeMenu = (restore) => {
+    if (!mega || !menuOpen()) return;
+    mega.hidden = true;
+    if (megaScrim) megaScrim.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('ds-menu-open');
+    if (restore !== false) { const back = menuReturn && menuReturn.isConnected ? menuReturn : menuToggle; if (back && back.focus) back.focus(); }
+    menuReturn = null;
+  };
+  if (menuToggle && mega) menuToggle.addEventListener('click', () => { if (menuOpen()) closeMenu(); else openMenu(); });
+  if (megaScrim) megaScrim.addEventListener('click', () => closeMenu());
+  if (megaClose) megaClose.addEventListener('click', () => closeMenu());
+  document.addEventListener('click', (e) => {
+    if (!menuOpen()) return;
+    const t = e.target;
+    if (t && t.closest && (t.closest('#ds-mega') || t.closest('#ds-menu-toggle'))) return;
+    closeMenu(false);
+  });
   const navHtml = (q) => {
     const raw = (q || '').trim();
     const qq = raw.toLowerCase().replace(/-/g, ' ');
     const has = (s) => !qq || String(s == null ? '' : s).toLowerCase().replace(/-/g, ' ').includes(qq);
     const guideHits = GUIDE.filter(([id, l]) => has(id) || has(l));
     const foundHits = FOUND.filter(([id, l]) => has(id) || has(l));
-    const grp = (h, list, count) => `<h2>${h}${count ? ` <span class="ds-count">${list.length}</span>` : ''}</h2><ul>${list.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul>`;
-    let out = '';
-    if (guideHits.length) out += grp('Guides', guideHits, raw);
-    if (foundHits.length) out += grp('Foundations', foundHits, raw);
+    const ul = (items) => `<ul>${items.map(([id, l]) => `<li><a href="#${id}">${esc(l)}</a></li>`).join('')}</ul>`;
+    const sec = (title, body, count) => `<section class="ds-mega-sec"><h2>${title}${raw ? ` <span class="ds-count">${count}</span>` : ''}</h2>${body}</section>`;
+    let left = '';
+    if (guideHits.length) left += sec('Guides', ul(guideHits), guideHits.length);
+    if (foundHits.length) left += sec('Foundations', ul(foundHits), foundHits.length);
+    let groupsHtml = '', compCount = 0;
     for (const [g, label] of D.groups) {
       const list = S.filter((s) => s.group === g && (has(s.name) || (raw && has(s.description))));
       if (!list.length) continue;
-      out += `<h2>${esc(label)} <span class="ds-count">${list.length}</span></h2><ul>${list.map((s) => `<li><a href="#c/${s.name}">${esc(title(s.name))}</a></li>`).join('')}</ul>`;
+      compCount += list.length;
+      groupsHtml += `<section class="ds-mega-group"><h3>${esc(SHORT_GROUP[g] || label)}${raw ? ` <span class="ds-count">${list.length}</span>` : ''}</h3><ul class="ds-mega-list">${list.map((s) => `<li><a href="#c/${s.name}">${esc(title(s.name))}</a></li>`).join('')}</ul></section>`;
     }
-    if (!out) out = `<div class="ds-empty"><p class="atlas-type-body-sm atlas-color-secondary">Nothing matches “${esc(raw)}”. Check the spelling, or <button type="button" class="ds-linkbtn" data-clear-filter>clear the filter</button> to see everything.</p></div>`;
+    const right = compCount ? sec('Components', `<div class="ds-mega-groups">${groupsHtml}</div>`, compCount) : '';
+    let out = '';
+    if (left) out += `<div class="ds-mega-col">${left}</div>`;
+    if (right) out += `<div class="ds-mega-col">${right}</div>`;
+    if (!out) out = `<div class="ds-empty"><p class="atlas-type-body-sm atlas-color-secondary">Nothing matches “${esc(raw)}”. Check the spelling, or <button type="button" class="ds-linkbtn" data-clear-filter>clear the search</button> to see everything.</p></div>`;
     nav.innerHTML = out;
     const count = nav.querySelectorAll('a').length;
     if (filterStatus) filterStatus.textContent = raw ? (count ? `${count} ${count === 1 ? 'match' : 'matches'} for “${raw}”` : `No matches for “${raw}”`) : '';
@@ -841,14 +889,10 @@
     const cur = href || currentHref;
     let act = null;
     nav.querySelectorAll('a').forEach((x) => { const on = x.getAttribute('href') === cur; if (on) { x.setAttribute('aria-current', 'page'); act = x; } else x.removeAttribute('aria-current'); });
-    nav.querySelectorAll('h2').forEach((h) => h.removeAttribute('data-current'));
+    nav.querySelectorAll('h2, h3').forEach((h) => h.removeAttribute('data-current'));
     if (act) {
-      const ul = act.closest('ul'), h2 = ul && ul.previousElementSibling;
-      if (h2 && h2.tagName === 'H2') h2.setAttribute('data-current', 'true');
-      if (sideEl && sideEl.scrollHeight > sideEl.clientHeight && window.matchMedia('(min-width: 901px)').matches) {
-        const sr = sideEl.getBoundingClientRect(), ar = act.getBoundingClientRect();
-        if (ar.top < sr.top + 8 || ar.bottom > sr.bottom - 8) sideEl.scrollTop += ar.top - sr.top - sr.height / 2;
-      }
+      const sec = act.closest('.ds-mega-sec, .ds-mega-group'), h = sec && sec.querySelector('h2, h3');
+      if (h) h.setAttribute('data-current', 'true');
     }
   };
   filterInput.addEventListener('input', (e) => navHtml(e.target.value));
@@ -858,7 +902,7 @@
     filterInput.value = ''; navHtml(''); filterInput.focus();
   });
   nav.addEventListener('click', (e) => {
-    if (e.target.closest('a') && window.matchMedia('(max-width: 900px)').matches && sideEl && navToggle) { sideEl.removeAttribute('data-open'); navToggle.setAttribute('aria-expanded', 'false'); }
+    if (e.target.closest('a')) closeMenu();
   });
 
   // ---------------------------------------------------------------- pages
@@ -2032,6 +2076,7 @@
   });
   document.addEventListener('keydown', (e) => {
     if (!document.getElementById('cv-app') || !CV) return;
+    if (document.documentElement.classList.contains('ds-menu-open')) return;
     const t = e.target;
     if (cvPreviewOpen) { if (e.key === 'Escape') { e.preventDefault(); cvTogglePreview(false); } return; }
     if (cvAddOpen && e.key === 'Escape') { e.preventDefault(); cvAddMenuOpen(false); const ab = document.getElementById('cv-add-btn'); if (ab) ab.focus(); return; }
@@ -2313,7 +2358,7 @@
       // A guessed or stale link used to land on Overview with no word about it, which reads as success.
       const near = nearPages(h);
       const sug = near.length ? ` Did you mean ${near.map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(', ')}?` : '';
-      const notice = `<div class="ds-notice" role="status"><p><strong>No page called “${esc(h)}”.</strong> Showing Overview instead.${sug} <a href="#overview">Overview</a> lists every page, or use the search in the sidebar.</p></div>`;
+      const notice = `<div class="ds-notice" role="status"><p><strong>No page called “${esc(h)}”.</strong> Showing Overview instead.${sug} <a href="#overview">Overview</a> lists every page, or use the search in the menu.</p></div>`;
       $main.innerHTML = notice + P.overview();
       pageTitle = 'Page not found';
       navHref = '#overview';
@@ -2376,18 +2421,26 @@
       if (target) { if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea')) target.setAttribute('tabindex', '-1'); target.focus(); }
     }
   });
-  window.addEventListener('hashchange', () => { route(); $main.focus({ preventScroll: true }); window.scrollTo(0, 0); if (document.getElementById('cv-app')) cvFitApp(); });
+  window.addEventListener('hashchange', () => { if (menuOpen()) closeMenu(false); route(); $main.focus({ preventScroll: true }); window.scrollTo(0, 0); if (document.getElementById('cv-app')) cvFitApp(); });
   const skipLink = document.querySelector('.atlas-skip-link');
   if (skipLink) skipLink.addEventListener('click', (e) => { e.preventDefault(); $main.focus(); $main.scrollIntoView({ block: 'start' }); });
   document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (menuOpen()) {
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+      if (e.key === 'Tab') {
+        const f = menuFocusables();
+        if (!f.length) { e.preventDefault(); return; }
+        const first = f[0], last = f[f.length - 1], active = document.activeElement;
+        if (e.shiftKey && (active === first || !mega.contains(active))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (active === last || !mega.contains(active))) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if (e.defaultPrevented) return;
     const t = e.target;
     const typing = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]');
-    if (e.key === '/' && !typing) {
-      e.preventDefault(); openNavPanel(); filterInput.focus(); if (filterInput.select) filterInput.select();
-    } else if (e.key === 'Escape' && t && t.id === 'ds-filter' && t.value) {
-      t.value = ''; navHtml('');
-    }
+    if (e.key === '/' && !typing) { e.preventDefault(); openMenu(); }
   });
   navHtml('');
   route();

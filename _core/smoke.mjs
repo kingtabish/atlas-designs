@@ -64,7 +64,7 @@ if (process.argv.includes('--harness')) {
   const [index, d, js] = await Promise.all([get('/index.html'), get('/_core/atlas.data.js'), get('/_core/atlas.js')]);
   const body = await index.text();
   server.close();
-  const ok = index.status === 200 && body.includes('<html') && d.status === 200 && js.status === 200 && routes.length > 100;
+  const ok = index.status === 200 && body.includes('<html') && body.includes('id="ds-mega"') && body.includes('id="ds-menu-toggle"') && d.status === 200 && js.status === 200 && routes.length > 100;
   console.log(`${ok ? 'harness ok' : 'harness failed'}: index.html ${index.status}, atlas.data.js ${d.status}, atlas.js ${js.status}, ${routes.length} routes`);
   process.exit(ok ? 0 : 1);
 }
@@ -207,6 +207,63 @@ if (!telemetryOn.on || telemetryOn.rejected !== false || telemetryOn.tracked !==
   failures += 1;
   console.log('FAIL telemetry-optin: ' + JSON.stringify(telemetryOn) + ' hits ' + JSON.stringify(telemetryHits));
 }
+
+// Shell: the top-bar Menu button opens the mega panel (click, search, focus trap, Esc, click outside, small-screen sheet).
+await page.setViewportSize({ width: 1280, height: 900 });
+notes.length = 0;
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(150);
+await page.click('#ds-menu-toggle');
+await page.waitForTimeout(100);
+const menuOpenState = await page.evaluate(() => {
+  const m = document.getElementById('ds-mega'), t = document.getElementById('ds-menu-toggle');
+  const heads = [...m.querySelectorAll('h2, h3')].map((h) => h.textContent.replace(/\s+/g, ' ').trim());
+  return {
+    open: !m.hidden, expanded: t.getAttribute('aria-expanded'), focused: document.activeElement === document.getElementById('ds-filter'),
+    links: m.querySelectorAll('a[href]').length, guides: heads.includes('Guides'), foundations: heads.includes('Foundations'),
+    components: heads.includes('Components'), forms: heads.includes('Forms'), overlays: heads.includes('Overlays'), data: heads.includes('Data display'),
+    sidebar: !!document.querySelector('.ds-side, .ds-shell'),
+  };
+});
+if (!menuOpenState.open || menuOpenState.expanded !== 'true' || !menuOpenState.focused || menuOpenState.links < 130 || !menuOpenState.guides || !menuOpenState.foundations || !menuOpenState.components || !menuOpenState.forms || !menuOpenState.overlays || !menuOpenState.data || menuOpenState.sidebar) {
+  failures += 1;
+  console.log('FAIL menu-open: ' + JSON.stringify(menuOpenState));
+}
+const menuList = () => page.evaluate(() => {
+  const m = document.getElementById('ds-mega');
+  const f = [...m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')].filter((el) => !el.hidden && el.getClientRects().length);
+  return { first: f[0] && (f[0].id || f[0].textContent.trim().slice(0, 20)), count: f.length };
+});
+const menuFocus = () => page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.textContent.trim().slice(0, 20)));
+const mlist = await menuList();
+await page.evaluate(() => { const m = document.getElementById('ds-mega'); const f = [...m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')].filter((el) => !el.hidden && el.getClientRects().length); f[f.length - 1].focus(); });
+await page.keyboard.press('Tab');
+const forwardTo = await menuFocus();
+if (mlist.count < 50 || forwardTo !== mlist.first) { failures += 1; console.log(`FAIL menu-trap: Tab from the last control landed on ${forwardTo}, expected ${mlist.first}`); }
+await page.type('#ds-filter', 'calendar');
+await page.waitForTimeout(80);
+const filtered = await page.evaluate(() => ({ links: document.querySelectorAll('#ds-nav a[href]').length, status: document.getElementById('ds-filter-status').textContent, clearShown: !document.getElementById('ds-filter-clear').hidden }));
+if (!filtered.links || filtered.links > 12 || !/match/.test(filtered.status) || !filtered.clearShown) { failures += 1; console.log('FAIL menu-search: ' + JSON.stringify(filtered)); }
+await page.keyboard.press('Escape');
+await page.waitForTimeout(80);
+const closed = await page.evaluate(() => ({ hidden: document.getElementById('ds-mega').hidden, expanded: document.getElementById('ds-menu-toggle').getAttribute('aria-expanded'), focus: document.activeElement && document.activeElement.id }));
+if (!closed.hidden || closed.expanded !== 'false' || closed.focus !== 'ds-menu-toggle') { failures += 1; console.log('FAIL menu-close: ' + JSON.stringify(closed)); }
+await page.keyboard.press('/');
+await page.waitForTimeout(80);
+const slashOpen = await page.evaluate(() => !document.getElementById('ds-mega').hidden && document.activeElement === document.getElementById('ds-filter'));
+if (!slashOpen) { failures += 1; console.log('FAIL menu-slash: "/" did not open the menu with search focused'); }
+await page.evaluate(() => document.getElementById('ds-mega-scrim').click());
+await page.waitForTimeout(80);
+if (!(await page.evaluate(() => document.getElementById('ds-mega').hidden))) { failures += 1; console.log('FAIL menu-outside: clicking outside the panel did not close it'); }
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}#overview`, { waitUntil: 'load' });
+await page.waitForTimeout(120);
+await page.click('#ds-menu-toggle');
+await page.waitForTimeout(100);
+const sheet = await page.evaluate(() => { const m = document.getElementById('ds-mega'), r = m.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), vw: window.innerWidth, vh: window.innerHeight, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+if (sheet.h < sheet.vh - 1 || sheet.w < sheet.vw - 1 || sheet.overflow > 0) { failures += 1; console.log('FAIL menu-sheet: ' + JSON.stringify(sheet)); }
+await page.keyboard.press('Escape');
+await page.setViewportSize({ width: 1280, height: 900 });
 
 await browser.close();
 server.close();

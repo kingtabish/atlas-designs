@@ -72,22 +72,20 @@ const failedRoutes = [];
 const list = only ? routes.filter((r) => r === only) : routes;
 if (!list.length) { console.error(`No route named ${only}`); await browser.close(); server.close(); process.exit(1); }
 
-for (const route of list) {
-  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
-  await page.waitForTimeout(150);
-  const result = await page.evaluate(async (source) => {
-    // eslint-disable-next-line no-eval
-    (0, eval)(source);
-    const r = await window.axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      resultTypes: ['violations'],
-    });
-    return r.violations.map((v) => ({
-      id: v.id, impact: v.impact || 'minor', help: v.help, helpUrl: v.helpUrl,
-      nodes: v.nodes.slice(0, 8).map((n) => ({ target: n.target.join(' '), summary: String(n.failureSummary || '').replace(/\s*\n\s*/g, ' | ').slice(0, 500), html: String(n.html || '').slice(0, 220) })),
-      count: v.nodes.length,
-    }));
-  }, axeSource);
+const runAxe = () => page.evaluate(async (source) => {
+  // eslint-disable-next-line no-eval
+  (0, eval)(source);
+  const r = await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    resultTypes: ['violations'],
+  });
+  return r.violations.map((v) => ({
+    id: v.id, impact: v.impact || 'minor', help: v.help, helpUrl: v.helpUrl,
+    nodes: v.nodes.slice(0, 8).map((n) => ({ target: n.target.join(' '), summary: String(n.failureSummary || '').replace(/\s*\n\s*/g, ' | ').slice(0, 500), html: String(n.html || '').slice(0, 220) })),
+    count: v.nodes.length,
+  }));
+}, axeSource);
+const tally = (route, result) => {
   if (result.length) totals.routesWithFindings += 1;
   let seriousHere = false;
   for (const v of result) {
@@ -103,6 +101,22 @@ for (const route of list) {
   }
   if (seriousHere) failedRoutes.push(route);
   if (verbose && !result.length) console.log(`${route}: 0 violations`);
+};
+
+for (const route of list) {
+  await page.goto(`${base}${hashFor(route)}`, { waitUntil: 'load' });
+  await page.waitForTimeout(150);
+  tally(route, await runAxe());
+}
+
+// 1.52.0: the top-bar mega menu is hidden until the Menu button opens it, so run the same rules on it open.
+if (!only || only === 'overview') {
+  await page.goto(`${base}#overview`, { waitUntil: 'load' });
+  await page.waitForTimeout(150);
+  await page.click('#ds-menu-toggle');
+  await page.waitForTimeout(150);
+  tally('menu (open)', await runAxe());
+  await page.keyboard.press('Escape');
 }
 
 await browser.close();

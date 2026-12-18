@@ -2,6 +2,10 @@
 
 A general, industry-agnostic design system: one stylesheet (`_core/atlas.css`), one script (`_core/atlas.js`) and one data file (`_core/atlas.data.js`), with every token and component spec checked by the build and proven in Chromium, Firefox and WebKit. Live at atlas-designs-iota.vercel.app [[personal-link-9z7qcurf4s4t-UT2S]].
 
+## Docs browser
+
+`index.html` has one sticky top bar: the brand and version, a Menu button, the Canvas link and the theme, density and brand pickers. The Menu button opens a click-open mega panel holding Guides, every foundation and all 116 components grouped by Forms, Overlays and Data display, with a search box that filters everything; Escape or a click outside closes it and returns focus to the button, and on small screens it is a full-height sheet. There is no left sidebar: every page runs full width.
+
 ## Machine-readable surface
 
 - `_core/contracts/index.json` and `_core/contracts/<name>.json`: one generated contract per component spec (root, props, slots, states, accessibility, keyboard, events, tokens, AI hints and minimal markup). `_core/contracts/schema.json` is the JSON Schema 2020-12 for `atlas.component/1`.

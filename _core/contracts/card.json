@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "card",
   "version": "1.0.0",
-  "atlas": "1.51.0",
+  "atlas": "1.52.0",
   "status": "stable",
   "description": "Surface that groups related content with at most one primary action. The title link, or one control in the action row, can open the whole card when data-interactive is set; inverse is the emphasis variant on a dark surface.",
   "root": {

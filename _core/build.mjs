@@ -1488,7 +1488,9 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 1. **Load the assets.** Copy \`_core\` and \`_custom\`, then link the stylesheet, overrides and script in the head.
 2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and \`data-*\` variants.
 
-See every component live in [index.html](${L.index}) (double-click it).`;
+See every component live in [index.html](${L.index}) (double-click it).
+
+The docs browser has one top bar: the Menu button opens a click-open mega panel with search across Guides, every foundation and every component grouped by Forms, Overlays and Data display, closing on Escape or a click outside and returning focus to its button; a full-height sheet on small screens. Every page runs full width.`;
 
 
 

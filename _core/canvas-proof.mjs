@@ -113,7 +113,7 @@ for (const engine of engines) {
   check(await page.evaluate(() => /Describe the page/.test(document.getElementById('cv-blocks').textContent)), 'default empty state does not point at the prompt panel', fails);
   const over = await page.evaluate(() => { const m = document.querySelector('main'); return m.scrollWidth - m.clientWidth; });
   check(over <= 1, `main scrolls ${over}px sideways`, fails);
-  check((await page.evaluate(() => [...document.querySelectorAll('a[href="#canvas"]')].length)) >= 2, 'canvas is not linked from both the top bar and the sidebar', fails);
+  check((await page.evaluate(() => [...document.querySelectorAll('a[href="#canvas"]')].length)) >= 2, 'canvas is not linked from both the top bar and the menu', fails);
   // Whole-page canvas: no page header or long guide prose, and the app fills the viewport width.
   const whole = await page.evaluate(() => {
     const app = document.getElementById('cv-app'), crumb = document.querySelector('.ds-crumb'), foot = document.getElementById('ds-foot');
