@@ -1,5 +1,5 @@
 {
- "$description": "Atlas Design semantic tokens: meaning-based roles that point at primitives with {group.name} references. $value is the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) are in $extensions.atlas.modes. A value like {space.4} * {density.scale} becomes a calc(). Source of truth: edit here, then run node _core/build.mjs.",
+ "$description": "Atlas Design semantic tokens: meaning-based roles that point at primitives with {group.name} references. $value is the default mode (light, comfortable, full motion); other modes (dark, compact, spacious, reduced) are in $extensions.atlas.modes. A plain single reference such as {space.4} is a standard DTCG alias. A math expression such as {space.4} * {density.scale} is an Atlas extension, marked $extensions.atlas.expression {type: calc, formula}; the pure-DTCG export _external/tokens/atlas-tokens.dtcg.json carries every expression pre-resolved. Source of truth: edit here, then run node _core/build.mjs.",
  "focus": {
   "ring-offset": {
    "$type": "dimension",
@@ -139,7 +139,7 @@
      "atlas": {
       "cssVar": "--atlas-color-bg-hover",
       "modes": {
-       "dark": "{color.neutral.800}"
+       "dark": "{color.neutral.900}"
       }
      }
     }
@@ -152,7 +152,7 @@
      "atlas": {
       "cssVar": "--atlas-color-bg-active",
       "modes": {
-       "dark": "{color.neutral.700}"
+       "dark": "{color.neutral.800}"
       }
      }
     }
@@ -172,7 +172,7 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color.neutral.100}",
+    "$value": "{color.neutral.25}",
     "$description": "Disabled control background; pair with text.disabled and a non-colour cue.",
     "$extensions": {
      "atlas": {
@@ -263,20 +263,20 @@
    },
    "skeleton": {
     "$type": "color",
-    "$value": "{color.neutral.100}",
+    "$value": "{color.neutral.500}",
     "$description": "Skeleton placeholder base block while content loads; decorative and hidden from assistive technology.",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-color-bg-skeleton",
       "modes": {
-       "dark": "{color.neutral.800}"
+       "dark": "{color.neutral.600}"
       }
      }
     }
    },
    "skeleton-shimmer": {
     "$type": "color",
-    "$value": "{color.neutral.50}",
+    "$value": "{color.neutral.400}",
     "$description": "Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion.",
     "$extensions": {
      "atlas": {
@@ -330,7 +330,7 @@
    },
    "tertiary": {
     "$type": "color",
-    "$value": "{color.neutral.700}",
+    "$value": "{color.neutral.800}",
     "$description": "Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface.",
     "$extensions": {
      "atlas": {
@@ -349,7 +349,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-placeholder",
       "modes": {
-       "dark": "{color.neutral.400}"
+       "dark": "{color.neutral.300}"
       }
      }
     }
@@ -447,7 +447,7 @@
    },
    "accent": {
     "$type": "color",
-    "$value": "{color.accent.600}",
+    "$value": "{color.accent.700}",
     "$description": "Accent-coloured text on surfaces for accent emphasis.",
     "$extensions": {
      "atlas": {
@@ -505,7 +505,7 @@
      "atlas": {
       "cssVar": "--atlas-color-text-required",
       "modes": {
-       "dark": "{color.error.300}"
+       "dark": "{color.error.200}"
       }
      }
     }
@@ -540,7 +540,7 @@
    },
    "strong": {
     "$type": "color",
-    "$value": "{color.neutral.700}",
+    "$value": "{color.neutral.600}",
     "$description": "Emphasised borders, control hover outlines and table header rules.",
     "$extensions": {
      "atlas": {
@@ -586,19 +586,6 @@
       "cssVar": "--atlas-color-border-focus-on-inverse",
       "modes": {
        "dark": "{color.brand.800}"
-      }
-     }
-    }
-   },
-   "focus-inverse": {
-    "$type": "color",
-    "$value": "{color.brand.300}",
-    "$description": "Focus ring on the dark navigation surface bg.nav.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-color-border-focus-inverse",
-      "modes": {
-       "dark": "{color.brand.300}"
       }
      }
     }
@@ -691,7 +678,7 @@
       "atlas": {
        "cssVar": "--atlas-color-action-primary-bg-hover",
        "modes": {
-        "dark": "{color.brand.400}"
+        "dark": "{color.brand.200}"
        }
       }
      },
@@ -704,7 +691,7 @@
       "atlas": {
        "cssVar": "--atlas-color-action-primary-bg-active",
        "modes": {
-        "dark": "{color.brand.200}"
+        "dark": "{color.brand.100}"
        }
       }
      },
@@ -779,12 +766,12 @@
     },
     "border": {
      "$type": "color",
-     "$value": "{color.brand.300}",
+     "$value": "{color.brand.600}",
      "$extensions": {
       "atlas": {
        "cssVar": "--atlas-color-action-secondary-border",
        "modes": {
-        "dark": "{color.brand.700}"
+        "dark": "{color.brand.400}"
        }
       }
      },
@@ -2220,7 +2207,11 @@
     "$description": "0 spacing step scaled by density: Zero spacing step: no padding, margin or gap.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-0"
+      "cssVar": "--atlas-density-space-0",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.0} * {density.scale}"
+      }
      }
     }
    },
@@ -2230,7 +2221,11 @@
     "$description": "0.125rem spacing step scaled by density: Hairline gaps and field inner offsets.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-0-5"
+      "cssVar": "--atlas-density-space-0-5",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.0-5} * {density.scale}"
+      }
      }
     }
    },
@@ -2240,7 +2235,11 @@
     "$description": "0.25rem spacing step scaled by density: Tight inline gaps and small inner padding.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-1"
+      "cssVar": "--atlas-density-space-1",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.1} * {density.scale}"
+      }
      }
     }
    },
@@ -2250,7 +2249,11 @@
     "$description": "0.375rem spacing step scaled by density: Icon-to-label gaps and compact padding.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-1-5"
+      "cssVar": "--atlas-density-space-1-5",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.1-5} * {density.scale}"
+      }
      }
     }
    },
@@ -2260,7 +2263,11 @@
     "$description": "0.5rem spacing step scaled by density: Standard small gaps and control padding.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-2"
+      "cssVar": "--atlas-density-space-2",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.2} * {density.scale}"
+      }
      }
     }
    },
@@ -2270,7 +2277,11 @@
     "$description": "0.625rem spacing step scaled by density: Compact badges and menu item padding.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-2-5"
+      "cssVar": "--atlas-density-space-2-5",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.2-5} * {density.scale}"
+      }
      }
     }
    },
@@ -2280,7 +2291,11 @@
     "$description": "0.75rem spacing step scaled by density: Medium gaps inside panels and forms.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-3"
+      "cssVar": "--atlas-density-space-3",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.3} * {density.scale}"
+      }
      }
     }
    },
@@ -2290,7 +2305,11 @@
     "$description": "1rem spacing step scaled by density: Default padding and block gaps.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-4"
+      "cssVar": "--atlas-density-space-4",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.4} * {density.scale}"
+      }
      }
     }
    },
@@ -2300,7 +2319,11 @@
     "$description": "1.25rem spacing step scaled by density: Roomy panel padding and gaps.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-5"
+      "cssVar": "--atlas-density-space-5",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.5} * {density.scale}"
+      }
      }
     }
    },
@@ -2310,7 +2333,11 @@
     "$description": "1.5rem spacing step scaled by density: Large padding and section gaps.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-6"
+      "cssVar": "--atlas-density-space-6",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.6} * {density.scale}"
+      }
      }
     }
    },
@@ -2321,6 +2348,10 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-7",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.7} * {density.scale}"
+      },
       "status": "beta"
      }
     }
@@ -2331,7 +2362,11 @@
     "$description": "2rem spacing step scaled by density: Large layout gaps and section spacing.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-8"
+      "cssVar": "--atlas-density-space-8",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.8} * {density.scale}"
+      }
      }
     }
    },
@@ -2341,7 +2376,11 @@
     "$description": "2.5rem spacing step scaled by density: Layout shell padding and large gaps.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-10"
+      "cssVar": "--atlas-density-space-10",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.10} * {density.scale}"
+      }
      }
     }
    },
@@ -2352,6 +2391,10 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-11",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.11} * {density.scale}"
+      },
       "status": "beta"
      }
     }
@@ -2362,7 +2405,11 @@
     "$description": "3rem spacing step scaled by density: Section and banner spacing.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-12"
+      "cssVar": "--atlas-density-space-12",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.12} * {density.scale}"
+      }
      }
     }
    },
@@ -2373,6 +2420,10 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-14",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.14} * {density.scale}"
+      },
       "status": "beta"
      }
     }
@@ -2383,7 +2434,11 @@
     "$description": "4rem spacing step scaled by density: Large layout spacing and empty-state padding.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-16"
+      "cssVar": "--atlas-density-space-16",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.16} * {density.scale}"
+      }
      }
     }
    },
@@ -2394,6 +2449,10 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-20",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.20} * {density.scale}"
+      },
       "status": "beta"
      }
     }
@@ -2404,7 +2463,11 @@
     "$description": "6rem spacing step scaled by density: Floating action button clearance.",
     "$extensions": {
      "atlas": {
-      "cssVar": "--atlas-density-space-24"
+      "cssVar": "--atlas-density-space-24",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.24} * {density.scale}"
+      }
      }
     }
    },
@@ -2415,6 +2478,10 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-density-space-32",
+      "expression": {
+       "type": "calc",
+       "formula": "{space.32} * {density.scale}"
+      },
       "status": "beta"
      }
     }
@@ -2499,6 +2566,1646 @@
        "reduced": "1200ms"
       }
      }
+    }
+   }
+  }
+ },
+ "typography": {
+  "$description": "Semantic typography roles: composite family, size, weight, leading and tracking tokens consumed by base HTML, atlas-type-* classes and component CSS. Display and headings use ABeeZee (weight 400 only, synthetic bold disabled); body and UI use Inter with real weights 400-700; code uses the mono stack. No text size below 12px.",
+  "display": {
+   "xxlarge": {
+    "$description": "Extra-large display headline for a single hero statement on wide pages (64px).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for display xxlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xxlarge-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.64}",
+     "$description": "Font size for display xxlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xxlarge-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for display xxlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xxlarge-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.72}",
+     "$description": "Line height for display xxlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xxlarge-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for display xxlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xxlarge-tracking"
+      }
+     }
+    }
+   },
+   "xlarge": {
+    "$description": "Large display headline for a hero statement (48px), above the fluid display step.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for display xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xlarge-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.48}",
+     "$description": "Font size for display xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xlarge-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for display xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xlarge-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.56}",
+     "$description": "Line height for display xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xlarge-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for display xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-xlarge-tracking"
+      }
+     }
+    }
+   },
+   "large": {
+    "$description": "Default display headline: one hero statement per page, fluid 32px to 40px.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for display large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-large-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.fluid-32-40}",
+     "$description": "Font size for display large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-large-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for display large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-large-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.48}",
+     "$description": "Line height for display large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-large-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for display large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-large-tracking"
+      }
+     }
+    }
+   },
+   "medium": {
+    "$description": "Compact display headline at 36px for spaces too narrow for the fluid display size.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for display medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-medium-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.36}",
+     "$description": "Font size for display medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-medium-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for display medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-medium-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.44}",
+     "$description": "Line height for display medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-medium-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for display medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-display-medium-tracking"
+      }
+     }
+    }
+   }
+  },
+  "heading": {
+   "h1": {
+    "$description": "Page title heading role for h1, one per page.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h1.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h1-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.32}",
+     "$description": "Font size for heading h1.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h1-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h1.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h1-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.36}",
+     "$description": "Line height for heading h1.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h1-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for heading h1.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h1-tracking"
+      }
+     }
+    }
+   },
+   "h2": {
+    "$description": "Section heading role for h2, major page sections.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h2.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h2-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.28}",
+     "$description": "Font size for heading h2.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h2-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h2.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h2-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.36}",
+     "$description": "Line height for heading h2.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h2-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.neg-0-01}",
+     "$description": "Letter spacing for heading h2.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h2-tracking"
+      }
+     }
+    }
+   },
+   "h3": {
+    "$description": "Subsection heading role for h3, groups within a section (24px).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h3.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h3-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.24}",
+     "$description": "Font size for heading h3.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h3-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h3.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h3-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.32}",
+     "$description": "Line height for heading h3.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h3-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for heading h3.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h3-tracking"
+      }
+     }
+    }
+   },
+   "h4": {
+    "$description": "Sub-subsection heading role for h4, card and panel titles (20px).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h4.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h4-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.20}",
+     "$description": "Font size for heading h4.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h4-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h4.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h4-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.28}",
+     "$description": "Line height for heading h4.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h4-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for heading h4.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h4-tracking"
+      }
+     }
+    }
+   },
+   "h5": {
+    "$description": "Small heading role for h5, groups inside a card (16px).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h5.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h5-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.16}",
+     "$description": "Font size for heading h5.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h5-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h5.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h5-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.24}",
+     "$description": "Line height for heading h5.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h5-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for heading h5.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h5-tracking"
+      }
+     }
+    }
+   },
+   "h6": {
+    "$description": "Smallest heading role for h6, compact card and group labels (14px).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.display}",
+     "$description": "Font family for heading h6.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h6-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.14}",
+     "$description": "Font size for heading h6.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h6-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for heading h6.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h6-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.22}",
+     "$description": "Line height for heading h6.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h6-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0-02}",
+     "$description": "Letter spacing for heading h6.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-heading-h6-tracking"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "xlarge": {
+    "$description": "Lead paragraph role for intro and summary copy at 20px.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for body xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-xlarge-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.20}",
+     "$description": "Font size for body xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-xlarge-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for body xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-xlarge-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.28}",
+     "$description": "Line height for body xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-xlarge-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for body xlarge.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-xlarge-tracking"
+      }
+     }
+    }
+   },
+   "large": {
+    "$description": "Larger body copy role: lead paragraphs and 16px body text.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for body large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-large-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.16}",
+     "$description": "Font size for body large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-large-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for body large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-large-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.24}",
+     "$description": "Line height for body large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-large-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for body large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-large-tracking"
+      }
+     }
+    }
+   },
+   "base": {
+    "$description": "Default body and UI text role at 14px.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for body base.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-base-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.14}",
+     "$description": "Font size for body base.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-base-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for body base.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-base-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.22}",
+     "$description": "Line height for body base.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-base-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for body base.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-base-tracking"
+      }
+     }
+    }
+   },
+   "small": {
+    "$description": "Small body text role: helper text and compact copy at 12px (the smallest text size).",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for body small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-small-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.12}",
+     "$description": "Font size for body small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-small-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for body small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-small-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.18}",
+     "$description": "Line height for body small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-small-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for body small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-body-small-tracking"
+      }
+     }
+    }
+   }
+  },
+  "label": {
+   "large": {
+    "$description": "Large label role: buttons and prominent field labels at 14px with open tracking and semibold weight.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for label large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-large-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.14}",
+     "$description": "Font size for label large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-large-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.600}",
+     "$description": "Font weight for label large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-large-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.22}",
+     "$description": "Line height for label large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-large-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0-02}",
+     "$description": "Letter spacing for label large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-large-tracking"
+      }
+     }
+    }
+   },
+   "medium": {
+    "$description": "Default label role: field labels, tags and small buttons at 12px with open tracking and medium weight.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for label medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-medium-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.12}",
+     "$description": "Font size for label medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-medium-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.500}",
+     "$description": "Font weight for label medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-medium-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.18}",
+     "$description": "Line height for label medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-medium-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0-02}",
+     "$description": "Letter spacing for label medium.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-medium-tracking"
+      }
+     }
+    }
+   },
+   "small": {
+    "$description": "Compact label role at 12px with normal tracking and medium weight for tight inline labels.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.sans}",
+     "$description": "Font family for label small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-small-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.12}",
+     "$description": "Font size for label small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-small-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.500}",
+     "$description": "Font weight for label small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-small-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.18}",
+     "$description": "Line height for label small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-small-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for label small.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-label-small-tracking"
+      }
+     }
+    }
+   }
+  },
+  "caption": {
+   "$description": "Caption role: metadata and supporting text at 12px with open tracking.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.sans}",
+    "$description": "Font family for caption.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-caption-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.12}",
+    "$description": "Font size for caption.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-caption-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.400}",
+    "$description": "Font weight for caption.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-caption-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.18}",
+    "$description": "Line height for caption.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-caption-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.0-02}",
+    "$description": "Letter spacing for caption.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-caption-tracking"
+     }
+    }
+   }
+  },
+  "overline": {
+   "$description": "Overline label role at 12px with wide tracking and bold weight; the atlas-type-overline class adds uppercase.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.sans}",
+    "$description": "Font family for overline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-overline-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.12}",
+    "$description": "Font size for overline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-overline-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.700}",
+    "$description": "Font weight for overline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-overline-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.18}",
+    "$description": "Line height for overline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-overline-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.0-08}",
+    "$description": "Letter spacing for overline.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-overline-tracking"
+     }
+    }
+   }
+  },
+  "code": {
+   "$description": "Code role for inline and block code at 12px in the monospace family.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.mono}",
+    "$description": "Font family for code.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-code-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.12}",
+    "$description": "Font size for code.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-code-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.400}",
+    "$description": "Font weight for code.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-code-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.18}",
+    "$description": "Line height for code.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-code-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.0}",
+    "$description": "Letter spacing for code.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-code-tracking"
+     }
+    }
+   },
+   "large": {
+    "$description": "Larger code role at 14px in the monospace family.",
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font.family.mono}",
+     "$description": "Font family for code large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-code-large-family"
+      }
+     }
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font.size.14}",
+     "$description": "Font size for code large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-code-large-size"
+      }
+     }
+    },
+    "weight": {
+     "$type": "fontWeight",
+     "$value": "{font.weight.400}",
+     "$description": "Font weight for code large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-code-large-weight"
+      }
+     }
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading.22}",
+     "$description": "Line height for code large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-code-large-leading"
+      }
+     }
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking.0}",
+     "$description": "Letter spacing for code large.",
+     "$extensions": {
+      "atlas": {
+       "cssVar": "--atlas-typography-code-large-tracking"
+      }
+     }
+    }
+   }
+  },
+  "stat": {
+   "$description": "Statistic and prominent figure role at 28px, semibold.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.sans}",
+    "$description": "Font family for stat.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-stat-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.28}",
+    "$description": "Font size for stat.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-stat-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.600}",
+    "$description": "Font weight for stat.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-stat-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.36}",
+    "$description": "Line height for stat.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-stat-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.neg-0-01}",
+    "$description": "Letter spacing for stat.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-stat-tracking"
+     }
+    }
+   }
+  },
+  "quote": {
+   "$description": "Pull quote and blockquote text role at 18px.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.sans}",
+    "$description": "Font family for quote.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-quote-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.18}",
+    "$description": "Font size for quote.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-quote-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.400}",
+    "$description": "Font weight for quote.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-quote-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.24}",
+    "$description": "Line height for quote.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-quote-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.0}",
+    "$description": "Letter spacing for quote.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-quote-tracking"
+     }
+    }
+   }
+  },
+  "legal": {
+   "$description": "Legal and dense microcopy role at 12px with normal tracking.",
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font.family.sans}",
+    "$description": "Font family for legal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-legal-family"
+     }
+    }
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font.size.12}",
+    "$description": "Font size for legal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-legal-size"
+     }
+    }
+   },
+   "weight": {
+    "$type": "fontWeight",
+    "$value": "{font.weight.400}",
+    "$description": "Font weight for legal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-legal-weight"
+     }
+    }
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading.18}",
+    "$description": "Line height for legal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-legal-leading"
+     }
+    }
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking.0}",
+    "$description": "Letter spacing for legal.",
+    "$extensions": {
+     "atlas": {
+      "cssVar": "--atlas-typography-legal-tracking"
+     }
+    }
+   }
+  }
+ },
+ "radius": {
+  "$description": "Semantic radius roles for controls, surfaces, overlays and pills.",
+  "control": {
+   "$type": "dimension",
+   "$value": "{radius.md}",
+   "$description": "Radius role for interactive controls: buttons, fields, selects, compact menus, tooltips and popovers (8px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-control"
+    }
+   }
+  },
+  "surface": {
+   "$type": "dimension",
+   "$value": "{radius.lg}",
+   "$description": "Radius role for cards, panels, date pickers and accordions that hold content (12px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-surface"
+    }
+   }
+  },
+  "overlay": {
+   "$type": "dimension",
+   "$value": "{radius.xl}",
+   "$description": "Radius role for large overlays: dialogs, drawers, sheets and the command palette (16px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-overlay"
+    }
+   }
+  },
+  "pill": {
+   "$type": "dimension",
+   "$value": "{radius.full}",
+   "$description": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (999px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-radius-pill"
+    }
+   }
+  }
+ },
+ "border": {
+  "$description": "Semantic border width roles for hairlines, default borders, emphasis and focus outlines.",
+  "hairline": {
+   "$type": "dimension",
+   "$value": "{border.width.thin}",
+   "$description": "Hairline 1px border role for dividers, rules and table separators.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-border-hairline"
+    }
+   }
+  },
+  "default": {
+   "$type": "dimension",
+   "$value": "{border.width.thin}",
+   "$description": "Default 1px border role for controls, cards, fields and panels.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-border-default"
+    }
+   }
+  },
+  "emphasis": {
+   "$type": "dimension",
+   "$value": "{border.width.medium}",
+   "$description": "2px emphasis border role for selected, active and strong edges.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-border-emphasis"
+    }
+   }
+  },
+  "focus": {
+   "$type": "dimension",
+   "$value": "{border.width.medium}",
+   "$description": "2px focus outline role for :focus-visible rings, paired with the border focus colour.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-border-focus"
+    }
+   }
+  }
+ },
+ "size": {
+  "$description": "Semantic size roles for controls, icons, avatars and touch targets; sizes never stand in for spacing.",
+  "control-sm": {
+   "$type": "dimension",
+   "$value": "{space.8}",
+   "$description": "Height role for small controls such as compact buttons and fields; scales with density.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-control-sm",
+     "modes": {
+      "compact": "{space.6}",
+      "spacious": "{space.10}"
+     }
+    }
+   }
+  },
+  "control-md": {
+   "$type": "dimension",
+   "$value": "{space.10}",
+   "$description": "Height role for default buttons, fields and other controls; scales with density.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-control-md",
+     "modes": {
+      "compact": "{space.8}",
+      "spacious": "{space.12}"
+     }
+    }
+   }
+  },
+  "control-lg": {
+   "$type": "dimension",
+   "$value": "{space.12}",
+   "$description": "Height role for large and touch-first controls; scales with density.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-control-lg",
+     "modes": {
+      "compact": "{space.10}",
+      "spacious": "{space.14}"
+     }
+    }
+   }
+  },
+  "icon-sm": {
+   "$type": "dimension",
+   "$value": "{size.16}",
+   "$description": "Icon size role for a 16px icon beside text or inside a control.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-icon-sm"
+    }
+   }
+  },
+  "icon-md": {
+   "$type": "dimension",
+   "$value": "{size.20}",
+   "$description": "Icon size role for a 20px icon inside a control.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-icon-md"
+    }
+   }
+  },
+  "icon-lg": {
+   "$type": "dimension",
+   "$value": "{size.24}",
+   "$description": "Icon size role for a 24px navigation icon and minimum pointer target.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-icon-lg"
+    }
+   }
+  },
+  "avatar-sm": {
+   "$type": "dimension",
+   "$value": "{size.24}",
+   "$description": "Small avatar size role (24px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-avatar-sm"
+    }
+   }
+  },
+  "avatar-md": {
+   "$type": "dimension",
+   "$value": "{size.32}",
+   "$description": "Default avatar size role (32px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-avatar-md"
+    }
+   }
+  },
+  "avatar-lg": {
+   "$type": "dimension",
+   "$value": "{size.40}",
+   "$description": "Large avatar size role (40px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-avatar-lg"
+    }
+   }
+  },
+  "avatar-xl": {
+   "$type": "dimension",
+   "$value": "{space.16}",
+   "$description": "Extra-large avatar size role (64px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-avatar-xl"
+    }
+   }
+  },
+  "tap-target": {
+   "$type": "dimension",
+   "$value": "{size.44}",
+   "$description": "Minimum comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-size-tap-target"
+    }
+   }
+  }
+ },
+ "space": {
+  "$description": "Semantic spacing roles for inline and stacked layout, sections and page gutters; fixed primitive-derived steps, separate from density scaling.",
+  "inline-tight": {
+   "$type": "dimension",
+   "$value": "{space.1}",
+   "$description": "Tight inline gap or padding inside controls (4px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-inline-tight"
+    }
+   }
+  },
+  "inline-default": {
+   "$type": "dimension",
+   "$value": "{space.2}",
+   "$description": "Default inline gap or padding between controls in a row (8px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-inline-default"
+    }
+   }
+  },
+  "inline-loose": {
+   "$type": "dimension",
+   "$value": "{space.3}",
+   "$description": "Loose inline gap or padding in a row (12px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-inline-loose"
+    }
+   }
+  },
+  "stack-tight": {
+   "$type": "dimension",
+   "$value": "{space.2}",
+   "$description": "Tight vertical gap between stacked items (8px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-stack-tight"
+    }
+   }
+  },
+  "stack-default": {
+   "$type": "dimension",
+   "$value": "{space.4}",
+   "$description": "Default vertical gap between stacked blocks and field groups (16px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-stack-default"
+    }
+   }
+  },
+  "stack-loose": {
+   "$type": "dimension",
+   "$value": "{space.6}",
+   "$description": "Loose vertical gap between blocks or smaller sections (24px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-stack-loose"
+    }
+   }
+  },
+  "section": {
+   "$type": "dimension",
+   "$value": "{space.8}",
+   "$description": "Gap and padding between major page sections (32px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-section"
+    }
+   }
+  },
+  "page-gutter": {
+   "$type": "dimension",
+   "$value": "{space.6}",
+   "$description": "Page-level inline gutter for containers and full-width layouts (24px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-space-page-gutter"
+    }
+   }
+  }
+ },
+ "container": {
+  "$description": "Semantic container width roles for pages, forms, dialogs and prose.",
+  "sm": {
+   "$type": "dimension",
+   "$value": "{size.640}",
+   "$description": "Narrow container width role (640px) for forms and empty states.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-sm"
+    }
+   }
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "{size.768}",
+   "$description": "Medium container width role (768px) for dialogs and narrow layouts.",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-md"
+    }
+   }
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": "{size.1024}",
+   "$description": "Content container width role (1024px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-lg"
+    }
+   }
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": "{size.1280}",
+   "$description": "Page container width role (1280px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-xl"
+    }
+   }
+  },
+  "2xl": {
+   "$type": "dimension",
+   "$value": "{size.1536}",
+   "$description": "Widest container width role (1536px).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-2xl"
+    }
+   }
+  },
+  "prose": {
+   "$type": "dimension",
+   "$value": "{size.68ch}",
+   "$description": "Prose reading measure role (68ch).",
+   "$extensions": {
+    "atlas": {
+     "cssVar": "--atlas-container-prose"
     }
    }
   }

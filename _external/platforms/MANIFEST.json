@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.59.0",
+ "version": "1.60.0",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",
@@ -9,12 +9,12 @@
   "_core/contrast-high.json"
  ],
  "counts": {
-  "colors": 145,
-  "dimensions": 66,
+  "colors": 144,
+  "dimensions": 167,
   "density": 29,
   "tracking": 3,
   "numbers": 7,
-  "fontFamilies": 2,
+  "fontFamilies": 3,
   "durations": 6,
   "easings": 3,
   "shadows": 6
@@ -150,12 +150,21 @@
    "files": [
     "_external/platforms/atlas-tokens.resolved.json"
    ],
-   "note": "Every token resolved flat in light, dark and high contrast."
+   "note": "Every token resolved flat in light, dark and high contrast, plus the resolved semantic typography roles."
+  },
+  {
+   "id": "pure-dtcg",
+   "name": "Interop-safe DTCG tokens",
+   "status": "pure DTCG",
+   "files": [
+    "_external/tokens/atlas-tokens.dtcg.json"
+   ],
+   "note": "Pure DTCG export: every Atlas calc expression pre-resolved to a standard DTCG value, no custom expression extension."
   }
  ],
  "native": {
   "$contract": "atlas.native/1",
-  "version": "1.59.0",
+  "version": "1.60.0",
   "components": 116,
   "contracts": 464,
   "primitives": 24,

@@ -1,4 +1,4 @@
-# Atlas Design 1.59.0: email tokens
+# Atlas Design 1.60.0: email tokens
 
 Static values for HTML email. Email clients drop CSS custom properties, so every value here is literal: inline them on the element (`style="color: #151719"`) or use the generated classes in `_external/platforms/email/atlas-email.css`. The dark column applies through the class media query or a dark-mode inline override.
 
@@ -14,23 +14,23 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.bg.brand-subtle` | `--atlas-color-bg-brand-subtle` | `ae-bg-brand-subtle` | `#dff0ff` | `#031f35` | Soft brand wash for badges, tags, avatars and selected brand surfaces. |
 | `color.bg.accent-subtle` | `--atlas-color-bg-accent-subtle` | `ae-bg-accent-subtle` | `#f2f7ff` | `#1e2f47` | Soft accent wash for the atlas-bg-accent-subtle utility. Beta: utility-only; no component inherits it yet. |
 | `color.bg.nav` | `--atlas-color-bg-nav` | `ae-bg-nav` | `#1e2f47` | `#1e2f47` | Navigation bar, tab bar and other dark brand surfaces; text on it uses text.on-nav. |
-| `color.bg.hover` | `--atlas-color-bg-hover` | `ae-bg-hover` | `#f0f1f2` | `#43484e` | Neutral hover wash for rows, list items and interactive surfaces. |
-| `color.bg.active` | `--atlas-color-bg-active` | `ae-bg-active` | `#e6e8ea` | `#5a6065` | Neutral pressed wash for interactive surfaces while active. |
+| `color.bg.hover` | `--atlas-color-bg-hover` | `ae-bg-hover` | `#f0f1f2` | `#2e3237` | Neutral hover wash for rows, list items and interactive surfaces. |
+| `color.bg.active` | `--atlas-color-bg-active` | `ae-bg-active` | `#e6e8ea` | `#43484e` | Neutral pressed wash for interactive surfaces while active. |
 | `color.bg.selected` | `--atlas-color-bg-selected` | `ae-bg-selected` | `#dff0ff` | `#013151` | Selected row, item or option background; pair with border.selected or a check mark so selection is not colour alone. |
-| `color.bg.disabled` | `--atlas-color-bg-disabled` | `ae-bg-disabled` | `#e6e8ea` | `#43484e` | Disabled control background; pair with text.disabled and a non-colour cue. |
+| `color.bg.disabled` | `--atlas-color-bg-disabled` | `ae-bg-disabled` | `#f7f8f8` | `#43484e` | Disabled control background; pair with text.disabled and a non-colour cue. |
 | `color.bg.scrim` | `--atlas-color-bg-scrim` | `ae-bg-scrim` | `#1b1e228c` | `#000000b3` | Modal backdrop behind dialogs, drawers, sheets and lightboxes; dims the page behind. |
 | `color.bg.brand-muted` | `--atlas-color-bg-brand-muted` | `ae-bg-brand-muted` | `#f0f8ff` | `#031f35` | Quietest brand wash for emphasised table columns and notification rows. |
 | `color.bg.inverse-subtle` | `--atlas-color-bg-inverse-subtle` | `ae-bg-inverse-subtle` | `#2e3237` | `#e6e8ea` | Second inverse surface inside bg.inverse for hover or a raised region. |
 | `color.bg.nav-hover` | `--atlas-color-bg-nav-hover` | `ae-bg-nav-hover` | `#294164` | `#294164` | Hover background for an item on bg.nav. |
 | `color.bg.nav-selected` | `--atlas-color-bg-nav-selected` | `ae-bg-nav-selected` | `#355483` | `#355483` | Selected item background on bg.nav. |
 | `color.bg.input-readonly` | `--atlas-color-bg-input-readonly` | `ae-bg-input-readonly` | `#f0f1f2` | `#2e3237` | Read-only field background; use instead of bg.surface when a field cannot be edited. |
-| `color.bg.skeleton` | `--atlas-color-bg-skeleton` | `ae-bg-skeleton` | `#e6e8ea` | `#43484e` | Skeleton placeholder base block while content loads; decorative and hidden from assistive technology. |
-| `color.bg.skeleton-shimmer` | `--atlas-color-bg-skeleton-shimmer` | `ae-bg-skeleton-shimmer` | `#f0f1f2` | `#5a6065` | Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion. |
+| `color.bg.skeleton` | `--atlas-color-bg-skeleton` | `ae-bg-skeleton` | `#888d92` | `#72767c` | Skeleton placeholder base block while content loads; decorative and hidden from assistive technology. |
+| `color.bg.skeleton-shimmer` | `--atlas-color-bg-skeleton-shimmer` | `ae-bg-skeleton-shimmer` | `#a6aaae` | `#5a6065` | Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion. |
 | `color.bg.highlight` | `--atlas-color-bg-highlight` | `ae-bg-highlight` | `#ffd6ab` | `#693f02` | Mark and search-match highlight background; text on it uses text.on-highlight. |
 | `color.text.primary` | `--atlas-color-text-primary` | `ae-text-primary` | `#1b1e22` | `#ffffff` | Body text, headings and primary labels on surfaces and canvas. |
 | `color.text.secondary` | `--atlas-color-text-secondary` | `ae-text-secondary` | `#43484e` | `#d7d9dc` | Supporting text, descriptions, captions and labels beside primary text. |
-| `color.text.tertiary` | `--atlas-color-text-tertiary` | `ae-text-tertiary` | `#5a6065` | `#bec1c5` | Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface. |
-| `color.text.placeholder` | `--atlas-color-text-placeholder` | `ae-text-placeholder` | `#5a6065` | `#a6aaae` | Placeholder text inside empty inputs; meets 4.5:1 on input surfaces. |
+| `color.text.tertiary` | `--atlas-color-text-tertiary` | `ae-text-tertiary` | `#43484e` | `#bec1c5` | Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface. |
+| `color.text.placeholder` | `--atlas-color-text-placeholder` | `ae-text-placeholder` | `#5a6065` | `#bec1c5` | Placeholder text inside empty inputs; meets 4.5:1 on input surfaces. |
 | `color.text.disabled` | `--atlas-color-text-disabled` | `ae-text-disabled` | `#5a6065` | `#a6aaae` | Disabled text and labels; meets 4.5:1 on bg.disabled in the light theme (5.99:1). |
 | `color.text.inverse` | `--atlas-color-text-inverse` | `ae-text-inverse` | `#ffffff` | `#0a0b0c` | Primary text on bg.inverse, such as tooltips, snackbars and inverse sections. |
 | `color.text.on-nav` | `--atlas-color-text-on-nav` | `ae-text-on-nav` | `#ffffff` | `#ffffff` | Primary text and icons on bg.nav. |
@@ -38,32 +38,31 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | `color.text.link` | `--atlas-color-text-link` | `ae-text-link` | `#00446e` | `#84c7ff` | Inline links and link-styled buttons on surfaces; keep the underline so colour is not the only cue. |
 | `color.text.link-hover` | `--atlas-color-text-link-hover` | `ae-text-link-hover` | `#013151` | `#bee0fe` | Hover state of inline links. |
 | `color.text.brand` | `--atlas-color-text-brand` | `ae-text-brand` | `#00446e` | `#84c7ff` | Brand-coloured text on surfaces when it is not a link, such as a checked option mark. |
-| `color.text.accent` | `--atlas-color-text-accent` | `ae-text-accent` | `#456ba2` | `#a4c1ed` | Accent-coloured text on surfaces for accent emphasis. |
+| `color.text.accent` | `--atlas-color-text-accent` | `ae-text-accent` | `#355483` | `#a4c1ed` | Accent-coloured text on surfaces for accent emphasis. |
 | `color.text.on-highlight` | `--atlas-color-text-on-highlight` | `ae-text-on-highlight` | `#1b1e22` | `#ffffff` | Text on bg.highlight and bg.highlight-active, keeping 4.5:1 contrast. |
 | `color.text.inverse-secondary` | `--atlas-color-text-inverse-secondary` | `ae-text-inverse-secondary` | `#d7d9dc` | `#43484e` | Supporting text on bg.inverse and inverse sections. |
 | `color.text.link-inverse` | `--atlas-color-text-link-inverse` | `ae-text-link-inverse` | `#84c7ff` | `#00446e` | Links on bg.inverse and inverse sections. |
-| `color.text.required` | `--atlas-color-text-required` | `ae-text-required` | `#b31319` | `#f8877b` | Required-field marker text; pair with the word required or an asterisk, never colour alone. |
+| `color.text.required` | `--atlas-color-text-required` | `ae-text-required` | `#b31319` | `#feb5ac` | Required-field marker text; pair with the word required or an asterisk, never colour alone. |
 | `color.border.subtle` | `--atlas-color-border-subtle` | `ae-border-subtle` | `#e6e8ea` | `#43484e` | Hairline dividers inside components, such as table row lines and section separators. |
 | `color.border.default` | `--atlas-color-border-default` | `ae-border-default` | `#d7d9dc` | `#5a6065` | Default card, panel and control border; the standard 1px outline on surfaces. |
-| `color.border.strong` | `--atlas-color-border-strong` | `ae-border-strong` | `#5a6065` | `#a6aaae` | Emphasised borders, control hover outlines and table header rules. |
+| `color.border.strong` | `--atlas-color-border-strong` | `ae-border-strong` | `#72767c` | `#a6aaae` | Emphasised borders, control hover outlines and table header rules. |
 | `color.border.input` | `--atlas-color-border-input` | `ae-border-input` | `#72767c` | `#a6aaae` | Form control outline; meets 3:1 against surface, canvas, sunken and hover washes. |
 | `color.border.focus` | `--atlas-color-border-focus` | `ae-border-focus` | `#05588c` | `#84c7ff` | Focus ring colour for controls on light and dark surfaces; meets 3:1. |
 | `color.border.focus-on-inverse` | `--atlas-color-border-focus-on-inverse` | `ae-border-focus-on-inverse` | `#84c7ff` | `#00446e` | Focus ring on inverse surfaces in both themes; use on inverse buttons and links. |
-| `color.border.focus-inverse` | `--atlas-color-border-focus-inverse` | `ae-border-focus-inverse` | `#84c7ff` | `#84c7ff` | Focus ring on the dark navigation surface bg.nav. |
 | `color.border.danger` | `--atlas-color-border-danger` | `ae-border-danger` | `#d5322f` | `#f8877b` | Invalid field or validation outline; pair with an error message, never colour alone. |
 | `color.border.brand` | `--atlas-color-border-brand` | `ae-border-brand` | `#05588c` | `#84c7ff` | Brand accent rule such as the quote marker bar; meets 3:1. |
 | `color.border.selected` | `--atlas-color-border-selected` | `ae-border-selected` | `#05588c` | `#84c7ff` | Selected card or option outline; pair with a check mark or selected surface. |
 | `color.border.inverse` | `--atlas-color-border-inverse` | `ae-border-inverse` | `#ffffff` | `#0a0b0c` | Border on inverse surfaces, such as an outlined inverse button. |
 | `color.border.inverse-muted` | `--atlas-color-border-inverse-muted` | `ae-border-inverse-muted` | `#a6aaae` | `#72767c` | Divider on inverse surfaces such as inverse sections. |
 | `color.action.primary.bg` | `--atlas-color-action-primary-bg` | `ae-action-primary-bg` | `#05588c` | `#84c7ff` | Primary action fill and active control emphasis, including primary buttons, progress, sliders and checked controls. |
-| `color.action.primary.bg-hover` | `--atlas-color-action-primary-bg-hover` | `ae-action-primary-bg-hover` | `#00446e` | `#4da7ee` | Hover state of primary action fills and active controls. |
-| `color.action.primary.bg-active` | `--atlas-color-action-primary-bg-active` | `ae-action-primary-bg-active` | `#013151` | `#bee0fe` | Pressed state of primary action fills and active controls. |
+| `color.action.primary.bg-hover` | `--atlas-color-action-primary-bg-hover` | `ae-action-primary-bg-hover` | `#00446e` | `#bee0fe` | Hover state of primary action fills and active controls. |
+| `color.action.primary.bg-active` | `--atlas-color-action-primary-bg-active` | `ae-action-primary-bg-active` | `#013151` | `#dff0ff` | Pressed state of primary action fills and active controls. |
 | `color.action.primary.text` | `--atlas-color-action-primary-text` | `ae-action-primary-text` | `#ffffff` | `#0a0b0c` | Text and icons on primary action fills; meets 4.5:1 in both themes. |
 | `color.action.secondary.bg` | `--atlas-color-action-secondary-bg` | `ae-action-secondary-bg` | `#dff0ff` | `#013151` | Secondary tonal button fill for a quieter action beside a primary one. |
 | `color.action.secondary.bg-hover` | `--atlas-color-action-secondary-bg-hover` | `ae-action-secondary-bg-hover` | `#bee0fe` | `#00446e` | Hover state of the secondary tonal button fill. |
 | `color.action.secondary.bg-active` | `--atlas-color-action-secondary-bg-active` | `ae-action-secondary-bg-active` | `#84c7ff` | `#05588c` | Pressed state of the secondary tonal button fill. |
 | `color.action.secondary.text` | `--atlas-color-action-secondary-text` | `ae-action-secondary-text` | `#00446e` | `#f0f8ff` | Text and icons on the secondary tonal button. |
-| `color.action.secondary.border` | `--atlas-color-action-secondary-border` | `ae-action-secondary-border` | `#84c7ff` | `#05588c` | Border of the secondary tonal button. |
+| `color.action.secondary.border` | `--atlas-color-action-secondary-border` | `ae-action-secondary-border` | `#066fb0` | `#4da7ee` | Border of the secondary tonal button. |
 | `color.action.ghost.text` | `--atlas-color-action-ghost-text` | `ae-action-ghost-text` | `#00446e` | `#84c7ff` | Text and icons of a ghost or text button on a neutral surface. |
 | `color.action.ghost.bg-hover` | `--atlas-color-action-ghost-bg-hover` | `ae-action-ghost-bg-hover` | `#f0f8ff` | `#031f35` | Hover background of a ghost or text button. |
 | `color.action.ghost.bg-active` | `--atlas-color-action-ghost-bg-active` | `ae-action-ghost-bg-active` | `#dff0ff` | `#013151` | Pressed background of a ghost or text button. |
@@ -161,16 +160,26 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | Font size 14 | `font.size.14` | 14 |
 | Font size 16 | `font.size.16` | 16 |
 | Font size 18 | `font.size.18` | 18 |
+| Font size 20 | `font.size.20` | 20 |
 | Font size 22 | `font.size.22` | 22 |
+| Font size 24 | `font.size.24` | 24 |
 | Font size 28 | `font.size.28` | 28 |
 | Font size 32 | `font.size.32` | 32 |
+| Font size 36 | `font.size.36` | 36 |
+| Font size 48 | `font.size.48` | 48 |
+| Font size 64 | `font.size.64` | 64 |
 | Line height 14 | `leading.14` | 14 |
 | Line height 18 | `leading.18` | 18 |
 | Line height 22 | `leading.22` | 22 |
 | Line height 24 | `leading.24` | 24 |
+| Line height 28 | `leading.28` | 28 |
 | Line height 30 | `leading.30` | 30 |
+| Line height 32 | `leading.32` | 32 |
 | Line height 36 | `leading.36` | 36 |
+| Line height 44 | `leading.44` | 44 |
 | Line height 48 | `leading.48` | 48 |
+| Line height 56 | `leading.56` | 56 |
+| Line height 72 | `leading.72` | 72 |
 | Radius none | `radius.none` | 0 |
 | Radius 2xs | `radius.2xs` | 2 |
 | Radius xs | `radius.xs` | 4 |
@@ -181,4 +190,4 @@ Static values for HTML email. Email clients drop CSS custom properties, so every
 | Radius 2xl | `radius.2xl` | 24 |
 | Radius full | `radius.full` | 999 |
 
-Font stack: sans is `ABeeZee` first, then `Helvetica Neue, Arial, sans-serif`; mono is `SF Mono, Menlo, Consolas, monospace`. Most email clients load neither web font, so the fallback stack carries the message.
+Font stack: body and UI is `Inter` first, display and headings are `ABeeZee` first, then `Helvetica Neue, Arial, sans-serif`; mono is `SF Mono, Menlo, Consolas, monospace`. Most email clients load neither web font, so the fallback stack carries the message.

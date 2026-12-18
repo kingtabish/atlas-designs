@@ -2,7 +2,7 @@
  "$contract": "atlas.native-component/1",
  "platform": "flutter",
  "name": "lightbox",
- "atlas": "1.59.0",
+ "atlas": "1.60.0",
  "status": "stable",
  "root": {
   "selector": ".atlas-lightbox",
@@ -211,7 +211,7 @@
    "Every image needs alt text: it comes from the thumbnail alt (or data-atlas-alt). The caption is data-atlas-caption",
    "\"Image n of total\" and the caption are announced through a polite status region when the image changes",
    "Swipe is optional (touch, not zoomed); every swipe has a button and an arrow key. Zoom has buttons, + - 0 keys and double click, and the zoomed image scrolls with the keyboard when the stage is focused",
-   "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-inverse) in both themes"
+   "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-on-inverse) in both themes"
   ]
  },
  "tokens": [

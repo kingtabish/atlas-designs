@@ -121,7 +121,8 @@ function collect(node, trail, layer, file) {
     const id = p.join('.');
     const ext = (v['~$extensions'] && v['~$extensions']['~atlas']) || {};
     const modes = Object.fromEntries(Object.entries(ext['~modes'] || {}).map(([m, x]) => [K(m), x]));
-    const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes, status: ext['~status'] || '' };
+    const exp = ext['~expression'] ? { type: ext['~expression']['~type'], formula: ext['~expression']['~formula'] } : null;
+    const t = { id, layer, file, type: v['~$type'], value: v['~$value'], description: v['~$description'] || '', cssVar: ext['~cssVar'], modes, status: ext['~status'] || '', expression: exp };
     const where = `${file} ${id}`;
     if (!TYPES.has(t.type)) fail(`${where}: unknown $type "${t.type}".`);
     if (t.status && t.status !== 'beta') fail(`${where}: unknown $extensions.atlas.status "${t.status}". Use "beta" or omit it.`);
@@ -203,6 +204,76 @@ function resolve(t, mode, seen = []) {
   if (seen.includes(t.id)) { fail(`Reference loop: ${[...seen, t.id].join(' -> ')}.`); return ''; }
   return String(rawIn(t, mode)).replace(REF, (_, r) => { const u = byPath.get(r); return u ? resolve(u, mode, [...seen, t.id]) : ''; });
 }
+function parseDim(v) {
+  const m = String(v).trim().match(/^(-?[\d.]+)(rem|px)$/);
+  if (m) return [parseFloat(m[1]), m[2]];
+  if (String(v).trim() === '0') return [0, 'rem'];
+  return null;
+}
+function evalExpressionAt(tk, mode) {
+  if (!tk.expression) return resolve(tk, mode);
+  const m = String(tk.expression.formula).match(/^\{([^{}]+)\}\s*\*\s*\{([^{}]+)\}$/);
+  if (!m) { fail(`expression ${tk.id}: only A * B calc expressions are supported (got ${tk.expression.formula}).`); return ''; }
+  const a = byPath.get(m[1]), b = byPath.get(m[2]);
+  if (!a || !b) { fail(`expression ${tk.id}: references must exist.`); return ''; }
+  const av = evalExpressionAt(a, mode), bv = evalExpressionAt(b, mode);
+  const da = parseDim(av), bn = parseFloat(bv);
+  if (!da || !Number.isFinite(bn)) { fail(`expression ${tk.id}: cannot evaluate ${av} * ${bv}.`); return ''; }
+  return String(+(da[0] * bn).toFixed(5)) + da[1];
+}
+
+// DTCG alias versus Atlas expression qualification. A plain single reference is a standard DTCG alias;
+// any value that combines references with math must carry $extensions.atlas.expression and is an Atlas extension.
+const isExprValue = (v) => { const s = String(v); return refsOf(s).length > 0 && !/^{[^{}]+}$/.test(s.trim()) && /[*+/-]/.test(s.replace(REF, 'R')); };
+let exprTokens = 0;
+for (const tk of tokens) {
+  const where = `${tk.file} ${tk.id}`;
+  const vals = [[tk.value, 'value'], ...Object.entries(tk.modes).map(([m, v]) => [v, 'mode ' + m])];
+  for (const [val, what] of vals) {
+    const ex = isExprValue(val);
+    if (ex) {
+      if (!tk.expression) fail(`${where}: ${what} "${val}" is an expression and must declare $extensions.atlas.expression {type: calc, formula}; add it to semantics.json, never pass it off as a plain DTCG alias.`);
+      else if (tk.expression.type !== 'calc' || tk.expression.formula !== String(val)) fail(`${where}: $extensions.atlas.expression must be {type: calc, formula: "${val}"} so it matches $value.`);
+    } else if (tk.expression && what === 'value') {
+      fail(`${where}: declares $extensions.atlas.expression but $value "${val}" is not an expression.`);
+    } else if (tk.expression && what.startsWith('mode') && tk.expression.formula === String(val)) {
+      fail(`${where}: expression extension belongs on $value, not on ${what}.`);
+    }
+  }
+  if (tk.expression) exprTokens += 1;
+}
+const requireRole = (id, types, desc) => {
+  const tk = byPath.get(id);
+  if (!tk) { fail(`semantic roles: missing ${id} (${desc}).`); return; }
+  if (tk.layer !== 'semantic') fail(`semantic roles: ${id} must be a tier-2 semantic token.`);
+  if (tk.type !== types) fail(`semantic roles: ${id} must have $type ${types} (got ${tk.type}).`);
+};
+for (const id of ['radius.control','radius.surface','radius.overlay','radius.pill','border.hairline','border.default','border.emphasis','border.focus','size.control-sm','size.control-md','size.control-lg','size.icon-sm','size.icon-md','size.icon-lg','size.avatar-sm','size.avatar-md','size.avatar-lg','size.avatar-xl','size.tap-target','space.inline-tight','space.inline-default','space.inline-loose','space.stack-tight','space.stack-default','space.stack-loose','space.section','space.page-gutter','container.sm','container.md','container.lg','container.xl','container.2xl','container.prose']) requireRole(id, 'dimension', 'semantic shape, size or layout role');
+const TY_PROPS = { family: 'fontFamily', size: 'dimension', weight: 'fontWeight', leading: 'dimension', tracking: 'dimension' };
+const tyGroups = new Map();
+for (const tk of tokens.filter((x) => x.id.startsWith('typography.'))) {
+  const parts = tk.id.split('.');
+  const prop = parts[parts.length - 1];
+  if (!TY_PROPS[prop]) { fail(`semantic typography: ${tk.id} has an unknown part "${prop}"; roles have family, size, weight, leading and tracking.`); continue; }
+  const role = parts.slice(1, -1).join('.');
+  if (!tyGroups.has(role)) tyGroups.set(role, {});
+  if (tyGroups.get(role)[prop]) fail(`semantic typography: role ${role} defines ${prop} twice.`);
+  tyGroups.get(role)[prop] = tk;
+  if (tk.type !== TY_PROPS[prop]) fail(`semantic typography: ${tk.id} must be $type ${TY_PROPS[prop]} (got ${tk.type}).`);
+}
+const REQUIRED_TY_ROLES = ['display.large','display.medium','display.xlarge','display.xxlarge','heading.h1','heading.h2','heading.h3','heading.h4','heading.h5','heading.h6','body.xlarge','body.large','body.base','body.small','label.large','label.medium','label.small','caption','overline','code','code.large','stat','quote','legal'];
+for (const role of REQUIRED_TY_ROLES) if (!tyGroups.has(role)) fail(`semantic typography: required role ${role} is missing from _core/semantics.json.`);
+for (const [role, parts] of tyGroups) {
+  for (const prop of Object.keys(TY_PROPS)) if (!parts[prop]) fail(`semantic typography: role ${role} is missing ${prop}.`);
+  for (const prop of Object.keys(TY_PROPS)) {
+    const tk = parts[prop];
+    if (!tk) continue;
+    const resolved = resolve(tk, null);
+    if (!String(resolved).trim()) fail(`semantic typography: ${tk.id} does not resolve.`);
+    if (String(rawIn(tk, null)).match(/[{}]/)) { /* refs are allowed and resolve above */ }
+  }
+}
+warnings.push(`tokens classified: ${exprTokens} Atlas calc expressions marked in $extensions.atlas.expression, ${tokens.length - exprTokens} plain DTCG aliases or literals; ${tyGroups.size} semantic typography roles complete`);
 
 // ---------------------------------------------------------------- 2b. tier 3 component tokens
 const componentTokens = [];
@@ -289,6 +360,65 @@ const PLAT = buildPlatforms({ version, tokens, byPath, resolve, rawIn, highOverr
 PLAT.line = `Generated in this build: Swift (${PLAT.counts.colors} semantic colours, light and dark, plus scales, density, type and motion), Kotlin, Dart, React Native, email CSS and value table, the embedded and automotive palette with guidance, voice prompt tokens and the resolved JSON. The build parses every file back and fails on any missing, duplicated or drifted value.`;
 for (const e of PLAT.errors) fail(e);
 for (const w of PLAT.warnings) warnings.push(w);
+{
+  // Pure-DTCG interop export: every token with any Atlas calc expression is pre-resolved to a literal
+  // standard DTCG value; no $extensions.atlas.expression is carried. Plain aliases and modes stay as aliases/literals.
+  const tree = {};
+  const paths = new Set();
+  const all = [...tokens, ...componentTokens];
+  const put = (id, node) => {
+    const segs = id.split('.');
+    let cur = tree;
+    for (const seg of segs.slice(0, -1)) { if (!cur[seg] || typeof cur[seg] !== 'object' || cur[seg].$value !== undefined) cur[seg] = {}; cur = cur[seg]; }
+    if (cur[segs[segs.length - 1]] && cur[segs[segs.length - 1]].$value !== undefined) fail(`dtcg export: token ${id} defined twice.`);
+    cur[segs[segs.length - 1]] = node;
+    paths.add(id);
+  };
+  for (const tk of all) {
+    const node = { $type: tk.type };
+    if (tk.expression) {
+      node.$value = evalExpressionAt(tk, null);
+      const compact = evalExpressionAt(tk, 'compact'), spacious = evalExpressionAt(tk, 'spacious');
+      const modes = {};
+      if (compact !== node.$value) modes.compact = compact;
+      if (spacious !== node.$value) modes.spacious = spacious;
+      node.$description = tk.description;
+      node.$extensions = { atlas: { cssVar: tk.cssVar } };
+      if (Object.keys(modes).length) node.$extensions.atlas.modes = modes;
+    } else {
+      node.$value = tk.value;
+      if (tk.modes && Object.keys(tk.modes).length) node.$extensions = { atlas: { cssVar: tk.cssVar, modes: { ...tk.modes } } };
+      else node.$extensions = { atlas: { cssVar: tk.cssVar } };
+      node.$description = tk.description;
+    }
+    put(tk.id, node);
+  }
+  const dtcgText = JSON.stringify(tree, null, 1) + '\n';
+  PLAT.files['_external/tokens/atlas-tokens.dtcg.json'] = dtcgText;
+  // Validate the pure export: no custom expressions, every alias resolves, count matches.
+  let checked = 0, aliases = 0;
+  const walk = (node, trail) => {
+    for (const [k, v] of Object.entries(node)) {
+      if (k.startsWith('$') || !v || typeof v !== 'object') continue;
+      if (v.$value !== undefined) {
+        checked += 1;
+        if (v.$extensions && v.$extensions.atlas && v.$extensions.atlas.expression) fail(`dtcg export: ${[...trail, k].join('.')} still carries $extensions.atlas.expression.`);
+        const vals = [v.$value, ...Object.values((v.$extensions && v.$extensions.atlas && v.$extensions.atlas.modes) || {})];
+        for (const val of vals) {
+          if (typeof val !== 'string') continue;
+          if (/calc\(|\*/.test(val) || (refsOf(val).length && !/^\{[^{}]+\}$/.test(val.trim()))) fail(`dtcg export: ${[...trail, k].join('.')} carries an unresolved expression "${val}".`);
+          for (const r of refsOf(val)) {
+            aliases += 1;
+            if (!paths.has(r)) fail(`dtcg export: ${[...trail, k].join('.')} aliases {${r}}, which is not in the pure export.`);
+          }
+        }
+      } else walk(v, [...trail, k]);
+    }
+  };
+  walk(tree, []);
+  if (checked !== all.length) fail(`dtcg export: contains ${checked} tokens, expected ${all.length}.`);
+  warnings.push(`pure DTCG export: ${checked} tokens, ${aliases} standard aliases, 0 expressions (Atlas calc expressions pre-resolved)`);
+}
 
 // ---------------------------------------------------------------- 3. CSS section 3 (tokens)
 const toCss = (v) => {
@@ -1077,6 +1207,28 @@ PLAT.manifest = NATIVE.manifest;
   for (const t of componentTokens) if (!knownComp.has(t.component)) fail(`_core/component-tokens.json ${t.id}: "${t.component}" is not a component spec.`);
   warnings.push(`component tokens wired into component CSS: ${used} of ${componentTokens.length} across ${new Set(componentTokens.map((t) => t.component)).size} components`);
 }
+// Semantic role usage: mapped primitive vars are retired from base/component CSS, and the typography foundation consumes semantic roles only.
+{
+  const bs = cssBanners(css);
+  const ti = bs.findIndex((b) => b.title === 'Tokens');
+  const bi = bs.findIndex((b) => b.title === 'Base: native HTML elements');
+  const outsideTokens = (ti < 0 ? css : css.slice(0, bs[ti].at) + css.slice(ti + 1 < bs.length ? bs[ti + 1].at : css.length)).replace(/\/\*[\s\S]*?\*\//g, '');
+  const retired = ['--atlas-radius-md','--atlas-radius-lg','--atlas-radius-xl','--atlas-radius-full','--atlas-border-width-thin','--atlas-border-width-medium','--atlas-size-16','--atlas-size-20','--atlas-size-24','--atlas-size-44','--atlas-size-640','--atlas-size-768','--atlas-size-1024','--atlas-size-1280','--atlas-size-1536','--atlas-size-68ch','--atlas-density-control-height-sm','--atlas-density-control-height-md','--atlas-density-control-height-lg','--atlas-font-size-10','--atlas-leading-14'];
+  for (const v of retired) {
+    const n = outsideTokens.split('var(' + v + ')').length - 1;
+    if (n) fail(`_core/atlas.css: ${n} raw primitive reference(s) to var(${v}) outside Tokens; use the semantic role token instead.`);
+  }
+  if (bi >= 0) {
+    const baseBody = css.slice(bs[bi].end, bi + 1 < bs.length ? bs[bi + 1].at : css.length).replace(/\/\*[\s\S]*?\*\//g, '');
+    const rawTy = baseBody.match(/var\(--atlas-(?:font-size|font-family|font-weight|leading|tracking)-[\w-]+\)/g) || [];
+    if (rawTy.length) fail(`_core/atlas.css Base section: ${rawTy.length} raw typography primitive reference(s) (${[...new Set(rawTy)].join(', ')}); use the semantic typography role tokens.`);
+  }
+  const typeRules = [...css.matchAll(/\.atlas-type-[\w-]+\s*\{[^}]*\}/g)].map((m) => m[0]).join('\n');
+  const rawType = typeRules.match(/var\(--atlas-(?:font-size|font-family|font-weight|leading|tracking)-[\w-]+\)/g) || [];
+  if (rawType.length) fail(`_core/atlas.css .atlas-type-* classes: ${rawType.length} raw typography primitive reference(s); use the semantic typography role tokens.`);
+  if (!/var\(--atlas-typography-/.test(typeRules)) fail('_core/atlas.css .atlas-type-* classes do not consume the semantic typography roles.');
+  warnings.push(`semantic role sweep: ${retired.length} retired primitive vars absent outside Tokens; base typography and ${(typeRules.match(/\.atlas-type-/g) || []).length} type classes consume typography roles only`);
+}
 // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
 {
   const bs = cssBanners(css);
@@ -1485,14 +1637,14 @@ function buildDocs() {
   const desc = (t) => t.description || (t.type === 'color' && t.layer === 'semantic' ? derive(t.cssVar) : '');
   const pick = (re) => tokens.filter((t) => re.test(t.cssVar));
   const val = (x) => (x.value !== '' ? `\`${cell(x.value)}\`` : '');
-  const ali = (x) => (x.alias ? `\`${varOf(x.alias)}\`` : '');
+  const ali = (x, t) => (t && t.expression ? `Atlas calc expression (\`${t.expression.formula}\`)` : x.alias ? `\`${varOf(x.alias)}\`` : '');
   const simpleTable = (rows, withAlias = true) => [
     `| Token | Value |${withAlias ? ' Refers to |' : ''} Use | Status |`, `|---|---|${withAlias ? '---|' : ''}---|---|`,
-    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x)} |` : ''} ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`; }),
+    ...rows.map((t) => { const x = mv(t, null); return `| \`${t.cssVar}\` | ${val(x)} |${withAlias ? ` ${ali(x, t)} |` : ''} ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`; }),
   ].join('\n');
   const modeTable = (rows, keys, labels) => [
     `| Token | ${labels.join(' | ')} | Use | Status |`, `|---|${keys.map(() => '---').join('|')}|---|---|`,
-    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`),
+    ...rows.map((t) => `| \`${t.cssVar}\` | ${keys.map((k) => { const x = mv(t, MODECOL[k]); return `${val(x)}${t.expression ? ` (Atlas calc expression: ${t.expression.formula})` : x.alias ? ` (${x.alias})` : ''}`; }).join(' | ')} | ${cell(desc(t))} | ${t.status === 'beta' ? 'Beta' : ''} |`),
   ].join('\n');
 
   // ---------------------------------------------------------------- sections (body only; the caller adds the heading)
@@ -1644,23 +1796,51 @@ ${G.foundationNote}` : ''}` : ''; };
 
 ${groups.map((g) => `### ${COLOR_TITLE[g] || g}\n\n${modeTable(semColor.filter((t) => t.cssVar.split('-')[4] === g), ['theme:light', 'theme:dark'], ['Light', 'Dark'])}`).join('\n\n')}${classBlock('colors')}`;
   };
+  const tyRoleTokens = tokens.filter((t) => t.id.startsWith('typography.'));
+  const tyRolePaths = [...new Set(tyRoleTokens.map((t) => t.id.split('.').slice(1, -1).join('.')))];
+  const tyRoleParts = (role) => { const o = {}; for (const tk of tyRoleTokens) { const parts = tk.id.split('.'); const prop = parts[parts.length - 1]; if (parts.slice(1, -1).join('.') === role) o[prop] = tk; } return o; };
+  const tySummaryTable = () => {
+    const rows = tyRolePaths.map((role) => {
+      const p = tyRoleParts(role);
+      const fam = (resolve(p.family, null).match(/^['"]?([^'",]+)/) || ['', ''])[1].trim();
+      return `| \`${role}\` | \`${cell(resolve(p.family, null))}\` | \`${cell(resolve(p.size, null))}\` | ${cell(resolve(p.weight, null))} | \`${cell(resolve(p.leading, null))}\` | \`${cell(resolve(p.tracking, null))}\` | ${cell(groupDesc.get('typography.' + role) || '')} |`;
+    }).join('\n');
+    return `| Role | Family | Size | Weight | Leading | Tracking | Use |\n|---|---|---|---|---|---|---|\n${rows}`;
+  };
   S.type = () => {
+    const famOf = (v) => { const t = byVar.get(v); const r = t ? resolve(t, null) : String(v); return /mono|SF Mono|Menlo/i.test(r) ? 'mono' : (/ABeeZee/i.test(r) ? 'display' : 'sans'); };
     const styleRows = (D.typeStyles || []).map((g) => {
       const v = (name) => { const t = byVar.get(name); return t ? resolve(t, null) : ''; };
-      const fam = g.family.includes('mono') ? 'mono' : 'sans';
+      const sample = g.roles[0];
+      const fam = famOf(g.family);
+      void sample;
       return `| ${g.roles.join(', ')} | \`${g.size}\` (${v(g.size)}) | \`${g.leading}\` (${v(g.leading)}) | \`${g.tracking}\` (${v(g.tracking)}) | ${fam} |`;
     }).join('\n');
-    return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1.
+    return `The fonts are self-hosted in \`_core/assets/fonts/\` under the SIL Open Font License 1.1: **ABeeZee** for display and headings and **Inter** for body and UI, plus the system monospace stack for code.
+
+### Typography strategy
+
+Atlas uses two families on purpose. **ABeeZee** carries display and heading roles: it ships weight 400 only, synthetic bold is disabled with \`font-synthesis-weight: none\` so no faux bold can appear, and heading hierarchy comes from size, leading, tracking, colour and the semantic role. **Inter** carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700; \`strong\`, \`b\`, \`th\` and \`legend\` use semibold 600, labels use 500 or 600, statistics 600 and overlines 700. Weight variation is deliberately kept out of ABeeZee rather than faked; adding a display weight later means changing the display family stack or a display role's weight, with no component changes. No text size below 12px: the 10px step is retired from the roles.
 
 ### Type styles
 
-Class \`atlas-type-<style>\` in markup composes the value tokens below. Tokens are named by value only: \`--atlas-font-size-<px>\` (font size; suffix is px, the value is rem), \`--atlas-leading-<px>\` (line height), \`--atlas-tracking-<em>\` (letter spacing in em, \`neg-0-01\` for negative), \`--atlas-font-weight-400\` and \`--atlas-font-family-sans|mono\`. Weight is always 400. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share size, leading, tracking and family share one row.
+Class \`atlas-type-<style>\` in markup composes the semantic typography role tokens below. One \`h1\` per page; \`h4\` for card titles, \`h5\` for groups inside a card. Styles that share role tokens share one row.
 
 | Style | Size | Leading | Tracking | Family |
 |---|---|---|---|---|
 ${styleRows}
 
-\`--atlas-font-size-fluid-32-40\` is fluid: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other size is fixed.
+\`--atlas-typography-display-large-size\` is fluid through its size token: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other size is fixed.
+
+### Semantic typography roles
+
+Each role is a composite of \`family\`, \`size\`, \`weight\`, \`leading\` and \`tracking\` tokens exported as \`--atlas-typography-<role>-<part>\`. Base HTML and the \`atlas-type-*\` classes consume these roles; no raw typography primitives are used in the typography foundation.
+
+${tySummaryTable()}
+
+### Typography role tokens
+
+${simpleTable(tyRoleTokens)}
 
 ### Families
 
@@ -1670,7 +1850,7 @@ ${simpleTable(pick(/^--atlas-font-family-/), false)}
 
 ${simpleTable(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/), false)}${classBlock('type', 'Type and text classes')}`;
   };
-  S.space = () => simpleTable(pick(/^--atlas-space-/), false);
+  S.space = () => `### Semantic spacing roles\n\n${simpleTable(pick(/^--atlas-space-(inline|stack|section|page-gutter)/))}\n\n### Spacing primitives\n\n${simpleTable(pick(/^--atlas-space-[0-9]/), false)}`;
   S.density = () => `In your own CSS use \`--atlas-density-space-*\` for padding, margin and gap, so your screens follow density too. Components never use \`--atlas-space-*\` for those; they use \`--atlas-density-space-*\`, the same steps multiplied by \`--atlas-density-scale\`.
 
 | | Compact | Comfortable | Spacious |
@@ -1685,8 +1865,8 @@ ${modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:co
 Density spacing steps (\`--atlas-density-space-*\`):
 
 ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
-  S.radius = () => simpleTable(pick(/^--atlas-radius-/)) + classBlock('radius');
-  S.borders = () => simpleTable([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)]);
+  S.radius = () => `### Semantic radius roles\n\n${simpleTable(pick(/^--atlas-radius-(control|surface|overlay|pill)$/))}\n\n### Radius primitives\n\n${simpleTable(pick(/^--atlas-radius-(none|2xs|xs|sm|md|lg|xl|2xl|full)$/))}` + classBlock('radius');
+  S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(hairline|default|emphasis|focus)$/))}\n\n### Border width and focus primitives\n\n${simpleTable([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)])}`;
   S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + classBlock('elevation');
   S.layers = () => simpleTable(pick(/^--atlas-z-/));
   S.motion = () => `${modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}
@@ -1708,9 +1888,13 @@ ${table(hap, ['Token', 'Value', 'Duration', 'Intensity', 'Use'], (t) => [`\`${ce
 
 ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, cell(t.tone), t.optIn ? 'Yes' : 'No', cell(t.description)])}`;
   };
-  const layoutSizeRe = /^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/;
-  S.layout = () => simpleTable([...pick(/^--atlas-layout-/), ...pick(layoutSizeRe)], false) + classBlock('layout');
-  S.other = () => simpleTable([...pick(/^--atlas-size-/).filter((t) => !layoutSizeRe.test(t.cssVar)), ...pick(/^--atlas-opacity-/)]);
+  S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/)])}\n\n### Breakpoint and measure primitives\n\n${simpleTable([...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], false)}` + classBlock('layout');
+  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap)/))}\n\n### Size and opacity primitives\n\n${simpleTable([...pick(/^--atlas-size-/).filter((t) => !/^--atlas-size-(control|icon|avatar|tap)/.test(t.cssVar) && !/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/.test(t.cssVar)), ...pick(/^--atlas-opacity-/)])}`;
+  S.expressions = () => {
+    const ex = tokens.filter((t) => t.expression);
+    return `A plain single reference such as \`{space.4}\` is a standard DTCG alias and stays in \`$value\`. A density math token such as \`{space.4} * {density.scale}\` is not a standard DTCG alias: it is an Atlas extension, declared with \`$extensions.atlas.expression { type: "calc", formula: "{space.4} * {density.scale}" }\` and rendered as CSS \`calc()\`. The build classifies every token and fails if an expression is passed off as a plain alias or claims the extension without matching the formula. Mode values under \`$extensions.atlas.modes\` are also an Atlas extension: standard DTCG has no modes.
+\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): the full token tree in pure DTCG with every expression pre-resolved to a standard value (for example \`0.75rem\` in compact mode) and no custom expression extension; aliases stay aliases. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas calc expression.`;
+  };
   S.componentTokens = () => {
     const comps = [...new Set(componentTokens.map((t) => t.component))];
     const rowsFor = (comp) => componentTokens.filter((t) => t.component === comp).map((t) => {
@@ -1746,7 +1930,7 @@ ${rowsFor(comp)}`).join('\n\n')}`;
 
 ### High contrast
 
-\`data-contrast="high"\` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS \`prefers-contrast: more\` setting turns it on automatically unless \`data-contrast="standard"\` pins standard. The build measures ${hs.length} high-contrast pairs across light and dark: the lowest text pair is ${minOf(txt)}:1 against a 7:1 AAA target, and the lowest UI pair is ${minOf(ui)}:1 against the 3:1 target.
+\`data-contrast="high"\` replaces the semantic tokens that carry text, borders, focus, actions, status tones and surfaces with high-contrast values in both light and dark. The OS \`prefers-contrast: more\` setting turns it on automatically unless \`data-contrast="standard"\` pins standard. The build measures ${hs.length} high-contrast pairs across light and dark: the lowest text pair is ${minOf(txt)}:1 against a 7:1 AAA target, and the lowest UI pair is ${minOf(ui)}:1 against the 3:1 target. The AAA claim applies to those tested text pairs, not to every colour role: high contrast overrides ${highOverrides.size} of ${tokens.filter((t) => t.layer === 'semantic' && t.type === 'color').length} semantic colour tokens, and the rest inherit their standard values.
 
 | Semantic token | High light value | High dark value | Use |
 |---|---|---|---|
@@ -1763,7 +1947,8 @@ ${rows}`;
 | \`_core/contracts/<name>.json\` | One contract per component (${Object.keys(contracts).length} generated from the specs): root selector and elements, data-* and ARIA props with allowed values, slots and anatomy, states, accessibility roles, keyboard map and WCAG criteria, events, component tokens, AI hints and minimal markup. Example: ${contractList}. |
 | \`_core/contracts/index.json\` | The contract index: name, version, status, root and file for every component. |
 | \`_core/contracts/schema.json\` | JSON Schema 2020-12 for \`atlas.component/1\`. |
-| \`_core/component-tokens.json\` | Tier-3 DTCG component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs. |
+| \`_core/component-tokens.json\` | Tier-3 component tokens for all ${new Set(componentTokens.map((t) => t.component)).size} component specs: plain single-reference DTCG aliases to semantic tokens. |
+| \`_external/tokens/atlas-tokens.dtcg.json\` | Pure-DTCG interop export of every token: all Atlas calc expressions pre-resolved to standard DTCG values, no custom expression extension, aliases preserved. |
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
@@ -1891,9 +2076,10 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
     for (const t of tokens) {
       if (t.status === 'beta') tok.beta.push(t.cssVar);
       const target = t.layer === 'semantic' ? tok.semantic : tok.primitives;
-      const base = resolve(t, null);
+      const valOf = (tk, m) => (tk.expression ? evalExpressionAt(tk, m) : resolve(tk, m));
+      const base = valOf(t, null);
       const rest = {};
-      for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = resolve(t, m); if (v !== base) rest[m] = v; }
+      for (const m of ['dark', 'compact', 'spacious', 'reduced']) { const v = valOf(t, m); if (v !== base) rest[m] = v; }
       target[t.cssVar] = Object.keys(rest).length ? [base, rest] : base;
     }
     for (const t of componentTokens) {
@@ -1977,9 +2163,13 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '',
       S.rules(),
       '',
+      '## Typography roles',
+      '',
+      tySummaryTable(),
+      '',
       '## Tokens',
       '',
-      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it.`,
+      `\`semantic\` are the tokens a screen or custom CSS uses. \`component\` are tier-3 component tokens, each an alias to one semantic token (override one on a selector to restyle one component). \`primitives\` carry the raw palette, the type scale, the spacing steps, radii and durations: never used directly, but they hold the exact values a tool needs to reproduce a screen. High-contrast values live in \`_core/contrast-high.json\` and switch on through \`data-contrast="high"\`. A string means one value in every mode; an array is [default, { mode: value }] for the modes that change it. Values in this pack are resolved literals per mode. In \`_core/semantics.json\`, a plain single reference is a standard DTCG alias, while a math token is marked \`$extensions.atlas.expression {type: calc, formula}\` as an Atlas extension, never passed off as a plain alias. The pure-DTCG interop artifact with every expression pre-resolved is \`_external/tokens/atlas-tokens.dtcg.json\`.`,
       '',
       '```json',
       JSON.stringify(tok),
@@ -2000,7 +2190,8 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '## Machine files',
       '',
       '- `_core/contracts/index.json`: index of the generated component contracts; one contract per component at `_core/contracts/<name>.json` and the schema at `_core/contracts/schema.json`.',
-      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG format.',
+      '- `_core/component-tokens.json`: tier-3 component tokens in DTCG format (plain semantic aliases).',
+      '- `_external/tokens/atlas-tokens.dtcg.json`: pure-DTCG export of every token, expressions pre-resolved, no custom expression extension (the interop-safe artifact).',
       '- `_core/contrast-high.json`: high-contrast semantic overrides for `data-contrast="high"` in light and dark.',
       '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
       '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG format (`atlas.feedback/1`).',
@@ -2037,7 +2228,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
   const DOCS = [
     ['overview', 'Overview', 'What Atlas is and how it is built.', [sec('overview'), ['Machine interface, agent patterns and telemetry', S.machine], ['Load Atlas, API and folder', S.load]]],
     ['components', 'Components', 'The rules, which component to use, and every component with its markup.', [['Rules', S.rules], ['Headless primitives', S.headless], comps]],
-    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
+    ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['DTCG aliases and Atlas expressions', S.expressions], ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
     ['platforms', 'Platforms', 'The platform matrix, the generated token exports and the native contracts and primitives each surface receives.', [['Matrix and exports', S.platforms]]],
@@ -2224,6 +2415,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Data](${SITE}/_core/atlas.data.js)`,
       `- [Component contracts index](${SITE}/_core/contracts/index.json): one machine-readable contract per component (${Object.keys(contracts).length}), with schema at _core/contracts/schema.json.`,
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
+      `- [Pure DTCG tokens](${SITE}/_external/tokens/atlas-tokens.dtcg.json): interop-safe DTCG export with every expression pre-resolved.`,
       `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
       `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,

@@ -19,7 +19,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-thin",
    "l": "primitive",
    "t": "dimension",
-   "d": "1px borders: fields, buttons, cards, dividers and rules. Used by accordion, affix, alert, alert-dialog, avatar, badge, banner, base elements, bottom-navigation, bottom-sheet, breadcrumb, button, button-group, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, context-menu, copy-value, count, data-grid, date-picker, date-range, description-list, dialog, divider, drawer, empty-state, error-summary, fab, field, figure, file-upload, filter-bar, filter-pills, footer, hero, hover-card, icon-button, inline-edit, kbd, layout primitives, lightbox, link, list, listbox, media, menu, menubar, meter, navbar, navigation-rail, notification-row, number-field, page-header, pagination, password-field, pin-input, popover, progress, prose, quote, range-slider, search-field, segmented-control, select, sidenav, slider, sparkline, split-pane, stat, table, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toc, toggle-button, toggletip, toolbar, tooltip, tour and transfer-list.",
+   "d": "1px borders: fields, buttons, cards, dividers and rules.",
    "m": {
     "base": [
      "",
@@ -31,7 +31,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-border-width-medium",
    "l": "primitive",
    "t": "dimension",
-   "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, text-field, time-picker, timeline, toc, tour, transfer-list and tree-view.",
+   "d": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px.",
    "m": {
     "base": [
      "",
@@ -139,27 +139,25 @@ window.ATLAS_DATA = {
    "v": "--atlas-color-brand-500",
    "l": "primitive",
    "t": "color",
-   "d": "Brand ramp mid-tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet.",
+   "d": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-brand-600",
    "l": "primitive",
    "t": "color",
-   "d": "Brand ramp mid-dark tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet.",
+   "d": "Brand ramp mid-dark step (600): links the core brand step to the dark brand shades and completes the 11-step brand ramp.",
    "m": {
     "base": [
      "",
      ""
     ]
-   },
-   "s": "beta"
+   }
   },
   {
    "v": "--atlas-color-brand-700",
@@ -992,10 +990,22 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-font-family-display",
+   "l": "primitive",
+   "t": "fontFamily",
+   "d": "Display family for headings, display titles and hero text: ABeeZee, then system sans fallbacks. ABeeZee ships weight 400 only.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-font-family-sans",
    "l": "primitive",
    "t": "fontFamily",
-   "d": "Default UI and prose family: ABeeZee, then system sans fallbacks.",
+   "d": "Body and UI family: Inter variable weight 100-900, self-hosted, then system sans fallbacks. Used by body, label, caption, overline, stat, quote and legal roles.",
    "m": {
     "base": [
      "",
@@ -1076,10 +1086,34 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-font-size-20",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "20px lead paragraph and large UI text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-font-size-22",
    "l": "primitive",
    "t": "dimension",
    "d": "22px section headings and large amounts; h3.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-size-24",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "24px subheading and large figure text.",
    "m": {
     "base": [
      "",
@@ -1112,6 +1146,42 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-font-size-36",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "36px display and section title step.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-size-48",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "48px large display heading step above the fluid 32-40 display size.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-size-64",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "64px extra-large display heading step.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-font-size-fluid-32-40",
    "l": "primitive",
    "t": "dimension",
@@ -1127,7 +1197,55 @@ window.ATLAS_DATA = {
    "v": "--atlas-font-weight-400",
    "l": "primitive",
    "t": "fontWeight",
-   "d": "Only weight in Atlas: ABeeZee ships one weight; express hierarchy with size and colour, never synthesised bold.",
+   "d": "Regular weight 400: default body and UI text in Inter, and the only weight in ABeeZee display headings (synthetic bold is disabled).",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-weight-500",
+   "l": "primitive",
+   "t": "fontWeight",
+   "d": "Medium weight 500: compact labels and buttons where Inter needs a light emphasis step.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-weight-600",
+   "l": "primitive",
+   "t": "fontWeight",
+   "d": "Semibold weight 600: strong text, table headers, legends and large labels in Inter.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-font-weight-700",
+   "l": "primitive",
+   "t": "fontWeight",
+   "d": "Bold weight 700: uppercase overline labels in Inter; never used with ABeeZee, which has no bold face.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-leading-1",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "Unitless line-height 1 for icon-only controls, avatars, badges and single-line chips.",
    "m": {
     "base": [
      "",
@@ -1184,10 +1302,34 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-leading-28",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "28px line height paired with 20px lead text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-leading-30",
    "l": "primitive",
    "t": "dimension",
    "d": "30px line height paired with 22px section headings and amounts.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-leading-32",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "32px line height paired with 24px subheadings.",
    "m": {
     "base": [
      "",
@@ -1208,10 +1350,46 @@ window.ATLAS_DATA = {
    }
   },
   {
+   "v": "--atlas-leading-44",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "44px line height paired with 36px display and heading text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
    "v": "--atlas-leading-48",
    "l": "primitive",
    "t": "dimension",
    "d": "48px line height paired with the fluid display heading at 32 to 40px.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-leading-56",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "56px line height paired with 48px display text.",
+   "m": {
+    "base": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-leading-72",
+   "l": "primitive",
+   "t": "dimension",
+   "d": "72px line height paired with 64px display text.",
    "m": {
     "base": [
      "",
@@ -1368,7 +1546,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-16",
    "l": "primitive",
    "t": "dimension",
-   "d": "16px (1rem): icon beside text. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
+   "d": "16px (1rem): icon beside text.",
    "m": {
     "base": [
      "",
@@ -1380,7 +1558,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-20",
    "l": "primitive",
    "t": "dimension",
-   "d": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
+   "d": "20px (1.25rem): icon inside a control.",
    "m": {
     "base": [
      "",
@@ -1392,7 +1570,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-24",
    "l": "primitive",
    "t": "dimension",
-   "d": "24px (1.5rem): navigation icon and minimum pointer target. Used by alert, avatar, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "d": "24px (1.5rem): navigation icon and minimum pointer target.",
    "m": {
     "base": [
      "",
@@ -1404,7 +1582,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-32",
    "l": "primitive",
    "t": "dimension",
-   "d": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating, spinner and tag.",
+   "d": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag.",
    "m": {
     "base": [
      "",
@@ -1416,7 +1594,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-40",
    "l": "primitive",
    "t": "dimension",
-   "d": "40px (2.5rem): largest icon. Used by avatar, avatar-group, empty-state, notification-row and skeleton.",
+   "d": "40px (2.5rem): largest icon. Used by avatar-group, empty-state, notification-row and skeleton.",
    "m": {
     "base": [
      "",
@@ -1428,7 +1606,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-44",
    "l": "primitive",
    "t": "dimension",
-   "d": "44px (2.75rem): touch target. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "d": "44px (2.75rem): touch target.",
    "m": {
     "base": [
      "",
@@ -1453,7 +1631,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-640",
    "l": "primitive",
    "t": "dimension",
-   "d": "40rem (640px): form container width. Used by chart-frame, drawer, empty-state, hero, layout primitives and navbar.",
+   "d": "40rem (640px): form container width.",
    "m": {
     "base": [
      "",
@@ -1465,7 +1643,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-768",
    "l": "primitive",
    "t": "dimension",
-   "d": "48rem (768px): narrow container width and tablet breakpoint reference. Used by bottom-sheet, dialog, layout primitives and navbar.",
+   "d": "48rem (768px): narrow container width and tablet breakpoint reference.",
    "m": {
     "base": [
      "",
@@ -1477,7 +1655,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-1024",
    "l": "primitive",
    "t": "dimension",
-   "d": "64rem (1024px): content container width and desktop breakpoint reference. Used by layout primitives and navbar.",
+   "d": "64rem (1024px): content container width and desktop breakpoint reference.",
    "m": {
     "base": [
      "",
@@ -1489,7 +1667,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-1280",
    "l": "primitive",
    "t": "dimension",
-   "d": "80rem (1280px): page container width and wide breakpoint reference. Used by cta-band, hero, layout primitives, navbar and utility-bar.",
+   "d": "80rem (1280px): page container width and wide breakpoint reference.",
    "m": {
     "base": [
      "",
@@ -1501,7 +1679,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-1536",
    "l": "primitive",
    "t": "dimension",
-   "d": "96rem (1536px): widest container width and ultrawide breakpoint reference. Used by layout primitives.",
+   "d": "96rem (1536px): widest container width and ultrawide breakpoint reference.",
    "m": {
     "base": [
      "",
@@ -1525,7 +1703,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-size-68ch",
    "l": "primitive",
    "t": "dimension",
-   "d": "68ch: prose reading width. Used by base elements, cta-band, empty-state, hero, layout primitives, media, page-header and passkey-button.",
+   "d": "68ch: prose reading width.",
    "m": {
     "base": [
      "",
@@ -2058,7 +2236,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.900"
     ]
    }
   },
@@ -2074,7 +2252,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.700"
+     "color.neutral.800"
     ]
    }
   },
@@ -2102,7 +2280,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.25"
     ],
     "theme:dark": [
      "",
@@ -2214,11 +2392,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.100"
+     "color.neutral.500"
     ],
     "theme:dark": [
      "",
-     "color.neutral.800"
+     "color.neutral.600"
     ]
    }
   },
@@ -2230,7 +2408,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.50"
+     "color.neutral.400"
     ],
     "theme:dark": [
      "",
@@ -2294,7 +2472,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.700"
+     "color.neutral.800"
     ],
     "theme:dark": [
      "",
@@ -2314,7 +2492,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.neutral.400"
+     "color.neutral.300"
     ]
    }
   },
@@ -2438,7 +2616,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.accent.600"
+     "color.accent.700"
     ],
     "theme:dark": [
      "",
@@ -2506,7 +2684,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.error.300"
+     "color.error.200"
     ]
    }
   },
@@ -2550,7 +2728,7 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.neutral.700"
+     "color.neutral.600"
     ],
     "theme:dark": [
      "",
@@ -2603,22 +2781,6 @@ window.ATLAS_DATA = {
     "theme:dark": [
      "",
      "color.brand.800"
-    ]
-   }
-  },
-  {
-   "v": "--atlas-color-border-focus-inverse",
-   "l": "semantic",
-   "t": "color",
-   "d": "Focus ring on the dark navigation surface bg.nav.",
-   "m": {
-    "theme:light": [
-     "",
-     "color.brand.300"
-    ],
-    "theme:dark": [
-     "",
-     "color.brand.300"
     ]
    }
   },
@@ -2730,7 +2892,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.brand.400"
+     "color.brand.200"
     ]
    }
   },
@@ -2746,7 +2908,7 @@ window.ATLAS_DATA = {
     ],
     "theme:dark": [
      "",
-     "color.brand.200"
+     "color.brand.100"
     ]
    }
   },
@@ -2838,11 +3000,11 @@ window.ATLAS_DATA = {
    "m": {
     "theme:light": [
      "",
-     "color.brand.300"
+     "color.brand.600"
     ],
     "theme:dark": [
      "",
-     "color.brand.700"
+     "color.brand.400"
     ]
    }
   },
@@ -4472,7 +4634,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-sm",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of small controls such as compact buttons and fields.",
    "m": {
     "density:comfortable": [
      "",
@@ -4512,7 +4674,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-md",
    "l": "semantic",
    "t": "dimension",
-   "d": "Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view.",
+   "d": "Default block size of buttons, fields and other controls.",
    "m": {
     "density:comfortable": [
      "",
@@ -4552,7 +4714,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-density-control-height-lg",
    "l": "semantic",
    "t": "dimension",
-   "d": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "d": "Block size of large controls and touch-first fields.",
    "m": {
     "density:comfortable": [
      "",
@@ -4906,6 +5068,1866 @@ window.ATLAS_DATA = {
     "motion:reduced": [
      "1200ms",
      ""
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xxlarge-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for display xxlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xxlarge-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for display xxlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.size.64"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xxlarge-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for display xxlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xxlarge-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for display xxlarge.",
+   "m": {
+    "base": [
+     "",
+     "leading.72"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xxlarge-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for display xxlarge.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xlarge-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for display xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xlarge-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for display xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.size.48"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xlarge-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for display xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xlarge-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for display xlarge.",
+   "m": {
+    "base": [
+     "",
+     "leading.56"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-xlarge-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for display xlarge.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-large-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for display large.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-large-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for display large.",
+   "m": {
+    "base": [
+     "",
+     "font.size.fluid-32-40"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-large-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for display large.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-large-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for display large.",
+   "m": {
+    "base": [
+     "",
+     "leading.48"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-large-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for display large.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-medium-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for display medium.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-medium-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for display medium.",
+   "m": {
+    "base": [
+     "",
+     "font.size.36"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-medium-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for display medium.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-medium-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for display medium.",
+   "m": {
+    "base": [
+     "",
+     "leading.44"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-display-medium-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for display medium.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h1-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h1.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h1-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h1.",
+   "m": {
+    "base": [
+     "",
+     "font.size.32"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h1-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h1.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h1-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h1.",
+   "m": {
+    "base": [
+     "",
+     "leading.36"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h1-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h1.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h2-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h2.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h2-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h2.",
+   "m": {
+    "base": [
+     "",
+     "font.size.28"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h2-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h2.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h2-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h2.",
+   "m": {
+    "base": [
+     "",
+     "leading.36"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h2-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h2.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h3-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h3.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h3-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h3.",
+   "m": {
+    "base": [
+     "",
+     "font.size.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h3-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h3.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h3-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h3.",
+   "m": {
+    "base": [
+     "",
+     "leading.32"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h3-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h3.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h4-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h4.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h4-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h4.",
+   "m": {
+    "base": [
+     "",
+     "font.size.20"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h4-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h4.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h4-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h4.",
+   "m": {
+    "base": [
+     "",
+     "leading.28"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h4-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h4.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h5-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h5.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h5-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h5.",
+   "m": {
+    "base": [
+     "",
+     "font.size.16"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h5-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h5.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h5-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h5.",
+   "m": {
+    "base": [
+     "",
+     "leading.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h5-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h5.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h6-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for heading h6.",
+   "m": {
+    "base": [
+     "",
+     "font.family.display"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h6-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for heading h6.",
+   "m": {
+    "base": [
+     "",
+     "font.size.14"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h6-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for heading h6.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h6-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for heading h6.",
+   "m": {
+    "base": [
+     "",
+     "leading.22"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-heading-h6-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for heading h6.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0-02"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-xlarge-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for body xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-xlarge-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for body xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.size.20"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-xlarge-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for body xlarge.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-xlarge-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for body xlarge.",
+   "m": {
+    "base": [
+     "",
+     "leading.28"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-xlarge-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for body xlarge.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-large-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for body large.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-large-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for body large.",
+   "m": {
+    "base": [
+     "",
+     "font.size.16"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-large-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for body large.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-large-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for body large.",
+   "m": {
+    "base": [
+     "",
+     "leading.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-large-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for body large.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-base-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for body base.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-base-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for body base.",
+   "m": {
+    "base": [
+     "",
+     "font.size.14"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-base-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for body base.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-base-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for body base.",
+   "m": {
+    "base": [
+     "",
+     "leading.22"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-base-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for body base.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-small-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for body small.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-small-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for body small.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-small-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for body small.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-small-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for body small.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-body-small-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for body small.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-large-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for label large.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-large-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for label large.",
+   "m": {
+    "base": [
+     "",
+     "font.size.14"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-large-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for label large.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.600"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-large-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for label large.",
+   "m": {
+    "base": [
+     "",
+     "leading.22"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-large-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for label large.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0-02"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-medium-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for label medium.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-medium-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for label medium.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-medium-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for label medium.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.500"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-medium-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for label medium.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-medium-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for label medium.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0-02"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-small-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for label small.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-small-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for label small.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-small-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for label small.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.500"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-small-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for label small.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-label-small-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for label small.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-caption-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for caption.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-caption-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for caption.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-caption-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for caption.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-caption-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for caption.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-caption-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for caption.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0-02"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-overline-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for overline.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-overline-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for overline.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-overline-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for overline.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.700"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-overline-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for overline.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-overline-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for overline.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0-08"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for code.",
+   "m": {
+    "base": [
+     "",
+     "font.family.mono"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for code.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for code.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for code.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for code.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-large-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for code large.",
+   "m": {
+    "base": [
+     "",
+     "font.family.mono"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-large-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for code large.",
+   "m": {
+    "base": [
+     "",
+     "font.size.14"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-large-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for code large.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-large-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for code large.",
+   "m": {
+    "base": [
+     "",
+     "leading.22"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-code-large-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for code large.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-stat-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for stat.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-stat-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for stat.",
+   "m": {
+    "base": [
+     "",
+     "font.size.28"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-stat-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for stat.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.600"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-stat-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for stat.",
+   "m": {
+    "base": [
+     "",
+     "leading.36"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-stat-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for stat.",
+   "m": {
+    "base": [
+     "",
+     "tracking.neg-0-01"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-quote-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for quote.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-quote-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for quote.",
+   "m": {
+    "base": [
+     "",
+     "font.size.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-quote-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for quote.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-quote-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for quote.",
+   "m": {
+    "base": [
+     "",
+     "leading.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-quote-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for quote.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-legal-family",
+   "l": "semantic",
+   "t": "fontFamily",
+   "d": "Font family for legal.",
+   "m": {
+    "base": [
+     "",
+     "font.family.sans"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-legal-size",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Font size for legal.",
+   "m": {
+    "base": [
+     "",
+     "font.size.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-legal-weight",
+   "l": "semantic",
+   "t": "fontWeight",
+   "d": "Font weight for legal.",
+   "m": {
+    "base": [
+     "",
+     "font.weight.400"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-legal-leading",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Line height for legal.",
+   "m": {
+    "base": [
+     "",
+     "leading.18"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-typography-legal-tracking",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Letter spacing for legal.",
+   "m": {
+    "base": [
+     "",
+     "tracking.0"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-control",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Radius role for interactive controls: buttons, fields, selects, compact menus, tooltips and popovers (8px).",
+   "m": {
+    "base": [
+     "",
+     "radius.md"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-surface",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Radius role for cards, panels, date pickers and accordions that hold content (12px).",
+   "m": {
+    "base": [
+     "",
+     "radius.lg"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-overlay",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Radius role for large overlays: dialogs, drawers, sheets and the command palette (16px).",
+   "m": {
+    "base": [
+     "",
+     "radius.xl"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-radius-pill",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (999px).",
+   "m": {
+    "base": [
+     "",
+     "radius.full"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-hairline",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Hairline 1px border role for dividers, rules and table separators.",
+   "m": {
+    "base": [
+     "",
+     "border.width.thin"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-default",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Default 1px border role for controls, cards, fields and panels.",
+   "m": {
+    "base": [
+     "",
+     "border.width.thin"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-emphasis",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "2px emphasis border role for selected, active and strong edges.",
+   "m": {
+    "base": [
+     "",
+     "border.width.medium"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-border-focus",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "2px focus outline role for :focus-visible rings, paired with the border focus colour.",
+   "m": {
+    "base": [
+     "",
+     "border.width.medium"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-control-sm",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Height role for small controls such as compact buttons and fields; scales with density. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "m": {
+    "density:comfortable": [
+     "",
+     "space.8"
+    ],
+    "density:compact": [
+     "",
+     "space.6"
+    ],
+    "density:spacious": [
+     "",
+     "space.10"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-control-md",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Height role for default buttons, fields and other controls; scales with density. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view.",
+   "m": {
+    "density:comfortable": [
+     "",
+     "space.10"
+    ],
+    "density:compact": [
+     "",
+     "space.8"
+    ],
+    "density:spacious": [
+     "",
+     "space.12"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-control-lg",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Height role for large and touch-first controls; scales with density. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list.",
+   "m": {
+    "density:comfortable": [
+     "",
+     "space.12"
+    ],
+    "density:compact": [
+     "",
+     "space.10"
+    ],
+    "density:spacious": [
+     "",
+     "space.14"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-sm",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Icon size role for a 16px icon beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view.",
+   "m": {
+    "base": [
+     "",
+     "size.16"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-md",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Icon size role for a 20px icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar.",
+   "m": {
+    "base": [
+     "",
+     "size.20"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-icon-lg",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Icon size role for a 24px navigation icon and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar.",
+   "m": {
+    "base": [
+     "",
+     "size.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-avatar-sm",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Small avatar size role (24px). Used by avatar.",
+   "m": {
+    "base": [
+     "",
+     "size.24"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-avatar-md",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Default avatar size role (32px). Used by avatar.",
+   "m": {
+    "base": [
+     "",
+     "size.32"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-avatar-lg",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Large avatar size role (40px). Used by avatar.",
+   "m": {
+    "base": [
+     "",
+     "size.40"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-avatar-xl",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Extra-large avatar size role (64px). Used by avatar.",
+   "m": {
+    "base": [
+     "",
+     "space.16"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-size-tap-target",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Minimum comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar.",
+   "m": {
+    "base": [
+     "",
+     "size.44"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-inline-tight",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Tight inline gap or padding inside controls (4px).",
+   "m": {
+    "base": [
+     "",
+     "space.1"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-inline-default",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Default inline gap or padding between controls in a row (8px).",
+   "m": {
+    "base": [
+     "",
+     "space.2"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-inline-loose",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Loose inline gap or padding in a row (12px).",
+   "m": {
+    "base": [
+     "",
+     "space.3"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-stack-tight",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Tight vertical gap between stacked items (8px).",
+   "m": {
+    "base": [
+     "",
+     "space.2"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-stack-default",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Default vertical gap between stacked blocks and field groups (16px).",
+   "m": {
+    "base": [
+     "",
+     "space.4"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-stack-loose",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Loose vertical gap between blocks or smaller sections (24px).",
+   "m": {
+    "base": [
+     "",
+     "space.6"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-section",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Gap and padding between major page sections (32px).",
+   "m": {
+    "base": [
+     "",
+     "space.8"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-space-page-gutter",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Page-level inline gutter for containers and full-width layouts (24px).",
+   "m": {
+    "base": [
+     "",
+     "space.6"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-sm",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Narrow container width role (640px) for forms and empty states.",
+   "m": {
+    "base": [
+     "",
+     "size.640"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-md",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Medium container width role (768px) for dialogs and narrow layouts.",
+   "m": {
+    "base": [
+     "",
+     "size.768"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-lg",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Content container width role (1024px).",
+   "m": {
+    "base": [
+     "",
+     "size.1024"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-xl",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Page container width role (1280px).",
+   "m": {
+    "base": [
+     "",
+     "size.1280"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-2xl",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Widest container width role (1536px).",
+   "m": {
+    "base": [
+     "",
+     "size.1536"
+    ]
+   }
+  },
+  {
+   "v": "--atlas-container-prose",
+   "l": "semantic",
+   "t": "dimension",
+   "d": "Prose reading measure role (68ch).",
+   "m": {
+    "base": [
+     "",
+     "size.68ch"
     ]
    }
   },
@@ -5611,6 +7633,116 @@ window.ATLAS_DATA = {
    {
     "fg": "color.status.warning.icon",
     "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.text.accent",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.placeholder",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.required",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.link",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.brand",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.tertiary",
+    "bg": "color.bg.active",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.accent",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.placeholder",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.required",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.link",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.brand",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.tertiary",
+    "bg": "color.bg.hover",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.accent",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.placeholder",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.required",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.link",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.brand",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.text.tertiary",
+    "bg": "color.bg.disabled",
+    "min": 4.5
+   },
+   {
+    "fg": "color.bg.skeleton",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.bg.skeleton",
+    "bg": "color.bg.canvas",
+    "min": 3
+   },
+   {
+    "fg": "color.action.secondary.border",
+    "bg": "color.bg.surface",
+    "min": 3
+   },
+   {
+    "fg": "color.action.secondary.border",
+    "bg": "color.bg.canvas",
     "min": 3
    }
   ],
@@ -6880,7 +9012,7 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-primary",
     "--atlas-component-show-more-excerpt-text",
@@ -6889,7 +9021,7 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-focus-ring-offset",
     "--atlas-radius-2xs",
-    "--atlas-size-24"
+    "--atlas-size-icon-lg"
    ],
    "group": "data",
    "cssSection": "show-more",
@@ -7012,8 +9144,8 @@ window.ATLAS_DATA = {
     "--atlas-component-load-more-status-text",
     "--atlas-component-load-more-status-text-loading",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-leading-18"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "group": "data",
    "cssSection": "load-more",
@@ -7125,8 +9257,8 @@ window.ATLAS_DATA = {
     "--atlas-component-datetime-root-gap",
     "--atlas-component-datetime-zone-text",
     "--atlas-density-gap-control",
-    "--atlas-font-size-12",
-    "--atlas-leading-18"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "group": "forms",
    "cssSection": "datetime",
@@ -7242,7 +9374,7 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-border-subtle",
     "--atlas-color-status-info-solid-bg",
     "--atlas-color-status-info-solid-text",
@@ -7252,7 +9384,8 @@ window.ATLAS_DATA = {
     "--atlas-component-count-root-text",
     "--atlas-density-space-1",
     "--atlas-font-size-12",
-    "--atlas-radius-full"
+    "--atlas-leading-1",
+    "--atlas-radius-pill"
    ],
    "group": "data",
    "cssSection": "count",
@@ -7356,8 +9489,8 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-link-hover",
     "--atlas-component-footer-links-text",
@@ -7370,10 +9503,10 @@ window.ATLAS_DATA = {
     "--atlas-density-space-6",
     "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-radius-2xs",
-    "--atlas-size-24"
+    "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "group": "overlays",
    "cssSection": "footer",
@@ -7493,12 +9626,12 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-24",
-    "--atlas-radius-lg",
-    "--atlas-tracking-0"
+    "--atlas-radius-surface",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size"
    ],
    "group": "overlays",
    "cssSection": "coachmark",
@@ -7628,8 +9761,8 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface",
@@ -7649,11 +9782,11 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-radius-2xs",
-    "--atlas-radius-md",
-    "--atlas-size-24"
+    "--atlas-radius-control",
+    "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "group": "forms",
    "cssSection": "captcha",
@@ -7796,9 +9929,9 @@ window.ATLAS_DATA = {
    "jsEnhancer": null,
    "js": "none",
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-subtle",
@@ -7807,12 +9940,12 @@ window.ATLAS_DATA = {
     "--atlas-component-affix-item-bg",
     "--atlas-component-affix-root-bg",
     "--atlas-component-affix-root-border",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-md"
+    "--atlas-radius-control",
+    "--atlas-size-control-md",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "group": "forms",
    "cssSection": "affix",
@@ -8005,9 +10138,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
@@ -8079,28 +10212,28 @@ window.ATLAS_DATA = {
     "--atlas-component-button-success-solid-text",
     "--atlas-component-button-warning-solid-bg",
     "--atlas-component-button-warning-solid-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-easing-linear",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
     "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-font-weight-400",
     "--atlas-leading-18",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Native button",
@@ -8268,9 +10401,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-component-button-group-root-gap",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-z-10"
    ],
    "a11y": {
@@ -8582,9 +10715,9 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Far away or known dates where typing is faster (date-picker); ranges (date-range)."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -8604,9 +10737,6 @@ window.ATLAS_DATA = {
     "--atlas-component-calendar-root-bg",
     "--atlas-component-calendar-root-border",
     "--atlas-component-calendar-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -8616,21 +10746,25 @@ window.ATLAS_DATA = {
     "--atlas-density-space-6",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
     "--atlas-font-size-12",
     "--atlas-font-size-14",
     "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-14",
     "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-weight",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
     "--atlas-z-10"
    ]
   },
@@ -8704,9 +10838,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-focus",
     "--atlas-color-border-strong",
@@ -8724,16 +10858,17 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-18",
     "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-radius-xs",
-    "--atlas-size-16",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Native checkbox",
@@ -9103,9 +11238,10 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Choosing among a handful of colours (radio-group of swatches) or a plain native colour input."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
@@ -9124,7 +11260,6 @@ window.ATLAS_DATA = {
     "--atlas-component-color-picker-root-bg",
     "--atlas-component-color-picker-root-border",
     "--atlas-component-color-picker-root-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-gap-control",
     "--atlas-density-gap-field",
     "--atlas-density-gap-stack",
@@ -9132,14 +11267,13 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-focus-ring-offset",
     "--atlas-font-family-mono",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-10",
     "--atlas-space-12",
     "--atlas-space-2",
@@ -9148,7 +11282,11 @@ window.ATLAS_DATA = {
     "--atlas-space-4",
     "--atlas-space-7",
     "--atlas-space-8",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ]
   },
   {
@@ -9249,10 +11387,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
@@ -9273,9 +11411,6 @@ window.ATLAS_DATA = {
     "--atlas-component-combobox-chip-bg",
     "--atlas-component-combobox-control-bg",
     "--atlas-component-combobox-listbox-bg",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -9285,26 +11420,31 @@ window.ATLAS_DATA = {
     "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-1-5",
     "--atlas-space-24",
     "--atlas-space-3",
-    "--atlas-space-32"
+    "--atlas-space-32",
+    "--atlas-space-inline-loose",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "APG Combobox (list autocomplete, select-only)",
@@ -9684,7 +11824,7 @@ window.ATLAS_DATA = {
     "--atlas-component-copy-button-root-text",
     "--atlas-easing-standard",
     "--atlas-motion-duration-100",
-    "--atlas-size-16"
+    "--atlas-size-icon-sm"
    ]
   },
   {
@@ -9771,9 +11911,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -9796,35 +11936,35 @@ window.ATLAS_DATA = {
     "--atlas-component-date-picker-control-bg",
     "--atlas-component-date-picker-control-text",
     "--atlas-component-date-picker-popup-bg",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-surface",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
     "--atlas-space-10",
     "--atlas-space-2",
     "--atlas-space-20",
     "--atlas-space-24",
-    "--atlas-space-4"
+    "--atlas-space-4",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-weight",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "APG Date Picker Dialog + Grid",
@@ -10214,8 +12354,8 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Typed entry in a compact form (date-picker with range)."
    },
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -10227,22 +12367,23 @@ window.ATLAS_DATA = {
     "--atlas-component-date-range-root-bg",
     "--atlas-component-date-range-root-border",
     "--atlas-component-date-range-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-font-size-12",
-    "--atlas-font-size-14",
     "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -10289,8 +12430,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-border-default",
     "--atlas-color-status-danger-solid-bg",
     "--atlas-color-status-danger-solid-text",
@@ -10304,17 +12445,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-density-space-5",
     "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-16"
+    "--atlas-leading-1",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-16",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-weight",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Error summary region",
@@ -10490,7 +12632,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-bottom-nav-offset",
     "--atlas-color-accent-bg",
     "--atlas-color-accent-on",
@@ -10519,20 +12661,21 @@ window.ATLAS_DATA = {
     "--atlas-elevation-4",
     "--atlas-fab-offset-block",
     "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-font-weight-400",
     "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-radius-xl",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-overlay",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-10",
     "--atlas-space-12",
     "--atlas-space-16",
     "--atlas-space-2",
     "--atlas-space-4",
+    "--atlas-space-stack-default",
+    "--atlas-typography-heading-h5-size",
     "--atlas-z-1100"
    ],
    "a11y": {
@@ -10717,9 +12860,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-surface",
     "--atlas-color-text-disabled",
     "--atlas-color-text-link",
@@ -10730,9 +12873,6 @@ window.ATLAS_DATA = {
     "--atlas-component-field-hint-text",
     "--atlas-component-field-label-text",
     "--atlas-component-field-required-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-gap-field",
@@ -10746,24 +12886,32 @@ window.ATLAS_DATA = {
     "--atlas-easing-linear",
     "--atlas-easing-standard",
     "--atlas-field-label-width",
-    "--atlas-font-size-10",
     "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-14",
+    "--atlas-leading-1",
     "--atlas-leading-18",
     "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-24",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
     "--atlas-space-1",
     "--atlas-space-2",
-    "--atlas-space-3",
     "--atlas-space-32",
-    "--atlas-tracking-0-02"
+    "--atlas-space-inline-loose",
+    "--atlas-space-inline-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Form label and description",
@@ -11003,10 +13151,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -11032,8 +13180,6 @@ window.ATLAS_DATA = {
     "--atlas-component-file-upload-instructions-text",
     "--atlas-component-file-upload-zone-bg",
     "--atlas-component-file-upload-zone-text",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-stack",
     "--atlas-density-row-height",
@@ -11042,22 +13188,27 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-density-space-6",
     "--atlas-easing-linear",
-    "--atlas-font-size-10",
     "--atlas-font-size-12",
-    "--atlas-leading-14",
+    "--atlas-leading-1",
     "--atlas-leading-18",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
+    "--atlas-radius-surface",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-20",
-    "--atlas-size-24",
     "--atlas-size-32",
-    "--atlas-size-44",
-    "--atlas-tracking-0-02"
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native file input",
@@ -11395,7 +13546,7 @@ window.ATLAS_DATA = {
     "root": ".atlas-filter-bar"
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -11407,14 +13558,14 @@ window.ATLAS_DATA = {
     "--atlas-component-filter-bar-add-bg",
     "--atlas-component-filter-bar-add-text",
     "--atlas-component-filter-bar-empty-text",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-gap-control",
     "--atlas-density-space-2",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-lg",
-    "--atlas-size-24"
+    "--atlas-radius-surface",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -11497,8 +13648,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-active",
     "--atlas-color-action-danger-bg-hover",
@@ -11559,25 +13710,25 @@ window.ATLAS_DATA = {
     "--atlas-component-icon-button-solid-bg-active",
     "--atlas-component-icon-button-solid-bg-hover",
     "--atlas-component-icon-button-solid-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-easing-linear",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Native button with accessible name",
@@ -11928,8 +14079,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
@@ -11948,24 +14099,24 @@ window.ATLAS_DATA = {
     "--atlas-component-inline-edit-input-bg",
     "--atlas-component-inline-edit-label-text",
     "--atlas-component-inline-edit-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-space-32"
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-space-32",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -12018,9 +14169,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
@@ -12035,26 +14186,27 @@ window.ATLAS_DATA = {
     "--atlas-component-listbox-root-bg",
     "--atlas-component-listbox-root-border",
     "--atlas-component-listbox-root-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-8",
     "--atlas-easing-linear",
-    "--atlas-font-size-10",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
     "--atlas-size-12",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-1-5",
     "--atlas-space-3",
     "--atlas-space-32",
-    "--atlas-tracking-0-08"
+    "--atlas-space-inline-loose",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "APG Listbox",
@@ -12421,9 +14573,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -12440,24 +14592,25 @@ window.ATLAS_DATA = {
     "--atlas-component-number-field-input-text",
     "--atlas-component-number-field-root-bg",
     "--atlas-component-number-field-root-border",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "Native number input",
@@ -12619,8 +14772,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -12635,25 +14788,26 @@ window.ATLAS_DATA = {
     "--atlas-component-password-field-input-bg",
     "--atlas-component-password-field-input-text",
     "--atlas-component-password-field-toggle-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-1"
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-inline-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "Native input with toggle button",
@@ -12829,9 +14983,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-disabled",
@@ -12845,14 +14999,14 @@ window.ATLAS_DATA = {
     "--atlas-component-pin-input-cell-bg",
     "--atlas-component-pin-input-cell-border",
     "--atlas-component-pin-input-input-text",
-    "--atlas-density-control-height-lg",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-font-family-mono",
     "--atlas-font-size-18",
     "--atlas-font-weight-400",
-    "--atlas-radius-md",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-10",
     "--atlas-space-12",
     "--atlas-z-10"
@@ -13053,11 +15207,11 @@ window.ATLAS_DATA = {
     "--atlas-component-passkey-button-status-text",
     "--atlas-component-passkey-button-status-text-pending",
     "--atlas-component-passkey-button-status-text-verified",
+    "--atlas-container-prose",
     "--atlas-density-space-1",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-size-16",
-    "--atlas-size-68ch"
+    "--atlas-size-icon-sm",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Native button; the ceremony is the browser's, the states are the page's",
@@ -13226,7 +15380,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
@@ -13245,17 +15399,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-6",
     "--atlas-easing-decelerate",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-18",
     "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native radio group",
@@ -13597,9 +15752,9 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Exact entry (number-field) or a single native range without extras (slider)."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-danger-bg-hover",
     "--atlas-color-action-primary-bg",
@@ -13615,17 +15770,14 @@ window.ATLAS_DATA = {
     "--atlas-component-range-slider-label-text",
     "--atlas-component-range-slider-root-fill",
     "--atlas-component-range-slider-root-rail",
-    "--atlas-density-control-height-sm",
     "--atlas-density-space-1",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-range-slider-length",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
     "--atlas-space-1-5",
     "--atlas-space-2",
@@ -13633,7 +15785,10 @@ window.ATLAS_DATA = {
     "--atlas-space-6",
     "--atlas-space-7",
     "--atlas-space-8",
-    "--atlas-tracking-0-02",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking",
     "--atlas-z-10"
    ]
   },
@@ -13842,7 +15997,7 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Precise numbers (number-field, slider) or yes/no (switch, radio-group)."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
@@ -13854,10 +16009,10 @@ window.ATLAS_DATA = {
     "--atlas-focus-ring-offset",
     "--atlas-radius-sm",
     "--atlas-rating-value",
-    "--atlas-size-20",
-    "--atlas-size-24",
     "--atlas-size-32",
-    "--atlas-size-44",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-z-10"
    ]
   },
@@ -13925,9 +16080,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -13943,31 +16098,32 @@ window.ATLAS_DATA = {
     "--atlas-component-search-field-clear-text",
     "--atlas-component-search-field-input-bg",
     "--atlas-component-search-field-input-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-easing-linear",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
     "--atlas-size-12",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-1",
-    "--atlas-space-2"
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-2",
+    "--atlas-space-inline-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "Search landmark",
@@ -14142,8 +16298,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
@@ -14155,9 +16311,6 @@ window.ATLAS_DATA = {
     "--atlas-component-segmented-control-label-text",
     "--atlas-component-segmented-control-segmented-bg",
     "--atlas-component-segmented-control-segmented-border",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-space-0-5",
@@ -14168,10 +16321,13 @@ window.ATLAS_DATA = {
     "--atlas-font-size-14",
     "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
     "--atlas-space-4"
    ],
@@ -14315,9 +16471,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
@@ -14337,9 +16494,6 @@ window.ATLAS_DATA = {
     "--atlas-component-select-filled-bg",
     "--atlas-component-select-option-bg-hover",
     "--atlas-component-select-option-bg-selected",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -14347,26 +16501,31 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-easing-decelerate",
     "--atlas-elevation-3",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-none",
     "--atlas-radius-sm",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
     "--atlas-size-8",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
     "--atlas-size-neg-3",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
     "--atlas-space-1",
-    "--atlas-tracking-0-08"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-weight",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Native select",
@@ -14569,8 +16728,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
@@ -14587,15 +16746,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
     "--atlas-space-24",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native range; APG Slider (multi-thumb)",
@@ -14872,9 +17032,9 @@ window.ATLAS_DATA = {
     "--atlas-component-split-button-toggle-padding",
     "--atlas-easing-standard",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
+    "--atlas-radius-control",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
     "--atlas-z-10"
    ]
   },
@@ -14964,7 +17124,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
     "--atlas-color-border-strong",
@@ -14986,19 +17146,19 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-3",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-opacity-disabled",
-    "--atlas-radius-full",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-10",
     "--atlas-space-12",
     "--atlas-space-5",
     "--atlas-space-6",
-    "--atlas-space-8"
+    "--atlas-space-8",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "APG Switch",
@@ -15335,9 +17495,9 @@ window.ATLAS_DATA = {
     "whenNotToUse": "A small fixed set (checkboxes) or one choice (select, combobox)."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-active",
     "--atlas-color-bg-disabled",
@@ -15355,9 +17515,6 @@ window.ATLAS_DATA = {
     "--atlas-component-tag-input-root-bg",
     "--atlas-component-tag-input-root-border",
     "--atlas-component-tag-input-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -15365,20 +17522,24 @@ window.ATLAS_DATA = {
     "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
     "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
     "--atlas-size-12",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
-    "--atlas-space-4"
+    "--atlas-space-4",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -15444,9 +17605,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-input-readonly",
     "--atlas-color-border-default",
     "--atlas-color-border-input",
@@ -15460,25 +17621,26 @@ window.ATLAS_DATA = {
     "--atlas-component-text-field-control-border-invalid",
     "--atlas-component-text-field-filled-bg",
     "--atlas-component-text-field-placeholder-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-none",
-    "--atlas-size-44",
-    "--atlas-tracking-0"
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-base-tracking",
+    "--atlas-typography-body-base-weight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Native input",
@@ -15648,7 +17810,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-input-readonly",
@@ -15660,25 +17822,26 @@ window.ATLAS_DATA = {
     "--atlas-component-textarea-root-bg",
     "--atlas-component-textarea-root-border",
     "--atlas-component-textarea-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-32",
-    "--atlas-tracking-0"
+    "--atlas-typography-body-base-family",
+    "--atlas-typography-body-base-leading",
+    "--atlas-typography-body-base-size",
+    "--atlas-typography-body-base-tracking",
+    "--atlas-typography-body-base-weight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Native textarea",
@@ -15993,9 +18156,9 @@ window.ATLAS_DATA = {
     "whenNotToUse": "Durations or free-form timestamps; a date and time together (pair with date-picker)."
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-danger-bg",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -16014,9 +18177,6 @@ window.ATLAS_DATA = {
     "--atlas-component-time-picker-root-bg",
     "--atlas-component-time-picker-root-border",
     "--atlas-component-time-picker-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -16024,20 +18184,24 @@ window.ATLAS_DATA = {
     "--atlas-easing-standard",
     "--atlas-elevation-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-surface",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
     "--atlas-space-2",
-    "--atlas-time-picker-max-inline-size"
+    "--atlas-time-picker-max-inline-size",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-family",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -16092,8 +18256,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-active",
@@ -16107,21 +18271,21 @@ window.ATLAS_DATA = {
     "--atlas-component-toggle-button-root-bg",
     "--atlas-component-toggle-button-root-border",
     "--atlas-component-toggle-button-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
     "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-font-weight-400",
     "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "APG Button (toggle)",
@@ -16457,9 +18621,9 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-chevron-rotate",
     "--atlas-color-action-danger-bg",
     "--atlas-color-bg-disabled",
@@ -16477,29 +18641,30 @@ window.ATLAS_DATA = {
     "--atlas-component-transfer-list-count-text",
     "--atlas-component-transfer-list-list-bg",
     "--atlas-component-transfer-list-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-8",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
     "--atlas-space-1-5",
     "--atlas-space-2",
-    "--atlas-space-3"
+    "--atlas-space-3",
+    "--atlas-space-inline-loose",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -16557,28 +18722,29 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-color-bg-hover",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
     "--atlas-component-accordion-root-bg",
     "--atlas-component-accordion-root-border",
     "--atlas-component-accordion-root-text",
-    "--atlas-density-control-height-lg",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-easing-standard",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
     "--atlas-size-8",
-    "--atlas-size-neg-3"
+    "--atlas-size-control-lg",
+    "--atlas-size-neg-3",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-weight"
    ],
    "a11y": {
     "pattern": "APG Accordion on native details",
@@ -16736,8 +18902,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-surface-sunken",
@@ -16771,16 +18937,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
     "--atlas-leading-22",
     "--atlas-leading-24",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-weight",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Status message",
@@ -16934,7 +19102,7 @@ window.ATLAS_DATA = {
    ],
    "tokens": [
     "--atlas-alert-dialog-max-inline-size",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-bg-scrim",
     "--atlas-color-status-danger-solid-bg",
     "--atlas-color-status-danger-solid-text",
@@ -16956,18 +19124,18 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-elevation-5",
-    "--atlas-font-size-14",
-    "--atlas-font-size-18",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
     "--atlas-size-32",
     "--atlas-space-4",
     "--atlas-space-8",
-    "--atlas-tracking-0"
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking",
+    "--atlas-typography-quote-weight"
    ],
    "a11y": {
     "pattern": "APG Alert Dialog",
@@ -17133,8 +19301,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
     "--atlas-color-bg-brand-subtle",
@@ -17165,14 +19333,15 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2-5",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-size-14",
     "--atlas-leading-22",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-3"
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-3",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Region (labelled)",
@@ -17347,17 +19516,18 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-bottom-nav-offset",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-nav",
     "--atlas-color-bg-selected",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus-inverse",
+    "--atlas-color-border-focus-on-inverse",
     "--atlas-color-status-danger-solid-text",
     "--atlas-color-status-info-solid-bg",
     "--atlas-color-status-info-solid-text",
@@ -17370,20 +19540,21 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-font-size-10",
     "--atlas-font-size-12",
-    "--atlas-leading-14",
+    "--atlas-leading-1",
     "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-size-16",
-    "--atlas-size-20",
-    "--atlas-size-44",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
     "--atlas-space-12",
     "--atlas-space-16",
     "--atlas-space-3",
-    "--atlas-space-6",
     "--atlas-space-7",
+    "--atlas-space-page-gutter",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
     "--atlas-z-1100"
    ],
    "a11y": {
@@ -17570,9 +19741,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-bottom-sheet-max-inline-size",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
@@ -17585,7 +19756,7 @@ window.ATLAS_DATA = {
     "--atlas-component-bottom-sheet-root-bg",
     "--atlas-component-bottom-sheet-root-border",
     "--atlas-component-bottom-sheet-root-text",
-    "--atlas-density-control-height-sm",
+    "--atlas-container-md",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
@@ -17596,26 +19767,27 @@ window.ATLAS_DATA = {
     "--atlas-easing-standard",
     "--atlas-elevation-4",
     "--atlas-elevation-5",
-    "--atlas-font-size-14",
-    "--atlas-font-size-18",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-radius-xl",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-768",
+    "--atlas-radius-control",
+    "--atlas-radius-overlay",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-1",
     "--atlas-space-10",
     "--atlas-space-16",
     "--atlas-space-4",
     "--atlas-space-8",
-    "--atlas-tracking-0",
+    "--atlas-space-stack-default",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking",
+    "--atlas-typography-quote-weight",
     "--atlas-z-1300"
    ],
    "a11y": {
@@ -17819,18 +19991,18 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-text-secondary",
     "--atlas-component-breadcrumb-item-border",
     "--atlas-component-breadcrumb-link-text",
     "--atlas-component-breadcrumb-link-text-primary",
     "--atlas-density-space-1",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-radius-sm",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-8"
+    "--atlas-size-8",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Breadcrumb",
@@ -18051,10 +20223,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -18072,8 +20244,6 @@ window.ATLAS_DATA = {
     "--atlas-component-command-palette-root-bg",
     "--atlas-component-command-palette-root-border",
     "--atlas-component-command-palette-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-sm",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
@@ -18083,28 +20253,33 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-elevation-5",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-radius-xl",
-    "--atlas-size-16",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-overlay",
+    "--atlas-radius-pill",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-16",
     "--atlas-space-2",
     "--atlas-space-4",
     "--atlas-space-8",
-    "--atlas-tracking-0-08"
+    "--atlas-space-inline-default",
+    "--atlas-space-stack-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-family",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-weight",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Modal dialog + APG combobox with listbox popup (aria-activedescendant)",
@@ -18329,7 +20504,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-primary-bg",
     "--atlas-color-border-strong",
     "--atlas-component-context-menu-context-region-bg",
@@ -18338,8 +20513,8 @@ window.ATLAS_DATA = {
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1-5",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
+    "--atlas-typography-body-small-size",
     "--atlas-z-1400"
    ],
    "a11y": {
@@ -18586,8 +20761,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -18608,7 +20783,7 @@ window.ATLAS_DATA = {
     "--atlas-component-dialog-tone-info",
     "--atlas-component-dialog-tone-success",
     "--atlas-component-dialog-tone-warning",
-    "--atlas-density-control-height-sm",
+    "--atlas-container-md",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
@@ -18617,23 +20792,23 @@ window.ATLAS_DATA = {
     "--atlas-dialog-max-inline-size",
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
-    "--atlas-font-size-14",
-    "--atlas-font-size-18",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
     "--atlas-motion-duration-300",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-768",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-4",
     "--atlas-space-8",
-    "--atlas-tracking-0"
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking",
+    "--atlas-typography-quote-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (Modal)",
@@ -18804,7 +20979,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
     "--atlas-color-text-link-hover",
     "--atlas-component-disclosure-content-text",
@@ -18815,10 +20990,10 @@ window.ATLAS_DATA = {
     "--atlas-density-space-5",
     "--atlas-easing-standard",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-8"
+    "--atlas-radius-control",
+    "--atlas-size-8",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target"
    ],
    "a11y": {
     "pattern": "APG Disclosure",
@@ -18961,7 +21136,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -18971,7 +21146,7 @@ window.ATLAS_DATA = {
     "--atlas-component-drawer-root-bg",
     "--atlas-component-drawer-root-border",
     "--atlas-component-drawer-root-text",
-    "--atlas-density-control-height-sm",
+    "--atlas-container-sm",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
@@ -18982,21 +21157,21 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-elevation-5",
-    "--atlas-font-size-14",
-    "--atlas-font-size-18",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-200",
     "--atlas-motion-duration-300",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-none",
-    "--atlas-radius-xl",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-640",
-    "--atlas-tracking-0"
+    "--atlas-radius-overlay",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking",
+    "--atlas-typography-quote-weight"
    ],
    "a11y": {
     "pattern": "APG Dialog (Modal) or non-modal region",
@@ -19175,7 +21350,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-border-subtle",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
@@ -19189,17 +21364,17 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-easing-standard",
     "--atlas-elevation-4",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
     "--atlas-hover-card-max-inline-size",
     "--atlas-hover-card-padding",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
     "--atlas-space-4",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-tracking",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "Non-modal supplementary popup (WCAG 1.4.13 content on hover or focus)",
@@ -19437,12 +21612,12 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-scrim",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus-inverse",
+    "--atlas-color-border-focus-on-inverse",
     "--atlas-color-text-on-nav",
     "--atlas-color-text-on-nav-muted",
     "--atlas-component-lightbox-root-bg",
@@ -19453,16 +21628,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-easing-standard",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
     "--atlas-lightbox-thumb-size",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
-    "--atlas-radius-md",
-    "--atlas-size-20",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-space-10",
-    "--atlas-space-2",
+    "--atlas-space-inline-default",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
     "--atlas-z-10"
    ],
    "a11y": {
@@ -19499,7 +21674,7 @@ window.ATLAS_DATA = {
      "Every image needs alt text: it comes from the thumbnail alt (or data-atlas-alt). The caption is data-atlas-caption",
      "\"Image n of total\" and the caption are announced through a polite status region when the image changes",
      "Swipe is optional (touch, not zoomed); every swipe has a button and an arrow key. Zoom has buttons, + - 0 keys and double click, and the zoomed image scrolls with the keyboard when the stage is focused",
-     "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-inverse) in both themes"
+     "The dark surface uses the tested nav pairs (text.on-nav on bg.nav, focus-on-inverse) in both themes"
     ]
    },
    "keyboard": [
@@ -19674,8 +21849,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-color-border-focus",
     "--atlas-color-text-accent",
     "--atlas-color-text-disabled",
@@ -19837,9 +22013,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
     "--atlas-color-border-subtle",
@@ -19850,28 +22027,28 @@ window.ATLAS_DATA = {
     "--atlas-component-menu-root-bg",
     "--atlas-component-menu-root-border",
     "--atlas-component-menu-root-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2-5",
     "--atlas-easing-standard",
     "--atlas-elevation-3",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-14",
-    "--atlas-leading-22",
     "--atlas-menu-max-inline-size",
     "--atlas-menu-min-inline-size",
     "--atlas-motion-duration-100",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
     "--atlas-size-8",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-4",
-    "--atlas-tracking-0-08"
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "APG Menu Button",
@@ -20079,9 +22256,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -20091,20 +22268,20 @@ window.ATLAS_DATA = {
     "--atlas-component-menubar-root-bg",
     "--atlas-component-menubar-root-border",
     "--atlas-component-menubar-root-text",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "APG Menubar",
@@ -20452,8 +22629,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-surface",
     "--atlas-color-border-input",
@@ -20482,14 +22659,14 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1-5",
     "--atlas-density-space-3",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-meter-ratio",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-space-1-5",
     "--atlas-space-2",
-    "--atlas-space-3"
+    "--atlas-space-3",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -20677,9 +22854,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-nav-hover",
     "--atlas-color-bg-nav-selected",
@@ -20687,7 +22864,7 @@ window.ATLAS_DATA = {
     "--atlas-color-bg-surface-raised",
     "--atlas-color-border-default",
     "--atlas-color-border-focus",
-    "--atlas-color-border-focus-inverse",
+    "--atlas-color-border-focus-on-inverse",
     "--atlas-color-border-subtle",
     "--atlas-color-text-brand",
     "--atlas-color-text-link",
@@ -20699,7 +22876,10 @@ window.ATLAS_DATA = {
     "--atlas-component-navbar-root-bg",
     "--atlas-component-navbar-root-text",
     "--atlas-component-navbar-submenu-bg",
-    "--atlas-density-control-height-md",
+    "--atlas-container-lg",
+    "--atlas-container-md",
+    "--atlas-container-sm",
+    "--atlas-container-xl",
     "--atlas-density-gap-control",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -20712,27 +22892,24 @@ window.ATLAS_DATA = {
     "--atlas-density-space-8",
     "--atlas-easing-standard",
     "--atlas-elevation-3",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
     "--atlas-layout-sticky-offset",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-navbar-megamenu-width",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-1024",
-    "--atlas-size-1280",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-640",
-    "--atlas-size-768",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
     "--atlas-size-8",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
     "--atlas-size-neg-3",
-    "--atlas-tracking-0-08",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking",
     "--atlas-z-1000",
     "--atlas-z-1100"
    ],
@@ -20944,9 +23121,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -20968,27 +23146,32 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2-5",
     "--atlas-density-space-8",
     "--atlas-easing-standard",
-    "--atlas-font-size-10",
-    "--atlas-font-size-14",
-    "--atlas-leading-14",
-    "--atlas-leading-22",
+    "--atlas-font-size-12",
+    "--atlas-leading-1",
     "--atlas-motion-duration-100",
     "--atlas-nav-rail-expanded-inline-size",
     "--atlas-nav-rail-inline-size",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-20",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-md",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-0-5",
-    "--atlas-space-1",
     "--atlas-space-12",
     "--atlas-space-16",
-    "--atlas-space-2",
     "--atlas-space-20",
     "--atlas-space-3",
     "--atlas-space-7",
-    "--atlas-tracking-0-08",
+    "--atlas-space-inline-loose",
+    "--atlas-space-inline-tight",
+    "--atlas-space-stack-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking",
     "--atlas-z-1100"
    ],
    "a11y": {
@@ -21189,7 +23372,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-selected",
     "--atlas-color-text-disabled",
@@ -21197,14 +23380,14 @@ window.ATLAS_DATA = {
     "--atlas-component-pagination-ellipsis-text",
     "--atlas-component-pagination-link-bg",
     "--atlas-component-pagination-link-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-font-size-14",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Navigation landmark",
@@ -21350,7 +23533,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-component-popover-root-bg",
@@ -21361,15 +23544,15 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-easing-standard",
     "--atlas-elevation-3",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
     "--atlas-popover-max-inline-size",
     "--atlas-popover-padding",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
     "--atlas-space-4",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-tracking",
+    "--atlas-typography-heading-h6-weight"
    ],
    "a11y": {
     "pattern": "Native popover (non-modal disclosure)",
@@ -21535,7 +23718,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-border-input",
     "--atlas-color-status-danger-icon",
     "--atlas-color-status-success-icon",
@@ -21546,15 +23729,15 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1-5",
     "--atlas-density-space-3",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
     "--atlas-progress-value",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-space-1-5",
     "--atlas-space-2",
-    "--atlas-space-3"
+    "--atlas-space-3",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Progressbar",
@@ -21845,13 +24028,14 @@ window.ATLAS_DATA = {
     "--atlas-easing-linear",
     "--atlas-easing-standard",
     "--atlas-font-size-12",
-    "--atlas-font-size-18",
+    "--atlas-leading-1",
     "--atlas-motion-duration-1200",
     "--atlas-motion-duration-200",
     "--atlas-progress-value",
     "--atlas-space-12",
     "--atlas-space-16",
-    "--atlas-space-24"
+    "--atlas-space-24",
+    "--atlas-typography-quote-size"
    ]
   },
   {
@@ -21933,9 +24117,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -21944,7 +24128,6 @@ window.ATLAS_DATA = {
     "--atlas-component-sidenav-root-bg",
     "--atlas-component-sidenav-root-border",
     "--atlas-component-sidenav-root-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-0-5",
     "--atlas-density-space-1",
@@ -21952,15 +24135,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2-5",
     "--atlas-density-space-4",
     "--atlas-easing-standard",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-sidenav-inline-size",
-    "--atlas-size-20",
-    "--atlas-size-44",
     "--atlas-size-8",
-    "--atlas-space-4"
+    "--atlas-size-control-md",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
+    "--atlas-space-4",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Navigation + disclosure",
@@ -22100,8 +24284,8 @@ window.ATLAS_DATA = {
     "--atlas-component-skeleton-root-gap",
     "--atlas-easing-linear",
     "--atlas-motion-duration-1200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
     "--atlas-size-40",
     "--atlas-space-3"
@@ -22206,16 +24390,17 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-component-skip-link-root-bg",
     "--atlas-component-skip-link-root-border",
     "--atlas-component-skip-link-root-text",
     "--atlas-density-space-4",
     "--atlas-elevation-3",
     "--atlas-layout-sticky-offset",
-    "--atlas-radius-md",
-    "--atlas-size-44",
-    "--atlas-space-2",
+    "--atlas-radius-control",
+    "--atlas-size-tap-target",
+    "--atlas-space-inline-default",
+    "--atlas-space-stack-tight",
     "--atlas-z-1150"
    ],
    "a11y": {
@@ -22311,15 +24496,15 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-component-spinner-root-border",
     "--atlas-component-spinner-root-color",
     "--atlas-component-spinner-root-duration",
     "--atlas-easing-linear",
-    "--atlas-radius-full",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-32"
+    "--atlas-radius-pill",
+    "--atlas-size-32",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm"
    ],
    "a11y": {
     "pattern": "Status",
@@ -22482,7 +24667,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
@@ -22501,14 +24687,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-6",
     "--atlas-focus-ring-offset",
     "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-size-16",
-    "--atlas-size-24",
+    "--atlas-leading-1",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
     "--atlas-space-1",
-    "--atlas-space-2",
-    "--atlas-space-4",
-    "--atlas-stepper-bg"
+    "--atlas-space-inline-default",
+    "--atlas-space-stack-default",
+    "--atlas-stepper-bg",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Ordered list with aria-current=step; wizard steps are buttons with aria-controls and a region panel",
@@ -22706,9 +24894,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-text-primary",
     "--atlas-component-tabs-list-border",
     "--atlas-component-tabs-pill-bg-hover",
@@ -22720,24 +24909,24 @@ window.ATLAS_DATA = {
     "--atlas-component-tabs-tab-text",
     "--atlas-component-tabs-tab-text-disabled",
     "--atlas-component-tabs-tab-text-strong",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-easing-standard",
     "--atlas-elevation-1",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-size-control-lg",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "APG Tabs",
@@ -22936,9 +25125,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
     "--atlas-color-border-default",
@@ -22974,21 +25163,25 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-elevation-4",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
     "--atlas-leading-22",
     "--atlas-leading-24",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-2",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-4",
     "--atlas-space-8",
+    "--atlas-space-inline-default",
+    "--atlas-space-stack-default",
+    "--atlas-space-stack-tight",
     "--atlas-toast-block-size",
-    "--atlas-toast-max-inline-size"
+    "--atlas-toast-max-inline-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Status message (4.1.3) + 2.2.1 timing",
@@ -23171,9 +25364,10 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -23188,22 +25382,23 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
     "--atlas-font-weight-400",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-24",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
     "--atlas-size-8",
+    "--atlas-size-icon-lg",
     "--atlas-size-neg-3",
     "--atlas-space-4",
+    "--atlas-space-stack-default",
     "--atlas-toc-max-inline-size",
     "--atlas-toc-offset",
-    "--atlas-tracking-0-08",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking",
     "--atlas-z-1100"
    ],
    "a11y": {
@@ -23376,7 +25571,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-border-default",
@@ -23387,16 +25582,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-easing-standard",
     "--atlas-elevation-3",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
     "--atlas-space-4",
-    "--atlas-toggletip-max-inline-size"
+    "--atlas-toggletip-max-inline-size",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Toggletip (Heydon Pickering) on native popover",
@@ -23545,8 +25740,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-ghost-bg-active",
     "--atlas-color-action-ghost-bg-hover",
     "--atlas-color-action-ghost-text",
@@ -23558,14 +25753,14 @@ window.ATLAS_DATA = {
     "--atlas-component-toolbar-root-bg",
     "--atlas-component-toolbar-root-border",
     "--atlas-component-toolbar-root-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-elevation-2",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
-    "--atlas-size-20",
-    "--atlas-size-44",
+    "--atlas-radius-control",
+    "--atlas-radius-surface",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
     "--atlas-z-1100"
    ],
    "a11y": {
@@ -23701,19 +25896,19 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-component-tooltip-surface-bg",
     "--atlas-component-tooltip-surface-text",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2-5",
     "--atlas-easing-standard",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-space-4",
     "--atlas-tooltip-max-inline-size",
-    "--atlas-tracking-0"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking"
    ],
    "a11y": {
     "pattern": "APG Tooltip",
@@ -23913,14 +26108,14 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-scrim",
     "--atlas-color-border-default",
-    "--atlas-color-border-focus-inverse",
+    "--atlas-color-border-focus-on-inverse",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-text-primary",
@@ -23935,23 +26130,23 @@ window.ATLAS_DATA = {
     "--atlas-density-space-4",
     "--atlas-easing-standard",
     "--atlas-elevation-4",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-font-weight-400",
-    "--atlas-leading-22",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
     "--atlas-space-2",
     "--atlas-space-24",
     "--atlas-space-4",
     "--atlas-space-5",
     "--atlas-tour-max-inline-size",
-    "--atlas-tracking-0",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking",
+    "--atlas-typography-heading-h5-weight",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
     "--atlas-z-1400"
    ],
    "a11y": {
@@ -24178,25 +26373,26 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-color-bg-selected",
     "--atlas-color-border-focus",
     "--atlas-component-tree-view-icon-text",
     "--atlas-component-tree-view-row-bg",
     "--atlas-component-tree-view-tree-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-5",
     "--atlas-easing-standard",
-    "--atlas-font-size-14",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-size-8"
+    "--atlas-radius-control",
+    "--atlas-size-8",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "APG Tree View",
@@ -24386,8 +26582,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-color-bg-surface",
     "--atlas-color-bg-surface-sunken",
     "--atlas-color-text-primary",
@@ -24398,12 +26594,13 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1-5",
     "--atlas-font-size-12",
     "--atlas-font-weight-400",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-32",
-    "--atlas-size-40",
-    "--atlas-space-16"
+    "--atlas-leading-1",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
+    "--atlas-size-avatar-lg",
+    "--atlas-size-avatar-md",
+    "--atlas-size-avatar-sm",
+    "--atlas-size-avatar-xl"
    ],
    "a11y": {
     "pattern": "Decorative or labelled image",
@@ -24615,13 +26812,13 @@ window.ATLAS_DATA = {
    },
    "tokens": [
     "--atlas-component-avatar-group-root-margin",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-16",
-    "--atlas-size-24",
     "--atlas-size-32",
     "--atlas-size-40",
-    "--atlas-space-16"
+    "--atlas-size-icon-lg",
+    "--atlas-space-16",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h6-size"
    ]
   },
   {
@@ -24707,7 +26904,7 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-text",
     "--atlas-color-bg-brand-subtle",
@@ -24737,15 +26934,15 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
     "--atlas-font-weight-400",
-    "--atlas-leading-14",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-size-12",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-tracking-0-02"
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Static text label",
@@ -24911,9 +27108,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-card-media-ratio",
     "--atlas-color-bg-inverse-subtle",
     "--atlas-color-bg-surface-raised",
@@ -24943,18 +27141,16 @@ window.ATLAS_DATA = {
     "--atlas-easing-decelerate",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-24",
     "--atlas-motion-duration-100",
     "--atlas-motion-duration-200",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
     "--atlas-space-0-5",
     "--atlas-space-24",
-    "--atlas-tracking-0"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking"
    ],
    "a11y": {
     "pattern": "Article with heading; stretched link",
@@ -25141,8 +27337,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-carousel-slide-size",
     "--atlas-color-action-secondary-bg-active",
     "--atlas-color-action-secondary-bg-hover",
@@ -25152,17 +27348,17 @@ window.ATLAS_DATA = {
     "--atlas-component-carousel-button-bg",
     "--atlas-component-carousel-button-text",
     "--atlas-component-carousel-status-text",
-    "--atlas-density-control-height-md",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-radius-md",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-space-4"
+    "--atlas-radius-control",
+    "--atlas-size-control-md",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-4",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "APG Carousel",
@@ -25373,9 +27569,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-chart-frame-max-inline-size",
     "--atlas-chart-frame-min-inline-size",
     "--atlas-color-bg-surface",
@@ -25398,23 +27595,23 @@ window.ATLAS_DATA = {
     "--atlas-component-chart-frame-root-bg",
     "--atlas-component-chart-frame-root-border",
     "--atlas-component-chart-frame-root-text",
+    "--atlas-container-sm",
     "--atlas-density-space-0-5",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
-    "--atlas-leading-18",
-    "--atlas-leading-24",
     "--atlas-radius-2xs",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
     "--atlas-size-12",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-size-640",
-    "--atlas-tracking-0"
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-typography-body-small-family",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-heading-h5-tracking"
    ],
    "a11y": {
     "pattern": "Figure with role=img plot and data table",
@@ -25594,9 +27791,9 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-action-secondary-bg",
     "--atlas-color-action-secondary-bg-active",
     "--atlas-color-action-secondary-bg-hover",
@@ -25607,25 +27804,25 @@ window.ATLAS_DATA = {
     "--atlas-component-code-block-root-bg",
     "--atlas-component-code-block-root-border",
     "--atlas-component-code-block-root-text",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-family-mono",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
     "--atlas-size-12",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-tracking-0",
-    "--atlas-tracking-0-08"
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-tracking-0-08",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-code-family",
+    "--atlas-typography-code-leading",
+    "--atlas-typography-code-size",
+    "--atlas-typography-code-tracking"
    ],
    "a11y": {
     "pattern": "Pre with copy button",
@@ -25856,9 +28053,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-secondary-bg",
     "--atlas-color-action-secondary-bg-hover",
@@ -25884,21 +28082,23 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-16",
     "--atlas-density-space-2",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
     "--atlas-font-weight-400",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
+    "--atlas-leading-1",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-radius-sm",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
     "--atlas-size-8",
-    "--atlas-space-1",
-    "--atlas-space-2",
-    "--atlas-tracking-0",
-    "--atlas-tracking-0-08",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-space-inline-default",
+    "--atlas-space-inline-tight",
+    "--atlas-space-stack-tight",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking",
     "--atlas-z-10"
    ],
    "a11y": {
@@ -26061,7 +28261,7 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-component-description-list-desc-text",
     "--atlas-component-description-list-group-border",
     "--atlas-component-description-list-term-text",
@@ -26070,9 +28270,9 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-6",
     "--atlas-dl-term-size",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-tracking-0"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking"
    ],
    "a11y": {
     "pattern": "Description list",
@@ -26181,8 +28381,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
+    "--atlas-border-hairline",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-border-strong",
     "--atlas-component-divider-root-color",
     "--atlas-component-divider-root-color-subtle",
@@ -26191,8 +28391,8 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-leading-18"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Separator",
@@ -26314,26 +28514,26 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-bg-surface",
     "--atlas-color-border-strong",
     "--atlas-component-empty-state-icon-text",
     "--atlas-component-empty-state-root-text",
     "--atlas-component-empty-state-title-text",
+    "--atlas-container-prose",
+    "--atlas-container-sm",
     "--atlas-density-gap-control",
     "--atlas-density-space-16",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-8",
-    "--atlas-font-size-18",
-    "--atlas-leading-24",
-    "--atlas-radius-lg",
-    "--atlas-size-24",
+    "--atlas-radius-surface",
     "--atlas-size-40",
-    "--atlas-size-640",
-    "--atlas-size-68ch",
-    "--atlas-tracking-0"
+    "--atlas-size-icon-lg",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking"
    ],
    "a11y": {
     "pattern": "Labelled section",
@@ -26459,17 +28659,17 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-component-figure-caption-text",
     "--atlas-component-figure-media-bg",
     "--atlas-component-figure-media-border",
     "--atlas-density-space-2",
     "--atlas-figure-ratio",
-    "--atlas-font-size-10",
-    "--atlas-leading-14",
-    "--atlas-radius-md",
-    "--atlas-tracking-0-02"
+    "--atlas-radius-control",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "figure/figcaption",
@@ -26581,8 +28781,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-color-bg-selected",
     "--atlas-color-border-default",
     "--atlas-color-text-inverse",
@@ -26594,16 +28794,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-1",
     "--atlas-density-space-1-5",
     "--atlas-density-space-2",
-    "--atlas-font-family-mono",
-    "--atlas-font-size-10",
     "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-18",
+    "--atlas-leading-1",
     "--atlas-radius-sm",
-    "--atlas-size-20",
-    "--atlas-size-24",
-    "--atlas-space-8"
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-space-8",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-code-family",
+    "--atlas-typography-code-leading",
+    "--atlas-typography-code-size",
+    "--atlas-typography-code-weight",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Native <kbd> text",
@@ -27145,10 +29347,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-hover",
     "--atlas-color-bg-selected",
@@ -27163,11 +29365,11 @@ window.ATLAS_DATA = {
     "--atlas-density-row-height",
     "--atlas-density-space-2",
     "--atlas-density-space-3",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-control",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "List of items / links",
@@ -27312,23 +29514,23 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
     "--atlas-component-media-caption-text",
     "--atlas-component-media-frame-bg",
     "--atlas-component-media-transcript-text",
+    "--atlas-container-prose",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-14",
     "--atlas-media-ratio",
-    "--atlas-radius-md",
-    "--atlas-size-24",
-    "--atlas-size-68ch",
-    "--atlas-tracking-0-02"
+    "--atlas-radius-control",
+    "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native media elements",
@@ -27470,31 +29672,33 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-text-primary",
     "--atlas-color-text-secondary",
     "--atlas-component-page-header-breadcrumb-text",
     "--atlas-component-page-header-eyebrow-text",
     "--atlas-component-page-header-root-border",
+    "--atlas-container-prose",
     "--atlas-density-gap-control",
     "--atlas-density-gap-section",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
-    "--atlas-font-size-28",
-    "--atlas-font-size-fluid-32-40",
-    "--atlas-leading-14",
-    "--atlas-leading-24",
-    "--atlas-leading-36",
-    "--atlas-leading-48",
-    "--atlas-size-24",
-    "--atlas-size-68ch",
-    "--atlas-tracking-0-08",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-size-icon-lg",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-display-large-family",
+    "--atlas-typography-display-large-leading",
+    "--atlas-typography-display-large-size",
+    "--atlas-typography-display-large-tracking",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-overline-family",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Header inside main",
@@ -27663,15 +29867,15 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-text-secondary",
     "--atlas-component-prose-root-bg",
     "--atlas-component-prose-root-border",
     "--atlas-component-prose-root-text",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-radius-md"
+    "--atlas-radius-control",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Document structure",
@@ -27799,9 +30003,9 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
+    "--atlas-border-default",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
     "--atlas-color-text-secondary",
@@ -27811,15 +30015,16 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-5",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-12",
-    "--atlas-font-size-18",
     "--atlas-font-size-22",
-    "--atlas-leading-18",
-    "--atlas-leading-24",
     "--atlas-leading-30",
-    "--atlas-radius-lg",
-    "--atlas-tracking-0"
+    "--atlas-radius-surface",
+    "--atlas-tracking-0",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-quote-family",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking"
    ],
    "a11y": {
     "pattern": "figure with blockquote and figcaption",
@@ -28071,8 +30276,8 @@ window.ATLAS_DATA = {
     "root": ".atlas-sparkline"
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-color-border-strong",
     "--atlas-color-border-subtle",
     "--atlas-color-dataviz-1",
@@ -28093,15 +30298,15 @@ window.ATLAS_DATA = {
     "--atlas-component-sparkline-root-text",
     "--atlas-density-space-1",
     "--atlas-density-space-2",
-    "--atlas-font-size-10",
-    "--atlas-leading-14",
-    "--atlas-size-24",
+    "--atlas-size-icon-lg",
     "--atlas-space-12",
     "--atlas-space-16",
     "--atlas-space-2",
     "--atlas-space-24",
     "--atlas-space-32",
-    "--atlas-space-8"
+    "--atlas-space-8",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ]
   },
   {
@@ -28303,9 +30508,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-surface",
     "--atlas-color-border-default",
@@ -28314,9 +30520,9 @@ window.ATLAS_DATA = {
     "--atlas-component-split-pane-root-line",
     "--atlas-component-split-pane-separator-bg",
     "--atlas-density-space-4",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-size-24",
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
+    "--atlas-size-icon-lg",
     "--atlas-space-2",
     "--atlas-space-8",
     "--atlas-split-pane-block-size"
@@ -28407,7 +30613,7 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-status-danger-icon",
     "--atlas-color-status-success-icon",
     "--atlas-color-status-warning-icon",
@@ -28418,14 +30624,15 @@ window.ATLAS_DATA = {
     "--atlas-component-stat-root-border",
     "--atlas-density-space-1",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-28",
     "--atlas-leading-18",
-    "--atlas-leading-36",
-    "--atlas-radius-lg",
+    "--atlas-radius-surface",
     "--atlas-size-12",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Description list KPI",
@@ -28603,10 +30810,10 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
     "--atlas-border-width-thick",
-    "--atlas-border-width-thin",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-brand-muted",
     "--atlas-color-bg-hover",
@@ -28623,8 +30830,6 @@ window.ATLAS_DATA = {
     "--atlas-component-table-root-bg",
     "--atlas-component-table-root-text",
     "--atlas-component-table-root-text-secondary",
-    "--atlas-density-control-height-lg",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-row-height",
     "--atlas-density-space-1",
@@ -28634,20 +30839,22 @@ window.ATLAS_DATA = {
     "--atlas-density-space-3",
     "--atlas-density-space-4",
     "--atlas-density-space-8",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
     "--atlas-font-weight-400",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-radius-md",
+    "--atlas-radius-control",
     "--atlas-radius-sm",
-    "--atlas-size-24",
     "--atlas-size-8",
+    "--atlas-size-control-lg",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
     "--atlas-space-16",
     "--atlas-space-3",
     "--atlas-table-max-block-size",
-    "--atlas-tracking-0",
-    "--atlas-tracking-0-08",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking",
     "--atlas-z-10"
    ],
    "a11y": {
@@ -28875,8 +31082,8 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
     "--atlas-color-bg-active",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-hover",
@@ -28919,20 +31126,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-2-5",
     "--atlas-density-space-3",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-weight-400",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-radius-full",
+    "--atlas-radius-pill",
     "--atlas-size-12",
-    "--atlas-size-20",
-    "--atlas-size-24",
     "--atlas-size-32",
-    "--atlas-size-44",
-    "--atlas-tracking-0"
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-md",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-body-small-tracking",
+    "--atlas-typography-body-small-weight",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size"
    ],
    "a11y": {
     "pattern": "Static chip, removable chip",
@@ -29391,7 +31596,7 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-emphasis",
     "--atlas-color-action-primary-bg",
     "--atlas-color-border-strong",
     "--atlas-color-status-danger-solid-bg",
@@ -29404,13 +31609,11 @@ window.ATLAS_DATA = {
     "--atlas-density-space-0-5",
     "--atlas-density-space-3",
     "--atlas-density-space-5",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-radius-full",
-    "--atlas-size-16",
-    "--atlas-space-0-5"
+    "--atlas-radius-pill",
+    "--atlas-size-icon-sm",
+    "--atlas-space-0-5",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Ordered list",
@@ -29597,8 +31800,9 @@ window.ATLAS_DATA = {
     ]
    },
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-emphasis",
+    "--atlas-border-focus",
     "--atlas-color-action-primary-bg",
     "--atlas-color-bg-brand-muted",
     "--atlas-color-bg-hover",
@@ -29627,18 +31831,18 @@ window.ATLAS_DATA = {
     "--atlas-density-space-2",
     "--atlas-density-space-3",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
-    "--atlas-radius-full",
-    "--atlas-radius-md",
-    "--atlas-size-20",
+    "--atlas-radius-control",
+    "--atlas-radius-pill",
     "--atlas-size-40",
+    "--atlas-size-icon-md",
     "--atlas-space-1-5",
-    "--atlas-tracking-0-02"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "List of links with a status count",
@@ -29822,14 +32026,14 @@ window.ATLAS_DATA = {
     "--atlas-component-export-menu-trigger-gap",
     "--atlas-density-space-0-5",
     "--atlas-density-space-2",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
     "--atlas-size-8",
     "--atlas-space-10",
-    "--atlas-tracking-0-08"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-overline-family",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Menu button",
@@ -30111,13 +32315,13 @@ window.ATLAS_DATA = {
     "--atlas-component-utility-bar-note-text",
     "--atlas-component-utility-bar-root-bg",
     "--atlas-component-utility-bar-root-text",
+    "--atlas-container-xl",
     "--atlas-density-space-1",
     "--atlas-density-space-4",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-size-1280",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Slim utility strip",
@@ -30252,19 +32456,19 @@ window.ATLAS_DATA = {
     "--atlas-component-cta-band-root-bg",
     "--atlas-component-cta-band-root-text",
     "--atlas-component-cta-band-text-text",
+    "--atlas-container-prose",
+    "--atlas-container-xl",
     "--atlas-density-gap-control",
     "--atlas-density-space-12",
     "--atlas-density-space-2",
     "--atlas-density-space-4",
     "--atlas-density-space-6",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-16",
-    "--atlas-font-size-28",
-    "--atlas-leading-24",
-    "--atlas-leading-36",
-    "--atlas-size-1280",
-    "--atlas-size-68ch",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-typography-heading-h2-family",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size"
    ],
    "a11y": {
     "pattern": "Section with a heading and actions",
@@ -30424,7 +32628,7 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-color-bg-inverse",
     "--atlas-color-border-focus",
     "--atlas-color-border-focus-on-inverse",
@@ -30438,27 +32642,30 @@ window.ATLAS_DATA = {
     "--atlas-component-hero-overline-text",
     "--atlas-component-hero-root-bg",
     "--atlas-component-hero-root-text",
+    "--atlas-container-prose",
+    "--atlas-container-sm",
+    "--atlas-container-xl",
     "--atlas-density-gap-control",
     "--atlas-density-space-0-5",
     "--atlas-density-space-12",
     "--atlas-density-space-4",
     "--atlas-density-space-8",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-16",
-    "--atlas-font-size-28",
-    "--atlas-font-size-fluid-32-40",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-24",
-    "--atlas-leading-36",
-    "--atlas-leading-48",
-    "--atlas-size-1280",
-    "--atlas-size-640",
-    "--atlas-size-68ch",
-    "--atlas-tracking-0-08",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-display-large-family",
+    "--atlas-typography-display-large-leading",
+    "--atlas-typography-display-large-size",
+    "--atlas-typography-display-large-tracking",
+    "--atlas-typography-heading-h2-family",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
+    "--atlas-typography-heading-h5-leading",
+    "--atlas-typography-heading-h5-size",
+    "--atlas-typography-overline-family",
+    "--atlas-typography-overline-leading",
+    "--atlas-typography-overline-size",
+    "--atlas-typography-overline-tracking"
    ],
    "a11y": {
     "pattern": "Page hero with one h1",
@@ -30591,8 +32798,8 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-color-action-primary-bg",
     "--atlas-color-action-primary-bg-hover",
     "--atlas-color-action-primary-text",
@@ -30605,21 +32812,19 @@ window.ATLAS_DATA = {
     "--atlas-component-filter-pills-filter-pill-bg",
     "--atlas-component-filter-pills-filter-pill-border",
     "--atlas-component-filter-pills-filter-pill-text",
-    "--atlas-density-control-height-md",
-    "--atlas-density-control-height-sm",
     "--atlas-density-control-padding-x",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-size-24",
-    "--atlas-size-44"
+    "--atlas-radius-pill",
+    "--atlas-size-control-md",
+    "--atlas-size-control-sm",
+    "--atlas-size-icon-lg",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size"
    ],
    "a11y": {
     "pattern": "Group of toggle buttons with aria-pressed (single select); change announced through a polite live region",
@@ -30803,9 +33008,9 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-medium",
+    "--atlas-border-default",
+    "--atlas-border-focus",
     "--atlas-border-width-none",
-    "--atlas-border-width-thin",
     "--atlas-color-bg-brand-subtle",
     "--atlas-color-bg-disabled",
     "--atlas-color-bg-hover",
@@ -30829,19 +33034,20 @@ window.ATLAS_DATA = {
     "--atlas-density-space-6",
     "--atlas-easing-standard",
     "--atlas-focus-ring-offset",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
     "--atlas-motion-duration-100",
-    "--atlas-radius-full",
-    "--atlas-radius-lg",
-    "--atlas-size-16",
-    "--atlas-size-24",
-    "--atlas-size-44",
-    "--atlas-tracking-0-02"
+    "--atlas-radius-pill",
+    "--atlas-radius-surface",
+    "--atlas-size-icon-lg",
+    "--atlas-size-icon-sm",
+    "--atlas-size-tap-target",
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-heading-h6-tracking",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking"
    ],
    "a11y": {
     "pattern": "Native radio group inside a fieldset; cards are labels around the inputs",
@@ -31001,21 +33207,22 @@ window.ATLAS_DATA = {
     "--atlas-component-output-value-text",
     "--atlas-density-space-1",
     "--atlas-easing-standard",
-    "--atlas-font-family-sans",
-    "--atlas-font-size-10",
-    "--atlas-font-size-12",
-    "--atlas-font-size-14",
-    "--atlas-font-size-18",
-    "--atlas-font-size-28",
-    "--atlas-leading-14",
-    "--atlas-leading-18",
-    "--atlas-leading-22",
     "--atlas-leading-24",
-    "--atlas-leading-36",
     "--atlas-motion-duration-200",
-    "--atlas-tracking-0",
-    "--atlas-tracking-0-02",
-    "--atlas-tracking-neg-0-01"
+    "--atlas-typography-body-small-leading",
+    "--atlas-typography-body-small-size",
+    "--atlas-typography-heading-h2-leading",
+    "--atlas-typography-heading-h2-size",
+    "--atlas-typography-heading-h2-tracking",
+    "--atlas-typography-heading-h6-leading",
+    "--atlas-typography-heading-h6-size",
+    "--atlas-typography-label-medium-leading",
+    "--atlas-typography-label-medium-size",
+    "--atlas-typography-label-medium-tracking",
+    "--atlas-typography-quote-family",
+    "--atlas-typography-quote-leading",
+    "--atlas-typography-quote-size",
+    "--atlas-typography-quote-tracking"
    ],
    "a11y": {
     "pattern": "Native output (status)",
@@ -31133,18 +33340,18 @@ window.ATLAS_DATA = {
     }
    ],
    "tokens": [
-    "--atlas-border-width-thin",
+    "--atlas-border-default",
     "--atlas-component-copy-value-root-bg",
     "--atlas-component-copy-value-root-border",
     "--atlas-component-copy-value-root-text",
     "--atlas-density-gap-control",
     "--atlas-density-space-1",
     "--atlas-density-space-3",
-    "--atlas-font-family-mono",
-    "--atlas-font-size-12",
-    "--atlas-leading-18",
-    "--atlas-radius-md",
-    "--atlas-tracking-0"
+    "--atlas-radius-control",
+    "--atlas-typography-code-family",
+    "--atlas-typography-code-leading",
+    "--atlas-typography-code-size",
+    "--atlas-typography-code-tracking"
    ],
    "a11y": {
     "pattern": "One-line code value with the Atlas copy-button (button plus polite live-region status)",
@@ -31263,9 +33470,9 @@ window.ATLAS_DATA = {
    "total": 118,
    "cssSections": 116,
    "jsEnhancers": 71,
-   "primitiveTokens": 156,
-   "betaPrimitiveTokens": 18,
-   "semanticTokens": 199,
+   "primitiveTokens": 171,
+   "betaPrimitiveTokens": 16,
+   "semanticTokens": 351,
    "betaSemanticTokens": 40,
    "componentTokens": 441,
    "contracts": 116
@@ -31639,6 +33846,11 @@ window.ATLAS_DATA = {
    "version": "1.59.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.59.0: live-site crawl. New _core/crawl.mjs crawls the deployed site (default atlas-designs-iota.vercel.app, --url for another deployment) across every route in its sitemap.xml, the canvas included, at desktop 1280 and mobile 390 (Chromium by default, --browser firefox or webkit, --route for one route) and exits nonzero on any issue. It fails on console errors, uncaught page errors, failed requests and any response of 400 or above; verifies every internal link and asset URL answers 2xx, including stylesheet url() and @import references, and that internal hash links point at a deployed route; parses every JSON-LD block for @context and @type and requires the route BreadcrumbList; requires exactly one h1 per route and a unique non-empty meta title; and reads the version back from llms.txt, the index atlas-version meta, the SoftwareApplication JSON-LD and _core/atlas.js against the released version, checking the deployed sitemap covers every local route. Preview-only demo URLs inside component examples are skipped. Run against the live 1.58.0 deployment before commit: 135 routes across desktop and mobile (270 page loads), 1,080 JSON-LD blocks parsed, 15 internal links and assets checked, 7 preview-only demo URLs skipped, no issues. README documents the crawl, the build checks that it exists and is listed there, and 086-entry.js bumps to 1.59.0."
+  },
+  {
+   "version": "1.60.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.60.0: semantic typography system with Inter, semantic role layers, DTCG qualification and contrast fixes. Inter is vendored as a self-hosted variable woff2 (400 to 700) in _core/assets/fonts/inter with its SIL Open Font License, while ABeeZee stays the display and heading family at weight 400 with synthetic bold disabled. 24 semantic typography roles (display, heading h1-h6, body xlarge to small, label, caption, overline, code, stat, quote, legal) each carry family, size, weight, leading and tracking exported as --atlas-typography-*; base HTML, the 27 atlas-type-* classes and component CSS consume the semantic roles only and no text size sits below 12px. Semantic role layers were added for radius (control, surface, overlay, pill), border width (hairline, default, emphasis, focus), size (control, icon, avatar, tap-target), spacing (inline, stack, section, page-gutter) and container (sm to 2xl, prose), with computed values held identical. DTCG qualification: every math value in semantics.json carries $extensions.atlas.expression {type: calc, formula}; the build fails if an expression poses as a plain alias, and a pure-DTCG interop export at _external/tokens/atlas-tokens.dtcg.json carries every expression pre-resolved (963 tokens, 878 standard aliases, 0 expressions). High-contrast dark overrides were fixed so all 226 high-contrast pairs pass their targets: the lowest text pair is 7.51:1 against the 7:1 AAA target and the lowest UI pair is 3.35:1 against 3:1, with 66 of 144 semantic colour roles overridden and the rest inheriting standard values. 171 primitives (16 beta), 351 semantic tokens (40 beta), 441 component tokens, 452 contrast checks, 116 contracts and 118 specifications; primitive-audit.md and semantic-audit.md updated to 1.60.0; index.html typography and foundation tables render the semantic roles; README and kit README updated for Inter; visual baselines refreshed after the body moved to Inter. 086-entry.js bumps to 1.60.0."
   }
  ],
  "colorPalettes": {
@@ -31650,69 +33862,73 @@ window.ATLAS_DATA = {
    "roles": [
     "display"
    ],
-   "size": "--atlas-font-size-fluid-32-40",
-   "leading": "--atlas-leading-48",
-   "tracking": "--atlas-tracking-neg-0-01",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-display-large-size",
+   "leading": "--atlas-typography-display-large-leading",
+   "tracking": "--atlas-typography-display-large-tracking",
+   "family": "--atlas-typography-display-large-family"
   },
   {
    "roles": [
     "h1"
    ],
-   "size": "--atlas-font-size-32",
-   "leading": "--atlas-leading-36",
-   "tracking": "--atlas-tracking-neg-0-01",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-heading-h1-size",
+   "leading": "--atlas-typography-heading-h1-leading",
+   "tracking": "--atlas-typography-heading-h1-tracking",
+   "family": "--atlas-typography-heading-h1-family"
   },
   {
    "roles": [
-    "h2",
-    "stat"
+    "h2"
    ],
-   "size": "--atlas-font-size-28",
-   "leading": "--atlas-leading-36",
-   "tracking": "--atlas-tracking-neg-0-01",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-heading-h2-size",
+   "leading": "--atlas-typography-heading-h2-leading",
+   "tracking": "--atlas-typography-heading-h2-tracking",
+   "family": "--atlas-typography-heading-h2-family"
   },
   {
    "roles": [
     "h3"
    ],
-   "size": "--atlas-font-size-22",
-   "leading": "--atlas-leading-30",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-heading-h3-size",
+   "leading": "--atlas-typography-heading-h3-leading",
+   "tracking": "--atlas-typography-heading-h3-tracking",
+   "family": "--atlas-typography-heading-h3-family"
   },
   {
    "roles": [
-    "h4",
-    "quote"
+    "h4"
    ],
-   "size": "--atlas-font-size-18",
-   "leading": "--atlas-leading-24",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-heading-h4-size",
+   "leading": "--atlas-typography-heading-h4-leading",
+   "tracking": "--atlas-typography-heading-h4-tracking",
+   "family": "--atlas-typography-heading-h4-family"
   },
   {
    "roles": [
-    "h5",
+    "h5"
+   ],
+   "size": "--atlas-typography-heading-h5-size",
+   "leading": "--atlas-typography-heading-h5-leading",
+   "tracking": "--atlas-typography-heading-h5-tracking",
+   "family": "--atlas-typography-heading-h5-family"
+  },
+  {
+   "roles": [
+    "h6"
+   ],
+   "size": "--atlas-typography-heading-h6-size",
+   "leading": "--atlas-typography-heading-h6-leading",
+   "tracking": "--atlas-typography-heading-h6-tracking",
+   "family": "--atlas-typography-heading-h6-family"
+  },
+  {
+   "roles": [
     "body-lg"
    ],
-   "size": "--atlas-font-size-16",
-   "leading": "--atlas-leading-24",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
-  },
-  {
-   "roles": [
-    "h6",
-    "button",
-    "label-lg"
-   ],
-   "size": "--atlas-font-size-14",
-   "leading": "--atlas-leading-22",
-   "tracking": "--atlas-tracking-0-02",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-body-large-size",
+   "leading": "--atlas-typography-body-large-leading",
+   "tracking": "--atlas-typography-body-large-tracking",
+   "family": "--atlas-typography-body-large-family"
   },
   {
    "roles": [
@@ -31721,10 +33937,10 @@ window.ATLAS_DATA = {
     "link",
     "tab"
    ],
-   "size": "--atlas-font-size-14",
-   "leading": "--atlas-leading-22",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-body-base-size",
+   "leading": "--atlas-typography-body-base-leading",
+   "tracking": "--atlas-typography-body-base-tracking",
+   "family": "--atlas-typography-body-base-family"
   },
   {
    "roles": [
@@ -31732,66 +33948,94 @@ window.ATLAS_DATA = {
     "helper",
     "tooltip"
    ],
-   "size": "--atlas-font-size-12",
-   "leading": "--atlas-leading-18",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-body-small-size",
+   "leading": "--atlas-typography-body-small-leading",
+   "tracking": "--atlas-typography-body-small-tracking",
+   "family": "--atlas-typography-body-small-family"
   },
   {
    "roles": [
     "label",
     "button-sm"
    ],
-   "size": "--atlas-font-size-12",
-   "leading": "--atlas-leading-18",
-   "tracking": "--atlas-tracking-0-02",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-label-medium-size",
+   "leading": "--atlas-typography-label-medium-leading",
+   "tracking": "--atlas-typography-label-medium-tracking",
+   "family": "--atlas-typography-label-medium-family"
   },
   {
    "roles": [
     "caption",
     "badge"
    ],
-   "size": "--atlas-font-size-10",
-   "leading": "--atlas-leading-14",
-   "tracking": "--atlas-tracking-0-02",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-caption-size",
+   "leading": "--atlas-typography-caption-leading",
+   "tracking": "--atlas-typography-caption-tracking",
+   "family": "--atlas-typography-caption-family"
   },
   {
    "roles": [
     "overline"
    ],
-   "size": "--atlas-font-size-10",
-   "leading": "--atlas-leading-14",
-   "tracking": "--atlas-tracking-0-08",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-overline-size",
+   "leading": "--atlas-typography-overline-leading",
+   "tracking": "--atlas-typography-overline-tracking",
+   "family": "--atlas-typography-overline-family"
   },
   {
    "roles": [
     "code"
    ],
-   "size": "--atlas-font-size-12",
-   "leading": "--atlas-leading-18",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-mono"
+   "size": "--atlas-typography-code-size",
+   "leading": "--atlas-typography-code-leading",
+   "tracking": "--atlas-typography-code-tracking",
+   "family": "--atlas-typography-code-family"
   },
   {
    "roles": [
     "code-lg"
    ],
-   "size": "--atlas-font-size-14",
-   "leading": "--atlas-leading-22",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-mono"
+   "size": "--atlas-typography-code-large-size",
+   "leading": "--atlas-typography-code-large-leading",
+   "tracking": "--atlas-typography-code-large-tracking",
+   "family": "--atlas-typography-code-large-family"
+  },
+  {
+   "roles": [
+    "button",
+    "label-lg"
+   ],
+   "size": "--atlas-typography-label-large-size",
+   "leading": "--atlas-typography-label-large-leading",
+   "tracking": "--atlas-typography-label-large-tracking",
+   "family": "--atlas-typography-label-large-family"
+  },
+  {
+   "roles": [
+    "stat"
+   ],
+   "size": "--atlas-typography-stat-size",
+   "leading": "--atlas-typography-stat-leading",
+   "tracking": "--atlas-typography-stat-tracking",
+   "family": "--atlas-typography-stat-family"
+  },
+  {
+   "roles": [
+    "quote"
+   ],
+   "size": "--atlas-typography-quote-size",
+   "leading": "--atlas-typography-quote-leading",
+   "tracking": "--atlas-typography-quote-tracking",
+   "family": "--atlas-typography-quote-family"
   },
   {
    "roles": [
     "legal"
    ],
-   "size": "--atlas-font-size-10",
-   "leading": "--atlas-leading-14",
-   "tracking": "--atlas-tracking-0",
-   "family": "--atlas-font-family-sans"
+   "size": "--atlas-typography-legal-size",
+   "leading": "--atlas-typography-legal-leading",
+   "tracking": "--atlas-typography-legal-tracking",
+   "family": "--atlas-typography-legal-family"
   }
  ],
  "classes": [

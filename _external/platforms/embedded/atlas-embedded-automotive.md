@@ -1,4 +1,4 @@
-# Embedded and automotive: Atlas Design 1.59.0 palette and guidance
+# Embedded and automotive: Atlas Design 1.60.0 palette and guidance
 
 The machine-readable palette is `_external/platforms/embedded/atlas-embedded-palette.json` (`atlas.embedded/1`). It is generated from the same semantic tokens as every other export, plus the high-contrast overrides, so a vehicle or embedded screen shows the same meaning as the web, email and voice surfaces. This page says how to use it.
 
@@ -11,7 +11,7 @@ The machine-readable palette is `_external/platforms/embedded/atlas-embedded-pal
 | Raised panels and dialogs | `color.bg.surface-raised` | `#ffffff` | `#2e3237` | `#ffffff` | `#000000` |
 | Inverse bands and tooltips | `color.bg.inverse` | `#1b1e22` | `#f0f1f2` | `#1b1e22` | `#f0f1f2` |
 | Selected row and option | `color.bg.selected` | `#dff0ff` | `#013151` | `#dff0ff` | `#013151` |
-| Disabled fields and controls | `color.bg.disabled` | `#e6e8ea` | `#43484e` | `#e6e8ea` | `#2e3237` |
+| Disabled fields and controls | `color.bg.disabled` | `#f7f8f8` | `#43484e` | `#e6e8ea` | `#2e3237` |
 | Scrim over content behind a dialog | `color.bg.scrim` | `#1b1e228c` | `#000000b3` | `#1b1e228c` | `#000000b3` |
 | Primary readouts and body text | `color.text.primary` | `#1b1e22` | `#ffffff` | `#0a0b0c` | `#ffffff` |
 | Secondary labels and units | `color.text.secondary` | `#43484e` | `#d7d9dc` | `#0a0b0c` | `#ffffff` |
@@ -20,13 +20,13 @@ The machine-readable palette is `_external/platforms/embedded/atlas-embedded-pal
 | Disabled text | `color.text.disabled` | `#5a6065` | `#a6aaae` | `#43484e` | `#d7d9dc` |
 | Hairline dividers | `color.border.subtle` | `#e6e8ea` | `#43484e` | `#5a6065` | `#72767c` |
 | Field and card borders | `color.border.default` | `#d7d9dc` | `#5a6065` | `#43484e` | `#888d92` |
-| Emphasised borders | `color.border.strong` | `#5a6065` | `#a6aaae` | `#1b1e22` | `#ffffff` |
+| Emphasised borders | `color.border.strong` | `#72767c` | `#a6aaae` | `#1b1e22` | `#ffffff` |
 | Focus ring and keyboard focus | `color.border.focus` | `#05588c` | `#84c7ff` | `#0a0b0c` | `#ffffff` |
 | Primary action fill | `color.action.primary.bg` | `#05588c` | `#84c7ff` | `#013151` | `#84c7ff` |
 | Text on the primary action | `color.action.primary.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#0a0b0c` |
 | Secondary action fill | `color.action.secondary.bg` | `#dff0ff` | `#013151` | `#ffffff` | `#2e3237` |
 | Text on the secondary action | `color.action.secondary.text` | `#00446e` | `#f0f8ff` | `#0a0b0c` | `#ffffff` |
-| Border of the secondary action | `color.action.secondary.border` | `#84c7ff` | `#05588c` | `#0a0b0c` | `#ffffff` |
+| Border of the secondary action | `color.action.secondary.border` | `#066fb0` | `#4da7ee` | `#0a0b0c` | `#ffffff` |
 | Destructive action fill | `color.action.danger.bg` | `#d5322f` | `#f8877b` | `#5f0c0c` | `#5f0c0c` |
 | Text on the destructive action | `color.action.danger.text` | `#ffffff` | `#0a0b0c` | `#ffffff` | `#ffffff` |
 | Success solid fill | `color.status.success.solid-bg` | `#08743a` | `#46a968` | `#01230e` | `#aad8b5` |

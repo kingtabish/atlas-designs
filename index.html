@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.59.0">
+<meta name="atlas-version" content="1.60.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.59.0",
+  "version": "1.60.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -1228,23 +1228,42 @@
   };
   P.type = () => {
     const val = (v) => (mv(byVar[v] || { m: {} }, 'base')[0] || '');
+    const famLabel = (v) => { const f = val(v); return /ABeeZee/i.test(f) ? 'display (ABeeZee)' : /Inter/i.test(f) ? 'body (Inter)' : /mono|Menlo/i.test(f) ? 'mono' : 'body'; };
+    const tyTok = pick(/^--atlas-typography-/);
+    const tyMap = {};
+    for (const t of tyTok) { const m = t.v.match(/^--atlas-typography-(.+)-(family|size|weight|leading|tracking)$/); if (m) { (tyMap[m[1]] = tyMap[m[1]] || {})[m[2]] = t; } }
+    const roleRows = Object.entries(tyMap).map(([role, p]) => `<tr><td><code>${esc(role)}</code></td><td>${esc(famLabel(p.family.v))}</td><td>${valCell(p.size, 'base')}</td><td>${valCell(p.weight, 'base')}</td><td>${valCell(p.leading, 'base')}</td><td>${valCell(p.tracking, 'base')}</td></tr>`);
     return `${head('type')}` +
+      `<p class="atlas-type-body-sm atlas-color-secondary">The fonts are self-hosted in <code>_core/assets/fonts/</code> under the SIL Open Font License 1.1: <b>ABeeZee</b> for display and headings and <b>Inter</b> for body and UI, plus the system monospace stack for code.</p>` +
+      `<h2 class="atlas-type-h4">Typography strategy</h2><p>ABeeZee carries display and heading roles at weight 400 with synthetic bold disabled; Inter carries body, label, caption, overline, stat, quote and legal roles with real weights 400, 500, 600 and 700. No text size below 12px.</p>` +
+      `<h2 class="atlas-type-h4">Type styles</h2>` +
       table(['Style', 'Sample', 'Size', 'Leading', 'Tracking', 'Family'], (D.typeStyles || []).map((g) => {
         const roles = g.roles.map((r) => `<code>${esc(r)}</code>`).join(', ');
-        const sample = `<span class="atlas-type-${g.roles[0]}">${g.family.includes('mono') ? 'const total = 48200;' : 'Monthly revenue grew 4.2%'}</span>`;
-        return `<tr><td>${roles}</td><td>${sample}</td><td>${tok(g.size)}<br><code>${esc(val(g.size))}</code></td><td>${tok(g.leading)}<br><code>${esc(val(g.leading))}</code></td><td>${tok(g.tracking)}<br><code>${esc(val(g.tracking))}</code></td><td>${g.family.includes('mono') ? 'mono' : 'sans'}</td></tr>`;
+        const sample = `<span class="atlas-type-${g.roles[0]}">${/mono/i.test(val(g.family)) ? 'const total = 48200;' : 'Monthly revenue grew 4.2%'}</span>`;
+        return `<tr><td>${roles}</td><td>${sample}</td><td>${tok(g.size)}<br><code>${esc(val(g.size))}</code></td><td>${tok(g.leading)}<br><code>${esc(val(g.leading))}</code></td><td>${tok(g.tracking)}<br><code>${esc(val(g.tracking))}</code></td><td>${esc(famLabel(g.family))}</td></tr>`;
       })) +
-      `<p class="atlas-type-body-sm atlas-color-secondary">Tokens are named by value: <code>--atlas-font-size-&lt;px&gt;</code>, <code>--atlas-leading-&lt;px&gt;</code>, <code>--atlas-tracking-&lt;em&gt;</code> (em value, <code>neg-0-01</code> for negative), <code>--atlas-font-weight-400</code>, <code>--atlas-font-family-sans|mono</code>. The fluid display size is <code>--atlas-font-size-fluid-32-40</code>: 32px up to a 500px viewport, 40px from 1000px. Each <code>atlas-type-&lt;style&gt;</code> class composes these value tokens.</p>` +
+      `<p class="atlas-type-body-sm atlas-color-secondary">Class <code>atlas-type-&lt;style&gt;</code> composes the semantic typography role tokens below; base HTML and components consume the same roles and no raw typography primitives.</p>` +
+      `<h2 class="atlas-type-h4">Semantic typography roles</h2><p>Each role is a composite of <code>family</code>, <code>size</code>, <code>weight</code>, <code>leading</code> and <code>tracking</code>, exported as <code>--atlas-typography-&lt;role&gt;-&lt;part&gt;</code>.</p>` +
+      table(['Role', 'Family', 'Size', 'Weight', 'Leading', 'Tracking'], roleRows) +
+      `<h2 class="atlas-type-h4">Typography role tokens</h2>` + simple(tyTok) +
       `<h2 class="atlas-type-h4">Families</h2>` + simple(pick(/^--atlas-font-family-/)) +
       `<h2 class="atlas-type-h4">Type primitives</h2>` + simple(pick(/^--atlas-(font-size|font-weight|leading|tracking)-/)) + classBlock('type', 'Type and text classes');
-  };  P.space = () => `${head('space')}` +
-    table(['Token', 'Value', 'Scale'], pick(/^--atlas-space-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td><div class="ds-bar" style="inline-size:var(${t.v})"></div></td></tr>`));
+  };
+  P.space = () => `${head('space')}` +
+    `<h2 class="atlas-type-h4">Semantic spacing roles</h2>` + simple(pick(/^--atlas-space-(inline|stack|section|page-gutter)/)) +
+    `<h2 class="atlas-type-h4">Spacing primitives</h2>` + simple(pick(/^--atlas-space-[0-9]/));
   P.density = () => `${head('density')}
     <div class="ds-cols">${['compact', 'comfortable', 'spacious'].map((d) => `<div class="ds-card" data-density="${d}"><div class="atlas-stack" data-gap="3"><p class="atlas-type-h6">${cap(d)}</p><div class="atlas-field"><label class="atlas-field__label" for="dn-${d}">Account name</label><input class="atlas-text-field" id="dn-${d}" value="Operating account"></div><div class="atlas-cluster" data-gap="2"><button type="button" class="atlas-button" data-variant="primary">Save changes</button><button type="button" class="atlas-button" data-variant="secondary">Cancel</button></div></div></div>`).join('')}</div>
-    <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
-  P.radius = () => `${head('radius')}` +
-    table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-/).map((t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`), undefined, { foundation: true }) + classBlock('radius');
-  P.borders = () => `${head('borders')}` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)], { foundation: true });
+    <h2 class="atlas-type-h4">Tokens</h2><p>Components never use <code>--atlas-space-*</code> for padding, margin or gap; they use <code>--atlas-density-space-*</code>, the same steps multiplied by <code>--atlas-density-scale</code>. Fixed semantic spacing roles (<code>--atlas-space-stack-*</code>, <code>--atlas-space-inline-*</code>, <code>--atlas-space-section</code>, <code>--atlas-space-page-gutter</code>) do not scale with density and are listed on the <a class="atlas-link" href="#space">Spacing</a> foundation page.</p>` + modeTable(pick(/^--atlas-density-(?!space-)/), ['density:compact', 'density:comfortable', 'density:spacious'], ['Compact', 'Comfortable', 'Spacious']) + `<h2 class="atlas-type-h4">Spacing steps</h2>` + simple(pick(/^--atlas-density-space-/));
+  P.radius = () => {
+    const row = (t) => `<tr><td>${tok(t.v)}${betaTag(t)}</td><td><code>${esc(mv(t, 'base')[0])}</code></td><td>${esc(mv(t, 'base')[1])}</td><td><div class="ds-box" style="border-radius:var(${t.v})"></div></td><td>${esc(t.d)}</td></tr>`;
+    return `${head('radius')}` +
+      `<h2 class="atlas-type-h4">Semantic radius roles</h2>` + table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-(control|surface|overlay|pill)$/).map(row), undefined, { foundation: true }) +
+      `<h2 class="atlas-type-h4">Radius primitives</h2>` + table(['Token', 'Value', 'Refers to', 'Shape', 'Use'], pick(/^--atlas-radius-(none|2xs|xs|sm|md|lg|xl|2xl|full)$/).map(row), undefined, { foundation: true }) + classBlock('radius');
+  };
+  P.borders = () => `${head('borders')}` +
+    `<h2 class="atlas-type-h4">Semantic border width roles</h2>` + simple(pick(/^--atlas-border-(hairline|default|emphasis|focus)$/), { foundation: true }) +
+    `<h2 class="atlas-type-h4">Border width and focus primitives</h2>` + simple([...pick(/^--atlas-border-width-/), ...pick(/^--atlas-focus-/)], { foundation: true });
   P.elevation = () => `${head('elevation')}
     <div class="ds-cols">${T.filter((t) => t.t === 'shadow').map((t) => `<div><div class="ds-elev" style="box-shadow:var(${t.v})"></div><p class="atlas-type-caption">${tok(t.v)}</p></div>`).join('')}</div><h2 class="atlas-type-h4">Values</h2>` +
     modeTable(T.filter((t) => t.t === 'shadow'), ['theme:light', 'theme:dark'], ['Light', 'Dark'], { foundation: true }) + classBlock('elevation');
@@ -1254,8 +1273,12 @@
   P.motion = () => `${head('motion')}` +
     modeTable(pick(/^--atlas-motion-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'], { foundation: true }) + `<h2 class="atlas-type-h4">Easing primitives</h2>` + simple(pick(/^--atlas-easing-/), { foundation: true }) + classBlock('motion');
   P.feedback = () => `${head('feedback')}` + `<h2 class="atlas-type-h4">Haptic patterns</h2>` + simple(T.filter((t) => /^--atlas-haptic-/.test(t.v)), { foundation: true }) + `<h2 class="atlas-type-h4">Audio cues (opt-in)</h2>` + simple(T.filter((t) => /^--atlas-audio-/.test(t.v)), { foundation: true });
-  P.layout = () => `${head('layout')}` + simple([...pick(/^--atlas-layout-/), ...pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/)], { foundation: true }) + classBlock('layout');
-  P.other = () => `${head('other')}` + simple([...pick(/^--atlas-size-/), ...pick(/^--atlas-opacity-/)], { foundation: true });
+  P.layout = () => `${head('layout')}` +
+    `<h2 class="atlas-type-h4">Semantic container and layout roles</h2>` + simple([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/)], { foundation: true }) +
+    `<h2 class="atlas-type-h4">Breakpoint and measure primitives</h2>` + simple(pick(/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/), { foundation: true }) + classBlock('layout');
+  P.other = () => `${head('other')}` +
+    `<h2 class="atlas-type-h4">Semantic size roles</h2>` + simple(pick(/^--atlas-size-(control|icon|avatar|tap)/), { foundation: true }) +
+    `<h2 class="atlas-type-h4">Size and opacity primitives</h2>` + simple([...pick(/^--atlas-size-/).filter((t) => !/^--atlas-size-(control|icon|avatar|tap)/.test(t.v) && !/^--atlas-size-(480|640|768|1024|1280|1536|68ch)$/.test(t.v)), ...pick(/^--atlas-opacity-/)], { foundation: true });
 
   // ---------------------------------------------------------------- guide pages (content from D.guides)
   const varOf = (id) => '--atlas-' + id.replace(/\./g, '-');

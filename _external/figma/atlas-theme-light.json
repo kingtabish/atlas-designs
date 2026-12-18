@@ -15,7 +15,7 @@
      "value": 1,
      "unit": "px"
     },
-    "$description": "1px borders: fields, buttons, cards, dividers and rules. Used by accordion, affix, alert, alert-dialog, avatar, badge, banner, base elements, bottom-navigation, bottom-sheet, breadcrumb, button, button-group, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, context-menu, copy-value, count, data-grid, date-picker, date-range, description-list, dialog, divider, drawer, empty-state, error-summary, fab, field, figure, file-upload, filter-bar, filter-pills, footer, hero, hover-card, icon-button, inline-edit, kbd, layout primitives, lightbox, link, list, listbox, media, menu, menubar, meter, navbar, navigation-rail, notification-row, number-field, page-header, pagination, password-field, pin-input, popover, progress, prose, quote, range-slider, search-field, segmented-control, select, sidenav, slider, sparkline, split-pane, stat, table, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toc, toggle-button, toggletip, toolbar, tooltip, tour and transfer-list."
+    "$description": "1px borders: fields, buttons, cards, dividers and rules."
    },
    "medium": {
     "$type": "dimension",
@@ -23,7 +23,7 @@
      "value": 2,
      "unit": "px"
     },
-    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px. Used by accordion, affix, avatar, base elements, bottom-navigation, bottom-sheet, button, calendar, captcha, card, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, disclosure, file-upload, filter-pills, footer, inline-edit, kbd, link, list, listbox, menu, menubar, navbar, navigation-rail, notification-row, number-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, sidenav, skip-link, sparkline, spinner, split-pane, stepper, switch, table, tabs, tag, tag-input, text-field, time-picker, timeline, toc, tour, transfer-list and tree-view."
+    "$description": "2px borders, icon strokes, carets and focus rings; whole pixels only because Chrome renders 1.5px as 1px."
    },
    "thick": {
     "$type": "dimension",
@@ -33,6 +33,26 @@
     },
     "$description": "3px borders: selection indicators, checkbox and switch edges, emphasis bars. Used by alert, banner, base elements, bottom-navigation, button, checkbox, color-picker, combobox, command-palette, data-grid, dialog, error-summary, field, file-upload, icon-button, list, listbox, navigation-rail, pin-input, quote, range-slider, sidenav, slider, split-pane, table, toast, toc, toggle-button, tour and transfer-list."
    }
+  },
+  "hairline": {
+   "$type": "dimension",
+   "$value": "{border/width/thin}",
+   "$description": "Hairline 1px border role for dividers, rules and table separators."
+  },
+  "default": {
+   "$type": "dimension",
+   "$value": "{border/width/thin}",
+   "$description": "Default 1px border role for controls, cards, fields and panels."
+  },
+  "emphasis": {
+   "$type": "dimension",
+   "$value": "{border/width/medium}",
+   "$description": "2px emphasis border role for selected, active and strong edges."
+  },
+  "focus": {
+   "$type": "dimension",
+   "$value": "{border/width/medium}",
+   "$description": "2px focus outline role for :focus-visible rings, paired with the border focus colour."
   }
  },
  "color": {
@@ -147,7 +167,7 @@
      "alpha": 1,
      "hex": "#108ad7"
     },
-    "$description": "Brand ramp mid-tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet."
+    "$description": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces."
    },
    "600": {
     "$type": "color",
@@ -161,7 +181,7 @@
      "alpha": 1,
      "hex": "#066fb0"
     },
-    "$description": "Brand ramp mid-dark tone. Beta: kept for the 11-step brand ramp; no semantic role consumes it yet."
+    "$description": "Brand ramp mid-dark step (600): links the core brand step to the dark brand shades and completes the 11-step brand ramp."
    },
    "700": {
     "$type": "color",
@@ -1154,7 +1174,7 @@
    },
    "disabled": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
+    "$value": "{color/neutral/25}",
     "$description": "Disabled control background; pair with text.disabled and a non-colour cue."
    },
    "scrim": {
@@ -1198,12 +1218,12 @@
    },
    "skeleton": {
     "$type": "color",
-    "$value": "{color/neutral/100}",
+    "$value": "{color/neutral/500}",
     "$description": "Skeleton placeholder base block while content loads; decorative and hidden from assistive technology."
    },
    "skeleton-shimmer": {
     "$type": "color",
-    "$value": "{color/neutral/50}",
+    "$value": "{color/neutral/400}",
     "$description": "Skeleton shimmer highlight over bg.skeleton; the shimmer stops under reduced motion."
    },
    "highlight": {
@@ -1225,7 +1245,7 @@
    },
    "tertiary": {
     "$type": "color",
-    "$value": "{color/neutral/700}",
+    "$value": "{color/neutral/800}",
     "$description": "Hints, metadata and timestamps; still meets 4.5:1 on canvas and surface."
    },
    "placeholder": {
@@ -1270,7 +1290,7 @@
    },
    "accent": {
     "$type": "color",
-    "$value": "{color/accent/600}",
+    "$value": "{color/accent/700}",
     "$description": "Accent-coloured text on surfaces for accent emphasis."
    },
    "on-highlight": {
@@ -1307,7 +1327,7 @@
    },
    "strong": {
     "$type": "color",
-    "$value": "{color/neutral/700}",
+    "$value": "{color/neutral/600}",
     "$description": "Emphasised borders, control hover outlines and table header rules."
    },
    "input": {
@@ -1324,11 +1344,6 @@
     "$type": "color",
     "$value": "{color/brand/300}",
     "$description": "Focus ring on inverse surfaces in both themes; use on inverse buttons and links."
-   },
-   "focus-inverse": {
-    "$type": "color",
-    "$value": "{color/brand/300}",
-    "$description": "Focus ring on the dark navigation surface bg.nav."
    },
    "danger": {
     "$type": "color",
@@ -1402,7 +1417,7 @@
     },
     "border": {
      "$type": "color",
-     "$value": "{color/brand/300}",
+     "$value": "{color/brand/600}",
      "$description": "Border of the secondary tonal button."
     }
    },
@@ -2029,10 +2044,15 @@
  },
  "font": {
   "family": {
-   "sans": {
+   "display": {
     "$type": "fontFamily",
     "$value": "ABeeZee",
-    "$description": "Default UI and prose family: ABeeZee, then system sans fallbacks."
+    "$description": "Display family for headings, display titles and hero text: ABeeZee, then system sans fallbacks. ABeeZee ships weight 400 only."
+   },
+   "sans": {
+    "$type": "fontFamily",
+    "$value": "Inter",
+    "$description": "Body and UI family: Inter variable weight 100-900, self-hosted, then system sans fallbacks. Used by body, label, caption, overline, stat, quote and legal roles."
    },
    "mono": {
     "$type": "fontFamily",
@@ -2081,6 +2101,14 @@
     },
     "$description": "18px subheadings, quotes and larger dialog titles; h4."
    },
+   "20": {
+    "$type": "dimension",
+    "$value": {
+     "value": 20,
+     "unit": "px"
+    },
+    "$description": "20px lead paragraph and large UI text."
+   },
    "22": {
     "$type": "dimension",
     "$value": {
@@ -2088,6 +2116,14 @@
      "unit": "px"
     },
     "$description": "22px section headings and large amounts; h3."
+   },
+   "24": {
+    "$type": "dimension",
+    "$value": {
+     "value": 24,
+     "unit": "px"
+    },
+    "$description": "24px subheading and large figure text."
    },
    "28": {
     "$type": "dimension",
@@ -2104,6 +2140,30 @@
      "unit": "px"
     },
     "$description": "32px largest fixed heading: h1 and base headings; display sizes use fluid-32-40."
+   },
+   "36": {
+    "$type": "dimension",
+    "$value": {
+     "value": 36,
+     "unit": "px"
+    },
+    "$description": "36px display and section title step."
+   },
+   "48": {
+    "$type": "dimension",
+    "$value": {
+     "value": 48,
+     "unit": "px"
+    },
+    "$description": "48px large display heading step above the fluid 32-40 display size."
+   },
+   "64": {
+    "$type": "dimension",
+    "$value": {
+     "value": 64,
+     "unit": "px"
+    },
+    "$description": "64px extra-large display heading step."
    }
   }
  },
@@ -2140,6 +2200,14 @@
    },
    "$description": "24px line height paired with 16px body-large and 18px subhead or quote text."
   },
+  "28": {
+   "$type": "dimension",
+   "$value": {
+    "value": 28,
+    "unit": "px"
+   },
+   "$description": "28px line height paired with 20px lead text."
+  },
   "30": {
    "$type": "dimension",
    "$value": {
@@ -2147,6 +2215,14 @@
     "unit": "px"
    },
    "$description": "30px line height paired with 22px section headings and amounts."
+  },
+  "32": {
+   "$type": "dimension",
+   "$value": {
+    "value": 32,
+    "unit": "px"
+   },
+   "$description": "32px line height paired with 24px subheadings."
   },
   "36": {
    "$type": "dimension",
@@ -2156,6 +2232,14 @@
    },
    "$description": "36px line height paired with 28px headings, stat values and 32px h1 text."
   },
+  "44": {
+   "$type": "dimension",
+   "$value": {
+    "value": 44,
+    "unit": "px"
+   },
+   "$description": "44px line height paired with 36px display and heading text."
+  },
   "48": {
    "$type": "dimension",
    "$value": {
@@ -2163,6 +2247,22 @@
     "unit": "px"
    },
    "$description": "48px line height paired with the fluid display heading at 32 to 40px."
+  },
+  "56": {
+   "$type": "dimension",
+   "$value": {
+    "value": 56,
+    "unit": "px"
+   },
+   "$description": "56px line height paired with 48px display text."
+  },
+  "72": {
+   "$type": "dimension",
+   "$value": {
+    "value": 72,
+    "unit": "px"
+   },
+   "$description": "72px line height paired with 64px display text."
   }
  },
  "opacity": {
@@ -2244,6 +2344,26 @@
     "unit": "px"
    },
    "$description": "Badges, switches, avatars, pills and round buttons."
+  },
+  "control": {
+   "$type": "dimension",
+   "$value": "{radius/md}",
+   "$description": "Radius role for interactive controls: buttons, fields, selects, compact menus, tooltips and popovers (8px)."
+  },
+  "surface": {
+   "$type": "dimension",
+   "$value": "{radius/lg}",
+   "$description": "Radius role for cards, panels, date pickers and accordions that hold content (12px)."
+  },
+  "overlay": {
+   "$type": "dimension",
+   "$value": "{radius/xl}",
+   "$description": "Radius role for large overlays: dialogs, drawers, sheets and the command palette (16px)."
+  },
+  "pill": {
+   "$type": "dimension",
+   "$value": "{radius/full}",
+   "$description": "Fully rounded radius role for pills, switches, avatars, badges and round buttons (999px)."
   }
  },
  "size": {
@@ -2269,7 +2389,7 @@
     "value": 16,
     "unit": "px"
    },
-   "$description": "16px (1rem): icon beside text. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
+   "$description": "16px (1rem): icon beside text."
   },
   "20": {
    "$type": "dimension",
@@ -2277,7 +2397,7 @@
     "value": 20,
     "unit": "px"
    },
-   "$description": "20px (1.25rem): icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
+   "$description": "20px (1.25rem): icon inside a control."
   },
   "24": {
    "$type": "dimension",
@@ -2285,7 +2405,7 @@
     "value": 24,
     "unit": "px"
    },
-   "$description": "24px (1.5rem): navigation icon and minimum pointer target. Used by alert, avatar, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
+   "$description": "24px (1.5rem): navigation icon and minimum pointer target."
   },
   "32": {
    "$type": "dimension",
@@ -2293,7 +2413,7 @@
     "value": 32,
     "unit": "px"
    },
-   "$description": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar, avatar-group, file-upload, rating, spinner and tag."
+   "$description": "32px (2rem): empty-state and feature icon. Used by alert-dialog, avatar-group, file-upload, rating, spinner and tag."
   },
   "40": {
    "$type": "dimension",
@@ -2301,7 +2421,7 @@
     "value": 40,
     "unit": "px"
    },
-   "$description": "40px (2.5rem): largest icon. Used by avatar, avatar-group, empty-state, notification-row and skeleton."
+   "$description": "40px (2.5rem): largest icon. Used by avatar-group, empty-state, notification-row and skeleton."
   },
   "44": {
    "$type": "dimension",
@@ -2309,7 +2429,7 @@
     "value": 44,
     "unit": "px"
    },
-   "$description": "44px (2.75rem): touch target. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
+   "$description": "44px (2.75rem): touch target."
   },
   "480": {
    "$type": "dimension",
@@ -2325,7 +2445,7 @@
     "value": 640,
     "unit": "px"
    },
-   "$description": "40rem (640px): form container width. Used by chart-frame, drawer, empty-state, hero, layout primitives and navbar."
+   "$description": "40rem (640px): form container width."
   },
   "768": {
    "$type": "dimension",
@@ -2333,7 +2453,7 @@
     "value": 768,
     "unit": "px"
    },
-   "$description": "48rem (768px): narrow container width and tablet breakpoint reference. Used by bottom-sheet, dialog, layout primitives and navbar."
+   "$description": "48rem (768px): narrow container width and tablet breakpoint reference."
   },
   "1024": {
    "$type": "dimension",
@@ -2341,7 +2461,7 @@
     "value": 1024,
     "unit": "px"
    },
-   "$description": "64rem (1024px): content container width and desktop breakpoint reference. Used by layout primitives and navbar."
+   "$description": "64rem (1024px): content container width and desktop breakpoint reference."
   },
   "1280": {
    "$type": "dimension",
@@ -2349,7 +2469,7 @@
     "value": 1280,
     "unit": "px"
    },
-   "$description": "80rem (1280px): page container width and wide breakpoint reference. Used by cta-band, hero, layout primitives, navbar and utility-bar."
+   "$description": "80rem (1280px): page container width and wide breakpoint reference."
   },
   "1536": {
    "$type": "dimension",
@@ -2357,7 +2477,7 @@
     "value": 1536,
     "unit": "px"
    },
-   "$description": "96rem (1536px): widest container width and ultrawide breakpoint reference. Used by layout primitives."
+   "$description": "96rem (1536px): widest container width and ultrawide breakpoint reference."
   },
   "neg-3": {
    "$type": "dimension",
@@ -2366,6 +2486,61 @@
     "unit": "px"
    },
    "$description": "Caret optical offset: -3px (-0.1875rem). Used by accordion, navbar, select and toc."
+  },
+  "control-sm": {
+   "$type": "dimension",
+   "$value": "{space/8}",
+   "$description": "Height role for small controls such as compact buttons and fields; scales with density. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+  },
+  "control-md": {
+   "$type": "dimension",
+   "$value": "{space/10}",
+   "$description": "Height role for default buttons, fields and other controls; scales with density. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
+  },
+  "control-lg": {
+   "$type": "dimension",
+   "$value": "{space/12}",
+   "$description": "Height role for large and touch-first controls; scales with density. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+  },
+  "icon-sm": {
+   "$type": "dimension",
+   "$value": "{size/16}",
+   "$description": "Icon size role for a 16px icon beside text or inside a control. Used by alert, banner, bottom-navigation, button, calendar, carousel, checkbox, choice-card, combobox, command-palette, copy-button, data-grid, date-picker, error-summary, field, file-upload, icon-button, inline-edit, menu, navigation-rail, number-field, pagination, passkey-button, password-field, radio-group, search-field, select, spinner, split-button, stepper, time-picker, timeline, toast, toggle-button, toggletip and tree-view."
+  },
+  "icon-md": {
+   "$type": "dimension",
+   "$value": "{size/20}",
+   "$description": "Icon size role for a 20px icon inside a control. Used by badge, bottom-navigation, bottom-sheet, chart-frame, checkbox, color-picker, command-palette, dialog, drawer, fab, file-upload, kbd, lightbox, navbar, navigation-rail, notification-row, rating, sidenav, slider, tag and toolbar."
+  },
+  "icon-lg": {
+   "$type": "dimension",
+   "$value": "{size/24}",
+   "$description": "Icon size role for a 24px navigation icon and minimum pointer target. Used by alert, avatar-group, badge, banner, bottom-sheet, breadcrumb, button, calendar, captcha, carousel, chart-frame, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, empty-state, error-summary, fab, field, file-upload, filter-bar, filter-pills, footer, icon-button, inline-edit, kbd, list, listbox, media, menubar, navbar, number-field, page-header, pagination, password-field, radio-group, range-slider, rating, search-field, segmented-control, select, show-more, slider, sparkline, spinner, split-button, split-pane, stepper, switch, table, tabs, tag, tag-input, time-picker, toast, toc, toggletip, transfer-list, tree-view and utility-bar."
+  },
+  "avatar-sm": {
+   "$type": "dimension",
+   "$value": "{size/24}",
+   "$description": "Small avatar size role (24px). Used by avatar."
+  },
+  "avatar-md": {
+   "$type": "dimension",
+   "$value": "{size/32}",
+   "$description": "Default avatar size role (32px). Used by avatar."
+  },
+  "avatar-lg": {
+   "$type": "dimension",
+   "$value": "{size/40}",
+   "$description": "Large avatar size role (40px). Used by avatar."
+  },
+  "avatar-xl": {
+   "$type": "dimension",
+   "$value": "{space/16}",
+   "$description": "Extra-large avatar size role (64px). Used by avatar."
+  },
+  "tap-target": {
+   "$type": "dimension",
+   "$value": "{size/44}",
+   "$description": "Minimum comfortable touch target size role for coarse pointers (44px); 24px is the absolute minimum. Used by alert, banner, bottom-navigation, bottom-sheet, breadcrumb, button, calendar, carousel, checkbox, choice-card, code-block, color-picker, combobox, command-palette, data-grid, date-picker, date-range, dialog, disclosure, drawer, error-summary, fab, file-upload, filter-pills, icon-button, lightbox, list, listbox, menu, menubar, navbar, navigation-rail, number-field, pagination, password-field, pin-input, radio-group, range-slider, rating, search-field, segmented-control, select, sidenav, skip-link, slider, switch, tabs, tag, tag-input, text-field, textarea, time-picker, toast, toggle-button, toggletip, toolbar, transfer-list, tree-view and utility-bar."
   }
  },
  "space": {
@@ -2528,6 +2703,46 @@
     "unit": "px"
    },
    "$description": "10px: horizontal padding for medium-density controls (density control-padding-x)."
+  },
+  "inline-tight": {
+   "$type": "dimension",
+   "$value": "{space/1}",
+   "$description": "Tight inline gap or padding inside controls (4px)."
+  },
+  "inline-default": {
+   "$type": "dimension",
+   "$value": "{space/2}",
+   "$description": "Default inline gap or padding between controls in a row (8px)."
+  },
+  "inline-loose": {
+   "$type": "dimension",
+   "$value": "{space/3}",
+   "$description": "Loose inline gap or padding in a row (12px)."
+  },
+  "stack-tight": {
+   "$type": "dimension",
+   "$value": "{space/2}",
+   "$description": "Tight vertical gap between stacked items (8px)."
+  },
+  "stack-default": {
+   "$type": "dimension",
+   "$value": "{space/4}",
+   "$description": "Default vertical gap between stacked blocks and field groups (16px)."
+  },
+  "stack-loose": {
+   "$type": "dimension",
+   "$value": "{space/6}",
+   "$description": "Loose vertical gap between blocks or smaller sections (24px)."
+  },
+  "section": {
+   "$type": "dimension",
+   "$value": "{space/8}",
+   "$description": "Gap and padding between major page sections (32px)."
+  },
+  "page-gutter": {
+   "$type": "dimension",
+   "$value": "{space/6}",
+   "$description": "Page-level inline gutter for containers and full-width layouts (24px)."
   }
  },
  "tracking": {
@@ -2618,7 +2833,7 @@
   "control-height-sm": {
    "$type": "dimension",
    "$value": "{space/8}",
-   "$description": "Block size of small controls such as compact buttons and fields. Used by bottom-sheet, button, calendar, code-block, combobox, command-palette, date-picker, date-range, dialog, drawer, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, menubar, number-field, password-field, range-slider, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of small controls such as compact buttons and fields."
   },
   "gap-section": {
    "$type": "dimension",
@@ -2628,7 +2843,7 @@
   "control-height-md": {
    "$type": "dimension",
    "$value": "{space/10}",
-   "$description": "Default block size of buttons, fields and other controls. Used by affix, button, calendar, carousel, color-picker, combobox, date-picker, date-range, field, file-upload, filter-bar, filter-pills, icon-button, inline-edit, listbox, menu, menubar, navbar, number-field, pagination, password-field, search-field, segmented-control, select, sidenav, tabs, tag-input, text-field, textarea, time-picker, toggle-button, toolbar, transfer-list and tree-view."
+   "$description": "Default block size of buttons, fields and other controls."
   },
   "row-height": {
    "$type": "dimension",
@@ -2638,7 +2853,7 @@
   "control-height-lg": {
    "$type": "dimension",
    "$value": "{space/12}",
-   "$description": "Block size of large controls and touch-first fields. Used by accordion, button, calendar, combobox, command-palette, date-picker, date-range, field, icon-button, inline-edit, menubar, number-field, password-field, pin-input, search-field, segmented-control, select, table, tabs, tag-input, text-field, textarea, time-picker, toggle-button and transfer-list."
+   "$description": "Block size of large controls and touch-first fields."
   }
  },
  "motion": {
@@ -2691,6 +2906,576 @@
     },
     "$description": "1200ms: one cycle of an infinite animation such as a spinner or skeleton; reduced motion stops the loop. Used by button, combobox, field, file-upload, icon-button, listbox, progress, progress-circle, search-field and skeleton."
    }
+  }
+ },
+ "typography": {
+  "display": {
+   "xxlarge": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for display xxlarge."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/64}",
+     "$description": "Font size for display xxlarge."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/72}",
+     "$description": "Line height for display xxlarge."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for display xxlarge."
+    }
+   },
+   "xlarge": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for display xlarge."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/48}",
+     "$description": "Font size for display xlarge."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/56}",
+     "$description": "Line height for display xlarge."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for display xlarge."
+    }
+   },
+   "large": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for display large."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/fluid-32-40}",
+     "$description": "Font size for display large."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/48}",
+     "$description": "Line height for display large."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for display large."
+    }
+   },
+   "medium": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for display medium."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/36}",
+     "$description": "Font size for display medium."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/44}",
+     "$description": "Line height for display medium."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for display medium."
+    }
+   }
+  },
+  "heading": {
+   "h1": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h1."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/32}",
+     "$description": "Font size for heading h1."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/36}",
+     "$description": "Line height for heading h1."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for heading h1."
+    }
+   },
+   "h2": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h2."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/28}",
+     "$description": "Font size for heading h2."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/36}",
+     "$description": "Line height for heading h2."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/neg-0-01}",
+     "$description": "Letter spacing for heading h2."
+    }
+   },
+   "h3": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h3."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/24}",
+     "$description": "Font size for heading h3."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/32}",
+     "$description": "Line height for heading h3."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for heading h3."
+    }
+   },
+   "h4": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h4."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/20}",
+     "$description": "Font size for heading h4."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/28}",
+     "$description": "Line height for heading h4."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for heading h4."
+    }
+   },
+   "h5": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h5."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/16}",
+     "$description": "Font size for heading h5."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/24}",
+     "$description": "Line height for heading h5."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for heading h5."
+    }
+   },
+   "h6": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/display}",
+     "$description": "Font family for heading h6."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/14}",
+     "$description": "Font size for heading h6."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/22}",
+     "$description": "Line height for heading h6."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0-02}",
+     "$description": "Letter spacing for heading h6."
+    }
+   }
+  },
+  "body": {
+   "xlarge": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for body xlarge."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/20}",
+     "$description": "Font size for body xlarge."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/28}",
+     "$description": "Line height for body xlarge."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for body xlarge."
+    }
+   },
+   "large": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for body large."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/16}",
+     "$description": "Font size for body large."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/24}",
+     "$description": "Line height for body large."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for body large."
+    }
+   },
+   "base": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for body base."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/14}",
+     "$description": "Font size for body base."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/22}",
+     "$description": "Line height for body base."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for body base."
+    }
+   },
+   "small": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for body small."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/12}",
+     "$description": "Font size for body small."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/18}",
+     "$description": "Line height for body small."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for body small."
+    }
+   }
+  },
+  "label": {
+   "large": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for label large."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/14}",
+     "$description": "Font size for label large."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/22}",
+     "$description": "Line height for label large."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0-02}",
+     "$description": "Letter spacing for label large."
+    }
+   },
+   "medium": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for label medium."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/12}",
+     "$description": "Font size for label medium."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/18}",
+     "$description": "Line height for label medium."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0-02}",
+     "$description": "Letter spacing for label medium."
+    }
+   },
+   "small": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/sans}",
+     "$description": "Font family for label small."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/12}",
+     "$description": "Font size for label small."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/18}",
+     "$description": "Line height for label small."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for label small."
+    }
+   }
+  },
+  "caption": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/sans}",
+    "$description": "Font family for caption."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/12}",
+    "$description": "Font size for caption."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/18}",
+    "$description": "Line height for caption."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/0-02}",
+    "$description": "Letter spacing for caption."
+   }
+  },
+  "overline": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/sans}",
+    "$description": "Font family for overline."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/12}",
+    "$description": "Font size for overline."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/18}",
+    "$description": "Line height for overline."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/0-08}",
+    "$description": "Letter spacing for overline."
+   }
+  },
+  "code": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/mono}",
+    "$description": "Font family for code."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/12}",
+    "$description": "Font size for code."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/18}",
+    "$description": "Line height for code."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/0}",
+    "$description": "Letter spacing for code."
+   },
+   "large": {
+    "family": {
+     "$type": "fontFamily",
+     "$value": "{font/family/mono}",
+     "$description": "Font family for code large."
+    },
+    "size": {
+     "$type": "dimension",
+     "$value": "{font/size/14}",
+     "$description": "Font size for code large."
+    },
+    "leading": {
+     "$type": "dimension",
+     "$value": "{leading/22}",
+     "$description": "Line height for code large."
+    },
+    "tracking": {
+     "$type": "dimension",
+     "$value": "{tracking/0}",
+     "$description": "Letter spacing for code large."
+    }
+   }
+  },
+  "stat": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/sans}",
+    "$description": "Font family for stat."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/28}",
+    "$description": "Font size for stat."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/36}",
+    "$description": "Line height for stat."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/neg-0-01}",
+    "$description": "Letter spacing for stat."
+   }
+  },
+  "quote": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/sans}",
+    "$description": "Font family for quote."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/18}",
+    "$description": "Font size for quote."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/24}",
+    "$description": "Line height for quote."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/0}",
+    "$description": "Letter spacing for quote."
+   }
+  },
+  "legal": {
+   "family": {
+    "$type": "fontFamily",
+    "$value": "{font/family/sans}",
+    "$description": "Font family for legal."
+   },
+   "size": {
+    "$type": "dimension",
+    "$value": "{font/size/12}",
+    "$description": "Font size for legal."
+   },
+   "leading": {
+    "$type": "dimension",
+    "$value": "{leading/18}",
+    "$description": "Line height for legal."
+   },
+   "tracking": {
+    "$type": "dimension",
+    "$value": "{tracking/0}",
+    "$description": "Letter spacing for legal."
+   }
+  }
+ },
+ "container": {
+  "sm": {
+   "$type": "dimension",
+   "$value": "{size/640}",
+   "$description": "Narrow container width role (640px) for forms and empty states."
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "{size/768}",
+   "$description": "Medium container width role (768px) for dialogs and narrow layouts."
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": "{size/1024}",
+   "$description": "Content container width role (1024px)."
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": "{size/1280}",
+   "$description": "Page container width role (1280px)."
+  },
+  "2xl": {
+   "$type": "dimension",
+   "$value": "{size/1536}",
+   "$description": "Widest container width role (1536px)."
+  },
+  "prose": {
+   "$type": "dimension",
+   "$value": "{size/68ch}",
+   "$description": "Prose reading measure role (68ch)."
   }
  }
 }
