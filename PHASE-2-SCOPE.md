@@ -33,7 +33,7 @@ the two guide additions (the atomic-vocabulary paragraph and the per-template `u
 | Credit card: card artwork, number masking, card features | 18:32 | 2.1.0 |
 | Bulk file upload | 18:32 | 2.1.0 |
 | Callback request (Middle East norm) | 18:32 | 2.1.0 |
-| `_custom` unpacked as the brand and extension layer | 15:31 | 2.1.0 |
+| `_canvas` unpacked as the brand and extension layer | 15:31 | 2.1.0 |
 
 ## Open — templates
 

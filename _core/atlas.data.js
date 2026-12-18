@@ -5670,7 +5670,7 @@ window.ATLAS_DATA = {
    {
     "name": "brand",
     "use": "Atlas.brand.set(name)",
-    "text": "Shortcut for `data-brand`. Brand names come from `_custom/brands.json`."
+    "text": "Shortcut for `data-brand`. Brand names come from `_canvas/brands.json`."
    },
    {
     "name": "density",
@@ -5790,12 +5790,12 @@ window.ATLAS_DATA = {
     "app": false
    },
    {
-    "path": "_custom/custom.css",
+    "path": "_canvas/custom.css",
     "what": "Your project's changes, loaded after Atlas so they win. Its brand block is generated.",
     "app": true
    },
    {
-    "path": "_custom/brands.json",
+    "path": "_canvas/brands.json",
     "what": "Your brands.",
     "app": false
    },
@@ -6526,7 +6526,7 @@ window.ATLAS_DATA = {
    {
     "name": "Pages",
     "source": "your product",
-    "what": "Your screens: components arranged with the layout primitives and filled with your content, plus project rules in `_custom/custom.css`.",
+    "what": "Your screens: components arranged with the layout primitives and filled with your content, plus project rules in `_canvas/custom.css`.",
     "rule": "Never edit `_core` for one project."
    }
   ],
@@ -30802,7 +30802,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.20.0",
    "date": "2026-12-16",
-   "summary": "The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current=\"step\", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _custom folder."
+   "summary": "The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current=\"step\", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _canvas folder."
   },
   {
    "version": "1.21.0",
@@ -30817,7 +30817,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.23.0",
    "date": "2026-12-16",
-   "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _custom/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
+   "summary": "The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _canvas/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component."
   },
   {
    "version": "1.23.1",
@@ -30842,7 +30842,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.27.0",
    "date": "2026-12-16",
-   "summary": "The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _custom/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs."
+   "summary": "The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _canvas/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs."
   },
   {
    "version": "1.28.0",
@@ -30862,7 +30862,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.30.1",
    "date": "2026-12-16",
-   "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _custom/brands.json."
+   "summary": "The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _canvas/brands.json."
   },
   {
    "version": "1.31.0",
@@ -30892,7 +30892,7 @@ window.ATLAS_DATA = {
   {
    "version": "1.36.0",
    "date": "2026-12-17",
-   "summary": "Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged."
+   "summary": "Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _canvas keys) are unchanged."
   },
   {
    "version": "1.37.0",
@@ -30988,6 +30988,11 @@ window.ATLAS_DATA = {
    "version": "1.54.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.54.0: headless accessible primitives with behaviour separated from styling. New Atlas.headless in _core/atlas.js (source _core/src/085g-headless.js): focusTrap (Tab and Shift+Tab wrap, Escape through onEscape, focus restore), dialog (role=dialog, aria-modal, trigger aria-expanded and aria-controls, focus trap, Escape, focus return), menu (roving tabindex, ArrowUp/Down, Home/End, typeahead, Enter/Space to pick, Escape and Tab close, disabled items skipped), tabs (role=tablist/tab/tabpanel, aria-selected, roving tabindex, ArrowLeft/Right with wrap, Home/End), listbox (aria-activedescendant, aria-selected, arrow keys, Home/End, typeahead, Enter/Space, multiple), combobox (filtering, aria-expanded and aria-activedescendant, arrow keys, Alt+ArrowDown, Enter select, Escape, click), toggle (role=switch/checkbox aria-checked or a native checkbox, click, Space/Enter), tooltip (role=tooltip, hidden toggling, aria-describedby while shown restored on hide, hover, focus, Escape). Every controller mounts as mount(el, options) -> { ...actions, state, destroy() }, is idempotent per element and kind, works on plain semantic HTML, emits atlas:* events, adds no class, no style and no motion logic, and is proven by _core/headless-proof.mjs in Chromium, Firefox and WebKit with reduced motion emulated. Hooked into the build checks, the docs (a Headless primitives section in components.md, llms.txt, llms-full.txt and the overview), the kit README, the root README and CI; 086-entry.js bumps to 1.54.0."
+  },
+  {
+   "version": "1.55.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.55.0: Canvas prepared pages live in _canvas (renamed from _custom) and every page is validated by the build. The _custom folder is now _canvas across the site, build, kit, docs, links and brand helper; it still holds custom.css and brands.json and now carries the Canvas prepared pages. New _core/canvas-pages.mjs writes six committed prompt-preset HTML files (_canvas/login.html, dashboard.html, contact.html, pricing.html, settings.html, landing.html) from the same prompts as the Canvas suggestion chips, with _canvas/index.json (atlas.canvas.pages/1) and _canvas/README.md. The Canvas lists prepared pages from the manifest, loads one onto the stage on the chosen device with its theme, contrast and density, and downloads it; the prompt composer keeps producing new pages and exporting them with linked CSS and JS. The build writes and checks the committed pages and validates every _canvas/*.html against the component contracts, rejecting style blocks, inline styles, scaffolding classes or missing or out-of-order asset links. Canvas proof proves the prepared-pages list, loading and download from _canvas alongside the prompt composer checks in Chromium, Firefox and WebKit; visual baselines refreshed."
   }
  ],
  "colorPalettes": {

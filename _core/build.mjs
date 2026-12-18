@@ -11,7 +11,7 @@
 //   _core/contrast-high.json                       high-contrast semantic overrides (data-contrast="high")
 //   _core/agent-interaction.json                   agent interaction pattern set (atlas.agent/1)
 //   _core/feedback.json                            haptic patterns and opt-in audio cue tokens (atlas.feedback/1)
-//   _custom/brands.json                            brands
+//   _canvas/brands.json                            brands
 //   _core/atlas.data.js                            component specs, examples and guides (everything except "tokens", "brands" and "registry.counts")
 //   _core/atlas.css                               styles (except the parts below)
 //   _core/src/*.js                                the script, one file per section,
@@ -23,7 +23,7 @@
 //   _core/atlas.css    section 3 (Tokens), the version line and the contents list
 //   _core/atlas.js     the whole file: _core/src/*.js assembled, with the version line and the contents list stamped
 //   _core/atlas.data.js  "tokens", "scaleDesc", "brands" and "registry.counts"
-//   _custom/custom.css   the block between the atlas:brands markers
+//   _canvas/custom.css   the block between the atlas:brands markers
 //   _core/contracts/<name>.json and index.json   component contracts generated from the specs
 //   _core/atlas-<version>.md   the full reference for AI tools and design tools
 //   _core/docs/*.md      the same reference split for people
@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateHtml } from './validate.mjs';
+import { buildCanvasPages } from './canvas-pages.mjs';
 import { buildPlatforms } from './platforms.mjs';
 import { buildNativePlatforms } from './platforms-native.mjs';
 import { governanceDoc, rfcTemplate, governanceRoot, platformsDoc, platformsRoot } from './docs-content.mjs';
@@ -95,11 +96,11 @@ let D;
 try { D = JSON.parse(dataText.slice(dataAt + DATA_HEAD.length).trim().replace(/;\s*$/, '')); } catch (e) { console.error(`_core/atlas.data.js: the value after "window.ATLAS_DATA = " is not valid JSON. ${e.message}`); process.exit(1); }
 const PRIM = parseJson('_core/primitives.json');
 const SEM = parseJson('_core/semantics.json');
-const BRANDS = parseJson('_custom/brands.json');
+const BRANDS = parseJson('_canvas/brands.json');
 const COMP = JSON.parse(read('_core/component-tokens.json'));
 const HIGH = JSON.parse(read('_core/contrast-high.json'));
 const AGENT = JSON.parse(read('_core/agent-interaction.json'));
-const customCss = read('_custom/custom.css');
+const customCss = read('_canvas/custom.css');
 
 const version = (js.match(/^const version = '([^']+)';$/m) || [])[1];
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) { console.error("_core/src/086-entry.js: const version = 'X.Y.Z'; not found."); process.exit(1); }
@@ -458,7 +459,7 @@ const brandNames = Object.keys(BRANDS).map(K).filter((k) => !k.startsWith('$') &
 const brandOverrides = {}; // name -> Map(cssVar -> raw value)
 for (const name of brandNames) {
   const map = new Map();
-  if (!/^[a-z][a-z0-9-]*$/.test(name)) fail(`_custom/brands.json: brand name "${name}" must be lower case letters, digits and hyphens.`);
+  if (!/^[a-z][a-z0-9-]*$/.test(name)) fail(`_canvas/brands.json: brand name "${name}" must be lower case letters, digits and hyphens.`);
   const walk = (node, trail) => {
     for (const [key, v] of Object.entries(node || {})) {
       const k = K(key);
@@ -468,9 +469,9 @@ for (const name of brandNames) {
         v.$value = v['~$value'];
         const id = p.join('.');
         const t = byPath.get(id);
-        if (!t || t.layer !== 'primitive' || !/^color\.(brand|accent)\./.test(id)) fail(`_custom/brands.json ${name}: ${id} is not a color.brand or color.accent primitive.`);
-        for (const r of refsOf(v.$value)) if (!byPath.has(r)) fail(`_custom/brands.json ${name} ${id}: {${r}} does not exist.`);
-        if (!refsOf(v.$value).length && !/^#[0-9a-f]{6}$/i.test(v.$value)) fail(`_custom/brands.json ${name} ${id}: use a {reference} or a #rrggbb hex value.`);
+        if (!t || t.layer !== 'primitive' || !/^color\.(brand|accent)\./.test(id)) fail(`_canvas/brands.json ${name}: ${id} is not a color.brand or color.accent primitive.`);
+        for (const r of refsOf(v.$value)) if (!byPath.has(r)) fail(`_canvas/brands.json ${name} ${id}: {${r}} does not exist.`);
+        if (!refsOf(v.$value).length && !/^#[0-9a-f]{6}$/i.test(v.$value)) fail(`_canvas/brands.json ${name} ${id}: use a {reference} or a #rrggbb hex value.`);
         if (t) map.set(t.cssVar, v.$value);
       } else if (v && typeof v === 'object') walk(v, p);
     }
@@ -483,15 +484,15 @@ for (const name of brandNames) {
   const active = brandNames.filter((n) => brandOverrides[n].size);
   const body = active.length
     ? `@layer atlas.overrides {\n${active.map((n) => `  [data-brand="${n}"] {\n${[...brandOverrides[n]].map(([v, raw]) => `    ${v}: ${toCss(raw)};`).join('\n')}\n  }`).join('\n\n')}\n}`
-    : '/* No brand overrides yet. Add one to _custom/brands.json (copy "_template"), then run node _core/build.mjs. */';
-  const block = `/* Brands: generated from _custom/brands.json by node _core/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
+    : '/* No brand overrides yet. Add one to _canvas/brands.json (copy "_template"), then run node _core/build.mjs. */';
+  const block = `/* Brands: generated from _canvas/brands.json by node _core/build.mjs. Do not edit between the markers. */\n${START}\n${body}\n${END}\n`;
   let next;
   if (customCss.includes(START) && customCss.includes(END)) {
     const a = customCss.indexOf(START), z = customCss.indexOf(END) + END.length;
     const lineStart = customCss.lastIndexOf('/* Brands: generated', a);
     next = customCss.slice(0, lineStart >= 0 ? lineStart : a) + block + customCss.slice(z).replace(/^\n/, '');
   } else next = customCss.replace(/\s*$/, '\n\n') + block;
-  write('_custom/custom.css', next);
+  write('_canvas/custom.css', next);
 }
 
 // ---------------------------------------------------------------- 5. atlas.data.js (tokens, scale descriptions, brands, counts)
@@ -977,6 +978,48 @@ const contractExampleDocs = [];
     if (missing.length) fail(`validator fixture bad.html: planted violations were not reported: ${missing.join(', ')}.`);
     warnings.push(`validator fixtures: good.html 0 errors; bad.html ${badErrors.length} errors (${codes.join(', ')})`);
   }
+
+// ------------------------------------------- 6b2. canvas prepared pages (1.55.0)
+{
+  const pages = buildCanvasPages(version);
+  for (const [p, text] of Object.entries(pages)) write(p, text);
+  const filesToCheck = new Map();
+  for (const [p, text] of Object.entries(pages)) if (p.endsWith('.html')) filesToCheck.set(p, text);
+  const dir = path.join(ROOT, '_canvas');
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (!f.endsWith('.html')) continue;
+      const p = '_canvas/' + f;
+      if (!filesToCheck.has(p)) filesToCheck.set(p, read(p));
+    }
+  }
+  let pageErrors = 0;
+  for (const [p, html] of filesToCheck) {
+    for (const e of validateHtml(html, contracts, { cssClasses: cssClassSet })) {
+      pageErrors += 1;
+      fail(`canvas template ${p}:${e.line}: [${e.code}] ${e.message}`);
+    }
+    if (/<style[\s>]/i.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains a style block.`); }
+    if (/\sstyle\s*=/i.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains an inline style.`); }
+    if (/class="[^"]*\bds-/.test(html)) { pageErrors += 1; fail(`canvas template ${p}: contains a scaffolding class.`); }
+    if (!/<link rel="stylesheet" href="\.\.\/_core\/atlas\.css">/.test(html) || !/<link rel="stylesheet" href="custom\.css">/.test(html) || !/<script src="\.\.\/_core\/atlas\.js"><\/script>/.test(html)) {
+      pageErrors += 1;
+      fail(`canvas template ${p}: must link ../_core/atlas.css, custom.css and ../_core/atlas.js in head order.`);
+    }
+  }
+  try {
+    const manifest = JSON.parse(pages['_canvas/index.json']);
+    if (manifest.$contract !== 'atlas.canvas.pages/1') fail('canvas index.json: $contract must be atlas.canvas.pages/1.');
+    if (!Array.isArray(manifest.pages) || !manifest.pages.length) fail('canvas index.json: pages is empty.');
+    for (const pg of manifest.pages || []) {
+      if (!pg || !pg.id || !pg.file || !pg.title || !pg.prompt) { fail('canvas index.json: every page needs id, file, title and prompt.'); continue; }
+      if (!/^[a-z][a-z0-9-]*\.html$/.test(pg.file) && !/^[A-Za-z0-9][A-Za-z0-9._-]*\.html$/.test(pg.file)) fail(`canvas index.json: ${pg.file} is not a safe .html file name.`);
+      if (!filesToCheck.has('_canvas/' + pg.file)) fail(`canvas index.json lists ${pg.file}, but _canvas/${pg.file} is missing.`);
+    }
+  } catch (e) { fail('canvas index.json does not parse: ' + e.message); }
+  if (!exists('_canvas/README.md')) fail('_canvas/README.md is missing.');
+  if (!pageErrors) warnings.push(`canvas prepared pages: ${filesToCheck.size} HTML files validated across ${Object.keys(contracts).length} contracts`);
+}
 }
 
 // ------------------------------------------- 6c. native platform contracts and starter primitives
@@ -1002,7 +1045,7 @@ PLAT.manifest = NATIVE.manifest;
 {
   const important = (cssNoComments.match(/!important/g) || []).length;
   if (important !== 1) fail(`_core/atlas.css: ${important} !important found; only the one in Reset (the hidden attribute) is allowed.`);
-  if (/!important/.test(customCss.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('_custom/custom.css: do not use !important; your rules already win through @layer atlas.overrides.');
+  if (/!important/.test(customCss.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('_canvas/custom.css: do not use !important; your rules already win through @layer atlas.overrides.');
   const used = new Set();
   for (const text of [cssNoComments, customCss.replace(/\/\*[\s\S]*?\*\//g, ''), read('index.html')]) for (const m of text.matchAll(/var\((--atlas-[\w-]+)\s*\)/g)) used.add(m[1]);
   for (const v of used) if (!declared.has(v) && !byVar.has(v)) fail(`var(${v}) is used without a fallback but never defined.`);
@@ -1454,7 +1497,7 @@ function buildDocs() {
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page title</title>
   <link rel="stylesheet" href="_core/atlas.css">
-  <link rel="stylesheet" href="_custom/custom.css">
+  <link rel="stylesheet" href="_canvas/custom.css">
   <script src="_core/atlas.js"></script> <!-- in head, no defer: applies saved theme, density and brand before first paint -->
 </head>
 <body>
@@ -1520,7 +1563,7 @@ A general, industry-agnostic design system: one stylesheet, one script and one d
 
 ### Get started
 
-1. **Load the assets.** Copy \`_core\` and \`_custom\`, then link the stylesheet, overrides and script in the head.
+1. **Load the assets.** Copy \`_core\` and \`_canvas\`, then link the stylesheet, overrides and script in the head.
 2. **Compose with Atlas.** Open the Canvas or a component page, then copy only Atlas classes and \`data-*\` variants.
 
 See every component live in [index.html](${L.index}) (double-click it).
@@ -1771,11 +1814,12 @@ Every controller emits Atlas events (\`atlas:<name>\`, \`CustomEvent\`, bubbling
     "The Canvas page (`#canvas`) is a prompt-first page builder: describe a page, press Compose page, and a deterministic offline composer turns the prompt into a layout intent and Atlas blocks, then exports one HTML file.",
     "",
     "- Prompt composer: no model and no network call. The prompt is parsed into a page kind (login, sign up, dashboard, contact, settings, pricing, landing, form or a generic page), fields, stat count, spacing gap from the Atlas space scale, density, theme, high contrast and alert tone; the same prompt always gives the same page.",
+    "- Prepared pages: the prompt presets are committed as real HTML files in _canvas/ (login.html, dashboard.html, contact.html, pricing.html, settings.html, landing.html) with _canvas/index.json and _canvas/README.md. The Canvas lists them from the manifest, loads one onto the stage and downloads it; the build writes and checks them and validates every _canvas/*.html against the contracts.",
     "- Atlas only: built blocks come from the component specs and layout blocks, using atlas-* classes, data-* contract attributes and Atlas tokens, with no inline styles, no scaffolding classes and no external assets.",
     "- Tokens everywhere: the canvas chrome and stage draw spacing from the Atlas space scale, and radius, elevation, motion, colour and type from Atlas semantic tokens; the grid overlay uses space-4 gutters and space-6 margins (space-4 on mobile) and never enters the export.",
     "- Edit and inspect: click a block on the stage or in the outline to edit its text or variant and layout Gap, Columns, Padding, Surface, Justify or Align in the inspector; Move, Duplicate and Delete sit above the controls; Undo or Ctrl/Cmd Z restores the last change and Clear resets the page.",
     "- Device and preview: Desktop, Tablet and Mobile frames; Preview shows the page at the chosen device with the editor hidden; the Advanced bar holds zoom, Fit width, Grid lines, Clear and the block count.",
-    "- Export: Code opens the single HTML file with doctype, html carrying lang, dir, data-theme, data-brand, data-density and data-contrast when high contrast is asked, and a head linking the published stylesheet, custom stylesheet and script by absolute https URL (https://atlas-designs-iota.vercel.app/_core/atlas.css, /_custom/custom.css and /_core/atlas.js) so the file works online.",
+    "- Export: Code opens the single HTML file with doctype, html carrying lang, dir, data-theme, data-brand, data-density and data-contrast when high contrast is asked, and a head linking the published stylesheet, custom stylesheet and script by absolute https URL (https://atlas-designs-iota.vercel.app/_core/atlas.css, /_canvas/custom.css and /_core/atlas.js) so the file works online.",
     "- Validation: the status line checks every class against atlas.css and validates the generated HTML against the component contracts with _core/validate.mjs (which runs in the browser and Node); Copy markup copies it and Download canvas.html saves it.",
   ].join("\n");
 
@@ -1818,7 +1862,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
 
 
   // ---------------------------------------------------------------- assemble
-  const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _custom/brands.json. Edit those, not this file. -->`;
+  const GEN = `<!-- Generated by node _core/build.mjs from _core/primitives.json, _core/semantics.json, _core/atlas.data.js and _canvas/brands.json. Edit those, not this file. -->`;
   const tidy = (t) => t.replace(/\n{3,}/g, '\n\n').replace(/\s*$/, '\n');
   const out = {};
 
@@ -1877,7 +1921,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '  <meta name="viewport" content="width=device-width, initial-scale=1">',
       '  <title>Page title</title>',
       '  <link rel="stylesheet" href="_core/atlas.css">',
-      '  <link rel="stylesheet" href="_custom/custom.css">',
+      '  <link rel="stylesheet" href="_canvas/custom.css">',
       '  <script src="_core/atlas.js"></script>',
       '</head>',
       '<body>',
@@ -1891,12 +1935,12 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '</html>',
     ].join('\n');
     const rules = [
-      '1. Load the system, never restate it. Every page links the three assets in this order in <head>: `_core/atlas.css`, `_custom/custom.css`, then `_core/atlas.js` without defer. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
+      '1. Load the system, never restate it. Every page links the three assets in this order in <head>: `_core/atlas.css`, `_canvas/custom.css`, then `_core/atlas.js` without defer. Never copy, inline, minify or re-declare the stylesheet, and never define a --atlas-* variable yourself. A screen that carries its own :root block or its own component CSS is rejected even if it looks right.',
       '2. Atlas only: no Tailwind, Bootstrap, React, Material, or any other CSS framework or UI library. Do not load one from a CDN or use its classes. Atlas is the only styling layer.',
       '3. Only names in this file. Every atlas-* class, data-* attribute, attribute value and --atlas-* token you write must appear in this file. The Class index at the end lists every class that exists. Never invent a class or token name; if the thing you need has no entry, say so in one line and compose from the layout primitives. Names that do not exist include atlas-input, atlas-hero, atlas-section and atlas-page-head: the real ones are atlas-text-field, atlas-page-header and the layout primitives.',
       '4. Copy the canonical Atlas markup from this file exactly. Change text, values, ids and href only. Keep every wrapper, role, aria-* attribute and class. Drop a style that sizes a preview in an example; never add your own inline style.',
       '5. Variants are data-* attributes with the exact values listed. State is ARIA or native: aria-expanded, aria-current, aria-busy, aria-disabled, disabled. No other variant values.',
-      '6. Custom CSS goes in _custom/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
+      '6. Custom CSS goes in _canvas/custom.css only, uses semantic tokens only, never a hex value, never !important, and never restyles a component class.',
       '7. Every page: doctype, lang, one h1, header, main and footer landmarks, a skip link, headings in order with no level skipped, a label on every field, no control under 24px. In a dl, dt comes before dd.',
       '8. An empty list on a component means it has none of that thing, not that it was undocumented: no sizes, no states, no events.',
       '9. Motion is opt-in, never required: use only the motion utilities (atlas-animate-fade, atlas-animate-rise, atlas-animate-scale, atlas-animate-stagger, atlas-animate-enter, atlas-reveal, atlas-lift, atlas-press, atlas-vt, atlas-motion-scope) or a component\'s built-in transition; animate opacity, translate and scale only, with the motion duration and easing tokens; never add keyframes, raw ms values or cubic-bezier in custom CSS, and never hide content that a reveal would show.',
@@ -1906,7 +1950,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
     return [
       `${GEN}# Atlas Design ${version}: import pack`,
       '',
-      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components and ${c.foundation} foundations) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_custom/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
+      `One file to import into any design tool or AI model. It carries the rules, every semantic token with its value in each mode, and the markup of all ${c.total} specifications (${c.component} components and ${c.foundation} foundations) of Atlas Design ${version}. Paste it into Stitch, Claude, ChatGPT, Lovable, Cursor or a local model and ask for a screen: the result should be plain HTML using Atlas classes. The page needs \`_core/atlas.css\`, then \`_canvas/custom.css\`, and \`_core/atlas.js\` in the head without defer. The deeper reference, with every example, anatomy table, event and do and don't per component, is generated beside this file in \`_core/docs/\`.`,
       '',
       'The site publishes its machine-readable surface at the root: \`llms.txt\` (a short index of everything below), \`llms-full.txt\` (the documents in full), \`robots.txt\` (AI crawlers allowed, sitemap named) and \`sitemap.xml\` (every route).',
       '',

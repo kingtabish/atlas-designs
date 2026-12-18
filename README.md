@@ -39,7 +39,7 @@ node _core/smoke.mjs --browser chromium   # firefox, webkit
 node _core/smoke.mjs --widths
 node _core/a11y.mjs                       # axe-core across every route
 node _core/visual.mjs                     # compare key routes with visual-baselines/ (--update rewrites them)
-node _core/canvas-proof.mjs               # prompt composer, token sourcing, export validation; chromium, firefox and webkit
+node _core/canvas-proof.mjs               # prompt composer, Enter compose, prepared pages from _canvas, token sourcing, export validation; chromium, firefox and webkit
 node _core/headless-proof.mjs             # headless controllers: keyboard, ARIA, state, events; chromium, firefox and webkit
 ```
 
@@ -56,7 +56,7 @@ Atlas makes no network calls and ships no analytics by default. `Atlas.telemetry
 
 ## Canvas
 
-The Canvas (`#canvas`) is a prompt-first page builder. A deterministic offline composer parses a plain prompt into a layout intent (page kind, fields, stat count, spacing, density, theme, high contrast, alert tone) and builds the page only from Atlas components, primitives and tokens: no model and no network call. Every canvas chrome and stage value comes from Atlas tokens (space scale for spacing, semantic tokens for radius, elevation, motion and colour). The exported single HTML file links the published assets by absolute URL (`https://atlas-designs-iota.vercel.app/_core/atlas.css`, `_custom/custom.css`, `_core/atlas.js`) and is checked by `_core/validate.mjs` against the contracts; the validator runs in the browser as well as Node.
+The Canvas (`#canvas`) is a prompt-first page builder. A deterministic offline composer parses a plain prompt into a layout intent (page kind, fields, stat count, spacing, density, theme, high contrast, alert tone) and builds the page only from Atlas components, primitives and tokens: no model and no network call. Pressing Enter or Compose page updates the stage on the chosen device; on a narrow screen the prompt sheet closes so the result is visible. The prompt presets are also committed as real prepared HTML templates in `_canvas/` (`login.html`, `dashboard.html`, `contact.html`, `pricing.html`, `settings.html`, `landing.html`) with `_canvas/index.json` and `_canvas/README.md`; the Canvas lists them from the manifest, loads one onto the stage and can download it, and the build writes, checks and validates every `_canvas/*.html` against the contracts. `_canvas` is the renamed `_custom` folder and still holds `custom.css` and `brands.json`. Every canvas chrome and stage value comes from Atlas tokens (space scale for spacing, semantic tokens for radius, elevation, motion and colour). The exported single HTML file links the published assets by absolute URL (`https://atlas-designs-iota.vercel.app/_core/atlas.css`, `_canvas/custom.css`, `_core/atlas.js`) and is checked by `_core/validate.mjs` against the contracts; the validator runs in the browser as well as Node.
 
 ## CI
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Design</title>
 <meta name="description" content="Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.">
-<meta name="atlas-version" content="1.54.0">
+<meta name="atlas-version" content="1.55.0">
 <script type="application/ld+json" id="ds-ld-software">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
   "applicationSubCategory": "Design system",
   "operatingSystem": "Any modern web browser",
   "description": "Atlas Design is a general, industry-agnostic design system: one stylesheet, one script and one data file, with tokens, components and rules for pages that people and AI agents can read.",
-  "version": "1.54.0",
+  "version": "1.55.0",
   "url": "https://atlas-designs-iota.vercel.app/",
   "codeRepository": "https://github.com/kingtabish/atlas-designs",
   "license": "https://github.com/kingtabish/atlas-designs",
@@ -50,7 +50,7 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="_core/atlas.css">
-<link rel="stylesheet" href="_custom/custom.css">
+<link rel="stylesheet" href="_canvas/custom.css">
 <script src="_core/atlas.js"></script>
 <script src="_core/atlas.data.js"></script>
 <style>
@@ -359,6 +359,17 @@
   .ds-cv-prompt-chip { display: block; inline-size: 100%; box-sizing: border-box; min-block-size: var(--atlas-size-32); padding: var(--atlas-space-1) var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); text-align: start; cursor: pointer; transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
   .ds-cv-prompt-chip:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); color: var(--atlas-color-text-primary); }
   .ds-cv-prompt-chip:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
+  .ds-cv-prepared { display: grid; gap: var(--atlas-space-2); padding-block-end: var(--atlas-space-3); border-block-end: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); }
+  .ds-cv-prepared-title { margin: 0; font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); letter-spacing: var(--atlas-tracking-0-08); text-transform: uppercase; color: var(--atlas-color-text-tertiary); font-weight: 400; }
+  .ds-cv-prepared-list { display: grid; gap: var(--atlas-space-1); }
+  .ds-cv-prepared-item { display: flex; align-items: stretch; gap: var(--atlas-space-1); }
+  .ds-cv-prepared-open { flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--atlas-space-2); min-block-size: var(--atlas-size-32); padding: var(--atlas-space-1) var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-primary); font: inherit; font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); text-align: start; cursor: pointer; transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
+  .ds-cv-prepared-open:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); }
+  .ds-cv-prepared-open:focus-visible, .ds-cv-prepared-download:focus-visible { outline: var(--atlas-border-width-medium) solid var(--atlas-color-border-focus); outline-offset: calc(var(--atlas-border-width-thin) * -1); }
+  .ds-cv-prepared-file { margin-inline-start: auto; color: var(--atlas-color-text-tertiary); font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); white-space: nowrap; }
+  .ds-cv-prepared-download { flex: none; min-block-size: var(--atlas-size-32); padding: 0 var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-default); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface); color: var(--atlas-color-text-secondary); font: inherit; font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); cursor: pointer; transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
+  .ds-cv-prepared-download:hover { background: var(--atlas-color-bg-hover); border-color: var(--atlas-color-border-strong); color: var(--atlas-color-text-primary); }
+  .ds-cv-prepared-note { margin: 0; font-size: var(--atlas-font-size-10); line-height: var(--atlas-leading-14); color: var(--atlas-color-text-tertiary); }
   .ds-cv-intent { margin: 0; padding: var(--atlas-space-2); border: var(--atlas-border-width-thin) solid var(--atlas-color-border-subtle); border-radius: var(--atlas-radius-md); background: var(--atlas-color-bg-surface-sunken); color: var(--atlas-color-text-secondary); font-size: var(--atlas-font-size-12); line-height: var(--atlas-leading-18); }
   .ds-cv-intent[data-state="error"] { border-color: var(--atlas-color-status-danger-border); background: var(--atlas-color-status-danger-bg); color: var(--atlas-color-status-danger-text); }
   .ds-cv-seg-btn, .ds-cv-toggle, .ds-cv-zoom-btn, .ds-cv-zoom-label, .ds-cv-trow { transition: background-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), border-color var(--atlas-motion-duration-100) var(--atlas-easing-standard), color var(--atlas-motion-duration-100) var(--atlas-easing-standard); }
@@ -975,8 +986,8 @@
       <li class="ds-card ds-ov-step">
         <p class="atlas-type-overline atlas-color-tertiary">1</p>
         <h3 class="atlas-type-h6">Load the assets</h3>
-        <p class="atlas-type-body-sm atlas-color-secondary">Copy <code>_core</code> and <code>_custom</code>, then link the stylesheet, overrides and script in the head.</p>
-        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Link the assets"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_custom/custom.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre></div>
+        <p class="atlas-type-body-sm atlas-color-secondary">Copy <code>_core</code> and <code>_canvas</code>, then link the stylesheet, overrides and script in the head.</p>
+        <div class="ds-codeblock"><pre class="atlas-code" tabindex="0" role="region" aria-label="Link the assets"><code dir="ltr">${esc('<link rel="stylesheet" href="_core/atlas.css">\n<link rel="stylesheet" href="_canvas/custom.css">\n<script src="_core/atlas.js"><\/script>')}</code></pre></div>
       </li>
       <li class="ds-card ds-ov-step">
         <p class="atlas-type-overline atlas-color-tertiary">2</p>
@@ -1060,7 +1071,7 @@
   // the published Atlas assets and is checked by the contract validator.
   const CV_KEY = 'atlas-canvas';
   const CV_SITE = 'https://atlas-designs-iota.vercel.app';
-  const CV_ASSETS = { css: CV_SITE + '/_core/atlas.css', custom: CV_SITE + '/_custom/custom.css', js: CV_SITE + '/_core/atlas.js' };
+  const CV_ASSETS = { css: CV_SITE + '/_core/atlas.css', custom: CV_SITE + '/_canvas/custom.css', js: CV_SITE + '/_core/atlas.js' };
   const CV_GAPS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'];
   const CV_PADS = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12'];
   const CV_LAYOUT = {
@@ -1100,10 +1111,11 @@
   let cvPreviewOpen = false;
   let cvContractValidator = null;
   let cvContractState = 'pending';
+  let cvPrepared = [];
 
   function cvSpecByName(name) { return S.find((x) => x.name === name) || null; }
   function cvNewId() { CV.seq = (CV.seq || 0) + 1; return 'b' + CV.seq; }
-  function cvFresh() { CV = { device: 'desktop', grid: true, zoom: 'fit', seq: 0, prompt: '', theme: 'light', contrast: 'standard', density: 'comfortable', root: [], intent: '' }; cvSel = null; }
+  function cvFresh() { CV = { device: 'desktop', grid: true, zoom: 'fit', seq: 0, prompt: '', theme: 'light', contrast: 'standard', density: 'comfortable', root: [], intent: '', file: '' }; cvSel = null; }
   function cvValidBlock(b) {
     if (!b || typeof b !== 'object' || !b.id) return false;
     if (b.k === 'layout') return !!CV_LAYOUT[b.type] && Array.isArray(b.kids) && b.kids.every(cvValidBlock);
@@ -1118,7 +1130,7 @@
           device: CV_DEVICE[raw.device] ? raw.device : 'desktop', grid: raw.grid !== false, zoom, seq: Number(raw.seq) || 0,
           prompt: typeof raw.prompt === 'string' ? raw.prompt : '', theme: raw.theme === 'dark' ? 'dark' : 'light',
           contrast: raw.contrast === 'high' ? 'high' : 'standard', density: ['compact', 'comfortable', 'spacious'].includes(raw.density) ? raw.density : 'comfortable',
-          root: raw.root, intent: typeof raw.intent === 'string' ? raw.intent : '',
+          root: raw.root, intent: typeof raw.intent === 'string' ? raw.intent : '', file: typeof raw.file === 'string' ? raw.file : '',
         };
         let max = 0;
         const scan = (l) => l.forEach((b) => { const n = parseInt(String(b.id).replace(/^b/, ''), 10); if (n > max) max = n; if (b.kids) scan(b.kids); });
@@ -1454,6 +1466,13 @@
     out.push(cvLay('stack', kids, { 'data-gap': gap }));
     return { blocks: out, summary: 'Generic page · heading, text, actions' };
   }
+  function cvAfterCompose() {
+    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches && cvPanel !== 'none') {
+      cvSetPanel('none');
+      const st = document.getElementById('cv-stage');
+      if (st && st.scrollIntoView) st.scrollIntoView({ block: 'nearest' });
+    }
+  }
   function cvCompose(raw) {
     if (!CV) return;
     const text = String(raw == null ? '' : raw).trim();
@@ -1467,14 +1486,10 @@
     if (!res || !res.blocks.length) return;
     cvPushUndo();
     CV.root = res.blocks; CV.prompt = text; CV.intent = res.summary;
-    CV.theme = it.theme; CV.contrast = it.contrast; CV.density = it.density;
+    CV.theme = it.theme; CV.contrast = it.contrast; CV.density = it.density; CV.file = '';
     cvSel = null;
     cvRender();
-    if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches && cvPanel !== 'none') {
-      cvSetPanel('none');
-      const st = document.getElementById('cv-stage');
-      if (st && st.scrollIntoView) st.scrollIntoView({ block: 'nearest' });
-    }
+    cvAfterCompose();
   }
 
   // ---- zoom and stage rendering
@@ -1943,14 +1958,69 @@
       const back = document.getElementById('cv-preview-exit'); if (back) back.focus({ preventScroll: true });
     } else cvApplyZoom();
   }
-  function cvDownload() {
-    const page = cvFullPage();
+  function cvSaveFile(name, page) {
     const blob = new Blob([page], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'canvas.html';
+    a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function cvDownload() { cvSaveFile(CV && CV.file ? CV.file : 'canvas.html', cvFullPage()); }
+  // ---- prepared pages from _canvas: list from index.json, load onto the stage, download
+  function cvPreparedItem(id) { return cvPrepared.find((p) => p.id === id) || null; }
+  function cvRenderPrepared() {
+    const list = document.getElementById('cv-prepared-list'); if (!list) return;
+    if (!cvPrepared.length) { list.innerHTML = '<p class="ds-cv-prepared-note">Prepared pages load from _canvas over http; the prompt composer works offline.</p>'; return; }
+    list.innerHTML = cvPrepared.map((p) => `<div class="ds-cv-prepared-item"><button type="button" class="ds-cv-prepared-open" data-cv-prepared="${esc(p.id)}"><span>${esc(p.title)}</span><span class="ds-cv-prepared-file">_canvas/${esc(p.file)}</span></button><button type="button" class="ds-cv-prepared-download" data-cv-prepared-download="${esc(p.id)}" aria-label="Download ${esc(p.file)}">Download</button></div>`).join('');
+  }
+  async function cvLoadPrepared() {
+    cvPrepared = [];
+    const list = document.getElementById('cv-prepared-list');
+    if (list) list.innerHTML = '<p class="ds-cv-prepared-note">Loading prepared pages from _canvas…</p>';
+    try {
+      if (!/^https?:$/.test(location.protocol) || !window.fetch) throw new Error('offline');
+      const r = await fetch('_canvas/index.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const doc = await r.json();
+      const pages = Array.isArray(doc && doc.pages) ? doc.pages : [];
+      cvPrepared = pages.filter((p) => p && p.id && p.file && p.title && /^[A-Za-z0-9][A-Za-z0-9._-]*\.html$/.test(p.file)).map((p) => ({ id: String(p.id), file: String(p.file), title: String(p.title), prompt: String(p.prompt || ''), summary: String(p.summary || ''), theme: p.theme === 'dark' ? 'dark' : 'light', contrast: p.contrast === 'high' ? 'high' : 'standard', density: ['compact', 'comfortable', 'spacious'].includes(p.density) ? p.density : 'comfortable' }));
+    } catch (e) { cvPrepared = []; }
+    cvRenderPrepared();
+  }
+  async function cvOpenPrepared(id) {
+    const item = cvPreparedItem(id); if (!item || !CV) return;
+    try {
+      const r = await fetch('_canvas/' + item.file, { cache: 'no-store' });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const html = await r.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const blocks = cvParseHtml(doc.body ? doc.body.innerHTML : '');
+      if (!blocks.length) throw new Error('no blocks');
+      const root = doc.documentElement;
+      const rootAttr = (a) => (root && root.getAttribute ? root.getAttribute(a) : null);
+      cvPushUndo();
+      CV.root = blocks;
+      CV.prompt = item.prompt;
+      CV.intent = item.summary || ('Prepared page · ' + item.title);
+      CV.theme = rootAttr('data-theme') === 'dark' ? 'dark' : item.theme;
+      CV.contrast = rootAttr('data-contrast') === 'high' ? 'high' : item.contrast;
+      CV.density = ['compact', 'comfortable', 'spacious'].includes(rootAttr('data-density')) ? rootAttr('data-density') : item.density;
+      CV.file = item.file;
+      cvSel = null;
+      const ta = document.getElementById('cv-prompt'); if (ta) ta.value = CV.prompt;
+      cvRender();
+      cvAfterCompose();
+      stoast('Loaded ' + item.file + ' from _canvas');
+    } catch (e) { stoast('Could not load ' + item.file + ' from _canvas'); }
+  }
+  async function cvDownloadPrepared(id) {
+    const item = cvPreparedItem(id); if (!item) return;
+    try {
+      const r = await fetch('_canvas/' + item.file, { cache: 'no-store' });
+      if (!r.ok) throw new Error('http ' + r.status);
+      cvSaveFile(item.file, await r.text());
+    } catch (e) { stoast('Could not download ' + item.file); }
   }
   function cvToggleCode(open) {
     const panel = document.getElementById('cv-code-panel'), btn = document.getElementById('cv-code-btn');
@@ -1984,6 +2054,7 @@
     cvToggleCode(false);
     cvLoadClasses();
     cvLoadValidator();
+    cvLoadPrepared();
     cvRender();
     cvFitApp();
     requestAnimationFrame(cvFitApp);
@@ -2015,6 +2086,10 @@
     const sug = t.closest('[data-cv-suggest]');
     if (sug) { const ta = document.getElementById('cv-prompt'); if (ta) { ta.value = sug.getAttribute('data-cv-suggest'); ta.focus(); } cvCompose(sug.getAttribute('data-cv-suggest')); return; }
     if (t.closest('#cv-compose')) { const ta = document.getElementById('cv-prompt'); cvCompose(ta ? ta.value : ''); return; }
+    const prep = t.closest('[data-cv-prepared]');
+    if (prep) { cvOpenPrepared(prep.getAttribute('data-cv-prepared')); return; }
+    const prepDl = t.closest('[data-cv-prepared-download]');
+    if (prepDl) { cvDownloadPrepared(prepDl.getAttribute('data-cv-prepared-download')); return; }
     const row = t.closest('[data-cv-tree]');
     if (row) { cvSelect(row.getAttribute('data-cv-tree')); return; }
     const db = t.closest('[data-device-btn]');
@@ -2163,6 +2238,10 @@
             <button type="button" class="ds-cv-panel-close" data-cv-panel-close aria-label="Close prompt panel">&times;</button>
           </div>
           <div class="ds-cv-prompt-body">
+            <section class="ds-cv-prepared" id="cv-prepared" aria-labelledby="cv-prepared-title">
+              <h3 class="ds-cv-prepared-title" id="cv-prepared-title">Prepared pages</h3>
+              <div class="ds-cv-prepared-list" id="cv-prepared-list"><p class="ds-cv-prepared-note">Loading prepared pages from _canvas…</p></div>
+            </section>
             <label class="atlas-field__label" for="cv-prompt">Describe the page</label>
             <textarea class="atlas-textarea ds-cv-prompt-input" id="cv-prompt" rows="5" placeholder="Login page with email and password, dark, roomy" aria-describedby="cv-prompt-hint"></textarea>
             <div class="ds-cv-prompt-row">

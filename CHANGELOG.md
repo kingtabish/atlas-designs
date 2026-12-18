@@ -2,6 +2,10 @@
 
 Every release of Atlas Design, newest first. The build writes this file from `releases` in `_core/atlas.data.js`: add an entry there and run `node _core/build.mjs`.
 
+## 1.55.0 — 18 Dec 2026
+
+Atlas Design 1.55.0: Canvas prepared pages live in _canvas (renamed from _custom) and every page is validated by the build. The _custom folder is now _canvas across the site, build, kit, docs, links and brand helper; it still holds custom.css and brands.json and now carries the Canvas prepared pages. New _core/canvas-pages.mjs writes six committed prompt-preset HTML files (_canvas/login.html, dashboard.html, contact.html, pricing.html, settings.html, landing.html) from the same prompts as the Canvas suggestion chips, with _canvas/index.json (atlas.canvas.pages/1) and _canvas/README.md. The Canvas lists prepared pages from the manifest, loads one onto the stage on the chosen device with its theme, contrast and density, and downloads it; the prompt composer keeps producing new pages and exporting them with linked CSS and JS. The build writes and checks the committed pages and validates every _canvas/*.html against the component contracts, rejecting style blocks, inline styles, scaffolding classes or missing or out-of-order asset links. Canvas proof proves the prepared-pages list, loading and download from _canvas alongside the prompt composer checks in Chromium, Firefox and WebKit; visual baselines refreshed.
+
 ## 1.54.0 — 18 Dec 2026
 
 Atlas Design 1.54.0: headless accessible primitives with behaviour separated from styling. New Atlas.headless in _core/atlas.js (source _core/src/085g-headless.js): focusTrap (Tab and Shift+Tab wrap, Escape through onEscape, focus restore), dialog (role=dialog, aria-modal, trigger aria-expanded and aria-controls, focus trap, Escape, focus return), menu (roving tabindex, ArrowUp/Down, Home/End, typeahead, Enter/Space to pick, Escape and Tab close, disabled items skipped), tabs (role=tablist/tab/tabpanel, aria-selected, roving tabindex, ArrowLeft/Right with wrap, Home/End), listbox (aria-activedescendant, aria-selected, arrow keys, Home/End, typeahead, Enter/Space, multiple), combobox (filtering, aria-expanded and aria-activedescendant, arrow keys, Alt+ArrowDown, Enter select, Escape, click), toggle (role=switch/checkbox aria-checked or a native checkbox, click, Space/Enter), tooltip (role=tooltip, hidden toggling, aria-describedby while shown restored on hide, hover, focus, Escape). Every controller mounts as mount(el, options) -> { ...actions, state, destroy() }, is idempotent per element and kind, works on plain semantic HTML, emits atlas:* events, adds no class, no style and no motion logic, and is proven by _core/headless-proof.mjs in Chromium, Firefox and WebKit with reduced motion emulated. Hooked into the build checks, the docs (a Headless primitives section in components.md, llms.txt, llms-full.txt and the overview), the kit README, the root README and CI; 086-entry.js bumps to 1.54.0.
@@ -80,7 +84,7 @@ HTML element audit and CSS3 motion layer: the one missing element-component, out
 
 ## 1.36.0 — 17 Dec 2026
 
-Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _custom keys) are unchanged.
+Product name set to Atlas Design across the entire repository: all titles, docs, import pack, kit pages, canvas guide, comments, build and script messages, brand guide wording and spec prose now read Atlas Design. Historical release summaries and identifiers (repository name, live URL, file names, atlas- prefixes and class names, _canvas keys) are unchanged.
 
 ## 1.35.0 — 17 Dec 2026
 
@@ -104,7 +108,7 @@ Primitive token audit: all 193 primitive tokens reviewed one by one (153 pass, 2
 
 ## 1.30.1 — 16 Dec 2026
 
-The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _custom/brands.json.
+The Add a brand palette form now applies a saved palette on every page and every visit: the generated ramp CSS and the brand option are restored at start-up, the picker keeps the chosen palette after reload, and removing the active palette returns to default. New brand Mars and Jupiter: Mars is the primary palette (rust red) and Jupiter the secondary (gold), in _canvas/brands.json.
 
 ## 1.30.0 — 16 Dec 2026
 
@@ -120,7 +124,7 @@ Foundation tokens cleaned up: typography, density, border/focus, elevation, laye
 
 ## 1.27.0 — 16 Dec 2026
 
-The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _custom/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs.
+The Primitive colours page can now create a brand: a name, a primary colour and a secondary colour, both ramps generated on Brand's lightness ladder, stored as JSON in the browser, previewed live and removable, with the JSON to paste into _canvas/brands.json. Brand and Accent are labelled the primary and secondary palettes of the Conventional (default) brand, Jade and Gold of the Islamic brand (Brand 2). Every solar-system name is gone from the palette descriptions, the branding guide and the docs.
 
 ## 1.26.0 — 16 Dec 2026
 
@@ -140,7 +144,7 @@ The Spacing page and the token list read in numeric order: --atlas-space-0, --at
 
 ## 1.23.0 — 16 Dec 2026
 
-The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _custom/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component.
+The primitive palette lost two names and gained a way to add more. Earth and Neptune are gone: brand and accent now hold those ramps directly, so the alias layer had nothing to duplicate. Jade and Gold sit below them as Brand 2, the Islamic brand. node _core/brand.mjs add <name> --brand #rrggbb [--accent #rrggbb] builds both ramps on Brand's lightness ladder, writes the entry to _canvas/brands.json, runs the build and rolls back if a contrast pair fails; remove deletes an added brand; list shows what exists. Semantic tokens are untouched: they already read brand and accent, so a new brand inherits through every component.
 
 ## 1.22.0 — 16 Dec 2026
 
@@ -152,7 +156,7 @@ Five more templates, the first batch of the rest of the Phase 2.0.0 list, each w
 
 ## 1.20.0 — 16 Dec 2026
 
-The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current="step", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _custom folder.
+The second half of what a marketing site on Atlas needed: card gains a meta row, the explicit data-interactive state for a whole-surface target and the inverse emphasis variant; a new filter-pills single-select row with aria-pressed, counts in the label and a live-announcing enhancer; a new choice-card radio group with badges, titles and descriptions in English and Arabic; stepper gains the wizard variant with button steps, aria-current="step", aria-controls and hidden panels, documented as a stepper and never tabs; a new copy-value one-line monospace row built on copy-button; checkbox gains a description part for two-line consent statements; field adds the 0 / 2000 max-length counter example with the counter outside the label; and the build rejects a dd before its dt inside any example dl. 9 new contrast pairs. And the downloads: the pack downloads as atlas-design-<version>.md; the components-only download is retired along with components.md and the Figma cut; the kit zip is atlas-design-<version>.zip holding index.html and components.html (every component in running numbered order), the stylesheet, script, data and token JSON, with no markdown, no README and no _canvas folder.
 
 ## 1.19.0 — 16 Dec 2026
 

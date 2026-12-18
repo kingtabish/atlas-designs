@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Canvas proof (1.48.0, extended 1.54.0). Loads the prompt-first Canvas page (#canvas) in Chromium,
+ * Canvas proof (1.48.0, extended 1.54.0 and 1.55.0). Loads the prompt-first Canvas page (#canvas) in Chromium,
  * Firefox and WebKit, composes pages from prompts with the offline composer using both the Compose
  * button and the Enter key, checks the page renders on the chosen device frame and that the mobile
  * prompt sheet gets out of the stage's way, checks every value
@@ -44,7 +44,7 @@ const jsText = fs.readFileSync(path.join(root, '_core/atlas.js'), 'utf8');
 const atlasClasses = new Set([...cssText.matchAll(/\.(atlas-[\w-]+)/g)].map((m) => m[1]));
 for (const m of jsText.matchAll(/['"` .](atlas-[a-z][\w-]*)/g)) atlasClasses.add(m[1]);
 const spaceValues = new Set([...cssText.matchAll(/--atlas-space-([\w-]+):/g)].map((m) => m[1]));
-const LOCAL_ASSETS = ['https://atlas-designs-iota.vercel.app/_core/atlas.css', 'https://atlas-designs-iota.vercel.app/_custom/custom.css', 'https://atlas-designs-iota.vercel.app/_core/atlas.js'];
+const LOCAL_ASSETS = ['https://atlas-designs-iota.vercel.app/_core/atlas.css', 'https://atlas-designs-iota.vercel.app/_canvas/custom.css', 'https://atlas-designs-iota.vercel.app/_core/atlas.js'];
 
 // Static token audit of the canvas chrome CSS: no raw colour, spacing, radius, shadow, transition or animation literals.
 const styleBlock = (indexHtml.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1];
@@ -184,6 +184,36 @@ for (const engine of engines) {
   await page.click('#cv-clear');
   await sleep(100);
   check(!(await markup()).includes('atlas-card'), 'toolbar Clear did not empty the page', fails);
+
+  // 1c. Prepared pages from _canvas: listed from the manifest, loaded onto the stage, downloaded
+  await page.waitForSelector('#cv-prepared-list [data-cv-prepared]', { timeout: 10000 });
+  const prep = await page.evaluate(async () => {
+    const r = await fetch('_canvas/index.json', { cache: 'no-store' });
+    const doc = await r.json();
+    const items = [...document.querySelectorAll('#cv-prepared-list [data-cv-prepared]')].map((b) => b.getAttribute('data-cv-prepared'));
+    return { manifestOk: r.ok, listed: doc.pages.map((p) => p.id), items, files: doc.pages.map((p) => p.file), title: (document.getElementById('cv-prepared-title') || {}).textContent || '' };
+  });
+  check(prep.manifestOk && prep.listed.length >= 4 && prep.listed.every((id) => prep.items.includes(id)), `prepared pages are not listed from _canvas/index.json: ${JSON.stringify(prep)}`, fails);
+  check(['login', 'dashboard', 'contact', 'pricing'].every((id) => prep.items.includes(id)), `prepared page presets missing from the canvas list: ${JSON.stringify(prep.items)}`, fails);
+  await page.click('[data-cv-prepared="login"]');
+  await sleep(350);
+  const prepLoaded = await page.evaluate(() => ({
+    text: document.getElementById('cv-blocks').textContent,
+    blocks: document.querySelectorAll('#cv-blocks [data-cv-id]').length,
+    theme: document.getElementById('cv-blocks').getAttribute('data-theme'),
+    prompt: document.getElementById('cv-prompt').value,
+    intent: document.getElementById('cv-intent').textContent,
+    status: document.getElementById('cv-code-status').getAttribute('data-ok'),
+    validator: document.getElementById('cv-code-status').getAttribute('data-validator'),
+  }));
+  check(prepLoaded.blocks >= 6 && /Sign in/.test(prepLoaded.text) && prepLoaded.theme === 'dark', `prepared login page did not load onto the stage: ${JSON.stringify(prepLoaded)}`, fails);
+  check(/Login page/.test(prepLoaded.prompt) && /Login page/.test(prepLoaded.intent) && prepLoaded.status === 'true' && prepLoaded.validator === 'contracts', `prepared page did not set the prompt, intent or validated code: ${JSON.stringify(prepLoaded)}`, fails);
+  checkExport(await markup(), 'prepared-login');
+  const prepDisk = fs.readFileSync(path.join(root, '_canvas/login.html'), 'utf8');
+  const [prepDl] = await Promise.all([page.waitForEvent('download'), page.click('[data-cv-prepared-download="login"]')]);
+  check(prepDl.suggestedFilename() === 'login.html', `prepared download named ${prepDl.suggestedFilename()}`, fails);
+  const prepDlPath = await prepDl.path();
+  check(!!prepDlPath && fs.readFileSync(prepDlPath, 'utf8') === prepDisk, 'prepared download does not match _canvas/login.html', fails);
 
   // 2. Fit zoom at load, label matches, reset to 100%
   const fit0 = await page.evaluate(() => {
