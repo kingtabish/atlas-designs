@@ -1,0 +1,175 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "dialog",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-dialog",
+  "el": [
+   "dialog"
+  ],
+  "source": "_core/contracts/dialog.json"
+ },
+ "role": [
+  {
+   "source": "dialog",
+   "native": "accessibilityViewIsModal with accessibilityLabel"
+  }
+ ],
+ "aria": {
+  "aria-describedby": "accessibilityHint",
+  "aria-labelledby": "aria-labelledby"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[open]"
+  },
+  "modal": {
+   "selector": ":modal"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-dialog",
+   "required": true,
+   "el": [
+    "dialog"
+   ]
+  },
+  "header": {
+   "selector": ".atlas-dialog__header",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-dialog__title",
+   "required": true,
+   "el": [
+    "h2",
+    "h3"
+   ]
+  },
+  "close": {
+   "selector": ".atlas-dialog__close",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "body": {
+   "selector": ".atlas-dialog__body",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "footer": {
+   "selector": ".atlas-dialog__footer",
+   "required": false,
+   "el": [
+    "form",
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "dialog",
+  "name": {
+   "from": [
+    "aria-labelledby",
+    "aria-label"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Cycle inside dialog (page is inert)"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close; focus returns to opener"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.1.2",
+   "2.4.11",
+   "2.4.3",
+   "2.5.8",
+   "3.3.4",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "showModal() makes the rest of the page inert: that is the focus trap",
+   "Header and footer are outside the scrolling body so sticky parts never hide focus",
+   "Esc closes unless atlas:beforeclose is cancelled",
+   "Light dismiss is opt-in: closedby=\"any\" (not for dialogs holding entered data, 3.3.4)",
+   "Footer <form method=dialog> submits are routed through requestClose, so atlas:beforeclose can veto them"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-dialog-surface-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-dialog-surface-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-dialog-surface-elevation",
+   "semantic": "elevation.5",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-dialog-overlay-bg",
+   "semantic": "color.bg.scrim",
+   "token": "colorBgScrim"
+  },
+  {
+   "ref": "--atlas-component-dialog-body-padding",
+   "semantic": "density.space.4",
+   "token": {
+    "comfortable": "densitySpace4Comfortable",
+    "compact": "densitySpace4Compact",
+    "spacious": "densitySpace4Spacious"
+   }
+  }
+ ]
+}

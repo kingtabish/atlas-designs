@@ -1,0 +1,172 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "badge",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-badge",
+  "el": [
+   "span"
+  ],
+  "source": "_core/contracts/badge.json"
+ },
+ "role": [
+  {
+   "source": "Static text label",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-tone": [
+   "neutral",
+   "brand",
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ],
+  "data-variant": [
+   "subtle",
+   "solid",
+   "outline"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "neutral",
+    "brand",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "subtle",
+    "solid",
+    "outline"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "states": {
+  "solid": {
+   "selector": "[data-variant=solid]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-badge",
+   "required": true
+  },
+  "icon": {
+   "selector": ".atlas-badge__icon",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "Static text label",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not interactive, focus passes through. The text and any icon are read in place"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.3",
+   "1.4.11"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "Never colour alone: pair tone with an icon or explicit word",
+   "Tones use status.*.text on status.*.bg (tested pairs)",
+   "aria-label (counts) or visually hidden text",
+   "Exposed to machines: the status word as text, and data-tone for the meaning."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-badge-neutral-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-badge-neutral-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-badge-neutral-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-badge-info-bg",
+   "semantic": "color.status.info.bg",
+   "token": "colorStatusInfoBg"
+  },
+  {
+   "ref": "--atlas-component-badge-info-text",
+   "semantic": "color.status.info.text",
+   "token": "colorStatusInfoText"
+  },
+  {
+   "ref": "--atlas-component-badge-success-bg",
+   "semantic": "color.status.success.bg",
+   "token": "colorStatusSuccessBg"
+  },
+  {
+   "ref": "--atlas-component-badge-success-text",
+   "semantic": "color.status.success.text",
+   "token": "colorStatusSuccessText"
+  },
+  {
+   "ref": "--atlas-component-badge-warning-bg",
+   "semantic": "color.status.warning.bg",
+   "token": "colorStatusWarningBg"
+  },
+  {
+   "ref": "--atlas-component-badge-warning-text",
+   "semantic": "color.status.warning.text",
+   "token": "colorStatusWarningText"
+  },
+  {
+   "ref": "--atlas-component-badge-danger-bg",
+   "semantic": "color.status.danger.bg",
+   "token": "colorStatusDangerBg"
+  },
+  {
+   "ref": "--atlas-component-badge-danger-text",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
+  }
+ ]
+}

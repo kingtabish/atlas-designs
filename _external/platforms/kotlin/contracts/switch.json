@@ -1,0 +1,151 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "switch",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-switch",
+  "el": [
+   "label"
+  ],
+  "source": "_core/contracts/switch.json"
+ },
+ "role": [
+  {
+   "source": "switch",
+   "native": "Modifier.semantics { role = Role.Switch } plus native Switch"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ],
+  "data-label-position": [
+   "end",
+   "start"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-label-position": {
+   "attr": "data-label-position",
+   "type": "enum",
+   "values": [
+    "end",
+    "start"
+   ],
+   "default": "end"
+  }
+ },
+ "states": {
+  "checked": {
+   "selector": ":checked"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-switch",
+   "required": true,
+   "el": [
+    "label"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-switch__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-switch__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "state": {
+   "selector": ".atlas-switch__state",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "switch",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Space",
+    "action": "Toggle"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.3",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Label names the setting, not the state.",
+   "Optional .atlas-switch__state shows On/Off text."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-switch-control-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-switch-control-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-switch-control-checked-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-switch-control-checked-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-switch-control-thumb",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  }
+ ]
+}

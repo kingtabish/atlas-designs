@@ -1,0 +1,123 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "accordion",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-accordion",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/accordion.json"
+ },
+ "role": [
+  {
+   "source": "APG Accordion on native details",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {
+  "name": {
+   "attr": "name",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "details[open]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-accordion",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-accordion__item",
+   "required": true,
+   "el": [
+    "details"
+   ]
+  },
+  "summary": {
+   "selector": ".atlas-accordion__summary",
+   "required": true,
+   "el": [
+    "summary"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-accordion__title",
+   "required": false,
+   "el": [
+    "span",
+    "h3"
+   ]
+  },
+  "panel": {
+   "selector": ".atlas-accordion__panel",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "APG Accordion on native details",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle section"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous header"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last header"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "2.4.6",
+   "4.1.2"
+  ],
+  "minTarget": "summary height >= 44px at lg density",
+  "notes": [
+   "Native details/summary exposes expanded state: no ARIA needed",
+   "A heading element is allowed inside summary for document outline",
+   "Same name attribute on every details makes the group exclusive"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-accordion-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-accordion-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-accordion-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

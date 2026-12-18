@@ -1,0 +1,138 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "stat",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-stat",
+  "el": [
+   "dl"
+  ],
+  "source": "_core/contracts/stat.json"
+ },
+ "role": [
+  {
+   "source": "Description list KPI",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-variant": [
+   "plain"
+  ],
+  "data-trend": [
+   "up",
+   "down",
+   "flat"
+  ],
+  "data-tone": [
+   "success",
+   "danger",
+   "warning"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "plain"
+   ]
+  },
+  "data-trend": {
+   "attr": "data-trend",
+   "type": "enum",
+   "values": [
+    "up",
+    "down",
+    "flat"
+   ],
+   "default": "up"
+  },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "success",
+    "danger",
+    "warning"
+   ]
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: trend and tone are set by attributes, not by interaction"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-stat",
+   "required": true
+  },
+  "label": {
+   "selector": ".atlas-stat__label",
+   "required": true
+  },
+  "value": {
+   "selector": ".atlas-stat__value",
+   "required": true
+  },
+  "delta": {
+   "selector": ".atlas-stat__delta",
+   "required": false
+  },
+  "icon": {
+   "selector": ".atlas-stat__delta-icon",
+   "required": false
+  },
+  "unit": {
+   "selector": ".atlas-stat__unit",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "Description list KPI",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not interactive, focus passes through. The value and the delta are text"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.3",
+   "1.4.11"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "Delta text carries direction (\"Up 4%\"); icon tone is 3:1 tested",
+   "Tone expresses good/bad, trend expresses direction",
+   "Exposed to machines: data-value with data-currency or data-unit on the value; data-trend and data-tone on the delta."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-stat-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-stat-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-stat-label-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

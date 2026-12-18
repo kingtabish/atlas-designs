@@ -1,0 +1,117 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "utility-bar",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-utility-bar",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/utility-bar.json"
+ },
+ "role": [
+  {
+   "source": "none (plain container)",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {},
+ "states": {
+  "link hover": {
+   "selector": ".atlas-utility-bar__link:hover"
+  },
+  "focus": {
+   "selector": ".atlas-utility-bar :focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-utility-bar",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "inner": {
+   "selector": ".atlas-utility-bar__inner",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "note": {
+   "selector": ".atlas-utility-bar__note",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "links": {
+   "selector": ".atlas-utility-bar__links",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-utility-bar__link",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "none (plain container)",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves through the phone and email links in DOM order"
+   },
+   {
+    "keys": "Enter",
+    "action": "Follow the focused link"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "1.4.11",
+   "2.4.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px on links (44px on coarse pointers)",
+  "notes": [
+   "Use real tel: and mailto: values for the phone and email links",
+   "Text sits on an inverse surface; use the inverse button variants for actions inside it",
+   "Keep the note short: one line that adds context to the navigation"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-utility-bar-root-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-utility-bar-root-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-utility-bar-note-text",
+   "semantic": "color.text.inverse-secondary",
+   "token": "colorTextInverseSecondary"
+  }
+ ]
+}

@@ -1,0 +1,714 @@
+{
+ "$contract": "atlas.native-contract-index/1",
+ "platform": "swift",
+ "atlas": "1.53.0",
+ "count": 116,
+ "tokens": "_external/platforms/swift/AtlasTokens.swift",
+ "schema": "_external/platforms/swift/contracts/schema.json",
+ "primitives": [
+  "_external/platforms/swift/primitives/AtlasAlert.swift",
+  "_external/platforms/swift/primitives/AtlasBadge.swift",
+  "_external/platforms/swift/primitives/AtlasButton.swift",
+  "_external/platforms/swift/primitives/AtlasCard.swift",
+  "_external/platforms/swift/primitives/AtlasSwitch.swift",
+  "_external/platforms/swift/primitives/AtlasTextField.swift"
+ ],
+ "contracts": [
+  {
+   "name": "show-more",
+   "root": ".atlas-show-more",
+   "role": "none, native details",
+   "file": "_external/platforms/swift/contracts/show-more.json"
+  },
+  {
+   "name": "load-more",
+   "root": ".atlas-load-more",
+   "role": "status",
+   "file": "_external/platforms/swift/contracts/load-more.json"
+  },
+  {
+   "name": "datetime",
+   "root": ".atlas-datetime",
+   "role": "group",
+   "file": "_external/platforms/swift/contracts/datetime.json"
+  },
+  {
+   "name": "count",
+   "root": ".atlas-count",
+   "role": "none, static text",
+   "file": "_external/platforms/swift/contracts/count.json"
+  },
+  {
+   "name": "footer",
+   "root": ".atlas-footer",
+   "role": "contentinfo",
+   "file": "_external/platforms/swift/contracts/footer.json"
+  },
+  {
+   "name": "coachmark",
+   "root": ".atlas-coachmark",
+   "role": "dialog",
+   "file": "_external/platforms/swift/contracts/coachmark.json"
+  },
+  {
+   "name": "captcha",
+   "root": ".atlas-captcha",
+   "role": "group",
+   "file": "_external/platforms/swift/contracts/captcha.json"
+  },
+  {
+   "name": "affix",
+   "root": ".atlas-affix",
+   "role": "none, native input",
+   "file": "_external/platforms/swift/contracts/affix.json"
+  },
+  {
+   "name": "button",
+   "root": ".atlas-button",
+   "role": "button",
+   "file": "_external/platforms/swift/contracts/button.json"
+  },
+  {
+   "name": "button-group",
+   "root": ".atlas-button-group",
+   "role": "group",
+   "file": "_external/platforms/swift/contracts/button-group.json"
+  },
+  {
+   "name": "calendar",
+   "root": ".atlas-calendar",
+   "role": "group | grid | gridcell | status",
+   "file": "_external/platforms/swift/contracts/calendar.json"
+  },
+  {
+   "name": "checkbox",
+   "root": ".atlas-checkbox",
+   "role": "checkbox",
+   "file": "_external/platforms/swift/contracts/checkbox.json"
+  },
+  {
+   "name": "color-picker",
+   "root": ".atlas-color-picker",
+   "role": "slider | group | button",
+   "file": "_external/platforms/swift/contracts/color-picker.json"
+  },
+  {
+   "name": "combobox",
+   "root": "atlas-combobox",
+   "role": "combobox | listbox | option",
+   "file": "_external/platforms/swift/contracts/combobox.json"
+  },
+  {
+   "name": "copy-button",
+   "root": ".atlas-copy-button",
+   "role": "button",
+   "file": "_external/platforms/swift/contracts/copy-button.json"
+  },
+  {
+   "name": "date-picker",
+   "root": "atlas-date-picker",
+   "role": "dialog | grid | gridcell",
+   "file": "_external/platforms/swift/contracts/date-picker.json"
+  },
+  {
+   "name": "date-range",
+   "root": ".atlas-date-range",
+   "role": "group | grid | gridcell | status",
+   "file": "_external/platforms/swift/contracts/date-range.json"
+  },
+  {
+   "name": "error-summary",
+   "root": ".atlas-error-summary",
+   "role": "Error summary region",
+   "file": "_external/platforms/swift/contracts/error-summary.json"
+  },
+  {
+   "name": "fab",
+   "root": ".atlas-fab",
+   "role": "Native button",
+   "file": "_external/platforms/swift/contracts/fab.json"
+  },
+  {
+   "name": "field",
+   "root": ".atlas-field",
+   "role": "Form label and description",
+   "file": "_external/platforms/swift/contracts/field.json"
+  },
+  {
+   "name": "file-upload",
+   "root": ".atlas-file-upload",
+   "role": "Native file input",
+   "file": "_external/platforms/swift/contracts/file-upload.json"
+  },
+  {
+   "name": "filter-bar",
+   "root": ".atlas-filter-bar",
+   "role": "group | list | listitem | menu | menuitem",
+   "file": "_external/platforms/swift/contracts/filter-bar.json"
+  },
+  {
+   "name": "icon-button",
+   "root": ".atlas-icon-button",
+   "role": "button",
+   "file": "_external/platforms/swift/contracts/icon-button.json"
+  },
+  {
+   "name": "inline-edit",
+   "root": ".atlas-inline-edit",
+   "role": "button | textbox",
+   "file": "_external/platforms/swift/contracts/inline-edit.json"
+  },
+  {
+   "name": "listbox",
+   "root": ".atlas-listbox",
+   "role": "listbox | option",
+   "file": "_external/platforms/swift/contracts/listbox.json"
+  },
+  {
+   "name": "masked-input",
+   "root": ".atlas-masked-input",
+   "role": "textbox",
+   "file": "_external/platforms/swift/contracts/masked-input.json"
+  },
+  {
+   "name": "number-field",
+   "root": ".atlas-number-field",
+   "role": "spinbutton",
+   "file": "_external/platforms/swift/contracts/number-field.json"
+  },
+  {
+   "name": "password-field",
+   "root": ".atlas-password-field",
+   "role": "Native input with toggle button",
+   "file": "_external/platforms/swift/contracts/password-field.json"
+  },
+  {
+   "name": "pin-input",
+   "root": ".atlas-pin-input",
+   "role": "Native input(s)",
+   "file": "_external/platforms/swift/contracts/pin-input.json"
+  },
+  {
+   "name": "passkey-button",
+   "root": "atlas-passkey-button",
+   "role": "status",
+   "file": "_external/platforms/swift/contracts/passkey-button.json"
+  },
+  {
+   "name": "radio-group",
+   "root": ".atlas-radio-group",
+   "role": "radio | group",
+   "file": "_external/platforms/swift/contracts/radio-group.json"
+  },
+  {
+   "name": "range-slider",
+   "root": ".atlas-range-slider",
+   "role": "slider | group",
+   "file": "_external/platforms/swift/contracts/range-slider.json"
+  },
+  {
+   "name": "rating",
+   "root": ".atlas-rating",
+   "role": "radio | radiogroup | group | img",
+   "file": "_external/platforms/swift/contracts/rating.json"
+  },
+  {
+   "name": "search-field",
+   "root": ".atlas-search-field",
+   "role": "search | searchbox",
+   "file": "_external/platforms/swift/contracts/search-field.json"
+  },
+  {
+   "name": "segmented-control",
+   "root": ".atlas-segmented",
+   "role": "radio | group",
+   "file": "_external/platforms/swift/contracts/segmented-control.json"
+  },
+  {
+   "name": "select",
+   "root": ".atlas-select",
+   "role": "combobox | listbox",
+   "file": "_external/platforms/swift/contracts/select.json"
+  },
+  {
+   "name": "slider",
+   "root": ".atlas-slider",
+   "role": "slider",
+   "file": "_external/platforms/swift/contracts/slider.json"
+  },
+  {
+   "name": "split-button",
+   "root": ".atlas-split-button",
+   "role": "group | menu | menuitem",
+   "file": "_external/platforms/swift/contracts/split-button.json"
+  },
+  {
+   "name": "switch",
+   "root": ".atlas-switch",
+   "role": "switch",
+   "file": "_external/platforms/swift/contracts/switch.json"
+  },
+  {
+   "name": "tag-input",
+   "root": ".atlas-tag-input",
+   "role": "combobox | listbox | option | list | listitem",
+   "file": "_external/platforms/swift/contracts/tag-input.json"
+  },
+  {
+   "name": "text-field",
+   "root": ".atlas-text-field",
+   "role": "textbox",
+   "file": "_external/platforms/swift/contracts/text-field.json"
+  },
+  {
+   "name": "textarea",
+   "root": ".atlas-textarea",
+   "role": "textbox",
+   "file": "_external/platforms/swift/contracts/textarea.json"
+  },
+  {
+   "name": "time-picker",
+   "root": ".atlas-time-picker",
+   "role": "combobox | listbox | option",
+   "file": "_external/platforms/swift/contracts/time-picker.json"
+  },
+  {
+   "name": "toggle-button",
+   "root": ".atlas-toggle-button",
+   "role": "button",
+   "file": "_external/platforms/swift/contracts/toggle-button.json"
+  },
+  {
+   "name": "transfer-list",
+   "root": ".atlas-transfer-list",
+   "role": "group | listbox | option",
+   "file": "_external/platforms/swift/contracts/transfer-list.json"
+  },
+  {
+   "name": "accordion",
+   "root": ".atlas-accordion",
+   "role": "APG Accordion on native details",
+   "file": "_external/platforms/swift/contracts/accordion.json"
+  },
+  {
+   "name": "alert",
+   "root": ".atlas-alert",
+   "role": "status | alert",
+   "file": "_external/platforms/swift/contracts/alert.json"
+  },
+  {
+   "name": "alert-dialog",
+   "root": ".atlas-alert-dialog",
+   "role": "alertdialog",
+   "file": "_external/platforms/swift/contracts/alert-dialog.json"
+  },
+  {
+   "name": "banner",
+   "root": ".atlas-banner",
+   "role": "region",
+   "file": "_external/platforms/swift/contracts/banner.json"
+  },
+  {
+   "name": "bottom-navigation",
+   "root": ".atlas-bottom-nav",
+   "role": "Navigation landmark with links (not a tablist)",
+   "file": "_external/platforms/swift/contracts/bottom-navigation.json"
+  },
+  {
+   "name": "bottom-sheet",
+   "root": ".atlas-bottom-sheet",
+   "role": "dialog",
+   "file": "_external/platforms/swift/contracts/bottom-sheet.json"
+  },
+  {
+   "name": "breadcrumb",
+   "root": ".atlas-breadcrumb",
+   "role": "navigation",
+   "file": "_external/platforms/swift/contracts/breadcrumb.json"
+  },
+  {
+   "name": "command-palette",
+   "root": ".atlas-command-palette",
+   "role": "combobox | listbox | option | group | status",
+   "file": "_external/platforms/swift/contracts/command-palette.json"
+  },
+  {
+   "name": "context-menu",
+   "root": ".atlas-context-menu",
+   "role": "menu | menuitem | menuitemcheckbox | menuitemradio | separator | group",
+   "file": "_external/platforms/swift/contracts/context-menu.json"
+  },
+  {
+   "name": "dialog",
+   "root": ".atlas-dialog",
+   "role": "dialog",
+   "file": "_external/platforms/swift/contracts/dialog.json"
+  },
+  {
+   "name": "disclosure",
+   "root": ".atlas-disclosure",
+   "role": "APG Disclosure",
+   "file": "_external/platforms/swift/contracts/disclosure.json"
+  },
+  {
+   "name": "drawer",
+   "root": ".atlas-drawer",
+   "role": "dialog",
+   "file": "_external/platforms/swift/contracts/drawer.json"
+  },
+  {
+   "name": "hover-card",
+   "root": ".atlas-hover-card",
+   "role": "group",
+   "file": "_external/platforms/swift/contracts/hover-card.json"
+  },
+  {
+   "name": "lightbox",
+   "root": ".atlas-lightbox",
+   "role": "dialog | group | status | img",
+   "file": "_external/platforms/swift/contracts/lightbox.json"
+  },
+  {
+   "name": "link",
+   "root": ".atlas-link",
+   "role": "link",
+   "file": "_external/platforms/swift/contracts/link.json"
+  },
+  {
+   "name": "menu",
+   "root": ".atlas-menu",
+   "role": "menu | menuitem | menuitemcheckbox | menuitemradio | separator | group | none",
+   "file": "_external/platforms/swift/contracts/menu.json"
+  },
+  {
+   "name": "menubar",
+   "root": ".atlas-menubar",
+   "role": "menubar | menuitem | menu | none | separator",
+   "file": "_external/platforms/swift/contracts/menubar.json"
+  },
+  {
+   "name": "meter",
+   "root": ".atlas-meter",
+   "role": "meter",
+   "file": "_external/platforms/swift/contracts/meter.json"
+  },
+  {
+   "name": "navbar",
+   "root": ".atlas-navbar",
+   "role": "banner (header) | navigation",
+   "file": "_external/platforms/swift/contracts/navbar.json"
+  },
+  {
+   "name": "navigation-rail",
+   "root": ".atlas-nav-rail",
+   "role": "navigation | list | listitem",
+   "file": "_external/platforms/swift/contracts/navigation-rail.json"
+  },
+  {
+   "name": "pagination",
+   "root": ".atlas-pagination",
+   "role": "navigation",
+   "file": "_external/platforms/swift/contracts/pagination.json"
+  },
+  {
+   "name": "popover",
+   "root": ".atlas-popover",
+   "role": "Native popover (non-modal disclosure)",
+   "file": "_external/platforms/swift/contracts/popover.json"
+  },
+  {
+   "name": "progress",
+   "root": ".atlas-progress",
+   "role": "progressbar",
+   "file": "_external/platforms/swift/contracts/progress.json"
+  },
+  {
+   "name": "progress-circle",
+   "root": ".atlas-progress-circle",
+   "role": "progressbar",
+   "file": "_external/platforms/swift/contracts/progress-circle.json"
+  },
+  {
+   "name": "sidenav",
+   "root": ".atlas-sidenav",
+   "role": "navigation",
+   "file": "_external/platforms/swift/contracts/sidenav.json"
+  },
+  {
+   "name": "skeleton",
+   "root": ".atlas-skeleton",
+   "role": "Busy region",
+   "file": "_external/platforms/swift/contracts/skeleton.json"
+  },
+  {
+   "name": "skip-link",
+   "root": ".atlas-skip-link",
+   "role": "link",
+   "file": "_external/platforms/swift/contracts/skip-link.json"
+  },
+  {
+   "name": "spinner",
+   "root": ".atlas-spinner",
+   "role": "status",
+   "file": "_external/platforms/swift/contracts/spinner.json"
+  },
+  {
+   "name": "stepper",
+   "root": ".atlas-stepper",
+   "role": "region",
+   "file": "_external/platforms/swift/contracts/stepper.json"
+  },
+  {
+   "name": "tabs",
+   "root": ".atlas-tabs",
+   "role": "tablist | tab | tabpanel",
+   "file": "_external/platforms/swift/contracts/tabs.json"
+  },
+  {
+   "name": "toast",
+   "root": ".atlas-toast",
+   "role": "region (labelled)",
+   "file": "_external/platforms/swift/contracts/toast.json"
+  },
+  {
+   "name": "toc",
+   "root": ".atlas-toc",
+   "role": "navigation",
+   "file": "_external/platforms/swift/contracts/toc.json"
+  },
+  {
+   "name": "toggletip",
+   "root": ".atlas-toggletip",
+   "role": "status",
+   "file": "_external/platforms/swift/contracts/toggletip.json"
+  },
+  {
+   "name": "toolbar",
+   "root": ".atlas-toolbar",
+   "role": "toolbar | separator",
+   "file": "_external/platforms/swift/contracts/toolbar.json"
+  },
+  {
+   "name": "tooltip",
+   "root": ".atlas-tooltip",
+   "role": "tooltip",
+   "file": "_external/platforms/swift/contracts/tooltip.json"
+  },
+  {
+   "name": "tour",
+   "root": ".atlas-tour",
+   "role": "dialog | button | list",
+   "file": "_external/platforms/swift/contracts/tour.json"
+  },
+  {
+   "name": "tree-view",
+   "root": ".atlas-tree",
+   "role": "tree | treeitem | group",
+   "file": "_external/platforms/swift/contracts/tree-view.json"
+  },
+  {
+   "name": "avatar",
+   "root": ".atlas-avatar",
+   "role": "img | list",
+   "file": "_external/platforms/swift/contracts/avatar.json"
+  },
+  {
+   "name": "avatar-group",
+   "root": ".atlas-avatar-group",
+   "role": "list | listitem | img",
+   "file": "_external/platforms/swift/contracts/avatar-group.json"
+  },
+  {
+   "name": "badge",
+   "root": ".atlas-badge",
+   "role": "Static text label",
+   "file": "_external/platforms/swift/contracts/badge.json"
+  },
+  {
+   "name": "card",
+   "root": ".atlas-card",
+   "role": "article",
+   "file": "_external/platforms/swift/contracts/card.json"
+  },
+  {
+   "name": "carousel",
+   "root": ".atlas-carousel",
+   "role": "region | group",
+   "file": "_external/platforms/swift/contracts/carousel.json"
+  },
+  {
+   "name": "chart-frame",
+   "root": ".atlas-chart-frame",
+   "role": "img",
+   "file": "_external/platforms/swift/contracts/chart-frame.json"
+  },
+  {
+   "name": "code-block",
+   "root": ".atlas-code-block",
+   "role": "Pre with copy button",
+   "file": "_external/platforms/swift/contracts/code-block.json"
+  },
+  {
+   "name": "data-grid",
+   "root": ".atlas-data-grid__select-cell",
+   "role": "grid | gridcell | columnheader | rowheader",
+   "file": "_external/platforms/swift/contracts/data-grid.json"
+  },
+  {
+   "name": "description-list",
+   "root": ".atlas-description-list",
+   "role": "Description list",
+   "file": "_external/platforms/swift/contracts/description-list.json"
+  },
+  {
+   "name": "divider",
+   "root": ".atlas-divider",
+   "role": "separator",
+   "file": "_external/platforms/swift/contracts/divider.json"
+  },
+  {
+   "name": "empty-state",
+   "root": ".atlas-empty-state",
+   "role": "Labelled section",
+   "file": "_external/platforms/swift/contracts/empty-state.json"
+  },
+  {
+   "name": "figure",
+   "root": ".atlas-figure",
+   "role": "figure",
+   "file": "_external/platforms/swift/contracts/figure.json"
+  },
+  {
+   "name": "kbd",
+   "root": ".atlas-kbd",
+   "role": "Native <kbd> text",
+   "file": "_external/platforms/swift/contracts/kbd.json"
+  },
+  {
+   "name": "list",
+   "root": ".atlas-list",
+   "role": "list",
+   "file": "_external/platforms/swift/contracts/list.json"
+  },
+  {
+   "name": "media",
+   "root": ".atlas-media",
+   "role": "figure | group",
+   "file": "_external/platforms/swift/contracts/media.json"
+  },
+  {
+   "name": "page-header",
+   "root": ".atlas-page-header",
+   "role": "Header inside main",
+   "file": "_external/platforms/swift/contracts/page-header.json"
+  },
+  {
+   "name": "prose",
+   "root": ".atlas-prose",
+   "role": "article | region | complementary | contentinfo",
+   "file": "_external/platforms/swift/contracts/prose.json"
+  },
+  {
+   "name": "quote",
+   "root": ".atlas-quote",
+   "role": "figure",
+   "file": "_external/platforms/swift/contracts/quote.json"
+  },
+  {
+   "name": "sparkline",
+   "root": ".atlas-sparkline",
+   "role": "img | table",
+   "file": "_external/platforms/swift/contracts/sparkline.json"
+  },
+  {
+   "name": "split-pane",
+   "root": ".atlas-split-pane",
+   "role": "separator",
+   "file": "_external/platforms/swift/contracts/split-pane.json"
+  },
+  {
+   "name": "stat",
+   "root": ".atlas-stat",
+   "role": "Description list KPI",
+   "file": "_external/platforms/swift/contracts/stat.json"
+  },
+  {
+   "name": "table",
+   "root": ".atlas-table",
+   "role": "region",
+   "file": "_external/platforms/swift/contracts/table.json"
+  },
+  {
+   "name": "tag",
+   "root": ".atlas-tag",
+   "role": "list",
+   "file": "_external/platforms/swift/contracts/tag.json"
+  },
+  {
+   "name": "timeline",
+   "root": ".atlas-timeline",
+   "role": "list",
+   "file": "_external/platforms/swift/contracts/timeline.json"
+  },
+  {
+   "name": "notification-row",
+   "root": ".atlas-notification-row",
+   "role": "list | listitem | status",
+   "file": "_external/platforms/swift/contracts/notification-row.json"
+  },
+  {
+   "name": "export-menu",
+   "root": ".atlas-export-menu",
+   "role": "menu | menuitem",
+   "file": "_external/platforms/swift/contracts/export-menu.json"
+  },
+  {
+   "name": "row-actions",
+   "root": ".atlas-row-actions",
+   "role": "menu | menuitem",
+   "file": "_external/platforms/swift/contracts/row-actions.json"
+  },
+  {
+   "name": "utility-bar",
+   "root": ".atlas-utility-bar",
+   "role": "none (plain container)",
+   "file": "_external/platforms/swift/contracts/utility-bar.json"
+  },
+  {
+   "name": "cta-band",
+   "root": ".atlas-cta-band",
+   "role": "region (section with aria-labelledby)",
+   "file": "_external/platforms/swift/contracts/cta-band.json"
+  },
+  {
+   "name": "hero",
+   "root": ".atlas-hero",
+   "role": "region (section with aria-labelledby)",
+   "file": "_external/platforms/swift/contracts/hero.json"
+  },
+  {
+   "name": "filter-pills",
+   "root": ".atlas-filter-pills",
+   "role": "group | button",
+   "file": "_external/platforms/swift/contracts/filter-pills.json"
+  },
+  {
+   "name": "choice-card",
+   "root": ".atlas-choice-group",
+   "role": "radio | group",
+   "file": "_external/platforms/swift/contracts/choice-card.json"
+  },
+  {
+   "name": "output",
+   "root": ".atlas-output",
+   "role": "status",
+   "file": "_external/platforms/swift/contracts/output.json"
+  },
+  {
+   "name": "copy-value",
+   "root": ".atlas-copy-value",
+   "role": "button",
+   "file": "_external/platforms/swift/contracts/copy-value.json"
+  }
+ ]
+}

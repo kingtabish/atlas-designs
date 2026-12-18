@@ -1,0 +1,217 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "progress-circle",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-progress-circle",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/progress-circle.json"
+ },
+ "role": [
+  {
+   "source": "progressbar",
+   "native": "Modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo(...) }"
+  }
+ ],
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }",
+  "aria-valuemax": "aria attribute aria-valuemax mapped to the platform accessibility state",
+  "aria-valuemin": "aria attribute aria-valuemin mapped to the platform accessibility state",
+  "aria-valuenow": "aria attribute aria-valuenow mapped to the platform accessibility state"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ],
+  "data-tone": [
+   "success",
+   "warning",
+   "danger",
+   "info"
+  ],
+  "data-series": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "success",
+    "warning",
+    "danger",
+    "info"
+   ]
+  },
+  "data-series": {
+   "attr": "data-series",
+   "type": "enum",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-valuemax": {
+   "attr": "aria-valuemax",
+   "type": "enum",
+   "values": [
+    "100"
+   ]
+  },
+  "aria-valuemin": {
+   "attr": "aria-valuemin",
+   "type": "enum",
+   "values": [
+    "0"
+   ]
+  },
+  "aria-valuenow": {
+   "attr": "aria-valuenow",
+   "type": "enum",
+   "values": [
+    "100",
+    "65"
+   ]
+  },
+  "data-atlas-announce": {
+   "attr": "data-atlas-announce",
+   "type": "boolean"
+  },
+  "data-atlas-progress-circle": {
+   "attr": "data-atlas-progress-circle",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "determinate": {
+   "selector": "aria-valuenow and --atlas-progress-value"
+  },
+  "indeterminate": {
+   "selector": "no aria-valuenow"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-progress-circle",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "svg": {
+   "selector": ".atlas-progress-circle__svg",
+   "required": true,
+   "el": [
+    "svg"
+   ]
+  },
+  "track": {
+   "selector": ".atlas-progress-circle__track",
+   "required": true,
+   "el": [
+    "circle"
+   ]
+  },
+  "fill": {
+   "selector": ".atlas-progress-circle__fill",
+   "required": true,
+   "el": [
+    "circle"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-progress-circle__label",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "progressbar",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Passes over the ring: it is not interactive"
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.4.11",
+   "2.2.2",
+   "2.3.3",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "The element has a name (aria-label) and aria-valuenow; the centre label repeats the value as text.",
+   "Indeterminate omits aria-valuenow; the label says Loading.",
+   "The reduced-motion setting of the operating system stops the spin: a static quarter arc remains and the arc length change is instant.",
+   "With data-atlas-announce the enhancer announces every 25% and completion politely.",
+   "Exposed to machines: aria-label and aria-valuenow on the role=progressbar element."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-progress-circle-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-progress-circle-root-fill",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-progress-circle-root-track",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

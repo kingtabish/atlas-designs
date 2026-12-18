@@ -1,0 +1,286 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "navbar",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-navbar",
+  "el": [
+   "header"
+  ],
+  "source": "_core/contracts/navbar.json"
+ },
+ "role": [
+  {
+   "source": "banner (header)",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "navigation",
+   "native": "Semantics(container: true, label: ...)"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {
+  "data-sticky": {
+   "attr": "data-sticky",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "current": {
+   "selector": "[aria-current=page]"
+  },
+  "expanded": {
+   "selector": "[aria-expanded=true]"
+  },
+  "megamenu open": {
+   "selector": ".atlas-navbar__megamenu:not([hidden])"
+  },
+  "drawer open": {
+   "selector": "[aria-expanded=true] shows .atlas-navbar__drawer:not([hidden])"
+  },
+  "drawer group open": {
+   "selector": ".atlas-navbar__drawer-trigger[aria-expanded=true] shows .atlas-navbar__drawer-sub:not([hidden])"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-navbar",
+   "required": true,
+   "el": [
+    "header"
+   ]
+  },
+  "inner": {
+   "selector": ".atlas-navbar__inner",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "brand": {
+   "selector": ".atlas-navbar__brand",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-navbar__toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "nav": {
+   "selector": ".atlas-navbar__nav",
+   "required": true,
+   "el": [
+    "nav"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-navbar__link",
+   "required": true,
+   "el": [
+    "a",
+    "button"
+   ]
+  },
+  "submenu": {
+   "selector": ".atlas-navbar__submenu",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "actions": {
+   "selector": ".atlas-navbar__actions",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "megamenu": {
+   "selector": ".atlas-navbar__megamenu",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "megamenu-grid": {
+   "selector": ".atlas-navbar__megamenu-grid",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "megamenu-heading": {
+   "selector": ".atlas-navbar__megamenu-heading",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "megamenu-list": {
+   "selector": ".atlas-navbar__megamenu-list",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "megamenu-item": {
+   "selector": ".atlas-navbar__megamenu-item",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  },
+  "megamenu-title": {
+   "selector": ".atlas-navbar__megamenu-title",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  },
+  "megamenu-desc": {
+   "selector": ".atlas-navbar__megamenu-desc",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "megamenu-footer": {
+   "selector": ".atlas-navbar__megamenu-footer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "megamenu-all": {
+   "selector": ".atlas-navbar__megamenu-all",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  },
+  "drawer": {
+   "selector": ".atlas-navbar__drawer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "drawer-list": {
+   "selector": ".atlas-navbar__drawer-list",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "drawer-link": {
+   "selector": ".atlas-navbar__drawer-link",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  },
+  "drawer-trigger": {
+   "selector": ".atlas-navbar__drawer-trigger",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "drawer-sub": {
+   "selector": ".atlas-navbar__drawer-sub",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "drawer-sublabel": {
+   "selector": ".atlas-navbar__drawer-sublabel",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  },
+  "drawer-sublink": {
+   "selector": ".atlas-navbar__drawer-sublink",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "banner (header)",
+   "navigation"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle submenu, megamenu or drawer group"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close open submenu, megamenu or mobile menu; focus returns to its button"
+   },
+   {
+    "keys": "Tab",
+    "action": "Natural order; closes a panel when focus leaves it"
+   },
+   {
+    "keys": "None",
+    "action": "Hover-intent never takes over keyboard focus; the same panels open by click, Enter or Space"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.4.1",
+   "2.4.11",
+   "2.4.3",
+   "2.5.8",
+   "3.2.3",
+   "3.2.6"
+  ],
+  "minTarget": "24px (44px on coarse pointers below 48rem)",
+  "notes": [
+   "No role=menu: site navigation is a list of links with disclosure buttons",
+   "Megamenu and drawer groups are disclosure buttons with aria-expanded and aria-controls; their panels carry hidden when closed",
+   "Hover-intent opens the megamenu on fine pointers only; keyboard and touch use click, Enter or Space",
+   "Escape closes an open megamenu or drawer group and returns focus to its trigger; clicking outside closes it",
+   "Sticky variant publishes --atlas-layout-sticky-offset on <html> for scroll-padding (2.4.11)",
+   "Help link slot: data-slot=\"help\" in the actions area keeps the same relative order across pages (3.2.6)",
+   "Below 48rem the nav collapses only when JS is ready; a drawer panel takes over when the toggle points at it"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-navbar-root-bg",
+   "semantic": "color.bg.nav",
+   "token": "colorBgNav"
+  },
+  {
+   "ref": "--atlas-component-navbar-root-text",
+   "semantic": "color.text.on-nav",
+   "token": "colorTextOnNav"
+  },
+  {
+   "ref": "--atlas-component-navbar-submenu-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  }
+ ]
+}

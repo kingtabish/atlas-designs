@@ -1,0 +1,182 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "field",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-field",
+  "el": [
+   "div",
+   "fieldset"
+  ],
+  "source": "_core/contracts/field.json"
+ },
+ "role": [
+  {
+   "source": "Form label and description",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-label-position": [
+   "top",
+   "start",
+   "floating"
+  ]
+ },
+ "props": {
+  "data-label-position": {
+   "attr": "data-label-position",
+   "type": "enum",
+   "values": [
+    "top",
+    "start",
+    "floating"
+   ],
+   "default": "top"
+  },
+  "data-atlas-scope": {
+   "attr": "data-atlas-scope",
+   "type": "boolean"
+  },
+  "data-atlas-validate": {
+   "attr": "data-atlas-validate",
+   "type": "boolean"
+  },
+  "data-disabled": {
+   "attr": "data-disabled",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "aria-invalid=\"true\" on the control, error visible"
+  },
+  "loading": {
+   "selector": ".atlas-field__control[aria-busy=\"true\"]"
+  },
+  "disabled": {
+   "selector": "[data-disabled]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-field",
+   "required": true,
+   "el": [
+    "div",
+    "fieldset"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-field__label",
+   "required": false,
+   "el": [
+    "label",
+    "legend",
+    "span"
+   ]
+  },
+  "hint": {
+   "selector": ".atlas-field__hint",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "control": {
+   "selector": ".atlas-field__control",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "error": {
+   "selector": ".atlas-field__error",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "counter": {
+   "selector": ".atlas-field__counter",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "required": {
+   "selector": ".atlas-field__required",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "Form label and description",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move into and out of the control inside; the wrapper itself takes no focus"
+   },
+   {
+    "keys": "Enter",
+    "action": "Submit the form from a single-line control inside (native)"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.3.5",
+   "3.3.1",
+   "3.3.2",
+   "3.3.3",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px coarse pointer) on the control inside; the wrapper adds none",
+  "notes": [
+   "Error shows icon plus text on status-danger-bg, never colour alone.",
+   "Use fieldset and legend for groups."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-field-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-field-hint-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-field-required-text",
+   "semantic": "color.text.required",
+   "token": "colorTextRequired"
+  },
+  {
+   "ref": "--atlas-component-field-error-text",
+   "semantic": "color.status.danger.text",
+   "token": "colorStatusDangerText"
+  },
+  {
+   "ref": "--atlas-component-field-error-bg",
+   "semantic": "color.status.danger.solid-bg",
+   "token": "colorStatusDangerSolidBg"
+  },
+  {
+   "ref": "--atlas-component-field-error-on",
+   "semantic": "color.status.danger.solid-text",
+   "token": "colorStatusDangerSolidText"
+  }
+ ]
+}

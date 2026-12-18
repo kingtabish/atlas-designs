@@ -1,0 +1,145 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "search-field",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-search-field",
+  "el": [
+   "form"
+  ],
+  "source": "_core/contracts/search-field.json"
+ },
+ "role": [
+  {
+   "source": "search",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "searchbox",
+   "native": ".isSearchField"
+  }
+ ],
+ "aria": {
+  "aria-busy": ".accessibilityValue(\"Loading\")",
+  "aria-label": ".accessibilityLabel"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "empty": {
+   "selector": "clear button hidden"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-search-field",
+   "required": true,
+   "el": [
+    "form"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-search-field__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-search-field__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "clear": {
+   "selector": ".atlas-search-field__clear",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "search",
+   "searchbox"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Submit"
+   },
+   {
+    "keys": "Escape",
+    "action": "Clear the text"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "2.1.1",
+   "2.5.8",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px clear button (44px on coarse pointers)",
+  "notes": [
+   "The input still needs an accessible name (label or aria-label)."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-search-field-input-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-search-field-input-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-search-field-clear-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  }
+ ]
+}

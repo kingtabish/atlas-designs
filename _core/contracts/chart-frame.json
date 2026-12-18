@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "chart-frame",
   "version": "1.0.0",
-  "atlas": "1.52.0",
+  "atlas": "1.53.0",
   "status": "stable",
   "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine.",
   "root": {

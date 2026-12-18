@@ -1,0 +1,151 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "segmented-control",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-segmented",
+  "el": [
+   "fieldset"
+  ],
+  "source": "_core/contracts/segmented-control.json"
+ },
+ "role": [
+  {
+   "source": "radio",
+   "native": ".isSelected plus native Picker"
+  },
+  {
+   "source": "group",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-describedby": ".accessibilityHint"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-block": {
+   "attr": "data-block",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "checked": {
+   "selector": ":checked"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-segmented",
+   "required": true,
+   "el": [
+    "fieldset"
+   ]
+  },
+  "legend": {
+   "selector": ".atlas-segmented__legend",
+   "required": false,
+   "el": [
+    "legend"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-segmented__item",
+   "required": true,
+   "el": [
+    "label"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-segmented__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-segmented__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "radio",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Move and select"
+   },
+   {
+    "keys": "Tab",
+    "action": "Enter, leave group"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Inputs stay focusable (opacity 0, not display none)."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-segmented-control-segmented-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-segmented-control-segmented-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-segmented-control-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

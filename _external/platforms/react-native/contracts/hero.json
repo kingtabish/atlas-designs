@@ -1,0 +1,176 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "hero",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-hero",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/hero.json"
+ },
+ "role": [
+  {
+   "source": "region (section with aria-labelledby)",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "aria-labelledby"
+ },
+ "variants": {
+  "data-surface": [
+   "inverse"
+  ]
+ },
+ "props": {
+  "data-surface": {
+   "attr": "data-surface",
+   "type": "enum",
+   "values": [
+    "inverse"
+   ]
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the hero never changes; the actions inside keep their own states"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-hero",
+   "required": true,
+   "el": [
+    "section"
+   ]
+  },
+  "inner": {
+   "selector": ".atlas-hero__inner",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "content": {
+   "selector": ".atlas-hero__content",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "overline": {
+   "selector": ".atlas-hero__overline",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-hero__title",
+   "required": true,
+   "el": [
+    "h1"
+   ]
+  },
+  "lead": {
+   "selector": ".atlas-hero__lead",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "actions": {
+   "selector": ".atlas-hero__actions",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "metrics": {
+   "selector": ".atlas-hero__metrics",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "metric": {
+   "selector": ".atlas-hero__metric",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "metric-value": {
+   "selector": ".atlas-hero__metric-value",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "metric-label": {
+   "selector": ".atlas-hero__metric-label",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "region (section with aria-labelledby)",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves through the actions in DOM order"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Activate the focused button"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "1.4.10",
+   "1.4.11",
+   "2.4.6",
+   "2.5.8"
+  ],
+  "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+  "notes": [
+   "One h1 per page: the hero title is the page heading",
+   "The overline is supporting text above the title, not a heading",
+   "Metrics are text labels and values, not images",
+   "The inverse surface uses inverse and ghost-inverse button variants"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-hero-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-hero-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-hero-overline-text",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
+  }
+ ]
+}

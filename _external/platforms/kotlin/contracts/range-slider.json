@@ -1,0 +1,245 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "range-slider",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-range-slider",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/range-slider.json"
+ },
+ "role": [
+  {
+   "source": "slider",
+   "native": "native Slider with semantics value"
+  },
+  {
+   "source": "group",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "contentDescription from the label node"
+ },
+ "variants": {
+  "data-orientation": [
+   "vertical"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "vertical"
+   ]
+  },
+  "data-readonly": {
+   "attr": "data-readonly",
+   "type": "boolean"
+  },
+  "data-disabled": {
+   "attr": "data-disabled",
+   "type": "boolean"
+  },
+  "data-invalid": {
+   "attr": "data-invalid",
+   "type": "boolean"
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "data-atlas-min-gap": {
+   "attr": "data-atlas-min-gap",
+   "type": "string"
+  },
+  "data-atlas-prefix": {
+   "attr": "data-atlas-prefix",
+   "type": "string"
+  },
+  "data-atlas-range-slider": {
+   "attr": "data-atlas-range-slider",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "focus": {
+   "selector": ".atlas-range-slider__thumb:focus-visible"
+  },
+  "dragging": {
+   "selector": "[data-dragging]"
+  },
+  "disabled": {
+   "selector": "[data-disabled]"
+  },
+  "read only": {
+   "selector": "[data-readonly]"
+  },
+  "invalid": {
+   "selector": "[data-invalid]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-range-slider",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "header": {
+   "selector": ".atlas-range-slider__header",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-range-slider__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "output": {
+   "selector": ".atlas-range-slider__output",
+   "required": false,
+   "el": [
+    "output"
+   ]
+  },
+  "control": {
+   "selector": ".atlas-range-slider__control",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-range-slider__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "track": {
+   "selector": ".atlas-range-slider__track",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "fill": {
+   "selector": ".atlas-range-slider__fill",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "thumb": {
+   "selector": ".atlas-range-slider__thumb",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "ticks": {
+   "selector": ".atlas-range-slider__ticks",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "tick": {
+   "selector": ".atlas-range-slider__tick",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "slider",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowRight, ArrowUp",
+    "action": "Increase by one step"
+   },
+   {
+    "keys": "ArrowLeft, ArrowDown",
+    "action": "Decrease by one step"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Increase or decrease by the large step (default a tenth of the range)"
+   },
+   {
+    "keys": "Home, End",
+    "action": "Minimum and maximum (for a thumb, its own limit)"
+   },
+   {
+    "keys": "Tab",
+    "action": "Each thumb is one tab stop"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (thumb 24, 28 or 32px; 44px hit area on coarse pointers)",
+  "notes": [
+   "Dual thumbs never cross: the lower thumb's aria-valuemax is the upper value minus the gap, and the reverse for the upper thumb.",
+   "Arrow Left and Right follow the reading direction on a horizontal slider; Up always increases.",
+   "Without JavaScript the native range inputs stay visible and submit."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-range-slider-root-fill",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-range-slider-root-rail",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-range-slider-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

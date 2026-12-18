@@ -1,0 +1,102 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "disclosure",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-disclosure",
+  "el": [
+   "details",
+   "div"
+  ],
+  "source": "_core/contracts/disclosure.json"
+ },
+ "role": [
+  {
+   "source": "APG Disclosure",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {},
+ "states": {
+  "open": {
+   "selector": "details[open] | [aria-expanded=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-disclosure",
+   "required": true,
+   "el": [
+    "details",
+    "div"
+   ]
+  },
+  "summary": {
+   "selector": ".atlas-disclosure__summary",
+   "required": false,
+   "el": [
+    "summary"
+   ]
+  },
+  "trigger": {
+   "selector": ".atlas-disclosure__trigger",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "content": {
+   "selector": ".atlas-disclosure__content",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "APG Disclosure",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Button form: JS toggles hidden on the controlled region",
+   "Label does not change with state"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-disclosure-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-disclosure-summary-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-disclosure-content-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

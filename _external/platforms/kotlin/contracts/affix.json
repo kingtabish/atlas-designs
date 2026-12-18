@@ -1,0 +1,98 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "affix",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-affix",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/affix.json"
+ },
+ "role": [
+  {
+   "source": "none, native input",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {
+  "data-disabled": {
+   "attr": "data-disabled",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "focus": {
+   "selector": ":focus-within on .atlas-affix"
+  },
+  "disabled": {
+   "selector": "data-disabled"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-affix",
+   "required": true
+  },
+  "item": {
+   "selector": ".atlas-affix__item",
+   "required": true
+  },
+  "control": {
+   "selector": ".atlas-affix__control",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "none, native input",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves into the input"
+   },
+   {
+    "keys": "Typing",
+    "action": "Native editing; the affixes are not focus stops"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "2.5.8",
+   "3.3.2"
+  ],
+  "minTarget": "24px from the control height (44px on coarse pointers)",
+  "notes": [
+   "The affix is text, not a value: it never becomes part of the submitted value",
+   "Label the input; put the unit in the label when it changes the meaning",
+   "The focus ring sits on the group, so the field reads as one control"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-affix-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-affix-root-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-affix-item-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  }
+ ]
+}

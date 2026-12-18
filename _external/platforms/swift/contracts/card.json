@@ -1,0 +1,190 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "card",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-card",
+  "el": [
+   "article",
+   "div",
+   "section"
+  ],
+  "source": "_core/contracts/card.json"
+ },
+ "role": [
+  {
+   "source": "article",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-variant": [
+   "outlined",
+   "raised",
+   "filled",
+   "inverse"
+  ],
+  "data-orientation": [
+   "vertical",
+   "horizontal"
+  ],
+  "data-pad": [
+   "0",
+   "6"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "outlined",
+    "raised",
+    "filled",
+    "inverse"
+   ]
+  },
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "vertical",
+    "horizontal"
+   ]
+  },
+  "data-pad": {
+   "attr": "data-pad",
+   "type": "enum",
+   "values": [
+    "0",
+    "6"
+   ]
+  },
+  "data-interactive": {
+   "attr": "data-interactive",
+   "type": "boolean"
+  },
+  "data-span": {
+   "attr": "data-span",
+   "type": "string"
+  }
+ },
+ "states": {
+  "hover": {
+   "selector": ".atlas-card[data-interactive]:hover fills the card with bg-hover (bg-inverse-subtle on the inverse variant)"
+  },
+  "focus-visible": {
+   "selector": ".atlas-card[data-interactive]:has(... :focus-visible): the ring is drawn on the card, the control keeps a transparent outline"
+  },
+  "interactive": {
+   "selector": ".atlas-card[data-interactive] stretches the one target over the whole surface"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-card",
+   "required": true
+  },
+  "media": {
+   "selector": ".atlas-card__media",
+   "required": false
+  },
+  "header": {
+   "selector": ".atlas-card__header",
+   "required": false
+  },
+  "title": {
+   "selector": ".atlas-card__title",
+   "required": false
+  },
+  "body": {
+   "selector": ".atlas-card__body",
+   "required": false
+  },
+  "footer": {
+   "selector": ".atlas-card__footer",
+   "required": false
+  },
+  "actions": {
+   "selector": ".atlas-card__actions",
+   "required": false
+  },
+  "subtitle": {
+   "selector": ".atlas-card__subtitle",
+   "required": false
+  },
+  "meta": {
+   "selector": ".atlas-card__meta",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "article",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "The title link (one stop; its hit area is the whole card), then any control in __actions"
+   },
+   {
+    "keys": "Enter",
+    "action": "Follow the title link"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.4.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px: the title link's hit area is the whole card; controls in __actions keep their own",
+  "notes": [
+   "Only the title link stretches (single tab stop)",
+   "Other controls go in __actions (positioned above the link)",
+   "Link focus ring is drawn on the card",
+   "Exposed to machines: <time datetime> in the meta row, and the title heading names the card."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-card-surface-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-card-surface-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-card-surface-elevation",
+   "semantic": "elevation.2",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  },
+  {
+   "ref": "--atlas-component-card-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-card-inverse-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-card-inverse-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  }
+ ]
+}

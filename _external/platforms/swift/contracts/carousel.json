@@ -1,0 +1,156 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "carousel",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-carousel",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/carousel.json"
+ },
+ "role": [
+  {
+   "source": "region",
+   "native": ".accessibilityLabel on the labelled group"
+  },
+  {
+   "source": "group",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-label": ".accessibilityLabel",
+  "aria-roledescription": "aria attribute aria-roledescription mapped to the platform accessibility state"
+ },
+ "variants": {
+  "data-per-view": [
+   "2",
+   "3"
+  ]
+ },
+ "props": {
+  "data-per-view": {
+   "attr": "data-per-view",
+   "type": "enum",
+   "values": [
+    "2",
+    "3"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-roledescription": {
+   "attr": "aria-roledescription",
+   "type": "enum",
+   "values": [
+    "carousel"
+   ]
+  }
+ },
+ "states": {
+  "ready": {
+   "selector": "[data-atlas-ready] set by JS; before that the buttons are hidden"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true] on Prev at the first slide and on Next at the last"
+  },
+  "off-screen": {
+   "selector": "[inert] on every slide less than 60% visible"
+  },
+  "focus": {
+   "selector": ":focus-visible on the viewport, which scrolls with the arrow keys"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-carousel",
+   "required": true
+  },
+  "viewport": {
+   "selector": ".atlas-carousel__viewport",
+   "required": true
+  },
+  "slide": {
+   "selector": ".atlas-carousel__slide",
+   "required": true
+  },
+  "controls": {
+   "selector": ".atlas-carousel__controls",
+   "required": false
+  },
+  "button": {
+   "selector": ".atlas-carousel__button",
+   "required": true
+  },
+  "status": {
+   "selector": ".atlas-carousel__status",
+   "required": false
+  },
+  "buttons": {
+   "selector": ".atlas-carousel__buttons",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": [
+   "region",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Viewport, then Prev/Next"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Activate button"
+   },
+   {
+    "keys": "Arrow keys",
+    "action": "Scroll the focused viewport"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.2.2",
+   "2.5.1",
+   "2.5.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Off-screen slides are inert",
+   "Viewport is focusable so keyboard users can scroll without JS",
+   "aria-roledescription=carousel|slide",
+   "aria-label \"n of m\""
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-carousel-button-bg",
+   "semantic": "color.action.secondary.bg",
+   "token": "colorActionSecondaryBg"
+  },
+  {
+   "ref": "--atlas-component-carousel-button-text",
+   "semantic": "color.action.secondary.text",
+   "token": "colorActionSecondaryText"
+  },
+  {
+   "ref": "--atlas-component-carousel-status-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

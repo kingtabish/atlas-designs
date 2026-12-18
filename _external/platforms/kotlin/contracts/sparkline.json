@@ -1,0 +1,238 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "sparkline",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-sparkline",
+  "el": [
+   "figure"
+  ],
+  "source": "_core/contracts/sparkline.json"
+ },
+ "role": [
+  {
+   "source": "img",
+   "native": "Modifier.semantics { role = Role.Image }"
+  },
+  {
+   "source": "table",
+   "native": "LazyColumn with row semantics"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-variant": [
+   "line",
+   "bar",
+   "area"
+  ],
+  "data-series": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "data-table": [
+   "visible"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "line",
+    "bar",
+    "area"
+   ]
+  },
+  "data-series": {
+   "attr": "data-series",
+   "type": "enum",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ]
+  },
+  "data-table": {
+   "attr": "data-table",
+   "type": "enum",
+   "values": [
+    "visible"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-label": {
+   "attr": "data-atlas-label",
+   "type": "string"
+  },
+  "data-atlas-labels": {
+   "attr": "data-atlas-labels",
+   "type": "string"
+  },
+  "data-atlas-sparkline": {
+   "attr": "data-atlas-sparkline",
+   "type": "boolean"
+  },
+  "data-atlas-values": {
+   "attr": "data-atlas-values",
+   "type": "string"
+  }
+ },
+ "states": {
+  "table visible": {
+   "selector": "[data-table=\"visible\"]"
+  },
+  "no data": {
+   "selector": "data-atlas-values is empty"
+  },
+  "enhanced": {
+   "selector": "[data-atlas-ready]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-sparkline",
+   "required": true,
+   "el": [
+    "figure"
+   ]
+  },
+  "svg": {
+   "selector": ".atlas-sparkline__svg",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "line": {
+   "selector": ".atlas-sparkline__line",
+   "required": false,
+   "el": [
+    "path"
+   ]
+  },
+  "area": {
+   "selector": ".atlas-sparkline__area",
+   "required": false,
+   "el": [
+    "path"
+   ]
+  },
+  "bar": {
+   "selector": ".atlas-sparkline__bar",
+   "required": false,
+   "el": [
+    "rect"
+   ]
+  },
+  "baseline": {
+   "selector": ".atlas-sparkline__baseline",
+   "required": false,
+   "el": [
+    "path"
+   ]
+  },
+  "end": {
+   "selector": ".atlas-sparkline__end",
+   "required": false,
+   "el": [
+    "path"
+   ]
+  },
+  "caption": {
+   "selector": ".atlas-sparkline__caption",
+   "required": false,
+   "el": [
+    "figcaption"
+   ]
+  },
+  "table": {
+   "selector": ".atlas-sparkline__table",
+   "required": false,
+   "el": [
+    "table"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "img",
+   "table"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not focusable. The summary is read as an image; a data table, when present, is read with table navigation keys."
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.3.1",
+   "1.4.1",
+   "1.4.11",
+   "1.4.10"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "The svg has role=img and an aria-label summary: name, trend (up, down, flat), first and last value, count, highest and lowest. Override with data-atlas-summary.",
+   "No colour-only meaning: the latest value has a round marker, bars sit on a baseline so negatives fall below it, and the trend is written in the summary. Put the number and a written change beside the chart.",
+   "The data table is the equivalent for anyone who wants the values; it is hidden visually (not from assistive technology) once enhanced, and shows with data-table=\"visible\".",
+   "Not focusable and no hover tooltip: do not rely on pointer only detail."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-sparkline-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-sparkline-root-color",
+   "semantic": "color.dataviz.1",
+   "token": "colorDataviz1"
+  },
+  {
+   "ref": "--atlas-component-sparkline-caption-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

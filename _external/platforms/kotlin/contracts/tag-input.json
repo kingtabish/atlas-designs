@@ -1,0 +1,231 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "tag-input",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-tag-input",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/tag-input.json"
+ },
+ "role": [
+  {
+   "source": "combobox",
+   "native": "Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "listbox",
+   "native": "LazyColumn with Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "option",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "list",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "listitem",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-allow-custom": {
+   "attr": "data-atlas-allow-custom",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
+   "type": "string"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-atlas-suggestions": {
+   "attr": "data-atlas-suggestions",
+   "type": "string"
+  },
+  "data-atlas-tag-input": {
+   "attr": "data-atlas-tag-input",
+   "type": "boolean"
+  },
+  "data-atlas-type": {
+   "attr": "data-atlas-type",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "input[aria-invalid=\"true\"]"
+  },
+  "disabled": {
+   "selector": "input:disabled"
+  },
+  "read only": {
+   "selector": "input[readonly]"
+  },
+  "empty": {
+   "selector": "[data-empty]"
+  },
+  "highlighted suggestion": {
+   "selector": "[aria-selected=\"true\"]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-tag-input",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "chips": {
+   "selector": ".atlas-tag-input__chips",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "chip": {
+   "selector": ".atlas-tag-input__chip",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  },
+  "remove": {
+   "selector": ".atlas-tag-input__remove",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-tag-input__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "suggestions": {
+   "selector": ".atlas-tag-input__suggestions",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "option": {
+   "selector": ".atlas-tag-input__option",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "combobox",
+   "listbox",
+   "option",
+   "list",
+   "listitem"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, comma",
+    "action": "Add the typed value as a chip"
+   },
+   {
+    "keys": "Backspace (empty input)",
+    "action": "Remove the last chip"
+   },
+   {
+    "keys": "ArrowLeft at caret start",
+    "action": "Move focus to the last chip"
+   },
+   {
+    "keys": "ArrowLeft, ArrowRight on a chip",
+    "action": "Move between chips; past the last returns to the input"
+   },
+   {
+    "keys": "Delete, Backspace on a chip",
+    "action": "Remove it and focus the next chip or the input"
+   },
+   {
+    "keys": "ArrowDown, ArrowUp",
+    "action": "Open suggestions, move the highlight"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close suggestions"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "3.3.1",
+   "3.3.3",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "24px remove button (44px coarse pointer)",
+  "notes": [
+   "Every add, remove and rejection is announced through the polite live region; errors also appear as text beside the control.",
+   "Remove buttons are named per chip (Remove ana@example.com) and reachable with ArrowLeft from the input; they are not tab stops.",
+   "Values are submitted as one hidden field per chip under data-atlas-name.",
+   "Without JavaScript the input holds a comma separated list."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-tag-input-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-tag-input-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-tag-input-root-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
   "$contract": "atlas.component/1",
   "name": "tabs",
   "version": "1.0.0",
-  "atlas": "1.52.0",
+  "atlas": "1.53.0",
   "status": "stable",
   "description": "Tabs (APG): roving focus, automatic or manual activation, -aware arrows, vertical orientation, one panel at a time.",
   "root": {

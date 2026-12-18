@@ -1,0 +1,131 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "number-field",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-number-field",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/number-field.json"
+ },
+ "role": [
+  {
+   "source": "spinbutton",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-steppers": {
+   "attr": "data-atlas-steppers",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"], :user-invalid"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "at-limit": {
+   "selector": "stepper :disabled"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-number-field",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-number-field__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "step": {
+   "selector": ".atlas-number-field__step",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "unit": {
+   "selector": ".atlas-number-field__unit",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "spinbutton",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowUp, ArrowDown",
+    "action": "Step"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Big step (data-atlas-big-step, default 10x)"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "2.1.1",
+   "2.5.8",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px (the step buttons are never below min-target and the control keeps its height; 44px on coarse pointers)",
+  "notes": [
+   "Steppers have tabindex=-1 and aria-hidden; keyboard users use Arrow and Page keys on the input."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-number-field-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-number-field-root-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-number-field-input-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

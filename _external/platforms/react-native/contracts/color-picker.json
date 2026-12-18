@@ -1,0 +1,251 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "color-picker",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-color-picker",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/color-picker.json"
+ },
+ "role": [
+  {
+   "source": "slider",
+   "native": "accessibilityRole=\"adjustable\" plus accessibilityValue"
+  },
+  {
+   "source": "group",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  },
+  {
+   "source": "button",
+   "native": "accessibilityRole=\"button\""
+  }
+ ],
+ "aria": {
+  "aria-label": "accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "flat"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "flat"
+   ]
+  },
+  "data-atlas-alpha": {
+   "attr": "data-atlas-alpha",
+   "type": "boolean"
+  },
+  "data-readonly": {
+   "attr": "data-readonly",
+   "type": "boolean"
+  },
+  "data-disabled": {
+   "attr": "data-disabled",
+   "type": "boolean"
+  },
+  "data-invalid": {
+   "attr": "data-invalid",
+   "type": "boolean"
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-color-picker": {
+   "attr": "data-atlas-color-picker",
+   "type": "boolean"
+  },
+  "data-atlas-swatches": {
+   "attr": "data-atlas-swatches",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  }
+ },
+ "states": {
+  "focus": {
+   "selector": ".atlas-color-picker__thumb:focus-visible"
+  },
+  "dragging": {
+   "selector": "[data-dragging]"
+  },
+  "disabled": {
+   "selector": "[data-disabled]"
+  },
+  "read only": {
+   "selector": "[data-readonly]"
+  },
+  "invalid": {
+   "selector": "[data-invalid]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-color-picker",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-color-picker__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "area": {
+   "selector": ".atlas-color-picker__area",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "thumb": {
+   "selector": ".atlas-color-picker__thumb",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "hue": {
+   "selector": ".atlas-color-picker__hue",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "alpha": {
+   "selector": ".atlas-color-picker__alpha",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "preview": {
+   "selector": ".atlas-color-picker__preview",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "hex": {
+   "selector": ".atlas-color-picker__hex",
+   "required": false,
+   "el": [
+    "input"
+   ]
+  },
+  "swatch": {
+   "selector": ".atlas-color-picker__swatch",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "slider",
+   "group",
+   "button"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowLeft, ArrowRight (area)",
+    "action": "Saturation -1 or +1 (Shift: 10)"
+   },
+   {
+    "keys": "ArrowUp, ArrowDown (area)",
+    "action": "Brightness +1 or -1 (Shift: 10)"
+   },
+   {
+    "keys": "PageUp, PageDown (area)",
+    "action": "Brightness +10 or -10"
+   },
+   {
+    "keys": "Home, End (area)",
+    "action": "Saturation 0 or 100"
+   },
+   {
+    "keys": "Arrow keys (hue, opacity)",
+    "action": "Value -1 or +1 (Shift: 10)"
+   },
+   {
+    "keys": "PageUp, PageDown, Home, End (hue, opacity)",
+    "action": "Value +10, -10, minimum, maximum"
+   },
+   {
+    "keys": "Enter, Escape (hex)",
+    "action": "Apply the typed value, or revert it"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.7",
+   "2.5.8",
+   "3.3.1",
+   "4.1.2"
+  ],
+  "minTarget": "24px (thumbs 24 or 28px, swatches 28px; 44px on coarse pointers)",
+  "notes": [
+   "A colour is never conveyed by the spectrum alone: the hex field and each slider's valuetext give it as text.",
+   "Swatches carry text names (name and hex) and aria-pressed for the selected one.",
+   "Arrows follow the reading direction on the area and the sliders; the hex field stays left to right.",
+   "Without JavaScript the native colour input is shown."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-color-picker-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-color-picker-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-color-picker-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

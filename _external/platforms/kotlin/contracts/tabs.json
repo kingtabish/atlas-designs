@@ -1,0 +1,173 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "tabs",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-tabs",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/tabs.json"
+ },
+ "role": [
+  {
+   "source": "tablist",
+   "native": "Modifier.selectableGroup()"
+  },
+  {
+   "source": "tab",
+   "native": "Modifier.semantics { role = Role.Tab; selected = ... }"
+  },
+  {
+   "source": "tabpanel",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {
+  "aria-orientation": "aria attribute aria-orientation mapped to the platform accessibility state"
+ },
+ "variants": {
+  "data-atlas-activation": [
+   "auto",
+   "manual"
+  ]
+ },
+ "props": {
+  "data-atlas-activation": {
+   "attr": "data-atlas-activation",
+   "type": "enum",
+   "values": [
+    "auto",
+    "manual"
+   ]
+  },
+  "aria-orientation": {
+   "attr": "aria-orientation",
+   "type": "enum",
+   "values": [
+    "horizontal",
+    "vertical"
+   ]
+  }
+ },
+ "states": {
+  "selected": {
+   "selector": "[aria-selected=true]"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-tabs",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-tabs__list",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "tab": {
+   "selector": ".atlas-tabs__tab",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "panel": {
+   "selector": ".atlas-tabs__panel",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "tablist",
+   "tab",
+   "tabpanel"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow toward inline-end / inline-start",
+    "action": "Next / previous tab"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous when vertical"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last tab"
+   },
+   {
+    "keys": "Enter / Space",
+    "action": "Activate (manual mode)"
+   },
+   {
+    "keys": "Delete",
+    "action": "Emit atlas:dismiss on a [data-atlas-closable] tab"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "2.4.3",
+   "2.4.7",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Panels without focusable content get tabindex=0",
+   "Disabled tabs stay focusable (aria-disabled) but cannot be activated",
+   "JS wires missing ids and aria-controls from document order"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-tabs-list-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-hover-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-text-strong",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-text-disabled",
+   "semantic": "color.text.disabled",
+   "token": "colorTextDisabled"
+  },
+  {
+   "ref": "--atlas-component-tabs-tab-indicator",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  }
+ ]
+}

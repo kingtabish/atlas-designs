@@ -1,0 +1,165 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "toast",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-toast",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/toast.json"
+ },
+ "role": [
+  {
+   "source": "region (labelled)",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-tone": [
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ],
+  "data-position": [
+   "end",
+   "start",
+   "center",
+   "block-start"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "data-position": {
+   "attr": "data-position",
+   "type": "enum",
+   "values": [
+    "end",
+    "start",
+    "center",
+    "block-start"
+   ]
+  }
+ },
+ "states": {
+  "closing": {
+   "selector": "[data-state=closing]"
+  }
+ },
+ "slots": {
+  "region": {
+   "selector": ".atlas-toast-region",
+   "required": true,
+   "el": [
+    "section"
+   ]
+  },
+  "toast": {
+   "selector": ".atlas-toast",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-toast__icon",
+   "required": true,
+   "el": [
+    "svg"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-toast__title",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "message": {
+   "selector": ".atlas-toast__message",
+   "required": true,
+   "el": [
+    "p"
+   ]
+  },
+  "action": {
+   "selector": ".atlas-toast__action",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "dismiss": {
+   "selector": ".atlas-toast__dismiss",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "region (labelled)",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Escape (focus inside toast)",
+    "action": "Dismiss, focus returns"
+   },
+   {
+    "keys": "Tab",
+    "action": "Reach action and dismiss buttons"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "2.1.1",
+   "2.2.1",
+   "2.4.11",
+   "2.5.8",
+   "4.1.3"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Announced with core announce(): polite, assertive for danger",
+   "Timeout >= 6000 ms, pauses on hover, focus and hidden tab; errors and toasts with an action persist",
+   "Region sets --atlas-toast-block-size on <html>; CSS turns it into scroll-padding-block-end so focused elements are not hidden",
+   "An action in a toast must also exist elsewhere in the UI",
+   "While a modal dialog is open the toast region is mounted inside it (the modal inerts the rest of the page), so Dismiss and actions stay reachable; remaining toasts move back to the page region when the dialog closes"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-toast-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-toast-root-text",
+   "semantic": "color.status.info.text",
+   "token": "colorStatusInfoText"
+  },
+  {
+   "ref": "--atlas-component-toast-root-text-primary",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

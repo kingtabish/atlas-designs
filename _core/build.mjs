@@ -34,6 +34,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateHtml } from './validate.mjs';
 import { buildPlatforms } from './platforms.mjs';
+import { buildNativePlatforms } from './platforms-native.mjs';
 import { governanceDoc, rfcTemplate, governanceRoot, platformsDoc, platformsRoot } from './docs-content.mjs';
 
 const CORE = path.dirname(fileURLToPath(import.meta.url));
@@ -978,6 +979,25 @@ const contractExampleDocs = [];
   }
 }
 
+// ------------------------------------------- 6c. native platform contracts and starter primitives
+const NATIVE = buildNativePlatforms({
+  version,
+  contracts,
+  componentTokens: COMP,
+  manifest: PLAT.manifest,
+  tokenFiles: {
+    swift: PLAT.files['_external/platforms/swift/AtlasTokens.swift'],
+    kotlin: PLAT.files['_external/platforms/kotlin/AtlasTokens.kt'],
+    flutter: PLAT.files['_external/platforms/flutter/atlas_tokens.dart'],
+    'react-native': PLAT.files['_external/platforms/react-native/atlas-tokens.ts'],
+  },
+});
+for (const e of NATIVE.errors) fail(e);
+for (const w of NATIVE.warnings) warnings.push(w);
+for (const [p, t] of Object.entries(NATIVE.files)) PLAT.files[p] = t;
+PLAT.files['_external/platforms/MANIFEST.json'] = JSON.stringify(NATIVE.manifest, null, 1) + '\n';
+PLAT.manifest = NATIVE.manifest;
+
 // ---------------------------------------------------------------- 7. stylesheet checks
 {
   const important = (cssNoComments.match(/!important/g) || []).length;
@@ -1682,7 +1702,7 @@ ${rows}`;
 | \`_core/contrast-high.json\` | High-contrast semantic overrides in light and dark. |
 | \`_core/agent-interaction.json\` | The agent interaction pattern set (\`atlas.agent/1\`). |
 | \`_core/validate.mjs\` | Zero-dependency validator: \`node _core/validate.mjs [--contracts _core/contracts] [--css _core/atlas.css] [--json] <files...>\`; exits 1 on errors. |
-| \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart, React Native, email static CSS and tables, embedded palette, voice prompt tokens and the resolved JSON; \`MANIFEST.json\` lists each. |
+| \`_external/platforms/\` | Generated platform exports: Swift, Kotlin, Dart and React Native tokens, plus a compact native contract for every component, index, schema and six starter primitives per native platform (\`{swift,kotlin,flutter,react-native}/contracts/\` and \`primitives/\`, with a README each); email static CSS and tables, embedded palette and notes, voice prompt tokens and patterns, desktop guidance and the resolved JSON; \`MANIFEST.json\` lists each. |
 
 The build regenerates the contracts from \`_core/atlas.data.js\`, runs the drift check (contract fields must match their specs), validates every spec example against the contracts, and proves the validator with a positive fixture (passes) and a negative fixture (fails with structured \`code\`, \`component\`, \`part\`, \`expected\` and \`got\` fields). The JSON output of \`--json\` is a stable consumer shape: \`{ validator, contracts, files, ok, errors }\`.
 
@@ -1892,6 +1912,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
       '- `_core/agent-interaction.json`: agent interaction patterns (`atlas.agent/1`) for generating, streaming, confirmation, provenance and empty, loading and error states.',
       '- `_core/feedback.json`: haptic pattern and opt-in audio cue tokens in DTCG format (`atlas.feedback/1`).',
       '- `_core/validate.mjs`: zero-dependency validator and CLI for markup against the contracts.',
+      '- `_external/platforms/`: Swift, Kotlin, Dart and React Native token exports with a compact native contract for every component (`atlas.native-component/1`, with schema, index and six starter primitives per platform), plus desktop guidance, embedded notes, voice patterns, email values and the resolved JSON. `MANIFEST.json` (`atlas.platforms/1`) lists every file.',
       '',
       'No network calls and no runtime dependency; telemetry is off by default. `Atlas.telemetry` sends nothing until a product calls `Atlas.telemetry.enable(endpoint)` with its own endpoint; events stay aggregate, with no personal data and no per-user identifiers.',
       '',
@@ -1925,7 +1946,7 @@ ${Object.keys(GROUPS).filter((g) => specs.some((s) => s.group === g && s.type ==
     ['tokens', 'Tokens', 'Every primitive, semantic and component token with its value in each mode. Primitive verdicts and reasons are recorded in the [primitive audit](primitive-audit.md); semantic verdicts and reasons in the [semantic audit](semantic-audit.md).', [...fids.map(sec), ['Component tokens (tier 3)', S.componentTokens], ['High-contrast and density modes', S.contrastModes]]],
     ['accessibility', 'Accessibility', 'How Atlas meets WCAG 2.2 AA, with the contrast the build measures.', [sec('accessibility')]],
     ['governance', 'Governance', 'Ownership of core, changes by RFC pull request, semver, deprecation, the changelog, axe and telemetry.', [['Charter', S.governance]]],
-    ['platforms', 'Platforms', 'The platform matrix and the generated token export each surface receives.', [['Matrix and exports', S.platforms]]],
+    ['platforms', 'Platforms', 'The platform matrix, the generated token exports and the native contracts and primitives each surface receives.', [['Matrix and exports', S.platforms]]],
   ];
   const nav = (self) => DOCS.map(([f, t]) => (f === self ? t : `[${t}](${f}.md)`)).join(' · ');
   for (const [file, title, lead, parts] of DOCS) {
@@ -2099,7 +2120,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Tokens](${doc('tokens')}): every primitive, semantic and component token with its value in each mode, high-contrast and density documentation.`,
       `- [Accessibility](${doc('accessibility')}): WCAG 2.2 AA patterns, measured contrast and keyboard.`,
       `- [Governance](${doc('governance')}): ownership, RFC by pull request, semver, deprecation, changelog, axe and telemetry.`,
-      `- [Platforms](${doc('platforms')}): the platform matrix and the generated export for each surface.`,
+      `- [Platforms](${doc('platforms')}): the platform matrix, the generated token exports, the native component contracts and primitives, and the guidance for each surface.`,
             `- [llms-full.txt](${SITE}/llms-full.txt): the docs above concatenated into one file.`,
       '',
       '## Files',
@@ -2111,7 +2132,7 @@ ${parts.length > 1 ? `## Contents\n${parts.map(([t], i) => `${i + 1}. ${t}`).joi
       `- [Component tokens](${SITE}/_core/component-tokens.json): tier-3 component tokens.`,
       `- [High-contrast overrides](${SITE}/_core/contrast-high.json): data-contrast="high" values in light and dark.`,
       `- [Agent interaction patterns](${SITE}/_core/agent-interaction.json): generating, streaming, confirmation and empty, loading and error states.`,
-      `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, and the resolved JSON; the manifest names every file.`,
+      `- [Platform exports](${SITE}/_external/platforms/MANIFEST.json): Swift, Kotlin, Dart, React Native, email, embedded and voice tokens, 116 native component contracts and six starter primitives per native platform, desktop guidance, embedded notes, voice patterns and the resolved JSON; the manifest names every file.`,
       `- [Validator](${SITE}/_core/validate.mjs): zero-dependency contract validator CLI and export.`,
       `- [Components kit](${SITE}/dist/atlas-design.zip): offline copy with every component rendered.`,
       `- [Feedback cues](${SITE}/_core/feedback.json): haptic patterns and opt-in audio cues (atlas.feedback/1).`,

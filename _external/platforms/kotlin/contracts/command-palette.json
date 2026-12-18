@@ -1,0 +1,288 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "command-palette",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-command-palette",
+  "el": [
+   "dialog"
+  ],
+  "source": "_core/contracts/command-palette.json"
+ },
+ "role": [
+  {
+   "source": "combobox",
+   "native": "Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "listbox",
+   "native": "LazyColumn with Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "option",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "group",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "status",
+   "native": "Modifier.semantics { liveRegion = LiveRegionMode.Polite }"
+  }
+ ],
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "lg"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-filter": {
+   "attr": "data-atlas-filter",
+   "type": "string"
+  },
+  "data-atlas-hotkey": {
+   "attr": "data-atlas-hotkey",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[open]"
+  },
+  "active-result": {
+   "selector": "[aria-selected=true]"
+  },
+  "disabled-result": {
+   "selector": "[aria-disabled=true]"
+  },
+  "empty": {
+   "selector": ".atlas-command-palette__empty:not([hidden])"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-command-palette",
+   "required": true,
+   "el": [
+    "dialog"
+   ]
+  },
+  "search": {
+   "selector": ".atlas-command-palette__search",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "search-icon": {
+   "selector": ".atlas-command-palette__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-command-palette__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "close": {
+   "selector": ".atlas-command-palette__close",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-command-palette__list",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "group": {
+   "selector": ".atlas-command-palette__group",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "group-label": {
+   "selector": ".atlas-command-palette__group-label",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-command-palette__item",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "item-icon": {
+   "selector": ".atlas-command-palette__item-icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "text": {
+   "selector": ".atlas-command-palette__text",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-command-palette__label",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "description": {
+   "selector": ".atlas-command-palette__description",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "shortcut": {
+   "selector": ".atlas-command-palette__shortcut",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "empty": {
+   "selector": ".atlas-command-palette__empty",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "footer": {
+   "selector": ".atlas-command-palette__footer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "hint": {
+   "selector": ".atlas-command-palette__hint",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "status": {
+   "selector": ".atlas-command-palette__status",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "combobox",
+   "listbox",
+   "option",
+   "group",
+   "status"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Ctrl+K / Cmd+K (opt-in)",
+    "action": "Open or close the palette from anywhere"
+   },
+   {
+    "keys": "Type",
+    "action": "Filter results; first result becomes active"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous result (wraps)"
+   },
+   {
+    "keys": "PageDown / PageUp",
+    "action": "Move five results"
+   },
+   {
+    "keys": "Enter",
+    "action": "Run the active result and close"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close, focus returns to the opener"
+   },
+   {
+    "keys": "Tab",
+    "action": "Stays inside the dialog"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.4.3",
+   "2.4.11",
+   "3.2.2",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "result row >= 44px",
+  "notes": [
+   "Native dialog: focus trap, inert page, Escape and top layer come from the browser; focus returns to the opener",
+   "Focus stays in the input; the active result is aria-activedescendant and aria-selected. Disabled results are skipped",
+   "The result count and \"No results\" are spoken through a role=status region inside the dialog (the page behind is inert)",
+   "The hotkey is opt-in (data-atlas-hotkey) and always has a visible button as the alternative (2.1.4 does not apply: it needs a modifier)",
+   "Active result is a fill plus an inline-start bar, not colour alone"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-command-palette-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-command-palette-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-command-palette-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

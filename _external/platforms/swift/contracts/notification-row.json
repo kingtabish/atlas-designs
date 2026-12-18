@@ -1,0 +1,191 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "notification-row",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-notification-row",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/notification-row.json"
+ },
+ "role": [
+  {
+   "source": "list",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "listitem",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "status",
+   "native": "AccessibilityNotification.Announcement"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-tone": [
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ],
+  "data-unread": [
+   "true"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "data-unread": {
+   "attr": "data-unread",
+   "type": "enum",
+   "values": [
+    "true"
+   ]
+  }
+ },
+ "states": {
+  "unread": {
+   "selector": ".atlas-notification-row[data-unread=\"true\"]"
+  },
+  "hover": {
+   "selector": ".atlas-notification-row:hover"
+  },
+  "focus": {
+   "selector": ":has(.atlas-notification-row__title:focus-visible) on the row"
+  }
+ },
+ "slots": {
+  "list": {
+   "selector": ".atlas-notification-list",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "count": {
+   "selector": ".atlas-notification-list__count",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "items": {
+   "selector": ".atlas-notification-list__items",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "row": {
+   "selector": ".atlas-notification-row",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-notification-row__icon",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "text": {
+   "selector": ".atlas-notification-row__text",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-notification-row__title",
+   "required": true,
+   "el": [
+    "a"
+   ]
+  },
+  "body": {
+   "selector": ".atlas-notification-row__body",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "time": {
+   "selector": ".atlas-notification-row__time",
+   "required": false,
+   "el": [
+    "time"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "list",
+   "listitem",
+   "status"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Move through the rows, one stop each"
+   },
+   {
+    "keys": "Enter",
+    "action": "Open the row's title link"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.3",
+   "1.4.11",
+   "2.1.1",
+   "2.4.4",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "the whole row",
+  "notes": [
+   "The count is a status region, so it is announced once when it changes, not per row",
+   "The list carries aria-label so it can be told apart from other lists on the page",
+   "The row's focus ring comes from the title's :focus-visible, drawn on the row",
+   "Unread is a dot plus the count in words, so it is never colour alone"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-notification-row-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-notification-row-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-notification-row-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

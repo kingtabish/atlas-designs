@@ -1,0 +1,113 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "datetime",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-datetime",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/datetime.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
+ },
+ "variants": {},
+ "props": {
+  "data-stack": {
+   "attr": "data-stack",
+   "type": "boolean"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "focus": {
+   "selector": ".atlas-datetime__field:focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-datetime",
+   "required": true
+  },
+  "label": {
+   "selector": ".atlas-datetime__label",
+   "required": true
+  },
+  "fields": {
+   "selector": ".atlas-datetime__fields",
+   "required": true
+  },
+  "field": {
+   "selector": ".atlas-datetime__field",
+   "required": false
+  },
+  "zone": {
+   "selector": ".atlas-datetime__zone",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "group",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves from the date field to the time field"
+   },
+   {
+    "keys": "Typing, arrows",
+    "action": "Native date and time editing in the segments"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "2.5.8",
+   "3.3.2"
+  ],
+  "minTarget": "24px from the control height (44px on coarse pointers)",
+  "notes": [
+   "Each input keeps its own label, so a screen reader hears date and time separately",
+   "Name the zone in the zone line, never only in a placeholder",
+   "Native pickers carry their own keyboard support"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-datetime-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-datetime-zone-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-datetime-root-gap",
+   "semantic": "density.space.1",
+   "token": {
+    "comfortable": "densitySpace1Comfortable",
+    "compact": "densitySpace1Compact",
+    "spacious": "densitySpace1Spacious"
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "page-header",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-page-header",
+  "el": [
+   "header"
+  ],
+  "source": "_core/contracts/page-header.json"
+ },
+ "role": [
+  {
+   "source": "Header inside main",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "display"
+  ]
+ },
+ "props": {
+  "data-borderless": {
+   "attr": "data-borderless",
+   "type": "boolean"
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "display"
+   ]
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the header never changes; the actions inside keep their own states"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-page-header",
+   "required": true
+  },
+  "eyebrow": {
+   "selector": ".atlas-page-header__eyebrow",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "breadcrumb": {
+   "selector": ".atlas-page-header__breadcrumb",
+   "required": false
+  },
+  "title": {
+   "selector": ".atlas-page-header__title",
+   "required": true
+  },
+  "description": {
+   "selector": ".atlas-page-header__description",
+   "required": false
+  },
+  "actions": {
+   "selector": ".atlas-page-header__actions",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "Header inside main",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "The breadcrumb links, then the action links and buttons, in DOM order"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Follow a link or activate a button"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "2.4.6"
+  ],
+  "minTarget": "24px on the action links (min-block-size); buttons keep their own 24px (44px coarse)",
+  "notes": [
+   "Exactly one h1 per page",
+   "Actions move beside the title at 40rem container width",
+   "nav aria-label=Breadcrumb"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-page-header-root-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-page-header-breadcrumb-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-page-header-eyebrow-text",
+   "semantic": "color.text.brand",
+   "token": "colorTextBrand"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "toggle-button",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-toggle-button",
+  "el": [
+   "button"
+  ],
+  "source": "_core/contracts/toggle-button.json"
+ },
+ "role": [
+  {
+   "source": "button",
+   "native": "accessibilityRole=\"button\""
+  }
+ ],
+ "aria": {
+  "aria-pressed": "accessibilityState={{ selected }} with accessibilityRole=\"button\""
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-pressed": {
+   "attr": "aria-pressed",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "pressed": {
+   "selector": "[aria-pressed=\"true\"]"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-toggle-button",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-toggle-button__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "button",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, Space",
+    "action": "Toggle"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.3",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Pressed adds a check glyph, not colour alone."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-toggle-button-root-bg",
+   "semantic": "color.action.secondary.bg",
+   "token": "colorActionSecondaryBg"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-root-text",
+   "semantic": "color.action.secondary.text",
+   "token": "colorActionSecondaryText"
+  },
+  {
+   "ref": "--atlas-component-toggle-button-root-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
+  }
+ ]
+}

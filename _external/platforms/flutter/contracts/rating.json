@@ -1,0 +1,201 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "rating",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-rating",
+  "el": [
+   "div",
+   "span"
+  ],
+  "source": "_core/contracts/rating.json"
+ },
+ "role": [
+  {
+   "source": "radio",
+   "native": "Radio with Semantics(label: ...)"
+  },
+  {
+   "source": "radiogroup",
+   "native": "RadioGroup with Semantics(label: ...)"
+  },
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "img",
+   "native": "Semantics(image: true, label: ...)"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-allow-half": {
+   "attr": "data-allow-half",
+   "type": "boolean"
+  },
+  "data-readonly": {
+   "attr": "data-readonly",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-rating": {
+   "attr": "data-atlas-rating",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "checked": {
+   "selector": "input:checked"
+  },
+  "disabled": {
+   "selector": "fieldset:disabled"
+  },
+  "read only": {
+   "selector": "[data-readonly]"
+  },
+  "invalid": {
+   "selector": "[data-invalid]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-rating",
+   "required": true,
+   "el": [
+    "div",
+    "span"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-rating__item",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-rating__input",
+   "required": false,
+   "el": [
+    "input"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-rating__label",
+   "required": false,
+   "el": [
+    "label"
+   ]
+  },
+  "glyph": {
+   "selector": ".atlas-rating__glyph",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "fill": {
+   "selector": ".atlas-rating__fill",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "solid": {
+   "selector": ".atlas-rating__solid",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "radio",
+   "radiogroup",
+   "group",
+   "img"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Enter the group on the checked star (or the first)"
+   },
+   {
+    "keys": "ArrowRight, ArrowDown",
+    "action": "Next star (next half star with data-allow-half)"
+   },
+   {
+    "keys": "ArrowLeft, ArrowUp",
+    "action": "Previous star"
+   },
+   {
+    "keys": "Delete, Backspace",
+    "action": "Clear (only with data-atlas-clearable)"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px (half stars: 24px half cells; 44px coarse pointer, whole stars)",
+  "notes": [
+   "Each radio has a text name (1 star, 2 stars, 3.5 stars) in a visually hidden label; the stars are decorative.",
+   "The static display form is role=img with a text alternative and carries a fractional value through --atlas-rating-value.",
+   "Filled versus empty is shape and fill, not colour alone, and each empty star keeps a 3:1 outline.",
+   "Read only keeps the radios in the form but blocks changes; use the static form for pure display."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-rating-root-empty",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-rating-root-full",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-rating-item-outline",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  }
+ ]
+}

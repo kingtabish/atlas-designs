@@ -168,6 +168,27 @@ export function platformsDoc(PLAT) {
   const m = PLAT.manifest, c = m.counts;
   const rows = m.platforms.map((p) => `| ${cell(p.name)} | ${cell(p.status)} | ${p.files.length ? p.files.map((f) => '`' + f + '`').join(', ') : 'none'} | ${cell(p.note)} |`).join('\n');
   const line = PLAT.line || '';
+  const n = m.native || null;
+  const bq = (x) => '`' + x + '`';
+  const nativeRows = n ? n.platforms.map((p) => '| ' + cell(p.id) + ' | ' + fmt(p.contracts) + ' | ' + bq(p.index) + ', ' + bq(p.schema) + ' | ' + fmt(p.primitives) + ' in ' + bq(p.primitivesDir + '/') + ' | ' + bq(p.readme) + ' |').join('\n') : '';
+  const nativeSection = n ? [
+    '## Native contracts and starter primitives',
+    '',
+    'Every native platform carries a compact contract for each of the ' + fmt(n.components) + ' components plus ' + fmt(n.primitives / n.platforms.length) + ' starter primitives, generated from the web contracts by `_core/platforms-native.mjs` and validated by the build.',
+    '',
+    '| Platform | Contracts | Schema and index | Starter primitives | README |',
+    '|---|---|---|---|---|',
+    nativeRows,
+    '',
+    'Each contract (`atlas.native-component/1`) mirrors its web contract in compact form: name, platform, root selector and elements, the ARIA role and each ARIA attribute mapped to the native equivalent, variants, props, states, slots, accessibility (name, keyboard, WCAG criteria, minimum target, notes) and the component tokens mapped to the generated token identifiers (density tokens carry comfortable, compact and spacious identifiers; elevation tokens resolve in `atlas-tokens.resolved.json`). The attribute names, variants and roles come from `_core/contracts/<name>.json`, which stays the single source.',
+    '',
+    "The starter primitives (Button, TextField, Card, Alert, Badge, Switch per platform) live under each platform's `primitives/` folder and use only token names exported in that platform's token file. They are starting points, not a complete component library; the contracts carry the behaviour and accessibility every component needs.",
+    '',
+    'Guidance for the other surfaces: desktop `_external/platforms/desktop/atlas-desktop-guidance.md`, embedded `_external/platforms/embedded/atlas-embedded-notes.md`, voice `_external/platforms/voice/atlas-voice-patterns.md`.',
+    '',
+    'The build checks that every contract token reference resolves to an identifier in the platform token export, every code file has balanced brackets, every generated file is listed in its index or the manifest, and `MANIFEST.json` carries the native section (`atlas.native/1`).',
+    '',
+  ].join('\n') : '';
   return [
     `The platform matrix for Atlas Design ${m.version}, decided by the owner on 18 December 2026. It records which surfaces Atlas serves, what each surface receives today and what is deliberately out of scope. The machine-readable twin is \`_external/platforms/MANIFEST.json\`, written by the same build run.`,
     '',
@@ -182,14 +203,14 @@ export function platformsDoc(PLAT) {
     '## How each surface is served',
     '',
     '- **Web (plain HTML)** is the primary target and the only web target. A page loads `_core/atlas.css`, `_custom/custom.css` and `_core/atlas.js`; no other JS framework and no other CSS framework is used (no Tailwind, Bootstrap, React or Material web). Components, contracts, the validator and the canvas all belong to this surface.',
-    '- **iOS native** is SwiftUI with UIKit interop: `_external/platforms/swift/AtlasTokens.swift` gives semantic colours light and dark as `Color` and dynamic `UIColor`, the radius, space, size, font size, leading, border width, tracking, opacity and z scales, density in comfortable, compact and spacious, and motion durations and easing.',
-    '- **Android native** is Jetpack Compose: `_external/platforms/kotlin/AtlasTokens.kt` gives the same roles as `Color` (ARGB), `dp` and `sp` values, density and motion.',
-    '- **Flutter** reads `_external/platforms/flutter/atlas_tokens.dart`: const colour, scale and motion classes for light and dark.',
-    '- **React Native** reads `_external/platforms/react-native/atlas-tokens.ts`: typed colour, scale and motion objects, numbers in density-independent pixels.',
-    '- **Desktop native** covers macOS and Windows. macOS uses the Swift export (SwiftUI and AppKit). Windows has no dedicated export yet and consumes `_external/platforms/atlas-tokens.resolved.json`, the flat resolved token set; a WinUI or WPF export is the next addition, through an RFC.',
-    '- **Embedded and automotive** reads `_external/platforms/embedded/atlas-embedded-palette.json` (day, night, high-contrast day and high-contrast night palettes with measured contrast) and the guidance in `_external/platforms/embedded/atlas-embedded-automotive.md`.',
+    '- **iOS native** is SwiftUI with UIKit interop: `_external/platforms/swift/AtlasTokens.swift` gives semantic colours light and dark as `Color` and dynamic `UIColor`, the radius, space, size, font size, leading, border width, tracking, opacity and z scales, density in comfortable, compact and spacious, and motion durations and easing; `_external/platforms/swift/contracts/` holds 116 native contracts with index and schema, `primitives/` six SwiftUI starter primitives, and `README.md` how to use them.',
+    '- **Android native** is Jetpack Compose: `_external/platforms/kotlin/AtlasTokens.kt` gives the same roles as `Color` (ARGB), `dp` and `sp` values, density and motion; `contracts/` holds the 116 native contracts with index and schema, `primitives/` six Compose starter primitives, and `README.md` how to use them.',
+    '- **Flutter** reads `_external/platforms/flutter/atlas_tokens.dart` (const colour, scale and motion classes for light and dark), the 116 native contracts under `contracts/`, six starter primitives under `primitives/` and `README.md` how to use them.',
+    '- **React Native** reads `_external/platforms/react-native/atlas-tokens.ts` (typed colour, scale and motion objects, numbers in density-independent pixels), the 116 native contracts under `contracts/`, six starter primitives under `primitives/` and `README.md` how to use them.',
+    '- **Desktop native** covers macOS and Windows: macOS uses the Swift token export, contracts and primitives; Windows consumes `_external/platforms/atlas-tokens.resolved.json` with the native contract schema (a WinUI or WPF export is the next addition, through an RFC). `_external/platforms/desktop/atlas-desktop-guidance.md` covers focus, keyboard, density, contrast and motion on both.',
+    '- **Embedded and automotive** reads `_external/platforms/embedded/atlas-embedded-palette.json` (day, night, high-contrast day and high-contrast night palettes with measured contrast), the guidance in `_external/platforms/embedded/atlas-embedded-automotive.md` and the component notes in `_external/platforms/embedded/atlas-embedded-notes.md`.',
     '- **Email** reads `_external/platforms/email/atlas-email.css` (static values, no custom properties) and `_external/platforms/email/atlas-email-tokens.md` (every colour as a literal value in light and dark, plus the type and spacing scale in px).',
-    '- **Conversational and voice** reads `_external/platforms/voice/atlas-voice-tokens.json`: semantic prompt tokens for role, tone, length, confirmation, errors, disclosure, interruption, repeat, handoff, spoken numbers and status phrases, with status colours mapped to the semantic tokens.',
+    '- **Conversational and voice** reads `_external/platforms/voice/atlas-voice-tokens.json` (semantic prompt tokens for role, tone, length, confirmation, errors, disclosure, interruption, repeat, handoff, spoken numbers and status phrases, with status colours mapped to the semantic tokens) and the flow patterns in `_external/platforms/voice/atlas-voice-patterns.md`.',
     '- **Any other surface** (desktop toolkits, terminals, print) reads `_external/platforms/atlas-tokens.resolved.json`: every token resolved flat in light, dark, high-contrast light and high-contrast dark.',
     '',
     '## What the native and resolved exports carry',
@@ -207,6 +228,7 @@ export function platformsDoc(PLAT) {
     '',
     line,
     '',
+    nativeSection,
     'All values are resolved from `_core/primitives.json` and `_core/semantics.json` (W3C Design Tokens format) by `node _core/build.mjs`; the contrast values come from `_core/contrast-high.json`. The build parses every generated file back and fails if a value is missing, duplicated or differs from the source. Never hand-edit a file under `_external/platforms/`.',
     '',
     '## Rules for every platform',
@@ -237,7 +259,7 @@ export function platformsRoot(version) {
     '',
     'Plain HTML web (no other JS framework); mobile native iOS SwiftUI and Android Jetpack Compose; Flutter; React Native; desktop native macOS and Windows; embedded and automotive; conversational and voice; email. Spatial is not required.',
     '',
-    `Exports live under \`_external/platforms/\` and are generated for ${version} by the build.`,
+    `Exports live under \`_external/platforms/\` and are generated for ${version} by the build: token exports, 116 native component contracts and six starter primitives per native platform (Swift, Kotlin, Flutter, React Native), plus desktop guidance, embedded notes and voice patterns.`,
     '',
   ].join('\n');
 }

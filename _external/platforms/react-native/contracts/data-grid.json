@@ -1,0 +1,204 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "data-grid",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-data-grid__select-cell",
+  "el": [
+   "td",
+   "th"
+  ],
+  "source": "_core/contracts/data-grid.json"
+ },
+ "role": [
+  {
+   "source": "grid",
+   "native": "accessibilityRole=\"grid\""
+  },
+  {
+   "source": "gridcell",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  },
+  {
+   "source": "columnheader",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  },
+  {
+   "source": "rowheader",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {
+  "selectable": {
+   "attr": "selectable",
+   "type": "enum",
+   "values": [
+    "none",
+    "single",
+    "multiple"
+   ]
+  },
+  "page-size": {
+   "attr": "page-size",
+   "type": "boolean"
+  },
+  "resizable": {
+   "attr": "resizable",
+   "type": "boolean"
+  },
+  "resize-step": {
+   "attr": "resize-step",
+   "type": "boolean"
+  },
+  "sort": {
+   "attr": "sort",
+   "type": "enum",
+   "values": [
+    "manual"
+   ]
+  },
+  "data-height": {
+   "attr": "data-height",
+   "type": "boolean"
+  },
+  "data-atlas-width": {
+   "attr": "data-atlas-width",
+   "type": "string"
+  }
+ },
+ "states": {
+  "ready": {
+   "selector": "[data-atlas-ready] once the element has upgraded the table"
+  },
+  "sorted": {
+   "selector": "[aria-sort=ascending|descending] on one header"
+  },
+  "selected row": {
+   "selector": "[aria-selected=true] on tr (selectable=\"single\" or \"multiple\")"
+  },
+  "editing": {
+   "selector": "an editor sits in the focused cell (Enter or F2)"
+  },
+  "read-only": {
+   "selector": "[aria-readonly=true] on the table, or on each cell that cannot be edited"
+  },
+  "focus": {
+   "selector": "roving focus on one cell; :focus-visible draws the ring"
+  }
+ },
+ "slots": {
+  "select-cell": {
+   "selector": ".atlas-data-grid__select-cell",
+   "required": false
+  },
+  "resizer": {
+   "selector": ".atlas-data-grid__resizer",
+   "required": false
+  },
+  "editor": {
+   "selector": ".atlas-data-grid__editor",
+   "required": false
+  },
+  "resize-buttons": {
+   "selector": ".atlas-data-grid__resize-buttons",
+   "required": false
+  },
+  "resize-btn": {
+   "selector": ".atlas-data-grid__resize-btn",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": [
+   "grid",
+   "gridcell",
+   "columnheader",
+   "rowheader"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Move between cells"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last cell in row"
+   },
+   {
+    "keys": "Ctrl+Home / Ctrl+End",
+    "action": "First / last cell in grid"
+   },
+   {
+    "keys": "PageUp / PageDown",
+    "action": "Move by page-size rows"
+   },
+   {
+    "keys": "Enter / F2",
+    "action": "Edit cell, enter cell widget, or sort header"
+   },
+   {
+    "keys": "Escape",
+    "action": "Cancel edit or return from widget to cell"
+   },
+   {
+    "keys": "Space",
+    "action": "Toggle row selection or sort header"
+   },
+   {
+    "keys": "Ctrl+A",
+    "action": "Select all rows (selectable=multiple)"
+   },
+   {
+    "keys": "Ctrl+Shift+Left/Right",
+    "action": "Resize column (header focused)"
+   },
+   {
+    "keys": "+ / - / 0",
+    "action": "Widen, narrow, reset column width (header focused; alternative to Ctrl+Arrow, which macOS reserves)"
+   }
+  ],
+  "wcag": [
+   "1.4.10",
+   "2.1.1",
+   "2.4.3",
+   "2.5.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px resize handle",
+  "notes": [
+   "Single tab stop; cells are focus targets",
+   "A press-release on the grip does nothing: width changes only by drag, the buttons, or the keys",
+   "aria-readonly is set on the grid when no cell is editable, else on each non-editable cell",
+   "No spanned cells; no built-in virtual scroller (mutate tbody; refresh() re-syncs)",
+   "Exposed to machines: aria-sort on the sorted header, data-atlas-key on sortable columns and <time datetime> for dates."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-data-grid-root-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-data-grid-editor-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-data-grid-resize-buttons-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  }
+ ]
+}

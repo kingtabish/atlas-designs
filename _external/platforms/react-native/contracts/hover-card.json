@@ -1,0 +1,169 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "hover-card",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-hover-card",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/hover-card.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "lg"
+   ]
+  },
+  "data-atlas-close-delay": {
+   "attr": "data-atlas-close-delay",
+   "type": "string"
+  },
+  "data-atlas-open-delay": {
+   "attr": "data-atlas-open-delay",
+   "type": "string"
+  },
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": ":popover-open"
+  },
+  "trigger-expanded": {
+   "selector": "[aria-expanded=true]"
+  },
+  "placed": {
+   "selector": "[data-placed]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-hover-card",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "header": {
+   "selector": ".atlas-hover-card__header",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-hover-card__title",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "subtitle": {
+   "selector": ".atlas-hover-card__subtitle",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "body": {
+   "selector": ".atlas-hover-card__body",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "meta": {
+   "selector": ".atlas-hover-card__meta",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "footer": {
+   "selector": ".atlas-hover-card__footer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "group",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab (to trigger)",
+    "action": "Focus the trigger; the card opens"
+   },
+   {
+    "keys": "Tab (from trigger)",
+    "action": "Move into the card links and buttons, then on"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the card, focus stays"
+   },
+   {
+    "keys": "Enter (on trigger)",
+    "action": "Follow the link (the keyboard alternative)"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.4.3",
+   "2.4.11",
+   "4.1.2"
+  ],
+  "minTarget": "24px for controls inside",
+  "notes": [
+   "Dismissible: Escape closes it and focus stays put. Hoverable: the pointer can move onto the card. Persistent: it stays until the pointer or focus leaves both, or Escape",
+   "Does not trap focus. The card follows its trigger in the DOM, so Tab from the trigger enters the card and Tab again leaves",
+   "Opens on keyboard focus (focus-visible) without delay. It never opens on touch: the trigger must be a link to the same content",
+   "Never the only place for information or actions; do not put required content in it"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-hover-card-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-hover-card-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-hover-card-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

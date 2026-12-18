@@ -1,0 +1,181 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "table",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-table",
+  "el": [
+   "table"
+  ],
+  "source": "_core/contracts/table.json"
+ },
+ "role": [
+  {
+   "source": "region",
+   "native": ".accessibilityLabel on the labelled group"
+  }
+ ],
+ "aria": {
+  "aria-busy": ".accessibilityValue(\"Loading\")"
+ },
+ "variants": {
+  "data-responsive": [
+   "stack"
+  ],
+  "data-size": [
+   "sm"
+  ],
+  "data-width": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-striped": {
+   "attr": "data-striped",
+   "type": "boolean"
+  },
+  "data-hover": {
+   "attr": "data-hover",
+   "type": "boolean"
+  },
+  "data-sticky-header": {
+   "attr": "data-sticky-header",
+   "type": "boolean"
+  },
+  "data-sticky-first": {
+   "attr": "data-sticky-first",
+   "type": "boolean"
+  },
+  "data-responsive": {
+   "attr": "data-responsive",
+   "type": "enum",
+   "values": [
+    "stack"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm"
+   ]
+  },
+  "data-width": {
+   "attr": "data-width",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-emphasis": {
+   "attr": "data-emphasis",
+   "type": "boolean"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "sort": {
+   "selector": "th[aria-sort=\"ascending\"|\"descending\"]: that direction's caret goes to full opacity and the other fades"
+  },
+  "hover": {
+   "selector": "[data-hover] tbody tr:hover fills the row"
+  },
+  "selected": {
+   "selector": "tbody tr[aria-selected=\"true\"] fills the row and marks its first cell"
+  },
+  "busy": {
+   "selector": "[aria-busy=\"true\"] tbody drops to 0.6 opacity while it loads"
+  },
+  "focus": {
+   "selector": ".atlas-table-wrap:focus-visible draws the ring on the scroll region"
+  },
+  "sort button hover": {
+   "selector": ".atlas-table__sort:hover fills with bg-hover and darkens the label"
+  }
+ },
+ "slots": {
+  "wrap": {
+   "selector": ".atlas-table-wrap",
+   "required": false
+  },
+  "table": {
+   "selector": ".atlas-table",
+   "required": true
+  },
+  "caption": {
+   "selector": ".atlas-table__caption",
+   "required": true
+  },
+  "sort": {
+   "selector": ".atlas-table__sort",
+   "required": false
+  },
+  "sort-icon": {
+   "selector": ".atlas-table__sort-icon",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "region",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Focus scroll region, then sort buttons"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Sort column"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.10",
+   "2.1.1",
+   "2.4.11",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px sort button",
+  "notes": [
+   "Wrap is tabindex=0 so keyboard users can scroll",
+   "data-responsive=stack requires explicit ARIA roles on parts",
+   "Use atlas-data-grid only when cells are interactive",
+   "aria-sort on th",
+   "aria-labelledby caption on wrap",
+   "aria-selected on tr",
+   "Exposed to machines: <time datetime> for dates and aria-sort on the sorted header."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-table-root-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-table-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-table-root-text-secondary",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

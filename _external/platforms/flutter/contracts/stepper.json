@@ -1,0 +1,205 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "stepper",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-stepper",
+  "el": [
+   "ol"
+  ],
+  "source": "_core/contracts/stepper.json"
+ },
+ "role": [
+  {
+   "source": "region",
+   "native": "Semantics(container: true, label: ...)"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {
+  "data-orientation": [
+   "horizontal",
+   "vertical"
+  ],
+  "data-state": [
+   "complete",
+   "current",
+   "upcoming"
+  ],
+  "data-variant": [
+   "wizard"
+  ]
+ },
+ "props": {
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "horizontal",
+    "vertical"
+   ]
+  },
+  "data-state": {
+   "attr": "data-state",
+   "type": "enum",
+   "values": [
+    "complete",
+    "current",
+    "upcoming"
+   ]
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "wizard"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "current": {
+   "selector": "[aria-current=step]"
+  },
+  "complete": {
+   "selector": "[data-state=complete]"
+  },
+  "wizard": {
+   "selector": ".atlas-stepper[data-variant=\"wizard\"] with button.atlas-stepper__link steps and aria-controls"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-stepper",
+   "required": true,
+   "el": [
+    "ol"
+   ]
+  },
+  "step": {
+   "selector": ".atlas-stepper__step",
+   "required": true,
+   "el": [
+    "li"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-stepper__link",
+   "required": true,
+   "el": [
+    "a",
+    "button",
+    "span"
+   ]
+  },
+  "marker": {
+   "selector": ".atlas-stepper__marker",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-stepper__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "hint": {
+   "selector": ".atlas-stepper__hint",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "panels": {
+   "selector": ".atlas-stepper__panels",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "panel": {
+   "selector": ".atlas-stepper__panel",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "region",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Follow link to a completed step"
+   },
+   {
+    "keys": "Tab, Shift+Tab",
+    "action": "In the wizard: move through the step buttons, then into the visible panel"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "In the wizard: open the panel for the focused step"
+   },
+   {
+    "keys": "Arrow toward inline-end / inline-start",
+    "action": "In the wizard: open the next / previous step"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "In a vertical wizard: open the next / previous step"
+   },
+   {
+    "keys": "Home / End",
+    "action": "In the wizard: open the first / last step"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.8",
+   "3.3.7"
+  ],
+  "minTarget": "24px",
+  "notes": [
+   "Completed steps are links when revisitable",
+   "Each static step has a visually hidden status: \"(completed)\", \"(current step)\"",
+   "In the wizard variant the active li carries aria-current=\"step\", its button carries aria-controls, and inactive panels carry hidden; JS updates aria-current, data-state and the live announcement",
+   "Why this is a stepper and not tabs: a stepper is one ordered workflow with a current step and completed/upcoming states. Tabs are peer views of the same object. Never add role=\"tablist\", role=\"tab\" or aria-selected to a stepper; use tabs for peer views.",
+   "Redundant entry: do not ask again for data already given (3.3.7)"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-stepper-link-bg",
+   "semantic": "color.bg.canvas",
+   "token": "colorBgCanvas"
+  },
+  {
+   "ref": "--atlas-component-stepper-link-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-stepper-link-text-link",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "menubar",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-menubar",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/menubar.json"
+ },
+ "role": [
+  {
+   "source": "menubar",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "menuitem",
+   "native": ".isButton with accessibilityLabel"
+  },
+  {
+   "source": "menu",
+   "native": "native Menu with .isButton on its trigger"
+  },
+  {
+   "source": "none",
+   "native": ".accessibilityHidden(true)"
+  },
+  {
+   "source": "separator",
+   "native": ".accessibilityHidden(true)"
+  }
+ ],
+ "aria": {
+  "aria-label": ".accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "flat"
+  ],
+  "data-size": [
+   "sm",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "flat"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "lg"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[aria-expanded=true]"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true]"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-menubar",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-menubar__item",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "separator": {
+   "selector": ".atlas-menubar__separator",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "spacer": {
+   "selector": ".atlas-menubar__spacer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "menubar",
+   "menuitem",
+   "menu",
+   "none",
+   "separator"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow toward inline-end / inline-start",
+    "action": "Next / previous trigger (wraps). While a menu is open, moves to the next menu and opens it"
+   },
+   {
+    "keys": "ArrowDown / Enter / Space",
+    "action": "Open the menu, focus first item"
+   },
+   {
+    "keys": "ArrowUp",
+    "action": "Open the menu, focus last item"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last trigger"
+   },
+   {
+    "keys": "Type a character",
+    "action": "Typeahead to a trigger"
+   },
+   {
+    "keys": "Arrow toward inline-end (in menu)",
+    "action": "Open submenu, or next menu if the item has none"
+   },
+   {
+    "keys": "Arrow toward inline-start (in menu)",
+    "action": "Close submenu, or previous menu from a top-level menu"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the menu, focus returns to its trigger"
+   },
+   {
+    "keys": "Tab",
+    "action": "Close the menu and leave the bar"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.4.3",
+   "2.4.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "item height of at least 24px (44px on coarse pointers)",
+  "notes": [
+   "One tab stop (roving tabindex). Tab leaves the bar; arrows move inside",
+   "Wrap each trigger and its menu in <div role=\"none\">; menus must be inside the bar element in the DOM",
+   "For application commands only. Site navigation uses navbar (a disclosure, not role=menubar)",
+   "Dropdowns are the menu component: items, checkboxes, radios and submenus work the same way",
+   "Disabled items stay focusable (aria-disabled)"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-menubar-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-menubar-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-menubar-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

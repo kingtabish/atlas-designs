@@ -1,0 +1,145 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "media",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-media",
+  "el": [
+   "figure"
+  ],
+  "source": "_core/contracts/media.json"
+ },
+ "role": [
+  {
+   "source": "figure",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-ratio": [
+   "16-9",
+   "4-3",
+   "1-1",
+   "9-16",
+   "a4"
+  ]
+ },
+ "props": {
+  "data-ratio": {
+   "attr": "data-ratio",
+   "type": "enum",
+   "values": [
+    "16-9",
+    "4-3",
+    "1-1",
+    "9-16",
+    "a4"
+   ]
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the frame has no state of its own; the player inside keeps the browser’s"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-media",
+   "required": true,
+   "el": [
+    "figure"
+   ]
+  },
+  "frame": {
+   "selector": ".atlas-media__frame",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "caption": {
+   "selector": ".atlas-media__caption",
+   "required": false,
+   "el": [
+    "figcaption"
+   ]
+  },
+  "transcript": {
+   "selector": ".atlas-media__transcript",
+   "required": false,
+   "el": [
+    "details"
+   ]
+  },
+  "fallback": {
+   "selector": ".atlas-media__fallback",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "figure",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Move to the player controls"
+   },
+   {
+    "keys": "Space",
+    "action": "Play or pause (native controls)"
+   }
+  ],
+  "wcag": [
+   "1.2.1",
+   "1.2.2",
+   "1.2.3",
+   "1.2.5",
+   "1.4.2",
+   "2.1.1",
+   "2.2.2",
+   "4.1.2"
+  ],
+  "minTarget": "n/a, no Atlas control: the player uses the browser’s own controls",
+  "notes": [
+   "Native controls are keyboard and screen-reader accessible",
+   "Captions for prerecorded video (1.2.2), transcript for audio (1.2.1)",
+   "No autoplaying sound (1.4.2)",
+   "iframe title names the embedded content (4.1.2)"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-media-frame-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-media-caption-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-media-transcript-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  }
+ ]
+}

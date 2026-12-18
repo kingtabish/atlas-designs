@@ -1,0 +1,126 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "prose",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-prose",
+  "el": [
+   "article",
+   "div",
+   "p"
+  ],
+  "source": "_core/contracts/prose.json"
+ },
+ "role": [
+  {
+   "source": "article",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "region",
+   "native": ".accessibilityLabel on the labelled group"
+  },
+  {
+   "source": "complementary",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "contentinfo",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
+ },
+ "variants": {},
+ "props": {
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "data-h": {
+   "attr": "data-h",
+   "type": "string"
+  },
+  "data-scroll": {
+   "attr": "data-scroll",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: type styles only; links inside keep the link states"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-prose",
+   "required": true,
+   "el": [
+    "article",
+    "div",
+    "p"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "article",
+   "region",
+   "complementary",
+   "contentinfo"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Links in the text, in reading order; the container takes no focus"
+   },
+   {
+    "keys": "Enter",
+    "action": "Follow the link"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "2.4.6",
+   "2.4.10",
+   "1.4.8"
+  ],
+  "minTarget": "exempt when inline in text: prose styles links as text; the container adds no target",
+  "notes": [
+   "A section becomes a landmark only with an accessible name: add aria-labelledby",
+   "Line length is capped for readability (1.4.8)",
+   "Headings describe the content that follows (2.4.6)"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-prose-root-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-prose-root-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-prose-root-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  }
+ ]
+}

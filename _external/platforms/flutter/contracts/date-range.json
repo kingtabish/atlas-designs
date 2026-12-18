@@ -1,0 +1,219 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "date-range",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-date-range",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/date-range.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "grid",
+   "native": "GridView with cell semantics"
+  },
+  {
+   "source": "gridcell",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "status",
+   "native": "Semantics(liveRegion: true, label: ...)"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ],
+  "data-atlas-months": [
+   "1",
+   "2"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-months": {
+   "attr": "data-atlas-months",
+   "type": "enum",
+   "values": [
+    "1",
+    "2"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-date-range": {
+   "attr": "data-atlas-date-range",
+   "type": "boolean"
+  },
+  "data-atlas-disabled-weekdays": {
+   "attr": "data-atlas-disabled-weekdays",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
+   "type": "string"
+  },
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
+   "type": "string"
+  },
+  "data-atlas-name-end": {
+   "attr": "data-atlas-name-end",
+   "type": "string"
+  },
+  "data-atlas-name-start": {
+   "attr": "data-atlas-name-start",
+   "type": "string"
+  },
+  "data-atlas-presets": {
+   "attr": "data-atlas-presets",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  }
+ },
+ "states": {
+  "picking end": {
+   "selector": "[data-atlas-picking]"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=\"true\"]"
+  },
+  "read only": {
+   "selector": "[data-atlas-readonly]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-date-range",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "presets": {
+   "selector": ".atlas-date-range__presets",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "calendars": {
+   "selector": ".atlas-date-range__calendars",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "summary": {
+   "selector": ".atlas-date-range__summary",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "clear": {
+   "selector": ".atlas-date-range__clear",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "group",
+   "grid",
+   "gridcell",
+   "status"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Move by day or week; the preview follows"
+   },
+   {
+    "keys": "Home, End",
+    "action": "Start, end of the week"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Previous, next month (Shift: year)"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Choose the start, then the end"
+   },
+   {
+    "keys": "Escape",
+    "action": "Cancel a pending range"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.7",
+   "2.5.8",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px floor at compact density, 44px on coarse pointers",
+  "notes": [
+   "The summary is a polite live region: it reads the range after each change and prompts for the end while one is pending.",
+   "Escape cancels a half-made range and restores the previous one.",
+   "The range band is more than colour: start and end cells are filled and shaped.",
+   "Without JavaScript two native date inputs are shown."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-date-range-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-date-range-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-date-range-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

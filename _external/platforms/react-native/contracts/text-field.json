@@ -1,0 +1,175 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "text-field",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-text-field",
+  "el": [
+   "input"
+  ],
+  "source": "_core/contracts/text-field.json"
+ },
+ "role": [
+  {
+   "source": "textbox",
+   "native": "TextInput with accessibilityLabel"
+  }
+ ],
+ "aria": {
+  "aria-busy": "accessibilityState={{ busy: true }}",
+  "aria-describedby": "accessibilityHint",
+  "aria-invalid": "aria-invalid plus error text",
+  "aria-label": "accessibilityLabel"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-mask": {
+   "attr": "data-atlas-mask",
+   "type": "string"
+  },
+  "data-atlas-slider-number": {
+   "attr": "data-atlas-slider-number",
+   "type": "string"
+  },
+  "data-atlas-transform": {
+   "attr": "data-atlas-transform",
+   "type": "string"
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "string"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"], :user-invalid"
+  },
+  "disabled": {
+   "selector": ":disabled",
+   "when": {
+    "disabled": true
+   }
+  },
+  "readonly": {
+   "selector": "[readonly]",
+   "when": {
+    "readonly": true
+   }
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-text-field",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "textbox",
+  "name": {
+   "from": [
+    "label",
+    "aria-label",
+    "aria-labelledby"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move focus into and out of the field"
+   },
+   {
+    "keys": "Enter",
+    "action": "Submit the form the field is in; a single-line field never takes a newline"
+   },
+   {
+    "keys": "ArrowLeft / ArrowRight, Home / End",
+    "action": "Move the caret"
+   },
+   {
+    "keys": "Ctrl+A, then type",
+    "action": "Replace the whole value"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "1.4.11",
+   "3.3.2",
+   "3.3.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Always set autocomplete."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-text-field-control-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-text-field-control-border-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-text-field-placeholder-text",
+   "semantic": "color.text.placeholder",
+   "token": "colorTextPlaceholder"
+  }
+ ]
+}

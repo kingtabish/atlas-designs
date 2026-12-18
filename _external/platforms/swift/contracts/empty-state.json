@@ -1,0 +1,125 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "empty-state",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-empty-state",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/empty-state.json"
+ },
+ "role": [
+  {
+   "source": "Labelled section",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
+ },
+ "variants": {
+  "data-variant": [
+   "bordered"
+  ],
+  "data-size": [
+   "sm",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "bordered"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "lg"
+   ]
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the container never changes; the action inside keeps its own hover and focus"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-empty-state",
+   "required": true
+  },
+  "icon": {
+   "selector": ".atlas-empty-state__icon",
+   "required": false
+  },
+  "title": {
+   "selector": ".atlas-empty-state__title",
+   "required": true
+  },
+  "description": {
+   "selector": ".atlas-empty-state__description",
+   "required": false
+  },
+  "actions": {
+   "selector": ".atlas-empty-state__actions",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "Labelled section",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "The action (a link or a button)"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Activate the action"
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.3.1"
+  ],
+  "minTarget": "24px on the action link (min-block-size); a button action keeps its own 24px (44px coarse)",
+  "notes": [
+   "Illustration is decorative (alt=\"\" / aria-hidden)",
+   "aria-labelledby title"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-empty-state-root-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-empty-state-icon-text",
+   "semantic": "color.text.tertiary",
+   "token": "colorTextTertiary"
+  },
+  {
+   "ref": "--atlas-component-empty-state-title-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

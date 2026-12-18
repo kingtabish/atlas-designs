@@ -1,0 +1,113 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "error-summary",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-error-summary",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/error-summary.json"
+ },
+ "role": [
+  {
+   "source": "Error summary region",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "aria-labelledby"
+ },
+ "variants": {},
+ "props": {
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "data-atlas-form": {
+   "attr": "data-atlas-form",
+   "type": "string"
+  }
+ },
+ "states": {
+  "hidden": {
+   "selector": "[hidden]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-error-summary",
+   "required": true,
+   "el": [
+    "section"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-error-summary__title",
+   "required": true,
+   "el": [
+    "h2"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-error-summary__list",
+   "required": true,
+   "el": [
+    "ul"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-error-summary__link",
+   "required": false,
+   "el": [
+    "a"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "Error summary region",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Follow link, focus the field"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.4.3",
+   "3.3.1",
+   "3.3.3",
+   "4.1.3"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Heading gets focus on submit failure; no role=alert needed.",
+   "Each link moves focus to the field."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-error-summary-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-error-summary-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-error-summary-root-border",
+   "semantic": "color.action.danger.bg",
+   "token": "colorActionDangerBg"
+  }
+ ]
+}

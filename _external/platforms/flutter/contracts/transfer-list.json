@@ -1,0 +1,235 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "transfer-list",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-transfer-list",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/transfer-list.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "listbox",
+   "native": "ListView with Semantics(label: ...)"
+  },
+  {
+   "source": "option",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ],
+  "data-layout": [
+   "stacked"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-layout": {
+   "attr": "data-layout",
+   "type": "enum",
+   "values": [
+    "stacked"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-atlas-transfer-list": {
+   "attr": "data-atlas-transfer-list",
+   "type": "boolean"
+  },
+  "data-readonly": {
+   "attr": "data-readonly",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "list[aria-invalid=\"true\"]"
+  },
+  "disabled": {
+   "selector": "[data-disabled]"
+  },
+  "read only": {
+   "selector": "[data-readonly]"
+  },
+  "selected option": {
+   "selector": "[aria-selected=\"true\"]"
+  },
+  "disabled option": {
+   "selector": "option[aria-disabled=\"true\"]"
+  },
+  "stacked (narrow)": {
+   "selector": "[data-stacked]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-transfer-list",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "panel": {
+   "selector": ".atlas-transfer-list__panel",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "header": {
+   "selector": ".atlas-transfer-list__header",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-transfer-list__title",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "count": {
+   "selector": ".atlas-transfer-list__count",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-transfer-list__list",
+   "required": true,
+   "el": [
+    "ul"
+   ]
+  },
+  "option": {
+   "selector": ".atlas-transfer-list__option",
+   "required": true,
+   "el": [
+    "li"
+   ]
+  },
+  "actions": {
+   "selector": ".atlas-transfer-list__actions",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "group",
+   "listbox",
+   "option"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowDown, ArrowUp, Home, End, PageUp, PageDown",
+    "action": "Move focus within the list"
+   },
+   {
+    "keys": "Space",
+    "action": "Toggle the focused option"
+   },
+   {
+    "keys": "Shift+ArrowDown, Shift+ArrowUp, Shift+Space",
+    "action": "Extend the selection as a range"
+   },
+   {
+    "keys": "Ctrl+A",
+    "action": "Select all enabled options (again to clear)"
+   },
+   {
+    "keys": "Enter",
+    "action": "Move the selected options (or the focused one) to the other list"
+   },
+   {
+    "keys": "Alt+ArrowRight, Alt+ArrowLeft",
+    "action": "Move to the other list in that direction"
+   },
+   {
+    "keys": "Escape",
+    "action": "Clear the selection"
+   },
+   {
+    "keys": "Characters",
+    "action": "Jump to the next option starting with them"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "3.3.1",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "24px rows and move buttons (44px coarse pointer)",
+  "notes": [
+   "Each list is one tab stop; the focused option is tracked with aria-activedescendant and shown with an inner ring.",
+   "Move buttons use aria-disabled so focus is never lost when a button becomes unavailable; they are named per direction (Move selected to Assigned).",
+   "Every move is announced through the polite live region (Editor moved to Assigned, 3 items moved to Assigned).",
+   "After a keyboard move focus stays in the source list on the neighbouring option.",
+   "Selected is shown by tint and a check mark, not colour alone. Chosen values are submitted as one hidden field each under data-atlas-name."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-transfer-list-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-transfer-list-list-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-transfer-list-count-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

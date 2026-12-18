@@ -1,6 +1,6 @@
 {
  "$pattern": "atlas.platforms/1",
- "version": "1.52.0",
+ "version": "1.53.0",
  "generatedBy": "node _core/build.mjs (_core/platforms.mjs)",
  "sources": [
   "_core/primitives.json",
@@ -36,56 +36,74 @@
   {
    "id": "ios",
    "name": "iOS (SwiftUI, UIKit)",
-   "status": "tokens exported",
+   "status": "tokens, contracts and primitives exported",
    "files": [
-    "_external/platforms/swift/AtlasTokens.swift"
+    "_external/platforms/swift/AtlasTokens.swift",
+    "_external/platforms/swift/contracts/",
+    "_external/platforms/swift/primitives/",
+    "_external/platforms/swift/README.md"
    ],
-   "note": "Semantic colours light and dark, dynamic UIColor, scales and density."
+   "note": "Semantic tokens, 116 native component contracts with schema and index, and six SwiftUI starter primitives."
   },
   {
    "id": "android",
    "name": "Android (Jetpack Compose)",
-   "status": "tokens exported",
+   "status": "tokens, contracts and primitives exported",
    "files": [
-    "_external/platforms/kotlin/AtlasTokens.kt"
+    "_external/platforms/kotlin/AtlasTokens.kt",
+    "_external/platforms/kotlin/contracts/",
+    "_external/platforms/kotlin/primitives/",
+    "_external/platforms/kotlin/README.md"
    ],
-   "note": "Semantic colours light and dark, dp and sp scales, density."
+   "note": "Semantic tokens, 116 native component contracts with schema and index, and six Compose starter primitives."
   },
   {
    "id": "flutter",
    "name": "Flutter",
-   "status": "tokens exported",
+   "status": "tokens, contracts and primitives exported",
    "files": [
-    "_external/platforms/flutter/atlas_tokens.dart"
+    "_external/platforms/flutter/atlas_tokens.dart",
+    "_external/platforms/flutter/contracts/",
+    "_external/platforms/flutter/primitives/",
+    "_external/platforms/flutter/README.md"
    ],
-   "note": "Const colour, scale and motion classes."
+   "note": "Semantic tokens, 116 native component contracts with schema and index, and six Flutter starter primitives."
   },
   {
    "id": "react-native",
    "name": "React Native",
-   "status": "tokens exported",
+   "status": "tokens, contracts and primitives exported",
    "files": [
-    "_external/platforms/react-native/atlas-tokens.ts"
+    "_external/platforms/react-native/atlas-tokens.ts",
+    "_external/platforms/react-native/contracts/",
+    "_external/platforms/react-native/primitives/",
+    "_external/platforms/react-native/README.md"
    ],
-   "note": "Typed colour, scale and motion objects."
+   "note": "Semantic tokens, 116 native component contracts with schema and index, and six React Native starter primitives."
   },
   {
    "id": "macos",
    "name": "Desktop native: macOS (SwiftUI, AppKit)",
-   "status": "tokens exported",
+   "status": "tokens, contracts and primitives exported",
    "files": [
-    "_external/platforms/swift/AtlasTokens.swift"
+    "_external/platforms/swift/AtlasTokens.swift",
+    "_external/platforms/swift/contracts/",
+    "_external/platforms/swift/primitives/",
+    "_external/platforms/swift/README.md",
+    "_external/platforms/desktop/atlas-desktop-guidance.md"
    ],
-   "note": "Uses the Swift export."
+   "note": "Uses the Swift token export, contracts and primitives; desktop guidance covers macOS window, focus and density rules."
   },
   {
    "id": "windows",
    "name": "Desktop native: Windows (WinUI, WPF)",
-   "status": "no dedicated export yet",
+   "status": "tokens and contracts via resolved JSON",
    "files": [
-    "_external/platforms/atlas-tokens.resolved.json"
+    "_external/platforms/atlas-tokens.resolved.json",
+    "_external/platforms/desktop/atlas-desktop-guidance.md",
+    "_external/platforms/swift/contracts/schema.json"
    ],
-   "note": "Consumes the resolved JSON until a XAML export is added."
+   "note": "WinUI and WPF consume the resolved JSON tokens with the native contract schema; desktop guidance covers Windows."
   },
   {
    "id": "embedded",
@@ -93,7 +111,8 @@
    "status": "palette and guidance",
    "files": [
     "_external/platforms/embedded/atlas-embedded-palette.json",
-    "_external/platforms/embedded/atlas-embedded-automotive.md"
+    "_external/platforms/embedded/atlas-embedded-automotive.md",
+    "_external/platforms/embedded/atlas-embedded-notes.md"
    ],
    "note": "Day, night and high-contrast palettes with measured contrast."
   },
@@ -112,7 +131,8 @@
    "name": "Conversational and voice",
    "status": "semantic prompt tokens",
    "files": [
-    "_external/platforms/voice/atlas-voice-tokens.json"
+    "_external/platforms/voice/atlas-voice-tokens.json",
+    "_external/platforms/voice/atlas-voice-patterns.md"
    ],
    "note": "Prompt rules, limits and status mapping for voice agents."
   },
@@ -132,5 +152,60 @@
    ],
    "note": "Every token resolved flat in light, dark and high contrast."
   }
- ]
+ ],
+ "native": {
+  "$contract": "atlas.native/1",
+  "version": "1.53.0",
+  "components": 116,
+  "contracts": 464,
+  "primitives": 24,
+  "schema": "atlas.native-component/1",
+  "platforms": [
+   {
+    "id": "swift",
+    "dir": "_external/platforms/swift",
+    "contracts": 116,
+    "index": "_external/platforms/swift/contracts/index.json",
+    "schema": "_external/platforms/swift/contracts/schema.json",
+    "primitives": 6,
+    "primitivesDir": "_external/platforms/swift/primitives",
+    "readme": "_external/platforms/swift/README.md"
+   },
+   {
+    "id": "kotlin",
+    "dir": "_external/platforms/kotlin",
+    "contracts": 116,
+    "index": "_external/platforms/kotlin/contracts/index.json",
+    "schema": "_external/platforms/kotlin/contracts/schema.json",
+    "primitives": 6,
+    "primitivesDir": "_external/platforms/kotlin/primitives",
+    "readme": "_external/platforms/kotlin/README.md"
+   },
+   {
+    "id": "flutter",
+    "dir": "_external/platforms/flutter",
+    "contracts": 116,
+    "index": "_external/platforms/flutter/contracts/index.json",
+    "schema": "_external/platforms/flutter/contracts/schema.json",
+    "primitives": 6,
+    "primitivesDir": "_external/platforms/flutter/primitives",
+    "readme": "_external/platforms/flutter/README.md"
+   },
+   {
+    "id": "react-native",
+    "dir": "_external/platforms/react-native",
+    "contracts": 116,
+    "index": "_external/platforms/react-native/contracts/index.json",
+    "schema": "_external/platforms/react-native/contracts/schema.json",
+    "primitives": 6,
+    "primitivesDir": "_external/platforms/react-native/primitives",
+    "readme": "_external/platforms/react-native/README.md"
+   }
+  ],
+  "guidance": [
+   "_external/platforms/desktop/atlas-desktop-guidance.md",
+   "_external/platforms/embedded/atlas-embedded-notes.md",
+   "_external/platforms/voice/atlas-voice-patterns.md"
+  ]
+ }
 }

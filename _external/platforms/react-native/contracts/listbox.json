@@ -1,0 +1,191 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "listbox",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-listbox",
+  "el": [
+   "div",
+   "ul"
+  ],
+  "source": "_core/contracts/listbox.json"
+ },
+ "role": [
+  {
+   "source": "listbox",
+   "native": "accessibilityRole=\"list\" with option labels"
+  },
+  {
+   "source": "option",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {
+  "aria-multiselectable": "accessibilityState with selected count",
+  "aria-orientation": "aria attribute aria-orientation mapped to the platform accessibility state",
+  "aria-busy": "accessibilityState={{ busy: true }}",
+  "aria-describedby": "accessibilityHint",
+  "aria-disabled": "accessibilityState={{ disabled: true }}",
+  "aria-invalid": "aria-invalid plus error text",
+  "aria-label": "accessibilityLabel",
+  "aria-labelledby": "aria-labelledby",
+  "aria-readonly": "editable={false} with label"
+ },
+ "variants": {},
+ "props": {
+  "aria-multiselectable": {
+   "attr": "aria-multiselectable",
+   "type": "boolean"
+  },
+  "aria-orientation": {
+   "attr": "aria-orientation",
+   "type": "enum",
+   "values": [
+    "vertical",
+    "horizontal"
+   ],
+   "default": "vertical"
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "aria-readonly": {
+   "attr": "aria-readonly",
+   "type": "boolean"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  }
+ },
+ "states": {
+  "selected": {
+   "selector": "[aria-selected=\"true\"]"
+  },
+  "active": {
+   "selector": "[data-active]"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=\"true\"]"
+  },
+  "readonly": {
+   "selector": "[aria-readonly=\"true\"]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-listbox",
+   "required": true,
+   "el": [
+    "ul",
+    "div"
+   ]
+  },
+  "option": {
+   "selector": ".atlas-listbox__option",
+   "required": true,
+   "el": [
+    "li",
+    "div"
+   ]
+  },
+  "group-label": {
+   "selector": ".atlas-listbox__group-label",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "listbox",
+   "option"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowUp, ArrowDown",
+    "action": "Move"
+   },
+   {
+    "keys": "Home, End",
+    "action": "First, last"
+   },
+   {
+    "keys": "Space",
+    "action": "Toggle (multiple) or select"
+   },
+   {
+    "keys": "Enter",
+    "action": "Select (single)"
+   },
+   {
+    "keys": "Shift+Arrows",
+    "action": "Extend range (multiple)"
+   },
+   {
+    "keys": "Ctrl+A",
+    "action": "Select all (multiple)"
+   },
+   {
+    "keys": "Type letters",
+    "action": "Type-ahead"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Selected has a check mark, not tint alone."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-listbox-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-listbox-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-listbox-root-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  }
+ ]
+}

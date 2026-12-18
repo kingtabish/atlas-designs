@@ -1,0 +1,154 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "drawer",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-drawer",
+  "el": [
+   "aside",
+   "dialog"
+  ],
+  "source": "_core/contracts/drawer.json"
+ },
+ "role": [
+  {
+   "source": "dialog",
+   "native": "Dialog with Modifier.semantics { paneTitle = ... }"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "contentDescription from the label node"
+ },
+ "variants": {
+  "data-side": [
+   "start",
+   "end",
+   "block-end"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-side": {
+   "attr": "data-side",
+   "type": "enum",
+   "values": [
+    "start",
+    "end",
+    "block-end"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[open], :popover-open"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-drawer",
+   "required": true,
+   "el": [
+    "dialog",
+    "aside"
+   ]
+  },
+  "header": {
+   "selector": ".atlas-drawer__header",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-drawer__title",
+   "required": true,
+   "el": [
+    "h2"
+   ]
+  },
+  "close": {
+   "selector": ".atlas-drawer__close",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "body": {
+   "selector": ".atlas-drawer__body",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "footer": {
+   "selector": ".atlas-drawer__footer",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "dialog",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Escape",
+    "action": "Close; focus returns to the opener"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.1.2",
+   "2.4.11",
+   "2.4.3",
+   "2.5.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Non-modal drawers do not inert the page: keep them from covering the trigger or the next tab stop"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-drawer-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-drawer-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-drawer-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

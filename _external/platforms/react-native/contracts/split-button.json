@@ -1,0 +1,174 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "split-button",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-split-button",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/split-button.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  },
+  {
+   "source": "menu",
+   "native": "accessibilityRole=\"menu\""
+  },
+  {
+   "source": "menuitem",
+   "native": "accessibilityRole=\"menuitem\""
+  }
+ ],
+ "aria": {
+  "aria-label": "accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "primary",
+   "secondary",
+   "danger"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "primary",
+    "secondary",
+    "danger"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-remember": {
+   "attr": "data-atlas-remember",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-split-button": {
+   "attr": "data-atlas-split-button",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": ".atlas-split-button__toggle[aria-expanded=\"true\"]"
+  },
+  "disabled": {
+   "selector": "button:disabled"
+  },
+  "busy": {
+   "selector": "[aria-busy=\"true\"]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-split-button",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "action": {
+   "selector": ".atlas-split-button__action",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-split-button__toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "group",
+   "menu",
+   "menuitem"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, Space",
+    "action": "On the action: run it. On the toggle: open the menu"
+   },
+   {
+    "keys": "Alt+ArrowDown",
+    "action": "Open the menu from the action"
+   },
+   {
+    "keys": "ArrowDown, ArrowUp",
+    "action": "On the toggle: open at first or last item. In the menu: move"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the menu and return focus to the toggle"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "The menu button has its own name (More save options) so it is not announced as a second Save.",
+   "Menu keyboard and dismissal come from the Atlas menu: Escape, light dismiss and focus restore.",
+   "The root is a group with a label that names the whole control."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-split-button-root-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-split-button-toggle-border",
+   "semantic": "color.action.secondary.border",
+   "token": "colorActionSecondaryBorder"
+  },
+  {
+   "ref": "--atlas-component-split-button-toggle-padding",
+   "semantic": "density.space.2",
+   "token": {
+    "comfortable": "densitySpace2Comfortable",
+    "compact": "densitySpace2Compact",
+    "spacious": "densitySpace2Spacious"
+   }
+  }
+ ]
+}

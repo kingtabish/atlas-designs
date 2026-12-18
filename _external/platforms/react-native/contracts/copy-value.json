@@ -1,0 +1,103 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "copy-value",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-copy-value",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/copy-value.json"
+ },
+ "role": [
+  {
+   "source": "button",
+   "native": "accessibilityRole=\"button\""
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {},
+ "states": {
+  "copied": {
+   "selector": ".atlas-copy-button[data-state=\"copied\"]"
+  },
+  "copy failed": {
+   "selector": ".atlas-copy-button[data-state=\"error\"]"
+  },
+  "focus-visible": {
+   "selector": ".atlas-copy-value :focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-copy-value",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "value": {
+   "selector": ".atlas-copy-value__value",
+   "required": true,
+   "el": [
+    "code"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "button",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab, Shift+Tab",
+    "action": "Move to and from the copy button"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Copy the value; focus stays on the button and the result is announced"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.1",
+   "1.4.10",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "24px (44px coarse pointer, from the copy button)",
+  "notes": [
+   "The copy button is the existing .atlas-icon-button.atlas-copy-button with data-atlas-copy-target pointing at the value id; the copy-button enhancer performs the copy and announces it.",
+   "Give the icon-only button an aria-label that names what it copies (\"Copy SPF record\", \"Copy reference code\").",
+   "The value stays on one line and scrolls horizontally if it is longer than the row; it never wraps or truncates."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-copy-value-root-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-copy-value-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-copy-value-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

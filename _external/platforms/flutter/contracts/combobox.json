@@ -1,0 +1,219 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "combobox",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": "atlas-combobox",
+  "el": [
+   "atlas-combobox"
+  ],
+  "source": "_core/contracts/combobox.json"
+ },
+ "role": [
+  {
+   "source": "combobox",
+   "native": "DropdownButtonFormField with Semantics(label: ...)"
+  },
+  {
+   "source": "listbox",
+   "native": "ListView with Semantics(label: ...)"
+  },
+  {
+   "source": "option",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {
+  "aria-invalid": "InputDecoration errorText plus Semantics(value: ...)"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "autocomplete": {
+   "attr": "autocomplete",
+   "type": "enum",
+   "values": [
+    "list",
+    "both",
+    "none"
+   ]
+  },
+  "select-only": {
+   "attr": "select-only",
+   "type": "boolean"
+  },
+  "multiple": {
+   "attr": "multiple",
+   "type": "boolean"
+  },
+  "allow-custom": {
+   "attr": "allow-custom",
+   "type": "boolean"
+  },
+  "filter": {
+   "attr": "filter",
+   "type": "enum",
+   "values": [
+    "none"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "aria-expanded=\"true\""
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  },
+  "invalid": {
+   "selector": "aria-invalid=\"true\""
+  },
+  "disabled": {
+   "selector": "[disabled]"
+  }
+ },
+ "slots": {
+  "control": {
+   "selector": ".atlas-combobox__control",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-combobox__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-combobox__toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "listbox": {
+   "selector": ".atlas-combobox__listbox",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "option": {
+   "selector": ".atlas-combobox__option",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  },
+  "chip": {
+   "selector": ".atlas-combobox__chip",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "combobox",
+   "listbox",
+   "option"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowDown",
+    "action": "Open, move to next"
+   },
+   {
+    "keys": "ArrowUp",
+    "action": "Open on last, move to previous"
+   },
+   {
+    "keys": "Alt+ArrowDown",
+    "action": "Open without moving"
+   },
+   {
+    "keys": "Enter",
+    "action": "Select active option"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close; again clears"
+   },
+   {
+    "keys": "Tab",
+    "action": "Accept active option, move on"
+   },
+   {
+    "keys": "Backspace",
+    "action": "Remove last chip when empty (multiple)"
+   },
+   {
+    "keys": "Type letters",
+    "action": "Type-ahead (select-only)"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "2.1.1",
+   "2.4.11",
+   "3.3.2",
+   "4.1.2",
+   "4.1.3"
+  ],
+  "minTarget": "24px",
+  "notes": [
+   "Popup opens below the input and flips above, never covers the input.",
+   "Result count is announced politely after a short pause.",
+   "Server markup is a native input + datalist.",
+   "With multiple, required on the visible input is only set while no value is selected.",
+   "Result count is plural-aware: data-atlas-label-results-one / -other."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-combobox-control-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-combobox-chip-bg",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  },
+  {
+   "ref": "--atlas-component-combobox-listbox-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  }
+ ]
+}

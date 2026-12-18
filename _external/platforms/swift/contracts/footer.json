@@ -1,0 +1,114 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "footer",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-footer",
+  "el": [
+   "footer"
+  ],
+  "source": "_core/contracts/footer.json"
+ },
+ "role": [
+  {
+   "source": "contentinfo",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-align": [
+   "center"
+  ],
+  "data-variant": [
+   "minimal"
+  ]
+ },
+ "props": {
+  "data-align": {
+   "attr": "data-align",
+   "type": "enum",
+   "values": [
+    "center"
+   ]
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "minimal"
+   ]
+  }
+ },
+ "states": {
+  "link hover": {
+   "selector": ".atlas-footer__links a:hover"
+  },
+  "link focus": {
+   "selector": ".atlas-footer__links a:focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-footer",
+   "required": true
+  },
+  "inner": {
+   "selector": ".atlas-footer__inner",
+   "required": true
+  },
+  "links": {
+   "selector": ".atlas-footer__links",
+   "required": false
+  },
+  "legal": {
+   "selector": ".atlas-footer__legal",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "contentinfo",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves through the links in order"
+   }
+  ],
+  "wcag": [
+   "1.4.3",
+   "2.4.7",
+   "2.5.8"
+  ],
+  "minTarget": "24px on the links (44px on coarse pointers)",
+  "notes": [
+   "One <footer> per page, at body level, so it maps to contentinfo",
+   "A footer inside article or section is not contentinfo and needs no role",
+   "Links keep a 24px target and an underline, never colour alone"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-footer-root-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-footer-root-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-footer-links-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  }
+ ]
+}

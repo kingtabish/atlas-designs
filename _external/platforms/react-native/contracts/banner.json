@@ -1,0 +1,137 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "banner",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-banner",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/banner.json"
+ },
+ "role": [
+  {
+   "source": "region",
+   "native": "accessibilityRole=\"region\""
+  }
+ ],
+ "aria": {
+  "aria-label": "accessibilityLabel"
+ },
+ "variants": {
+  "data-tone": [
+   "brand",
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "brand",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "hidden": {
+   "selector": "[hidden]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-banner",
+   "required": true,
+   "el": [
+    "section"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-banner__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "text": {
+   "selector": ".atlas-banner__text",
+   "required": true,
+   "el": [
+    "p"
+   ]
+  },
+  "actions": {
+   "selector": ".atlas-banner__actions",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "dismiss": {
+   "selector": ".atlas-banner__dismiss",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "region",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Activate dismiss"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.3",
+   "2.1.1",
+   "2.4.11",
+   "2.5.8"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Do not use role=banner: reserved for the page header landmark",
+   "Not sticky by design (a sticky banner hides focus); apps that need it must add scroll-padding",
+   "Persisting the dismissal is the app job: listen for atlas:dismiss",
+   "Exposed to machines: aria-label names the region and data-tone carries the tone."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-banner-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-banner-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-banner-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

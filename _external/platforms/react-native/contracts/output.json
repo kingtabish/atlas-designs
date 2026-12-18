@@ -1,0 +1,124 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "output",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-output",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/output.json"
+ },
+ "role": [
+  {
+   "source": "status",
+   "native": "accessibilityLiveRegion=\"polite\""
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "states": {
+  "empty": {
+   "selector": ".atlas-output__value:empty keeps its line height until a value is written"
+  },
+  "updated": {
+   "selector": "the native output announces each new value through its status role"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-output",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-output__label",
+   "required": true,
+   "el": [
+    "label"
+   ]
+  },
+  "value": {
+   "selector": ".atlas-output__value",
+   "required": true,
+   "el": [
+    "output"
+   ]
+  },
+  "unit": {
+   "selector": ".atlas-output__unit",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "status",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not interactive, focus passes through; the value is read when it changes"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "4.1.3"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "Wire the label with for to the output's id; output is a labelable element",
+   "List the inputs the value is calculated from in the output's own for attribute",
+   "output carries an implicit status role, so a changed value is announced politely without aria-live"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-output-label-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-output-value-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-output-root-gap",
+   "semantic": "density.space.1",
+   "token": {
+    "comfortable": "densitySpace1Comfortable",
+    "compact": "densitySpace1Compact",
+    "spacious": "densitySpace1Spacious"
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "spinner",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-spinner",
+  "el": [
+   "span"
+  ],
+  "source": "_core/contracts/spinner.json"
+ },
+ "role": [
+  {
+   "source": "status",
+   "native": "AccessibilityNotification.Announcement"
+  }
+ ],
+ "aria": {
+  "aria-hidden": "aria attribute aria-hidden mapped to the platform accessibility state"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-hidden": {
+   "attr": "aria-hidden",
+   "type": "enum",
+   "values": [
+    "true"
+   ]
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: animated by CSS only; no hover, focus or disabled state"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-spinner",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "status",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not focusable. The status text inside it is announced once"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.2.2",
+   "4.1.3"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "Needs text inside (atlas-sr-only)",
+   "Reduced motion: opacity pulse, no rotation"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-spinner-root-border",
+   "semantic": "color.border.subtle",
+   "token": "colorBorderSubtle"
+  },
+  {
+   "ref": "--atlas-component-spinner-root-color",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-spinner-root-duration",
+   "semantic": "motion.duration.1200",
+   "token": "motionDuration1200"
+  }
+ ]
+}

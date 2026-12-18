@@ -1,0 +1,120 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "link",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-link",
+  "el": [
+   "a"
+  ],
+  "source": "_core/contracts/link.json"
+ },
+ "role": [
+  {
+   "source": "link",
+   "native": "Semantics(link: true, label: ...)"
+  }
+ ],
+ "aria": {
+  "aria-disabled": "Semantics(enabled: false)"
+ },
+ "variants": {
+  "data-variant": [
+   "subtle",
+   "inverse"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "subtle",
+    "inverse"
+   ]
+  },
+  "data-visited": {
+   "attr": "data-visited",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "hover": {
+   "selector": ":hover"
+  },
+  "visited": {
+   "selector": ":visited"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-link",
+   "required": true,
+   "el": [
+    "a"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-link__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "link",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Follow link"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "1.4.3",
+   "2.1.1",
+   "2.4.4",
+   "2.4.7",
+   "3.2.5"
+  ],
+  "minTarget": "exempt when inline in text",
+  "notes": [
+   "Underline is never removed",
+   "External links: icon plus sr-only \"(opens in a new tab)\"",
+   "An element that does an action is a button, not a link"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-link-root-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-link-root-text-hover",
+   "semantic": "color.text.link-hover",
+   "token": "colorTextLinkHover"
+  },
+  {
+   "ref": "--atlas-component-link-root-text-subtle",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

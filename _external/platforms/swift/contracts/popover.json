@@ -1,0 +1,153 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "popover",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-popover",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/popover.json"
+ },
+ "role": [
+  {
+   "source": "Native popover (non-modal disclosure)",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-atlas-placement": [
+   "block-end",
+   "block-start",
+   "inline-end",
+   "inline-start"
+  ],
+  "data-atlas-align": [
+   "start",
+   "center",
+   "end"
+  ],
+  "data-atlas-positioning": [
+   "anchor"
+  ]
+ },
+ "props": {
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "enum",
+   "values": [
+    "block-end",
+    "block-start",
+    "inline-end",
+    "inline-start"
+   ]
+  },
+  "data-atlas-align": {
+   "attr": "data-atlas-align",
+   "type": "enum",
+   "values": [
+    "start",
+    "center",
+    "end"
+   ]
+  },
+  "data-atlas-positioning": {
+   "attr": "data-atlas-positioning",
+   "type": "enum",
+   "values": [
+    "anchor"
+   ]
+  },
+  "data-atlas-focus": {
+   "attr": "data-atlas-focus",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": ":popover-open"
+  },
+  "placed": {
+   "selector": "[data-placed]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-popover",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-popover__title",
+   "required": false,
+   "el": [
+    "h2"
+   ]
+  },
+  "body": {
+   "selector": ".atlas-popover__body",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "Native popover (non-modal disclosure)",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle from trigger"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close, focus returns to trigger"
+   },
+   {
+    "keys": "Tab",
+    "action": "Moves on; the popover closes when focus leaves it (unless focus returns to the trigger)"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.4.11",
+   "2.4.3",
+   "4.1.2"
+  ],
+  "minTarget": "24px",
+  "notes": [
+   "Not a dialog: it does not trap focus. Add role=\"dialog\" only if you also trap focus (use dialog instead)",
+   "Panel never covers its own trigger (flips to the other side)",
+   "Opt in to CSS anchor positioning with data-atlas-positioning=\"anchor\"; JS path is the default"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-popover-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-popover-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-popover-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

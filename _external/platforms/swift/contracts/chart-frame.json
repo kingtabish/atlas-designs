@@ -1,0 +1,218 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "chart-frame",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-chart-frame",
+  "el": [
+   "figure"
+  ],
+  "source": "_core/contracts/chart-frame.json"
+ },
+ "role": [
+  {
+   "source": "img",
+   "native": ".isImage"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-series": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "data-dash": [
+   "dashed",
+   "dotted"
+  ],
+  "data-marker": [
+   "circle",
+   "square",
+   "diamond",
+   "triangle",
+   "line"
+  ],
+  "data-size": [
+   "sm"
+  ]
+ },
+ "props": {
+  "data-series": {
+   "attr": "data-series",
+   "type": "enum",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ]
+  },
+  "data-dash": {
+   "attr": "data-dash",
+   "type": "enum",
+   "values": [
+    "dashed",
+    "dotted"
+   ]
+  },
+  "data-marker": {
+   "attr": "data-marker",
+   "type": "enum",
+   "values": [
+    "circle",
+    "square",
+    "diamond",
+    "triangle",
+    "line"
+   ],
+   "default": "square"
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm"
+   ]
+  }
+ },
+ "states": {
+  "focus": {
+   "selector": ".atlas-chart-frame__plot:focus-visible draws the ring inside the frame (the plot is tabindex=0 so a wide chart can be scrolled)"
+  },
+  "open": {
+   "selector": ".atlas-chart-frame__data[open]: the data table summary opens (native details)"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-chart-frame",
+   "required": true
+  },
+  "title": {
+   "selector": ".atlas-chart-frame__title",
+   "required": true
+  },
+  "desc": {
+   "selector": ".atlas-chart-frame__desc",
+   "required": true
+  },
+  "plot": {
+   "selector": ".atlas-chart-frame__plot",
+   "required": true
+  },
+  "legend": {
+   "selector": ".atlas-chart-frame__legend",
+   "required": false
+  },
+  "data": {
+   "selector": ".atlas-chart-frame__data",
+   "required": true
+  },
+  "axis": {
+   "selector": ".atlas-chart-frame__axis",
+   "required": false
+  },
+  "grid": {
+   "selector": ".atlas-chart-frame__grid",
+   "required": false
+  },
+  "header": {
+   "selector": ".atlas-chart-frame__header",
+   "required": false
+  },
+  "label": {
+   "selector": ".atlas-chart-frame__label",
+   "required": false
+  },
+  "legend-item": {
+   "selector": ".atlas-chart-frame__legend-item",
+   "required": false
+  },
+  "line": {
+   "selector": ".atlas-chart-frame__line",
+   "required": false
+  },
+  "point": {
+   "selector": ".atlas-chart-frame__point",
+   "required": false
+  },
+  "swatch": {
+   "selector": ".atlas-chart-frame__swatch",
+   "required": false
+  },
+  "tick": {
+   "selector": ".atlas-chart-frame__tick",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "img",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "The plot (role=img with tabindex=0) then the data-table summary"
+   },
+   {
+    "keys": "Arrow keys",
+    "action": "Scroll the focused plot (the browser's own scrolling)"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Open or close the data table (native details)"
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.4.1",
+   "1.4.11"
+  ],
+  "minTarget": "n/a, no Atlas control: the plot is a scroll region and the data table opens from a native summary",
+  "notes": [
+   "data-series 1..11 sets --_series from color.dataviz.*",
+   "Distinguish series by shape, dash or direct label, not colour alone",
+   "SVG text scales with the viewBox; keep charts at readable widths",
+   "aria-labelledby title + description on plot"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-chart-frame-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-chart-frame-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-chart-frame-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

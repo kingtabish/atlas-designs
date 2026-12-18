@@ -1,0 +1,135 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "coachmark",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-coachmark",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/coachmark.json"
+ },
+ "role": [
+  {
+   "source": "dialog",
+   "native": "accessibilityViewIsModal plus .isModal"
+  }
+ ],
+ "aria": {
+  "aria-describedby": ".accessibilityHint",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
+ },
+ "variants": {
+  "data-placement": [
+   "top",
+   "bottom",
+   "start",
+   "end"
+  ]
+ },
+ "props": {
+  "data-placement": {
+   "attr": "data-placement",
+   "type": "enum",
+   "values": [
+    "top",
+    "bottom",
+    "start",
+    "end"
+   ]
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "arrow side": {
+   "selector": "data-placement moves .atlas-coachmark__arrow to the side facing the anchor"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-coachmark",
+   "required": true
+  },
+  "step": {
+   "selector": ".atlas-coachmark__step",
+   "required": false
+  },
+  "title": {
+   "selector": ".atlas-coachmark__title",
+   "required": true
+  },
+  "body": {
+   "selector": ".atlas-coachmark__body",
+   "required": false
+  },
+  "actions": {
+   "selector": ".atlas-coachmark__actions",
+   "required": false
+  },
+  "arrow": {
+   "selector": ".atlas-coachmark__arrow",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "dialog",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves to the card's actions"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Activates the focused action"
+   },
+   {
+    "keys": "Escape",
+    "action": "Dismisses it, wherever focus is"
+   }
+  ],
+  "wcag": [
+   "1.4.3",
+   "2.4.3",
+   "2.4.7",
+   "4.1.2"
+  ],
+  "minTarget": "24px from the buttons inside (44px on coarse pointers)",
+  "notes": [
+   "Not modal: the page stays usable behind it, so no aria-modal",
+   "Name it with aria-labelledby pointing at the title",
+   "One step per coachmark; a multi-step walkthrough is the tour component"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-coachmark-root-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-coachmark-root-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-coachmark-root-elevation",
+   "semantic": "elevation.3",
+   "resolvedIn": "atlas-tokens.resolved.json"
+  }
+ ]
+}

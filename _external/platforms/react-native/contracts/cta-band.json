@@ -1,0 +1,128 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "cta-band",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-cta-band",
+  "el": [
+   "section"
+  ],
+  "source": "_core/contracts/cta-band.json"
+ },
+ "role": [
+  {
+   "source": "region (section with aria-labelledby)",
+   "native": "accessibilityLabel plus accessibilityRole where a matching role exists"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "aria-labelledby"
+ },
+ "variants": {},
+ "props": {
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the band never changes; the buttons inside keep their own states"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-cta-band",
+   "required": true,
+   "el": [
+    "section"
+   ]
+  },
+  "inner": {
+   "selector": ".atlas-cta-band__inner",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "content": {
+   "selector": ".atlas-cta-band__content",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-cta-band__title",
+   "required": true,
+   "el": [
+    "h2"
+   ]
+  },
+  "text": {
+   "selector": ".atlas-cta-band__text",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  },
+  "actions": {
+   "selector": ".atlas-cta-band__actions",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "region (section with aria-labelledby)",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves to the actions in DOM order"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Activate the focused button"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.3",
+   "1.4.11",
+   "2.4.3",
+   "2.5.8"
+  ],
+  "minTarget": "24px on links; buttons keep their 40px (44px on coarse pointers)",
+  "notes": [
+   "Use one heading for the band and one line of supporting text",
+   "Actions use the inverse and ghost-inverse button variants on this dark surface",
+   "Give the section an accessible name with aria-labelledby"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-cta-band-root-bg",
+   "semantic": "color.bg.inverse",
+   "token": "colorBgInverse"
+  },
+  {
+   "ref": "--atlas-component-cta-band-root-text",
+   "semantic": "color.text.inverse",
+   "token": "colorTextInverse"
+  },
+  {
+   "ref": "--atlas-component-cta-band-text-text",
+   "semantic": "color.text.inverse-secondary",
+   "token": "colorTextInverseSecondary"
+  }
+ ]
+}

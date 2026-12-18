@@ -1,0 +1,167 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "tree-view",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-tree",
+  "el": [
+   "ul"
+  ],
+  "source": "_core/contracts/tree-view.json"
+ },
+ "role": [
+  {
+   "source": "tree",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "treeitem",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  },
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {},
+ "props": {
+  "selection": {
+   "attr": "selection",
+   "type": "enum",
+   "values": [
+    "single"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "expanded": {
+   "selector": "[aria-expanded=true]"
+  },
+  "selected": {
+   "selector": "[aria-selected=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-tree",
+   "required": true,
+   "el": [
+    "ul"
+   ]
+  },
+  "row": {
+   "selector": ".atlas-tree__row",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-tree__toggle",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-tree__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-tree__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "tree",
+   "treeitem",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous visible item"
+   },
+   {
+    "keys": "Arrow toward inline-end",
+    "action": "Expand, or move to first child"
+   },
+   {
+    "keys": "Arrow toward inline-start",
+    "action": "Collapse, or move to parent"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last visible item"
+   },
+   {
+    "keys": "*",
+    "action": "Expand all siblings"
+   },
+   {
+    "keys": "Type a character",
+    "action": "Typeahead"
+   },
+   {
+    "keys": "Enter",
+    "action": "Activate (follows inner link)"
+   },
+   {
+    "keys": "Space",
+    "action": "Select"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.4.3",
+   "2.4.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "row height of at least 24px (44px on coarse pointers)",
+  "notes": [
+   "Nested DOM: aria-level/setsize/posinset are implied",
+   "Roving tabindex on treeitems; leaves have no aria-expanded",
+   "Single selection only in this version"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-tree-view-tree-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-tree-view-icon-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-tree-view-row-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "alert-dialog",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-alert-dialog",
+  "el": [
+   "dialog"
+  ],
+  "source": "_core/contracts/alert-dialog.json"
+ },
+ "role": [
+  {
+   "source": "alertdialog",
+   "native": "accessibilityViewIsModal with accessibilityLabel"
+  }
+ ],
+ "aria": {
+  "aria-describedby": "accessibilityHint",
+  "aria-labelledby": "aria-labelledby"
+ },
+ "variants": {
+  "data-tone": [
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ],
+  "data-atlas-escape": [
+   "block"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "data-atlas-escape": {
+   "attr": "data-atlas-escape",
+   "type": "enum",
+   "values": [
+    "block"
+   ]
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[open]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-alert-dialog",
+   "required": true,
+   "el": [
+    "dialog"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-alert-dialog__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "title": {
+   "selector": ".atlas-alert-dialog__title",
+   "required": true,
+   "el": [
+    "h2"
+   ]
+  },
+  "description": {
+   "selector": ".atlas-alert-dialog__description",
+   "required": true,
+   "el": [
+    "p"
+   ]
+  },
+  "footer": {
+   "selector": ".atlas-alert-dialog__footer",
+   "required": true,
+   "el": [
+    "form"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "alertdialog",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Cycle inside dialog"
+   },
+   {
+    "keys": "Escape",
+    "action": "Cancel (unless data-atlas-escape=\"block\")"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.1.2",
+   "2.4.3",
+   "2.5.8",
+   "3.3.4",
+   "4.1.2"
+  ],
+  "minTarget": "24px",
+  "notes": [
+   "aria-describedby is required (JS wires it from __description if missing)",
+   "Initial focus: [data-atlas-initial-focus], [autofocus], else first non-danger footer button",
+   "Never light-dismisses; closedby is forced to closerequest",
+   "data-atlas-escape=\"block\" ignores Esc for irreversible confirmations (actions remain)"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-alert-dialog-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-alert-dialog-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

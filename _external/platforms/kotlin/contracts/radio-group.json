@@ -1,0 +1,146 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "radio-group",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-radio-group",
+  "el": [
+   "fieldset"
+  ],
+  "source": "_core/contracts/radio-group.json"
+ },
+ "role": [
+  {
+   "source": "radio",
+   "native": "Modifier.semantics { role = Role.RadioButton } plus selectable"
+  },
+  {
+   "source": "group",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {
+  "aria-describedby": "Modifier.semantics { stateDescription = ... }"
+ },
+ "variants": {
+  "data-orientation": [
+   "vertical",
+   "horizontal"
+  ]
+ },
+ "props": {
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "vertical",
+    "horizontal"
+   ]
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "checked": {
+   "selector": ":checked"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"]"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-radio-group",
+   "required": true,
+   "el": [
+    "fieldset"
+   ]
+  },
+  "legend": {
+   "selector": ".atlas-radio-group__legend",
+   "required": true,
+   "el": [
+    "legend"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-radio-group__item",
+   "required": true,
+   "el": [
+    "label"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-radio-group__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-radio-group__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "radio",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Move and select (native)"
+   },
+   {
+    "keys": "Space",
+    "action": "Select focused"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.8",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Do not add role=radiogroup on the fieldset."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-radio-group-input-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-radio-group-input-text",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-radio-group-legend-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  }
+ ]
+}

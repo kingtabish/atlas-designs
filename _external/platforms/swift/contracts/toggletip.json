@@ -1,0 +1,116 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "toggletip",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-toggletip",
+  "el": [
+   "span"
+  ],
+  "source": "_core/contracts/toggletip.json"
+ },
+ "role": [
+  {
+   "source": "status",
+   "native": "AccessibilityNotification.Announcement"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-atlas-placement": [
+   "block-end",
+   "block-start",
+   "inline-end",
+   "inline-start"
+  ]
+ },
+ "props": {
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "enum",
+   "values": [
+    "block-end",
+    "block-start",
+    "inline-end",
+    "inline-start"
+   ]
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[aria-expanded=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-toggletip",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "trigger": {
+   "selector": ".atlas-toggletip__trigger",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "content": {
+   "selector": ".atlas-toggletip__content",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "status",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close, focus stays on trigger"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.5.8",
+   "4.1.3"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Text is re-written while visible so the role=status region announces it on every open",
+   "Trigger label names the subject (\"More information about fees\")"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-toggletip-content-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-toggletip-content-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-toggletip-trigger-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  }
+ ]
+}

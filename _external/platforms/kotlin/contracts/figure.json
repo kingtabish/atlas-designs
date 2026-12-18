@@ -1,0 +1,116 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "figure",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-figure",
+  "el": [
+   "figure"
+  ],
+  "source": "_core/contracts/figure.json"
+ },
+ "role": [
+  {
+   "source": "figure",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-ratio": [
+   "16-9",
+   "4-3",
+   "1-1",
+   "3-4"
+  ],
+  "data-fit": [
+   "contain"
+  ]
+ },
+ "props": {
+  "data-ratio": {
+   "attr": "data-ratio",
+   "type": "enum",
+   "values": [
+    "16-9",
+    "4-3",
+    "1-1",
+    "3-4"
+   ]
+  },
+  "data-fit": {
+   "attr": "data-fit",
+   "type": "enum",
+   "values": [
+    "contain"
+   ]
+  },
+  "data-bordered": {
+   "attr": "data-bordered",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the frame and caption never change state"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-figure",
+   "required": true
+  },
+  "media": {
+   "selector": ".atlas-figure__media",
+   "required": true
+  },
+  "caption": {
+   "selector": ".atlas-figure__caption",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "figure",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not interactive, focus passes through. The image's alt text is the figure's text"
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.2.1",
+   "1.4.5"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "alt required; alt=\"\" only when decorative",
+   "Videos need captions"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-figure-media-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-figure-media-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  },
+  {
+   "ref": "--atlas-component-figure-caption-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

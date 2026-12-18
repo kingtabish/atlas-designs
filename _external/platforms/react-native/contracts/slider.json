@@ -1,0 +1,137 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "slider",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-slider",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/slider.json"
+ },
+ "role": [
+  {
+   "source": "slider",
+   "native": "accessibilityRole=\"adjustable\" plus accessibilityValue"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {
+  "data-range": {
+   "attr": "data-range",
+   "type": "boolean"
+  },
+  "data-atlas-unit": {
+   "attr": "data-atlas-unit",
+   "type": "string"
+  }
+ },
+ "states": {
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"]"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-slider",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-slider__label",
+   "required": true,
+   "el": [
+    "label",
+    "span"
+   ]
+  },
+  "output": {
+   "selector": ".atlas-slider__output",
+   "required": false,
+   "el": [
+    "output"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-slider__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "rail": {
+   "selector": ".atlas-slider__rail",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  },
+  "number": {
+   "selector": ".atlas-slider__number",
+   "required": false,
+   "el": [
+    "input"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "slider",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Step"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Big step"
+   },
+   {
+    "keys": "Home, End",
+    "action": "Min, max"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "2.5.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (thumb 24px, 32px on coarse pointers)",
+  "notes": []
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-slider-label-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-slider-output-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-slider-input-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  }
+ ]
+}

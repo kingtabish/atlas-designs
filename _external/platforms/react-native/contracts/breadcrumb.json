@@ -1,0 +1,109 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "breadcrumb",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-breadcrumb",
+  "el": [
+   "nav"
+  ],
+  "source": "_core/contracts/breadcrumb.json"
+ },
+ "role": [
+  {
+   "source": "navigation",
+   "native": "accessibilityRole=\"navigation\""
+  }
+ ],
+ "aria": {
+  "aria-label": "accessibilityLabel"
+ },
+ "variants": {},
+ "props": {
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "current": {
+   "selector": "[aria-current=page]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-breadcrumb",
+   "required": true,
+   "el": [
+    "nav"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-breadcrumb__list",
+   "required": true,
+   "el": [
+    "ol"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-breadcrumb__item",
+   "required": true,
+   "el": [
+    "li"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-breadcrumb__link",
+   "required": true,
+   "el": [
+    "a"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "navigation",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Follow link"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.1",
+   "2.1.1",
+   "2.4.8",
+   "2.5.8"
+  ],
+  "minTarget": "24px",
+  "notes": [
+   "ol with role=list keeps list semantics in Safari",
+   "Separator is not read by screen readers"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-breadcrumb-link-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-breadcrumb-link-text-primary",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-breadcrumb-item-border",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

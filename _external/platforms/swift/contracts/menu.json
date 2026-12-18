@@ -1,0 +1,220 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "menu",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-menu",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/menu.json"
+ },
+ "role": [
+  {
+   "source": "menu",
+   "native": "native Menu with .isButton on its trigger"
+  },
+  {
+   "source": "menuitem",
+   "native": ".isButton with accessibilityLabel"
+  },
+  {
+   "source": "menuitemcheckbox",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "menuitemradio",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "separator",
+   "native": ".accessibilityHidden(true)"
+  },
+  {
+   "source": "group",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  },
+  {
+   "source": "none",
+   "native": ".accessibilityHidden(true)"
+  }
+ ],
+ "aria": {
+  "aria-label": ".accessibilityLabel",
+  "aria-labelledby": ".accessibilityLabel(Text(...))"
+ },
+ "variants": {
+  "data-variant": [
+   "danger"
+  ],
+  "data-atlas-placement": [
+   "block-end",
+   "block-start"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "danger"
+   ]
+  },
+  "data-atlas-placement": {
+   "attr": "data-atlas-placement",
+   "type": "enum",
+   "values": [
+    "block-end",
+    "block-start"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  },
+  "data-atlas-align": {
+   "attr": "data-atlas-align",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": ":popover-open"
+  },
+  "checked": {
+   "selector": "[aria-checked=true]"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-menu",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-menu__item",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "separator": {
+   "selector": ".atlas-menu__separator",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "group-label": {
+   "selector": ".atlas-menu__group-label",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "check": {
+   "selector": ".atlas-menu__check",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "menu",
+   "menuitem",
+   "menuitemcheckbox",
+   "menuitemradio",
+   "separator",
+   "group",
+   "none"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space / ArrowDown",
+    "action": "Open, focus first item"
+   },
+   {
+    "keys": "ArrowUp (on trigger)",
+    "action": "Open, focus last item"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous item (wraps)"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last item"
+   },
+   {
+    "keys": "Type a character",
+    "action": "Typeahead"
+   },
+   {
+    "keys": "Arrow toward inline-end",
+    "action": "Open submenu"
+   },
+   {
+    "keys": "Arrow toward inline-start",
+    "action": "Close submenu"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close, focus returns to trigger"
+   },
+   {
+    "keys": "Tab",
+    "action": "Close, focus moves on"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.4.3",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "item height of at least 24px (44px on coarse pointers)",
+  "notes": [
+   "Items are native buttons: click/Enter/Space need no ARIA key code",
+   "Submenu elements must be nested inside the parent menu in the DOM",
+   "Disabled items stay focusable (aria-disabled)",
+   "Tab closes the menu and continues from the trigger"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-menu-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-menu-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-menu-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}

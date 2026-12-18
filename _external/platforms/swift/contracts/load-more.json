@@ -1,0 +1,112 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "load-more",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-load-more",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/load-more.json"
+ },
+ "role": [
+  {
+   "source": "status",
+   "native": "AccessibilityNotification.Announcement"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-align": [
+   "start"
+  ],
+  "data-state": [
+   "loading"
+  ]
+ },
+ "props": {
+  "data-align": {
+   "attr": "data-align",
+   "type": "enum",
+   "values": [
+    "start"
+   ]
+  },
+  "data-state": {
+   "attr": "data-state",
+   "type": "enum",
+   "values": [
+    "loading"
+   ]
+  }
+ },
+ "states": {
+  "loading": {
+   "selector": "data-state=loading: .atlas-load-more__status states the wait in words"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-load-more",
+   "required": true
+  },
+  "status": {
+   "selector": ".atlas-load-more__status",
+   "required": true
+  }
+ },
+ "a11y": {
+  "role": "status",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Moves to the button"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Appends the next page"
+   }
+  ],
+  "wcag": [
+   "1.4.3",
+   "2.4.7",
+   "2.5.8",
+   "4.1.3"
+  ],
+  "minTarget": "24px from the button inside (44px on coarse pointers)",
+  "notes": [
+   "The status line says where the list is, so the button's effect is announced without moving focus",
+   "While loading, set aria-busy on the button and say so in the status line",
+   "Never remove the button while it has focus: disable it after focus moves"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-load-more-status-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  },
+  {
+   "ref": "--atlas-component-load-more-status-text-loading",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-load-more-root-gap",
+   "semantic": "density.space.2",
+   "token": {
+    "comfortable": "densitySpace2Comfortable",
+    "compact": "densitySpace2Compact",
+    "spacious": "densitySpace2Spacious"
+   }
+  }
+ ]
+}

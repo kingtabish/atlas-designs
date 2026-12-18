@@ -1,0 +1,136 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "tag",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-tag",
+  "el": [
+   "button",
+   "li",
+   "span"
+  ],
+  "source": "_core/contracts/tag.json"
+ },
+ "role": [
+  {
+   "source": "list",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-pressed": ".isSelected plus .accessibilityValue"
+ },
+ "variants": {
+  "data-tone": [
+   "neutral",
+   "brand",
+   "info",
+   "success",
+   "warning",
+   "danger"
+  ]
+ },
+ "props": {
+  "data-tone": {
+   "attr": "data-tone",
+   "type": "enum",
+   "values": [
+    "neutral",
+    "brand",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "aria-pressed": {
+   "attr": "aria-pressed",
+   "type": "boolean"
+  },
+  "data-atlas-field": {
+   "attr": "data-atlas-field",
+   "type": "string"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  }
+ },
+ "states": {
+  "pressed": {
+   "selector": "[aria-pressed=true] on a toggle tag"
+  },
+  "selected": {
+   "selector": "[aria-selected=true] on a selectable tag"
+  },
+  "hover": {
+   "selector": ":hover on .atlas-tag__remove"
+  }
+ },
+ "slots": {
+  "group": {
+   "selector": ".atlas-tag-group",
+   "required": false
+  },
+  "root": {
+   "selector": ".atlas-tag",
+   "required": true
+  },
+  "label": {
+   "selector": ".atlas-tag__label",
+   "required": true
+  },
+  "remove": {
+   "selector": ".atlas-tag__remove",
+   "required": false
+  }
+ },
+ "a11y": {
+  "role": "list",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, Space",
+    "action": "Remove the tag (on the remove button)"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "2.5.3",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Focus moves to the next remove button after removal, else the group",
+   "Tag input is combobox [multiple], not this component",
+   "aria-label on remove: \"Remove <tag>\"",
+   "aria-selected/aria-pressed for selectable"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-tag-root-bg",
+   "semantic": "color.bg.surface-sunken",
+   "token": "colorBgSurfaceSunken"
+  },
+  {
+   "ref": "--atlas-component-tag-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-tag-root-border",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  }
+ ]
+}

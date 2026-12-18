@@ -1,0 +1,118 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "button-group",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-button-group",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/button-group.json"
+ },
+ "role": [
+  {
+   "source": "group",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {
+  "aria-label": "Semantics(label: ...)"
+ },
+ "variants": {
+  "data-orientation": [
+   "horizontal",
+   "vertical"
+  ],
+  "data-align": [
+   "start",
+   "end"
+  ]
+ },
+ "props": {
+  "data-attached": {
+   "attr": "data-attached",
+   "type": "boolean"
+  },
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "horizontal",
+    "vertical"
+   ]
+  },
+  "data-align": {
+   "attr": "data-align",
+   "type": "enum",
+   "values": [
+    "start",
+    "end"
+   ]
+  },
+  "data-block": {
+   "attr": "data-block",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "attached hover": {
+   "selector": "data-attached: :hover on a child lifts it above its neighbours"
+  },
+  "attached focus": {
+   "selector": "data-attached: :focus-visible on a child"
+  },
+  "attached pressed": {
+   "selector": "data-attached: [aria-pressed=\"true\"] on a child"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-button-group",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "group",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Move between buttons"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "2.1.1",
+   "4.1.2"
+  ],
+  "minTarget": "24px from the buttons inside (44px coarse pointer); the group adds no target of its own",
+  "notes": [
+   "Use toolbar (arrow-key roving) only for 3 or more controls that need it."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-button-group-root-gap",
+   "semantic": "density.gap-control",
+   "token": {
+    "comfortable": "densityGapControlComfortable",
+    "compact": "densityGapControlCompact",
+    "spacious": "densityGapControlSpacious"
+   }
+  }
+ ]
+}

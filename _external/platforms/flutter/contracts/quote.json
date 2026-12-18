@@ -1,0 +1,105 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "quote",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-quote",
+  "el": [
+   "figure"
+  ],
+  "source": "_core/contracts/quote.json"
+ },
+ "role": [
+  {
+   "source": "figure",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-variant": [
+   "pull",
+   "card"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "pull",
+    "card"
+   ]
+  }
+ },
+ "states": {
+  "none": {
+   "selector": "static: the quote, its mark and the caption never change state"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-quote",
+   "required": true,
+   "el": [
+    "figure"
+   ]
+  },
+  "text": {
+   "selector": ".atlas-quote__text",
+   "required": true,
+   "el": [
+    "blockquote"
+   ]
+  },
+  "caption": {
+   "selector": ".atlas-quote__caption",
+   "required": false,
+   "el": [
+    "figcaption"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "figure",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "None",
+    "action": "Not interactive, focus passes through"
+   }
+  ],
+  "wcag": [
+   "1.3.1"
+  ],
+  "minTarget": "n/a, not interactive",
+  "notes": [
+   "figure ties the quote to its attribution",
+   "cite holds the title of a work, not the person's name alone"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-quote-text-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-quote-text-border",
+   "semantic": "color.border.brand",
+   "token": "colorBorderBrand"
+  },
+  {
+   "ref": "--atlas-component-quote-caption-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "skip-link",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-skip-link",
+  "el": [
+   "a"
+  ],
+  "source": "_core/contracts/skip-link.json"
+ },
+ "role": [
+  {
+   "source": "link",
+   "native": ".isLink"
+  }
+ ],
+ "aria": {},
+ "variants": {},
+ "props": {},
+ "states": {
+  "focus": {
+   "selector": ":focus"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-skip-link",
+   "required": true,
+   "el": [
+    "a"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "link",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter",
+    "action": "Move focus to main"
+   }
+  ],
+  "wcag": [
+   "2.1.1",
+   "2.4.1",
+   "2.4.11",
+   "2.4.7"
+  ],
+  "minTarget": "44px",
+  "notes": [
+   "Target needs id and tabindex=\"-1\" (main[tabindex=-1])",
+   "Shown above a sticky header; target gets scroll-margin from --atlas-layout-sticky-offset"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-skip-link-root-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  },
+  {
+   "ref": "--atlas-component-skip-link-root-text",
+   "semantic": "color.text.link",
+   "token": "colorTextLink"
+  },
+  {
+   "ref": "--atlas-component-skip-link-root-border",
+   "semantic": "color.border.focus",
+   "token": "colorBorderFocus"
+  }
+ ]
+}

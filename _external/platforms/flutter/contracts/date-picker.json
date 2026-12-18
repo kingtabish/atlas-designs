@@ -1,0 +1,197 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "date-picker",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": "atlas-date-picker",
+  "el": [
+   "atlas-date-picker"
+  ],
+  "source": "_core/contracts/date-picker.json"
+ },
+ "role": [
+  {
+   "source": "dialog",
+   "native": "showDialog with Semantics(scopesRoute: true, namesRoute: true)"
+  },
+  {
+   "source": "grid",
+   "native": "GridView with cell semantics"
+  },
+  {
+   "source": "gridcell",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {
+  "aria-labelledby": "Semantics(label: ...) from the label widget"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "range": {
+   "attr": "range",
+   "type": "boolean"
+  },
+  "calendar": {
+   "attr": "calendar",
+   "type": "enum",
+   "values": [
+    "gregory",
+    "..."
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-labelledby": {
+   "attr": "aria-labelledby",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "toggle[aria-expanded=\"true\"]"
+  },
+  "invalid": {
+   "selector": "aria-invalid=\"true\""
+  },
+  "disabled": {
+   "selector": "[disabled]"
+  }
+ },
+ "slots": {
+  "control": {
+   "selector": ".atlas-date-picker__control",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-date-picker__input",
+   "required": false,
+   "el": [
+    "input"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-date-picker__toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "popup": {
+   "selector": ".atlas-date-picker__popup",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "grid": {
+   "selector": ".atlas-date-picker__grid",
+   "required": false,
+   "el": [
+    "table"
+   ]
+  },
+  "day": {
+   "selector": ".atlas-date-picker__day",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "dialog",
+   "grid",
+   "gridcell"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Arrow keys",
+    "action": "Day or week (flip in )"
+   },
+   {
+    "keys": "Home, End",
+    "action": "Start, end of week"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Month"
+   },
+   {
+    "keys": "Shift+PageUp/Down",
+    "action": "Year"
+   },
+   {
+    "keys": "Enter, Space",
+    "action": "Select"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close, focus the button"
+   },
+   {
+    "keys": "Alt+ArrowDown",
+    "action": "Open from input"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "2.1.1",
+   "2.5.7",
+   "2.5.8",
+   "3.3.2",
+   "3.3.7",
+   "4.1.2"
+  ],
+  "minTarget": "40px day cells (44px coarse)",
+  "notes": [
+   "Typed entry always works.",
+   "Server markup is input type=date.",
+   "Security regression: all popup DOM is built with createElement/textContent/setAttribute; data-atlas-label-* values are text only (an escaped <img onerror> label must stay inert).",
+   "Popup is clamped to the viewport, scrolls, and its day cells shrink to fit 320px.",
+   "Range: give the element role=group + aria-labelledby; each input gets its own name (group label, Start date / End date)."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-date-picker-control-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-date-picker-control-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-date-picker-popup-bg",
+   "semantic": "color.bg.surface-raised",
+   "token": "colorBgSurfaceRaised"
+  }
+ ]
+}

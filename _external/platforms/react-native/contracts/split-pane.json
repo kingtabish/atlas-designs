@@ -1,0 +1,165 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "react-native",
+ "name": "split-pane",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-split-pane",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/split-pane.json"
+ },
+ "role": [
+  {
+   "source": "separator",
+   "native": "importantForAccessibility=\"no\""
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-orientation": [
+   "horizontal",
+   "vertical"
+  ],
+  "data-variant": [
+   "bordered"
+  ]
+ },
+ "props": {
+  "data-orientation": {
+   "attr": "data-orientation",
+   "type": "enum",
+   "values": [
+    "horizontal",
+    "vertical"
+   ]
+  },
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "bordered"
+   ]
+  },
+  "data-atlas-size": {
+   "attr": "data-atlas-size",
+   "type": "string"
+  },
+  "data-atlas-split-pane": {
+   "attr": "data-atlas-split-pane",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "collapsed": {
+   "selector": "[data-collapsed]"
+  },
+  "dragging": {
+   "selector": "[data-dragging]"
+  },
+  "disabled": {
+   "selector": ".atlas-split-pane__separator[aria-disabled=\"true\"]"
+  },
+  "not collapsible": {
+   "selector": "data-atlas-collapsible=false"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-split-pane",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "pane": {
+   "selector": ".atlas-split-pane__pane",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "separator": {
+   "selector": ".atlas-split-pane__separator",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "separator",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab",
+    "action": "Focus the separator (one tab stop)"
+   },
+   {
+    "keys": "ArrowRight",
+    "action": "Side by side: grow the primary pane by one step"
+   },
+   {
+    "keys": "ArrowLeft",
+    "action": "Side by side: shrink the primary pane by one step"
+   },
+   {
+    "keys": "ArrowDown, ArrowUp",
+    "action": "Stacked: grow or shrink the primary pane by one step"
+   },
+   {
+    "keys": "PageUp, PageDown",
+    "action": "Grow or shrink by four steps"
+   },
+   {
+    "keys": "Home, End",
+    "action": "Primary pane to its minimum or maximum size"
+   },
+   {
+    "keys": "Enter",
+    "action": "Collapse the primary pane, or restore it (unless data-atlas-collapsible=\"false\")"
+   }
+  ],
+  "wcag": [
+   "1.3.1",
+   "1.4.11",
+   "1.4.10",
+   "2.1.1",
+   "2.4.7",
+   "2.5.7",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (the separator is a 24px wide gutter with a centred line and grip)",
+  "notes": [
+   "The separator is focusable with aria-valuenow, the primary pane size as a percentage of the space beside it. aria-controls names the primary pane.",
+   "aria-orientation is vertical for side by side panes (the line is vertical) and horizontal for stacked panes, as in the APG pattern.",
+   "Collapsing sets aria-valuenow to 0 with aria-valuetext \"Collapsed\" and makes the collapsed pane inert so its controls leave the tab order.",
+   "The divider line is 3:1 against the surface and the grip is a shape, so the handle is visible without colour. Pointer dragging has a keyboard equivalent (2.5.7)."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-split-pane-root-line",
+   "semantic": "color.border.strong",
+   "token": "colorBorderStrong"
+  },
+  {
+   "ref": "--atlas-component-split-pane-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-split-pane-separator-bg",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  }
+ ]
+}

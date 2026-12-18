@@ -1,0 +1,191 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "context-menu",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-context-menu",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/context-menu.json"
+ },
+ "role": [
+  {
+   "source": "menu",
+   "native": "DropdownMenu with Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "menuitem",
+   "native": "Modifier.semantics { role = Role.Button }"
+  },
+  {
+   "source": "menuitemcheckbox",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "menuitemradio",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  },
+  {
+   "source": "separator",
+   "native": "Modifier.clearAndSetSemantics { }"
+  },
+  {
+   "source": "group",
+   "native": "native semantics role plus contentDescription and stateDescription"
+  }
+ ],
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }"
+ },
+ "variants": {},
+ "props": {
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "[data-state=open] (on the region)"
+  },
+  "checked": {
+   "selector": "[aria-checked=true] (menu item)"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true] (menu item)"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "region": {
+   "selector": ".atlas-context-region",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "menu": {
+   "selector": ".atlas-context-menu",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "item": {
+   "selector": ".atlas-menu__item",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "separator": {
+   "selector": ".atlas-menu__separator",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "hint": {
+   "selector": ".atlas-context-menu__hint",
+   "required": false,
+   "el": [
+    "p"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "menu",
+   "menuitem",
+   "menuitemcheckbox",
+   "menuitemradio",
+   "separator",
+   "group"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Shift+F10 / Menu key",
+    "action": "Open the menu at the focused element and focus the first item"
+   },
+   {
+    "keys": "ArrowDown / ArrowUp",
+    "action": "Next / previous item (wraps)"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last item"
+   },
+   {
+    "keys": "Type a character",
+    "action": "Typeahead to an item"
+   },
+   {
+    "keys": "Arrow toward inline-end",
+    "action": "Open a submenu"
+   },
+   {
+    "keys": "Arrow toward inline-start",
+    "action": "Close the submenu, focus its opener"
+   },
+   {
+    "keys": "Enter / Space",
+    "action": "Activate the item and close the menu"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the menu, focus returns to where it was"
+   },
+   {
+    "keys": "Tab",
+    "action": "Close the menu and continue from the region"
+   }
+  ],
+  "wcag": [
+   "1.4.13",
+   "2.1.1",
+   "2.1.2",
+   "2.4.3",
+   "2.4.7",
+   "2.5.1",
+   "2.5.8",
+   "3.2.1",
+   "4.1.2"
+  ],
+  "minTarget": "item height of at least 24px (44px on coarse pointers)",
+  "notes": [
+   "Never the only way to reach an action: right-click, long press and Shift+F10 are all hidden gestures, so every action must also be reachable through a visible control (a \"more\" menu button)",
+   "The region that owns the menu must be keyboard focusable (tabindex=\"0\" or contain focusable children) so Shift+F10 and the Menu key work",
+   "Touch: a long press (500ms, cancelled by moving more than 10px) opens it; the finger that pressed cannot activate an item in the first 350ms",
+   "The menu closes on scroll and resize because it is anchored to a point. Escape and outside click close it and focus returns to where it was",
+   "Native context menus stay in text fields unless the region sets data-atlas-inputs"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-context-menu-context-region-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-context-menu-context-region-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-context-menu-hint-text",
+   "semantic": "color.text.secondary",
+   "token": "colorTextSecondary"
+  }
+ ]
+}

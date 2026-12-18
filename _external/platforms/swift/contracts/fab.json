@@ -1,0 +1,183 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "fab",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-fab",
+  "el": [
+   "button"
+  ],
+  "source": "_core/contracts/fab.json"
+ },
+ "role": [
+  {
+   "source": "Native button",
+   "native": "native control role plus .accessibilityLabel and .accessibilityValue"
+  }
+ ],
+ "aria": {
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
+  "aria-label": ".accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "secondary",
+   "accent"
+  ],
+  "data-size": [
+   "sm",
+   "lg"
+  ],
+  "data-shape": [
+   "square"
+  ],
+  "data-position": [
+   "end",
+   "start",
+   "center"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "secondary",
+    "accent"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "lg"
+   ]
+  },
+  "data-shape": {
+   "attr": "data-shape",
+   "type": "enum",
+   "values": [
+    "square"
+   ]
+  },
+  "data-extended": {
+   "attr": "data-extended",
+   "type": "boolean"
+  },
+  "data-position": {
+   "attr": "data-position",
+   "type": "enum",
+   "values": [
+    "end",
+    "start",
+    "center"
+   ]
+  },
+  "data-contain": {
+   "attr": "data-contain",
+   "type": "boolean"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-collapsed": {
+   "attr": "data-collapsed",
+   "type": "boolean"
+  }
+ },
+ "states": {
+  "hover": {
+   "selector": ":hover"
+  },
+  "active": {
+   "selector": ":active"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  },
+  "disabled": {
+   "selector": "[aria-disabled=true]"
+  },
+  "collapsed": {
+   "selector": "[data-collapsed]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-fab",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-fab__label",
+   "required": false,
+   "el": [
+    "span"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "Native button",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Activate"
+   },
+   {
+    "keys": "Escape",
+    "action": "Dismiss the tooltip (focus stays)"
+   },
+   {
+    "keys": "Tab",
+    "action": "Focus. The tooltip shows on keyboard focus"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "2.1.1",
+   "2.4.11",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "40px visual (sm), 44px hit area on coarse pointers",
+  "notes": [
+   "Icon-only: aria-label is required. The tooltip repeats it for sighted pointer and keyboard users",
+   "Extended: the visible label is the accessible name. A collapsed extended FAB keeps its label for assistive technology",
+   "A fixed FAB adds scroll-padding so focused content is not hidden behind it (2.4.11) and sits above a fixed bottom-navigation",
+   "Use aria-disabled instead of disabled when the button should stay focusable"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-fab-root-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-fab-root-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  },
+  {
+   "ref": "--atlas-component-fab-root-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  }
+ ]
+}

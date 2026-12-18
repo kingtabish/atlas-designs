@@ -1,0 +1,165 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "icon-button",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-icon-button",
+  "el": [
+   "button"
+  ],
+  "source": "_core/contracts/icon-button.json"
+ },
+ "role": [
+  {
+   "source": "button",
+   "native": ".isButton (accessibilityAddTraits)"
+  }
+ ],
+ "aria": {
+  "aria-busy": ".accessibilityValue(\"Loading\")",
+  "aria-controls": ".accessibilityHint naming the controlled region",
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
+  "aria-expanded": ".accessibilityValue(expanded ? \"Expanded\" : \"Collapsed\")",
+  "aria-haspopup": ".accessibilityHint(\"Opens menu\")",
+  "aria-label": ".accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "ghost",
+   "primary",
+   "secondary",
+   "danger"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "ghost",
+    "primary",
+    "secondary",
+    "danger"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-controls": {
+   "attr": "aria-controls",
+   "type": "string"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  },
+  "aria-haspopup": {
+   "attr": "aria-haspopup",
+   "type": "enum",
+   "values": [
+    "menu"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-copy-button": {
+   "attr": "data-atlas-copy-button",
+   "type": "boolean"
+  },
+  "data-atlas-copy-target": {
+   "attr": "data-atlas-copy-target",
+   "type": "string"
+  },
+  "data-atlas-tooltip": {
+   "attr": "data-atlas-tooltip",
+   "type": "string"
+  }
+ },
+ "states": {
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-icon-button",
+   "required": true,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "button",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, Space",
+    "action": "Activate"
+   }
+  ],
+  "wcag": [
+   "1.1.1",
+   "1.4.11",
+   "2.1.1",
+   "2.5.3",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "A tooltip is extra help, never the name."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-icon-button-root-text",
+   "semantic": "color.action.ghost.text",
+   "token": "colorActionGhostText"
+  },
+  {
+   "ref": "--atlas-component-icon-button-root-bg-hover",
+   "semantic": "color.action.ghost.bg-hover",
+   "token": "colorActionGhostBgHover"
+  },
+  {
+   "ref": "--atlas-component-icon-button-root-bg-active",
+   "semantic": "color.action.ghost.bg-active",
+   "token": "colorActionGhostBgActive"
+  }
+ ]
+}

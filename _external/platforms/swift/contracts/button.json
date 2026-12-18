@@ -1,0 +1,238 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "swift",
+ "name": "button",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-button",
+  "el": [
+   "a",
+   "button"
+  ],
+  "source": "_core/contracts/button.json"
+ },
+ "role": [
+  {
+   "source": "button",
+   "native": ".isButton (accessibilityAddTraits)"
+  }
+ ],
+ "aria": {
+  "aria-busy": ".accessibilityValue(\"Loading\")",
+  "aria-controls": ".accessibilityHint naming the controlled region",
+  "aria-describedby": ".accessibilityHint",
+  "aria-disabled": ".disabled(true) plus .accessibilityValue(\"Disabled\")",
+  "aria-expanded": ".accessibilityValue(expanded ? \"Expanded\" : \"Collapsed\")",
+  "aria-haspopup": ".accessibilityHint(\"Opens menu\")",
+  "aria-label": ".accessibilityLabel"
+ },
+ "variants": {
+  "data-variant": [
+   "primary",
+   "secondary",
+   "ghost",
+   "danger",
+   "link",
+   "inverse",
+   "ghost-inverse"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "primary",
+    "secondary",
+    "ghost",
+    "danger",
+    "link",
+    "inverse",
+    "ghost-inverse"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-controls": {
+   "attr": "aria-controls",
+   "type": "string"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-disabled": {
+   "attr": "aria-disabled",
+   "type": "boolean"
+  },
+  "aria-expanded": {
+   "attr": "aria-expanded",
+   "type": "boolean"
+  },
+  "aria-haspopup": {
+   "attr": "aria-haspopup",
+   "type": "enum",
+   "values": [
+    "menu"
+   ]
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  },
+  "data-atlas-close": {
+   "attr": "data-atlas-close",
+   "type": "boolean"
+  },
+  "data-atlas-copy-button": {
+   "attr": "data-atlas-copy-button",
+   "type": "boolean"
+  },
+  "data-atlas-copy-text": {
+   "attr": "data-atlas-copy-text",
+   "type": "string"
+  },
+  "data-atlas-initial-focus": {
+   "attr": "data-atlas-initial-focus",
+   "type": "boolean"
+  },
+  "data-atlas-label-announce-copied": {
+   "attr": "data-atlas-label-announce-copied",
+   "type": "string"
+  },
+  "data-atlas-label-copied": {
+   "attr": "data-atlas-label-copied",
+   "type": "string"
+  },
+  "data-atlas-sheet": {
+   "attr": "data-atlas-sheet",
+   "type": "string"
+  },
+  "data-atlas-tour-start": {
+   "attr": "data-atlas-tour-start",
+   "type": "string"
+  },
+  "type": {
+   "attr": "type",
+   "type": "enum",
+   "values": [
+    "button",
+    "submit",
+    "reset"
+   ],
+   "default": "button",
+   "required": true
+  }
+ },
+ "states": {
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "disabled-focusable": {
+   "selector": "[aria-disabled=\"true\"]"
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]",
+   "when": {
+    "aria-busy": "true"
+   },
+   "requires": {
+    "aria-disabled": "true"
+   },
+   "description": "Keep focus. aria-busy must be paired with aria-disabled; the click handler ignores activation."
+  },
+  "focus": {
+   "selector": ":focus-visible"
+  },
+  "hover": {
+   "selector": ":hover"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-button",
+   "required": true,
+   "el": [
+    "button",
+    "a"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-button__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "button",
+  "name": {
+   "from": [
+    "text",
+    "aria-label"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter, Space",
+    "action": "Activate"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "1.4.3",
+   "2.1.1",
+   "2.4.7",
+   "2.5.3",
+   "2.5.8",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Always set type.",
+   "aria-busy keeps focus; also set aria-disabled and ignore clicks in your handler.",
+   "inverse and ghost-inverse are for inverse surfaces; their focus ring uses the inverse focus token"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-button-primary-bg",
+   "semantic": "color.action.primary.bg",
+   "token": "colorActionPrimaryBg"
+  },
+  {
+   "ref": "--atlas-component-button-primary-bg-hover",
+   "semantic": "color.action.primary.bg-hover",
+   "token": "colorActionPrimaryBgHover"
+  },
+  {
+   "ref": "--atlas-component-button-primary-bg-active",
+   "semantic": "color.action.primary.bg-active",
+   "token": "colorActionPrimaryBgActive"
+  },
+  {
+   "ref": "--atlas-component-button-primary-text",
+   "semantic": "color.action.primary.text",
+   "token": "colorActionPrimaryText"
+  }
+ ]
+}

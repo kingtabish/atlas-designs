@@ -1,0 +1,213 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "flutter",
+ "name": "time-picker",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-time-picker",
+  "el": [
+   "div"
+  ],
+  "source": "_core/contracts/time-picker.json"
+ },
+ "role": [
+  {
+   "source": "combobox",
+   "native": "DropdownButtonFormField with Semantics(label: ...)"
+  },
+  {
+   "source": "listbox",
+   "native": "ListView with Semantics(label: ...)"
+  },
+  {
+   "source": "option",
+   "native": "Semantics(label: ..., value: ...) on the native widget"
+  }
+ ],
+ "aria": {},
+ "variants": {
+  "data-variant": [
+   "native",
+   "listbox"
+  ],
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-variant": {
+   "attr": "data-variant",
+   "type": "enum",
+   "values": [
+    "native",
+    "listbox"
+   ]
+  },
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "data-atlas-hour-cycle": {
+   "attr": "data-atlas-hour-cycle",
+   "type": "string"
+  },
+  "data-atlas-max": {
+   "attr": "data-atlas-max",
+   "type": "string"
+  },
+  "data-atlas-min": {
+   "attr": "data-atlas-min",
+   "type": "string"
+  },
+  "data-atlas-name": {
+   "attr": "data-atlas-name",
+   "type": "string"
+  },
+  "data-atlas-step": {
+   "attr": "data-atlas-step",
+   "type": "string"
+  },
+  "data-atlas-time-picker": {
+   "attr": "data-atlas-time-picker",
+   "type": "boolean"
+  },
+  "data-atlas-value": {
+   "attr": "data-atlas-value",
+   "type": "string"
+  }
+ },
+ "states": {
+  "open": {
+   "selector": "input[aria-expanded=\"true\"]"
+  },
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"]"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "read only": {
+   "selector": "[readonly]"
+  },
+  "active option": {
+   "selector": "[data-active]"
+  },
+  "selected option": {
+   "selector": "[aria-selected=\"true\"]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-time-picker",
+   "required": true,
+   "el": [
+    "div"
+   ]
+  },
+  "input": {
+   "selector": ".atlas-time-picker__input",
+   "required": true,
+   "el": [
+    "input"
+   ]
+  },
+  "toggle": {
+   "selector": ".atlas-time-picker__toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-time-picker__list",
+   "required": false,
+   "el": [
+    "ul"
+   ]
+  },
+  "option": {
+   "selector": ".atlas-time-picker__option",
+   "required": false,
+   "el": [
+    "li"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "combobox",
+   "listbox",
+   "option"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "ArrowDown, ArrowUp",
+    "action": "Open the list, then move the highlight"
+   },
+   {
+    "keys": "PageDown, PageUp",
+    "action": "Move the highlight by six options"
+   },
+   {
+    "keys": "Enter",
+    "action": "Choose the highlighted option, or commit the typed time"
+   },
+   {
+    "keys": "Escape",
+    "action": "Close the list, or restore the last value"
+   },
+   {
+    "keys": "Tab",
+    "action": "Close the list and commit the typed time"
+   }
+  ],
+  "wcag": [
+   "1.3.5",
+   "1.4.11",
+   "2.1.1",
+   "2.4.7",
+   "2.5.8",
+   "3.3.1",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Typed entry always works in the listbox variant: 930, 9:30 pm and 21:30 are all understood.",
+   "DOM focus stays in the input; the highlighted option is exposed with aria-activedescendant.",
+   "The value is submitted as HH:MM (24 hour) whatever the display format.",
+   "The native variant follows the page language for 12 or 24 hour display; use the listbox variant to force one."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-time-picker-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-time-picker-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-time-picker-root-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  }
+ ]
+}

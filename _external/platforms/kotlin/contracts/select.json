@@ -1,0 +1,173 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "select",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-select",
+  "el": [
+   "select"
+  ],
+  "source": "_core/contracts/select.json"
+ },
+ "role": [
+  {
+   "source": "combobox",
+   "native": "Modifier.semantics { role = Role.DropdownList }"
+  },
+  {
+   "source": "listbox",
+   "native": "LazyColumn with Modifier.semantics { role = Role.DropdownList }"
+  }
+ ],
+ "aria": {
+  "aria-busy": "Modifier.semantics { stateDescription = \"Loading\" }",
+  "aria-describedby": "Modifier.semantics { stateDescription = ... }",
+  "aria-invalid": "Modifier.semantics { error(...) }",
+  "aria-label": "Modifier.semantics { contentDescription = ... }"
+ },
+ "variants": {
+  "data-size": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "props": {
+  "data-size": {
+   "attr": "data-size",
+   "type": "enum",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  "aria-busy": {
+   "attr": "aria-busy",
+   "type": "boolean"
+  },
+  "aria-describedby": {
+   "attr": "aria-describedby",
+   "type": "string"
+  },
+  "aria-invalid": {
+   "attr": "aria-invalid",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "invalid": {
+   "selector": "[aria-invalid=\"true\"], :user-invalid"
+  },
+  "disabled": {
+   "selector": ":disabled"
+  },
+  "loading": {
+   "selector": "[aria-busy=\"true\"]"
+  }
+ },
+ "slots": {
+  "wrap": {
+   "selector": ".atlas-select-wrap",
+   "required": false,
+   "el": [
+    "div"
+   ]
+  },
+  "root": {
+   "selector": ".atlas-select",
+   "required": true,
+   "el": [
+    "select"
+   ]
+  }
+ },
+ "a11y": {
+  "role": [
+   "combobox",
+   "listbox"
+  ],
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Tab / Shift+Tab",
+    "action": "Move focus to and from the select"
+   },
+   {
+    "keys": "Space, or Alt+ArrowDown",
+    "action": "Open the option list"
+   },
+   {
+    "keys": "ArrowUp / ArrowDown",
+    "action": "Move to the previous or next option"
+   },
+   {
+    "keys": "Home / End",
+    "action": "First / last option in the open list"
+   },
+   {
+    "keys": "A letter or digit",
+    "action": "Jump to the next option that starts with it (type-ahead)"
+   },
+   {
+    "keys": "Enter",
+    "action": "Choose the highlighted option and close the list"
+   }
+  ],
+  "wcag": [
+   "1.4.11",
+   "3.2.2",
+   "3.3.2",
+   "4.1.2"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Never navigate or submit on change (3.2.2).",
+   "Native select has no readonly: use disabled with a stated reason, or show the value as text.",
+   "The component ships no script: the open list, its type-ahead and its keys are the browser’s."
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-select-control-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-select-control-border",
+   "semantic": "color.border.input",
+   "token": "colorBorderInput"
+  },
+  {
+   "ref": "--atlas-component-select-control-invalid",
+   "semantic": "color.border.danger",
+   "token": "colorBorderDanger"
+  },
+  {
+   "ref": "--atlas-component-select-control-bg-disabled",
+   "semantic": "color.bg.disabled",
+   "token": "colorBgDisabled"
+  },
+  {
+   "ref": "--atlas-component-select-option-bg-hover",
+   "semantic": "color.bg.hover",
+   "token": "colorBgHover"
+  },
+  {
+   "ref": "--atlas-component-select-option-bg-selected",
+   "semantic": "color.bg.selected",
+   "token": "colorBgSelected"
+  }
+ ]
+}

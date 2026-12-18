@@ -1,0 +1,158 @@
+{
+ "$contract": "atlas.native-component/1",
+ "platform": "kotlin",
+ "name": "sidenav",
+ "atlas": "1.53.0",
+ "status": "stable",
+ "root": {
+  "selector": ".atlas-sidenav",
+  "el": [
+   "nav"
+  ],
+  "source": "_core/contracts/sidenav.json"
+ },
+ "role": [
+  {
+   "source": "navigation",
+   "native": "Modifier.semantics { paneTitle = ... }"
+  }
+ ],
+ "aria": {
+  "aria-label": "Modifier.semantics { contentDescription = ... }"
+ },
+ "variants": {
+  "data-state": [
+   "expanded",
+   "collapsed"
+  ]
+ },
+ "props": {
+  "data-state": {
+   "attr": "data-state",
+   "type": "enum",
+   "values": [
+    "expanded",
+    "collapsed"
+   ]
+  },
+  "data-sticky": {
+   "attr": "data-sticky",
+   "type": "boolean"
+  },
+  "aria-label": {
+   "attr": "aria-label",
+   "type": "string"
+  }
+ },
+ "states": {
+  "current": {
+   "selector": "[aria-current=page]"
+  },
+  "group open": {
+   "selector": "[aria-expanded=true]"
+  },
+  "collapsed": {
+   "selector": "[data-state=collapsed]"
+  }
+ },
+ "slots": {
+  "root": {
+   "selector": ".atlas-sidenav",
+   "required": true,
+   "el": [
+    "nav"
+   ]
+  },
+  "list": {
+   "selector": ".atlas-sidenav__list",
+   "required": true,
+   "el": [
+    "ul"
+   ]
+  },
+  "link": {
+   "selector": ".atlas-sidenav__link",
+   "required": true,
+   "el": [
+    "a"
+   ]
+  },
+  "group-toggle": {
+   "selector": ".atlas-sidenav__group-toggle",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  },
+  "icon": {
+   "selector": ".atlas-sidenav__icon",
+   "required": false,
+   "el": [
+    "svg"
+   ]
+  },
+  "label": {
+   "selector": ".atlas-sidenav__label",
+   "required": true,
+   "el": [
+    "span"
+   ]
+  },
+  "collapse": {
+   "selector": ".atlas-sidenav__collapse",
+   "required": false,
+   "el": [
+    "button"
+   ]
+  }
+ },
+ "a11y": {
+  "role": "navigation",
+  "name": {
+   "from": [
+    "text"
+   ]
+  },
+  "requiredAttrs": [],
+  "keyboard": [
+   {
+    "keys": "Enter / Space",
+    "action": "Toggle group or collapse"
+   },
+   {
+    "keys": "Tab",
+    "action": "Move through links"
+   }
+  ],
+  "wcag": [
+   "1.4.1",
+   "2.1.1",
+   "2.4.1",
+   "2.4.8",
+   "2.5.8"
+  ],
+  "minTarget": "24px (44px on coarse pointers)",
+  "notes": [
+   "Collapsed rail keeps labels in the accessibility tree (visually hidden); pair icons with tooltips",
+   "Groups that contain the current page start open",
+   "Persisting collapse is the app job: listen for atlas:toggle"
+  ]
+ },
+ "tokens": [
+  {
+   "ref": "--atlas-component-sidenav-root-bg",
+   "semantic": "color.bg.surface",
+   "token": "colorBgSurface"
+  },
+  {
+   "ref": "--atlas-component-sidenav-root-text",
+   "semantic": "color.text.primary",
+   "token": "colorTextPrimary"
+  },
+  {
+   "ref": "--atlas-component-sidenav-root-border",
+   "semantic": "color.border.default",
+   "token": "colorBorderDefault"
+  }
+ ]
+}
