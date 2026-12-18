@@ -1,6 +1,6 @@
 {
   "$contract": "atlas.contract-index/1",
-  "atlas": "1.64.0",
+  "atlas": "1.65.0",
   "count": 116,
   "contracts": [
     {
@@ -1154,7 +1154,7 @@
         ]
       },
       "file": "_core/contracts/chart-frame.json",
-      "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine."
+      "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast."
     },
     {
       "name": "code-block",
@@ -1167,7 +1167,7 @@
         ]
       },
       "file": "_core/contracts/code-block.json",
-      "description": "Preformatted code with a language label and a copy button."
+      "description": "Preformatted code with a language label and a copy button. The syntax example exercises every syntax role and a highlighted line; inline code uses color.code.inline-bg, all switching with light, dark and high contrast."
     },
     {
       "name": "data-grid",

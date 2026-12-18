@@ -136,18 +136,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-p-color-brand-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-p-color-brand-600",
    "l": "primitive",
    "t": "color",
@@ -260,18 +248,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Mid accent shade: solid accent fill in dark mode.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-accent-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Mid accent fill.",
    "m": {
     "base": [
      "",
@@ -589,18 +565,6 @@ window.ATLAS_DATA = {
    "s": "deprecated"
   },
   {
-   "v": "--atlas-p-color-success-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-p-color-success-100",
    "l": "primitive",
    "t": "color",
@@ -641,18 +605,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Success icon and solid fill in dark mode.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-success-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Status green mid-step.",
    "m": {
     "base": [
      "",
@@ -709,30 +661,6 @@ window.ATLAS_DATA = {
    }
   },
   {
-   "v": "--atlas-p-color-success-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-warning-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
    "v": "--atlas-p-color-warning-100",
    "l": "primitive",
    "t": "color",
@@ -773,18 +701,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Active search highlight, warning icon and warning solid fill in dark mode.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-warning-500",
-   "l": "primitive",
-   "t": "color",
-   "d": "Status amber mid-step on the same lightness ladder as the other ramps.",
    "m": {
     "base": [
      "",
@@ -845,18 +761,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-info-50",
-   "l": "primitive",
-   "t": "color",
-   "d": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
    "m": {
     "base": [
      "",
@@ -965,18 +869,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Dark info wash: info alert background in dark theme; keeps the info teal hue instead of greying out.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-info-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
    "m": {
     "base": [
      "",
@@ -1097,18 +989,6 @@ window.ATLAS_DATA = {
    "l": "primitive",
    "t": "color",
    "d": "Dark danger wash: danger alert background in dark theme and subtle danger hover.",
-   "m": {
-    "base": [
-     "",
-     ""
-    ]
-   }
-  },
-  {
-   "v": "--atlas-p-color-danger-950",
-   "l": "primitive",
-   "t": "color",
-   "d": "Darkest 950 step: deep text and dark-theme tonal washes.",
    "m": {
     "base": [
      "",
@@ -2556,7 +2436,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-space-px32",
    "l": "primitive",
    "t": "dimension",
-   "d": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm).",
+   "d": "32px: section gap and medium block padding (density gap-section).",
    "m": {
     "base": [
      "",
@@ -2568,7 +2448,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-space-px40",
    "l": "primitive",
    "t": "dimension",
-   "d": "40px: medium control height and large block padding (density control-height-md).",
+   "d": "40px: large block padding.",
    "m": {
     "base": [
      "",
@@ -2592,7 +2472,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-space-px48",
    "l": "primitive",
    "t": "dimension",
-   "d": "48px: large control height and section separation (density control-height-lg).",
+   "d": "48px: section separation and block padding.",
    "m": {
     "base": [
      "",
@@ -2604,7 +2484,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-space-px56",
    "l": "primitive",
    "t": "dimension",
-   "d": "56px: minimum large control height and generous row spacing (density control-height-lg).",
+   "d": "56px: generous row spacing.",
    "m": {
     "base": [
      "",
@@ -3369,66 +3249,61 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-breakpoint-sm",
    "l": "primitive",
    "t": "dimension",
-   "d": "Deprecated alias of dimension.container.md. Use dimension.container.md; breakpoints are container widths and @media rules repeat its rem value.",
+   "d": "Breakpoint sm: 640px viewport width. @media min-width uses 40rem; max-width uses 39.9375rem (one pixel under). Substituted by the build from this value.",
    "m": {
     "base": [
      "",
-     "dimension.container.md"
+     ""
     ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-breakpoint-md",
    "l": "primitive",
    "t": "dimension",
-   "d": "Deprecated alias of dimension.container.lg. Use dimension.container.lg; breakpoints are container widths and @media rules repeat its rem value.",
+   "d": "Breakpoint md: 768px viewport width. @media min-width uses 48rem; max-width uses 47.9375rem (one pixel under). Substituted by the build from this value.",
    "m": {
     "base": [
      "",
-     "dimension.container.lg"
+     ""
     ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-breakpoint-lg",
    "l": "primitive",
    "t": "dimension",
-   "d": "Deprecated alias of dimension.container.xl. Use dimension.container.xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "d": "Breakpoint lg: 1024px viewport width. @media min-width uses 64rem; max-width uses 63.9375rem (one pixel under). Substituted by the build from this value.",
    "m": {
     "base": [
      "",
-     "dimension.container.xl"
+     ""
     ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-breakpoint-xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "Deprecated alias of dimension.container.2xl. Use dimension.container.2xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "d": "Breakpoint xl: 1280px viewport width. @media min-width uses 80rem; max-width uses 79.9375rem (one pixel under). Substituted by the build from this value.",
    "m": {
     "base": [
      "",
-     "dimension.container.2xl"
+     ""
     ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-breakpoint-2xl",
    "l": "primitive",
    "t": "dimension",
-   "d": "Deprecated alias of dimension.container.3xl. Use dimension.container.3xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "d": "Breakpoint 2xl: 1536px viewport width. @media min-width uses 96rem; max-width uses 95.9375rem (one pixel under). Substituted by the build from this value.",
    "m": {
     "base": [
      "",
-     "dimension.container.3xl"
+     ""
     ]
-   },
-   "s": "deprecated"
+   }
   },
   {
    "v": "--atlas-p-offset-neg-3",
@@ -3698,7 +3573,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-ink-10",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow ink at alpha 0.10 (uses shadow.alpha.10).",
+   "d": "Shadow ink at 10% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3710,7 +3585,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-ink-12",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow ink at alpha 0.12 (uses shadow.alpha.12).",
+   "d": "Shadow ink at 12% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3722,7 +3597,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-ink-18",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow ink at alpha 0.18 (uses shadow.alpha.18).",
+   "d": "Shadow ink at 18% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3734,7 +3609,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-ink-30",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow ink at alpha 0.30 (uses shadow.alpha.30).",
+   "d": "Shadow ink at 30% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3746,7 +3621,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-ink-08",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow ink at alpha 0.08 (uses shadow.alpha.08).",
+   "d": "Shadow ink at 8% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3758,7 +3633,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-45",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.45 (uses shadow.alpha.45).",
+   "d": "Shadow black at 45% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3770,7 +3645,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-50",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.50 (uses shadow.alpha.50).",
+   "d": "Shadow black at 50% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3782,7 +3657,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-55",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.55 (uses shadow.alpha.55).",
+   "d": "Shadow black at 55% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3794,7 +3669,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-60",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.60 (uses shadow.alpha.60).",
+   "d": "Shadow black at 60% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3806,7 +3681,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-70",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.70 (uses shadow.alpha.70).",
+   "d": "Shadow black at 70% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -3818,7 +3693,7 @@ window.ATLAS_DATA = {
    "v": "--atlas-p-shadow-color-black-80",
    "l": "primitive",
    "t": "color",
-   "d": "Shadow black at alpha 0.80 (uses shadow.alpha.80).",
+   "d": "Shadow black at 80% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
    "m": {
     "base": [
      "",
@@ -9960,7 +9835,7 @@ window.ATLAS_DATA = {
     {
      "id": "layout",
      "title": "Layout and breakpoints",
-     "lead": "Container widths and breakpoints share the value-named size tokens (`--atlas-container-sm` to `--atlas-container-2xl`; prose `68ch`). Breakpoints are reference values: hard-code them in `@media` and read the tokens in JavaScript.",
+     "lead": "Container widths and breakpoints share the same five rem values (`--atlas-container-sm` 40rem to `--atlas-container-2xl` 96rem; prose uses `--atlas-container-prose` (measure.prose, 40rem)). Breakpoints are single-source from the `breakpoint.*` primitives: each `@media` width query binds to one (`/* atlas-bp: md */`) and the build substitutes the width, so a breakpoint change updates every rule; `max-width` uses the breakpoint minus one pixel. Read the semantic container roles in JavaScript.",
      "examples": [
       {
        "title": "Container widths (wider ones are cut at this preview's edge)",
@@ -9968,7 +9843,7 @@ window.ATLAS_DATA = {
       },
       {
        "title": "Breakpoints: resize the window",
-       "html": "<p>This window is <span class=\"atlas-type-label\" data-fx-vw>…</span> wide: <span class=\"atlas-badge\" data-tone=\"brand\" data-fx-bp>…</span></p>\n<ol class=\"atlas-list\" role=\"list\" data-fx-bps></ol>\n<script>\n  (() => {\n    const cs = getComputedStyle(document.documentElement);\n    const names = [\"480\", \"768\", \"1024\", \"1280\", \"1536\"], px = names.map((n) => [n, parseFloat(cs.getPropertyValue(\"--atlas-size-\" + n))]);\n    const list = document.querySelector(\"[data-fx-bps]\");\n    list.innerHTML = px.map(([n, v]) => `<li class=\"atlas-list__item\" data-bp=\"${n}\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">${n}px</span><span class=\"atlas-list__meta\">${v}px and wider · --atlas-size-${n}</span></span></li>`).join(\"\");\n    const show = () => {\n      if (!list.isConnected) { removeEventListener(\"resize\", show); return; }\n      const w = innerWidth, cur = px.filter(([, v]) => w >= v).pop();\n      const vw = document.querySelector(\"[data-fx-vw]\"), bp = document.querySelector(\"[data-fx-bp]\");\n      if (vw) vw.textContent = w + \"px\";\n      if (bp) bp.textContent = cur ? cur[0] + \"px and up\" : \"below 480px\";\n      list.querySelectorAll(\"li\").forEach((li) => li.toggleAttribute(\"aria-current\", cur && li.dataset.bp === cur[0]));\n    };\n    show(); addEventListener(\"resize\", show);\n  })();\n</script>"
+       "html": "<p>This window is <span class=\"atlas-type-label\" data-fx-vw>…</span> wide: <span class=\"atlas-badge\" data-tone=\"brand\" data-fx-bp>…</span></p>\n<ol class=\"atlas-list\" role=\"list\" data-fx-bps></ol>\n<script>\n  (() => {\n    const cs = getComputedStyle(document.documentElement);\n    const names = [\"sm\", \"md\", \"lg\", \"xl\", \"2xl\"], rows = names.map((n) => [n, parseFloat(cs.getPropertyValue(\"--atlas-container-\" + n)) * 16]);\n    const list = document.querySelector(\"[data-fx-bps]\");\n    list.innerHTML = rows.map(([n, v]) => `<li class=\"atlas-list__item\" data-bp=\"${n}\"><span class=\"atlas-list__main\"><span class=\"atlas-list__title\">${v}px</span><span class=\"atlas-list__meta\">breakpoint.${n} · ${v / 16}rem and wider · --atlas-container-${n}</span></span></li>`).join(\"\");\n    const show = () => {\n      if (!list.isConnected) { removeEventListener(\"resize\", show); return; }\n      const w = innerWidth, cur = rows.filter(([, v]) => w >= v).pop();\n      const vw = document.querySelector(\"[data-fx-vw]\"), bp = document.querySelector(\"[data-fx-bp]\");\n      if (vw) vw.textContent = w + \"px\";\n      if (bp) bp.textContent = cur ? cur[1] + \"px and up\" : \"below \" + rows[0][1] + \"px\";\n      list.querySelectorAll(\"li\").forEach((li) => li.toggleAttribute(\"aria-current\", cur && li.dataset.bp === cur[0]));\n    };\n    show(); addEventListener(\"resize\", show);\n  })();\n</script>"
       },
       {
        "title": "A page section built only from layout primitives",
@@ -29364,7 +29239,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "chart-frame",
    "jsEnhancer": null,
-   "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine.",
+   "description": "Frame for hand-authored SVG charts: dataviz colours, legend, text summary and data table fallback. No chart engine. Examples cover the categorical series, the seven-step sequential and diverging scales, neutral, positive and negative deltas, axis and grid in light, dark and high contrast.",
    "native": "figure + svg",
    "js": "none",
    "anatomy": [
@@ -29619,8 +29494,8 @@ window.ATLAS_DATA = {
      "html": "<figure class=\"atlas-chart-frame\">\n    <div class=\"atlas-chart-frame__header\">\n      <h3 class=\"atlas-chart-frame__title\" id=\"cf5-t\">Support tickets by queue</h3>\n      <p class=\"atlas-chart-frame__desc\" id=\"cf5-d\">Cards and payments received the most tickets this month, 142 and 118. Treasury received the fewest, 9.</p>\n    </div>\n    <div class=\"atlas-chart-frame__plot\" role=\"img\" aria-labelledby=\"cf5-t cf5-d\" tabindex=\"0\">\n      <svg viewBox=\"0 0 480 302\" aria-hidden=\"true\"><line class=\"atlas-chart-frame__axis\" x1=\"118\" x2=\"118\" y1=\"8\" y2=\"294\"/><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"25\" text-anchor=\"end\">Cards</text><rect class=\"atlas-chart-frame__bar\" data-series=\"1\" x=\"118\" y=\"11\" width=\"228.6\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"352.6\" y=\"25\" text-anchor=\"start\">142</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"51\" text-anchor=\"end\">Payments</text><rect class=\"atlas-chart-frame__bar\" data-series=\"2\" x=\"118\" y=\"37\" width=\"190\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"314\" y=\"51\" text-anchor=\"start\">118</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"77\" text-anchor=\"end\">Accounts</text><rect class=\"atlas-chart-frame__bar\" data-series=\"3\" x=\"118\" y=\"63\" width=\"154.6\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"278.6\" y=\"77\" text-anchor=\"start\">96</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"103\" text-anchor=\"end\">Onboarding</text><rect class=\"atlas-chart-frame__bar\" data-series=\"4\" x=\"118\" y=\"89\" width=\"119.1\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"243.1\" y=\"103\" text-anchor=\"start\">74</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"129\" text-anchor=\"end\">Lending</text><rect class=\"atlas-chart-frame__bar\" data-series=\"5\" x=\"118\" y=\"115\" width=\"98.2\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"222.2\" y=\"129\" text-anchor=\"start\">61</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"155\" text-anchor=\"end\">Fraud</text><rect class=\"atlas-chart-frame__bar\" data-series=\"6\" x=\"118\" y=\"141\" width=\"75.7\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"199.7\" y=\"155\" text-anchor=\"start\">47</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"181\" text-anchor=\"end\">Trade</text><rect class=\"atlas-chart-frame__bar\" data-series=\"7\" x=\"118\" y=\"167\" width=\"61.2\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"185.2\" y=\"181\" text-anchor=\"start\">38</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"207\" text-anchor=\"end\">Payroll</text><rect class=\"atlas-chart-frame__bar\" data-series=\"8\" x=\"118\" y=\"193\" width=\"46.7\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"170.7\" y=\"207\" text-anchor=\"start\">29</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"233\" text-anchor=\"end\">Cash</text><rect class=\"atlas-chart-frame__bar\" data-series=\"9\" x=\"118\" y=\"219\" width=\"33.8\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"157.8\" y=\"233\" text-anchor=\"start\">21</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"259\" text-anchor=\"end\">Reporting</text><rect class=\"atlas-chart-frame__bar\" data-series=\"10\" x=\"118\" y=\"245\" width=\"22.5\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"146.5\" y=\"259\" text-anchor=\"start\">14</text><text class=\"atlas-chart-frame__tick\" x=\"110\" y=\"285\" text-anchor=\"end\">Treasury</text><rect class=\"atlas-chart-frame__bar\" data-series=\"11\" x=\"118\" y=\"271\" width=\"14.5\" height=\"18\"/><text class=\"atlas-chart-frame__label\" x=\"138.5\" y=\"285\" text-anchor=\"start\">9</text></svg>\n    </div>\n    \n    <details class=\"atlas-chart-frame__data\"><summary>View data table</summary>\n      <div class=\"atlas-table-wrap\" role=\"region\" aria-labelledby=\"cf5-dt\" tabindex=\"0\"><table class=\"atlas-table\"><caption class=\"atlas-table__caption\" id=\"cf5-dt\">Support tickets by queue</caption><thead><tr><th scope=\"col\">Queue</th><th scope=\"col\" data-align=\"end\">Tickets</th></tr></thead><tbody><tr><th scope=\"row\">Cards</th><td data-align=\"end\"><bdi>142</bdi></td></tr><tr><th scope=\"row\">Payments</th><td data-align=\"end\"><bdi>118</bdi></td></tr><tr><th scope=\"row\">Accounts</th><td data-align=\"end\"><bdi>96</bdi></td></tr><tr><th scope=\"row\">Onboarding</th><td data-align=\"end\"><bdi>74</bdi></td></tr><tr><th scope=\"row\">Lending</th><td data-align=\"end\"><bdi>61</bdi></td></tr><tr><th scope=\"row\">Fraud</th><td data-align=\"end\"><bdi>47</bdi></td></tr><tr><th scope=\"row\">Trade</th><td data-align=\"end\"><bdi>38</bdi></td></tr><tr><th scope=\"row\">Payroll</th><td data-align=\"end\"><bdi>29</bdi></td></tr><tr><th scope=\"row\">Cash</th><td data-align=\"end\"><bdi>21</bdi></td></tr><tr><th scope=\"row\">Reporting</th><td data-align=\"end\"><bdi>14</bdi></td></tr><tr><th scope=\"row\">Treasury</th><td data-align=\"end\"><bdi>9</bdi></td></tr></tbody></table></div>\n    </details>\n  </figure>"
     },
     {
-     "title": "Sequential heatmap, diverging scale and signed deltas",
-     "html": "<figure class=\"atlas-chart-frame\">\n    <div class=\"atlas-chart-frame__header\">\n      <h3 class=\"atlas-chart-frame__title\" id=\"cf6-t\">Activity by region</h3>\n      <p class=\"atlas-chart-frame__desc\" id=\"cf6-d\">A sequential heatmap of four regions and two diverging rows below and above their target.</p>\n    </div>\n    <div class=\"atlas-chart-frame__plot\" role=\"img\" aria-labelledby=\"cf6-t cf6-d\" tabindex=\"0\">\n      <svg viewBox=\"0 0 240 128\" aria-hidden=\"true\"><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"2\" x=\"0\" y=\"0\" width=\"54\" height=\"24\"><title>North: low</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"5\" x=\"60\" y=\"0\" width=\"54\" height=\"24\"><title>South: high</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"1\" x=\"0\" y=\"32\" width=\"54\" height=\"24\"><title>Below target</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"7\" x=\"60\" y=\"32\" width=\"54\" height=\"24\"><title>Above target</title></rect><rect class=\"atlas-chart-frame__delta atlas-chart-frame__delta--positive\" x=\"0\" y=\"72\" width=\"24\" height=\"12\"></rect><text class=\"atlas-chart-frame__label\" x=\"30\" y=\"82\">+12</text><rect class=\"atlas-chart-frame__delta atlas-chart-frame__delta--negative\" x=\"120\" y=\"72\" width=\"24\" height=\"12\"></rect><text class=\"atlas-chart-frame__label\" x=\"150\" y=\"82\">-8</text></svg>\n    </div>\n    <ul class=\"atlas-chart-frame__legend\">\n      <li class=\"atlas-chart-frame__legend-item\"><span class=\"atlas-chart-frame__swatch atlas-chart-frame__delta--positive\"></span>Positive delta</li>\n      <li class=\"atlas-chart-frame__legend-item\"><span class=\"atlas-chart-frame__swatch atlas-chart-frame__delta--negative\"></span>Negative delta</li>\n    </ul>\n    <details class=\"atlas-chart-frame__data\"><summary>Show data table</summary><table><caption>Activity by region</caption><thead><tr><th scope=\"col\">Region</th><th scope=\"col\">Level</th></tr></thead><tbody><tr><td>North</td><td>2</td></tr><tr><td>South</td><td>5</td></tr></tbody></table></details>\n  </figure>"
+     "title": "Every chart colour role: sequential 1 to 7, diverging 1 to 7, neutral and signed deltas",
+     "html": "<figure class=\"atlas-chart-frame\">\n    <div class=\"atlas-chart-frame__header\">\n      <h3 class=\"atlas-chart-frame__title\" id=\"cf6-t\">Activity by region</h3>\n      <p class=\"atlas-chart-frame__desc\" id=\"cf6-d\">A seven-step sequential heatmap, a seven-step diverging scale, a neutral cell and neutral, positive and negative deltas. The same example follows the theme and high-contrast switches.</p>\n    </div>\n    <div class=\"atlas-chart-frame__plot\" role=\"img\" aria-labelledby=\"cf6-t cf6-d\" tabindex=\"0\">\n      <svg viewBox=\"0 0 360 140\" aria-hidden=\"true\"><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"1\" x=\"0\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 1</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"2\" x=\"50\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 2</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"3\" x=\"100\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 3</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"4\" x=\"150\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 4</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"5\" x=\"200\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 5</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"6\" x=\"250\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 6</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--seq\" data-level=\"7\" x=\"300\" y=\"0\" width=\"44\" height=\"24\"><title>Sequential 7</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"1\" x=\"0\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 1</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"2\" x=\"50\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 2</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"3\" x=\"100\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 3</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"4\" x=\"150\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 4</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"5\" x=\"200\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 5</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"6\" x=\"250\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 6</title></rect><rect class=\"atlas-chart-frame__cell atlas-chart-frame__cell--div\" data-level=\"7\" x=\"300\" y=\"32\" width=\"44\" height=\"24\"><title>Diverging 7</title></rect><rect class=\"atlas-chart-frame__cell\" x=\"0\" y=\"64\" width=\"44\" height=\"24\"><title>No data (neutral)</title></rect><rect class=\"atlas-chart-frame__delta\" x=\"0\" y=\"104\" width=\"24\" height=\"12\"></rect><text class=\"atlas-chart-frame__label\" x=\"30\" y=\"114\">0</text><rect class=\"atlas-chart-frame__delta atlas-chart-frame__delta--positive\" x=\"120\" y=\"104\" width=\"24\" height=\"12\"></rect><text class=\"atlas-chart-frame__label\" x=\"150\" y=\"114\">+12</text><rect class=\"atlas-chart-frame__delta atlas-chart-frame__delta--negative\" x=\"240\" y=\"104\" width=\"24\" height=\"12\"></rect><text class=\"atlas-chart-frame__label\" x=\"270\" y=\"114\">-8</text></svg>\n    </div>\n    <ul class=\"atlas-chart-frame__legend\">\n      <li class=\"atlas-chart-frame__legend-item\"><span class=\"atlas-chart-frame__swatch\"></span>Neutral delta</li>\n      <li class=\"atlas-chart-frame__legend-item\"><span class=\"atlas-chart-frame__swatch atlas-chart-frame__delta--positive\"></span>Positive delta</li>\n      <li class=\"atlas-chart-frame__legend-item\"><span class=\"atlas-chart-frame__swatch atlas-chart-frame__delta--negative\"></span>Negative delta</li>\n    </ul>\n    <details class=\"atlas-chart-frame__data\"><summary>Show data table</summary><table><caption>Activity by region</caption><thead><tr><th scope=\"col\">Region</th><th scope=\"col\">Level</th></tr></thead><tbody><tr><td>North</td><td>1</td></tr><tr><td>East</td><td>4</td></tr><tr><td>South</td><td>7</td></tr></tbody></table></details>\n  </figure>"
     }
    ],
    "states": [
@@ -29645,7 +29520,7 @@ window.ATLAS_DATA = {
    "type": "component",
    "cssSection": "code-block",
    "jsEnhancer": "code-block",
-   "description": "Preformatted code with a language label and a copy button.",
+   "description": "Preformatted code with a language label and a copy button. The syntax example exercises every syntax role and a highlighted line; inline code uses color.code.inline-bg, all switching with light, dark and high contrast.",
    "native": "figure > pre > code",
    "js": "progressive",
    "anatomy": [
@@ -29829,6 +29704,10 @@ window.ATLAS_DATA = {
     {
      "title": "Syntax-highlighted CSS with a highlighted line",
      "html": "<figure class=\"atlas-code-block\">\n    <figcaption class=\"atlas-code-block__header\">\n      <span class=\"atlas-code-block__lang\">CSS</span>\n      <span class=\"atlas-code-block__tools\"><span class=\"atlas-code-block__status\" aria-hidden=\"true\"></span>\n      <button type=\"button\" class=\"atlas-code-block__copy\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M3 11V4a1 1 0 011-1h7\"/></svg><span>Copy code</span></button></span>\n    </figcaption>\n    <pre class=\"atlas-code-block__pre\" tabindex=\"0\" aria-label=\"CSS syntax-highlighted code sample\" dir=\"ltr\"><code><span class=\"atlas-code-line\" data-highlight><span class=\"atlas-code-comment\">/* Primary action button */</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-keyword\">.atlas-button</span><span class=\"atlas-code-punctuation\"> {</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">--atlas-component-button-primary-bg</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-function\">var</span>(<span class=\"atlas-code-constant\">--atlas-color-action-primary-bg</span>);</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-type\">border-radius</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-number\">8px</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">content</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-string\">\"Save\"</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">}</span></span></code></pre>\n  </figure>"
+    },
+    {
+     "title": "Inline code and a highlighted line across every syntax role",
+     "html": "<p class=\"atlas-type-body\">Read a token inline with <code class=\"atlas-code-inline atlas-code-keyword\">--atlas-color-code-keyword</code> and a value with <code class=\"atlas-code-inline atlas-code-string\">\"Save\"</code>; the highlighted line uses <code class=\"atlas-code-inline atlas-code-constant\">color.code.line-highlight</code>.</p>\n  <figure class=\"atlas-code-block\">\n    <figcaption class=\"atlas-code-block__header\">\n      <span class=\"atlas-code-block__lang\">CSS</span>\n      <span class=\"atlas-code-block__tools\"><span class=\"atlas-code-block__status\" aria-hidden=\"true\"></span>\n      <button type=\"button\" class=\"atlas-code-block__copy\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"1\"/><path d=\"M3 11V4a4 4 0 011-1h7\"/></svg><span>Copy code</span></button></span>\n    </figcaption>\n    <pre class=\"atlas-code-block__pre\" tabindex=\"0\" aria-label=\"CSS syntax-highlighted code sample with every syntax role\" dir=\"ltr\"><code><span class=\"atlas-code-line\" data-highlight><span class=\"atlas-code-comment\">/* Every syntax role: comment, punctuation, keyword, variable, function, constant, type, number and string */</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-keyword\">.atlas-button</span><span class=\"atlas-code-punctuation\"> {</span></span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">--atlas-component-button-primary-bg</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-function\">var</span>(<span class=\"atlas-code-constant\">--atlas-color-action-primary-bg</span>);</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-type\">border-radius</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-number\">8px</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">  </span><span class=\"atlas-code-variable\">content</span><span class=\"atlas-code-punctuation\">:</span> <span class=\"atlas-code-string\">\"Save\"</span>;</span>\n<span class=\"atlas-code-line\"><span class=\"atlas-code-punctuation\">}</span></span></code></pre>\n  </figure>"
     }
    ]
   },
@@ -34589,6 +34468,7 @@ window.ATLAS_DATA = {
     "--atlas-component-hero-overline-text",
     "--atlas-component-hero-root-bg",
     "--atlas-component-hero-root-text",
+    "--atlas-container-2xl",
     "--atlas-container-prose",
     "--atlas-container-sm",
     "--atlas-container-xl",
@@ -35416,9 +35296,9 @@ window.ATLAS_DATA = {
    "total": 118,
    "cssSections": 116,
    "jsEnhancers": 71,
-   "primitiveTokens": 314,
+   "primitiveTokens": 304,
    "experimentalPrimitiveTokens": 0,
-   "deprecatedPrimitiveTokens": 55,
+   "deprecatedPrimitiveTokens": 50,
    "semanticTokens": 379,
    "experimentalSemanticTokens": 0,
    "deprecatedSemanticTokens": 23,
@@ -35819,6 +35699,11 @@ window.ATLAS_DATA = {
    "version": "1.64.0",
    "date": "2026-12-18",
    "summary": "Atlas Design 1.64.0: motion intent wired, unused-token cleanup, typography and colour refinements. The named motion durations (instant, fast, base, slow, ambient) are now the only motion durations the stylesheet uses: every transition and animation consumes them and the numeric motion.duration.* duplicates, the 300 and 500 steps and the unused easings are gone. Semantic tokens must be consumed: the build fails on any stable semantic token with no consumer in CSS, atlas.js, component tokens, other tokens, contrast-high or brand overrides, leaving only the ten declared feedback cues outside web CSS; the dead roles were deleted (color.brand-role.base and strong, density.control-height-sm, md and lg, border.hairline, border.focus, focus.ring-width, state.overlay, space.stack-loose, space.section, container.xs, and the merged 12px typography roles label.small, caption and legal), and syntax highlighting and the chart scales gained real consumers: a highlighted code-block example and heatmap, diverging and delta chart cells. Primitive naming: the space scale is named by pixel value (space.px2 to space.px128) with the old step names kept as 19 deprecated aliases, breakpoints are deprecated aliases of the container widths, shadow spread is its own family, control heights are their own dimension tokens, and every deprecated token names its removal release 2.0.0; the build fails on a numeric dimension name that does not equal its pixel value and checks every @media width against the container breakpoint list. Typography: h5 and h6 use Inter 600 with real weights, strong and b keep weight without the brand colour, atlas-prose steps up to body.large, new atlas-type classes cover the display sizes and body.xlarge, and the docs state the scale, leading and language rules. Colour: the muted text ladder is distinct in both themes, the neutral ramp is rebuilt to 11 clean steps, the accent.950, info.900 and warning ramp glitches are corrected, dark surface-sunken is no longer pure black, new selection, visited and caret roles are wired in, the warning solid text and highlight pair pass in both themes, and high-contrast overrides cover every one of the 145 stable colour roles. 314 primitive (0 experimental, 55 deprecated) and 379 semantic tokens (0 experimental, 23 deprecated), 441 component tokens, 116 contracts, 118 specifications, 452 documented contrast checks and the 296-pair contrast coverage matrix across 9 categories (2,368 checks); docs, README, kit and llms updated; 086-entry.js bumps to 1.64.0."
+  },
+  {
+   "version": "1.65.0",
+   "date": "2026-12-18",
+   "summary": "Atlas Design 1.65.0: single-source breakpoints, one shadow representation, one control-height namespace and dataviz and syntax consumer evidence. Breakpoints are single-source: the five breakpoint.* primitives (40, 48, 64, 80 and 96rem) are stable again, every @media width query carries a /* atlas-bp: sm|md|lg|xl|2xl */ binding, and the build substitutes the width from primitives.json and fails on any unbound or mismatching literal; max-width is always the breakpoint minus one pixel (0.0625rem), replacing the stray 30rem, 40rem and 63.9375rem literals. Fluid typography has a standing guard: the build compares every clamp token's emitted CSS declaration to its $extensions.atlas.expression formula and fails if font.size.fluid-32-40 is flattened to 2.5rem or an alias loses its var reference. The unused-token report now classifies every token as internal consumer, external platform consumer, public API, experimental, deprecated or orphaned, and an orphan fails the build; the ten unreferenced ramp steps (brand.500, accent.500, success.50/500/950, warning.50/500, info.50/950, danger.950) are deleted, the ten feedback cues are external platform consumers for native surfaces and tools, and the report is a category table in tokens.md. Shadow primitives keep one authoritative representation: precomposed shadow.color.* values carry colour and alpha, the shadow.alpha scale is gone with its stale descriptions, and the build fails on a shadow.alpha primitive, a stale description or an elevation layer that does not reference shadow.color.*. Control heights have one canonical semantic namespace, size.control-sm/md/lg over dimension.control.* with compact and spacious modes, and the build fails on any control-height alias. Data visualisation and syntax roles carry implementation evidence: every stable color.dataviz.* and color.code.* token is consumed by a CSS rule, shown in a chart-frame or code-block example (a seven-step sequential and diverging scale, neutral, positive and negative deltas, every syntax role and inline code) and has a high-contrast override, all checked by the build. Standard $deprecated sits beside the Atlas status in the sources and the pure DTCG export, the audit documents name 1.65.0 with counts and a verification status enforced by the build, and docs, README, llms, contracts and kit are regenerated; 086-entry.js bumps to 1.65.0."
   }
  ],
  "colorPalettes": {

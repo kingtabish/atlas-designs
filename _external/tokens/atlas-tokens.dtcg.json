@@ -216,23 +216,6 @@
      }
     }
    },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.062745,
-      0.541176,
-      0.843137
-     ]
-    },
-    "$description": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-brand-500"
-     }
-    }
-   },
    "600": {
     "$type": "color",
     "$value": {
@@ -402,23 +385,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-accent-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.580392,
-      0.45098,
-      0.8
-     ]
-    },
-    "$description": "Mid accent fill.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-accent-500"
      }
     }
    },
@@ -825,23 +791,6 @@
    }
   },
   "success": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.92549,
-      0.980392,
-      0.937255
-     ]
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-success-50"
-     }
-    }
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -907,23 +856,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-success-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.019608,
-      0.568627,
-      0.286275
-     ]
-    },
-    "$description": "Status green mid-step.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-success-500"
      }
     }
    },
@@ -994,43 +926,9 @@
       "cssVar": "--atlas-p-color-success-900"
      }
     }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.023529,
-      0.078431,
-      0.039216
-     ]
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-success-950"
-     }
-    }
    }
   },
   "warning": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      1,
-      0.956863,
-      0.909804
-     ]
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-warning-50"
-     }
-    }
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -1096,23 +994,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-warning-400"
-     }
-    }
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.701961,
-      0.380392,
-      0
-     ]
-    },
-    "$description": "Status amber mid-step on the same lightness ladder as the other ramps.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-warning-500"
      }
     }
    },
@@ -1203,23 +1084,6 @@
    }
   },
   "info": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.905882,
-      0.980392,
-      0.980392
-     ]
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-info-50"
-     }
-    }
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -1370,23 +1234,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-info-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.078431,
-      0.082353
-     ]
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-info-950"
      }
     }
    }
@@ -1559,23 +1406,6 @@
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-color-danger-900"
-     }
-    }
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.109804,
-      0.043137,
-      0.035294
-     ]
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes.",
-    "$extensions": {
-     "atlas": {
-      "cssVar": "--atlas-p-color-danger-950"
      }
     }
    }
@@ -5433,7 +5263,7 @@
     "value": 2,
     "unit": "rem"
    },
-   "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm).",
+   "$description": "32px: section gap and medium block padding (density gap-section).",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-px32"
@@ -5446,7 +5276,7 @@
     "value": 2.5,
     "unit": "rem"
    },
-   "$description": "40px: medium control height and large block padding (density control-height-md).",
+   "$description": "40px: large block padding.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-px40"
@@ -5472,7 +5302,7 @@
     "value": 3,
     "unit": "rem"
    },
-   "$description": "48px: large control height and section separation (density control-height-lg).",
+   "$description": "48px: section separation and block padding.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-px48"
@@ -5485,7 +5315,7 @@
     "value": 3.5,
     "unit": "rem"
    },
-   "$description": "56px: minimum large control height and generous row spacing (density control-height-lg).",
+   "$description": "56px: generous row spacing.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-space-px56"
@@ -6338,9 +6168,11 @@
  "breakpoint": {
   "sm": {
    "$type": "dimension",
-   "$value": "{dimension.container.md}",
-   "$deprecated": true,
-   "$description": "Deprecated alias of dimension.container.md. Use dimension.container.md; breakpoints are container widths and @media rules repeat its rem value.",
+   "$value": {
+    "value": 40,
+    "unit": "rem"
+   },
+   "$description": "Breakpoint sm: 640px viewport width. @media min-width uses 40rem; max-width uses 39.9375rem (one pixel under). Substituted by the build from this value.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-breakpoint-sm"
@@ -6349,9 +6181,11 @@
   },
   "md": {
    "$type": "dimension",
-   "$value": "{dimension.container.lg}",
-   "$deprecated": true,
-   "$description": "Deprecated alias of dimension.container.lg. Use dimension.container.lg; breakpoints are container widths and @media rules repeat its rem value.",
+   "$value": {
+    "value": 48,
+    "unit": "rem"
+   },
+   "$description": "Breakpoint md: 768px viewport width. @media min-width uses 48rem; max-width uses 47.9375rem (one pixel under). Substituted by the build from this value.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-breakpoint-md"
@@ -6360,9 +6194,11 @@
   },
   "lg": {
    "$type": "dimension",
-   "$value": "{dimension.container.xl}",
-   "$deprecated": true,
-   "$description": "Deprecated alias of dimension.container.xl. Use dimension.container.xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "$value": {
+    "value": 64,
+    "unit": "rem"
+   },
+   "$description": "Breakpoint lg: 1024px viewport width. @media min-width uses 64rem; max-width uses 63.9375rem (one pixel under). Substituted by the build from this value.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-breakpoint-lg"
@@ -6371,9 +6207,11 @@
   },
   "xl": {
    "$type": "dimension",
-   "$value": "{dimension.container.2xl}",
-   "$deprecated": true,
-   "$description": "Deprecated alias of dimension.container.2xl. Use dimension.container.2xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "$value": {
+    "value": 80,
+    "unit": "rem"
+   },
+   "$description": "Breakpoint xl: 1280px viewport width. @media min-width uses 80rem; max-width uses 79.9375rem (one pixel under). Substituted by the build from this value.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-breakpoint-xl"
@@ -6382,9 +6220,11 @@
   },
   "2xl": {
    "$type": "dimension",
-   "$value": "{dimension.container.3xl}",
-   "$deprecated": true,
-   "$description": "Deprecated alias of dimension.container.3xl. Use dimension.container.3xl; breakpoints are container widths and @media rules repeat its rem value.",
+   "$value": {
+    "value": 96,
+    "unit": "rem"
+   },
+   "$description": "Breakpoint 2xl: 1536px viewport width. @media min-width uses 96rem; max-width uses 95.9375rem (one pixel under). Substituted by the build from this value.",
    "$extensions": {
     "atlas": {
      "cssVar": "--atlas-p-breakpoint-2xl"
@@ -6716,7 +6556,7 @@
      ],
      "alpha": 0.101961
     },
-    "$description": "Shadow ink at alpha 0.10 (uses shadow.alpha.10).",
+    "$description": "Shadow ink at 10% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-ink-10"
@@ -6734,7 +6574,7 @@
      ],
      "alpha": 0.121569
     },
-    "$description": "Shadow ink at alpha 0.12 (uses shadow.alpha.12).",
+    "$description": "Shadow ink at 12% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-ink-12"
@@ -6752,7 +6592,7 @@
      ],
      "alpha": 0.180392
     },
-    "$description": "Shadow ink at alpha 0.18 (uses shadow.alpha.18).",
+    "$description": "Shadow ink at 18% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-ink-18"
@@ -6770,7 +6610,7 @@
      ],
      "alpha": 0.301961
     },
-    "$description": "Shadow ink at alpha 0.30 (uses shadow.alpha.30).",
+    "$description": "Shadow ink at 30% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-ink-30"
@@ -6788,7 +6628,7 @@
      ],
      "alpha": 0.078431
     },
-    "$description": "Shadow ink at alpha 0.08 (uses shadow.alpha.08).",
+    "$description": "Shadow ink at 8% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-ink-08"
@@ -6806,7 +6646,7 @@
      ],
      "alpha": 0.45098
     },
-    "$description": "Shadow black at alpha 0.45 (uses shadow.alpha.45).",
+    "$description": "Shadow black at 45% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-45"
@@ -6824,7 +6664,7 @@
      ],
      "alpha": 0.501961
     },
-    "$description": "Shadow black at alpha 0.50 (uses shadow.alpha.50).",
+    "$description": "Shadow black at 50% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-50"
@@ -6842,7 +6682,7 @@
      ],
      "alpha": 0.54902
     },
-    "$description": "Shadow black at alpha 0.55 (uses shadow.alpha.55).",
+    "$description": "Shadow black at 55% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-55"
@@ -6860,7 +6700,7 @@
      ],
      "alpha": 0.6
     },
-    "$description": "Shadow black at alpha 0.60 (uses shadow.alpha.60).",
+    "$description": "Shadow black at 60% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-60"
@@ -6878,7 +6718,7 @@
      ],
      "alpha": 0.701961
     },
-    "$description": "Shadow black at alpha 0.70 (uses shadow.alpha.70).",
+    "$description": "Shadow black at 70% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-70"
@@ -6896,7 +6736,7 @@
      ],
      "alpha": 0.8
     },
-    "$description": "Shadow black at alpha 0.80 (uses shadow.alpha.80).",
+    "$description": "Shadow black at 80% opacity: colour and alpha in one precomposed value (no separate alpha scale).",
     "$extensions": {
      "atlas": {
       "cssVar": "--atlas-p-shadow-color-black-80"

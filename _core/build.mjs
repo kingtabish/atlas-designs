@@ -1414,25 +1414,81 @@ PLAT.manifest = NATIVE.manifest;
   if (!/var\(--atlas-typography-/.test(typeRules)) fail('_core/atlas.css .atlas-type-* classes do not consume the semantic typography roles.');
   warnings.push(`semantic role sweep: ${retired.length} retired primitive vars absent outside Tokens; base typography and ${(typeRules.match(/\.atlas-type-/g) || []).length} type classes consume typography roles only`);
 }
-// Every @media width is one of the container breakpoint widths, or one pixel under it for a max-width boundary.
+// Breakpoints are single-source: every @media width condition carries a /* atlas-bp: sm|md|lg|xl|2xl */ binding
+// and the build substitutes the width from the breakpoint.* primitives (min-width = value, max-width = value - 1px).
+// A width condition with no binding, an unknown breakpoint, or a literal that still disagrees after substitution fails.
+const breakpointConsumers = new Set();
 {
-  const breaks = new Set();
+  const bps = new Map();
   for (const t of tokens) {
-    if (t.layer !== 'primitive' || t.type !== 'dimension' || t.status === 'deprecated' || !t.id.startsWith('dimension.container.')) continue;
+    if (t.layer !== 'primitive' || t.type !== 'dimension' || t.status === 'deprecated' || !/^breakpoint\./.test(t.id)) continue;
     const dm = parseDim(resolve(t, null));
-    if (dm && dm[1] === 'rem') { breaks.add(+dm[0].toFixed(4)); breaks.add(+(dm[0] - 0.0625).toFixed(4)); }
+    if (dm && dm[1] === 'rem') bps.set(t.id.slice('breakpoint.'.length), +dm[0]);
   }
-  const allowed = [...breaks].sort((a, b) => a - b);
-  let widths = 0;
-  for (const m of css.matchAll(/@media([^{]+)\{/g)) {
-    for (const w of m[1].matchAll(/\((?:min|max)-width:\s*([\d.]+)(rem|px)\)/g)) {
+  if (!bps.size) fail('breakpoints: no stable breakpoint.* primitives found in _core/primitives.json.');
+  const fmtRem = (n) => `${+n.toFixed(4)}rem`;
+  // Mask comments so a comment mentioning @media is never read as a rule; keep the atlas-bp bindings visible.
+  const mask = css.replace(/\/\*[\s\S]*?\*\//g, (m) => (/^\/\* atlas-bp:/.test(m) ? m : m.replace(/[^\n]/g, ' ')));
+  const edits = [];
+  let queries = 0, widths = 0, substituted = 0;
+  for (const m of mask.matchAll(/@media([^{]+)\{/g)) {
+    const prelude = m[1];
+    const conds = [...prelude.matchAll(/\((min|max)-width:\s*([\d.]+)(rem|px)\)/g)];
+    if (!conds.length) continue;
+    queries += 1;
+    const bm = prelude.match(/\/\* atlas-bp:\s*([^*]+?)\s*\*\//);
+    const names = bm ? bm[1].split(',').map((s) => s.trim()).filter(Boolean) : [];
+    if (!names.length) { fail(`@media width query has no breakpoint binding: add /* atlas-bp: <name> */ to "@media${prelude.trim().slice(0, 90)}". Every @media width must come from a breakpoint.* primitive.`); continue; }
+    if (names.length !== conds.length) { fail(`@media width query has ${conds.length} width condition(s) but ${names.length} breakpoint binding(s): "@media${prelude.trim().slice(0, 90)}".`); continue; }
+    let ci = 0;
+    const rebuilt = prelude.replace(/\((min|max)-width:\s*([\d.]+)(rem|px)\)/g, (whole, dir, num, unit) => {
+      const name = names[ci++];
+      const b = bps.get(name);
+      if (b === undefined) { fail(`@media breakpoint binding "${name}" is not a stable breakpoint.* primitive (known: ${[...bps.keys()].join(', ')}).`); return whole; }
+      breakpointConsumers.add('breakpoint.' + name);
+      const expected = dir === 'min' ? b : +(b - 0.0625).toFixed(4);
+      const actual = unit === 'rem' ? parseFloat(num) : parseFloat(num) / 16;
       widths += 1;
-      const val = w[2] === 'rem' ? parseFloat(w[1]) : parseFloat(w[1]) / 16;
-      if (!allowed.some((b) => Math.abs(b - val) < 0.0002)) fail(`@media width ${w[1]}${w[2]} does not match a container breakpoint (allowed: ${allowed.map((x) => x + 'rem').join(', ')}).`);
+      if (Math.abs(expected - actual) > 0.0002) substituted += 1;
+      return `(${dir}-width: ${fmtRem(expected)})`;
+    });
+    if (rebuilt !== prelude) edits.push([m.index, m.index + m[0].length, `@media${rebuilt}{`]);
+  }
+  if (substituted && CHECK) fail(`_core/atlas.css: ${substituted} @media width(s) disagree with their breakpoint primitive and need substituting. Run: node _core/build.mjs`);
+  for (const [s, e, rep] of edits.reverse()) css = css.slice(0, s) + rep + css.slice(e);
+  // Verify after substitution: every @media width equals a breakpoint value (min-width) or one pixel under it (max-width).
+  let stray = 0;
+  for (const m of css.matchAll(/@media([^{]+)\{/g)) {
+    for (const c of m[1].matchAll(/\((min|max)-width:\s*([\d.]+)(rem|px)\)/g)) {
+      const v = c[3] === 'rem' ? parseFloat(c[2]) : parseFloat(c[2]) / 16;
+      const ok = [...bps.values()].some((b) => Math.abs(v - b) < 0.0002 || (c[1] === 'max' && Math.abs(v - (b - 0.0625)) < 0.0002));
+      if (!ok) { stray += 1; fail(`@media width ${c[2]}${c[3]} does not match any breakpoint primitive value (${[...bps.entries()].map(([k, b]) => `${k} ${b}rem`).join(', ')}; max-width must be the breakpoint minus one pixel).`); }
     }
   }
-  warnings.push(`@media widths checked against the container breakpoint list: ${widths} width conditions`);
+  warnings.push(`breakpoint substitution: ${widths} @media width conditions across ${queries} media queries derived from breakpoint.* primitives (${[...bps.entries()].map(([k, b]) => `${k} ${b}rem`).join(', ')}); ${substituted} literal(s) updated, ${stray} stray`);
 }
+// Fluid typography guard: every clamp token must emit its clamp() expression in the stylesheet (never flattened to
+// its DTCG fallback) and every alias must stay a var() reference. This is the standing guard for finding 03.
+{
+  let clampChecked = 0;
+  const norm = (s) => String(s).replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
+  for (const t of tokens.filter((x) => x.expression && x.expression.type === 'clamp')) {
+    const m = css.match(new RegExp(`(^|[\\s;{])${t.cssVar}:\\s*([^;]+);`));
+    if (!m) { fail(`fluid typography: ${t.cssVar} is not emitted in _core/atlas.css.`); continue; }
+    clampChecked += 1;
+    if (norm(m[2]) !== norm(t.expression.formula)) fail(`fluid typography: ${t.cssVar} emits "${m[2].trim()}" but its Atlas expression is ${t.expression.formula}; a clamp token must stay fluid in CSS.`);
+    if (!/clamp\(/.test(m[2])) fail(`fluid typography: ${t.cssVar} lost its clamp() in CSS ("${m[2].trim()}").`);
+    for (const al of tokens.filter((x) => refsOf(rawIn(x, null)).includes(t.id))) {
+      const am = css.match(new RegExp(`(^|[\\s;{])${al.cssVar}:\\s*([^;]+);`));
+      if (am && !norm(am[2]).includes(`var(${t.cssVar})`)) fail(`fluid typography: alias ${al.cssVar} emits "${am[2].trim()}" instead of var(${t.cssVar}).`);
+    }
+  }
+  const disp = css.match(/--atlas-typography-display-large-size:\s*([^;]+);/);
+  if (disp && !/var\(--atlas-p-font-size-fluid-32-40\)/.test(disp[1])) fail(`fluid typography: --atlas-typography-display-large-size is "${disp[1].trim()}", expected var(--atlas-p-font-size-fluid-32-40).`);
+  if (!clampChecked) fail('fluid typography: no clamp token found; font.size.fluid-32-40 must carry a clamp expression.');
+  warnings.push(`fluid typography check: ${clampChecked} clamp token emits its clamp() expression in CSS and aliases keep the var reference`);
+}
+
 // The motion layer may only use the motion duration and easing tokens: no raw milliseconds or curves.
 {
   const bs = cssBanners(css);
@@ -1658,11 +1714,15 @@ PLAT.manifest = NATIVE.manifest;
   warnings.push('live-site crawl checked: _core/crawl.mjs present and named in README.md');
 }
 
-// ---------------------------------------------------------------- 7e. architectural enforcement and unused report
+// ---------------------------------------------------------------- 7e. architectural enforcement and consumer report
 // Every product reference consumes a semantic or component token. Direct primitive references are
-// prohibited unless the build lists them here with a reason; the allowlist is empty in 1.61.0.
+// prohibited unless the build lists them here with a reason; the allowlist is empty in 1.65.0.
 const PRIMITIVE_ALLOWLIST = {};
-const unusedReport = { semantic: [], primitive: [] };
+// Public API tokens are explicitly exposed for consuming applications; each must be exercised by an example or a contract.
+const PUBLIC_API = {};
+// Consumer report: every non-deprecated token is classified exactly once, in this order:
+// experimental -> internal consumer -> public API -> external platform consumer -> orphaned (fails the build).
+const consumerReport = { internal: 0, external: [], publicApi: [], experimental: [], deprecated: [], orphaned: [], total: tokens.length };
 {
   const bs = cssBanners(css);
   const ti = bs.findIndex((b) => b.title === 'Tokens');
@@ -1682,7 +1742,7 @@ const unusedReport = { semantic: [], primitive: [] };
   scanData(D, '');
   for (const h of hits.slice(0, 25)) fail(`primitive enforcement: ${h} is a direct primitive reference; use a semantic or component token (or add a documented exception to PRIMITIVE_ALLOWLIST).`);
   if (hits.length > 25) fail(`primitive enforcement: ${hits.length} direct primitive references in total.`);
-  // Audit documents must name the current release version and current token counts.
+  // Audit documents must name the current release version, its counts and its verification status.
   {
     const primTok = tokens.filter((t) => t.layer === 'primitive');
     const semTok = tokens.filter((t) => t.layer === 'semantic');
@@ -1693,15 +1753,17 @@ const unusedReport = { semantic: [], primitive: [] };
       const vm = txt.match(/for Atlas Design (\d+\.\d+\.\d+)/);
       if (!vm) fail(`${f}: header must say "for Atlas Design ${version}".`);
       else if (vm[1] !== version) fail(`${f}: audit header is for Atlas Design ${vm[1]}, but this build is ${version}; update the header and counts.`);
+      if (!/Verification status:/i.test(txt)) fail(`${f}: a "Verification status:" line is required beside the audit version.`);
       const want = countsOf(list);
       const cm = txt.match(/\*\*Counts:\*\*\s*(\d+)\s+audited\s*=\s*\*\*(\d+)\s+stable\*\*\s*\+\s*\*\*(\d+)\s+experimental\*\*\s*\+\s*\*\*(\d+)\s+deprecated\*\*/);
       if (!cm) fail(`${f}: **Counts:** line not found (expected "**Counts:** ${want.total} audited = **${want.stable} stable** + **${want.experimental} experimental** + **${want.deprecated} deprecated**").`);
       else if (+cm[1] !== want.total || +cm[2] !== want.stable || +cm[3] !== want.experimental || +cm[4] !== want.deprecated) fail(`${f}: audit counts are ${cm[1]} audited = ${cm[2]} stable + ${cm[3]} experimental + ${cm[4]} deprecated, but the tokens are ${want.total} audited = ${want.stable} stable + ${want.experimental} experimental + ${want.deprecated} deprecated.`);
     }
-    warnings.push(`audit version check: primitive-audit.md and semantic-audit.md headers and counts match ${version}`);
+    warnings.push(`audit version check: primitive-audit.md and semantic-audit.md headers, counts and verification status match ${version}`);
   }
   warnings.push(`primitive enforcement: ${hits.length} direct primitive references outside Tokens and component tokens; allowlist ${Object.keys(PRIMITIVE_ALLOWLIST).length}; 1.60.0 audit counted 2,419 before the refactor`);
-  // computed unused report
+  // consumer graph: CSS outside Tokens, atlas.js, index.html, custom CSS, examples and data, component tokens,
+  // token values, expressions, mode-specific values, composite shadows, contrast-high overrides and brand overrides.
   const refs = new Set();
   const collectVars = (text) => { for (const m of text.matchAll(/var\(\s*(--atlas-[\w-]+)/g)) refs.add(m[1]); };
   collectVars(outsideTokens);
@@ -1725,15 +1787,92 @@ const unusedReport = { semantic: [], primitive: [] };
   }
   for (const h of highOverrides.values()) { markRefs(h.light); markRefs(h.dark); }
   for (const name of brandNames) for (const raw of brandOverrides[name].values()) markRefs(raw);
-  for (const t of tokens) { if (t.status === 'deprecated') continue; if (!refs.has(t.cssVar)) (t.layer === 'semantic' ? unusedReport.semantic : unusedReport.primitive).push(t.cssVar); }
-  warnings.push(`unused token report: ${unusedReport.semantic.length} semantic and ${unusedReport.primitive.length} primitive tokens have no consumer (listed in _core/docs/tokens.md)`);
-  // A stable semantic token is a contract: it must be consumed by CSS, a script or an example. Feedback cues are
-  // declared for native surfaces and tools (exported in _core/feedback.json and the platform exports) and are not CSS rules.
-  const cueVars = new Set(cueTokens.map((t) => t.cssVar));
-  const orphanStable = tokens.filter((t) => t.layer === 'semantic' && !t.status && unusedReport.semantic.includes(t.cssVar) && !cueVars.has(t.cssVar));
-  if (orphanStable.length) fail(`unused semantic tokens: ${orphanStable.length} stable semantic token(s) have no consumer: ${orphanStable.map((t) => t.id).join(', ')}. Wire each into CSS or an example, or retire it.`);
-  const cueUnused = tokens.filter((t) => t.cue && unusedReport.semantic.includes(t.cssVar));
-  if (cueUnused.length) warnings.push(`feedback cue tokens: ${cueUnused.length} declared for native surfaces and tools, not consumed by web CSS`);
+  for (const id of breakpointConsumers) { const t = byPath.get(id); if (t) refs.add(t.cssVar); }
+  const internal = new Set(tokens.filter((t) => !t.status && refs.has(t.cssVar)).map((t) => t.cssVar));
+  consumerReport.internal = internal.size;
+  const exampleText = JSON.stringify(D.specs) + JSON.stringify((D.guides && D.guides.pages) || {});
+  for (const [id, why] of Object.entries(PUBLIC_API)) {
+    const t = byPath.get(id);
+    if (!t) { fail(`public API: ${id} (${why}) is not a token.`); continue; }
+    if (!exampleText.includes(t.cssVar) && !exampleText.includes(`data-token="${id}"`)) fail(`public API: ${id} (${why}) is declared public API but no component example or contract exercises ${t.cssVar}; add an example or retire the claim.`);
+  }
+  const unclassified = [];
+  for (const t of tokens) {
+    if (t.status === 'deprecated') { consumerReport.deprecated.push(t.cssVar); continue; }
+    if (t.status === 'experimental') { consumerReport.experimental.push(t.cssVar); continue; }
+    if (internal.has(t.cssVar)) continue;
+    if (PUBLIC_API[t.id]) { consumerReport.publicApi.push(t.cssVar); continue; }
+    if (t.cue) { consumerReport.external.push(t.cssVar); continue; }
+    unclassified.push(t);
+  }
+  consumerReport.orphaned = unclassified.map((t) => t.cssVar);
+  if (unclassified.length) fail(`orphaned tokens: ${unclassified.length} non-deprecated token(s) have no internal consumer, no external platform consumer and are not public API: ${unclassified.map((t) => t.id).join(', ')}. Wire each into CSS or an example, classify it as public API, or retire it.`);
+  if (consumerReport.external.length) warnings.push(`external platform consumers: ${consumerReport.external.length} token(s) declared in _core/feedback.json for native surfaces and tools, not consumed by web CSS (${consumerReport.external.join(', ')})`);
+  warnings.push(`token consumer report: ${consumerReport.internal} internal consumers, ${consumerReport.external.length} external platform consumers, ${consumerReport.publicApi.length} public API, ${consumerReport.experimental.length} experimental, ${consumerReport.deprecated.length} deprecated, ${consumerReport.orphaned.length} orphaned (total ${tokens.length}); the graph covers CSS, atlas.js, examples, component tokens, expressions, modes, composite shadows, contrast-high and brand overrides`);
+
+  // Data visualisation and syntax consumer evidence: every stable colour.dataviz.* and colour.code.* role must be
+  // consumed by a CSS rule outside Tokens, that rule's class must be shown in a component or foundation example,
+  // and a high-contrast override must exist for it, so light, dark and high-contrast all have an instance.
+  {
+    const exClasses = new Set();
+    const collectClasses = (html) => { for (const m of String(html).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c) exClasses.add(c); };
+    for (const sp of D.specs || []) for (const ex of sp.examples || []) collectClasses(ex.html);
+    for (const pg of [...(((D.guides.pages || {}).guides) || []), ...(((D.guides.pages || {}).foundations) || [])]) for (const ex of pg.examples || []) collectClasses(ex.html);
+    const rules = [...outsideTokens.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1], body: m[2] }));
+    const missing = [];
+    let dv = 0, syn = 0;
+    for (const t of tokens) {
+      if (t.layer !== 'semantic' || t.status || !/^color\.(dataviz|code)\./.test(t.id)) continue;
+      if (t.id.startsWith('color.dataviz.')) dv += 1; else syn += 1;
+      const consumer = rules.filter((r) => r.body.includes(`var(${t.cssVar})`));
+      const cls = consumer.flatMap((r) => (r.sel.match(/\.atlas-[\w-]+/g) || []).map((x) => x.slice(1)));
+      const shown = cls.some((c) => exClasses.has(c));
+      const high = highOverrides.has(t.id);
+      if (!consumer.length || !shown || !high) missing.push(`${t.id}${consumer.length ? '' : ' (no CSS rule)'}${shown ? '' : ' (no example)'}${high ? '' : ' (no high-contrast override)'}`);
+    }
+    if (missing.length) fail(`dataviz and syntax consumer evidence: ${missing.length} stable token(s) lack implementation evidence: ${missing.join('; ')}.`);
+    warnings.push(`dataviz and syntax consumer evidence: ${dv} dataviz roles and ${syn} syntax roles each consumed by a CSS rule, shown in a docs example and overridden in high contrast`);
+  }
+
+  // Shadow architecture: one authoritative representation. Elevation layers reference precomposed shadow.color.*
+  // primitives (colour and alpha in one typed value); there is no separate shadow.alpha scale.
+  {
+    const alphaScale = tokens.filter((t) => t.layer === 'primitive' && /^shadow\.alpha(\.|$)/.test(t.id));
+    if (alphaScale.length) fail(`shadow architecture: ${alphaScale.length} shadow.alpha primitive(s) still exist (${alphaScale.map((t) => t.id).join(', ')}); alpha lives in each precomposed shadow.color.* value.`);
+    const stale = tokens.filter((t) => /shadow\.alpha/.test(t.description || ''));
+    if (stale.length) fail(`shadow architecture: ${stale.length} token description(s) still mention shadow.alpha (${stale.map((t) => t.id).join(', ')}).`);
+    let cols = 0;
+    for (const t of tokens.filter((x) => x.layer === 'primitive' && /^shadow\.color\./.test(x.id))) {
+      cols += 1;
+      const typed = t.typed;
+      if (!typed || typeof typed !== 'object' || !('alpha' in typed)) fail(`shadow architecture: ${t.id} is a precomposed shadow colour and must carry its alpha in the typed colour value.`);
+    }
+    let layers = 0;
+    for (const t of tokens.filter((x) => x.type === 'shadow' && x.layer === 'semantic')) {
+      const v = rawIn(t, null);
+      const arr = Array.isArray(v) ? v : [v];
+      for (const one of arr) {
+        layers += 1;
+        if (!one || typeof one.color !== 'string' || !/^\{shadow\.color\./.test(one.color)) fail(`shadow architecture: ${t.id} layer colour must reference a shadow.color.* primitive (got ${JSON.stringify(one && one.color)}).`);
+        if (one && ('alpha' in one || 'opacity' in one)) fail(`shadow architecture: ${t.id} carries a separate alpha or opacity field; the precomposed colour primitive is the single representation.`);
+      }
+    }
+    warnings.push(`shadow architecture: ${cols} precomposed shadow.color.* primitives, ${layers} elevation layers using only them, 0 shadow.alpha primitives`);
+  }
+
+  // Control heights: one canonical semantic namespace (size.control-sm/md/lg over dimension.control.* primitives, density in modes).
+  {
+    const dup = tokens.filter((t) => /control-height/.test(t.id));
+    if (dup.length) fail(`control heights: ${dup.length} duplicate control-height token(s) exist (${dup.map((t) => t.id).join(', ')}); use size.control-sm/md/lg with density modes.`);
+    for (const s of ['sm', 'md', 'lg']) {
+      const sem = byPath.get(`size.control-${s}`);
+      if (!sem) { fail(`control heights: semantic role size.control-${s} is missing.`); continue; }
+      const target = refsOf(rawIn(sem, null))[0];
+      if (!target || !/^dimension\.control\./.test(target)) fail(`control heights: size.control-${s} must reference a dimension.control.* primitive (got ${target || 'none'}).`);
+      if (!sem.modes.compact || !sem.modes.spacious) fail(`control heights: size.control-${s} must carry compact and spacious density modes.`);
+    }
+    warnings.push('control heights: canonical semantic roles size.control-sm/md/lg over dimension.control.* primitives with compact and spacious modes; 0 duplicate control-height aliases');
+  }
 }
 
 // ---------------------------------------------------------------- 8. contrast (WCAG 2.2: text 4.5:1, borders, icons and focus 3:1)
@@ -2257,7 +2396,7 @@ Class \`atlas-type-<style>\` in markup composes the semantic typography role tok
 |---|---|---|---|---|
 ${styleRows}
 
-\`--atlas-typography-display-large-size\` is fluid through its size token: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other size is fixed.
+\`--atlas-typography-display-large-size\` is fluid through its size token: 32px up to a 500px-wide viewport, growing to 40px from 1000px. Every other size is fixed. The build compares the emitted CSS declaration of every clamp token with its \`$extensions.atlas.expression\` formula and fails if a fluid token is flattened to its 2.5rem DTCG fallback; the pure DTCG export carries that typed fallback.
 
 ### Semantic typography roles
 
@@ -2296,7 +2435,7 @@ Density spacing steps (\`--atlas-density-space-*\`):
 ${simpleTable(pick(/^--atlas-density-space-/), true)}`;
   S.radius = () => `### Semantic radius roles\n\n${simpleTable(pick(/^--atlas-radius-(zero|tiny|small|inner|control|surface|overlay|large|pill)$/))}\n\n### Radius primitives\n\n${simpleTable(pick(/^--atlas-p-radius-/))}` + classBlock('radius');
   S.borders = () => `### Semantic border width roles\n\n${simpleTable(pick(/^--atlas-border-(none|default|emphasis|heavy)$/))}\n\n### Border and focus roles and primitives\n\n${simpleTable([...pick(/^--atlas-focus-/), ...pick(/^--atlas-p-border-width-/)])}`;
-  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow' && t.layer === 'semantic'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + `\n\n### Shadow primitives\n\n` + simpleTable(pick(/^--atlas-p-shadow-(offset|blur|spread|color)/), false) + classBlock('elevation');
+  S.elevation = () => modeTable(tokens.filter((t) => t.type === 'shadow' && t.layer === 'semantic'), ['theme:light', 'theme:dark'], ['Light', 'Dark']) + `\n\nEvery elevation layer composes precomposed \`shadow.color.*\` primitives: colour and alpha live in one typed value and there is no separate alpha scale. The build fails if an elevation layer references anything else or a shadow colour loses its alpha.\n\n### Shadow primitives\n\n` + simpleTable(pick(/^--atlas-p-shadow-(offset|blur|spread|color)/), false) + classBlock('elevation');
   S.layers = () => `### Semantic layer roles\n\n${simpleTable(pick(/^--atlas-layer-/))}\n\n### Stacking primitives\n\n${simpleTable(pick(/^--atlas-p-z-/), false)}`;
   S.motion = () => `${modeTable(pick(/^--atlas-motion-duration-/), ['motion:full', 'motion:reduced'], ['Full', 'Reduced'])}\n\n### Semantic easing roles\n\n${simpleTable(pick(/^--atlas-motion-easing-/))}\n\n### Duration and easing primitives\n\n${simpleTable([...pick(/^--atlas-p-duration-/), ...pick(/^--atlas-p-easing-/)], false)}${classBlock('motion')}`;
   S.feedback = () => {
@@ -2313,19 +2452,27 @@ ${table(hap, ['Token', 'Value', 'Duration', 'Intensity', 'Use'], (t) => [`\`${ce
 
 ${table(aud, ['Token', 'Value', 'Duration', 'Tone', 'Opt-in', 'Use'], (t) => [`\`${cell(t.value)}\``, `${t.durationMs} ms`, cell(t.tone), t.optIn ? 'Yes' : 'No', cell(t.description)])}`;
   };
-  S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/), ...pick(/^--atlas-offset-/)])}\n\n### Breakpoint, container and measure primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-container-/), ...pick(/^--atlas-p-breakpoint-/), ...pick(/^--atlas-p-measure-/), ...pick(/^--atlas-p-offset-/)], false)}` + classBlock('layout');
-  S.other = () => `### Semantic size roles\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar|control)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
-  S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens, following references in default and mode-specific values, composite shadow and expression values, contrast-high overrides and brand overrides. Tokens marked Deprecated are excluded; the allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
+  S.layout = () => `### Semantic container and layout roles\n\n${simpleTable([...pick(/^--atlas-container-/), ...pick(/^--atlas-layout-/), ...pick(/^--atlas-offset-/)])}\n\n**Breakpoint rule.** The five \`breakpoint.*\` primitives (sm 40rem / 640px, md 48rem / 768px, lg 64rem / 1024px, xl 80rem / 1280px, 2xl 96rem / 1536px) are the single source for viewport rules. In \`_core/atlas.css\` every width query carries a binding comment, \`@media (min-width: 48rem) /* atlas-bp: md */\`, and the build substitutes the width from \`_core/primitives.json\`, so changing a breakpoint updates every rule that uses it. \`max-width\` is always the breakpoint minus one pixel (0.0625rem, for example 47.9375rem for md), so adjacent ranges partition cleanly without overlapping. Any \`@media\` width without a binding, an unknown binding, or a value that does not equal its breakpoint or one pixel under it fails the build. JavaScript reads the semantic container roles (\`--atlas-container-sm\` to \`--atlas-container-2xl\`), which mirror the five widths; the same rem values are exposed as \`--atlas-p-breakpoint-*\`.\n\n### Breakpoint, container and measure primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-container-/), ...pick(/^--atlas-p-breakpoint-/), ...pick(/^--atlas-p-measure-/), ...pick(/^--atlas-p-offset-/)], false)}` + classBlock('layout');
+  S.other = () => `### Semantic size roles\n\nControl heights have one canonical semantic namespace: \`size.control-sm\`, \`size.control-md\` and \`size.control-lg\`, each an alias of a \`dimension.control.*\` primitive with compact and spacious density modes. There is no duplicate \`density.control-height-*\` alias; the build fails if one reappears.\n\n${simpleTable(pick(/^--atlas-size-(control|icon|avatar|tap|target)/))}\n\n### State roles\n\n${simpleTable(pick(/^--atlas-state-/))}\n\n### Dimension, size alias and opacity primitives\n\n${simpleTable([...pick(/^--atlas-p-dimension-(icon|target|avatar|control)/), ...pick(/^--atlas-p-size-/), ...pick(/^--atlas-p-opacity-/)], false)}`;
+  S.unused = () => `Computed by the build across the stylesheet, atlas.js, index.html, the example data and the component tokens, following references in default and mode-specific values, composite shadow and expression values, contrast-high overrides and brand overrides. Every token is classified into exactly one category, checked in the order deprecated, experimental, internal consumer, public API, external platform consumer, orphaned (no consumer, which fails the build). External platform consumers are declared for native surfaces and tools (haptic and audio cues in \`_core/feedback.json\`), not consumed by web CSS; public API tokens must be exercised by an example. The allowlist of direct primitive references is ${Object.keys(PRIMITIVE_ALLOWLIST).length ? Object.entries(PRIMITIVE_ALLOWLIST).map(([k, v]) => `\`${k}\` (${v})`).join(', ') : 'empty'}.
 
-- Semantic tokens with no consumer: ${unusedReport.semantic.length ? unusedReport.semantic.map((v) => `\`${v}\``).join(', ') : 'none'}.
-- Primitive tokens with no consumer: ${unusedReport.primitive.length ? unusedReport.primitive.map((v) => `\`${v}\``).join(', ') : 'none'}.
+| Category | Tokens |
+|---|---|
+| Internal consumer | ${consumerReport.internal} |
+| External platform consumer | ${consumerReport.external.length}${consumerReport.external.length ? ` (${consumerReport.external.map((v) => `\`${v}\``).join(', ')})` : ''} |
+| Public API | ${consumerReport.publicApi.length}${consumerReport.publicApi.length ? ` (${consumerReport.publicApi.map((v) => `\`${v}\``).join(', ')})` : ''} |
+| Experimental | ${consumerReport.experimental.length}${consumerReport.experimental.length ? ` (${consumerReport.experimental.map((v) => `\`${v}\``).join(', ')})` : ''} |
+| Deprecated | ${consumerReport.deprecated.length} (listed in Deprecated aliases above) |
+| Orphaned | ${consumerReport.orphaned.length}${consumerReport.orphaned.length ? ` (${consumerReport.orphaned.map((v) => `\`${v}\``).join(', ')})` : ' (none)'} |
+
+Total ${consumerReport.total} tokens.
 `;
   S.expressions = () => {
     const ex = tokens.filter((t) => t.expression);
     const calcN = tokens.filter((t) => t.expression && t.expression.type === 'calc').length;
     const clampN = tokens.filter((t) => t.expression && t.expression.type === 'clamp').length;
     const emN = tokens.filter((t) => t.expression && t.expression.type === 'em').length;
-    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
+    return `Atlas pins the DTCG Design Tokens Format Module to version **2025.10**. Every $value is a typed 2025.10 value: colours \`{ colorSpace: "srgb", components: [r, g, b], alpha? }\`, dimensions \`{ value, unit: "px" | "rem" }\`, durations \`{ value, unit: "ms" | "s" }\`, numbers and font weights as JSON numbers, cubic-bezier and font-family arrays, and shadow objects; a plain single reference such as \`{space.px16}\` stays a standard DTCG alias string. Atlas metadata lives under \`$extensions.atlas\` (\`cssVar\`, \`modes\`, \`status\`, \`expression\`, \`pattern\`), and every deprecated token also carries the standard \`"$deprecated": true\` beside its Atlas status.\n\nAn Atlas expression such as \`{space.px16} * {density.scale}\`, the clamp on \`font.size.fluid-32-40\`, or the em formula on the tracking primitives is not a 2025.10 $value: it is declared in \`$extensions.atlas.expression { type, formula }\` against a typed fallback in \`$value\` (for example the clamp's 2.5rem upper bound, or an em value's px fallback at a 16px base). The build renders the CSS from the expression, checks that the expression matches its fallback, compares the emitted CSS declaration of every clamp token with its expression formula so a fluid token cannot be flattened, and rejects any $value that is not a typed 2025.10 value or alias. Mode values under \`$extensions.atlas.modes\` are an Atlas extension: standard DTCG has no modes.\n\nThe interop-safe artifact is [\`_external/tokens/atlas-tokens.dtcg.json\`](../../_external/tokens/atlas-tokens.dtcg.json): every token in pure DTCG 2025.10 with all expressions pre-resolved to typed standard values (for example \`0.75rem\` in compact mode), no expression extension, aliases preserved, and \`$deprecated: true\` on deprecated tokens. The build validates this export against the vendored official DTCG 2025.10 JSON Schema (\`_core/schemas/dtcg-2025.10.json\`, with source and SHA-256 in \`_core/schemas/README.md\`) with the zero-dependency validator \`_core/dtcg-schema.mjs\`, and fails on any schema error; CI checks the validator's good and bad fixtures and the export again. The flat resolved export at \`_external/platforms/atlas-tokens.resolved.json\` also carries no expressions and includes the resolved typography roles. ${ex.length} tokens carry an Atlas expression (${calcN} calc, ${clampN} clamp, ${emN} em).`;
   };
   S.deprecatedAliases = () => {
     const dep = tokens.filter((t) => t.status === 'deprecated');

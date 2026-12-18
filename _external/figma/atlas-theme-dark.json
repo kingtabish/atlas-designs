@@ -155,20 +155,6 @@
     },
     "$description": "Mid brand blue: primary button hover in dark mode."
    },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.062745,
-      0.541176,
-      0.843137
-     ],
-     "alpha": 1,
-     "hex": "#108ad7"
-    },
-    "$description": "Brand ramp mid-tone (500): sits between the soft and core brand steps for custom brand ramps and expressive brand surfaces."
-   },
    "600": {
     "$type": "color",
     "$value": {
@@ -310,20 +296,6 @@
      "hex": "#ad94da"
     },
     "$description": "Mid accent shade: solid accent fill in dark mode."
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.580392,
-      0.45098,
-      0.8
-     ],
-     "alpha": 1,
-     "hex": "#9473cc"
-    },
-    "$description": "Mid accent fill."
    },
    "600": {
     "$type": "color",
@@ -610,20 +582,6 @@
    }
   },
   "success": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.92549,
-      0.980392,
-      0.937255
-     ],
-     "alpha": 1,
-     "hex": "#ecfaef"
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -680,20 +638,6 @@
     },
     "$description": "Success icon and solid fill in dark mode."
    },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.019608,
-      0.568627,
-      0.286275
-     ],
-     "alpha": 1,
-     "hex": "#059149"
-    },
-    "$description": "Status green mid-step."
-   },
    "600": {
     "$type": "color",
     "$value": {
@@ -749,37 +693,9 @@
      "hex": "#01230e"
     },
     "$description": "Dark success wash: success alert background in dark theme."
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.023529,
-      0.078431,
-      0.039216
-     ],
-     "alpha": 1,
-     "hex": "#06140a"
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
    }
   },
   "warning": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      1,
-      0.956863,
-      0.909804
-     ],
-     "alpha": 1,
-     "hex": "#fff4e8"
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -835,20 +751,6 @@
      "hex": "#cb7e04"
     },
     "$description": "Active search highlight, warning icon and warning solid fill in dark mode."
-   },
-   "500": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.701961,
-      0.380392,
-      0
-     ],
-     "alpha": 1,
-     "hex": "#b36100"
-    },
-    "$description": "Status amber mid-step on the same lightness ladder as the other ramps."
    },
    "600": {
     "$type": "color",
@@ -922,20 +824,6 @@
    }
   },
   "info": {
-   "50": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.905882,
-      0.980392,
-      0.980392
-     ],
-     "alpha": 1,
-     "hex": "#e7fafa"
-    },
-    "$description": "Lightest 50 tint step: subtle wash, focus-adjacent backgrounds and selected rows."
-   },
    "100": {
     "$type": "color",
     "$value": {
@@ -1061,20 +949,6 @@
      "hex": "#002223"
     },
     "$description": "Dark info wash: info alert background in dark theme; keeps the info teal hue instead of greying out."
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0,
-      0.078431,
-      0.082353
-     ],
-     "alpha": 1,
-     "hex": "#001415"
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
    }
   },
   "danger": {
@@ -1217,20 +1091,6 @@
      "hex": "#380706"
     },
     "$description": "Dark danger wash: danger alert background in dark theme and subtle danger hover."
-   },
-   "950": {
-    "$type": "color",
-    "$value": {
-     "colorSpace": "srgb",
-     "components": [
-      0.109804,
-      0.043137,
-      0.035294
-     ],
-     "alpha": 1,
-     "hex": "#1c0b09"
-    },
-    "$description": "Darkest 950 step: deep text and dark-theme tonal washes."
    }
   },
   "dataviz": {
@@ -3125,7 +2985,7 @@
     "value": 32,
     "unit": "px"
    },
-   "$description": "32px: section gap and small/medium control height reference (density gap-section, control-height-sm)."
+   "$description": "32px: section gap and medium block padding (density gap-section)."
   },
   "px40": {
    "$type": "dimension",
@@ -3133,7 +2993,7 @@
     "value": 40,
     "unit": "px"
    },
-   "$description": "40px: medium control height and large block padding (density control-height-md)."
+   "$description": "40px: large block padding."
   },
   "px44": {
    "$type": "dimension",
@@ -3149,7 +3009,7 @@
     "value": 48,
     "unit": "px"
    },
-   "$description": "48px: large control height and section separation (density control-height-lg)."
+   "$description": "48px: section separation and block padding."
   },
   "px56": {
    "$type": "dimension",
@@ -3157,7 +3017,7 @@
     "value": 56,
     "unit": "px"
    },
-   "$description": "56px: minimum large control height and generous row spacing (density control-height-lg)."
+   "$description": "56px: generous row spacing."
   },
   "px64": {
    "$type": "dimension",
@@ -3622,28 +3482,43 @@
  "breakpoint": {
   "sm": {
    "$type": "dimension",
-   "$value": "{dimension/container/md}",
-   "$description": "Deprecated alias of dimension.container.md. Use dimension.container.md; breakpoints are container widths and @media rules repeat its rem value."
+   "$value": {
+    "value": 640,
+    "unit": "px"
+   },
+   "$description": "Breakpoint sm: 640px viewport width. @media min-width uses 40rem; max-width uses 39.9375rem (one pixel under). Substituted by the build from this value."
   },
   "md": {
    "$type": "dimension",
-   "$value": "{dimension/container/lg}",
-   "$description": "Deprecated alias of dimension.container.lg. Use dimension.container.lg; breakpoints are container widths and @media rules repeat its rem value."
+   "$value": {
+    "value": 768,
+    "unit": "px"
+   },
+   "$description": "Breakpoint md: 768px viewport width. @media min-width uses 48rem; max-width uses 47.9375rem (one pixel under). Substituted by the build from this value."
   },
   "lg": {
    "$type": "dimension",
-   "$value": "{dimension/container/xl}",
-   "$description": "Deprecated alias of dimension.container.xl. Use dimension.container.xl; breakpoints are container widths and @media rules repeat its rem value."
+   "$value": {
+    "value": 1024,
+    "unit": "px"
+   },
+   "$description": "Breakpoint lg: 1024px viewport width. @media min-width uses 64rem; max-width uses 63.9375rem (one pixel under). Substituted by the build from this value."
   },
   "xl": {
    "$type": "dimension",
-   "$value": "{dimension/container/2xl}",
-   "$description": "Deprecated alias of dimension.container.2xl. Use dimension.container.2xl; breakpoints are container widths and @media rules repeat its rem value."
+   "$value": {
+    "value": 1280,
+    "unit": "px"
+   },
+   "$description": "Breakpoint xl: 1280px viewport width. @media min-width uses 80rem; max-width uses 79.9375rem (one pixel under). Substituted by the build from this value."
   },
   "2xl": {
    "$type": "dimension",
-   "$value": "{dimension/container/3xl}",
-   "$description": "Deprecated alias of dimension.container.3xl. Use dimension.container.3xl; breakpoints are container widths and @media rules repeat its rem value."
+   "$value": {
+    "value": 1536,
+    "unit": "px"
+   },
+   "$description": "Breakpoint 2xl: 1536px viewport width. @media min-width uses 96rem; max-width uses 95.9375rem (one pixel under). Substituted by the build from this value."
   }
  },
  "offset": {
@@ -3857,7 +3732,7 @@
      "alpha": 0.102,
      "hex": "#1b1e22"
     },
-    "$description": "Shadow ink at alpha 0.10 (uses shadow.alpha.10)."
+    "$description": "Shadow ink at 10% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "ink-12": {
     "$type": "color",
@@ -3871,7 +3746,7 @@
      "alpha": 0.122,
      "hex": "#1b1e22"
     },
-    "$description": "Shadow ink at alpha 0.12 (uses shadow.alpha.12)."
+    "$description": "Shadow ink at 12% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "ink-18": {
     "$type": "color",
@@ -3885,7 +3760,7 @@
      "alpha": 0.18,
      "hex": "#1b1e22"
     },
-    "$description": "Shadow ink at alpha 0.18 (uses shadow.alpha.18)."
+    "$description": "Shadow ink at 18% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "ink-30": {
     "$type": "color",
@@ -3899,7 +3774,7 @@
      "alpha": 0.302,
      "hex": "#1b1e22"
     },
-    "$description": "Shadow ink at alpha 0.30 (uses shadow.alpha.30)."
+    "$description": "Shadow ink at 30% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "ink-08": {
     "$type": "color",
@@ -3913,7 +3788,7 @@
      "alpha": 0.078,
      "hex": "#1b1e22"
     },
-    "$description": "Shadow ink at alpha 0.08 (uses shadow.alpha.08)."
+    "$description": "Shadow ink at 8% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-45": {
     "$type": "color",
@@ -3927,7 +3802,7 @@
      "alpha": 0.451,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.45 (uses shadow.alpha.45)."
+    "$description": "Shadow black at 45% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-50": {
     "$type": "color",
@@ -3941,7 +3816,7 @@
      "alpha": 0.502,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.50 (uses shadow.alpha.50)."
+    "$description": "Shadow black at 50% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-55": {
     "$type": "color",
@@ -3955,7 +3830,7 @@
      "alpha": 0.549,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.55 (uses shadow.alpha.55)."
+    "$description": "Shadow black at 55% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-60": {
     "$type": "color",
@@ -3969,7 +3844,7 @@
      "alpha": 0.6,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.60 (uses shadow.alpha.60)."
+    "$description": "Shadow black at 60% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-70": {
     "$type": "color",
@@ -3983,7 +3858,7 @@
      "alpha": 0.702,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.70 (uses shadow.alpha.70)."
+    "$description": "Shadow black at 70% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    },
    "black-80": {
     "$type": "color",
@@ -3997,7 +3872,7 @@
      "alpha": 0.8,
      "hex": "#000000"
     },
-    "$description": "Shadow black at alpha 0.80 (uses shadow.alpha.80)."
+    "$description": "Shadow black at 80% opacity: colour and alpha in one precomposed value (no separate alpha scale)."
    }
   }
  },
